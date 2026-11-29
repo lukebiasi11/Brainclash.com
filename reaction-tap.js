@@ -1,8 +1,8 @@
 /* Reaction Tap, played as the fifth category on 2026-11-29 only.
    Three rounds. Circles spawn and shrink away. Tap the blue ones. Red decoys cost points.
-   Round 1: 12 targets, 900 ms life, every 650 ms, 72 px, 250 pts.
-   Round 2: 14 targets, 750 ms life, every 550 ms, 52 px, 2 red, 375 pts.
-   Round 3: 16 targets, 600 ms life, every 450 ms, 40 px, 4 red, 375 pts.
+   Round 1: 12 targets, 900 ms life, every 650 ms, 60 px, 250 pts.
+   Round 2: 14 targets, 750 ms life, every 550 ms, 48 px, 2 red, 375 pts.
+   Round 3: 16 targets, 600 ms life, every 450 ms, 38 px, 4 red, 375 pts.
    A round is hits/targets × round points, minus 10% of that round's points per red tap, floored at 0.
    The category total is the rounded sum, max 1,000. The day total stays 5,000.
    2026-11-26 through 2026-11-28 stay on Cup Shuffle and Track the Dot. */
@@ -10,9 +10,9 @@
   "use strict";
   const DAY = "2026-11-29";
   const ROUNDS = [
-    { targets: 12, life: 900, every: 650, size: 72, decoys: 0, pts: 250 },
-    { targets: 14, life: 750, every: 550, size: 52, decoys: 2, pts: 375 },
-    { targets: 16, life: 600, every: 450, size: 40, decoys: 4, pts: 375 }
+    { targets: 12, life: 900, every: 650, size: 60, decoys: 0, pts: 250 },
+    { targets: 14, life: 750, every: 550, size: 48, decoys: 2, pts: 375 },
+    { targets: 16, life: 600, every: 450, size: 38, decoys: 4, pts: 375 }
   ];
   const MIN_TOUCH = 36;
   const HOW = [
