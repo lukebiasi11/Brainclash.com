@@ -74,7 +74,10 @@ function items(set) {
       else odd(wn, 1);
     }
   } catch (e) { odd("Word Nerd", 1); }
-  if (window.EagleEye && set && typeof set.day === "number" && EagleEye.onEpoch(set.day)) {
+  if (window.ReactionTap && set && typeof set.day === "number" && ReactionTap.onEpoch(set.day)) {
+    ReactionTap.ROUNDS.forEach((r, i) => add("Reaction Tap", i + 1, "Round " + (i + 1) + ": " + r.targets + " targets, " + r.life + " ms, " + r.decoys + " red", r.pts + " pts"));
+    ReactionTap.HOW.forEach((line, i) => add("Reaction Tap", ReactionTap.ROUNDS.length + i + 1, line, ""));
+  } else if (window.EagleEye && set && typeof set.day === "number" && EagleEye.onEpoch(set.day)) {
     const pts = EagleEye.roundPoints();
     add("Brain Teaser", 1, EagleEye.CUPS_HOW.join(" "), pts[0] + " pts");
     add("Brain Teaser", 2, EagleEye.DOT_HOW.join(" "), (pts[3] + pts[4]) + " pts");
@@ -110,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.head.append(st);
   const btn = document.createElement("button"); btn.id = "bc-flag"; btn.type = "button"; btn.textContent = "👎 Disapprove"; document.body.append(btn);
   const current = () => {
-    const ci = Math.min(P.cat(), 4), names = ["World Rush", "Time Warp", "MVP", "Word Nerd", "Brain Teaser"];
+    const ci = Math.min(P.cat(), 4), names = ["World Rush", "Time Warp", "MVP", "Word Nerd", (window.ReactionTap && ReactionTap.on(P.key) ? "Reaction Tap" : "Brain Teaser")];
     const list = items(window.BCDaily.getDailySet(P.key)).filter(x => x.cat.startsWith(names[ci]));
     const screen = [...document.querySelectorAll("#app .prompt, #app h2")].map(e => e.textContent.trim()).filter(Boolean).join(" | ");
     const core = x => x.prompt.replace(/^(Pin|Order): /, "").split(" — ")[0].slice(0, 40);

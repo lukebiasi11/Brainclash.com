@@ -1265,7 +1265,22 @@ window.CONTENT = {
           "lon": -121.81
         }
       ]
-    }
+    },
+    // 2026-11-29 approved: 2 pins only (Nova Scotia, Valley of the Kings).
+    {
+          "pins": [
+            {
+              "name": "Nova Scotia, Canada",
+              "lat": 45.0,
+              "lon": -63.0
+            },
+            {
+              "name": "Valley of the Kings, Egypt",
+              "lat": 25.74,
+              "lon": 32.6
+            }
+          ]
+        }
 
 
   ],
@@ -2397,7 +2412,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Hannah Montana premiered March 2006; WhatsApp launched May 2009; Grumpy Cat went viral in 2012; \"The Dress\" went viral Feb 2015; Animal Crossing: New Horizons came out March 2020."
-    }
+    },
+    // 2026-11-29 approved: one 5-event timeline.
+    {
+          "type": "timeline",
+          "theme": "Songs, swipes and superstars",
+          "events": [
+            [
+              "☂️",
+              "Rihanna releases \"Umbrella\"",
+              2007
+            ],
+            [
+              "🍉",
+              "Fruit Ninja is released for phones",
+              2010
+            ],
+            [
+              "🎺",
+              "Mark Ronson and Bruno Mars release \"Uptown Funk\"",
+              2014
+            ],
+            [
+              "💃",
+              "Ed Sheeran releases \"Shape of You\"",
+              2017
+            ],
+            [
+              "🗡️",
+              "KPop Demon Hunters becomes a worldwide hit",
+              2025
+            ]
+          ],
+          "explain": "\"Umbrella\" came out March 29, 2007; Fruit Ninja was released April 20, 2010; \"Uptown Funk\" came out Nov 10, 2014; \"Shape of You\" came out Jan 6, 2017; KPop Demon Hunters premiered in June 2025."
+        }
 
 
   ],
@@ -4046,7 +4094,68 @@ window.CONTENT = {
         ],
         "explain": "Tyreek Hill is an American professional football wide receiver, nicknamed \"The Cheetah\" for his speed. He has been named a first-team All-Pro more than once."
       }
-    ]
+    ],
+    // 2026-11-29 approved: celebrity / sports MVP (Tom Cruise, the Undertaker, Jake Paul).
+    [
+          {
+            "type": "mc",
+            "q": "Which actor plays secret agent Ethan Hunt in the Mission: Impossible movies?",
+            "options": [
+              "Keanu Reeves",
+              "Brad Pitt",
+              "Tom Cruise",
+              "Tom Hanks"
+            ],
+            "a": 2,
+            "explain": "Tom Cruise has played Ethan Hunt in the Mission: Impossible series since 1996, often doing his own stunts."
+          },
+          {
+            "type": "text",
+            "q": "Which spooky WWE legend, known as \"The Deadman\", wrestled for the company from 1990 until he retired in 2020?",
+            "answers": [
+              "the undertaker",
+              "undertaker"
+            ],
+            "aliases": [
+              "undertaker the deadman",
+              "the undertacker",
+              "undertacker",
+              "the under taker",
+              "under taker",
+              "taker",
+              "the deadman undertaker",
+              "mark calaway"
+            ],
+            "wrong": [
+              "kane",
+              "hulk hogan",
+              "stone cold steve austin",
+              "triple h",
+              "deadman"
+            ],
+            "explain": "Mark Calaway joined WWE (then the WWF) as the Undertaker in 1990 and retired in 2020 after three decades as \"The Deadman\"."
+          },
+          {
+            "type": "reveal",
+            "kind": "celebrity",
+            "prompt": "Name this internet star turned boxer.",
+            "clues": [
+              "He first got famous making short comedy videos on Vine.",
+              "He turned pro as a boxer in 2020.",
+              "His older brother Logan is also a famous YouTuber."
+            ],
+            "answer": "Jake Paul",
+            "accept": [
+              "Jake Paul",
+              "Jake Joseph Paul",
+              "Jake Pual",
+              "Jake Pall",
+              "Jake Paull",
+              "Jacob Paul"
+            ],
+            "explain": "Jake Paul built his fame on Vine and YouTube before becoming a pro boxer in 2020; his brother is Logan Paul."
+          }
+        ]
 
 
   ],
@@ -5501,7 +5610,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-28 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately.
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap.
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -5524,5 +5633,6 @@ window.DAY_OVERRIDES["2026-11-25"] = {"worldRush":61,"history":62,"sports":60};
 window.DAY_OVERRIDES["2026-11-26"] = {"worldRush":62,"history":63,"sports":61};
 window.DAY_OVERRIDES["2026-11-27"] = {"worldRush":63,"history":64,"sports":62};
 window.DAY_OVERRIDES["2026-11-28"] = {"worldRush":64,"history":65,"sports":63};
+window.DAY_OVERRIDES["2026-11-29"] = {"worldRush":65,"history":66,"sports":64};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
