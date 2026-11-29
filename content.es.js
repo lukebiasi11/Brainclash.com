@@ -678,7 +678,18 @@ window.CONTENT_ES = {
         "name": "Big Sur, California, EE. UU."
       }
     ]
-  }
+  },
+    // 2026-11-29 approved.
+    {
+          "pins": [
+            {
+              "name": "Nueva Escocia, Canadá"
+            },
+            {
+              "name": "Valle de los Reyes, Egipto"
+            }
+          ]
+        }
 
 
   ],
@@ -2162,7 +2173,39 @@ window.CONTENT_ES = {
       ]
     ],
     "explain": "Hannah Montana se estrenó en marzo de 2006; WhatsApp se lanzó en mayo de 2009; Grumpy Cat se hizo viral en 2012; \"El vestido\" se hizo viral en febrero de 2015; Animal Crossing: New Horizons salió en marzo de 2020."
-  }
+  },
+    // 2026-11-29 approved.
+    {
+          "theme": "Canciones, apps y superestrellas",
+          "events": [
+            [
+              null,
+              "Rihanna lanza \"Umbrella\"",
+              null
+            ],
+            [
+              null,
+              "Sale Fruit Ninja para celulares",
+              null
+            ],
+            [
+              null,
+              "Mark Ronson y Bruno Mars lanzan \"Uptown Funk\"",
+              null
+            ],
+            [
+              null,
+              "Ed Sheeran lanza \"Shape of You\"",
+              null
+            ],
+            [
+              null,
+              "Las guerreras K-pop (KPop Demon Hunters) se convierte en un éxito mundial",
+              null
+            ]
+          ],
+          "explain": "\"Umbrella\" salió el 29 de marzo de 2007; Fruit Ninja salió el 20 de abril de 2010; \"Uptown Funk\" salió el 10 de noviembre de 2014; \"Shape of You\" salió el 6 de enero de 2017; Las guerreras K-pop se estrenó en junio de 2025."
+        }
 
 
   ],
@@ -3380,7 +3423,33 @@ window.CONTENT_ES = {
       ],
       "explain": "Tyreek Hill es un receptor abierto estadounidense de fútbol americano profesional, apodado \"The Cheetah\" (El guepardo) por su velocidad. Ha sido elegido All-Pro del primer equipo en más de una ocasión."
     }
-  ]
+  ],
+    // 2026-11-29 approved.
+    [
+          {
+            "q": "¿Qué actor interpreta al agente secreto Ethan Hunt en las películas de Misión imposible?",
+            "options": [
+              "Keanu Reeves",
+              "Brad Pitt",
+              "Tom Cruise",
+              "Tom Hanks"
+            ],
+            "explain": "Tom Cruise interpreta a Ethan Hunt en la saga Misión imposible desde 1996 y a menudo hace sus propias escenas de riesgo."
+          },
+          {
+            "q": "¿Qué tenebrosa leyenda de la WWE, conocida como \"The Deadman\" (El Hombre Muerto), luchó para la empresa desde 1990 hasta su retiro en 2020?",
+            "explain": "Mark Calaway llegó a la WWE (entonces WWF) como el Undertaker en 1990 y se retiró en 2020 tras tres décadas como \"The Deadman\"."
+          },
+          {
+            "prompt": "Identifica a esta estrella de internet convertida en boxeador.",
+            "clues": [
+              "Primero se hizo famoso con videos cortos de comedia en Vine.",
+              "Debutó como boxeador profesional en 2020.",
+              "Su hermano mayor, Logan, también es un youtuber famoso."
+            ],
+            "explain": "Jake Paul se hizo famoso en Vine y YouTube antes de volverse boxeador profesional en 2020; su hermano es Logan Paul."
+          }
+        ]
 
 
   ],

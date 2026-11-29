@@ -137,6 +137,11 @@ function sameScores(before, after) {
   return null;
 }
 
+function slot5Name(day) {
+  if (day === "2026-11-29") return "Reaction Tap";
+  if (day === "2026-11-26" || day === "2026-11-27" || day === "2026-11-28") return "Brain Teaser";
+  return "Think Fast";
+}
 const SCORES = [
   [400, 500, 450, 500, 420],
   [500, 480, 520, 450, 400],
@@ -225,14 +230,14 @@ const SCORES = [
       if (info.allMean !== String(H.roundTenths(expected.allMean)) || info.priorMean !== String(H.roundTenths(expected.priorMean)) || info.allSum !== String(expected.allSum)) fail("desktop means", { info, expected }); else pass("desktop means " + info.priorMean + " / " + info.allMean);
       if (info.big !== String(SCORES[5].reduce((a, b) => a + b, 0))) fail("desktop big", info.big); else pass("desktop big number");
       if (!info.dash) fail("desktop prior line"); else pass("desktop prior line");
-      if (info.opts.join("|") !== ["Overall", "World Rush", "Time Warp", "MVP", "Word Nerd", "Brain Teaser"].join("|")) fail("desktop options", info.opts); else pass("desktop selector");
+      if (info.opts.join("|") !== ["Overall", "World Rush", "Time Warp", "MVP", "Word Nerd", slot5Name(today)].join("|")) fail("desktop options", info.opts); else pass("desktop selector");
       if (info.shareCalls !== 0) fail("desktop share before click", info.shareCalls); else pass("desktop share not required");
       if (!/DAILY\s*DOSE/.test(info.logo) || !/^Daily Dose /.test(info.share)) fail("desktop branding", { logo: info.logo, share: info.share.slice(0, 40) }); else pass("desktop Daily Dose results and share");
       await shot(cdp, "desktop-en.png");
       const cat = await evalJson(cdp, `(() => { const s = document.querySelector('#g2-metric'); s.value = '0'; s.dispatchEvent(new Event('change')); const g2 = document.getElementById('results-g2'); return { metric: g2.getAttribute('data-metric'), sum: g2.getAttribute('data-all-sum'), mean: g2.getAttribute('data-all-mean'), prior: g2.getAttribute('data-prior-mean'), big: g2.querySelector('.g2-big').textContent, scale: g2.querySelector('.g2-scale').textContent }; })()`);
       if (cat.metric !== "0" || cat.sum !== String(expectedCat.allSum) || cat.big !== "700" || !/1,000|1000/.test(cat.scale)) fail("desktop category", cat); else pass("desktop category math");
       const g1cat = await evalJson(cdp, `(() => { document.querySelector('[data-g1-view=category]').click(); const g1 = document.getElementById('results-g1'); return { mode: g1.getAttribute('data-g1-mode'), rects: g1.querySelectorAll('rect').length, text: g1.textContent, names: [...g1.querySelectorAll('.g1-cats li')].map(li => li.textContent) }; })()`);
-      if (g1cat.mode !== "category" || g1cat.rects !== 0 || /Player average|Top \d+%/.test(g1cat.text) || g1cat.names.join("|") !== "World Rush|Time Warp|MVP|Word Nerd|Brain Teaser") fail("desktop g1 category", g1cat); else pass("desktop g1 category empty");
+      if (g1cat.mode !== "category" || g1cat.rects !== 0 || /Player average|Top \d+%/.test(g1cat.text) || g1cat.names.join("|") !== "World Rush|Time Warp|MVP|Word Nerd|" + slot5Name(today)) fail("desktop g1 category", g1cat); else pass("desktop g1 category empty");
       await evalJson(cdp, "document.querySelector('#app [data-action=share-results]').click()");
       const afterShare = await evalJson(cdp, "({calls: window.__shareCalls, g1: !!document.getElementById('results-g1'), g2: !!document.getElementById('results-g2'), off: document.getElementById('results-g1').getAttribute('data-collection')})");
       if (afterShare.calls !== 1 || !afterShare.g1 || !afterShare.g2 || afterShare.off !== "off") fail("desktop share keeps graphs", afterShare); else pass("desktop share stays optional");
@@ -278,7 +283,7 @@ const SCORES = [
       const cdp = await scenario("home", "/index.html", { entries: pack }, desk);
       const before = await snap(cdp);
       await shot(cdp, "home-kept.png");
-      const home = await evalJson(cdp, `(() => { const g = document.querySelector('.score-graph'); const btn = document.querySelector('[data-action=view-results]'); const names = ['World Rush','Time Warp','MVP','Word Nerd','Brain Teaser']; const scores = ${JSON.stringify(SCORES[5])}; const want = scores.map((n,i) => names[i] + ': ' + Math.round(n).toLocaleString()); const labels = g ? [...g.querySelectorAll('li')].map(li => li.getAttribute('aria-label')) : []; return { graph: !!g, btn: btn && btn.textContent, match: JSON.stringify(labels) === JSON.stringify(want), labels, want }; })()`);
+      const home = await evalJson(cdp, `(() => { const g = document.querySelector('.score-graph'); const btn = document.querySelector('[data-action=view-results]'); const names = ['World Rush','Time Warp','MVP','Word Nerd',${JSON.stringify(slot5Name(today))}]; const scores = ${JSON.stringify(SCORES[5])}; const want = scores.map((n,i) => names[i] + ': ' + Math.round(n).toLocaleString()); const labels = g ? [...g.querySelectorAll('li')].map(li => li.getAttribute('aria-label')) : []; return { graph: !!g, btn: btn && btn.textContent, match: JSON.stringify(labels) === JSON.stringify(want), labels, want }; })()`);
       if (!home.graph || home.btn !== "View results") fail("home graph", home); else pass("home category graph kept");
       const foldedHome = await evalJson(cdp, `(() => { const box = document.querySelector('.my-stats'); const g = document.querySelector('.score-graph'); return { closed: !!(box && !box.open), summary: box ? box.querySelector('summary').textContent : '', inside: !!(g && g.closest('.my-stats')) }; })()`);
       if (!foldedHome.closed || foldedHome.summary !== "My stats" || !foldedHome.inside) fail("home my stats collapsed", foldedHome); else pass("home category chart stays behind My stats");
@@ -383,7 +388,7 @@ const SCORES = [
           w: innerWidth, h: innerHeight, last: box(last), label: box(label), playBox: box(pr)
         };
       })()`);
-      const names = ["World Rush", "Time Warp", "MVP", "Word Nerd", "Brain Teaser"];
+      const names = ["World Rush", "Time Warp", "MVP", "Word Nerd", slot5Name(today)];
       if (info.n !== 5 || JSON.stringify(info.names) !== JSON.stringify(names)) fail(name + " categories", info); else pass(name + " five categories");
       if (!/Start the Clash/i.test(info.play)) fail(name + " play", info.play); else pass(name + " play button");
       if (info.logo !== "DAILYDOSE" || !/DAILYDOSE/.test(info.brand) || !/^Daily Dose/.test(info.title)) fail(name + " title", info); else pass(name + " Daily Dose title");

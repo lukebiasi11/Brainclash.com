@@ -28,10 +28,17 @@ function isBrainTeaserDay(key) {
   if (key && window.EagleEye && typeof EagleEye.on === "function") return !!EagleEye.on(key);
   return key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28";
 }
-function thinkCatName(key) { return isBrainTeaserDay(key) ? "Brain Teaser" : "Think Fast"; }
+function thinkCatName(key) {
+  if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
+  return isBrainTeaserDay(key) ? "Brain Teaser" : "Think Fast";
+}
 function catsFor(key) {
   const list = CATS.map(c => Object.assign({}, c));
-  if (list[4]) list[4].name = tr(thinkCatName(key));
+  if (list[4]) {
+    // The label belongs to that stored day. A later slot-5 name must not rename it.
+    list[4].name = tr(thinkCatName(key));
+    if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
+  }
   return list;
 }
 const WORD_GAMES = [
@@ -352,8 +359,13 @@ function liveTotal() {
   // Category score (out of 1,000), never the grand total — keeps the timer from being read as "1000 seconds".
   b.textContent = fmt(session.inProgress != null ? Math.round(session.partial || 0) : (session.lastCat != null ? session.lastCat : 0));
 }
-// November 26, 27, and 28 Brain Teaser is Cup Shuffle 375 plus Track the Dot 250 + 375. Every other category stays 1,000.
+// November 26, 27, and 28 Brain Teaser is Cup Shuffle 375 plus Track the Dot 250 + 375.
+// November 29 Reaction Tap is 250 + 375 + 375. Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
+  if (index === 4 && window.ReactionTap && ReactionTap.dayPlan) {
+    const tap = ReactionTap.dayPlan(key);
+    if (tap) return tap.cap;
+  }
   if (index === 4 && window.EagleEye && EagleEye.dayPlan) {
     const plan = EagleEye.dayPlan(key);
     if (plan) return plan.cap;
@@ -710,7 +722,9 @@ function introText(id) {
         : window.Answers && Answers.anagramStrict(session.key)
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points. No penalty for wrong guesses.")
         : tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 25, 5 = 50, 6 = 100. No penalty for wrong guesses.")) },
-    think: (window.EagleEye && EagleEye.on(session.key))
+    think: (window.ReactionTap && ReactionTap.on(session.key))
+      ? tr(ReactionTap.INTRO)
+      : (window.EagleEye && EagleEye.on(session.key))
       ? tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
         tr("Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
         tr("Watch the cup with the ball."), tr("Tap it when the cups stop."),
@@ -1003,7 +1017,7 @@ function catBlurb(id, set) {
   }
   return "";
 }
-window.DGScore = Object.freeze({ haversine, pinPoints, pinPointsFor, worldPlan, historyPlan, timelineScore, mvpFace, catBlurb, CELEB_KINDS });
+window.DGScore = Object.freeze({ haversine, pinPoints, pinPointsFor, worldPlan, historyPlan, timelineScore, mvpFace, catBlurb, CELEB_KINDS, slot5Name: thinkCatName });
 function worldRush() {
   const set = session.set.worldRush || {};
   const pins = Array.isArray(set.pins) ? set.pins : [];
@@ -2420,7 +2434,22 @@ function thinkFastPerception() {
     onDone: (total, detail, body) => catDone(body, total, detail)
   });
 }
+function thinkFastReaction() {
+  const seed = "reaction|" + session.key;
+  ReactionTap.run({
+    seed: seed,
+    day: session.key,
+    tr: tr,
+    screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
+    actionBar: actionBar,
+    nextBtn: nextBtn,
+    scheduleFit: scheduleFit,
+    onRound: track,
+    onDone: (total, detail, body) => catDone(body, total, detail)
+  });
+}
 function thinkFast() {
+  if (window.ReactionTap && ReactionTap.on(session.key)) return thinkFastReaction();
   if (window.EagleEye && EagleEye.on(session.key)) return thinkFastPerception();
   const qs = session.set.thinkFast.map(normPuzzle), vals = [400, 600];
   let total = 0, i = 0; const log = [];
@@ -2769,7 +2798,7 @@ function g1Section() {
   }
   catch (e) { return g1OffSection(); }
 }
-function g2Chart(points, scale, highlightDay, priorMean) {
+function g2Chart(points, scale, highlightDay, priorMean, metric) {
   const W = 360, Ht = 200, pad = { l: 46, r: 16, t: 16, b: 32 };
   const iw = W - pad.l - pad.r, ih = Ht - pad.t - pad.b, n = points.length;
   const xAt = i => n <= 1 ? pad.l + iw / 2 : pad.l + iw * i / (n - 1);
@@ -2790,11 +2819,15 @@ function g2Chart(points, scale, highlightDay, priorMean) {
   labelIdx.forEach(i => {
     if (seen.has(i) || !points[i]) return; seen.add(i);
     const bold = points[i].day === highlightDay;
-    nodes.push(svgEl("text", { x: xAt(i), y: Ht - 8, "text-anchor": "middle", fill: bold ? "#14182e" : "#8b93a7", "font-size": 11, "font-weight": bold ? "700" : "500" }, fmtDayKey(points[i].day, "short")));
+    const viewedSlot = metric === 4 ? thinkCatName(highlightDay) : "";
+    const pointSlot = metric === 4 ? thinkCatName(points[i].day) : "";
+    const axis = fmtDayKey(points[i].day, "short") + (pointSlot && viewedSlot && pointSlot !== viewedSlot ? " · " + tr(pointSlot) : "");
+    nodes.push(svgEl("text", { x: xAt(i), y: Ht - 8, "text-anchor": "middle", fill: bold ? "#14182e" : "#8b93a7", "font-size": 11, "font-weight": bold ? "700" : "500" }, axis));
   });
   points.forEach((p, i) => {
     const cx = xAt(i), cy = yAt(p.value), on = p.day === highlightDay;
-    nodes.push(svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: on ? 5.5 : 4.5, fill: on ? "#E8582A" : "#fff", stroke: on ? "#E8582A" : "#1F2C7A", "stroke-width": "2" }));
+    const slotTitle = metric === 4 ? fmtDayKey(p.day, "short") + " · " + tr(thinkCatName(p.day)) + " " + fmtPlain(p.value) : "";
+    nodes.push(svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: on ? 5.5 : 4.5, fill: on ? "#E8582A" : "#fff", stroke: on ? "#E8582A" : "#1F2C7A", "stroke-width": "2" }, slotTitle ? svgEl("title", {}, slotTitle) : null));
     if (on) nodes.push(svgEl("text", { x: Math.min(cx, W - pad.r).toFixed(1), y: cy > pad.t + 18 ? cy - 10 : cy + 16, "text-anchor": i === n - 1 ? "end" : "middle", fill: "#14182e", "font-size": 12, "font-weight": "700" }, fmtPlain(p.value)));
   });
   return svgEl("svg", { viewBox: "0 0 " + W + " " + Ht, class: "g2-svg", "aria-hidden": "true", focusable: "false" }, nodes);
@@ -2810,7 +2843,7 @@ function g2Section() {
   section.append(h("div", { class: "g2-head" }, h("div", {}, h("h2", { id: "g2-title" }, tr("Your history")), sub), h("label", { class: "g2-select" }, h("span", { class: "sr-only" }, tr("History metric")), select)), body);
   const paint = () => {
     const metric = select.value === "overall" ? "overall" : Number(select.value);
-    const name = metric === "overall" ? tr("Overall") : (catsFor(session && session.key)[metric] ? catsFor(session && session.key)[metric].name : "");
+    let name = metric === "overall" ? tr("Overall") : (catsFor(session && session.key)[metric] ? catsFor(session && session.key)[metric].name : "");
     while (body.firstChild) body.removeChild(body.firstChild);
     if (!hist || !window.BCHistory) {
       section.setAttribute("data-g2-state", "unreadable");
@@ -2821,6 +2854,7 @@ function g2Section() {
     const H = window.BCHistory, scale = H.scaleFor(metric), summary = H.summarize(hist.games, metric, hist.viewedDay);
     const includes = !!(hist.viewedDay && summary.viewed);
     const hero = includes ? summary.viewed : (summary.points.length ? summary.points[summary.points.length - 1] : null);
+    if (metric === 4) name = tr(thinkCatName(hero && hero.day || (session && session.key)));
     const isToday = !!(includes && hist.viewedDay === hist.clockDay);
     section.setAttribute("data-g2-state", summary.allCount ? "ready" : "empty");
     section.setAttribute("data-metric", metric === "overall" ? "overall" : String(metric));
@@ -2845,8 +2879,8 @@ function g2Section() {
     const kids = [h("p", { class: "g2-kicker" }, kicker), h("p", { class: "g2-big" }, fmtPlain(hero.value)), h("p", { class: "g2-scale" }, tr("points · scale 0–{0}", fmtGrouped(scale)))];
     if (dash != null && !hist.practice) kids.push(h("p", { class: "g2-legend" }, h("i", { "aria-hidden": "true" }), isToday ? tr("Prior avg {0} · excl. today", fmtTenths(summary.priorMean)) : tr("Prior avg {0} · excl. {1}", fmtTenths(summary.priorMean), fmtDayKey(hist.viewedDay, "short"))));
     else if (dash != null) kids.push(h("p", { class: "g2-legend" }, h("i", { "aria-hidden": "true" }), tr("Dashed line = average {0} of these saved games.", fmtTenths(summary.allMean))));
-    kids.push(h("div", { class: "g2-chart" }, h("div", { class: "g-ylab" }, tr("Score")), h("div", {}, g2Chart(summary.points, scale, includes ? hist.viewedDay : null, dash), h("div", { class: "g-xlab" }, tr("Date")))));
-    kids.push(h("table", { class: "sr-only" }, h("caption", {}, tr("Graph of your completed games")), h("thead", {}, h("tr", {}, h("th", {}, tr("Date")), h("th", {}, tr("Score")))), h("tbody", {}, summary.points.map(p => h("tr", {}, h("td", {}, fmtDayKey(p.day, "long") || p.day), h("td", {}, fmtPlain(p.value)))))));
+    kids.push(h("div", { class: "g2-chart" }, h("div", { class: "g-ylab" }, tr("Score")), h("div", {}, g2Chart(summary.points, scale, includes ? hist.viewedDay : null, dash, metric), h("div", { class: "g-xlab" }, tr("Date")))));
+    kids.push(h("table", { class: "sr-only" }, h("caption", {}, tr("Graph of your completed games")), h("thead", {}, h("tr", {}, h("th", {}, tr("Date")), h("th", {}, tr("Score")))), h("tbody", {}, summary.points.map(p => h("tr", { "data-slot5": metric === 4 ? thinkCatName(p.day) : "" }, h("td", {}, (fmtDayKey(p.day, "long") || p.day) + (metric === 4 ? " · " + tr(thinkCatName(p.day)) : "")), h("td", {}, fmtPlain(p.value)))))));
     const viewedLong = fmtDayKey(hist.viewedDay, "long");
     kids.push(h("p", { class: "g2-all-kicker" }, includes && isToday ? tr("All time · includes today") : includes ? tr("All time · includes {0}", viewedLong) : tr("All time · saved games")));
     kids.push(h("div", { class: "g2-stats" }, h("div", {}, h("span", {}, tr("Average")), h("b", {}, fmtTenths(summary.allMean))), h("div", {}, h("span", {}, tr("Total")), h("b", {}, fmtGrouped(summary.allSum))), h("div", {}, h("span", {}, tr("Games")), h("b", {}, fmtGrouped(summary.allCount)))));
@@ -3199,7 +3233,7 @@ function fitScreen() {
   }
   body.querySelectorAll("[data-kbfit]").forEach(a => { a.style.maxHeight = a.style.height = ""; delete a.dataset.kbfit; });
   const twDone = body.classList.contains("tw-done");
-  const kids = [...body.children].filter(k => !k.classList.contains("lmap") && !k.classList.contains("tf-svg") && !k.classList.contains("action-bar") && !k.classList.contains("order-wrap") && !k.classList.contains("match-board") && !k.classList.contains("bracket-opts") && !k.classList.contains("review") && !k.classList.contains("pair-cards") && !k.classList.contains("nudge-row") && !k.classList.contains("slider-range") && !k.classList.contains("slider-type-row") && !k.classList.contains("reveal-clues") && !k.matches(".btn.big") && !k.matches("form.answer") && !k.querySelector(".lmap") && !(twDone && k.classList.contains("cat-score")));
+  const kids = [...body.children].filter(k => !k.classList.contains("lmap") && !k.classList.contains("rt-arena") && !k.classList.contains("tf-svg") && !k.classList.contains("action-bar") && !k.classList.contains("order-wrap") && !k.classList.contains("match-board") && !k.classList.contains("bracket-opts") && !k.classList.contains("review") && !k.classList.contains("pair-cards") && !k.classList.contains("nudge-row") && !k.classList.contains("slider-range") && !k.classList.contains("slider-type-row") && !k.classList.contains("reveal-clues") && !k.matches(".btn.big") && !k.matches("form.answer") && !k.querySelector(".lmap") && !(twDone && k.classList.contains("cat-score")));
   kids.forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });
   body.classList.toggle("fit-scroll", innerWidth >= 1000); // wide desktop: scroll the card rather than zoom text to unreadable
   // nov2a: prompt text must stay >= 16px after zoom; if that still overflows, the card scrolls (fit-scroll) instead.

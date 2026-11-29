@@ -1,0 +1,156 @@
+/* Reaction Tap is the fifth category on 2026-11-29 only.
+   2026-11-26 through 2026-11-28 stay Cup Shuffle and Track the Dot.
+   Points: hits/targets × round points, minus 10% of the round per red tap, floored at 0.
+   The category total is rounded. The cap is 1,000 and the day total stays 5,000. */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const RT = require("../reaction-tap.js");
+const EE = require("../eagle-eye.js");
+const root = path.join(__dirname, "..");
+let pass = 0, fail = 0;
+const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
+
+t(RT.DAY === "2026-11-29" && RT.on("2026-11-29") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27"), "only 2026-11-29 runs Reaction Tap");
+t(EE.on("2026-11-26") && EE.on("2026-11-27") && EE.on("2026-11-28") && !EE.on("2026-11-29"), "11/26-11/28 stay on Eagle Eye and 11/29 does not");
+["2026-11-26", "2026-11-27", "2026-11-28"].forEach(d => t(!RT.on(d) && EE.playFor(d) && EE.playFor(d).cap === 1000, d + " Brain Teaser is unchanged"));
+const plan = RT.dayPlan("2026-11-29");
+t(plan && plan.rounds.join(",") === "250,375,375" && plan.cap === 1000 && plan.dayTotal == null, "11/29 is 250 + 375 + 375 and the day total stays 5,000");
+t(RT.dayPlan("2026-11-28") == null && RT.playFor("2026-11-30") == null, "other days have no Reaction Tap plan");
+t(RT.ROUNDS[0].targets === 12 && RT.ROUNDS[0].life === 900 && RT.ROUNDS[0].every === 650 && RT.ROUNDS[0].size === 72 && RT.ROUNDS[0].decoys === 0 && RT.ROUNDS[0].pts === 250, "round 1 is 12 targets, 900 ms, every 650 ms, 72 px, 250");
+t(RT.ROUNDS[1].targets === 14 && RT.ROUNDS[1].life === 750 && RT.ROUNDS[1].every === 550 && RT.ROUNDS[1].size === 52 && RT.ROUNDS[1].decoys === 2 && RT.ROUNDS[1].pts === 375, "round 2 is 14 targets, 750 ms, every 550 ms, 52 px, 2 red, 375");
+t(RT.ROUNDS[2].targets === 16 && RT.ROUNDS[2].life === 600 && RT.ROUNDS[2].every === 450 && RT.ROUNDS[2].size === 40 && RT.ROUNDS[2].decoys === 4 && RT.ROUNDS[2].pts === 375, "round 3 is 16 targets, 600 ms, every 450 ms, 40 px, 4 red, 375");
+t(RT.ROUNDS[2].size >= RT.MIN_TOUCH && RT.MIN_TOUCH === 36 && RT.ROUNDS[2].size < RT.ROUNDS[1].size && RT.ROUNDS[1].size < RT.ROUNDS[0].size, "rounds get smaller and round 3 stays at least 36 px");
+t(RT.scoreRound(12, 12, 0, 250) === 250 && RT.scoreRound(9, 12, 0, 250) === 187.5, "a round is hits over targets times its points");
+t(RT.scoreRound(14, 14, 1, 375) === 337.5 && RT.scoreRound(16, 16, 4, 375) === 225, "each red tap costs 10% of that round");
+t(RT.scoreRound(0, 12, 3, 250) === 0 && RT.scoreRound(1, 12, 20, 250) === 0, "a round floors at 0");
+t(RT.scoreTotal([187.5, 337.5, 225]) === 750, "the total rounds the sum");
+t(RT.scoreTotal([(10 / 12) * 250, 375, (12 / 16) * 375]) === 865, "a fractional sum rounds once at the end");
+t(RT.onEpoch(Math.floor(Date.parse("2026-11-29T00:00:00Z") / 864e5)) === true && RT.onEpoch(Math.floor(Date.parse("2026-11-28T00:00:00Z") / 864e5)) === false, "epoch matches the admin date key");
+
+function inside(layout) {
+  return layout.circles.every(c => c.x - c.r >= -0.01 && c.x + c.r <= layout.width + 0.01 && c.y - c.r >= -0.01 && c.y + c.r <= layout.height + 0.01);
+}
+function maxAlive(layout, kind) {
+  const circles = layout.circles.filter(c => !kind || c.kind === kind);
+  let max = 0;
+  const end = circles.reduce((m, c) => Math.max(m, c.at + c.life), 0);
+  for (let tms = 0; tms <= end; tms += 25) {
+    let n = 0;
+    circles.forEach(c => { if (tms >= c.at && tms < c.at + c.life) n++; });
+    if (n > max) max = n;
+  }
+  return max;
+}
+const seed = "reaction|2026-11-29";
+const wide = 351, tall = 300;
+[0, 1, 2].forEach(i => {
+  const layout = RT.planRound(seed, i, wide, tall);
+  const again = RT.planRound(seed, i, wide, tall);
+  const spec = RT.ROUNDS[i];
+  t(layout.circles.length === spec.targets + spec.decoys, "round " + (i + 1) + " spawns every target and decoy");
+  t(layout.circles.filter(c => c.kind === "good").length === spec.targets && layout.circles.filter(c => c.kind === "bad").length === spec.decoys, "round " + (i + 1) + " keeps reds out of the target count");
+  t(inside(layout), "round " + (i + 1) + " stays inside a 375-wide arena");
+  t(layout.circles.every(c => c.size === spec.size && c.size >= 36), "round " + (i + 1) + " touch size is the round size");
+  t(JSON.stringify(layout.circles) === JSON.stringify(again.circles), "round " + (i + 1) + " layout is stable for the date seed");
+});
+t(maxAlive(RT.planRound(seed, 0, wide, tall), "good") === 2, "round 1 keeps about two targets up at once");
+t(JSON.stringify(RT.planRound(seed, 0, wide, tall).circles) !== JSON.stringify(RT.planRound("reaction|2026-11-30", 0, wide, tall).circles), "a different date gets a different layout");
+t(JSON.stringify(RT.planRound(seed, 0, wide, tall).circles) !== JSON.stringify(RT.planRound(seed, 1, wide, tall).circles), "rounds do not share one layout");
+t(inside(RT.planRound(seed, 2, 320, 220)) && RT.planRound(seed, 2, 320, 220).circles.every(c => c.size >= 36), "round 3 still fits a narrower arena at 36 px or more");
+
+const src = fs.readFileSync(path.join(root, "reaction-tap.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+t(/requestAnimationFrame\(step\)/.test(src) && /pointerdown/.test(src) && /click/.test(src), "the arena shrinks on a frame loop and takes touch and mouse");
+t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
+t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
+t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=tf29a") && admin.includes("reaction-tap.js?v=tf29a"), "the page loads reaction-tap.js at tf29a");
+t(/if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "slot 5 tries Reaction Tap before Eagle Eye");
+t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
+t(/Sunday, Nov 29, 2026\. Reaction Tap/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap");
+
+const i18n = require("../i18n.js");
+RT.HOW.forEach((en, i) => t(i18n.ES[en] === RT.HOW_ES[i], "Spanish instruction " + (i + 1)));
+t(i18n.ES["Reaction Tap"] === "Reflejos", "Spanish tab name");
+t(i18n.ES[RT.INTRO].indexOf("Tres rondas") === 0, "Spanish category instructions");
+t(i18n.ES["Round {0} · {1} of {2} · +{3}"] === "Ronda {0} · {1} de {2} · +{3}", "Spanish round toast");
+t(i18n.ES["Round {0} · {1} of {2} · red {3} · +{4}"] === "Ronda {0} · {1} de {2} · rojos {3} · +{4}", "Spanish red-tap toast");
+t(!/Eagle Eye|Ojo de Águila/.test(RT.HOW.join(" ") + RT.INTRO), "instructions do not say Eagle Eye");
+
+const bank = {};
+vm.runInNewContext(fs.readFileSync(path.join(root, "content.js"), "utf8"), { window: bank });
+const esBank = {};
+vm.runInNewContext(fs.readFileSync(path.join(root, "content.es.js"), "utf8"), { window: esBank });
+const drafts = {};
+vm.runInNewContext(fs.readFileSync(path.join(root, "drafts.js"), "utf8"), { window: drafts });
+t(bank.DAY_OVERRIDES["2026-11-29"].worldRush === 65 && bank.DAY_OVERRIDES["2026-11-29"].history === 66 && bank.DAY_OVERRIDES["2026-11-29"].sports === 64, "11/29 pins world 65, history 66, sports 64");
+t(bank.DAY_OVERRIDES["2026-11-29"].thinkFast == null && bank.DAY_OVERRIDES["2026-11-29"].wordBridge == null, "11/29 does not pin Think Fast or Word Bridge");
+t(!drafts.ADMIN_DRAFTS["2026-11-29"] && !drafts.ADMIN_DRAFTS_ES["2026-11-29"] && drafts.ADMIN_DRAFTS["2026-11-30"] && drafts.ADMIN_DRAFTS_ES["2026-11-30"], "11/29 left the drafts and 11/30 stayed");
+const world = bank.CONTENT.worldRush[65];
+t(world.pins[0].name === "Nova Scotia, Canada" && world.pins[0].lat === 45 && world.pins[0].lon === -63, "Nova Scotia pin");
+t(world.pins[1].name === "Valley of the Kings, Egypt" && world.pins[1].lat === 25.74 && world.pins[1].lon === 32.6, "Valley of the Kings pin");
+t(bank.CONTENT.history[66].theme === "Songs, swipes and superstars" && bank.CONTENT.history[66].events.length === 5, "timeline theme and length");
+t(bank.CONTENT.history[66].events[0][1] === "Rihanna releases \"Umbrella\"" && bank.CONTENT.history[66].events[4][2] === 2025, "timeline wording stays the draft");
+const mvp = bank.CONTENT.sports[64];
+t(mvp.map(q => q.type).join("/") === "mc/text/reveal" && mvp[0].options[2] === "Tom Cruise" && mvp[0].a === 2, "Tom Cruise multiple choice");
+t(mvp[1].answers[0] === "the undertaker" && mvp[1].answers.indexOf("undertaker") === 1, "Undertaker typed answers");
+t(mvp[2].answer === "Jake Paul" && mvp[2].accept.indexOf("Jake Joseph Paul") >= 0, "Jake Paul reveal");
+t(esBank.CONTENT_ES.worldRush[65].pins[0].name === "Nueva Escocia, Canadá" && esBank.CONTENT_ES.worldRush[65].pins[1].name === "Valle de los Reyes, Egipto", "Spanish pin names");
+t(esBank.CONTENT_ES.history[66].theme === "Canciones, apps y superestrellas", "Spanish timeline theme");
+t(esBank.CONTENT_ES.sports[64][0].options[2] === "Tom Cruise" && /Misión imposible/.test(esBank.CONTENT_ES.sports[64][0].q), "Spanish Tom Cruise question");
+
+const document = {
+  documentElement: { lang: "en", classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {} } },
+  body: { classList: { add() {}, remove() {}, contains() { return false; } }, append() {} },
+  querySelector() { return null; },
+  getElementById() { return { style: {} }; },
+  addEventListener() {},
+  createElement() { return { style: {}, classList: { add() {}, remove() {}, contains() { return false; } }, append() {}, setAttribute() {} }; }
+};
+const sandbox = {
+  console, document,
+  location: { search: "?dgtest", protocol: "file:", href: "file:///index.html?dgtest" },
+  localStorage: { getItem: () => null, setItem() {} },
+  navigator: { userAgent: "node" },
+  MutationObserver: class { observe() {} disconnect() {} },
+  addEventListener() {}, requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
+  setTimeout, clearTimeout, setInterval, clearInterval,
+  performance: { now: () => 0 }, Intl, Date, Math, JSON, Map, Set, Object, Array, String, Number, RegExp, Error,
+  parseInt, parseFloat, isNaN, isFinite, NaN, Infinity, undefined,
+  CSS: { supports: () => true }, innerHeight: 667, innerWidth: 375,
+  matchMedia: () => ({ matches: false, addEventListener() {} })
+};
+sandbox.window = sandbox;
+sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+sandbox.BC_NO_BOOT = true;
+for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "eagle-eye.js", "reaction-tap.js", "app.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
+}
+const day = sandbox.BCDaily.getDailySet("2026-11-29");
+t(day.wordGame.id === "bridge" && day.wordGame.name === "Word Bridge", "11/29 Word Nerd stays Word Bridge");
+t(sandbox.CONTENT.worldRush.indexOf(day.worldRush) === 65, "11/29 world index");
+t(sandbox.CONTENT.history.indexOf(day.history) === 66, "11/29 history index");
+t(sandbox.CONTENT.sports.indexOf(day.sports) === 64, "11/29 sports index");
+t(sandbox.DGScore.slot5Name("2026-11-22") === "Think Fast", "a stored Think Fast day stays Think Fast");
+t(sandbox.DGScore.slot5Name("2026-11-26") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-11-28") === "Brain Teaser", "stored Brain Teaser days stay Brain Teaser");
+t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 is Reaction Tap");
+t(sandbox.DGScore.slot5Name("2026-11-30") === "Think Fast", "11/30 goes back to Think Fast");
+t(sandbox.DGTest.cap("2026-11-29", 4) === 1000 && sandbox.DGTest.cap("2026-11-29", 0) === 1000, "11/29 category caps stay 1,000");
+t(/return 5000/.test(app), "the day total function still returns 5,000");
+
+const lbSrc = fs.readFileSync(path.join(root, "leaderboard.js"), "utf8");
+const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
+lbSandbox.window = lbSandbox;
+lbSandbox.BCDaily = { todayKey: () => "2026-11-29" };
+vm.createContext(lbSandbox);
+vm.runInContext(lbSrc, lbSandbox, { filename: "leaderboard.js" });
+const lb = lbSandbox.DailyBoard;
+t(lb.fifthName("2026-11-29") === "Reaction Tap", "11/29 board tab is Reaction Tap");
+t(lb.fifthName("2026-11-28") === "Brain Teaser" && lb.fifthName("2026-11-22") === "Think Fast", "board tabs keep the earlier slot-5 names");
+
+console.log(pass + " passed, " + fail + " failed");
+process.exit(fail ? 1 : 0);

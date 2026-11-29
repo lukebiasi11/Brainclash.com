@@ -70,6 +70,7 @@ load("anagrams.js");
 load("assets/icons.js");
 load("answers.js");
 load("eagle-eye.js");
+load("reaction-tap.js");
 sandbox.BC_NO_BOOT = true;
 load("app.js");
 load("feedback.js");

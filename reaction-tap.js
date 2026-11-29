@@ -1,0 +1,326 @@
+/* Reaction Tap, played as the fifth category on 2026-11-29 only.
+   Three rounds. Circles spawn and shrink away. Tap the blue ones. Red decoys cost points.
+   Round 1: 12 targets, 900 ms life, every 650 ms, 72 px, 250 pts.
+   Round 2: 14 targets, 750 ms life, every 550 ms, 52 px, 2 red, 375 pts.
+   Round 3: 16 targets, 600 ms life, every 450 ms, 40 px, 4 red, 375 pts.
+   A round is hits/targets × round points, minus 10% of that round's points per red tap, floored at 0.
+   The category total is the rounded sum, max 1,000. The day total stays 5,000.
+   2026-11-26 through 2026-11-28 stay on Cup Shuffle and Track the Dot. */
+(function (root) {
+  "use strict";
+  const DAY = "2026-11-29";
+  const ROUNDS = [
+    { targets: 12, life: 900, every: 650, size: 72, decoys: 0, pts: 250 },
+    { targets: 14, life: 750, every: 550, size: 52, decoys: 2, pts: 375 },
+    { targets: 16, life: 600, every: 450, size: 40, decoys: 4, pts: 375 }
+  ];
+  const MIN_TOUCH = 36;
+  const HOW = [
+    "Tap each blue circle before it shrinks away.",
+    "Leave the red circles alone. They cost points."
+  ];
+  const HOW_ES = [
+    "Toca cada círculo azul antes de que se encoja.",
+    "No toques los círculos rojos. Restan puntos."
+  ];
+  const INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points. Up to 1,000 points.";
+
+  function on(key) { return key === DAY; }
+  function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
+  function dayPlan(key) {
+    if (!on(key)) return null;
+    const rounds = ROUNDS.map(r => r.pts);
+    return { rounds: rounds, cap: rounds.reduce((a, b) => a + b, 0), dayTotal: null, hard: true };
+  }
+  function playFor(key) {
+    const plan = dayPlan(key);
+    if (!plan) return null;
+    return { key: key, rounds: ROUNDS.map(r => Object.assign({}, r)), cap: plan.cap, dayTotal: null };
+  }
+  function scoreRound(hits, targets, reds, pts) {
+    const t = targets > 0 ? targets : 1;
+    const h = Math.max(0, Math.min(t, Number(hits) || 0));
+    const penalty = 0.1 * pts * Math.max(0, Number(reds) || 0);
+    return Math.max(0, (h / t) * pts - penalty);
+  }
+  function scoreTotal(parts) {
+    let n = 0;
+    for (let i = 0; i < parts.length; i++) n += Number(parts[i]) || 0;
+    return Math.round(n);
+  }
+
+  function xmur3(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    return function () { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; };
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function rngFor(seed, name) { return mulberry32(xmur3(String(seed) + "|" + name)()); }
+
+  function planRound(seed, index, width, height) {
+    const spec = ROUNDS[index];
+    if (!spec) return null;
+    const w = Math.max(spec.size, Number(width) || 340);
+    const h = Math.max(spec.size, Number(height) || 280);
+    const rad = spec.size / 2;
+    const rng = rngFor(seed, "round" + index);
+    const spawns = [];
+    for (let i = 0; i < spec.targets; i++) spawns.push({ kind: "good", at: i * spec.every });
+    for (let i = 0; i < spec.decoys; i++) {
+      const slot = Math.floor(rng() * Math.max(1, spec.targets - 1));
+      const at = slot * spec.every + Math.round(spec.every * (0.35 + rng() * 0.3));
+      spawns.push({ kind: "bad", at: at });
+    }
+    spawns.sort((a, b) => a.at - b.at || (a.kind === "bad" ? 1 : -1));
+    const placed = [];
+    spawns.forEach(s => {
+      let best = null;
+      let bestClash = Infinity;
+      for (let attempt = 0; attempt < 48; attempt++) {
+        const x = rad + rng() * (w - spec.size);
+        const y = rad + rng() * (h - spec.size);
+        let clash = 0;
+        for (let p = 0; p < placed.length; p++) {
+          const other = placed[p];
+          const overlaps = s.at < other.at + spec.life && other.at < s.at + spec.life;
+          if (!overlaps) continue;
+          const dist = Math.hypot(other.x - x, other.y - y);
+          const need = rad + other.r + 8;
+          if (dist < need) clash += need - dist;
+        }
+        if (clash < bestClash) { bestClash = clash; best = { x: x, y: y }; }
+        if (clash === 0) break;
+      }
+      placed.push({
+        kind: s.kind, at: s.at, life: spec.life, size: spec.size, r: rad,
+        x: best.x, y: best.y
+      });
+    });
+    return { index: index, spec: spec, width: w, height: h, circles: placed };
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function reducedMotion() {
+    try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch (e) { return false; }
+  }
+  function node(tag, cls) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  }
+  function connected(el) { return !!(el && el.isConnected !== false); }
+  function showToast(text) {
+    if (typeof document === "undefined") return;
+    const el = node("div", "toast rt-toast" + (reducedMotion() ? " rt-still" : ""));
+    el.setAttribute("role", "status");
+    el.textContent = text;
+    document.body.append(el);
+    setTimeout(() => { if (el.isConnected) el.classList.add("out"); }, 1000);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 1400);
+  }
+  function bindTap(el, fn) {
+    const pending = [];
+    const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+    const onPointer = ev => { pending.push(now()); fn(ev); };
+    const onClick = ev => {
+      const t = now();
+      const i = pending.findIndex(at => t - at < 350);
+      if (i >= 0) { pending.splice(i, 1); if (ev && ev.preventDefault) ev.preventDefault(); return; }
+      fn(ev);
+    };
+    el.addEventListener("pointerdown", onPointer);
+    el.addEventListener("click", onClick);
+    return () => { el.removeEventListener("pointerdown", onPointer); el.removeEventListener("click", onClick); };
+  }
+
+  async function howto(env) {
+    const body = env.screen(env.tr("Reaction Tap"), env.tr("Up to {0} points", "1,000"));
+    const p = node("p", "prompt");
+    p.textContent = HOW.map(line => env.tr(line)).join(" ");
+    body.append(p);
+    if (env.scheduleFit) env.scheduleFit();
+    await new Promise(res => env.nextBtn(env.actionBar(body), env.tr("Start"), res));
+    return body;
+  }
+
+  async function countdown(box) {
+    const count = node("div", "rt-count");
+    count.setAttribute("aria-live", "polite");
+    box.append(count);
+    for (const n of ["3", "2", "1"]) {
+      if (!connected(box)) return;
+      count.textContent = n;
+      await sleep(600);
+    }
+    count.remove();
+  }
+
+  function openPlay(env) {
+    const body = env.screen(env.tr("Reaction Tap"), env.tr("Round {0} of 3 · {1} pts", "1", String(ROUNDS[0].pts)));
+    const arena = node("div", "rt-arena");
+    arena.setAttribute("role", "application");
+    arena.setAttribute("aria-label", env.tr("Reaction Tap"));
+    const status = node("div", "rt-status");
+    status.textContent = env.tr("Tap the blue circles.");
+    body.append(arena, status);
+    if (env.scheduleFit) env.scheduleFit();
+    return { body: body, arena: arena, status: status };
+  }
+
+  function setRoundHead(env, index) {
+    const sub = document.querySelector(".game-head .muted");
+    const spec = ROUNDS[index];
+    if (sub) sub.textContent = env.tr("Round {0} of 3 · {1} pts", String(index + 1), String(spec.pts));
+  }
+
+  async function playRound(env, ui, index, seed) {
+    const spec = ROUNDS[index];
+    setRoundHead(env, index);
+    const arena = ui.arena;
+    if (!connected(arena)) return { hits: 0, reds: 0, raw: 0 };
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const width = arena.clientWidth || arena.getBoundingClientRect().width || 340;
+    const height = arena.clientHeight || arena.getBoundingClientRect().height || 280;
+    const plan = planRound(seed, index, width, height);
+    const scaleX = width / plan.width;
+    const scaleY = height / plan.height;
+    arena.setAttribute("data-rt-round", String(index + 1));
+    arena.setAttribute("data-rt-targets", String(spec.targets));
+    arena.setAttribute("data-rt-decoys", String(spec.decoys));
+    let hits = 0;
+    let reds = 0;
+    const live = [];
+    const started = typeof performance !== "undefined" ? performance.now() : Date.now();
+    let spawned = 0;
+    let frame = 0;
+    const finishAt = plan.circles.reduce((m, c) => Math.max(m, c.at + c.life), 0) + 40;
+
+    function report() {
+      if (!env.onRound) return;
+      const soFar = env._rtParts ? env._rtParts.slice() : [];
+      soFar[index] = scoreRound(hits, spec.targets, reds, spec.pts);
+      let sum = 0;
+      for (let i = 0; i < soFar.length; i++) sum += Number(soFar[i]) || 0;
+      env.onRound(sum);
+    }
+    function place(dot, scale) {
+      const d = Math.max(0, dot.size * scale);
+      const x = dot.x * scaleX;
+      const y = dot.y * scaleY;
+      dot.el.style.width = d + "px";
+      dot.el.style.height = d + "px";
+      dot.el.style.left = (x - d / 2) + "px";
+      dot.el.style.top = (y - d / 2) + "px";
+    }
+    function take(dot, kind) {
+      if (!dot || dot.done) return;
+      dot.done = true;
+      dot.el.dataset.hit = "1";
+      dot.el.disabled = true;
+      if (kind === "bad") { reds++; dot.el.classList.add("rt-no"); ui.status.textContent = env.tr("Red circle. That costs points."); }
+      else { hits++; dot.el.classList.add("rt-yes"); }
+      report();
+      setTimeout(() => { if (dot.el.parentNode) dot.el.remove(); }, 120);
+    }
+
+    await new Promise(res => {
+      const step = now => {
+        if (!connected(arena)) { cancelAnimationFrame(frame); res(); return; }
+        const t = now - started;
+        while (spawned < plan.circles.length && plan.circles[spawned].at <= t) {
+          const c = plan.circles[spawned++];
+          const el = node("button", "rt-dot");
+          el.type = "button";
+          el.dataset.kind = c.kind;
+          el.dataset.rt = "live";
+          el.setAttribute("aria-label", c.kind === "bad" ? env.tr("Red circle. Don't tap.") : env.tr("Blue circle. Tap."));
+          const dot = { el: el, x: c.x, y: c.y, size: c.size, at: c.at, life: c.life, kind: c.kind, done: false };
+          place(dot, 1);
+          const off = bindTap(el, ev => {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            take(dot, c.kind);
+          });
+          el.addEventListener("keydown", ev => {
+            if (ev.key !== "Enter" && ev.key !== " ") return;
+            ev.preventDefault();
+            take(dot, c.kind);
+          });
+          dot.off = off;
+          arena.append(el);
+          live.push(dot);
+        }
+        for (let i = 0; i < live.length; i++) {
+          const dot = live[i];
+          if (dot.done) continue;
+          const age = t - dot.at;
+          const scale = age >= dot.life ? 0 : 1 - age / dot.life;
+          if (scale <= 0.02) { dot.done = true; if (dot.off) dot.off(); dot.el.remove(); }
+          else place(dot, scale);
+        }
+        if (t >= finishAt && spawned >= plan.circles.length) { cancelAnimationFrame(frame); res(); return; }
+        frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    });
+    live.forEach(dot => { if (dot.off) dot.off(); });
+    arena.querySelectorAll(".rt-dot").forEach(el => el.remove());
+    const raw = scoreRound(hits, spec.targets, reds, spec.pts);
+    return { hits: hits, reds: reds, raw: raw, targets: spec.targets };
+  }
+
+  function toastLine(env, index, result) {
+    const shown = Math.round(result.raw);
+    if (result.reds > 0) return env.tr("Round {0} · {1} of {2} · red {3} · +{4}", String(index + 1), String(result.hits), String(result.targets), String(result.reds), String(shown));
+    return env.tr("Round {0} · {1} of {2} · +{3}", String(index + 1), String(result.hits), String(result.targets), String(shown));
+  }
+
+  async function run(env) {
+    const seed = String((env && env.seed) || ("reaction|" + ((env && env.day) || DAY)));
+    env._rtParts = [];
+    await howto(env);
+    if (typeof document !== "undefined" && !document.querySelector(".game-body")) return 0;
+    const ui = openPlay(env);
+    const parts = [];
+    const log = [];
+    for (let i = 0; i < ROUNDS.length; i++) {
+      if (!connected(ui.body)) return scoreTotal(parts);
+      setRoundHead(env, i);
+      await countdown(ui.arena);
+      if (!connected(ui.body)) return scoreTotal(parts);
+      ui.status.textContent = env.tr("Tap the blue circles.");
+      const result = await playRound(env, ui, i, seed);
+      parts[i] = result.raw;
+      env._rtParts = parts.slice();
+      log.push(result.hits + "/" + result.targets + "/" + result.reds);
+      if (env.onRound) env.onRound(parts.reduce((a, b) => a + (Number(b) || 0), 0));
+      const line = toastLine(env, i, result);
+      ui.status.textContent = line;
+      showToast(line);
+      if (i < ROUNDS.length - 1) await sleep(1100);
+    }
+    const total = scoreTotal(parts);
+    ui.arena.remove();
+    ui.status.textContent = env.tr("Reaction Tap · +{0}", String(total));
+    if (env.onDone && connected(ui.body)) env.onDone(total, log.join("|"), ui.body);
+    return total;
+  }
+
+  const api = {
+    DAY: DAY, ROUNDS: ROUNDS, MIN_TOUCH: MIN_TOUCH,
+    HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
+    on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
+    scoreRound: scoreRound, scoreTotal: scoreTotal,
+    rngFor: rngFor, planRound: planRound, run: run
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.ReactionTap = api;
+})(typeof window !== "undefined" ? window : globalThis);

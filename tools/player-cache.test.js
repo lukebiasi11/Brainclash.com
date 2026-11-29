@@ -1,6 +1,6 @@
 // Returning client: old app.js?v=g2local1 and content*.js?v=nov3k stay cached.
-// New HTML must request answers at v=nov17a, app.js at v=nov27a, i18n at v=nov26f, style.css at v=tf26n, feedback.js at v=tf26g, eagle-eye.js at v=tf28a, leaderboard.js at v=nov26f, drafts.js at v=nov28a, English content at v=nov28b, Spanish content at v=nov28a, and icons at v=nov22w.
-// nov28b is on content.js. nov28a is on content.es.js and drafts.js. app.js stays nov27a. i18n.js is nov26f. eagle-eye.js is tf28a. leaderboard.js is nov26f. style.css is tf26n. feedback.js is tf26g. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
+// New HTML must request answers at v=nov17a, app.js at v=nov29a, i18n at v=nov29a, style.css at v=tf29a, feedback.js at v=tf29a, eagle-eye.js at v=tf28a, reaction-tap.js at v=tf29a, leaderboard.js at v=nov29a, drafts.js at v=nov29a, English content at v=nov29a, Spanish content at v=nov29a, and icons at v=nov22w.
+// nov29a is on content.js, content.es.js, drafts.js, app.js, i18n.js, and leaderboard.js. eagle-eye.js stays tf28a. reaction-tap.js and style.css and feedback.js are tf29a. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
 // Spanish content is a static index.html script, not a dynamic loader. Admin has no Spanish file.
 const http = require("http");
 const fs = require("fs");
@@ -8,9 +8,9 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "nov27a";
-const CONTENT_V = "nov28b";
-const ES_CONTENT_V = "nov28a";
+const APP_V = "nov29a";
+const CONTENT_V = "nov29a";
+const ES_CONTENT_V = "nov29a";
 const ANSWERS_V = "nov17a";
 const V = CONTENT_V;
 let bad = 0;
@@ -35,15 +35,15 @@ const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 });
 if (adminSrc.some(s => s.includes("content.es.js"))) fail("admin loads Spanish content"); else pass("admin has no Spanish content loader");
 if (/content\.es\.js|import\(/.test(appSrc)) fail("app.js loads Spanish content dynamically"); else pass("Spanish content is only the index.html script");
-[["style", "style.css?v=tf26n"], ["i18n", "i18n.js?v=nov26f"], ["eagle", "eagle-eye.js?v=tf28a"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t12"], ["field-config", "field-config.js?v=sb2119c"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=nov26f"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
+[["style", "style.css?v=tf29a"], ["i18n", "i18n.js?v=nov29a"], ["eagle", "eagle-eye.js?v=tf28a"], ["tap", "reaction-tap.js?v=tf29a"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t12"], ["field-config", "field-config.js?v=sb2119c"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=nov29a"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
   if (!has(indexSrc, s)) fail("kept " + n, s); else pass("kept " + n);
 });
 [["index icons", indexSrc, "assets/icons.js?v=nov22w"], ["admin icons", adminSrc, "assets/icons.js?v=nov22w"]].forEach(([n, list, s]) => {
   if (!has(list, s) || has(list, "assets/icons.js?v=nov3k")) fail(n, s); else pass(n);
 });
 // feedback.js is tf26g. eagle-eye.js is tf28a. demo-types stays fmt25e. app.js is nov27a. leaderboard.js is nov26f. i18n.js is nov26f.
-if (!has(indexSrc, "feedback.js?v=tf26g") || has(indexSrc, "feedback.js?v=tf26f") || has(indexSrc, "feedback.js?v=nov18e") || has(indexSrc, "feedback.js?v=fmt25e") || has(indexSrc, "feedback.js?v=tf26c") || has(indexSrc, "app.js?v=nov26i") || has(indexSrc, "app.js?v=nov26h") || has(indexSrc, "app.js?v=nov26g") || has(indexSrc, "app.js?v=nov26f") || has(indexSrc, "app.js?v=nov26e") || has(indexSrc, "app.js?v=nov26d") || has(indexSrc, "app.js?v=tf26d") || has(indexSrc, "app.js?v=tf26c") || has(indexSrc, "i18n.js?v=nov26e") || has(indexSrc, "i18n.js?v=nov26d") || has(indexSrc, "i18n.js?v=nov26c") || has(indexSrc, "i18n.js?v=nov26b") || has(indexSrc, "eagle-eye.js?v=tf27c") || has(indexSrc, "eagle-eye.js?v=tf27b") || has(indexSrc, "eagle-eye.js?v=tf27a") || has(indexSrc, "eagle-eye.js?v=tf26i") || has(indexSrc, "leaderboard.js?v=nov26e") || has(indexSrc, "leaderboard.js?v=nov26d") || has(indexSrc, "style.css?v=tf26m") || has(indexSrc, "style.css?v=tf26l") || has(indexSrc, "style.css?v=tf26k") || has(indexSrc, "style.css?v=tf26j")) fail("index feedback key"); else pass("index feedback key");
-if (!has(adminSrc, "feedback.js?v=tf26g") || has(adminSrc, "feedback.js?v=tf26f") || !has(adminSrc, "eagle-eye.js?v=tf28a") || has(adminSrc, "eagle-eye.js?v=tf27c") || has(adminSrc, "eagle-eye.js?v=tf27b") || has(adminSrc, "eagle-eye.js?v=tf27a") || has(adminSrc, "eagle-eye.js?v=tf26i") || !has(adminSrc, "name-filter.js?v=lb13") || !has(adminSrc, "map.js?v=nov3k") || has(adminSrc, "feedback.js?v=nov18e") || has(adminSrc, "app.js?v=fmt25e") || has(adminSrc, "app.js?v=nov26i") || has(adminSrc, "app.js?v=nov26h") || has(adminSrc, "app.js?v=nov26g") || has(adminSrc, "app.js?v=nov26f") || has(adminSrc, "app.js?v=nov26e") || has(adminSrc, "app.js?v=nov26d") || has(adminSrc, "i18n.js?v=nov26e") || has(adminSrc, "style.css?v=tf26m") || has(indexSrc, "leaderboard.js?v=nm25b")) fail("admin kept unrelated keys"); else pass("admin kept unrelated keys");
+if (!has(indexSrc, "feedback.js?v=tf29a") || has(indexSrc, "feedback.js?v=tf26g") || has(indexSrc, "feedback.js?v=tf26f") || has(indexSrc, "feedback.js?v=nov18e") || has(indexSrc, "feedback.js?v=fmt25e") || has(indexSrc, "feedback.js?v=tf26c") || has(indexSrc, "app.js?v=nov26i") || has(indexSrc, "app.js?v=nov26h") || has(indexSrc, "app.js?v=nov26g") || has(indexSrc, "app.js?v=nov26f") || has(indexSrc, "app.js?v=nov26e") || has(indexSrc, "app.js?v=nov26d") || has(indexSrc, "app.js?v=tf26d") || has(indexSrc, "app.js?v=tf26c") || has(indexSrc, "i18n.js?v=nov26e") || has(indexSrc, "i18n.js?v=nov26d") || has(indexSrc, "i18n.js?v=nov26c") || has(indexSrc, "i18n.js?v=nov26b") || has(indexSrc, "eagle-eye.js?v=tf27c") || has(indexSrc, "eagle-eye.js?v=tf27b") || has(indexSrc, "eagle-eye.js?v=tf27a") || has(indexSrc, "eagle-eye.js?v=tf26i") || has(indexSrc, "leaderboard.js?v=nov26e") || has(indexSrc, "leaderboard.js?v=nov26d") || has(indexSrc, "style.css?v=tf26m") || has(indexSrc, "style.css?v=tf26l") || has(indexSrc, "style.css?v=tf26k") || has(indexSrc, "style.css?v=tf26j")) fail("index feedback key"); else pass("index feedback key");
+if (!has(adminSrc, "feedback.js?v=tf29a") || has(adminSrc, "feedback.js?v=tf26g") || has(adminSrc, "feedback.js?v=tf26f") || !has(adminSrc, "eagle-eye.js?v=tf28a") || !has(adminSrc, "reaction-tap.js?v=tf29a") || has(adminSrc, "eagle-eye.js?v=tf27c") || has(adminSrc, "eagle-eye.js?v=tf27b") || has(adminSrc, "eagle-eye.js?v=tf27a") || has(adminSrc, "eagle-eye.js?v=tf26i") || !has(adminSrc, "name-filter.js?v=lb13") || !has(adminSrc, "map.js?v=nov3k") || has(adminSrc, "feedback.js?v=nov18e") || has(adminSrc, "app.js?v=fmt25e") || has(adminSrc, "app.js?v=nov26i") || has(adminSrc, "app.js?v=nov26h") || has(adminSrc, "app.js?v=nov26g") || has(adminSrc, "app.js?v=nov26f") || has(adminSrc, "app.js?v=nov26e") || has(adminSrc, "app.js?v=nov26d") || has(adminSrc, "i18n.js?v=nov26e") || has(adminSrc, "style.css?v=tf26m") || has(indexSrc, "leaderboard.js?v=nm25b")) fail("admin kept unrelated keys"); else pass("admin kept unrelated keys");
 if (indexSrc.some(s => s.indexOf("vendor/supabase.js") === 0 || s.indexOf("vendor/supabase.js?") === 0)) fail("index loads supabase up front"); else pass("index does not load supabase up front");
 
 const OLD = {};
