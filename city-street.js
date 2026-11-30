@@ -398,6 +398,16 @@
         const detail = state.found.length + "/8|combo:" + state.combo + "|bonus:" + bonus + "|wrong:" + state.wrongs + "|hint:" + state.hints + "|miss:" + missed;
         if (env.scheduleFit) env.scheduleFit();
         if (env.onDone && connected(body)) env.onDone(total, detail, body);
+        const goOn = () => { if (typeof env.onContinue === "function") env.onContinue(body); };
+        if (env.nextBtn && env.actionBar) {
+          env.nextBtn(env.actionBar(body), env.tr("Continue"), goOn);
+        } else {
+          const go = node("button", "btn primary big cs-continue");
+          go.type = "button";
+          go.textContent = env.tr("Continue");
+          go.addEventListener("click", () => { go.disabled = true; goOn(); });
+          summary.append(go);
+        }
         resolve(total);
       }
       function onTap(x, y) {

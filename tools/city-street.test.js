@@ -55,7 +55,7 @@ t(/SLOT-5 SCHEDULE/.test(src) && /const DAYS = \["2026-11-30"\];/.test(src), "th
 t(/pointerdown/.test(src) && /click/.test(src), "scenes take touch and mouse");
 t(/cs-play/.test(src) && /cs-play/.test(css) && /!k\.classList\.contains\("cs-play"\)/.test(app), "the play area is excluded from fit-screen zoom");
 t(/STACK_AT = 500/.test(src) && /\.cs-scenes\{display:flex;flex-direction:column/.test(css) && /\.cs-scenes\.cs-row\{flex-direction:row/.test(css), "scenes stack on a 390px phone and sit side by side from 500px");
-t(index.includes("city-street.js?v=cs30a") && admin.includes("city-street.js?v=cs30a"), "the page loads city-street.js at cs30a");
+t(index.includes("city-street.js?v=cs30b") && admin.includes("city-street.js?v=cs30b"), "the page loads city-street.js at cs30b");
 t(/if \(window\.CityStreet && CityStreet\.on\(session\.key\)\) return thinkFastCityStreet\(\);\n  if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/PREVIEW_KEY && !isNaN\(dayOfKey\(PREVIEW_KEY\)\)/.test(app) && /session = newSession\(true\); session\.key = PREVIEW_KEY/.test(app) && /if \(session && !session\.practice\) store\.set/.test(app), "?preview=YYYY-MM-DD starts a practice run and save() skips it");
@@ -112,6 +112,13 @@ t(sandbox.DGTest.cap("2026-11-30", 4) === 1000 && sandbox.DGTest.cap("2026-11-30
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000, "11/29 Reaction Tap cap is unchanged");
 t(/return 5000/.test(app), "the day total function still returns 5,000");
 t(typeof sandbox.CityStreet.run === "function" && sandbox.CityStreet.on("2026-11-30"), "CityStreet is on the window for 11/30");
+
+t(/\.cs-hud\{[^}]*color:var\(--txt\)/.test(css) && /\.cs-hud\{[^}]*var\(--bg\)/.test(css) && !/\.cs-hud\{[^}]*#07031a/.test(css), "the HUD uses theme text and background colors");
+t(/env\.tr\("Continue"\)/.test(src) && /onContinue/.test(src), "the end reveal has a Continue control");
+t(/function catDone\(body, score, detail, opts\) \{\n  commitCat\(score, detail\);\n  if \(opts && opts.deferComplete\) return;/.test(app), "catDone can hold the day-complete popup");
+t(/onDone: \(total, detail, body\) => catDone\(body, total, detail, \{ deferComplete: true \}\)/.test(app) && /onContinue: body => \{ if \(body && body.isConnected && session && session.scores.length >= 5\) resultsPopup\(\); \}/.test(app), "City Street waits for Continue before the day-complete popup");
+t((app.match(/onDone: \(total, detail, body\) => catDone\(body, total, detail\)/g) || []).length >= 2, "Reaction Tap and Eagle Eye still finish through the normal catDone popup");
+t(i18n.ES["Continue"] === "Continuar", "Spanish Continue label");
 
 const lbSrc = fs.readFileSync(path.join(root, "leaderboard.js"), "utf8");
 const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, CityStreet: { on: key => key === "2026-11-30" }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
