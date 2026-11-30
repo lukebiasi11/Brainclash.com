@@ -25,7 +25,10 @@
   const VW = 320;
   const VH = 240;
   const STACK_AT = 500;
-  const HIT_PAD = 10;
+  const HIT_PAD = 18; // viewBox units: a near tap still counts as a find
+  const TAP_MAX_PX = 10;
+  const TAP_MAX_MS = 300;
+  const TAP_DEBOUNCE_MS = 400;
 
   const DIFFS = [
     { id: "num", label: "Building number 128 vs 126", x: 50, y: 124, r: 22 },
@@ -122,18 +125,60 @@
   }
   function connected(el) { return !!(el && el.isConnected !== false); }
   function nowMs() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+  function isCleanTap(down, up) {
+    if (!down || !up) return false;
+    const dt = (Number(up.t) || 0) - (Number(down.t) || 0);
+    const dist = Math.hypot((Number(up.x) || 0) - (Number(down.x) || 0), (Number(up.y) || 0) - (Number(down.y) || 0));
+    return dt >= 0 && dt <= TAP_MAX_MS && dist <= TAP_MAX_PX;
+  }
+  function tapDebounced(now, last) {
+    return last != null && last !== 0 && (now - last) < TAP_DEBOUNCE_MS;
+  }
+  function isIgnoredTarget(el) {
+    if (!el) return false;
+    if (typeof el.closest === "function") return !!el.closest(".cs-hud, .cs-label, .cs-hint, .cs-summary, .cs-flash, .cs-combo");
+    const cls = " " + (el.className || "") + " ";
+    return / cs-(hud|label|hint|summary|flash|combo) /.test(cls);
+  }
   function bindTap(el, fn) {
-    const pending = [];
-    const onPointer = ev => { pending.push(nowMs()); fn(ev); };
-    const onClick = ev => {
-      const t = nowMs();
-      const i = pending.findIndex(at => t - at < 350);
-      if (i >= 0) { pending.splice(i, 1); if (ev && ev.preventDefault) ev.preventDefault(); return; }
+    const downs = new Map();
+    let pinched = false;
+    let lastPointer = 0; // any pointer activity; the synthetic click after it is never a second tap
+    const onDown = ev => {
+      lastPointer = nowMs();
+      if (isIgnoredTarget(ev.target)) return;
+      downs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, t: nowMs() });
+      if (downs.size > 1) pinched = true;
+    };
+    const onUp = ev => {
+      lastPointer = nowMs();
+      const down = downs.get(ev.pointerId);
+      downs.delete(ev.pointerId);
+      const wasPinch = pinched;
+      if (!downs.size) pinched = false;
+      if (!down || wasPinch) return;
+      if (isIgnoredTarget(ev.target)) return;
+      const up = { x: ev.clientX, y: ev.clientY, t: nowMs() };
+      if (!isCleanTap(down, up)) return; // ignore scrolls, drags, and slow holds
+      if (ev.preventDefault) ev.preventDefault();
       fn(ev);
     };
-    el.addEventListener("pointerdown", onPointer);
+    const onCancel = ev => { downs.delete(ev.pointerId); if (!downs.size) pinched = false; };
+    const onClick = ev => {
+      if (lastPointer && nowMs() - lastPointer < 1000) { if (ev.preventDefault) ev.preventDefault(); return; }
+      if (isIgnoredTarget(ev.target)) return;
+      fn(ev);
+    };
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onCancel);
     el.addEventListener("click", onClick);
-    return () => { el.removeEventListener("pointerdown", onPointer); el.removeEventListener("click", onClick); };
+    return () => {
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onCancel);
+      el.removeEventListener("click", onClick);
+    };
   }
 
   function streetMarkup(variant) {
@@ -400,13 +445,16 @@
         if (env.onDone && connected(body)) env.onDone(total, detail, body);
         resolve(total);
       }
+      let lastTapAt = 0;
       function onTap(x, y) {
         if (state.ended) return;
+        const tAbs = nowMs();
+        if (tapDebounced(tAbs, lastTapAt)) return;
         const res = hitTest(state.found, x, y);
-        if (res.kind === "repeat") return;
+        if (res.kind === "repeat") return; // already-found spots never cost a miss
+        lastTapAt = tAbs;
         if (res.kind === "hit") {
           state.found = state.found.concat(res.diff.id);
-          const tAbs = nowMs();
           let label = "+" + FIND_PTS;
           if (lastFind && tAbs - lastFind < COMBO_MS) {
             streak += 1;
@@ -451,6 +499,7 @@
       frameB.append(labB, svgB);
       scenes.append(frameA, frameB);
       playBox.append(hud, scenes);
+      playBox._csState = state;
       body.append(playBox);
 
       hintBtn.addEventListener("click", () => {
@@ -507,10 +556,12 @@
     TIME_BONUS: TIME_BONUS, WRONG_COST: WRONG_COST, HINT_COST: HINT_COST,
     HINTS: HINTS, WRONG_MS: WRONG_MS, COMBO_MS: COMBO_MS, CAP: CAP,
     VW: VW, VH: VH, STACK_AT: STACK_AT, HIT_PAD: HIT_PAD,
+    TAP_MAX_PX: TAP_MAX_PX, TAP_MAX_MS: TAP_MAX_MS, TAP_DEBOUNCE_MS: TAP_DEBOUNCE_MS,
     DIFFS: DIFFS, DIFF_ES: DIFF_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
     clampScore: clampScore, comboExtra: comboExtra, timeBonus: timeBonus,
-    scoreOf: scoreOf, hitTest: hitTest, hands: hands, run: run
+    scoreOf: scoreOf, hitTest: hitTest, isCleanTap: isCleanTap, tapDebounced: tapDebounced,
+    isIgnoredTarget: isIgnoredTarget, hands: hands, run: run
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CityStreet = api;
