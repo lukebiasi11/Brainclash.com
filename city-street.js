@@ -29,6 +29,8 @@
   const TAP_MAX_PX = 10;
   const TAP_MAX_MS = 300;
   const TAP_DEBOUNCE_MS = 400;
+  const DBL_MAX_MS = 350;
+  const DBL_MAX_PX = 24;
 
   const DIFFS = [
     { id: "num", label: "Building number 128 vs 126", x: 50, y: 124, r: 22 },
@@ -52,17 +54,17 @@
   };
 
   const HOW = [
-    "Compare the original street with the one below it (or beside it on a wider screen).",
-    "Tap each difference. A miss costs 40 points and 4 seconds.",
-    "A hint pulses one spot and costs 80 points."
+    "Both pictures fit on the screen, one above the other (or side by side on a wider screen).",
+    "Double-tap a difference to mark it. Single taps and swipes don't count.",
+    "A missed double-tap costs 40 points and 4 seconds. A hint pulses one spot and costs 80 points."
   ];
   const HOW_ES = [
-    "Compara la calle original con la de abajo (o al lado, en una pantalla más ancha).",
-    "Toca cada diferencia. Un toque fallido resta 40 puntos y 4 segundos.",
-    "Una pista señala un lugar y cuesta 80 puntos."
+    "Las dos imágenes caben en la pantalla, una encima de la otra (o al lado, en una pantalla más ancha).",
+    "Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan.",
+    "Un toque doble fallido resta 40 puntos y 4 segundos. Una pista señala un lugar y cuesta 80 puntos."
   ];
-  const INTRO = "Eight subtle differences on a busy street, 45 seconds. Look for small text, a slightly different time, a missing pigeon, a window, a reflection. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A miss costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
-  const INTRO_ES = "Ocho diferencias sutiles en una calle concurrida, 45 segundos. Fíjate en textos pequeños, una hora un poco distinta, una paloma que falta, una ventana y un reflejo. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
+  const INTRO = "Eight subtle differences on a busy street, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for small text, a slightly different time, a missing pigeon, a window, a reflection. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
+  const INTRO_ES = "Ocho diferencias sutiles en una calle concurrida, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en textos pequeños, una hora un poco distinta, una paloma que falta, una ventana y un reflejo. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
 
   function on(key) { return DAYS.indexOf(key) >= 0; }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
@@ -131,24 +133,56 @@
     const dist = Math.hypot((Number(up.x) || 0) - (Number(down.x) || 0), (Number(up.y) || 0) - (Number(down.y) || 0));
     return dt >= 0 && dt <= TAP_MAX_MS && dist <= TAP_MAX_PX;
   }
+  function isDoubleTap(first, second) {
+    if (!first || !second) return false;
+    const dt = (Number(second.t) || 0) - (Number(first.t) || 0);
+    const dist = Math.hypot((Number(second.x) || 0) - (Number(first.x) || 0), (Number(second.y) || 0) - (Number(first.y) || 0));
+    return dt >= 0 && dt <= DBL_MAX_MS && dist <= DBL_MAX_PX;
+  }
+  // stacked: each scene uses min(width, (availH)/2) against the 320x240 viewBox.
+  // side by side: each scene uses min((availW-gap)/2, availH).
+  function fitScene(availW, availH, stacked) {
+    const gap = 10;
+    const maxW = stacked ? Math.max(0, Number(availW) || 0) : Math.max(0, ((Number(availW) || 0) - gap) / 2);
+    const maxH = stacked ? Math.max(0, (Number(availH) || 0) / 2) : Math.max(0, Number(availH) || 0);
+    const scale = Math.min(maxW / VW, maxH / VH);
+    if (!isFinite(scale) || scale <= 0) return { width: 1, height: 1, stacked: !!stacked, scale: 0 };
+    return {
+      width: Math.max(1, Math.floor(VW * scale)),
+      height: Math.max(1, Math.floor(VH * scale)),
+      stacked: !!stacked,
+      scale: scale
+    };
+  }
   function tapDebounced(now, last) {
     return last != null && last !== 0 && (now - last) < TAP_DEBOUNCE_MS;
   }
   function isIgnoredTarget(el) {
     if (!el) return false;
-    if (typeof el.closest === "function") return !!el.closest(".cs-hud, .cs-label, .cs-hint, .cs-summary, .cs-flash, .cs-combo");
+    if (typeof el.closest === "function") return !!el.closest(".cs-hud, .cs-label, .cs-hint, .cs-summary, .cs-flash, .cs-combo, .cs-tip");
     const cls = " " + (el.className || "") + " ";
-    return / cs-(hud|label|hint|summary|flash|combo) /.test(cls);
+    return / cs-(hud|label|hint|summary|flash|combo|tip) /.test(cls);
   }
   function bindTap(el, fn) {
     const downs = new Map();
     let pinched = false;
     let lastPointer = 0; // any pointer activity; the synthetic click after it is never a second tap
+    let pending = null; // first clean tap; a mark fires only on a double tap / double click
     const onDown = ev => {
       lastPointer = nowMs();
       if (isIgnoredTarget(ev.target)) return;
       downs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, t: nowMs() });
       if (downs.size > 1) pinched = true;
+    };
+    const fireIfDouble = (ev, tap) => {
+      if (pending && isDoubleTap(pending, tap)) {
+        pending = null;
+        if (ev.preventDefault) ev.preventDefault();
+        fn(ev);
+        return true;
+      }
+      pending = tap;
+      return false;
     };
     const onUp = ev => {
       lastPointer = nowMs();
@@ -156,28 +190,40 @@
       downs.delete(ev.pointerId);
       const wasPinch = pinched;
       if (!downs.size) pinched = false;
-      if (!down || wasPinch) return;
+      if (wasPinch) { pending = null; return; } // pinches never count
+      if (!down) return;
       if (isIgnoredTarget(ev.target)) return;
       const up = { x: ev.clientX, y: ev.clientY, t: nowMs() };
       if (!isCleanTap(down, up)) return; // ignore scrolls, drags, and slow holds
       if (ev.preventDefault) ev.preventDefault();
-      fn(ev);
+      fireIfDouble(ev, up);
     };
     const onCancel = ev => { downs.delete(ev.pointerId); if (!downs.size) pinched = false; };
     const onClick = ev => {
       if (lastPointer && nowMs() - lastPointer < 1000) { if (ev.preventDefault) ev.preventDefault(); return; }
       if (isIgnoredTarget(ev.target)) return;
+      lastPointer = nowMs();
+      fireIfDouble(ev, { x: ev.clientX, y: ev.clientY, t: nowMs() });
+    };
+    const onDblClick = ev => {
+      if (isIgnoredTarget(ev.target)) return;
+      if (lastPointer && nowMs() - lastPointer < 1000) { if (ev.preventDefault) ev.preventDefault(); return; }
+      lastPointer = nowMs();
+      pending = null;
+      if (ev.preventDefault) ev.preventDefault();
       fn(ev);
     };
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onCancel);
     el.addEventListener("click", onClick);
+    el.addEventListener("dblclick", onDblClick);
     return () => {
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onCancel);
       el.removeEventListener("click", onClick);
+      el.removeEventListener("dblclick", onDblClick);
     };
   }
 
@@ -360,7 +406,9 @@
       const comboEl = node("span", "cs-combo");
       const hintBtn = node("button", "cs-hint");
       hintBtn.type = "button";
-      hud.append(foundEl, dots, timeEl, flashEl, comboEl, scoreEl, hintBtn);
+      const tip = node("div", "cs-tip");
+      tip.textContent = env.tr("Double-tap a difference to mark it. Single taps and swipes don't count.");
+      hud.append(foundEl, dots, timeEl, flashEl, comboEl, scoreEl, hintBtn, tip);
       const scenes = node("div", "cs-scenes");
       const state = {
         found: [], wrongs: 0, hints: 0, hintId: null, marks: [], floaters: [],
@@ -406,6 +454,7 @@
         if (state.ended) return;
         state.ended = true;
         cancelAnimationFrame(raf);
+        lockScroll(false);
         state.left = Math.max(0, TIME_MS - (nowMs() - started) - penalty);
         state.missed = DIFFS.filter(d => state.found.indexOf(d.id) < 0).map(d => d.id);
         hintBtn.disabled = true;
@@ -513,14 +562,39 @@
         report();
       });
 
+      function lockScroll(on) {
+        const root = typeof document !== "undefined" ? document.documentElement : null;
+        const bod = typeof document !== "undefined" ? document.body : null;
+        const op = on ? "add" : "remove";
+        if (root && root.classList) root.classList[op]("cs-lock");
+        if (bod && bod.classList) bod.classList[op]("cs-lock");
+        playBox.classList[op]("cs-lock");
+      }
+      function onTouchMove(ev) {
+        if (state.ended) return;
+        if (ev && ev.cancelable && ev.preventDefault) ev.preventDefault();
+      }
       function layout() {
         const w = playBox.clientWidth || body.clientWidth || 390;
-        scenes.classList.toggle("cs-row", w >= STACK_AT);
+        const stacked = w < STACK_AT;
+        scenes.classList.toggle("cs-row", !stacked);
+        const hudH = hud.offsetHeight || 0;
+        const labelH = Math.max(labA.offsetHeight || 0, labB.offsetHeight || 0, 14);
+        const gap = 8;
+        const availH = Math.max(0, (playBox.clientHeight || 0) - hudH - (stacked ? 2 * labelH + gap : labelH) - 2);
+        const fit = fitScene(w, availH, stacked);
+        [svgA, svgB].forEach(svg => {
+          svg.style.width = fit.width + "px";
+          svg.style.height = fit.height + "px";
+        });
       }
+      lockScroll(true);
+      playBox.addEventListener("touchmove", onTouchMove, { passive: false });
       layout();
       if (typeof ResizeObserver !== "undefined") {
         const ro = new ResizeObserver(layout);
         ro.observe(playBox);
+        if (body && body !== playBox) ro.observe(body);
       } else if (typeof window !== "undefined") {
         window.addEventListener("resize", layout);
       }
@@ -557,10 +631,12 @@
     HINTS: HINTS, WRONG_MS: WRONG_MS, COMBO_MS: COMBO_MS, CAP: CAP,
     VW: VW, VH: VH, STACK_AT: STACK_AT, HIT_PAD: HIT_PAD,
     TAP_MAX_PX: TAP_MAX_PX, TAP_MAX_MS: TAP_MAX_MS, TAP_DEBOUNCE_MS: TAP_DEBOUNCE_MS,
+    DBL_MAX_MS: DBL_MAX_MS, DBL_MAX_PX: DBL_MAX_PX,
     DIFFS: DIFFS, DIFF_ES: DIFF_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
     clampScore: clampScore, comboExtra: comboExtra, timeBonus: timeBonus,
-    scoreOf: scoreOf, hitTest: hitTest, isCleanTap: isCleanTap, tapDebounced: tapDebounced,
+    scoreOf: scoreOf, hitTest: hitTest, isCleanTap: isCleanTap, isDoubleTap: isDoubleTap,
+    fitScene: fitScene, tapDebounced: tapDebounced,
     isIgnoredTarget: isIgnoredTarget, hands: hands, run: run
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
