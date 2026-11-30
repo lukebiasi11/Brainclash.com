@@ -35,7 +35,7 @@
     url: "https://xhgrcbsshhpvmfwzjtmp.supabase.co",
     publishableKey: "sb_publishable_GStrE3VKk-Luv6pip_FCzA_qgxszxaS",
     OPERATOR_CONTACT: "thedailydosetrivia@gmail.com",
-    NOTICE_LAST_UPDATED: "2026-11-22",
+    NOTICE_LAST_UPDATED: "2026-11-30",
     createClient: createClient
   };
 })(typeof window !== "undefined" ? window : globalThis);
