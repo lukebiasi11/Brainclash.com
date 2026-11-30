@@ -1,6 +1,6 @@
 // Returning client: old app.js?v=g2local1 and content*.js?v=nov3k stay cached.
-// New HTML must request answers at v=nov17a, app.js at v=dec1a, i18n at v=dec1a, style.css at v=dec1b, feedback.js at v=cs30a, eagle-eye.js at v=dec1a, reaction-tap.js at v=tf29c, leaderboard.js at v=dec1a, drafts.js at v=nov30a, English content at v=nov30a, Spanish content at v=nov30a, and icons at v=nov22w.
-// dec1b is on style.css. dec1a is on app.js, i18n.js, leaderboard.js, and eagle-eye.js. cs30a stays on feedback.js. nov30a is on content.js, content.es.js, and drafts.js. eagle-eye.js is dec1a. reaction-tap.js is tf29c. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
+// New HTML must request answers at v=nov17a, app.js at v=cs1a, i18n at v=cs1a, style.css at v=cs1a, feedback.js at v=cs30a, eagle-eye.js at v=dec1a, reaction-tap.js at v=tf29c, leaderboard.js at v=dec1a, drafts.js at v=nov30a, English content at v=nov30a, Spanish content at v=nov30a, and icons at v=nov22w.
+// cs1a is on style.css, app.js, and i18n.js. dec1a is on leaderboard.js and eagle-eye.js. cs30a stays on feedback.js. nov30a is on content.js, content.es.js, and drafts.js. eagle-eye.js is dec1a. reaction-tap.js is tf29c. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
 // Spanish content is a static index.html script, not a dynamic loader. Admin has no Spanish file.
 const http = require("http");
 const fs = require("fs");
@@ -8,7 +8,7 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "dec1a";
+const APP_V = "cs1a";
 const CONTENT_V = "nov30a";
 const ES_CONTENT_V = "nov30a";
 const ANSWERS_V = "nov17a";
@@ -35,7 +35,7 @@ const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 });
 if (adminSrc.some(s => s.includes("content.es.js"))) fail("admin loads Spanish content"); else pass("admin has no Spanish content loader");
 if (/content\.es\.js|import\(/.test(appSrc)) fail("app.js loads Spanish content dynamically"); else pass("Spanish content is only the index.html script");
-[["style", "style.css?v=dec1b"], ["i18n", "i18n.js?v=dec1a"], ["eagle", "eagle-eye.js?v=dec1a"], ["tap", "reaction-tap.js?v=tf29c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t12"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=dec1a"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
+[["style", "style.css?v=cs1a"], ["i18n", "i18n.js?v=cs1a"], ["eagle", "eagle-eye.js?v=dec1a"], ["tap", "reaction-tap.js?v=tf29c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t12"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=dec1a"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
   if (!has(indexSrc, s)) fail("kept " + n, s); else pass("kept " + n);
 });
 [["index icons", indexSrc, "assets/icons.js?v=nov22w"], ["admin icons", adminSrc, "assets/icons.js?v=nov22w"]].forEach(([n, list, s]) => {

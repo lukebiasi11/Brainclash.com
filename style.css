@@ -297,7 +297,7 @@ body.in-game .game-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:c
 body.in-game .game-body>*{flex:none}
 body.in-game .game-body>.lmap{flex:1 1 0;min-height:120px;height:auto!important}
 body.in-game .game-body>.rt-arena{flex:1 1 auto;min-height:220px;height:auto!important}
-body.in-game .game-body>.cs-play{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:manipulation}
+body.in-game .game-body>.cs-play{flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;overscroll-behavior:none}
 body.in-game .action-bar{position:relative;flex:none;margin:auto -12px 0;padding:6px 12px max(12px,env(safe-area-inset-bottom));background:none}
 body.in-game .game-body>.btn.big{margin-top:auto;margin-bottom:max(12px,env(safe-area-inset-bottom))}
 body.in-game .game-body>.btn.big~.btn.big{margin-top:6px}
@@ -1397,9 +1397,11 @@ body.in-game .fb.ans-pop{margin:8px 0;padding:12px 14px;font-size:18px}
   .fb.ans-pop,.opt.right,.opt.wrong,.txt.right,.txt.wrong{animation:none!important}
 }
 
-/* City Street, slot-5 Spot the Difference. Scenes stack on phones, sit side by side from 500px. */
-.cs-play{margin-top:4px}
-.cs-hud{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0 8px;background:linear-gradient(#07031af2 70%,#07031a00);font-weight:800;font-size:14px}
+/* City Street, slot-5 Spot the Difference. Scenes stack on phones, sit side by side from 500px.
+   Images are sized in JS so both stay fully on screen; the HUD is not sticky so it cannot cover labels. */
+.cs-play{margin-top:4px;display:flex;flex-direction:column;min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+html.cs-lock,body.cs-lock{overflow:hidden;overscroll-behavior:none}
+.cs-hud{position:relative;z-index:1;flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 0 6px;background:transparent;font-weight:800;font-size:13px}
 .cs-dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .cs-dot{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,246,232,.55);background:transparent}
 .cs-dot.on{background:#1F9D55;border-color:#1F9D55}
@@ -1407,13 +1409,14 @@ body.in-game .fb.ans-pop{margin:8px 0;padding:12px 14px;font-size:18px}
 .cs-time.low{color:#E23B4A}
 .cs-flash{color:#E23B4A;min-width:2.4em}
 .cs-combo{color:#1F9D55;min-width:0}
-.cs-hint{margin-left:auto;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:800 13px var(--body),system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.cs-hint{margin-left:auto;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:800 12px var(--body),system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .cs-hint:disabled{opacity:.45;cursor:default}
-.cs-scenes{display:flex;flex-direction:column;gap:10px}
-.cs-scenes.cs-row{flex-direction:row;align-items:flex-start}
-.cs-frame{flex:1 1 220px;min-width:0}
-.cs-label{font-size:12px;font-weight:800;color:var(--mut);margin:0 0 4px}
-.cs-frame svg{display:block;width:100%;height:auto;border-radius:14px;background:#6A6A70;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.cs-tip{flex:1 0 100%;font-size:11px;font-weight:700;color:var(--mut);line-height:1.25;margin:0}
+.cs-scenes{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;overflow:hidden}
+.cs-scenes.cs-row{flex-direction:row;align-items:flex-start;justify-content:center;gap:10px}
+.cs-frame{flex:none;min-width:0}
+.cs-label{position:relative;z-index:0;font-size:11px;font-weight:800;color:var(--mut);margin:0 0 2px;line-height:1.2}
+.cs-frame svg{display:block;max-width:100%;border-radius:14px;background:#6A6A70;touch-action:none;-ms-touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .cs-summary{margin:10px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px}
 .cs-summary-title{font-weight:800;margin:0 0 6px}
 .cs-stat{display:flex;justify-content:space-between;gap:12px;color:var(--mut);padding:1px 0}
