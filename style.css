@@ -1418,3 +1418,34 @@ body.in-game .fb.ans-pop{margin:8px 0;padding:12px 14px;font-size:18px}
 .cs-summary-title{font-weight:800;margin:0 0 6px}
 .cs-stat{display:flex;justify-content:space-between;gap:12px;color:var(--mut);padding:1px 0}
 .cs-missed-h{font-weight:800;margin:8px 0 2px}
+
+/* Memory Match, slot-5 4x4 card flip (2026-12-01). The grid is sized in JS to fit under the HUD, so phones never scroll. */
+body.in-game .game-body>.mm-play{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.mm-play{display:flex;flex-direction:column;margin-top:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.mm-hud{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 0 4px;flex:none}
+.mm-chip{padding:5px 10px;border-radius:99px;background:var(--cream,#FFF6E8);color:var(--navy,#1F2C7A);border:2px solid var(--navy,#1F2C7A);font:800 14px var(--body),system-ui,sans-serif;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.mm-pairs{background:var(--bolt,#F2C230)}
+.mm-time{min-width:3.4em;text-align:center;background:var(--navy,#1F2C7A);color:#FFF6E8}
+.mm-time.low{background:#B3122E;border-color:#7d1419;animation:mm-pulse .8s ease-in-out infinite alternate}
+.mm-msg{flex:none;min-height:22px;text-align:center;font:800 15px var(--body),system-ui,sans-serif;color:#FFF6E8;text-shadow:0 1px 0 rgba(18,11,46,.45)}
+.mm-msg.good{color:#D7F5E1}.mm-msg.bad{color:#FFE14D}
+.mm-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:flex-start;justify-content:center}
+.mm-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(5px,1.8vw,10px);width:320px;height:320px;max-width:100%;transition:width .3s,height .3s}
+.mm-card{position:relative;padding:0;margin:0;border:0;background:none;cursor:pointer;perspective:600px;font:inherit;min-width:0;min-height:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mm-card[aria-disabled="true"]{cursor:default}
+.mm-card:focus-visible{outline:3px solid var(--bolt,#F2C230);outline-offset:2px;border-radius:12px}
+.mm-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .26s ease}
+.mm-card.up .mm-inner{transform:rotateY(180deg)}
+.mm-back,.mm-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 0 rgba(18,11,46,.55)}
+.mm-back{background:repeating-linear-gradient(45deg,#1F2C7A 0 8px,#26358f 8px 16px);border:2px solid #120B2E;color:var(--bolt,#F2C230);font-size:.8em}
+.mm-face{transform:rotateY(180deg);background:#FFF6E8;border:3px solid var(--mm-c,#1F2C7A)}
+.mm-emoji{font-size:1.45em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.mm-card.matched .mm-face{background:#D7F5E1;border-color:#0E7A3E;box-shadow:0 0 0 2px #0E7A3E,0 3px 0 rgba(18,11,46,.55)}
+.mm-card.matched .mm-inner{animation:mm-pop .32s ease}
+.mm-card.missed-end .mm-face{opacity:.6;border-style:dashed}
+.mm-summary{flex:none;margin:8px auto 0;width:min(100%,360px);padding:8px 12px;border:2px solid var(--navy,#1F2C7A);border-radius:14px;background:#FFF6E8;color:var(--navy,#1F2C7A);font-size:14px}
+.mm-stat{display:flex;justify-content:space-between;gap:12px;padding:1px 0}
+.mm-play.mm-ended .mm-wrap{flex:none}
+@keyframes mm-pop{0%{transform:rotateY(180deg) scale(1)}50%{transform:rotateY(180deg) scale(1.08)}100%{transform:rotateY(180deg) scale(1)}}
+@keyframes mm-pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.mm-inner{transition:none}.mm-card.matched .mm-inner,.mm-time.low{animation:none}.mm-grid{transition:none}}
