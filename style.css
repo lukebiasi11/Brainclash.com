@@ -1246,9 +1246,9 @@ body.in-game .game-body>[data-kbfit]>*{height:100%;max-height:100%;width:auto}
 .reveal-clue b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 /* Clue questions: timer + Next clue stay on screen; clues/prompt scroll; answer form stays visible. */
 .game-head .timer-row{display:flex;align-items:center;gap:8px;margin-top:6px}
-.game-head .timer-row .timer{flex:1 1 auto;margin-top:0;min-width:0}
-.game-head .clue-btn{flex:0 0 auto;white-space:nowrap;margin:0;min-height:44px;padding:8px 12px;font-size:14px;font-weight:800}
-@media (max-height:700px){.game-head .clue-btn{min-height:44px;font-size:13px;padding:8px 10px}}
+.game-head .timer-row .timer{flex:1 1 auto;margin-top:0;min-width:96px}
+.game-head .clue-btn{flex:0 0 auto;white-space:nowrap;margin:0;min-height:52px;min-width:120px;padding:10px 14px;font-size:17px;font-weight:900;border-color:var(--cyan);box-shadow:0 0 14px #00f0ff55}
+@media (max-height:700px){.game-head .clue-btn{min-height:52px;min-width:120px;font-size:17px;padding:10px 14px}}
 body.in-game .game-body.reveal-play{overflow:hidden;min-height:0}
 body.in-game .game-body.reveal-play .reveal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 body.in-game .game-body.reveal-play > form.answer{flex:none;margin-top:6px;margin-bottom:max(8px,env(safe-area-inset-bottom))}

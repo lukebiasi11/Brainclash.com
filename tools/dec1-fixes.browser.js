@@ -114,6 +114,8 @@ const visExpr = `(() => {
         let info = await ev(cdp, visExpr);
         const clueOk = info.clue && info.clue.visible && info.timer && info.timer.visible && info.input && info.input.visible && info.lock && info.lock.visible && info.overflowX <= 1;
         if (!clueOk) fail(lang + " clue+timer " + tag, info); else pass(lang + " clue+timer " + tag);
+        const bigOk = info.clue && info.clue.h >= 52 && info.clue.w >= 120 && info.timer && info.timer.w >= 90 && info.clue.bottom <= info.timer.bottom + 20;
+        if (!bigOk) fail(lang + " clue button size " + tag, info.clue); else pass(lang + " clue button size " + tag);
         if (tag === "375") await shot("clue-timer-" + lang + "-" + tag + ".png");
 
         // Simulate a short viewport like a keyboard covering the lower third.
