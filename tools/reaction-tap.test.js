@@ -106,7 +106,7 @@ const drafts = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, "drafts.js"), "utf8"), { window: drafts });
 t(bank.DAY_OVERRIDES["2026-11-29"].worldRush === 65 && bank.DAY_OVERRIDES["2026-11-29"].history === 66 && bank.DAY_OVERRIDES["2026-11-29"].sports === 64, "11/29 pins world 65, history 66, sports 64");
 t(bank.DAY_OVERRIDES["2026-11-29"].thinkFast == null && bank.DAY_OVERRIDES["2026-11-29"].wordBridge == null, "11/29 does not pin Think Fast or Word Bridge");
-t(!drafts.ADMIN_DRAFTS["2026-11-29"] && !drafts.ADMIN_DRAFTS_ES["2026-11-29"] && drafts.ADMIN_DRAFTS["2026-11-30"] && drafts.ADMIN_DRAFTS_ES["2026-11-30"], "11/29 left the drafts and 11/30 stayed");
+t(!drafts.ADMIN_DRAFTS["2026-11-29"] && !drafts.ADMIN_DRAFTS_ES["2026-11-29"] && !drafts.ADMIN_DRAFTS["2026-11-30"] && !drafts.ADMIN_DRAFTS_ES["2026-11-30"], "11/29 and 11/30 left the drafts");
 const world = bank.CONTENT.worldRush[65];
 t(world.pins[0].name === "Nova Scotia, Canada" && world.pins[0].lat === 45 && world.pins[0].lon === -63, "Nova Scotia pin");
 t(world.pins[1].name === "Valley of the Kings, Egypt" && world.pins[1].lat === 25.74 && world.pins[1].lon === 32.6, "Valley of the Kings pin");
