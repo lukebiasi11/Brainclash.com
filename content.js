@@ -1295,8 +1295,25 @@ window.CONTENT = {
           "lon": -6.2
         }
       ]
-    }
+    },
 
+
+
+    // 2026-12-01 approved: 2 pins only (Yosemite National Park, Santorini).
+    {
+      "pins": [
+        {
+          "name": "Yosemite National Park, California, USA",
+          "lat": 37.743,
+          "lon": -119.576
+        },
+        {
+          "name": "Santorini, Greece",
+          "lat": 36.42,
+          "lon": 25.432
+        }
+      ]
+    }
 
   ],
   // ---------- 2. HISTORY TIMELINE ----------
@@ -2493,8 +2510,43 @@ window.CONTENT = {
         ]
       ],
       "explain": "Pokémon Red and Blue were released in the US on Sept 28, 1998; WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018."
-    }
+    },
 
+
+
+    // 2026-12-01 approved: one 5-event timeline.
+    {
+      "type": "timeline",
+      "theme": "From a rock opera to a streaming smash",
+      "events": [
+        [
+          "🎤",
+          "Queen's \"Bohemian Rhapsody\" is released",
+          1975
+        ],
+        [
+          "📺",
+          "Seinfeld premieres",
+          1989
+        ],
+        [
+          "🕶️",
+          "The Matrix hits theaters",
+          1999
+        ],
+        [
+          "🧪",
+          "Breaking Bad premieres",
+          2008
+        ],
+        [
+          "🚲",
+          "Stranger Things premieres on Netflix",
+          2016
+        ]
+      ],
+      "explain": "Queen released \"Bohemian Rhapsody\" as a single on Oct 31, 1975 (Official Charts; Billboard). Seinfeld's pilot aired on NBC on July 5, 1989 (Paley Center; Library of Congress). The Matrix opened in the US on March 31, 1999 (AFI Catalog; HISTORY.com). Breaking Bad premiered on AMC on Jan 20, 2008 (AMC). Stranger Things premiered on Netflix on July 15, 2016 (Netflix Tudum; Entertainment Weekly)."
+    }
 
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -4295,8 +4347,85 @@ window.CONTENT = {
         ],
         "explain": "Marshawn Lynch, nicknamed \"Beast Mode,\" is an American professional football running back known for his powerful running style and for snacking on Skittles during games."
       }
-    ]
+    ],
 
+
+
+    // 2026-12-01 approved: celebrity / sports MVP (Shohei Ohtani, Adele, Denzel Washington).
+    [
+      {
+        "type": "mc",
+        "q": "Which baseball star won American League MVP in 2023 and National League MVP in 2024, and is famous as a two-way pitcher and hitter?",
+        "options": [
+          "Shohei Ohtani",
+          "Mike Trout",
+          "Aaron Judge",
+          "Mookie Betts"
+        ],
+        "a": 0,
+        "explain": "Shohei Ohtani won the AL MVP in 2023 with the Angels and the NL MVP in 2024 with the Dodgers, both unanimously (BBWAA; MLB.com). He is famous as a two-way pitcher and hitter."
+      },
+      {
+        "type": "text",
+        "q": "Which British singer released the 2011 smash album \"21,\" with the hits \"Rolling in the Deep\" and \"Someone Like You\"?",
+        "answers": [
+          "adele",
+          "adele adkins"
+        ],
+        "aliases": [
+          "adele laurie blue adkins",
+          "adele addkins",
+          "adel"
+        ],
+        "exactOnly": [
+          "adele"
+        ],
+        "wrong": [
+          "dua lipa",
+          "beyonce",
+          "beyoncé",
+          "lady gaga",
+          "rihanna",
+          "taylor swift",
+          "amy winehouse",
+          "sade",
+          "21"
+        ],
+        "explain": "Adele's album \"21\" was released on Jan 24, 2011 and includes \"Rolling in the Deep\" and \"Someone Like You\" (Official Charts; XL Recordings)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this actor.",
+        "clues": [
+          "He is an American actor who has won two Academy Awards, including Best Actor for playing a crooked LAPD detective.",
+          "He starred in Malcolm X, Remember the Titans, and The Equalizer.",
+          "His first name is Denzel."
+        ],
+        "answer": "Denzel Washington",
+        "accept": [
+          "Denzel Washington",
+          "Denzel",
+          "Denzell Washington",
+          "Denzel Wasington",
+          "Denzil Washington",
+          "Denzel Washinton"
+        ],
+        "wrong": [
+          "will smith",
+          "morgan freeman",
+          "samuel l jackson",
+          "samuel l. jackson",
+          "denzel ward",
+          "washington",
+          "george washington",
+          "training day",
+          "the equalizer",
+          "malcolm x",
+          "idris elba"
+        ],
+        "explain": "Denzel Washington won the Academy Award for Best Actor for Training Day (2002 Oscars) and also starred in Malcolm X, Remember the Titans, and The Equalizer (Academy of Motion Picture Arts and Sciences)."
+      }
+    ]
 
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
@@ -4869,7 +4998,53 @@ window.CONTENT = {
         "odd": 3,
         "why": "A butterfly is an adult insect; the others are larvae"
       }
+    ],
+
+    // 2026-12-01 approved: Imposter.
+    [
+      {
+        "words": ["Cheetah", "Hyena", "Leopard", "Jaguar"],
+        "odd": 1,
+        "why": "A hyena isn't a big cat; the others are all in the cat family"
+      },
+      {
+        "words": ["Latte", "Espresso", "Cappuccino", "Smoothie"],
+        "odd": 3,
+        "why": "A smoothie isn't a coffee drink"
+      },
+      {
+        "words": ["Atom", "Neutron", "Proton", "Electron"],
+        "odd": 0,
+        "why": "An atom isn't a subatomic particle; it is made of the other three"
+      },
+      {
+        "words": ["Fedora", "Beret", "Scarf", "Beanie"],
+        "odd": 2,
+        "why": "A scarf isn't a hat"
+      },
+      {
+        "words": ["Brie", "Sourdough", "Cheddar", "Gouda"],
+        "odd": 1,
+        "why": "Sourdough is a bread; the others are cheeses"
+      },
+      {
+        "words": ["Square", "Rectangle", "Triangle", "Cube"],
+        "odd": 3,
+        "why": "A cube is three-dimensional; the others are flat shapes"
+      },
+      {
+        "words": ["Boeing", "Chevrolet", "Ford", "Toyota"],
+        "odd": 0,
+        "why": "Boeing makes airplanes, not cars"
+      },
+      {
+        "words": ["Poached", "Fried", "Toasted", "Scrambled"],
+        "odd": 2,
+        "prompt": "Which is not a way to cook eggs?",
+        "why": "Toasted isn't a way to cook eggs; the others are"
+      }
     ]
+
   ],
   // ---------- 5. THINK FAST ----------
   thinkFast: [
@@ -5770,7 +5945,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS).
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -5796,5 +5971,7 @@ window.DAY_OVERRIDES["2026-11-28"] = {"worldRush":64,"history":65,"sports":63};
 window.DAY_OVERRIDES["2026-11-29"] = {"worldRush":65,"history":66,"sports":64};
 // 2026-11-30 approved: World, Time Warp, MVP, and Clusters. Slot 5 is City Street (city-street.js DAYS).
 window.DAY_OVERRIDES["2026-11-30"] = {"worldRush":66,"history":67,"sports":65,"connections":14};
+// 2026-12-01 approved: World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately; not pinned here).
+window.DAY_OVERRIDES["2026-12-01"] = {"worldRush":67,"history":68,"sports":66,"oddOneOut":13};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

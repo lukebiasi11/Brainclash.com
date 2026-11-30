@@ -1,6 +1,6 @@
 // Returning client: old app.js?v=g2local1 and content*.js?v=nov3k stay cached.
-// New HTML must request answers at v=nov17a, app.js at v=cs1a, i18n at v=cs1a, style.css at v=cs1a, feedback.js at v=cs30a, eagle-eye.js at v=dec1a, reaction-tap.js at v=tf29c, leaderboard.js at v=dec1a, drafts.js at v=nov30a, English content at v=nov30a, Spanish content at v=nov30a, and icons at v=nov22w.
-// cs1a is on style.css, app.js, and i18n.js. dec1a is on leaderboard.js and eagle-eye.js. cs30a stays on feedback.js. nov30a is on content.js, content.es.js, and drafts.js. eagle-eye.js is dec1a. reaction-tap.js is tf29c. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
+// New HTML must request answers at v=nov17a, app.js at v=cs1a, i18n at v=cs1a, style.css at v=cs1a, feedback.js at v=cs30a, eagle-eye.js at v=dec1a, reaction-tap.js at v=tf29c, leaderboard.js at v=dec1a, drafts.js at v=nov30a, English content at v=dec1d, Spanish content at v=dec1d, and icons at v=nov22w.
+// cs1a is on style.css, app.js, and i18n.js. dec1a is on leaderboard.js and eagle-eye.js. cs30a stays on feedback.js. dec1d is on content.js and content.es.js. nov30a stays on drafts.js. eagle-eye.js is dec1a. reaction-tap.js is tf29c. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
 // Spanish content is a static index.html script, not a dynamic loader. Admin has no Spanish file.
 const http = require("http");
 const fs = require("fs");
@@ -9,8 +9,8 @@ const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP_V = "cs1a";
-const CONTENT_V = "nov30a";
-const ES_CONTENT_V = "nov30a";
+const CONTENT_V = "dec1d";
+const ES_CONTENT_V = "dec1d";
 const ANSWERS_V = "nov17a";
 const V = CONTENT_V;
 let bad = 0;
