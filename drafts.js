@@ -3,7 +3,7 @@
 // Each date is keyed individually so item swaps or approvals can be updated cleanly.
 //
 // Slot-5 plan (do not merge or schedule these until Luke OKs each day):
-//   Dec 1 — Think Fast (puzzles in this draft). No extra code.
+//   Dec 1 — Memory Match (pending). Built separately; not in this draft.
 //   Dec 2 — Brain Teaser cups/dots, harder than 11/28. Add "2026-12-02" to
 //            eagle-eye.js DAY_SCORE (e.g. 3 cups, ~20 moves, ~220 ms; faster dots).
 //   Dec 3 — Reaction Tap. Add "2026-12-03" to reaction-tap.js DAY / DAY_TIMING.
@@ -138,8 +138,8 @@ window.ADMIN_DRAFTS = {
     ],
     "oddOneOut": [
       {
-        "words": ["Cheetah", "Leopard", "Jaguar", "Hyena"],
-        "odd": 3,
+        "words": ["Cheetah", "Hyena", "Leopard", "Jaguar"],
+        "odd": 1,
         "why": "A hyena isn't a big cat; the others are all in the cat family"
       },
       {
@@ -148,18 +148,18 @@ window.ADMIN_DRAFTS = {
         "why": "A smoothie isn't a coffee drink"
       },
       {
-        "words": ["Neutron", "Proton", "Electron", "Atom"],
-        "odd": 3,
+        "words": ["Atom", "Neutron", "Proton", "Electron"],
+        "odd": 0,
         "why": "An atom isn't a subatomic particle; it is made of the other three"
       },
       {
-        "words": ["Fedora", "Beret", "Beanie", "Scarf"],
-        "odd": 3,
+        "words": ["Fedora", "Beret", "Scarf", "Beanie"],
+        "odd": 2,
         "why": "A scarf isn't a hat"
       },
       {
-        "words": ["Brie", "Cheddar", "Gouda", "Sourdough"],
-        "odd": 3,
+        "words": ["Brie", "Sourdough", "Cheddar", "Gouda"],
+        "odd": 1,
         "why": "Sourdough is a bread; the others are cheeses"
       },
       {
@@ -168,35 +168,15 @@ window.ADMIN_DRAFTS = {
         "why": "A cube is three-dimensional; the others are flat shapes"
       },
       {
-        "words": ["Chevrolet", "Ford", "Toyota", "Boeing"],
-        "odd": 3,
+        "words": ["Boeing", "Chevrolet", "Ford", "Toyota"],
+        "odd": 0,
         "why": "Boeing makes airplanes, not cars"
       },
       {
-        "words": ["Poached", "Fried", "Scrambled", "Toasted"],
-        "odd": 3,
+        "words": ["Poached", "Fried", "Toasted", "Scrambled"],
+        "odd": 2,
         "prompt": "Which is not a way to cook eggs?",
         "why": "Toasted isn't a way to cook eggs; the others are"
-      }
-    ],
-    "thinkFast": [
-      {
-        "cat": "thinking",
-        "kind": "logic",
-        "q": "Five cards lie in a row, face down, numbered 1 to 5 from left to right. The ace is next to the king. The queen is in an odd-numbered position. The jack is immediately right of the queen. The king is not at either end. The 10 is somewhere left of the ace. In which position is the ace?",
-        "answers": ["5", "position 5", "the fifth", "fifth", "card 5", "spot 5"],
-        "aliases": ["fifth position", "the 5th", "5th", "number 5", "place 5", "ace is 5"],
-        "wrong": ["1", "2", "3", "4"],
-        "explain": "The queen-jack pair can only sit in positions 1-2, and the king can't sit at an end, so the only order that fits is Queen, Jack, 10, King, Ace. The ace is in position 5."
-      },
-      {
-        "cat": "fun",
-        "kind": "riddle",
-        "q": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",
-        "answers": ["echo", "an echo"],
-        "aliases": ["the echo", "echoes"],
-        "wrong": ["wind", "sound", "voice", "air", "whistle"],
-        "explain": "An echo. It 'speaks' and 'hears' as a bounced sound, and a gust of wind or a shout can bring it to life."
       }
     ]
   }
@@ -294,8 +274,8 @@ window.ADMIN_DRAFTS_ES = {
     ],
     "oddOneOut": [
       {
-        "words": ["Guepardo", "Leopardo", "Jaguar", "Hiena"],
-        "odd": 3,
+        "words": ["Guepardo", "Hiena", "Leopardo", "Jaguar"],
+        "odd": 1,
         "why": "La hiena no es un gran felino; los demás sí pertenecen a la familia de los gatos"
       },
       {
@@ -304,18 +284,18 @@ window.ADMIN_DRAFTS_ES = {
         "why": "El batido no es una bebida de café"
       },
       {
-        "words": ["Neutrón", "Protón", "Electrón", "Átomo"],
-        "odd": 3,
+        "words": ["Átomo", "Neutrón", "Protón", "Electrón"],
+        "odd": 0,
         "why": "El átomo no es una partícula subatómica; está formado por las otras tres"
       },
       {
-        "words": ["Fedora", "Boina", "Gorro", "Bufanda"],
-        "odd": 3,
+        "words": ["Fedora", "Boina", "Bufanda", "Gorro"],
+        "odd": 2,
         "why": "La bufanda no es un sombrero"
       },
       {
-        "words": ["Brie", "Cheddar", "Gouda", "Masa madre"],
-        "odd": 3,
+        "words": ["Brie", "Masa madre", "Cheddar", "Gouda"],
+        "odd": 1,
         "why": "La masa madre es un pan; los demás son quesos"
       },
       {
@@ -324,31 +304,15 @@ window.ADMIN_DRAFTS_ES = {
         "why": "El cubo es tridimensional; los demás son formas planas"
       },
       {
-        "words": ["Chevrolet", "Ford", "Toyota", "Boeing"],
-        "odd": 3,
+        "words": ["Boeing", "Chevrolet", "Ford", "Toyota"],
+        "odd": 0,
         "why": "Boeing fabrica aviones, no coches"
       },
       {
-        "words": ["Escalfado", "Frito", "Revuelto", "Tostado"],
-        "odd": 3,
+        "words": ["Escalfado", "Frito", "Tostado", "Revuelto"],
+        "odd": 2,
         "prompt": "¿Cuál no es una forma de cocinar huevos?",
         "why": "Tostado no es una forma de cocinar huevos; las demás sí lo son"
-      }
-    ],
-    "thinkFast": [
-      {
-        "q": "Cinco cartas están en fila, boca abajo, numeradas del 1 al 5 de izquierda a derecha. El as está junto al rey. La reina está en una posición impar. La jota está inmediatamente a la derecha de la reina. El rey no está en ninguno de los extremos. El 10 está en algún lugar a la izquierda del as. ¿En qué posición está el as?",
-        "answers": ["5", "position 5", "the fifth", "fifth", "card 5", "spot 5", "posición 5", "la quinta", "quinta", "carta 5"],
-        "aliases": ["fifth position", "the 5th", "5th", "number 5", "place 5", "ace is 5", "la posición 5", "el 5", "quinto"],
-        "wrong": ["1", "2", "3", "4"],
-        "explain": "La pareja reina-jota solo puede ir en las posiciones 1-2, y el rey no puede ir en un extremo, así que el único orden posible es reina, jota, 10, rey, as. El as está en la posición 5."
-      },
-      {
-        "q": "Hablo sin boca y oigo sin oídos. No tengo cuerpo, pero cobro vida con el viento. ¿Qué soy?",
-        "answers": ["echo", "an echo", "eco", "un eco", "el eco"],
-        "aliases": ["the echo", "echoes", "ecos"],
-        "wrong": ["wind", "sound", "voice", "air", "whistle", "viento", "sonido", "voz", "aire", "silbido"],
-        "explain": "Un eco. 'Habla' y 'oye' al rebotar un sonido, y una ráfaga de viento o un grito pueden hacerlo aparecer."
       }
     ]
   }
