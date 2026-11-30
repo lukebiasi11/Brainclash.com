@@ -777,6 +777,13 @@ function introText(id) {
         tr("Follow the orange dots."), tr("Tap them when they stop."))
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
   }[id];
+  if (id === "think" && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
+    // The 1.5 s peek is the whole game: call it out above the rules (Luke, Nov 30).
+    return h("div", { class: "mm-intro" },
+      h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
+        h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, tr(MemoryMatch.PEEK_LINE))),
+      h("p", { class: "muted" }, t));
+  }
   return h("p", { class: "muted" }, typeof t === "string" ? t : t[wordGameFor(session.day).id]);
 }
 function runNext() {
@@ -2584,7 +2591,9 @@ function thinkFastMemory() {
       actionBar: actionBar,
       nextBtn: nextBtn,
       scheduleFit: scheduleFit,
-      onRound: track,
+      // Quiet track: same saved partial as track(), without the header "+N" pop and score bump,
+      // so nothing pulses during play (Luke, Nov 30).
+      onRound: trackQuiet,
       onDone: (total, detail, body) => catDone(body, total, detail)
     });
     if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
@@ -2592,8 +2601,12 @@ function thinkFastMemory() {
     showSlot5Fallback();
   }
 }
+function trackQuiet(pts) {
+  if (!session || session.inProgress == null) return;
+  session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
+}
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=mm1a",
+  MemoryMatch: "memory-match.js?v=mm1b",
   EagleEye: "eagle-eye.js?v=dec1a",
   CityStreet: "city-street.js?v=cs1a",
   ReactionTap: "reaction-tap.js?v=tf29c"

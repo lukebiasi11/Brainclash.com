@@ -37,6 +37,7 @@
   const MISS_COST = 15;
   const CAP = 1000;
   const REVEAL_MS = 1600;
+  const URGENT_S = 10; // the timer may pulse gently only in the last 10 seconds
   const TAP_DEBOUNCE_MS = 120;
 
   // One theme: everyday objects. Bold, colorful, easy to tell apart on a phone.
@@ -64,6 +65,11 @@
     "Toca dos cartas para encontrar una pareja. Tienes 60 segundos.",
     "Cada pareja vale 100 puntos. Si limpias el tablero, ganas hasta 200 más por el tiempo que te sobre. Después de 4 fallos gratis, cada fallo resta 15."
   ];
+  // Peek callout for the intro card (Luke, Nov 30: the 1.5 s peek must stand out in EN and ES).
+  const PEEK_HEAD = "Heads up:";
+  const PEEK_HEAD_ES = "Atención:";
+  const PEEK_LINE = "you get 1.5 seconds to see every card before they flip. Memorize fast!";
+  const PEEK_LINE_ES = "tienes 1.5 segundos para ver todas las cartas antes de que se volteen. ¡Memoriza rápido!";
   const INTRO = "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is 100 points. Clear the board to earn up to 200 more for time left. Your first 4 misses are free; after that each miss costs 15. Up to 1,000 points.";
   const INTRO_ES = "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale 100 puntos. Si limpias el tablero, ganas hasta 200 más por el tiempo que te sobre. Tus primeros 4 fallos son gratis; después, cada fallo resta 15. Hasta 1,000 puntos.";
 
@@ -256,19 +262,27 @@
         movesEl.textContent = tr("Moves {0}", String(state.moves));
         const secs = Math.max(0, Math.ceil(state.left / 1000));
         timeEl.textContent = secs + "s";
-        timeEl.classList.toggle("low", !state.ended && started && secs <= 10);
+        // The only urgency effect: a gentle timer glow in the final 10 seconds.
+        timeEl.classList.toggle("low", !state.ended && !!started && secs <= URGENT_S);
+        box.classList.toggle("mm-urgent", !state.ended && !!started && secs <= URGENT_S);
         scoreEl.textContent = tr("Score {0}", String(state.ended ? finalScore() : liveScore()));
         const sub = document.querySelector(".game-head .muted");
         if (sub && !state.ended) sub.textContent = state.peeking ? tr("Memorize the board…") : tr("Pairs {0} of 8 · {1}s left", String(pairs), String(secs));
       }
       function report() { if (env.onRound) env.onRound(state.ended ? finalScore() : liveScore()); }
+      // Luke, Nov 30: nothing on the board may shrink, pulse or blink during normal play.
+      // The grid size is set once for the viewport and only changes when the viewport itself changes
+      // (rotation, desktop window resize), never because a message, the HUD or the end summary appears.
+      let sizedFor = "", sizeLocked = false; // settles while the face-down board says "Get ready…", then locks
       function layout() {
+        const vpKey = (window.innerWidth || 0) + "x" + (window.innerHeight || 0);
+        if (sizeLocked && sizedFor === vpKey) return;
+        sizedFor = vpKey;
         // Fit the square grid into whatever is left under the HUD, so phones never scroll.
         const w = wrap.clientWidth || box.clientWidth || 340;
         const avail = (box.clientHeight || 0) - hud.offsetHeight - msgEl.offsetHeight - 6;
         let size = Math.min(w, 480);
         if (avail > 160) size = Math.min(size, avail);
-        if (state.ended) size = Math.min(size, Math.max(180, Math.round(size * 0.62)));
         grid.style.width = size + "px";
         grid.style.height = size + "px";
         grid.style.fontSize = Math.round(size / 9.5) + "px";
@@ -314,6 +328,7 @@
         msgEl.textContent = all ? tr("Board cleared!") : tr("Time! Here's the board.");
         msgEl.className = "mm-msg " + (all ? "good" : "bad");
         paint(); paintHud(); report();
+        timeEl.classList.remove("low"); box.classList.remove("mm-urgent");
         const summary = node("div", "mm-summary");
         const rows = [
           [tr("Pairs"), "+" + (pairs * PAIR_PTS) + " (" + pairs + "/" + PAIRS + ")"],
@@ -321,12 +336,13 @@
           [tr("Misses"), (pen ? "−" + pen : "0") + " (" + state.misses + ", " + tr("{0} free", String(FREE_MISSES)) + ")"]
         ];
         rows.forEach(r => { const row = node("div", "mm-stat"); const a = node("span"); a.textContent = r[0]; const b = node("b"); b.textContent = r[1]; row.append(a, b); summary.append(row); });
+        summary.hidden = true;
         box.append(summary);
-        layout();
-        if (env.scheduleFit) env.scheduleFit();
         const detail = pairs + "/8|moves:" + state.moves + "|miss:" + state.misses + "|bonus:" + bonus + "|left:" + Math.round(state.left / 1000);
         // Show the whole board for a moment, then hand off to the normal category-done flow.
+        // The board keeps its size during the reveal. At hand-off it is swapped (no animation) for the breakdown.
         window.setTimeout(() => {
+          if (connected(body)) { wrap.hidden = true; summary.hidden = false; if (env.scheduleFit) env.scheduleFit(); }
           if (env.onDone && connected(body)) env.onDone(total, detail, body);
           resolve(total);
         }, REVEAL_MS);
@@ -344,6 +360,7 @@
       msgEl.className = "mm-msg";
       window.setTimeout(() => {
         if (!connected(body)) return;
+        layout(); sizeLocked = true;
         state.peeking = true;
         msgEl.textContent = tr("Memorize the board…");
         paint(); paintHud();
@@ -375,8 +392,8 @@
   const api = {
     DAYS: DAYS, DAY: DAYS[0], NAME: NAME, PAIRS: PAIRS, COLS: COLS, TIME_MS: TIME_MS, PEEK_MS: PEEK_MS,
     MISS_MS: MISS_MS, PAIR_PTS: PAIR_PTS, TIME_BONUS: TIME_BONUS, FULL_BONUS_MS: FULL_BONUS_MS,
-    FREE_MISSES: FREE_MISSES, MISS_COST: MISS_COST, CAP: CAP, REVEAL_MS: REVEAL_MS,
-    ICONS: ICONS, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
+    URGENT_S: URGENT_S, FREE_MISSES: FREE_MISSES, MISS_COST: MISS_COST, CAP: CAP, REVEAL_MS: REVEAL_MS,
+    ICONS: ICONS, PEEK_HEAD: PEEK_HEAD, PEEK_HEAD_ES: PEEK_HEAD_ES, PEEK_LINE: PEEK_LINE, PEEK_LINE_ES: PEEK_LINE_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, deal: deal, seedFor: seedFor, rngFor: rngFor,
     clampScore: clampScore, timeBonus: timeBonus, missPenalty: missPenalty, scoreOf: scoreOf,
     newState: newState, hasNeighbourPair: hasNeighbourPair, canFlip: canFlip, flip: flip, settle: settle, iconOf: iconOf, run: run

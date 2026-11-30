@@ -18,6 +18,8 @@
     "Athletes and celebrities · actors, singers, artists, reality TV": "Deportistas y famosos · actores, cantantes, artistas y reality",
     "2 brain-benders · one shot each": "2 acertijos · un solo intento cada uno",
     // Memory Match (slot 5, 2026-12-01)
+    "Heads up:": "Atención:",
+    "you get 1.5 seconds to see every card before they flip. Memorize fast!": "tienes 1.5 segundos para ver todas las cartas antes de que se volteen. ¡Memoriza rápido!",
     "Memory Match": "Memoria",
     "8 pairs · 60 seconds": "8 parejas · 60 segundos",
     "Find 8 pairs · 60 seconds": "Encuentra las 8 parejas · 60 segundos",

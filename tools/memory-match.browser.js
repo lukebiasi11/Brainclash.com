@@ -117,11 +117,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // Intro card, EN 375.
     await toSlot5("en", 375, 667, true);
     const intro = await ev(cdp, `({ h: document.querySelector(".game-head h2").textContent, txt: document.querySelector(".intro").textContent, btn: document.querySelector(".game-body .btn.primary.big").textContent })`);
+    const callout = await ev(cdp, `(() => { const c = document.querySelector(".mm-peek-callout"); if (!c) return null; const r = c.getBoundingClientRect(); return { text: c.textContent, bold: getComputedStyle(c.querySelector("b")).fontWeight, visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; })()`);
+    if (callout && /Heads up: you get 1\.5 seconds to see every card before they flip\. Memorize fast!/.test(callout.text) && +callout.bold >= 700 && callout.visible) pass("EN peek callout bold and visible"); else fail("EN callout", callout);
     if (/Memory Match/.test(intro.h) && /8 pairs/.test(intro.txt) && /1,000/.test(intro.txt) && /Memory Match/.test(intro.btn)) pass("EN intro"); else fail("EN intro", intro);
     await shot("intro-en-375.png");
 
     // Full win with guard taps, EN 375.
     if (!(await startGame())) fail("EN grid"); else pass("EN grid mounted");
+    await ev(cdp, `(() => { const S = window.__mm = { sizes: new Set(), cards: new Set(), anims: new Set(), pops: 0, bumps: 0, stop: false };
+      const tick = () => { if (S.stop) return; const g = document.querySelector(".mm-grid"); if (g && !g.closest("[hidden]")) { S.sizes.add(Math.round(g.getBoundingClientRect().width)); document.querySelectorAll(".mm-card").forEach(c => S.cards.add(Math.round(c.getBoundingClientRect().width))); }
+        document.getAnimations().forEach(a => { const t = a.effect && a.effect.target; if (t && t.closest && t.closest(".mm-play")) S.anims.add((a.animationName || a.transitionProperty || "anim") + "@" + (t.className || "")); });
+        if (document.querySelector(".pts-pop")) S.pops++; if (document.querySelector(".runtotal b.bump")) S.bumps++; requestAnimationFrame(tick); };
+      tick(); })()`);
     await sleep(700);
     let s = await st();
     if (s.up === 16) pass("peek shows all 16"); else fail("peek", s);
@@ -166,6 +173,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     s = await st();
     const live = await ev(cdp, `DGTest.state().partial`);
     await shot("win-reveal-en-375.png");
+    const smp = await ev(cdp, `(() => { const S = window.__mm; return { sizes: [...S.sizes], cards: [...S.cards], anims: [...S.anims], pops: S.pops, bumps: S.bumps }; })()`);
+    const badAnim = smp.anims.filter(a => !/^transform@mm-inner|^background-color@mm-face|^border(-[a-z]+)?-color@mm-face/.test(a));
+    if (smp.sizes.length === 1 && smp.cards.length === 1 && !badAnim.length && !smp.pops && !smp.bumps) pass("normal play: board " + smp.sizes[0] + "px and cards " + smp.cards[0] + "px never change; only flip/colour transitions; no +N pop or bump"); else fail("no-shrink/no-blink", { smp, badAnim });
     if (/Board cleared/.test(s.msg)) pass("win reveal shows board cleared"); else fail("win msg", s);
     await sleep(2200);
     const done = await ev(cdp, `({ score: (document.querySelector(".cat-score b") || {}).dataset ? document.querySelector(".cat-score b").dataset.score : null, scores: DGTest.state().scores, next: (document.querySelector(".game-body > .btn.primary.big") || {}).textContent, sum: document.querySelector(".mm-summary") && document.querySelector(".mm-summary").textContent })`);
@@ -197,6 +207,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (const [w, h, mob, tag] of [[375, 667, true, "375"], [1280, 800, false, "desktop"]]) {
       await toSlot5("es", w, h, mob);
       const ih = await ev(cdp, `({ h: document.querySelector(".game-head h2").textContent, txt: document.querySelector(".intro").textContent, btn: document.querySelector(".game-body .btn.primary.big").textContent })`);
+      const co = await ev(cdp, `(() => { const c = document.querySelector(".mm-peek-callout"); if (!c) return null; const r = c.getBoundingClientRect(); return { text: c.textContent, bold: getComputedStyle(c.querySelector("b")).fontWeight, visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; })()`);
+      if (co && /Atención: tienes 1\.5 segundos para ver todas las cartas antes de que se volteen\. ¡Memoriza rápido!/.test(co.text) && +co.bold >= 700 && co.visible) pass("ES peek callout bold and visible " + tag); else fail("ES callout " + tag, co);
       if (/Memoria/.test(ih.h) && /parejas/.test(ih.txt) && /Memoria/.test(ih.btn)) pass("ES intro " + tag); else fail("ES intro " + tag, ih);
       if (tag === "375") await shot("intro-es-375.png");
       await startGame();
@@ -234,6 +246,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (let m = 0; m < 6; m++) { await tapCard(tps[2 + (m % 3)][0]); await tapCard(tps[5][0]); await sleep(780); }
     const mid = await st();
     console.log("timeout run before clock end:", mid.hud.join(" | "));
+    const pre = await ev(cdp, `({ low: !!document.querySelector(".mm-time.low"), anims: document.getAnimations().filter(a => a.animationName).map(a => a.animationName + "@" + (a.effect.target.className || a.effect.target.tagName) + (a.effect.pseudoElement || "")) })`);
+    if (!pre.low && !pre.anims.length) pass("no urgency effect with more than 10 s left"); else fail("early urgency", pre);
+    await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => { const x = document.querySelector(".mm-time"); return x && parseInt(x.textContent, 10) <= 8 ? r(true) : Date.now() - t > 65000 ? r(false) : setTimeout(tick, 100); }; tick(); })`, 70000);
+    const late = await ev(cdp, `({ low: !!document.querySelector(".mm-time.low"), names: document.getAnimations().filter(a => a.animationName).map(a => a.animationName + "@" + a.effect.target.className), t: document.querySelector(".mm-time").textContent })`);
+    if (late.low && late.names.length && late.names.every(n => /^mm-glow@mm-chip mm-time low/.test(n))) pass("final 10 s: only the timer glows (" + late.t + ")"); else fail("last-10s", late);
+    await shot("last10-en-375.png");
     await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => /Time!/.test((document.querySelector(".mm-msg") || {}).textContent || "") ? r(true) : Date.now() - t > 65000 ? r(false) : setTimeout(tick, 200); tick(); })`, 70000).catch(() => false);
     await sleep(300);
     const to = await st();
@@ -244,6 +262,21 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // 2 pairs = 200, 6 misses - 4 free = 2 x 15 = 30, no time bonus -> 170
     if (tsc.length === 5 && tsc[4] === 170) pass("timeout score 170 (200 - 30, no bonus)"); else fail("timeout score", tsc);
     await shot("timeout-end-en-375.png");
+
+    // ES desktop: last-10s screenshot.
+    await toSlot5("es", 1280, 800, false);
+    await startGame();
+    await sleep(2300);
+    const ec = await ev(cdp, `MemoryMatch.playFor("${DAY}").cards`);
+    const ep = {}; ec.forEach((c, i) => (ep[c] = ep[c] || []).push(i));
+    const eps = Object.values(ep);
+    for (let p = 0; p < 3; p++) { await tapCard(eps[p][0]); await tapCard(eps[p][1]); await sleep(320); }
+    await shot("mid-game-es-desktop.png");
+    await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => { const x = document.querySelector(".mm-time"); return x && parseInt(x.textContent, 10) <= 8 ? r(true) : Date.now() - t > 65000 ? r(false) : setTimeout(tick, 100); }; tick(); })`, 70000);
+    const el = await ev(cdp, `({ low: !!document.querySelector(".mm-time.low"), hud: [...document.querySelectorAll(".mm-chip")].map(c => c.textContent).join(" | ") })`);
+    if (el.low && /Parejas 3 de 8/.test(el.hud)) pass("ES desktop final 10 s " + el.hud); else fail("ES last10", el);
+    await shot("last10-es-desktop.png");
+    await sleep(9500);
 
     // Real preview (no dgtest): play the whole day in order is long; check slot-5 label on home + no writes.
     await open("/index.html?preview=" + DAY, 375, 667, true);
