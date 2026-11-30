@@ -19,8 +19,13 @@ window.ADMIN_DRAFTS = {
     },
     "history": {
       "type": "timeline",
-      "theme": "From robots to a toy craze",
+      "theme": "From Pokémon to a royal wedding",
       "events": [
+        [
+          "⚡",
+          "Pokémon arrives in the US",
+          1998
+        ],
         [
           "🤖",
           "Pixar's WALL-E hits theaters",
@@ -40,14 +45,9 @@ window.ADMIN_DRAFTS = {
           "👰",
           "Prince Harry marries Meghan Markle",
           2018
-        ],
-        [
-          "🃏",
-          "A rare Pokémon card sells for a record $5 million",
-          2021
         ]
       ],
-      "explain": "WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018; a rare Pokémon card, a PSA 10 Pikachu Illustrator, sold for a record $5.275 million on July 22, 2021."
+      "explain": "Pokémon Red and Blue were released in the US on Sept 28, 1998; WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018."
     },
     "sports": [
       {
@@ -174,8 +174,13 @@ window.ADMIN_DRAFTS_ES = {
       ]
     },
     "history": {
-      "theme": "De robots a una fiebre de juguetes",
+      "theme": "De Pokémon a una boda real",
       "events": [
+        [
+          null,
+          "Pokémon llega a EE. UU.",
+          null
+        ],
         [
           null,
           "Llega a los cines WALL-E de Pixar",
@@ -195,14 +200,9 @@ window.ADMIN_DRAFTS_ES = {
           null,
           "El príncipe Harry se casa con Meghan Markle",
           null
-        ],
-        [
-          null,
-          "Una carta rara de Pokémon se vende por un récord de 5 millones de dólares",
-          null
         ]
       ],
-      "explain": "WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018; una carta rara de Pokémon, un Pikachu Illustrator con calificación PSA 10, se vendió por un récord de 5.275 millones de dólares el 22 de julio de 2021."
+      "explain": "Pokémon Rojo y Pokémon Azul salieron en EE. UU. el 28 de septiembre de 1998; WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018."
     },
     "sports": [
       {
