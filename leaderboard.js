@@ -29,6 +29,7 @@
   // 2026-11-26, 2026-11-27, and 2026-11-28 (and any later day scheduled the same way) use Brain Teaser.
   function fifthName(key) {
     const day = key || todayKey();
+    if (root.CityStreet && typeof root.CityStreet.on === "function" && root.CityStreet.on(day)) return "City Street";
     if (root.ReactionTap && typeof root.ReactionTap.on === "function" && root.ReactionTap.on(day)) return "Reaction Tap";
     if (root.EagleEye && typeof root.EagleEye.on === "function" && root.EagleEye.on(day)) return "Brain Teaser";
     if (day === "2026-11-26" || day === "2026-11-27" || day === "2026-11-28") return "Brain Teaser";

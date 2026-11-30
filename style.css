@@ -297,6 +297,7 @@ body.in-game .game-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:c
 body.in-game .game-body>*{flex:none}
 body.in-game .game-body>.lmap{flex:1 1 0;min-height:120px;height:auto!important}
 body.in-game .game-body>.rt-arena{flex:1 1 auto;min-height:220px;height:auto!important}
+body.in-game .game-body>.cs-play{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:manipulation}
 body.in-game .action-bar{position:relative;flex:none;margin:auto -12px 0;padding:6px 12px max(12px,env(safe-area-inset-bottom));background:none}
 body.in-game .game-body>.btn.big{margin-top:auto;margin-bottom:max(12px,env(safe-area-inset-bottom))}
 body.in-game .game-body>.btn.big~.btn.big{margin-top:6px}
@@ -1335,13 +1336,15 @@ body.in-game .game-body>[data-kbfit]>*{height:100%;max-height:100%;width:auto}
 .ee-tap{fill:none;stroke:#fff;stroke-width:3;animation:ee-tap .5s ease-out forwards;pointer-events:none}
 @keyframes ee-tap{from{r:6;stroke-opacity:1}to{r:30;stroke-opacity:0}}
 
-/* Reaction Tap, 2026-11-29. Shrink is driven in script so reduced motion only stills the toasts. */
+/* Reaction Tap. Shrink is driven in script so reduced motion only stills the toasts.
+   The button is the full-size tap target. The inner .rt-dot-vis disc shrinks to 35%. */
 .rt-arena{position:relative;touch-action:manipulation;border-radius:18px;overflow:hidden;margin-top:8px;background:radial-gradient(120% 90% at 50% 0%,#24345f 0%,#12182e 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
 .rt-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:96px;line-height:1;color:#fff;text-shadow:0 6px 0 #0006;pointer-events:none;z-index:3}
-.rt-dot{position:absolute;border-radius:50%;border:0;padding:0;margin:0;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rt-dot[data-kind="good"]{background:radial-gradient(circle at 35% 30%,#fff 0%,#b9f3ff 16%,#1aa2ff 52%,#0a4ea8 100%);box-shadow:0 6px 10px rgba(0,0,0,.28)}
-.rt-dot[data-kind="bad"]{background:radial-gradient(circle at 35% 30%,#fff 0%,#ffd0d0 14%,#e23b4a 54%,#8e1020 100%);box-shadow:0 6px 10px rgba(0,0,0,.28)}
-.rt-dot[data-kind="bad"]::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:42%;text-shadow:0 1px 0 #0006}
+.rt-dot{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;border:0;padding:0;margin:0;background:transparent;box-shadow:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt-dot-vis{position:relative;display:block;border-radius:50%;pointer-events:none;flex:none}
+.rt-dot[data-kind="good"] .rt-dot-vis{background:radial-gradient(circle at 35% 30%,#fff 0%,#b9f3ff 16%,#1aa2ff 52%,#0a4ea8 100%);box-shadow:0 6px 10px rgba(0,0,0,.28)}
+.rt-dot[data-kind="bad"] .rt-dot-vis{background:radial-gradient(circle at 35% 30%,#fff 0%,#ffd0d0 14%,#e23b4a 54%,#8e1020 100%);box-shadow:0 6px 10px rgba(0,0,0,.28)}
+.rt-dot[data-kind="bad"] .rt-dot-vis::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:42%;text-shadow:0 1px 0 #0006}
 .rt-dot.rt-yes{outline:3px solid #1F9D55}
 .rt-dot.rt-no{outline:3px solid #fff}
 .rt-dot:focus-visible{outline:3px solid #FFF6E8;outline-offset:2px}
@@ -1380,3 +1383,25 @@ body.in-game .fb.ans-pop{margin:8px 0;padding:12px 14px;font-size:18px}
 @media (prefers-reduced-motion:reduce){
   .fb.ans-pop,.opt.right,.opt.wrong,.txt.right,.txt.wrong{animation:none!important}
 }
+
+/* City Street, slot-5 Spot the Difference. Scenes stack on phones, sit side by side from 500px. */
+.cs-play{margin-top:4px}
+.cs-hud{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0 8px;background:linear-gradient(#07031af2 70%,#07031a00);font-weight:800;font-size:14px}
+.cs-dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cs-dot{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,246,232,.55);background:transparent}
+.cs-dot.on{background:#1F9D55;border-color:#1F9D55}
+.cs-time{font-variant-numeric:tabular-nums}
+.cs-time.low{color:#E23B4A}
+.cs-flash{color:#E23B4A;min-width:2.4em}
+.cs-combo{color:#1F9D55;min-width:0}
+.cs-hint{margin-left:auto;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:800 13px var(--body),system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.cs-hint:disabled{opacity:.45;cursor:default}
+.cs-scenes{display:flex;flex-direction:column;gap:10px}
+.cs-scenes.cs-row{flex-direction:row;align-items:flex-start}
+.cs-frame{flex:1 1 220px;min-width:0}
+.cs-label{font-size:12px;font-weight:800;color:var(--mut);margin:0 0 4px}
+.cs-frame svg{display:block;width:100%;height:auto;border-radius:14px;background:#6A6A70;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.cs-summary{margin:10px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px}
+.cs-summary-title{font-weight:800;margin:0 0 6px}
+.cs-stat{display:flex;justify-content:space-between;gap:12px;color:var(--mut);padding:1px 0}
+.cs-missed-h{font-weight:800;margin:8px 0 2px}

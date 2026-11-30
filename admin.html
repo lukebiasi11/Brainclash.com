@@ -7,7 +7,7 @@
 <title>Brain Clash — Admin preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=tf29a">
+<link rel="stylesheet" href="style.css?v=tf29b">
 <style>
 :root{--o:#E8582A;--y:#F2C230;--c:#FFF6E8;--n:#1F2C7A}
 *{box-sizing:border-box}
@@ -74,13 +74,14 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="drafts.js?v=nov30a"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=nov17a"></script>
-<script src="i18n.js?v=nov29a"></script>
+<script src="i18n.js?v=cs30a"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sb2119c"></script>
 <script src="eagle-eye.js?v=tf28a"></script>
-<script src="reaction-tap.js?v=tf29b"></script>
-<script src="app.js?v=nov29a"></script>
-<script src="feedback.js?v=tf29a"></script>
+<script src="reaction-tap.js?v=tf29c"></script>
+<script src="city-street.js?v=cs30a"></script>
+<script src="app.js?v=cs30a"></script>
+<script src="feedback.js?v=cs30a"></script>
 <script src="admin-board.js?v=lb3"></script>
 <script>
 (() => {
@@ -211,6 +212,17 @@ function listParts(list, tagOf) {
 const SPORT_TAG = { mc: "multiple choice", order: "order", match: "match", bracket: "bracket", guess: "estimate", pair: "pair", reveal: "reveal", slider: "slider" };
 function sportParts(list) { return listParts(list, q => SPORT_TAG[q.type] || "type answer"); }
 function thinkParts(list) { return listParts(list, q => q.kind || q.type || "text"); }
+function cityStreetParts(k) {
+  const es = /[?&]lang=es\b/.test(location.search);
+  const CS = window.CityStreet;
+  const how = (es ? CS.HOW_ES : CS.HOW).join(" ");
+  const items = CS.DIFFS.map((d, i) => `<li><span class="tag">d${i + 1}</span>${esc(es && CS.DIFF_ES[d.id] ? CS.DIFF_ES[d.id] : d.label)}</li>`).join("")
+    + `<li><span class="tag">how</span>${esc(how)}</li>`;
+  const answers = es
+    ? "Lunes 30 de noviembre de 2026. Calle de la Ciudad. Ocho diferencias sutiles, 45 segundos, hasta 1,000 puntos. El día sigue siendo de 5,000. Un toque fallido resta 40 puntos y 4 segundos. Una pista cuesta 80. Los hallazgos rápidos dan un bono de combo."
+    : "Monday, Nov 30, 2026. City Street. Eight subtle differences, 45 seconds, up to 1,000 points. The day total stays 5,000. A miss costs 40 points and 4 seconds. A hint costs 80. Quick consecutive finds earn a combo bonus.";
+  return { items, answers: esc(answers) };
+}
 function reactionParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
   const RT = window.ReactionTap;
@@ -261,9 +273,10 @@ function idx(set) {
   const wkey = { flip: ["wordFlip", set && set.wordFlip], bridge: ["wordBridge", set && set.wordBridge], conn: ["connections", set && set.connections], odd: ["oddOneOut", set && set.oddOneOut], anag: ["anagram", set && set.anagram] }[wg];
   let word = wg + ":?";
   try { if (wkey) word = wg + ":" + (wkey[0] === "anagram" ? (window.ANAGRAM_SETS || []).indexOf(wkey[1]) : f(C[wkey[0]], wkey[1])); } catch (e) { word = wg + ":?"; }
+  const cs = window.CityStreet && set && typeof set.day === "number" && CityStreet.onEpoch(set.day);
   const rt = window.ReactionTap && set && typeof set.day === "number" && ReactionTap.onEpoch(set.day);
   const ee = window.EagleEye && set && typeof set.day === "number" && EagleEye.onEpoch(set.day);
-  return { world: f(C && C.worldRush, set && set.worldRush), history: f(C && C.history, set && set.history), sports: f(C && C.sports, set && set.sports), think: rt ? ("rt-" + set.day) : ee ? ("ee-" + set.day) : f(C && C.thinkFast, set && set.thinkFast), word };
+  return { world: f(C && C.worldRush, set && set.worldRush), history: f(C && C.history, set && set.history), sports: f(C && C.sports, set && set.sports), think: cs ? ("cs-" + set.day) : rt ? ("rt-" + set.day) : ee ? ("ee-" + set.day) : f(C && C.thinkFast, set && set.thinkFast), word };
 }
 function wordHtml(set) {
   try {
@@ -339,10 +352,11 @@ function card(k, dup, isToday) {
   const s = setFor(k), ok = !!appr()[k], w = wordHtml(s), n = B.gameNumber(B.dayOfKey(k)), isDraft = !!draftOf(k);
   const d = document.createElement("section"); d.className = "day" + (ok ? " ok" : "") + (isToday ? " today" : ""); d.dataset.key = k;
   const dupT = c => dup && dup[c] ? ` <span class="dup">repeats ${esc(dup[c])}</span>` : "";
+  const cs = window.CityStreet && CityStreet.on(k);
   const rt = window.ReactionTap && ReactionTap.on(k);
   const ee = window.EagleEye && EagleEye.on(k);
-  const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports), tf = (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
-  const tfName = rt ? "Reaction Tap" : "Brain Teaser";
+  const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports), tf = (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
+  const tfName = cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
   const playAct = isDraft
     ? `<span class="tag" style="background:#fff;color:#c0262d;border:2px solid #c0262d;padding:5px 9px;font-size:12px">Unpublished draft</span>`
     : `<a class="btn" href="index.html?preview=${esc(k)}" target="_blank" rel="noopener">▶ Play this day</a>`;

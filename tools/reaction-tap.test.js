@@ -59,6 +59,24 @@ t(JSON.stringify(RT.planRound(seed, 0, wide, tall).circles) !== JSON.stringify(R
 t(JSON.stringify(RT.planRound(seed, 0, wide, tall).circles) !== JSON.stringify(RT.planRound(seed, 1, wide, tall).circles), "rounds do not share one layout");
 t(inside(RT.planRound(seed, 2, 320, 220)) && RT.planRound(seed, 2, 320, 220).circles.every(c => c.size >= 36), "round 3 still fits a narrower arena at 36 px or more");
 
+t(RT.LEAD_MS === 400 && RT.VIS_MIN === 0.35 && RT.VIS_FLOOR === 8, "lead and shrink match the practice Page");
+t(RT.timingFor("2026-11-29").id === "standard" && RT.timingFor("2026-11-29").lifeScale === 1, "11/29 stays on standard timing");
+t(RT.TIMING.gentle.lifeScale === 1.18 && RT.lifeFor(RT.ROUNDS[0], RT.TIMING.gentle) === 1062 && RT.lifeFor(RT.ROUNDS[2], RT.TIMING.gentle) === 708, "gentle is +18% lifetimes and does not change the listed rounds");
+t(RT.playFor("2026-11-29").timing === "standard" && RT.playFor("2026-11-29").rounds[0].life === 900, "11/29 play plan keeps nominal lives");
+t(RT.visualSize(60, 1) === 60 && RT.visualSize(60, 0) === Math.max(8, 60 * 0.35) && RT.visualSize(38, 0) === Math.max(8, 38 * 0.35), "visible disc shrinks to 35%, not to nothing");
+t(RT.hitSize(38) === 38 && RT.hitSize(60) === 60 && RT.hitSize(20) === 36, "the tap target stays at the starting size, floored at 36 px");
+[0, 1, 2].forEach(i => {
+  const layout = RT.planRound(seed, i, wide, tall);
+  const spec = RT.ROUNDS[i];
+  const times = layout.circles.map(c => c.at);
+  t(times[0] === RT.LEAD_MS, "round " + (i + 1) + " waits 400 ms before the first circle");
+  t(times.every((at, n) => at === RT.LEAD_MS + n * spec.every), "round " + (i + 1) + " spaces every circle, including reds, on the spawn interval");
+  t(layout.circles.slice(0, 2).every(c => c.kind === "good") || spec.decoys === 0, "round " + (i + 1) + " never starts with a red");
+  t(layout.circles.every(c => c.life === spec.life), "round " + (i + 1) + " standard lives stay nominal");
+});
+const gentleR2 = RT.planRound(seed, 1, wide, tall, RT.TIMING.gentle);
+t(gentleR2.life === 885 && gentleR2.circles.every(c => c.life === 885) && gentleR2.circles[0].at === 400, "gentle lengthens lives only, not the spawn cadence");
+
 const src = fs.readFileSync(path.join(root, "reaction-tap.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
@@ -67,8 +85,8 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 t(/requestAnimationFrame\(step\)/.test(src) && /pointerdown/.test(src) && /click/.test(src), "the arena shrinks on a frame loop and takes touch and mouse");
 t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
 t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
-t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=tf29b") && admin.includes("reaction-tap.js?v=tf29b"), "the page loads reaction-tap.js at tf29b");
-t(/if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "slot 5 tries Reaction Tap before Eagle Eye");
+t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=tf29c") && admin.includes("reaction-tap.js?v=tf29c"), "the page loads reaction-tap.js at tf29c");
+t(/if \(window\.CityStreet && CityStreet\.on\(session\.key\)\) return thinkFastCityStreet\(\);\n  if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/Sunday, Nov 29, 2026\. Reaction Tap/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap");
 
@@ -127,7 +145,7 @@ sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 sandbox.BC_NO_BOOT = true;
-for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "eagle-eye.js", "reaction-tap.js", "app.js"]) {
+for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
 }
 const day = sandbox.BCDaily.getDailySet("2026-11-29");
@@ -138,18 +156,19 @@ t(sandbox.CONTENT.sports.indexOf(day.sports) === 64, "11/29 sports index");
 t(sandbox.DGScore.slot5Name("2026-11-22") === "Think Fast", "a stored Think Fast day stays Think Fast");
 t(sandbox.DGScore.slot5Name("2026-11-26") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-11-28") === "Brain Teaser", "stored Brain Teaser days stay Brain Teaser");
 t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 is Reaction Tap");
-t(sandbox.DGScore.slot5Name("2026-11-30") === "Think Fast", "11/30 goes back to Think Fast");
+t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street", "11/30 slot 5 is City Street");
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000 && sandbox.DGTest.cap("2026-11-29", 0) === 1000, "11/29 category caps stay 1,000");
 t(/return 5000/.test(app), "the day total function still returns 5,000");
 
 const lbSrc = fs.readFileSync(path.join(root, "leaderboard.js"), "utf8");
-const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
+const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, CityStreet: { on: key => key === "2026-11-30" }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
 lbSandbox.window = lbSandbox;
 lbSandbox.BCDaily = { todayKey: () => "2026-11-29" };
 vm.createContext(lbSandbox);
 vm.runInContext(lbSrc, lbSandbox, { filename: "leaderboard.js" });
 const lb = lbSandbox.DailyBoard;
 t(lb.fifthName("2026-11-29") === "Reaction Tap", "11/29 board tab is Reaction Tap");
+t(lb.fifthName("2026-11-30") === "City Street", "11/30 board tab is City Street");
 t(lb.fifthName("2026-11-28") === "Brain Teaser" && lb.fifthName("2026-11-22") === "Think Fast", "board tabs keep the earlier slot-5 names");
 
 console.log(pass + " passed, " + fail + " failed");

@@ -12,7 +12,7 @@ let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-const vals = app.match(/function thinkFast\(\) \{\n(?:  if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n)?  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\);\n  const qs = session\.set\.thinkFast\.map\(normPuzzle\), vals = \[(\d+), (\d+)\]/);
+const vals = app.match(/function thinkFast\(\) \{\n(?:  if \(window\.CityStreet && CityStreet\.on\(session\.key\)\) return thinkFastCityStreet\(\);\n)?(?:  if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n)?  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\);\n  const qs = session\.set\.thinkFast\.map\(normPuzzle\), vals = \[(\d+), (\d+)\]/);
 t(!!vals, "thinkFast still declares its two point values");
 t(vals && EE.THINK_PARTS[0] === +vals[1] && EE.THINK_PARTS[1] === +vals[2], "the point parts stay the Think Fast pair (" + (vals && vals.slice(1).join("+")) + ")");
 const max = EE.THINK_PARTS[0] + EE.THINK_PARTS[1];
