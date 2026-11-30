@@ -700,8 +700,19 @@ window.CONTENT_ES = {
           "name": "Isla de Skye, Escocia"
         }
       ]
-    }
+    },
 
+    // 2026-12-01 approved.
+    {
+      "pins": [
+        {
+          "name": "Parque Nacional de Yosemite, California, EE. UU."
+        },
+        {
+          "name": "Santorini, Grecia"
+        }
+      ]
+    }
 
   ], "history": [
   null,
@@ -2247,8 +2258,40 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Pokémon Rojo y Pokémon Azul salieron en EE. UU. el 28 de septiembre de 1998; WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018."
-    }
+    },
 
+    // 2026-12-01 approved.
+    {
+      "theme": "De una ópera rock a un éxito en streaming",
+      "events": [
+        [
+          null,
+          "Sale \"Bohemian Rhapsody\" de Queen",
+          null
+        ],
+        [
+          null,
+          "Se estrena Seinfeld",
+          null
+        ],
+        [
+          null,
+          "The Matrix llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Se estrena Breaking Bad",
+          null
+        ],
+        [
+          null,
+          "Se estrena Stranger Things en Netflix",
+          null
+        ]
+      ],
+      "explain": "Queen lanzó \"Bohemian Rhapsody\" como sencillo el 31 de octubre de 1975 (Official Charts; Billboard). El episodio piloto de Seinfeld se emitió en NBC el 5 de julio de 1989 (Paley Center; Biblioteca del Congreso). The Matrix se estrenó en EE. UU. el 31 de marzo de 1999 (catálogo AFI; HISTORY.com). Breaking Bad se estrenó en AMC el 20 de enero de 2008 (AMC). Stranger Things se estrenó en Netflix el 15 de julio de 2016 (Netflix Tudum; Entertainment Weekly)."
+    }
 
   ], "sports": [
   null,
@@ -3516,8 +3559,57 @@ window.CONTENT_ES = {
         ],
         "explain": "Marshawn Lynch, apodado \"Beast Mode\", es un corredor estadounidense de fútbol americano profesional, conocido por su estilo de carrera poderoso y por comer Skittles durante los partidos."
       }
-    ]
+    ],
 
+    // 2026-12-01 approved.
+    [
+      {
+        "q": "¿Qué estrella del béisbol ganó el MVP de la Liga Americana en 2023 y el MVP de la Liga Nacional en 2024, y es famoso como lanzador y bateador a la vez?",
+        "options": [
+          "Shohei Ohtani",
+          "Mike Trout",
+          "Aaron Judge",
+          "Mookie Betts"
+        ],
+        "explain": "Shohei Ohtani ganó el MVP de la Liga Americana en 2023 con los Angels y el MVP de la Liga Nacional en 2024 con los Dodgers, ambos por unanimidad (BBWAA; MLB.com). Es famoso como lanzador y bateador a la vez."
+      },
+      {
+        "q": "¿Qué cantante británica lanzó en 2011 el exitoso álbum \"21\", con los éxitos \"Rolling in the Deep\" y \"Someone Like You\"?",
+        "answers": [
+          "adele",
+          "adele adkins"
+        ],
+        "aliases": [
+          "adele laurie blue adkins",
+          "adele addkins",
+          "adel"
+        ],
+        "exactOnly": [
+          "adele"
+        ],
+        "wrong": [
+          "dua lipa",
+          "beyonce",
+          "beyoncé",
+          "lady gaga",
+          "rihanna",
+          "taylor swift",
+          "amy winehouse",
+          "sade",
+          "21"
+        ],
+        "explain": "El álbum \"21\" de Adele salió el 24 de enero de 2011 e incluye \"Rolling in the Deep\" y \"Someone Like You\" (Official Charts; XL Recordings)."
+      },
+      {
+        "prompt": "Identifica a este actor.",
+        "clues": [
+          "Es un actor estadounidense que ha ganado dos Óscar, entre ellos el de mejor actor por interpretar a un detective corrupto de la policía de Los Ángeles.",
+          "Protagonizó Malcolm X, Remember the Titans y The Equalizer.",
+          "Su nombre de pila es Denzel."
+        ],
+        "explain": "Denzel Washington ganó el Óscar a mejor actor por Training Day (Oscars de 2002) y también protagonizó Malcolm X, Remember the Titans y The Equalizer (Academia de Artes y Ciencias Cinematográficas)."
+      }
+    ]
 
   ], "thinkFast": [
   null,
@@ -4831,6 +4923,51 @@ window.CONTENT_ES = {
       "why": "Newton vivió antes de que existieran los Premios Nobel (1901); los demás ganaron el Nobel de Física"
     }
   ],
-  null
+  null,
+
+    // 2026-12-01 approved: Imposter.
+    [
+      {
+        "words": ["Guepardo", "Hiena", "Leopardo", "Jaguar"],
+        "odd": 1,
+        "why": "La hiena no es un gran felino; los demás sí pertenecen a la familia de los gatos"
+      },
+      {
+        "words": ["Latte", "Espresso", "Capuchino", "Batido"],
+        "odd": 3,
+        "why": "El batido no es una bebida de café"
+      },
+      {
+        "words": ["Átomo", "Neutrón", "Protón", "Electrón"],
+        "odd": 0,
+        "why": "El átomo no es una partícula subatómica; está formado por las otras tres"
+      },
+      {
+        "words": ["Fedora", "Boina", "Bufanda", "Gorro"],
+        "odd": 2,
+        "why": "La bufanda no es un sombrero"
+      },
+      {
+        "words": ["Brie", "Masa madre", "Cheddar", "Gouda"],
+        "odd": 1,
+        "why": "La masa madre es un pan; los demás son quesos"
+      },
+      {
+        "words": ["Cuadrado", "Rectángulo", "Triángulo", "Cubo"],
+        "odd": 3,
+        "why": "El cubo es tridimensional; los demás son formas planas"
+      },
+      {
+        "words": ["Boeing", "Chevrolet", "Ford", "Toyota"],
+        "odd": 0,
+        "why": "Boeing fabrica aviones, no coches"
+      },
+      {
+        "words": ["Escalfado", "Frito", "Tostado", "Revuelto"],
+        "odd": 2,
+        "prompt": "¿Cuál no es una forma de cocinar huevos?",
+        "why": "Tostado no es una forma de cocinar huevos; las demás sí lo son"
+      }
+    ]
  ]
 };
