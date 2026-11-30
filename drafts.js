@@ -19,35 +19,35 @@ window.ADMIN_DRAFTS = {
     },
     "history": {
       "type": "timeline",
-      "theme": "From a Pet Rock to Pokémon",
+      "theme": "From robots to a toy craze",
       "events": [
         [
-          "🪨",
-          "The Pet Rock goes on sale",
-          1975
+          "🤖",
+          "Pixar's WALL-E hits theaters",
+          2008
         ],
         [
-          "🚗",
-          "The Transformers toy line debuts",
-          1984
+          "🏃",
+          "Temple Run comes out on phones",
+          2011
         ],
         [
-          "🧸",
-          "Beanie Babies hit store shelves",
-          1994
+          "⌚",
+          "The first Apple Watch goes on sale",
+          2015
         ],
         [
-          "📺",
-          "The Pokémon TV series premieres in the US",
-          1998
+          "👰",
+          "Prince Harry marries Meghan Markle",
+          2018
         ],
         [
-          "📱",
-          "Pokémon Go launches",
-          2016
+          "🃏",
+          "A rare Pokémon card sells for a record $5 million",
+          2021
         ]
       ],
-      "explain": "The Pet Rock went on sale in 1975 after Gary Dahl introduced it at an August trade show; Hasbro's Transformers toys reached US shelves in April 1984; Beanie Babies hit store shelves in early 1994 after Ty introduced them in 1993; the Pokémon TV series premiered in the US on Sept 8, 1998; Pokémon Go launched on July 6, 2016."
+      "explain": "WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018; a rare Pokémon card, a PSA 10 Pikachu Illustrator, sold for a record $5.275 million on July 22, 2021."
     },
     "sports": [
       {
@@ -174,35 +174,35 @@ window.ADMIN_DRAFTS_ES = {
       ]
     },
     "history": {
-      "theme": "De una Pet Rock a Pokémon",
+      "theme": "De robots a una fiebre de juguetes",
       "events": [
         [
           null,
-          "Sale a la venta la Pet Rock",
+          "Llega a los cines WALL-E de Pixar",
           null
         ],
         [
           null,
-          "Se lanza la línea de juguetes Transformers",
+          "Sale Temple Run para celulares",
           null
         ],
         [
           null,
-          "Los Beanie Babies llegan a las tiendas",
+          "Sale a la venta el primer Apple Watch",
           null
         ],
         [
           null,
-          "Se estrena en EE. UU. la serie de televisión de Pokémon",
+          "El príncipe Harry se casa con Meghan Markle",
           null
         ],
         [
           null,
-          "Se lanza Pokémon Go",
+          "Una carta rara de Pokémon se vende por un récord de 5 millones de dólares",
           null
         ]
       ],
-      "explain": "La Pet Rock salió a la venta en 1975, después de que Gary Dahl la presentara en una feria en agosto; los juguetes Transformers de Hasbro llegaron a las tiendas de EE. UU. en abril de 1984; los Beanie Babies llegaron a las tiendas a principios de 1994, tras ser presentados por Ty en 1993; la serie de televisión de Pokémon se estrenó en EE. UU. el 8 de septiembre de 1998; Pokémon Go se lanzó el 6 de julio de 2016."
+      "explain": "WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018; una carta rara de Pokémon, un Pikachu Illustrator con calificación PSA 10, se vendió por un récord de 5.275 millones de dólares el 22 de julio de 2021."
     },
     "sports": [
       {
@@ -217,6 +217,46 @@ window.ADMIN_DRAFTS_ES = {
       },
       {
         "q": "¿Qué actor interpretó a Jack en Titanic y más tarde ganó el Óscar a mejor actor por El renacido?",
+        "answers": [
+          "leonardo dicaprio",
+          "leo dicaprio",
+          "leonardo di caprio",
+          "leo di caprio",
+          "dicaprio"
+        ],
+        "aliases": [
+          "leonardo de caprio",
+          "leo de caprio",
+          "leonardo decaprio",
+          "leo decaprio",
+          "leonardo di-caprio",
+          "leonardo di'caprio",
+          "leonard dicaprio",
+          "leonado dicaprio",
+          "leonardo dicapri",
+          "leonardo dicaprioo",
+          "leonardo di capri",
+          "leonardo",
+          "leo"
+        ],
+        "exactOnly": [
+          "leonardo",
+          "leo"
+        ],
+        "wrong": [
+          "leonardo da vinci",
+          "da vinci",
+          "davinci",
+          "kate winslet",
+          "jack dawson",
+          "jack",
+          "brad pitt",
+          "tom hanks",
+          "tom cruise",
+          "johnny depp",
+          "matt damon",
+          "titanic"
+        ],
         "explain": "Leonardo DiCaprio interpretó a Jack Dawson en Titanic (1997) y ganó el Óscar a mejor actor por El renacido (2015)."
       },
       {
