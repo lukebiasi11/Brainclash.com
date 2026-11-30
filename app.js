@@ -750,8 +750,9 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   catIntro(i, go);
 }
-function catDone(body, score, detail) {
+function catDone(body, score, detail, opts) {
   commitCat(score, detail);
+  if (opts && opts.deferComplete) return;
   const committed = session.scores[session.scores.length - 1];
   const b = h("b", { "data-score": String(committed) }, fmt(committed)), quip = h("p", { class: "quip", style: "visibility:hidden" }, catQuip(committed, session.scores.length - 1));
   const doneCap = catCapFor(session.key, session.scores.length - 1);
@@ -2477,7 +2478,8 @@ function thinkFastCityStreet() {
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
     onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail)
+    onDone: (total, detail, body) => catDone(body, total, detail, { deferComplete: true }),
+    onContinue: body => { if (body && body.isConnected && session && session.scores.length >= 5) resultsPopup(); }
   });
 }
 function thinkFastReaction() {

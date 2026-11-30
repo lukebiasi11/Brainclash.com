@@ -1386,7 +1386,7 @@ body.in-game .fb.ans-pop{margin:8px 0;padding:12px 14px;font-size:18px}
 
 /* City Street, slot-5 Spot the Difference. Scenes stack on phones, sit side by side from 500px. */
 .cs-play{margin-top:4px}
-.cs-hud{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0 8px;background:linear-gradient(#07031af2 70%,#07031a00);font-weight:800;font-size:14px}
+.cs-hud{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0 8px;background:linear-gradient(var(--bg) 70%,transparent);background:linear-gradient(color-mix(in srgb,var(--bg) 95%,transparent) 70%,transparent);color:var(--txt);font-weight:800;font-size:14px}
 .cs-dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .cs-dot{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,246,232,.55);background:transparent}
 .cs-dot.on{background:#1F9D55;border-color:#1F9D55}
