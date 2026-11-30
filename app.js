@@ -2595,7 +2595,7 @@ function thinkFastMemory() {
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=mm1a",
   EagleEye: "eagle-eye.js?v=dec1a",
-  CityStreet: "city-street.js?v=cs30b",
+  CityStreet: "city-street.js?v=cs1a",
   ReactionTap: "reaction-tap.js?v=tf29c"
 };
 function loadScriptOnce(src) {

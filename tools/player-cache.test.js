@@ -1,6 +1,6 @@
 // Returning client: old app.js?v=g2local1 and content*.js?v=nov3k stay cached.
 // New HTML must request answers at v=nov17a, app.js at v=mm1a, i18n at v=mm1a, style.css at v=mm1a, feedback.js at v=mm1a, memory-match.js at v=mm1a, eagle-eye.js at v=dec1a, reaction-tap.js at v=tf29c, leaderboard.js at v=mm1a, drafts.js at v=nov30a, English content at v=nov30a, Spanish content at v=nov30a, and icons at v=nov22w.
-// dec1b is on style.css. dec1a is on app.js, i18n.js, leaderboard.js, and eagle-eye.js. cs30a stays on feedback.js. nov30a is on content.js, content.es.js, and drafts.js. eagle-eye.js is dec1a. reaction-tap.js is tf29c. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
+// mm1a is on style.css, app.js, i18n.js, feedback.js, memory-match.js, and leaderboard.js. cs1a stays on city-street.js. dec1a is on eagle-eye.js. nov30a is on content.js, content.es.js, and drafts.js. eagle-eye.js is dec1a. reaction-tap.js is tf29c. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
 // Spanish content is a static index.html script, not a dynamic loader. Admin has no Spanish file.
 const http = require("http");
 const fs = require("fs");

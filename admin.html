@@ -80,7 +80,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="memory-match.js?v=mm1a"></script>
 <script src="eagle-eye.js?v=dec1a"></script>
 <script src="reaction-tap.js?v=tf29c"></script>
-<script src="city-street.js?v=cs30b"></script>
+<script src="city-street.js?v=cs1a"></script>
 <script src="app.js?v=mm1a"></script>
 <script src="feedback.js?v=mm1a"></script>
 <script src="admin-board.js?v=lb3"></script>
@@ -220,8 +220,8 @@ function cityStreetParts(k) {
   const items = CS.DIFFS.map((d, i) => `<li><span class="tag">d${i + 1}</span>${esc(es && CS.DIFF_ES[d.id] ? CS.DIFF_ES[d.id] : d.label)}</li>`).join("")
     + `<li><span class="tag">how</span>${esc(how)}</li>`;
   const answers = es
-    ? "Lunes 30 de noviembre de 2026. Calle de la Ciudad. Ocho diferencias sutiles, 45 segundos, hasta 1,000 puntos. El día sigue siendo de 5,000. Un toque fallido resta 40 puntos y 4 segundos. Una pista cuesta 80. Los hallazgos rápidos dan un bono de combo."
-    : "Monday, Nov 30, 2026. City Street. Eight subtle differences, 45 seconds, up to 1,000 points. The day total stays 5,000. A miss costs 40 points and 4 seconds. A hint costs 80. Quick consecutive finds earn a combo bonus.";
+    ? "Lunes 30 de noviembre de 2026. Calle de la Ciudad. Ocho diferencias sutiles, 45 segundos, hasta 1,000 puntos. El día sigue siendo de 5,000. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80. Los hallazgos rápidos dan un bono de combo."
+    : "Monday, Nov 30, 2026. City Street. Eight subtle differences, 45 seconds, up to 1,000 points. The day total stays 5,000. Both pictures stay on screen. Double-tap a difference to mark it. A missed double-tap costs 40 points and 4 seconds. A hint costs 80. Quick consecutive finds earn a combo bonus.";
   return { items, answers: esc(answers) };
 }
 function memoryParts(k) {
