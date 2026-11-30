@@ -82,6 +82,30 @@ function h(tag, attrs = {}, ...kids) {
 const fmt = n => Math.round(n).toLocaleString();
 const norm = s => s.toLowerCase().replace(/[^a-z0-9$./ ]/g, "").replace(/\s+/g, " ").trim();
 function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Reorder unused letter tiles only. Placed/typed letters stay in their slots.
+// Never returns the same free-tile order when another order is possible.
+function shuffleFreeTiles(letters, built, rnd) {
+  rnd = rnd || Math.random;
+  letters = letters.slice();
+  const taken = {};
+  (built || []).forEach(i => { taken[i] = true; });
+  const free = [];
+  for (let i = 0; i < letters.length; i++) if (!taken[i]) free.push(i);
+  if (free.length < 2) return letters;
+  const before = free.map(i => letters[i]);
+  for (let t = 0; t < 24; t++) {
+    const vals = shuffle(before, rnd);
+    let same = true;
+    for (let k = 0; k < free.length; k++) if (vals[k] !== before[k]) { same = false; break; }
+    if (!same) {
+      const next = letters.slice();
+      free.forEach((i, k) => { next[i] = vals[k]; });
+      return next;
+    }
+  }
+  return letters;
+}
+window.BCShuffle = { free: shuffleFreeTiles };
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 // ---------- day / storage ----------
@@ -1802,17 +1826,40 @@ function revealQuestion(body, q, value, seconds, done) {
   let shown = 1, over = false;
   const banked = bankedPartial();
   const revealDiff = typeDiff(q); if (revealDiff) body.append(revealDiff);
-  body.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
+  body.classList.add("reveal-play");
+  const scroll = h("div", { class: "reveal-scroll" });
+  scroll.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
   const list = h("div", { class: "reveal-clues" });
-  body.append(list);
+  scroll.append(list);
+  body.append(scroll);
   const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": tr("Type your answer") });
   const form = h("form", { class: "answer", onsubmit: e => { e.preventDefault(); submit(); } }, input, h("button", { class: "btn primary", type: "submit" }, tr("Lock in")));
   body.append(form);
-  const bar = actionBar(body);
-  const next = h("button", { type: "button", class: "btn big" }, tr("Next clue"));
+  const next = h("button", { type: "button", class: "btn clue-btn", "aria-label": tr("Next clue") }, tr("Next clue"));
   next.onclick = () => advance();
-  bar.append(next);
-  const timer = seconds ? Timer(seconds, () => end(0, true), typeHead(body)) : null;
+  const head = typeHead(body);
+  const timer = seconds ? Timer(seconds, () => end(0, true), head) : null;
+  if (head) {
+    const row = h("div", { class: "timer-row" });
+    const bar = head.querySelector(".timer");
+    if (bar) bar.replaceWith(row);
+    else head.append(row);
+    if (bar) row.append(bar);
+    row.append(next);
+  } else {
+    body.append(next);
+  }
+  const liftForKeyboard = () => {
+    if (!body.isConnected) return;
+    const vv = window.visualViewport;
+    const kb = vv ? Math.max(0, Math.round(innerHeight - (vv.height + vv.offsetTop))) : 0;
+    body.style.paddingBottom = kb ? kb + "px" : "";
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", liftForKeyboard);
+    window.visualViewport.addEventListener("scroll", liftForKeyboard);
+  }
+  addEventListener("resize", liftForKeyboard);
   function draw() {
     list.replaceChildren();
     clues.slice(0, shown).forEach((c, n) => list.append(h("p", { class: "reveal-clue" }, h("b", {}, tr("Clue {0} of {1}", n + 1, clues.length)), " ", showText(c))));
@@ -1837,6 +1884,12 @@ function revealQuestion(body, q, value, seconds, done) {
     if (over) return;
     over = true;
     timer && timer.stop();
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", liftForKeyboard);
+      window.visualViewport.removeEventListener("scroll", liftForKeyboard);
+    }
+    removeEventListener("resize", liftForKeyboard);
+    body.style.paddingBottom = "";
     input.disabled = true;
     form.querySelector("button")?.remove();
     next.remove();
@@ -1850,7 +1903,10 @@ function revealQuestion(body, q, value, seconds, done) {
     done(pts);
   }
   draw();
-  setTimeout(() => input.focus(), 50);
+  setTimeout(() => {
+    try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (err) {} }
+    liftForKeyboard();
+  }, 50);
 }
 window.BCReveal = Object.freeze({ opts: revealAnswerOpts });
 function sliderSnap(n, min, max, step) {
@@ -2112,11 +2168,10 @@ function wordFlip() {
   // Any dictionary word using exactly the same letters also counts (e.g. LISTEN for SILENT).
   const dict = new Set(Object.values(window.ANAGRAM_SETS || {}).flatMap(s => s.valid || []).map(w => w.toUpperCase()));
   const hintEl = h("div", { class: "hint" }), slots = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), prog = h("div", { class: "prog" });
-  const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built.pop(); draw(); } }, tr("↩ Undo")), h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built = []; draw(); } }, tr("Clear")), skipBtn(() => { if (busy) return; skip(); }, tr("Skip →")));
+  const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built.pop(); draw(); } }, tr("↩ Undo")), h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built = []; draw(); } }, tr("Clear")), h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { if (busy) return; clearFlipVerdict(); letters = shuffleFreeTiles(letters, built); draw(); } }, tr("Shuffle")));
   const results = [];
-  // Skipped words go to the back of the queue and come back while time remains.
   let queue = list.slice(0, 6).map((_, k) => k), cur = 0;
-  body.append(prog, hintEl, slots, tiles, ctrls, h("p", { class: "skip-note" }, tr("Skipped words come back at the end if time remains.")));
+  body.append(prog, hintEl, slots, tiles, ctrls);
   let letters = [];
   const val = k => k < 4 ? 150 : 200;
   const clearFlipVerdict = () => { body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); slots.classList.remove("right", "wrong"); };
@@ -2143,7 +2198,6 @@ function wordFlip() {
     else { slots.classList.add("shake", "wrong"); answerBanner(body, { ok: false, reveal: false, quiet: true }); setTimeout(() => { slots.classList.remove("shake"); busy = false; if (over) return; built = []; draw(); }, 400); }
   };
   const advance = () => { if (over) return; queue.shift(); if (!queue.length) end(); else load(); };
-  const skip = () => { if (over) return; results[i] = false; queue.push(queue.shift()); load(); };
   const end = () => {
     if (over) return; over = true; timer.stop(); clearFlipVerdict(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
     body.append(h("ul", { class: "review" }, list.map(([w], k) => h("li", { class: results[k] ? "ok" : "no" }, (results[k] ? "✓ " : "✗ ") + w))));
@@ -2326,7 +2380,7 @@ function anagramRush() {
   let letters = shuffle(set.letters.split(""), rng(session.day)), built = [], found = [], raw = 0, over = false;
   const scoreEl = h("div", { class: "raw" }), cur = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), list = h("div", { class: "found" });
   const form = h("p", { class: "kbd-tip" }, tr("⌨️ Type letters · Enter to submit · Backspace to delete · Space to shuffle"));
-  const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { letters = shuffle(letters); built = []; draw(); } }, tr("🔀 Shuffle")), h("button", { class: "btn", onclick: () => { built = []; draw(); } }, tr("Clear")), h("button", { class: "btn primary", onclick: () => tryWord(built.map(k => letters[k]).join("")) }, tr("Submit word")), skipBtn(() => end()));
+  const ctrls = h("div", { class: "row" }, h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { letters = shuffleFreeTiles(letters, built); draw(); } }, tr("🔀 Shuffle")), h("button", { class: "btn", onclick: () => { built = []; draw(); } }, tr("Clear")), h("button", { class: "btn primary", onclick: () => tryWord(built.map(k => letters[k]).join("")) }, tr("Submit word")));
   body.append(scoreEl, cur, tiles, ctrls, form, list);
   // Update in place (no innerHTML rebuild on each key/submit) so Enter never re-creates the screen or moves focus.
   const slotEls = Array.from({ length: 6 }, () => h("span", { class: "slot" }));
@@ -2367,7 +2421,7 @@ function anagramRush() {
     if (over) return false;
     if (e.key === "Enter") { tryWord(built.map(k => letters[k]).join("")); return; }
     if (e.key === "Backspace") { built.pop(); draw(); return; }
-    if (e.key === " ") { letters = shuffle(letters); built = []; draw(); return; }
+    if (e.key === " ") { letters = shuffleFreeTiles(letters, built); draw(); return; }
     if (/^[a-z]$/i.test(e.key)) { const k = letters.findIndex((l, idx) => l === e.key.toUpperCase() && !built.includes(idx)); if (k >= 0) { built.push(k); draw(); } else { cur.classList.add("shake"); setTimeout(() => cur.classList.remove("shake"), 300); } return; }
     return false;
   };
@@ -2463,17 +2517,23 @@ function emojiQuestion(body, q, value, seconds, done) {
 }
 function thinkFastPerception() {
   const seed = session.practice ? ("practice|" + Math.floor(Math.random() * 1e9)) : ("eagleeye|" + session.key);
-  EagleEye.run({
-    seed: seed,
-    day: session.key,
-    tr: tr,
-    screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
-    actionBar: actionBar,
-    nextBtn: nextBtn,
-    scheduleFit: scheduleFit,
-    onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail)
-  });
+  try {
+    const run = EagleEye.run({
+      seed: seed,
+      day: session.key,
+      tr: tr,
+      screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
+      actionBar: actionBar,
+      nextBtn: nextBtn,
+      scheduleFit: scheduleFit,
+      onRound: track,
+      onDone: (total, detail, body) => catDone(body, total, detail),
+      onError: () => showSlot5Fallback()
+    });
+    if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
+  } catch (e) {
+    showSlot5Fallback();
+  }
 }
 function thinkFastCityStreet() {
   CityStreet.run({
@@ -2502,10 +2562,72 @@ function thinkFastReaction() {
     onDone: (total, detail, body) => catDone(body, total, detail)
   });
 }
+const SLOT5_SRC = {
+  EagleEye: "eagle-eye.js?v=dec1a",
+  CityStreet: "city-street.js?v=cs30b",
+  ReactionTap: "reaction-tap.js?v=tf29c"
+};
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve(true);
+    s.onerror = () => reject(new Error("load " + src));
+    document.head.appendChild(s);
+  });
+}
+function ensureSlot5Modules() {
+  const missing = Object.keys(SLOT5_SRC).filter(k => !window[k]);
+  if (!missing.length) return Promise.resolve(true);
+  return missing.reduce((p, k) => p.then(() => {
+    const src = SLOT5_SRC[k];
+    const bust = (src.indexOf("?") >= 0 ? "&" : "?") + "r=" + Date.now();
+    return loadScriptOnce(src + bust).catch(() => loadScriptOnce(src + bust + "b")).catch(() => false);
+  }), Promise.resolve());
+}
+function slot5Wanted(key) {
+  if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "city";
+  if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "tap";
+  if (key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key)) return "eagle";
+  if (key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28") return "eagle";
+  if (key === "2026-11-29") return "tap";
+  if (key === "2026-11-30") return "city";
+  return null;
+}
+function showSlot5Fallback() {
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Couldn't load"));
+  body.append(h("p", { class: "prompt ee-fallback" }, tr("This game didn't load. Check your connection and try again.")));
+  const bar = actionBar(body);
+  const btn = h("button", { class: "btn primary big", type: "button" }, tr("Try again"));
+  btn.onclick = () => thinkFast();
+  bar.append(btn);
+}
+function runSlot5(kind) {
+  if (kind === "city") return thinkFastCityStreet();
+  if (kind === "tap") return thinkFastReaction();
+  if (kind === "eagle") return thinkFastPerception();
+}
 function thinkFast() {
-  if (window.CityStreet && CityStreet.on(session.key)) return thinkFastCityStreet();
-  if (window.ReactionTap && ReactionTap.on(session.key)) return thinkFastReaction();
-  if (window.EagleEye && EagleEye.on(session.key)) return thinkFastPerception();
+  const key = session && session.key;
+  const ready = slot5Wanted(key);
+  if (ready === "city" && window.CityStreet) return thinkFastCityStreet();
+  if (ready === "tap" && window.ReactionTap) return thinkFastReaction();
+  if (ready === "eagle" && window.EagleEye) return thinkFastPerception();
+  if (ready || !window.EagleEye || !window.CityStreet || !window.ReactionTap) {
+    const body = screen("🧠 " + tr(thinkCatName(key)), tr("Loading…"));
+    body.append(h("p", { class: "prompt" }, tr("Loading…")));
+    return ensureSlot5Modules().then(() => {
+      const again = slot5Wanted(key);
+      if (again === "city" && window.CityStreet) return thinkFastCityStreet();
+      if (again === "tap" && window.ReactionTap) return thinkFastReaction();
+      if (again === "eagle" && window.EagleEye) return thinkFastPerception();
+      if (again) return showSlot5Fallback();
+      return thinkFastPuzzles();
+    });
+  }
+  return thinkFastPuzzles();
+}
+function thinkFastPuzzles() {
   const qs = session.set.thinkFast.map(normPuzzle), vals = [400, 600];
   let total = 0, i = 0; const log = [];
   const ask = () => {
@@ -2590,7 +2712,7 @@ function g1Axes(mode) {
   const label = (mode === "total" ? tr("Score range") + ", " + tr("Number of completed games") : tr("Category") + ", " + tr("Score")) + ". " + tr("No scores are plotted while collection is off.");
   return svgEl("svg", { viewBox: "0 0 " + W + " " + Ht, class: "g1-axes", role: "img", "aria-label": label }, nodes);
 }
-function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=sb2119" }, tr("Privacy"))); }
+function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=dec1a" }, tr("Privacy"))); }
 function g1Date(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key || "")) return "";
   const [y, m, d] = key.split("-").map(Number);

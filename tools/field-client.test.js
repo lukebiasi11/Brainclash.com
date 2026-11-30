@@ -30,7 +30,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   ok("live key is present", /publishableKey:\s*"sb_publishable_[^"]+"/.test(cfgSrc));
   ok("live project url", cfgSrc.includes('url: "https://xhgrcbsshhpvmfwzjtmp.supabase.co"'));
   ok("live function path", fcSrc.includes('"/functions/v1/field-compare/"'));
-  ok("notice date is the go-live day", cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-22"') && !cfgSrc.includes("GO_LIVE_DATE_TBD") && !cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-09"'));
+  ok("notice date is the go-live day", cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-30"') && !cfgSrc.includes("GO_LIVE_DATE_TBD") && !cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-09"'));
   ok("off mode is an override", global.FIELD_COMPARE_ENABLED === false);
 
   FC.onPlay(liveSession({ scores: [] }));
@@ -207,7 +207,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
     "We ask your birth year once to check that you're 13 or older. Only a yes/no result is kept on this device; your birth year isn't sent or saved.",
     "We may remove or change nicknames that are offensive, impersonate someone, or include contact details.",
     "Your nickname and the yes/no age result are saved only on this device so you don't have to enter them each day. Use 'Change name' to replace the nickname, or clear this browser's site data to remove both.",
-    "If you skip the nickname, your score and rank may still appear on the public daily leaderboard under a random tag like 'Player 4821'. The tag is new each day and isn't linked to you or to your other days."
+    "If you skip the nickname, your score and rank may still appear on the public daily leaderboard under an automatic name like 'Gracious Penguin'. The name is generated for that day and isn't linked to you or to your other days."
   ];
   const esBits = [
     "un identificador al azar que no está ligado a tu nombre ni a tu correo",
@@ -225,7 +225,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
     "Te pedimos tu año de nacimiento una vez para confirmar que tienes 13 años o más. Solo se guarda en este dispositivo un resultado de sí o no; tu año de nacimiento no se envía ni se guarda.",
     "Podemos quitar o cambiar apodos ofensivos, que suplanten a otra persona o que incluyan datos de contacto.",
     "Tu apodo y el resultado de sí o no sobre la edad se guardan solo en este dispositivo para que no tengas que ingresarlos cada día. Usa 'Cambiar nombre' para reemplazar el apodo, o borra los datos del sitio en este navegador para eliminar ambos.",
-    "Si no agregas un apodo, tu puntaje y tu lugar pueden aparecer en la clasificación pública del día con una etiqueta al azar como 'Jugador 4821'. La etiqueta cambia cada día y no está vinculada a ti ni a tus otros días."
+    "Si no agregas un apodo, tu puntaje y tu lugar pueden aparecer en la clasificación pública del día con un nombre automático como 'Pingüino Amable'. El nombre se genera para ese día y no está vinculado a ti ni a tus otros días."
   ];
   enBits.forEach(s => ok("notice EN " + s.slice(0, 24), notice.includes(s) && i18n.includes(s)));
   esBits.forEach(s => ok("notice ES " + s.slice(0, 24), notice.includes(s) && i18n.includes(s)));
@@ -238,11 +238,11 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=sb2119c") && indexHtml.includes("field-compare.js?v=g1t12") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
-  ok("footer reaches the notice", indexHtml.includes("privacy.html?v=sb2119"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=g1t12") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  ok("g1 links the same notice", app.includes('href: "privacy.html?v=sb2119"'));
+  ok("g1 links the same notice", app.includes('href: "privacy.html?v=dec1a"'));
   ok("empty snapshot names the status", app.includes('tr("Loading…")') && app.includes('tr("No other results yet")'));
   ok("run start is wired", /function runNext\(\) \{[\s\S]{0,220}fieldNotePlay\(/.test(app));
   ok("finish is wired", /session\.scores\.length >= 5\) fieldNoteFinish\(/.test(app));
