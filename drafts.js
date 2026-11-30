@@ -19,35 +19,35 @@ window.ADMIN_DRAFTS = {
     },
     "history": {
       "type": "timeline",
-      "theme": "From robots to a toy craze",
+      "theme": "From a Pet Rock to Pokémon",
       "events": [
         [
-          "🤖",
-          "Pixar's WALL-E hits theaters",
-          2008
+          "🪨",
+          "The Pet Rock goes on sale",
+          1975
         ],
         [
-          "🏃",
-          "Temple Run comes out on phones",
-          2011
-        ],
-        [
-          "⌚",
-          "The first Apple Watch goes on sale",
-          2015
-        ],
-        [
-          "👰",
-          "Prince Harry marries Meghan Markle",
-          2018
+          "🚗",
+          "The Transformers toy line debuts",
+          1984
         ],
         [
           "🧸",
-          "Labubu toys spark a viral collecting craze",
-          2024
+          "Beanie Babies hit store shelves",
+          1994
+        ],
+        [
+          "📺",
+          "The Pokémon TV series premieres in the US",
+          1998
+        ],
+        [
+          "📱",
+          "Pokémon Go launches",
+          2016
         ]
       ],
-      "explain": "WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018; Labubu toys sparked a viral collecting craze in 2024."
+      "explain": "The Pet Rock went on sale in 1975 after Gary Dahl introduced it at an August trade show; Hasbro's Transformers toys reached US shelves in April 1984; Beanie Babies hit store shelves in early 1994 after Ty introduced them in 1993; the Pokémon TV series premiered in the US on Sept 8, 1998; Pokémon Go launched on July 6, 2016."
     },
     "sports": [
       {
@@ -64,37 +64,48 @@ window.ADMIN_DRAFTS = {
       },
       {
         "type": "text",
-        "q": "Which professional football defensive star, known as J.J., was named a first-team All-Pro five times?",
+        "q": "Which actor starred as Jack in Titanic and later won a Best Actor Oscar for The Revenant?",
         "answers": [
-          "j.j. watt",
-          "jj watt",
-          "j j watt",
-          "justin watt",
-          "justin james watt",
-          "justin j. watt",
-          "justin j watt"
+          "leonardo dicaprio",
+          "leo dicaprio",
+          "leonardo di caprio",
+          "leo di caprio",
+          "dicaprio"
         ],
         "aliases": [
-          "j.j watt",
-          "j.j. watts",
-          "jj watts",
-          "jay jay watt",
-          "jai j. watt",
-          "j.j. wats",
-          "justin watts"
+          "leonardo de caprio",
+          "leo de caprio",
+          "leonardo decaprio",
+          "leo decaprio",
+          "leonardo di-caprio",
+          "leonardo di'caprio",
+          "leonard dicaprio",
+          "leonado dicaprio",
+          "leonardo dicapri",
+          "leonardo dicaprioo",
+          "leonardo di capri",
+          "leonardo",
+          "leo"
+        ],
+        "exactOnly": [
+          "leonardo",
+          "leo"
         ],
         "wrong": [
-          "watt",
-          "james watt",
-          "t.j. watt",
-          "tj watt",
-          "t j watt",
-          "derek watt",
-          "aaron donald",
-          "von miller",
-          "khalil mack"
+          "leonardo da vinci",
+          "da vinci",
+          "davinci",
+          "kate winslet",
+          "jack dawson",
+          "jack",
+          "brad pitt",
+          "tom hanks",
+          "tom cruise",
+          "johnny depp",
+          "matt damon",
+          "titanic"
         ],
-        "explain": "J.J. Watt is an American professional football defensive end who was named a first-team All-Pro five times and retired in 2022."
+        "explain": "Leonardo DiCaprio starred as Jack Dawson in Titanic (1997) and won the Academy Award for Best Actor for The Revenant (2015)."
       },
       {
         "type": "reveal",
@@ -128,7 +139,26 @@ window.ADMIN_DRAFTS = {
         ],
         "explain": "Marshawn Lynch, nicknamed \"Beast Mode,\" is an American professional football running back known for his powerful running style and for snacking on Skittles during games."
       }
-    ]
+    ],
+    "connections": {
+      "groups": [
+        {
+          "name": "Fruits",
+          "words": ["CHERRY", "PEACH", "PLUM"],
+          "pts": 300
+        },
+        {
+          "name": "Rivers",
+          "words": ["NILE", "MISSISSIPPI", "COLORADO"],
+          "pts": 300
+        },
+        {
+          "name": "Companies",
+          "words": ["APPLE", "AMAZON", "TARGET"],
+          "pts": 400
+        }
+      ]
+    }
   }
 };
 window.ADMIN_DRAFTS_ES = {
@@ -144,35 +174,35 @@ window.ADMIN_DRAFTS_ES = {
       ]
     },
     "history": {
-      "theme": "De robots a una fiebre de juguetes",
+      "theme": "De una Pet Rock a Pokémon",
       "events": [
         [
           null,
-          "Llega a los cines WALL-E de Pixar",
+          "Sale a la venta la Pet Rock",
           null
         ],
         [
           null,
-          "Sale Temple Run para celulares",
+          "Se lanza la línea de juguetes Transformers",
           null
         ],
         [
           null,
-          "Sale a la venta el primer Apple Watch",
+          "Los Beanie Babies llegan a las tiendas",
           null
         ],
         [
           null,
-          "El príncipe Harry se casa con Meghan Markle",
+          "Se estrena en EE. UU. la serie de televisión de Pokémon",
           null
         ],
         [
           null,
-          "Los juguetes Labubu desatan una fiebre viral de coleccionistas",
+          "Se lanza Pokémon Go",
           null
         ]
       ],
-      "explain": "WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018; los juguetes Labubu desataron una fiebre viral de coleccionistas en 2024."
+      "explain": "La Pet Rock salió a la venta en 1975, después de que Gary Dahl la presentara en una feria en agosto; los juguetes Transformers de Hasbro llegaron a las tiendas de EE. UU. en abril de 1984; los Beanie Babies llegaron a las tiendas a principios de 1994, tras ser presentados por Ty en 1993; la serie de televisión de Pokémon se estrenó en EE. UU. el 8 de septiembre de 1998; Pokémon Go se lanzó el 6 de julio de 2016."
     },
     "sports": [
       {
@@ -186,8 +216,8 @@ window.ADMIN_DRAFTS_ES = {
         "explain": "\"Un verano sin ti\" de Bad Bunny fue el álbum más exitoso del mundo en 2022."
       },
       {
-        "q": "¿Qué estrella defensiva del fútbol americano profesional, conocida como J.J., fue nombrada All-Pro del primer equipo en cinco ocasiones?",
-        "explain": "J.J. Watt es un ala defensiva estadounidense de fútbol americano profesional que fue All-Pro del primer equipo en cinco ocasiones y se retiró en 2022."
+        "q": "¿Qué actor interpretó a Jack en Titanic y más tarde ganó el Óscar a mejor actor por El renacido?",
+        "explain": "Leonardo DiCaprio interpretó a Jack Dawson en Titanic (1997) y ganó el Óscar a mejor actor por El renacido (2015)."
       },
       {
         "prompt": "Identifica a esta estrella del fútbol americano.",
@@ -198,6 +228,25 @@ window.ADMIN_DRAFTS_ES = {
         ],
         "explain": "Marshawn Lynch, apodado \"Beast Mode\", es un corredor estadounidense de fútbol americano profesional, conocido por su estilo de carrera poderoso y por comer Skittles durante los partidos."
       }
-    ]
+    ],
+    "connections": {
+      "groups": [
+        {
+          "name": "Frutas",
+          "words": ["CEREZA", "DURAZNO", "CIRUELA"],
+          "pts": 300
+        },
+        {
+          "name": "Ríos",
+          "words": ["NILO", "MISISIPI", "COLORADO"],
+          "pts": 300
+        },
+        {
+          "name": "Empresas",
+          "words": ["APPLE", "AMAZON", "TARGET"],
+          "pts": 400
+        }
+      ]
+    }
   }
 };
