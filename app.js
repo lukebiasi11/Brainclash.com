@@ -819,16 +819,15 @@ function globeMap(el, onPick) {
   }
   const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
   function rotateBy(dx, dy, pointer) { // pixels → degrees, slower when zoomed in
-    // Nov 1: was 90/scale (~0.6°/px on phones + inertia → 100°+ per short drag / pole flips). Now ~0.25°/px,
-    // per-event step capped, latitude tilt clamped to ±70° so the globe never flips over a pole.
-    // Nov 3b: 0.45°/px at default zoom on every screen (400px ≈ 180°). No per-event cap: coarse mouse events
-    // (100px+ each) were being clipped to 20°, so a 400px drag only turned ~20-40°. Tilt stays clamped to ±70°.
-    // nov3e: 0.45°/px horiz, 0.3°/px vert (400px ≈ 180°). clientX deltas are already screen px (the globe is never CSS-zoomed).
-    // Touch is a third of that, still divided by zoom, so one finger drag is not a 60–90° spin.
+    // Nov 1: was 90/scale (~0.6°/px on phones + inertia → 100°+ per short drag / pole flips).
+    // nov3e: 0.45°/px horiz, 0.3°/px vert on mouse; touch was a third of that, no inertia, and felt stiff.
+    // nov29: modestly more rotation per pixel, plus a short coast after a flick. Touch is about half of
+    // mouse (was a third). Latitude still clamped to ±70°. Coast is capped so a flick cannot flip a pole.
     const touch = pointer === "touch" || pointer === "pen";
-    const hx = touch ? 0.15 : 0.45, hy = touch ? 0.1 : 0.3;
-    const r = proj.rotate(), ddx = dx * hx / k, ddy = dy * hy / k; // strictly per event, no inertia
+    const hx = touch ? 0.24 : 0.55, hy = touch ? 0.16 : 0.36;
+    const r = proj.rotate(), ddx = dx * hx / k, ddy = dy * hy / k;
     proj.rotate([r[0] + ddx, Math.max(-70, Math.min(70, r[1] - ddy)), 0]); req();
+    return [ddx, -ddy]; // degrees actually applied (lat sign matches the tilt)
   }
   function zoomBy(f, ax, ay) { // optional anchor (canvas px) stays under the finger/cursor
     const a = ax != null && Math.hypot(ax - proj.translate()[0], ay - proj.translate()[1]) < proj.scale() ? proj.invert([ax, ay]) : null;
@@ -854,17 +853,42 @@ function globeMap(el, onPick) {
     if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > TAP_PX) moved = true;
     if (!moved) return;
     const dx = e.clientX - last[0], dy = e.clientY - last[1], now = performance.now(), dt = Math.max(8, now - lastT);
-    touched = true; rotateBy(dx, dy, e.pointerType); last = [e.clientX, e.clientY]; lastT = now;
+    touched = true; rotateBy(dx, dy, e.pointerType);
+    vel[0] = vel[0] * 0.35 + (dx / dt) * 0.65;
+    vel[1] = vel[1] * 0.35 + (dy / dt) * 0.65;
+    last = [e.clientX, e.clientY]; lastT = now;
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
-    if (pts.size === 1) { const p = [...pts.values()][0]; start = last = p; pinch0 = 0; moved = true; return; } // finishing a pinch never drops a pin
+    if (pts.size === 1) { const p = [...pts.values()][0]; start = last = p; pinch0 = 0; moved = true; vel = [0, 0]; return; } // finishing a pinch never drops a pin
     if (pts.size) return;
     if (e.type === "pointerup" && !moved && start) tapAt(e.clientX, e.clientY);
+    else if (e.type === "pointerup" && moved) coast(e.pointerType);
     start = null;
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; }
+  // Light momentum after a drag. High friction, short glide, hard cap on residual degrees
+  // so the globe is not floaty and cannot flip over a pole.
+  function coast(pointer) {
+    const speed = Math.hypot(vel[0], vel[1]);
+    if (speed < 0.04) { vel = [0, 0]; return; } // px/ms: a slow lift should just stop
+    const maxPx = 1.1; // cap a wild flick
+    if (speed > maxPx) { vel[0] *= maxPx / speed; vel[1] *= maxPx / speed; }
+    stopAnim();
+    let leftover = 36; // max residual degrees
+    let tPrev = performance.now();
+    const step = now => {
+      const dt = Math.min(32, Math.max(8, now - tPrev)); tPrev = now;
+      vel[0] *= Math.pow(0.88, dt / 16.67);
+      vel[1] *= Math.pow(0.88, dt / 16.67);
+      if (Math.hypot(vel[0], vel[1]) < 0.02 || leftover <= 0.4) { vel = [0, 0]; anim = null; return; }
+      const applied = rotateBy(vel[0] * dt, vel[1] * dt, pointer) || [0, 0];
+      leftover -= Math.hypot(applied[0], applied[1]);
+      anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
   cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect(); zoomBy(Math.exp(-e.deltaY * 0.0015), e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
   function pickAt(x, y) { // canvas-local px → exact lat/lng; ignores clicks off the disc
     const [cx, cy] = proj.translate(); if (Math.hypot(x - cx, y - cy) > proj.scale()) return;

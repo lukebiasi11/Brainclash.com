@@ -5,7 +5,17 @@
    Round 3: 16 targets, 600 ms life, every 450 ms, 38 px, 4 red, 375 pts.
    A round is hits/targets × round points, minus 10% of that round's points per red tap, floored at 0.
    The category total is the rounded sum, max 1,000. The day total stays 5,000.
-   2026-11-26 through 2026-11-28 stay on Cup Shuffle and Track the Dot. */
+   2026-11-26 through 2026-11-28 stay on Cup Shuffle and Track the Dot.
+
+   Feel matches the practice Page Luke played: a 400 ms lead before the first
+   circle, decoys occupy evenly spaced spawn slots (they are not wedged into
+   the gaps), the visible circle shrinks to 35% of its radius (not to nothing),
+   and the tap target stays at the full starting size for the whole lifetime.
+   Nominal lives, spawn intervals, sizes, and scoring stay as listed above.
+
+   TIMING.gentle is an opt-in for a future day only: it multiplies lifetimes
+   by 1.18 and leaves spawn intervals alone. Set it in DAY_TIMING. It is not
+   used on 2026-11-29. Saved scores are never rewritten. */
 (function (root) {
   "use strict";
   const DAY = "2026-11-29";
@@ -15,6 +25,18 @@
     { targets: 16, life: 600, every: 450, size: 38, decoys: 4, pts: 375 }
   ];
   const MIN_TOUCH = 36;
+  const LEAD_MS = 400; // practice Page: first circle appears 400 ms after Go
+  const VIS_MIN = 0.35; // practice Page: shrinks to 35% of radius, never to 0
+  const VIS_FLOOR = 8; // 4 px radius, same floor as the Page
+  // "standard" is the Page feel. "gentle" is +18% lifetimes for a future day.
+  const TIMING = {
+    standard: { id: "standard", lifeScale: 1 },
+    gentle: { id: "gentle", lifeScale: 1.18 }
+  };
+  const DAY_TIMING = {
+    "2026-11-29": "standard"
+    // Example for a later date: "2026-12-06": "gentle"
+  };
   const HOW = [
     "Tap each blue circle before it shrinks away.",
     "Leave the red circles alone. They cost points."
@@ -32,10 +54,33 @@
     const rounds = ROUNDS.map(r => r.pts);
     return { rounds: rounds, cap: rounds.reduce((a, b) => a + b, 0), dayTotal: null, hard: true };
   }
+  function timingFor(key) {
+    const id = DAY_TIMING[key] || "standard";
+    return TIMING[id] || TIMING.standard;
+  }
+  function lifeFor(spec, timing) {
+    const scale = (timing && timing.lifeScale) || 1;
+    return Math.round(spec.life * scale);
+  }
+  // Remaining-life fraction k (1 at spawn, 0 at expiry) → visible diameter in px.
+  function visualSize(size, k) {
+    const remain = Math.max(0, Math.min(1, Number(k) || 0));
+    return Math.max(VIS_FLOOR, size * (VIS_MIN + (1 - VIS_MIN) * remain));
+  }
+  function hitSize(size) {
+    return Math.max(MIN_TOUCH, Number(size) || 0);
+  }
   function playFor(key) {
     const plan = dayPlan(key);
     if (!plan) return null;
-    return { key: key, rounds: ROUNDS.map(r => Object.assign({}, r)), cap: plan.cap, dayTotal: null };
+    const timing = timingFor(key);
+    return {
+      key: key,
+      rounds: ROUNDS.map(r => Object.assign({}, r, { life: lifeFor(r, timing) })),
+      cap: plan.cap,
+      dayTotal: null,
+      timing: timing.id
+    };
   }
   function scoreRound(hits, targets, reds, pts) {
     const t = targets > 0 ? targets : 1;
@@ -64,21 +109,24 @@
   }
   function rngFor(seed, name) { return mulberry32(xmur3(String(seed) + "|" + name)()); }
 
-  function planRound(seed, index, width, height) {
+  function planRound(seed, index, width, height, timing) {
     const spec = ROUNDS[index];
     if (!spec) return null;
+    const usedTiming = timing || TIMING.standard;
+    const life = lifeFor(spec, usedTiming);
     const w = Math.max(spec.size, Number(width) || 340);
     const h = Math.max(spec.size, Number(height) || 280);
     const rad = spec.size / 2;
     const rng = rngFor(seed, "round" + index);
+    const total = spec.targets + spec.decoys;
+    // Same cadence as the practice Page: decoys take evenly spaced slots,
+    // and the first two circles are never red.
+    const redSlots = new Set();
+    while (redSlots.size < spec.decoys) redSlots.add(2 + Math.floor(rng() * Math.max(1, total - 2)));
     const spawns = [];
-    for (let i = 0; i < spec.targets; i++) spawns.push({ kind: "good", at: i * spec.every });
-    for (let i = 0; i < spec.decoys; i++) {
-      const slot = Math.floor(rng() * Math.max(1, spec.targets - 1));
-      const at = slot * spec.every + Math.round(spec.every * (0.35 + rng() * 0.3));
-      spawns.push({ kind: "bad", at: at });
+    for (let i = 0; i < total; i++) {
+      spawns.push({ kind: redSlots.has(i) ? "bad" : "good", at: LEAD_MS + i * spec.every });
     }
-    spawns.sort((a, b) => a.at - b.at || (a.kind === "bad" ? 1 : -1));
     const placed = [];
     spawns.forEach(s => {
       let best = null;
@@ -89,7 +137,7 @@
         let clash = 0;
         for (let p = 0; p < placed.length; p++) {
           const other = placed[p];
-          const overlaps = s.at < other.at + spec.life && other.at < s.at + spec.life;
+          const overlaps = s.at < other.at + life && other.at < s.at + life;
           if (!overlaps) continue;
           const dist = Math.hypot(other.x - x, other.y - y);
           const need = rad + other.r + 8;
@@ -99,11 +147,11 @@
         if (clash === 0) break;
       }
       placed.push({
-        kind: s.kind, at: s.at, life: spec.life, size: spec.size, r: rad,
+        kind: s.kind, at: s.at, life: life, size: spec.size, r: rad,
         x: best.x, y: best.y
       });
     });
-    return { index: index, spec: spec, width: w, height: h, circles: placed };
+    return { index: index, spec: spec, width: w, height: h, life: life, timing: usedTiming.id, circles: placed };
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -189,7 +237,7 @@
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const width = arena.clientWidth || arena.getBoundingClientRect().width || 340;
     const height = arena.clientHeight || arena.getBoundingClientRect().height || 280;
-    const plan = planRound(seed, index, width, height);
+    const plan = planRound(seed, index, width, height, timingFor(env && env.day));
     const scaleX = width / plan.width;
     const scaleY = height / plan.height;
     arena.setAttribute("data-rt-round", String(index + 1));
@@ -211,14 +259,22 @@
       for (let i = 0; i < soFar.length; i++) sum += Number(soFar[i]) || 0;
       env.onRound(sum);
     }
-    function place(dot, scale) {
-      const d = Math.max(0, dot.size * scale);
+    function place(dot, remain) {
+      const hit = hitSize(dot.size);
+      const vis = visualSize(dot.size, remain);
       const x = dot.x * scaleX;
       const y = dot.y * scaleY;
-      dot.el.style.width = d + "px";
-      dot.el.style.height = d + "px";
-      dot.el.style.left = (x - d / 2) + "px";
-      dot.el.style.top = (y - d / 2) + "px";
+      // The button stays at full size so the tap target does not shrink.
+      // Only the inner disc shrinks, down to 35% like the practice Page.
+      dot.el.style.width = hit + "px";
+      dot.el.style.height = hit + "px";
+      dot.el.style.left = (x - hit / 2) + "px";
+      dot.el.style.top = (y - hit / 2) + "px";
+      if (dot.vis) {
+        dot.vis.style.width = vis + "px";
+        dot.vis.style.height = vis + "px";
+        dot.vis.style.opacity = String(0.55 + 0.45 * Math.max(0, Math.min(1, remain)));
+      }
     }
     function take(dot, kind) {
       if (!dot || dot.done) return;
@@ -242,7 +298,10 @@
           el.dataset.kind = c.kind;
           el.dataset.rt = "live";
           el.setAttribute("aria-label", c.kind === "bad" ? env.tr("Red circle. Don't tap.") : env.tr("Blue circle. Tap."));
-          const dot = { el: el, x: c.x, y: c.y, size: c.size, at: c.at, life: c.life, kind: c.kind, done: false };
+          const vis = node("span", "rt-dot-vis");
+          vis.setAttribute("aria-hidden", "true");
+          el.append(vis);
+          const dot = { el: el, vis: vis, x: c.x, y: c.y, size: c.size, at: c.at, life: c.life, kind: c.kind, done: false };
           place(dot, 1);
           const off = bindTap(el, ev => {
             if (ev && ev.preventDefault) ev.preventDefault();
@@ -262,9 +321,9 @@
           const dot = live[i];
           if (dot.done) continue;
           const age = t - dot.at;
-          const scale = age >= dot.life ? 0 : 1 - age / dot.life;
-          if (scale <= 0.02) { dot.done = true; if (dot.off) dot.off(); dot.el.remove(); }
-          else place(dot, scale);
+          const remain = age >= dot.life ? 0 : 1 - age / dot.life;
+          if (remain <= 0) { dot.done = true; if (dot.off) dot.off(); dot.el.remove(); }
+          else place(dot, remain);
         }
         if (t >= finishAt && spawned >= plan.circles.length) { cancelAnimationFrame(frame); res(); return; }
         frame = requestAnimationFrame(step);
@@ -316,8 +375,11 @@
 
   const api = {
     DAY: DAY, ROUNDS: ROUNDS, MIN_TOUCH: MIN_TOUCH,
+    LEAD_MS: LEAD_MS, VIS_MIN: VIS_MIN, VIS_FLOOR: VIS_FLOOR,
+    TIMING: TIMING, DAY_TIMING: DAY_TIMING,
     HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
+    timingFor: timingFor, lifeFor: lifeFor, visualSize: visualSize, hitSize: hitSize,
     scoreRound: scoreRound, scoreTotal: scoreTotal,
     rngFor: rngFor, planRound: planRound, run: run
   };
