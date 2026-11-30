@@ -138,6 +138,7 @@ function sameScores(before, after) {
 }
 
 function slot5Name(day) {
+  if (day === "2026-11-30") return "City Street";
   if (day === "2026-11-29") return "Reaction Tap";
   if (day === "2026-11-26" || day === "2026-11-27" || day === "2026-11-28") return "Brain Teaser";
   return "Think Fast";
