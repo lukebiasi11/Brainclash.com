@@ -73,7 +73,7 @@ t(CS.DIFF_ES.num.indexOf("Número") === 0 && CS.DIFF_ES.meter.indexOf("Parquíme
 
 const drafts = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, "drafts.js"), "utf8"), { window: drafts });
-t(drafts.ADMIN_DRAFTS["2026-11-30"] && drafts.ADMIN_DRAFTS_ES["2026-11-30"], "11/30 content drafts stay in drafts.js");
+t(!drafts.ADMIN_DRAFTS["2026-11-30"] && !drafts.ADMIN_DRAFTS_ES["2026-11-30"], "11/30 left the drafts");
 
 const document = {
   documentElement: { lang: "en", classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {} } },
