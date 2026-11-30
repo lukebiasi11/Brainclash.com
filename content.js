@@ -1280,7 +1280,22 @@ window.CONTENT = {
               "lon": 32.6
             }
           ]
+        },
+    // 2026-11-30 approved: 2 pins only (Outer Banks, Isle of Skye).
+    {
+      "pins": [
+        {
+          "name": "Outer Banks, North Carolina, USA",
+          "lat": 35.23,
+          "lon": -75.53
+        },
+        {
+          "name": "Isle of Skye, Scotland",
+          "lat": 57.3,
+          "lon": -6.2
         }
+      ]
+    }
 
 
   ],
@@ -2445,7 +2460,40 @@ window.CONTENT = {
             ]
           ],
           "explain": "\"Umbrella\" came out March 29, 2007; Fruit Ninja was released April 20, 2010; \"Uptown Funk\" came out Nov 10, 2014; \"Shape of You\" came out Jan 6, 2017; KPop Demon Hunters premiered in June 2025."
-        }
+        },
+    // 2026-11-30 approved: one 5-event timeline.
+    {
+      "type": "timeline",
+      "theme": "From Pokémon to a royal wedding",
+      "events": [
+        [
+          "⚡",
+          "Pokémon arrives in the US",
+          1998
+        ],
+        [
+          "🤖",
+          "Pixar's WALL-E hits theaters",
+          2008
+        ],
+        [
+          "🏃",
+          "Temple Run comes out on phones",
+          2011
+        ],
+        [
+          "⌚",
+          "The first Apple Watch goes on sale",
+          2015
+        ],
+        [
+          "👰",
+          "Prince Harry marries Meghan Markle",
+          2018
+        ]
+      ],
+      "explain": "Pokémon Red and Blue were released in the US on Sept 28, 1998; WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018."
+    }
 
 
   ],
@@ -4155,7 +4203,99 @@ window.CONTENT = {
             ],
             "explain": "Jake Paul built his fame on Vine and YouTube before becoming a pro boxer in 2020; his brother is Logan Paul."
           }
-        ]
+        ],
+    // 2026-11-30 approved: celebrity / sports MVP (Bad Bunny, Leonardo DiCaprio, Marshawn Lynch).
+    [
+      {
+        "type": "mc",
+        "q": "Which singer released the 2022 smash album \"Un Verano Sin Ti\"?",
+        "options": [
+          "J Balvin",
+          "Karol G",
+          "Peso Pluma",
+          "Bad Bunny"
+        ],
+        "a": 3,
+        "explain": "Bad Bunny's \"Un Verano Sin Ti\" was the most successful album in the world in 2022."
+      },
+      {
+        "type": "text",
+        "q": "Which actor starred as Jack in Titanic and later won a Best Actor Oscar for The Revenant?",
+        "answers": [
+          "leonardo dicaprio",
+          "leo dicaprio",
+          "leonardo di caprio",
+          "leo di caprio",
+          "dicaprio"
+        ],
+        "aliases": [
+          "leonardo de caprio",
+          "leo de caprio",
+          "leonardo decaprio",
+          "leo decaprio",
+          "leonardo di-caprio",
+          "leonardo di'caprio",
+          "leonard dicaprio",
+          "leonado dicaprio",
+          "leonardo dicapri",
+          "leonardo dicaprioo",
+          "leonardo di capri",
+          "leonardo",
+          "leo"
+        ],
+        "exactOnly": [
+          "leonardo",
+          "leo"
+        ],
+        "wrong": [
+          "leonardo da vinci",
+          "da vinci",
+          "davinci",
+          "kate winslet",
+          "jack dawson",
+          "jack",
+          "brad pitt",
+          "tom hanks",
+          "tom cruise",
+          "johnny depp",
+          "matt damon",
+          "titanic"
+        ],
+        "explain": "Leonardo DiCaprio starred as Jack Dawson in Titanic (1997) and won the Academy Award for Best Actor for The Revenant (2015)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this football star.",
+        "clues": [
+          "He is an American professional football running back, famous for running over tacklers.",
+          "He became famous for snacking on Skittles during games.",
+          "His nickname is \"Beast Mode.\""
+        ],
+        "answer": "Marshawn Lynch",
+        "accept": [
+          "Marshawn Lynch",
+          "Marshawn",
+          "Beast Mode",
+          "Beastmode",
+          "Beast-Mode",
+          "Marshawn Lynch Beast Mode",
+          "Marshawnn Lynch",
+          "Marshawn Linch",
+          "Marshawn Lunch",
+          "Marshaun Lynch",
+          "Marsawn Lynch"
+        ],
+        "wrong": [
+          "adrian peterson",
+          "ezekiel elliott",
+          "frank gore",
+          "marshall faulk",
+          "david lynch",
+          "lynch"
+        ],
+        "explain": "Marshawn Lynch, nicknamed \"Beast Mode,\" is an American professional football running back known for his powerful running style and for snacking on Skittles during games."
+      }
+    ]
 
 
   ],
@@ -4455,6 +4595,26 @@ window.CONTENT = {
             "ZAZU",
             "SCROOGE"
           ],
+          "pts": 400
+        }
+      ]
+    },
+    // 2026-11-30 approved: Clusters.
+    {
+      "groups": [
+        {
+          "name": "Fruits",
+          "words": ["CHERRY", "PEACH", "PLUM"],
+          "pts": 300
+        },
+        {
+          "name": "Rivers",
+          "words": ["NILE", "MISSISSIPPI", "COLORADO"],
+          "pts": 300
+        },
+        {
+          "name": "Companies",
+          "words": ["APPLE", "AMAZON", "TARGET"],
           "pts": 400
         }
       ]
@@ -5634,5 +5794,7 @@ window.DAY_OVERRIDES["2026-11-26"] = {"worldRush":62,"history":63,"sports":61};
 window.DAY_OVERRIDES["2026-11-27"] = {"worldRush":63,"history":64,"sports":62};
 window.DAY_OVERRIDES["2026-11-28"] = {"worldRush":64,"history":65,"sports":63};
 window.DAY_OVERRIDES["2026-11-29"] = {"worldRush":65,"history":66,"sports":64};
+// 2026-11-30 approved: World, Time Warp, MVP, and Clusters. Slot 5 is City Street (city-street.js DAYS).
+window.DAY_OVERRIDES["2026-11-30"] = {"worldRush":66,"history":67,"sports":65,"connections":14};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

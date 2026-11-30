@@ -689,11 +689,21 @@ window.CONTENT_ES = {
               "name": "Valle de los Reyes, Egipto"
             }
           ]
+        },
+    // 2026-11-30 approved.
+    {
+      "pins": [
+        {
+          "name": "Outer Banks, Carolina del Norte, EE. UU."
+        },
+        {
+          "name": "Isla de Skye, Escocia"
         }
+      ]
+    }
 
 
-  ],
- "history": [
+  ], "history": [
   null,
   null,
   null,
@@ -2205,11 +2215,42 @@ window.CONTENT_ES = {
             ]
           ],
           "explain": "\"Umbrella\" salió el 29 de marzo de 2007; Fruit Ninja salió el 20 de abril de 2010; \"Uptown Funk\" salió el 10 de noviembre de 2014; \"Shape of You\" salió el 6 de enero de 2017; Las guerreras K-pop se estrenó en junio de 2025."
-        }
+        },
+    // 2026-11-30 approved.
+    {
+      "theme": "De Pokémon a una boda real",
+      "events": [
+        [
+          null,
+          "Pokémon llega a EE. UU.",
+          null
+        ],
+        [
+          null,
+          "Llega a los cines WALL-E de Pixar",
+          null
+        ],
+        [
+          null,
+          "Sale Temple Run para celulares",
+          null
+        ],
+        [
+          null,
+          "Sale a la venta el primer Apple Watch",
+          null
+        ],
+        [
+          null,
+          "El príncipe Harry se casa con Meghan Markle",
+          null
+        ]
+      ],
+      "explain": "Pokémon Rojo y Pokémon Azul salieron en EE. UU. el 28 de septiembre de 1998; WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018."
+    }
 
 
-  ],
- "sports": [
+  ], "sports": [
   null,
   null,
   null,
@@ -3449,11 +3490,36 @@ window.CONTENT_ES = {
             ],
             "explain": "Jake Paul se hizo famoso en Vine y YouTube antes de volverse boxeador profesional en 2020; su hermano es Logan Paul."
           }
-        ]
+        ],
+    // 2026-11-30 approved.
+    [
+      {
+        "q": "¿Qué cantante lanzó en 2022 el exitoso álbum \"Un verano sin ti\"?",
+        "options": [
+          "J Balvin",
+          "Karol G",
+          "Peso Pluma",
+          "Bad Bunny"
+        ],
+        "explain": "\"Un verano sin ti\" de Bad Bunny fue el álbum más exitoso del mundo en 2022."
+      },
+      {
+        "q": "¿Qué actor interpretó a Jack en Titanic y más tarde ganó el Óscar a mejor actor por El renacido?",
+        "explain": "Leonardo DiCaprio interpretó a Jack Dawson en Titanic (1997) y ganó el Óscar a mejor actor por El renacido (2015)."
+      },
+      {
+        "prompt": "Identifica a esta estrella del fútbol americano.",
+        "clues": [
+          "Es un corredor estadounidense de fútbol americano profesional, famoso por arrollar a la defensa.",
+          "Se hizo famoso por comer Skittles durante los partidos.",
+          "Su apodo es \"Beast Mode\"."
+        ],
+        "explain": "Marshawn Lynch, apodado \"Beast Mode\", es un corredor estadounidense de fútbol americano profesional, conocido por su estilo de carrera poderoso y por comer Skittles durante los partidos."
+      }
+    ]
 
 
-  ],
- "thinkFast": [
+  ], "thinkFast": [
   null,
   null,
   null,
@@ -4565,6 +4631,25 @@ window.CONTENT_ES = {
           "ZAZU",
           "RICO MCPATO"
         ],
+        "pts": 400
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Frutas",
+        "words": ["CEREZA", "DURAZNO", "CIRUELA"],
+        "pts": 300
+      },
+      {
+        "name": "Ríos",
+        "words": ["NILO", "MISISIPI", "COLORADO"],
+        "pts": 300
+      },
+      {
+        "name": "Empresas",
+        "words": ["APPLE", "AMAZON", "TARGET"],
         "pts": 400
       }
     ]
