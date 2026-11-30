@@ -768,6 +768,9 @@ function catDone(body, score, detail) {
 
 // ---------- maps ----------
 // Spinnable orthographic globe (d3-geo + topojson-client + world-atlas / Natural Earth). No labels, no tiles.
+// Each pin round starts centered on the continental USA so players do not have to spin over from Africa.
+const GLOBE_HOME = { lat: 39, lon: -98 };
+function globeHomeRotate() { return [-GLOBE_HOME.lon, -GLOBE_HOME.lat, 0]; }
 function globeMap(el, onPick) {
   const d3 = window.d3, topo = window.WORLD_ATLAS_110M;
   const land = window.topojson.feature(topo, topo.objects.land);
@@ -780,7 +783,7 @@ function globeMap(el, onPick) {
     h("button", { type: "button", "aria-label": "Zoom out", onclick: () => zoomBy(1 / 1.4) }, "−")));
   const ctx = cv.getContext("2d");
   const gl = window.BCGlobeGL ? window.BCGlobeGL(el, cv, () => req()) : null; // realistic WebGL layer (globe-gl.js); null → flat fallback
-  const proj = d3.geoOrthographic().clipAngle(90).precision(0.6).rotate([-20, -20, 0]);
+  const proj = d3.geoOrthographic().clipAngle(90).precision(0.6).rotate(globeHomeRotate());
   const path = d3.geoPath(proj, ctx);
   let W = 0, H = 0, dpr = 1, base = 1, k = 1, K_MIN = 0.9, K_MAX = 24; // 24× lets small island groups (e.g. Hawaii) fill the screen
   let guess = null, target = null, locked = false, focusX = false, touched = false, raf = 0, vel = [0, 0], anim = null;
@@ -945,7 +948,10 @@ function globeMap(el, onPick) {
 function svgMap(el, onPick) {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
-  let vb = [0, 0, 1000, 500];
+  const toXY = p => [(p.lon + 180) / 360 * 1000, (90 - p.lat) / 180 * 500];
+  const home = toXY(GLOBE_HOME);
+  // Same default zoom as before (full-world 1000×500), panned so the USA is in the centre.
+  let vb = [home[0] - 500, home[1] - 250, 1000, 500];
   svg.setAttribute("class", "map");
   svg.innerHTML = `<rect x="-500" y="-500" width="2000" height="1500" class="sea"/><path class="land" d="${window.LAND_PATH}"/><g class="marks"></g>`;
   const setVB = () => svg.setAttribute("viewBox", vb.join(" "));
@@ -953,7 +959,6 @@ function svgMap(el, onPick) {
   const zoom = f => { const cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2; vb[2] = Math.min(1000, Math.max(80, vb[2] * f)); vb[3] = vb[2] / 2; vb[0] = cx - vb[2] / 2; vb[1] = cy - vb[3] / 2; setVB(); };
   el.append(svg, h("div", { class: "zbtns" }, h("button", { onclick: () => zoom(0.6) }, "+"), h("button", { onclick: () => zoom(1 / 0.6) }, "−")));
   const marks = svg.querySelector(".marks");
-  const toXY = p => [(p.lon + 180) / 360 * 1000, (90 - p.lat) / 180 * 500];
   const r = () => vb[2] / 120;
   const draw = (p, cls) => { const [x, y] = toXY(p); const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r()); c.setAttribute("class", "spin " + cls); marks.append(c); };
   let locked = false, down = null;
@@ -967,7 +972,10 @@ function svgMap(el, onPick) {
     const g = { lon: Math.max(-180, Math.min(180, p.x / 1000 * 360 - 180)), lat: Math.max(-90, Math.min(90, 90 - p.y / 500 * 180)) };
     marks.innerHTML = ""; draw(g, "guess"); onPick(g);
   });
-  return { reveal(t, g) { locked = true; draw(t, "target"); if (g) { const [x1, y1] = toXY(g), [x2, y2] = toXY(t); const l = document.createElementNS(NS, "line"); Object.entries({ x1, y1, x2, y2, class: "dist" }).forEach(([k, v]) => l.setAttribute(k, v)); marks.prepend(l); } } };
+  const api = { reveal(t, g) { locked = true; draw(t, "target"); if (g) { const [x1, y1] = toXY(g), [x2, y2] = toXY(t); const l = document.createElementNS(NS, "line"); Object.entries({ x1, y1, x2, y2, class: "dist" }).forEach(([k, v]) => l.setAttribute(k, v)); marks.prepend(l); } },
+    _state: () => ({ vb: vb.slice(), center: { lon: (vb[0] + vb[2] / 2) / 1000 * 360 - 180, lat: 90 - (vb[1] + vb[3] / 2) / 500 * 180 } }) };
+  el._map = api;
+  return api;
 }
 
 // ---------- 1. World Rush ----------
