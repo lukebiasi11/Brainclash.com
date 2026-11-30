@@ -72,7 +72,7 @@ t(/SLOT-5 SCHEDULE/.test(src) && /const DAYS = \["2026-11-30"\];/.test(src), "th
 t(/pointerdown/.test(src) && /pointerup/.test(src) && /click/.test(src) && /dblclick/.test(src) && /isCleanTap/.test(src) && /isDoubleTap/.test(src), "scenes take a double tap or double click, not a single pointerdown");
 t(/cs-play/.test(src) && /cs-play/.test(css) && /!k\.classList\.contains\("cs-play"\)/.test(app), "the play area is excluded from fit-screen zoom");
 t(/STACK_AT = 500/.test(src) && /\.cs-scenes\{/.test(css) && /flex-direction:column/.test(css) && /\.cs-scenes\.cs-row\{flex-direction:row/.test(css) && /overflow:hidden/.test(css) && /touch-action:none/.test(css) && /overscroll-behavior:none/.test(css) && !/body\.in-game \.game-body>\.cs-play\{[^}]*overflow-y:auto/.test(css) && !/\.cs-hud\{[^}]*position:sticky/.test(css), "scenes stack on a 390px phone, sit side by side from 500px, and do not scroll the page");
-t(index.includes("city-street.js?v=cs1a") && admin.includes("city-street.js?v=cs1a") && index.includes("app.js?v=cs1a") && admin.includes("app.js?v=cs1a") && index.includes("style.css?v=cs1a") && index.includes("i18n.js?v=cs1a"), "the page loads city-street, app, style, and i18n at cs1a");
+t(index.includes("city-street.js?v=cs1a") && admin.includes("city-street.js?v=cs1a") && index.includes("app.js?v=mm1b") && admin.includes("app.js?v=mm1b") && index.includes("style.css?v=mm1b") && index.includes("i18n.js?v=mm1b"), "the page loads city-street at cs1a and app, style, and i18n at mm1b");
 t(/GLOBE_HOME = \{ lat: 39, lon: -98 \}/.test(app) && /rotate\(globeHomeRotate\(\)\)/.test(app) && /toXY\(GLOBE_HOME\)/.test(app), "the globe and flat map start on the continental USA");
 t(!/rotate\(\[-20, -20, 0\]\)/.test(app), "the Africa-centred opening rotate is gone");
 t(/haversine/.test(app) && /pinPointsFor/.test(app), "pin scoring and distance math stay in place");
@@ -80,7 +80,7 @@ t(/function slot5Wanted\(key\) \{[\s\S]*CityStreet[\s\S]*ReactionTap[\s\S]*Eagle
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/PREVIEW_KEY && !isNaN\(dayOfKey\(PREVIEW_KEY\)\)/.test(app) && /session = newSession\(true\); session\.key = PREVIEW_KEY/.test(app) && /if \(session && !session\.practice\) store\.set/.test(app), "?preview=YYYY-MM-DD starts a practice run and save() skips it");
 t(/Monday, Nov 30, 2026\. City Street/.test(admin) && /Calle de la Ciudad/.test(admin), "the admin card names City Street");
-t(/function cityStreetParts/.test(admin) && /tfName = cs \? "City Street"/.test(admin), "admin uses the City Street card when the day is not a draft");
+t(/function cityStreetParts/.test(admin) && /tfName = (mm \? "Memory Match" : )?cs \? "City Street"/.test(admin), "admin uses the City Street card when the day is not a draft");
 
 const i18n = require("../i18n.js");
 t(i18n.ES["City Street"] === "Calle de la Ciudad", "Spanish tab name");
@@ -127,7 +127,8 @@ t(sandbox.DGScore.slot5Name("2026-11-22") === "Think Fast", "a stored Think Fast
 t(sandbox.DGScore.slot5Name("2026-11-26") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-11-28") === "Brain Teaser", "stored Brain Teaser days stay Brain Teaser");
 t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 stays Reaction Tap");
 t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street", "11/30 slot 5 is City Street");
-t(sandbox.DGScore.slot5Name("2026-12-01") === "Think Fast", "a later unscheduled day stays Think Fast");
+t(sandbox.DGScore.slot5Name("2026-12-01") === "Memory Match", "12/1 is Memory Match");
+t(sandbox.DGScore.slot5Name("2026-12-02") === "Think Fast", "a later unscheduled day stays Think Fast");
 t(sandbox.DGTest.cap("2026-11-30", 4) === 1000 && sandbox.DGTest.cap("2026-11-30", 0) === 1000, "11/30 category caps stay 1,000");
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000, "11/29 Reaction Tap cap is unchanged");
 t(/return 5000/.test(app), "the day total function still returns 5,000");

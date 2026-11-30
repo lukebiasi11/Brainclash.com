@@ -28,7 +28,12 @@ function isBrainTeaserDay(key) {
   if (key && window.EagleEye && typeof EagleEye.on === "function") return !!EagleEye.on(key);
   return key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28";
 }
+function memoryMatchDay(key) {
+  if (key && window.MemoryMatch && typeof MemoryMatch.on === "function") return !!MemoryMatch.on(key);
+  return key === "2026-12-01";
+}
 function thinkCatName(key) {
+  if (memoryMatchDay(key)) return "Memory Match";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
   return isBrainTeaserDay(key) ? "Brain Teaser" : "Think Fast";
@@ -38,7 +43,8 @@ function catsFor(key) {
   if (list[4]) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
-    if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
+    if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
+    else if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
     else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
   }
   return list;
@@ -389,6 +395,10 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
+  if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
+    const mm = MemoryMatch.dayPlan(key);
+    if (mm) return mm.cap;
+  }
   if (index === 4 && window.CityStreet && CityStreet.dayPlan) {
     const street = CityStreet.dayPlan(key);
     if (street) return street.cap;
@@ -753,7 +763,9 @@ function introText(id) {
         : window.Answers && Answers.anagramStrict(session.key)
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points. No penalty for wrong guesses.")
         : tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 25, 5 = 50, 6 = 100. No penalty for wrong guesses.")) },
-    think: (window.CityStreet && CityStreet.on(session.key))
+    think: memoryMatchDay(session.key)
+      ? tr(window.MemoryMatch ? MemoryMatch.INTRO : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is 100 points. Clear the board to earn up to 200 more for time left. Your first 4 misses are free; after that each miss costs 15. Up to 1,000 points.")
+      : (window.CityStreet && CityStreet.on(session.key))
       ? tr(CityStreet.INTRO)
       : (window.ReactionTap && ReactionTap.on(session.key))
       ? tr(ReactionTap.INTRO)
@@ -765,6 +777,13 @@ function introText(id) {
         tr("Follow the orange dots."), tr("Tap them when they stop."))
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
   }[id];
+  if (id === "think" && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
+    // The 1.5 s peek is the whole game: call it out above the rules (Luke, Nov 30).
+    return h("div", { class: "mm-intro" },
+      h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
+        h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, tr(MemoryMatch.PEEK_LINE))),
+      h("p", { class: "muted" }, t));
+  }
   return h("p", { class: "muted" }, typeof t === "string" ? t : t[wordGameFor(session.day).id]);
 }
 function runNext() {
@@ -2562,7 +2581,32 @@ function thinkFastReaction() {
     onDone: (total, detail, body) => catDone(body, total, detail)
   });
 }
+function thinkFastMemory() {
+  try {
+    const run = MemoryMatch.run({
+      seed: MemoryMatch.seedFor(session.key),
+      day: session.key,
+      tr: tr,
+      screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
+      actionBar: actionBar,
+      nextBtn: nextBtn,
+      scheduleFit: scheduleFit,
+      // Quiet track: same saved partial as track(), without the header "+N" pop and score bump,
+      // so nothing pulses during play (Luke, Nov 30).
+      onRound: trackQuiet,
+      onDone: (total, detail, body) => catDone(body, total, detail)
+    });
+    if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
+  } catch (e) {
+    showSlot5Fallback();
+  }
+}
+function trackQuiet(pts) {
+  if (!session || session.inProgress == null) return;
+  session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
+}
 const SLOT5_SRC = {
+  MemoryMatch: "memory-match.js?v=mm1b",
   EagleEye: "eagle-eye.js?v=dec1a",
   CityStreet: "city-street.js?v=cs1a",
   ReactionTap: "reaction-tap.js?v=tf29c"
@@ -2586,6 +2630,7 @@ function ensureSlot5Modules() {
   }), Promise.resolve());
 }
 function slot5Wanted(key) {
+  if (memoryMatchDay(key)) return "memory";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "city";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "tap";
   if (key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key)) return "eagle";
@@ -2603,6 +2648,7 @@ function showSlot5Fallback() {
   bar.append(btn);
 }
 function runSlot5(kind) {
+  if (kind === "memory") return thinkFastMemory();
   if (kind === "city") return thinkFastCityStreet();
   if (kind === "tap") return thinkFastReaction();
   if (kind === "eagle") return thinkFastPerception();
@@ -2610,14 +2656,16 @@ function runSlot5(kind) {
 function thinkFast() {
   const key = session && session.key;
   const ready = slot5Wanted(key);
+  if (ready === "memory" && window.MemoryMatch) return thinkFastMemory();
   if (ready === "city" && window.CityStreet) return thinkFastCityStreet();
   if (ready === "tap" && window.ReactionTap) return thinkFastReaction();
   if (ready === "eagle" && window.EagleEye) return thinkFastPerception();
-  if (ready || !window.EagleEye || !window.CityStreet || !window.ReactionTap) {
+  if (ready || !window.EagleEye || !window.CityStreet || !window.ReactionTap || !window.MemoryMatch) {
     const body = screen("🧠 " + tr(thinkCatName(key)), tr("Loading…"));
     body.append(h("p", { class: "prompt" }, tr("Loading…")));
     return ensureSlot5Modules().then(() => {
       const again = slot5Wanted(key);
+      if (again === "memory" && window.MemoryMatch) return thinkFastMemory();
       if (again === "city" && window.CityStreet) return thinkFastCityStreet();
       if (again === "tap" && window.ReactionTap) return thinkFastReaction();
       if (again === "eagle" && window.EagleEye) return thinkFastPerception();

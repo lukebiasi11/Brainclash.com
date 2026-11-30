@@ -74,7 +74,9 @@ function items(set) {
       else odd(wn, 1);
     }
   } catch (e) { odd("Word Nerd", 1); }
-  if (window.CityStreet && set && typeof set.day === "number" && CityStreet.onEpoch(set.day)) {
+  if (window.MemoryMatch && set && typeof set.day === "number" && MemoryMatch.onEpoch(set.day)) {
+    MemoryMatch.HOW.forEach((line, i) => add("Memory Match", i + 1, line, i === 2 ? "up to 1,000 pts" : ""));
+  } else if (window.CityStreet && set && typeof set.day === "number" && CityStreet.onEpoch(set.day)) {
     CityStreet.DIFFS.forEach((d, i) => add("City Street", i + 1, d.label, "100 pts"));
     CityStreet.HOW.forEach((line, i) => add("City Street", CityStreet.DIFFS.length + i + 1, line, ""));
   } else if (window.ReactionTap && set && typeof set.day === "number" && ReactionTap.onEpoch(set.day)) {
@@ -116,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.head.append(st);
   const btn = document.createElement("button"); btn.id = "bc-flag"; btn.type = "button"; btn.textContent = "👎 Disapprove"; document.body.append(btn);
   const current = () => {
-    const ci = Math.min(P.cat(), 4), names = ["World Rush", "Time Warp", "MVP", "Word Nerd", (window.CityStreet && CityStreet.on(P.key) ? "City Street" : window.ReactionTap && ReactionTap.on(P.key) ? "Reaction Tap" : "Brain Teaser")];
+    const ci = Math.min(P.cat(), 4), names = ["World Rush", "Time Warp", "MVP", "Word Nerd", (window.MemoryMatch && MemoryMatch.on(P.key) ? "Memory Match" : window.CityStreet && CityStreet.on(P.key) ? "City Street" : window.ReactionTap && ReactionTap.on(P.key) ? "Reaction Tap" : "Brain Teaser")];
     const list = items(window.BCDaily.getDailySet(P.key)).filter(x => x.cat.startsWith(names[ci]));
     const screen = [...document.querySelectorAll("#app .prompt, #app h2")].map(e => e.textContent.trim()).filter(Boolean).join(" | ");
     const core = x => x.prompt.replace(/^(Pin|Order): /, "").split(" — ")[0].slice(0, 40);
