@@ -5610,7 +5610,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap.
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};

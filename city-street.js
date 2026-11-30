@@ -1,0 +1,517 @@
+/* City Street, a side-by-side Spot the Difference Brain Teaser for slot 5.
+   Matches the practice Page: a busy street, 8 subtle differences, 45 seconds,
+   100 points per find, leftover time worth up to 100 if all 8 are found,
+   a combo bonus for finds within 3.5 seconds, a miss costs 40 points and
+   4 seconds, a hint costs 80 (up to 2), and the score is clamped 0-1,000.
+   The category is worth 1,000. The day total stays 5,000.
+   A stored day keeps the slot-5 label it was played under.
+
+   SLOT-5 SCHEDULE. Swap or add dates in DAYS to play City Street on another
+   day. Leave a date in the list after it has been played so stored results
+   keep the City Street name. */
+(function (root) {
+  "use strict";
+  const DAYS = ["2026-11-30"];
+  const NAME = "City Street";
+  const TIME_MS = 45000;
+  const FIND_PTS = 100;
+  const TIME_BONUS = 100;
+  const WRONG_COST = 40;
+  const HINT_COST = 80;
+  const HINTS = 2;
+  const WRONG_MS = 4000;
+  const COMBO_MS = 3500;
+  const CAP = 1000;
+  const VW = 320;
+  const VH = 240;
+  const STACK_AT = 500;
+  const HIT_PAD = 10;
+
+  const DIFFS = [
+    { id: "num", label: "Building number 128 vs 126", x: 50, y: 124, r: 22 },
+    { id: "clock", label: "Clock at 10:10 vs 10:12", x: 156, y: 40, r: 24 },
+    { id: "hours", label: "Cafe hours 7-7 vs 7-6", x: 50, y: 148, r: 20 },
+    { id: "window", label: "One office window unlit", x: 168, y: 96, r: 18 },
+    { id: "pigeon", label: "Pigeon missing from the ledge", x: 20, y: 52, r: 20 },
+    { id: "awning", label: "Cafe awning stripe pattern", x: 50, y: 108, r: 24 },
+    { id: "meter", label: "Parking meter 25 vs 35", x: 22, y: 168, r: 20 },
+    { id: "puddle", label: "Lamp reflection in the puddle", x: 208, y: 216, r: 24 }
+  ];
+  const DIFF_ES = {
+    num: "Número del edificio 128 vs 126",
+    clock: "Reloj a las 10:10 vs 10:12",
+    hours: "Horario del café 7-7 vs 7-6",
+    window: "Una ventana de oficina apagada",
+    pigeon: "Falta la paloma en la cornisa",
+    awning: "Patrón de rayas del toldo",
+    meter: "Parquímetro 25 vs 35",
+    puddle: "Reflejo de la farola en el charco"
+  };
+
+  const HOW = [
+    "Compare the original street with the one below it (or beside it on a wider screen).",
+    "Tap each difference. A miss costs 40 points and 4 seconds.",
+    "A hint pulses one spot and costs 80 points."
+  ];
+  const HOW_ES = [
+    "Compara la calle original con la de abajo (o al lado, en una pantalla más ancha).",
+    "Toca cada diferencia. Un toque fallido resta 40 puntos y 4 segundos.",
+    "Una pista señala un lugar y cuesta 80 puntos."
+  ];
+  const INTRO = "Eight subtle differences on a busy street, 45 seconds. Look for small text, a slightly different time, a missing pigeon, a window, a reflection. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A miss costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
+  const INTRO_ES = "Ocho diferencias sutiles en una calle concurrida, 45 segundos. Fíjate en textos pequeños, una hora un poco distinta, una paloma que falta, una ventana y un reflejo. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
+
+  function on(key) { return DAYS.indexOf(key) >= 0; }
+  function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
+  function dayPlan(key) {
+    if (!on(key)) return null;
+    return { cap: CAP, dayTotal: null, diffs: DIFFS.length, time: TIME_MS, find: FIND_PTS };
+  }
+  function playFor(key) {
+    const plan = dayPlan(key);
+    if (!plan) return null;
+    return { key: key, cap: plan.cap, dayTotal: null, diffs: DIFFS.slice(), time: TIME_MS };
+  }
+
+  function clampScore(n) { return Math.max(0, Math.min(CAP, Math.round(n))); }
+  function comboExtra(streak) { return 15 + streak * 10; }
+  function timeBonus(leftMs, allFound) {
+    if (!allFound) return 0;
+    const left = Math.max(0, Math.min(TIME_MS, Number(leftMs) || 0));
+    return Math.round((left / TIME_MS) * TIME_BONUS);
+  }
+  function scoreOf(found, combo, leftMs, allFound, wrongs, hints) {
+    const finds = Math.max(0, Number(found) || 0) * FIND_PTS;
+    const extra = Math.max(0, Number(combo) || 0);
+    const bonus = timeBonus(leftMs, allFound);
+    const penalty = Math.max(0, Number(wrongs) || 0) * WRONG_COST + Math.max(0, Number(hints) || 0) * HINT_COST;
+    return clampScore(finds + extra + bonus - penalty);
+  }
+  function hitTest(found, x, y) {
+    const seen = found || [];
+    let best = null;
+    let bestD = 1e9;
+    for (let i = 0; i < DIFFS.length; i++) {
+      const d = DIFFS[i];
+      const dist = Math.hypot(x - d.x, y - d.y);
+      if (dist <= d.r + HIT_PAD && dist < bestD) { best = d; bestD = dist; }
+    }
+    if (!best) return { kind: "miss", x: x, y: y };
+    if (seen.indexOf(best.id) >= 0) return { kind: "repeat", x: x, y: y, diff: best };
+    return { kind: "hit", x: x, y: y, diff: best };
+  }
+
+  function hands(cx, cy, hour, min, hLen, mLen) {
+    const hA = ((hour * 30 + min * 0.5 - 90) * Math.PI) / 180;
+    const mA = ((min * 6 - 90) * Math.PI) / 180;
+    return {
+      hx: cx + Math.cos(hA) * hLen, hy: cy + Math.sin(hA) * hLen,
+      mx: cx + Math.cos(mA) * mLen, my: cy + Math.sin(mA) * mLen
+    };
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function reducedMotion() {
+    try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch (e) { return false; }
+  }
+  function node(tag, cls) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  }
+  function connected(el) { return !!(el && el.isConnected !== false); }
+  function nowMs() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+  function bindTap(el, fn) {
+    const pending = [];
+    const onPointer = ev => { pending.push(nowMs()); fn(ev); };
+    const onClick = ev => {
+      const t = nowMs();
+      const i = pending.findIndex(at => t - at < 350);
+      if (i >= 0) { pending.splice(i, 1); if (ev && ev.preventDefault) ev.preventDefault(); return; }
+      fn(ev);
+    };
+    el.addEventListener("pointerdown", onPointer);
+    el.addEventListener("click", onClick);
+    return () => { el.removeEventListener("pointerdown", onPointer); el.removeEventListener("click", onClick); };
+  }
+
+  function streetMarkup(variant) {
+    const v = variant;
+    const clk = hands(156, 40, 10, v === "a" ? 10 : 12, 7, 10);
+    let windows = "";
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 4; c++) {
+        const x = 110 + c * 22, y = 68 + r * 20;
+        const unlit = v === "b" && r === 1 && c === 2;
+        windows += '<rect x="' + x + '" y="' + y + '" width="16" height="14" fill="' + (unlit ? "#3A3A48" : "#F7E7A0") + '" stroke="#8A7A68" stroke-width="1"/>';
+      }
+    }
+    let rightWins = "";
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 3; c++) {
+        rightWins += '<rect x="' + (222 + c * 30) + '" y="' + (52 + r * 26) + '" width="18" height="16" fill="#E8D9A0" stroke="#4E5A64" stroke-width="1"/>';
+      }
+    }
+    const awning = v === "a"
+      ? '<rect x="10" y="100" width="14" height="12" fill="#F4F0E6"/><rect x="26" y="100" width="14" height="12" fill="#3B6FA0"/><rect x="42" y="100" width="14" height="12" fill="#F4F0E6"/><rect x="58" y="100" width="14" height="12" fill="#3B6FA0"/><rect x="74" y="100" width="14" height="12" fill="#F4F0E6"/>'
+      : '<rect x="10" y="100" width="14" height="12" fill="#F4F0E6"/><rect x="26" y="100" width="14" height="12" fill="#3B6FA0"/><rect x="42" y="100" width="14" height="12" fill="#2A5280"/><rect x="58" y="100" width="14" height="12" fill="#3B6FA0"/><rect x="74" y="100" width="14" height="12" fill="#F4F0E6"/>';
+    const pigeon = v === "a"
+      ? '<g><ellipse cx="20" cy="54" rx="7" ry="4" fill="#5A5348"/><circle cx="26" cy="52" r="3" fill="#5A5348"/><path d="M28 52 L31 51" stroke="#C4A060" stroke-width="1"/></g>'
+      : "";
+    const reflect = v === "a" ? '<path d="M214 214 L218 200 L222 214" fill="none" stroke="#F3E2A0" stroke-width="2" opacity="0.7"/>' : "";
+    const font = "Bricolage Grotesque,system-ui,sans-serif";
+    return (
+      '<rect width="' + VW + '" height="' + VH + '" fill="#6A6A70"/>' +
+      '<rect width="' + VW + '" height="118" fill="#7EA8C9"/>' +
+      '<circle cx="292" cy="22" r="12" fill="#F3E2A0" opacity="0.9"/>' +
+      '<path d="M40 48 Q70 38 100 52 Q80 58 50 54 Z" fill="#E8F2F8" opacity="0.7"/>' +
+      '<rect x="210" y="36" width="110" height="132" fill="#6D7C8A"/>' +
+      '<rect x="210" y="36" width="110" height="8" fill="#556370"/>' +
+      rightWins +
+      '<rect x="100" y="18" width="110" height="150" fill="#D4C8B4"/>' +
+      '<rect x="100" y="18" width="110" height="8" fill="#B8AB96"/>' +
+      '<circle cx="156" cy="40" r="15" fill="#F8F4EA" stroke="#5A4634" stroke-width="2.5"/>' +
+      '<line x1="156" y1="40" x2="' + clk.mx + '" y2="' + clk.my + '" stroke="#2A2010" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<line x1="156" y1="40" x2="' + clk.hx + '" y2="' + clk.hy + '" stroke="#C44536" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="156" cy="40" r="1.6" fill="#2A2010"/>' +
+      windows +
+      '<rect x="124" y="140" width="62" height="28" fill="#5A3A2A"/>' +
+      '<text x="155" y="158" text-anchor="middle" font-size="11" font-weight="700" font-family="' + font + '" fill="#F4E6C8">BOOKS</text>' +
+      '<rect x="0" y="48" width="100" height="120" fill="#C4785A"/>' +
+      '<rect x="0" y="48" width="100" height="8" fill="#A45C44"/>' +
+      '<path d="M0 56 H100 M0 72 H100 M0 88 H100" stroke="#B06850" stroke-width="1"/>' +
+      '<rect x="8" y="98" width="84" height="16" fill="#3B6FA0"/>' +
+      awning +
+      '<text x="50" y="88" text-anchor="middle" font-size="12" font-weight="700" font-family="' + font + '" fill="#F4E6C8">CAFE</text>' +
+      '<rect x="32" y="128" width="36" height="40" fill="#6A3A28"/>' +
+      '<rect x="36" y="132" width="28" height="16" fill="#C8E4F0"/>' +
+      '<text x="50" y="122" text-anchor="middle" font-size="11" font-weight="700" font-family="' + font + '" fill="#F4E6C8">' + (v === "a" ? "128" : "126") + '</text>' +
+      '<text x="50" y="144" text-anchor="middle" font-size="8" font-weight="700" font-family="' + font + '" fill="#2A2010">' + (v === "a" ? "7-7" : "7-6") + '</text>' +
+      '<rect x="8" y="78" width="20" height="12" fill="#E8D9A0" stroke="#8A5A44" stroke-width="1"/>' +
+      '<rect x="72" y="78" width="20" height="12" fill="#E8D9A0" stroke="#8A5A44" stroke-width="1"/>' +
+      '<rect x="10" y="74" width="6" height="6" fill="#3F8F4E"/>' +
+      '<rect x="16" y="72" width="6" height="7" fill="#67B36A"/>' +
+      pigeon +
+      '<rect y="168" width="' + VW + '" height="22" fill="#C8C0B4"/>' +
+      '<rect y="190" width="' + VW + '" height="50" fill="#5C5C62"/>' +
+      '<rect y="188" width="' + VW + '" height="3" fill="#D8D0C4"/>' +
+      '<path d="M0 214 H320" stroke="#D4C45A" stroke-width="3" stroke-dasharray="12 10"/>' +
+      '<rect x="16" y="150" width="12" height="38" fill="#6A6A70"/>' +
+      '<rect x="12" y="146" width="20" height="16" rx="2" fill="#2A2A2E"/>' +
+      '<text x="22" y="157" text-anchor="middle" font-size="8" font-weight="700" font-family="' + font + '" fill="#7CF0A0">' + (v === "a" ? "25" : "35") + '</text>' +
+      '<path d="M248 188 L252 168 H260 L264 188 Z" fill="#C44536"/>' +
+      '<rect x="250" y="176" width="12" height="6" fill="#E8E8E8"/>' +
+      '<ellipse cx="208" cy="220" rx="28" ry="8" fill="#3A4A58" opacity="0.7"/>' +
+      reflect +
+      '<rect x="118" y="198" width="52" height="18" rx="3" fill="#3A3A48"/>' +
+      '<circle cx="128" cy="218" r="6" fill="#2A2A2E"/>' +
+      '<circle cx="158" cy="218" r="6" fill="#2A2A2E"/>' +
+      '<rect x="140" y="192" width="22" height="10" fill="#6A8CAA"/>' +
+      '<line x1="292" y1="188" x2="292" y2="70" stroke="#4A4A50" stroke-width="3"/>' +
+      '<circle cx="292" cy="68" r="6" fill="#F3E2A0" opacity="0.85"/>' +
+      '<circle cx="292" cy="68" r="14" fill="#F3E2A0" opacity="0.2"/>' +
+      '<path d="M86 188 Q90 176 96 188 L92 188 Z" fill="#2A2A32"/>' +
+      '<circle cx="90" cy="188" r="5" fill="#2A2A32"/>' +
+      '<rect x="70" y="176" width="18" height="12" fill="#4A6A8A"/>' +
+      '<circle cx="74" cy="188" r="4" fill="#2A2A2E"/>' +
+      '<circle cx="84" cy="188" r="4" fill="#2A2A2E"/>' +
+      '<rect x="268" y="176" width="14" height="12" rx="1" fill="#4A4A50"/>'
+    );
+  }
+
+  function makeScene(variant, onTap) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 " + VW + " " + VH);
+    svg.setAttribute("width", "100%");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = streetMarkup(variant) + '<g class="cs-overlay"></g>';
+    bindTap(svg, ev => {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const x = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * VW;
+      const y = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * VH;
+      onTap(x, y);
+    });
+    return svg;
+  }
+
+  function paintOverlay(svg, state, env, showLabels) {
+    const g = svg.querySelector(".cs-overlay");
+    if (!g) return;
+    const still = reducedMotion();
+    const langEs = env && env.tr && env.tr("City Street") === "Calle de la Ciudad";
+    let html = "";
+    state.found.forEach(id => {
+      const d = DIFFS.find(x => x.id === id);
+      if (!d) return;
+      const mark = state.marks.find(m => m.kind === "ring" && Math.hypot(m.x - d.x, m.y - d.y) < 4);
+      const age = mark ? state.now - mark.t : 999;
+      const t = still ? 1 : Math.min(1, age / 520);
+      html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (d.r * 0.72) + '" fill="#1F9D55" opacity="' + (t < 1 ? 0.18 * (1 - t) : 0) + '"/>';
+      html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (d.r * 0.7) + '" fill="none" stroke="#1F9D55" stroke-width="2.8" opacity="0.95"/>';
+      if (t < 1) html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (10 + t * 24) + '" fill="none" stroke="#1F9D55" stroke-width="3.5" opacity="' + (1 - t) + '"/>';
+    });
+    if (state.hintId && state.found.indexOf(state.hintId) < 0) {
+      const d = DIFFS.find(x => x.id === state.hintId);
+      if (d) {
+        const pulse = 0.55 + 0.45 * Math.sin(state.now / 180);
+        html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (d.r * 0.75) + '" fill="none" stroke="#F2C230" stroke-width="3" opacity="' + pulse + '"/>';
+      }
+    }
+    if (state.missed) {
+      state.missed.forEach(id => {
+        const d = DIFFS.find(x => x.id === id);
+        if (!d) return;
+        const label = langEs && DIFF_ES[d.id] ? DIFF_ES[d.id].split(" vs ")[0] : d.label.split(" vs ")[0];
+        html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (d.r * 0.7) + '" fill="none" stroke="#F2C230" stroke-width="2.5" stroke-dasharray="5 4"/>';
+        if (showLabels) {
+          const lx = Math.min(VW - 10, Math.max(10, d.x));
+          const ly = Math.max(12, d.y - d.r * 0.7 - 5);
+          html += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" fill="#F2C230" font-size="8" font-weight="600">' + label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text>";
+        }
+      });
+    }
+    state.marks.forEach(m => {
+      if (m.kind !== "x") return;
+      const t = Math.min(1, (state.now - m.t) / 650);
+      if (t >= 1) return;
+      html += '<g opacity="' + (1 - t) + '" transform="translate(' + m.x + ',' + m.y + ')">';
+      html += '<line x1="-8" y1="-8" x2="8" y2="8" stroke="#E23B4A" stroke-width="3.5" stroke-linecap="round"/>';
+      html += '<line x1="8" y1="-8" x2="-8" y2="8" stroke="#E23B4A" stroke-width="3.5" stroke-linecap="round"/></g>';
+    });
+    state.floaters.forEach(f => {
+      const t = Math.min(1, (state.now - f.t) / 700);
+      if (t >= 1) return;
+      html += '<text x="' + f.x + '" y="' + (f.y - 8 - t * 18) + '" text-anchor="middle" fill="#1F9D55" font-size="11" font-weight="700" opacity="' + (1 - t) + '">' + f.text.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text>";
+    });
+    g.innerHTML = html;
+  }
+
+  async function howto(env) {
+    const body = env.screen(env.tr("City Street"), env.tr("Up to {0} points", "1,000"));
+    const p = node("p", "prompt");
+    p.textContent = HOW.map(line => env.tr(line)).join(" ");
+    body.append(p);
+    if (env.scheduleFit) env.scheduleFit();
+    await new Promise(res => env.nextBtn(env.actionBar(body), env.tr("Start"), res));
+    return body;
+  }
+
+  function play(env) {
+    return new Promise(resolve => {
+      const body = env.screen(env.tr("City Street"), env.tr("Find 8 differences · 45 seconds"));
+      const playBox = node("div", "cs-play");
+      const hud = node("div", "cs-hud");
+      const foundEl = node("div", "cs-found");
+      const dots = node("div", "cs-dots");
+      for (let i = 0; i < DIFFS.length; i++) {
+        const d = node("span", "cs-dot");
+        dots.append(d);
+      }
+      const timeEl = node("div", "cs-time");
+      const scoreEl = node("div", "cs-score");
+      const flashEl = node("span", "cs-flash");
+      const comboEl = node("span", "cs-combo");
+      const hintBtn = node("button", "cs-hint");
+      hintBtn.type = "button";
+      hud.append(foundEl, dots, timeEl, flashEl, comboEl, scoreEl, hintBtn);
+      const scenes = node("div", "cs-scenes");
+      const state = {
+        found: [], wrongs: 0, hints: 0, hintId: null, marks: [], floaters: [],
+        missed: null, now: 0, combo: 0, left: TIME_MS, ended: false
+      };
+      let lastFind = 0;
+      let streak = 0;
+      let penalty = 0;
+      let started = 0;
+      let raf = 0;
+      let markId = 0;
+
+      function liveScore() {
+        return scoreOf(state.found.length, state.combo, state.left, false, state.wrongs, state.hints);
+      }
+      function finalScore() {
+        return scoreOf(state.found.length, state.combo, state.left, state.found.length === DIFFS.length, state.wrongs, state.hints);
+      }
+      function labelOf(d) {
+        const es = env.tr("City Street") === "Calle de la Ciudad";
+        return es && DIFF_ES[d.id] ? DIFF_ES[d.id] : d.label;
+      }
+      function paintHud() {
+        foundEl.textContent = env.tr("Found {0} / {1}", String(state.found.length), String(DIFFS.length));
+        [...dots.children].forEach((el, i) => el.classList.toggle("on", i < state.found.length));
+        const secs = Math.max(0, Math.ceil(state.left / 1000));
+        timeEl.textContent = secs + "s";
+        timeEl.classList.toggle("low", !state.ended && secs <= 10);
+        scoreEl.textContent = env.tr("Score {0}", String(state.ended ? finalScore() : liveScore()));
+        hintBtn.textContent = env.tr("Hint ·80 ({0} left)", String(Math.max(0, HINTS - state.hints)));
+        hintBtn.disabled = state.ended || state.hints >= HINTS || state.found.length >= DIFFS.length;
+        const sub = document.querySelector(".game-head .muted");
+        if (sub && !state.ended) sub.textContent = env.tr("Found {0} of 8 · {1}s left", String(state.found.length), String(secs));
+      }
+      function paintScenes(showLabels) {
+        paintOverlay(svgA, state, env, false);
+        paintOverlay(svgB, state, env, !!showLabels);
+      }
+      function report() {
+        if (env.onRound) env.onRound(state.ended ? finalScore() : liveScore());
+      }
+      function finish() {
+        if (state.ended) return;
+        state.ended = true;
+        cancelAnimationFrame(raf);
+        state.left = Math.max(0, TIME_MS - (nowMs() - started) - penalty);
+        state.missed = DIFFS.filter(d => state.found.indexOf(d.id) < 0).map(d => d.id);
+        hintBtn.disabled = true;
+        paintHud();
+        paintScenes(true);
+        const bonus = timeBonus(state.left, state.found.length === DIFFS.length);
+        const total = finalScore();
+        const summary = node("div", "cs-summary");
+        const title = node("div", "cs-summary-title");
+        title.textContent = state.found.length === DIFFS.length
+          ? env.tr("You found them all")
+          : env.tr("You found {0} of {1}", String(state.found.length), String(DIFFS.length));
+        summary.append(title);
+        const lines = [
+          env.tr("Finds") + "  +" + (state.found.length * FIND_PTS),
+          env.tr("Combo") + "  +" + state.combo,
+          env.tr("Time bonus") + "  +" + bonus,
+          env.tr("Wrong taps") + "  -" + (state.wrongs * WRONG_COST) + (state.wrongs ? " (" + state.wrongs + ")" : ""),
+          env.tr("Hints") + "  -" + (state.hints * HINT_COST) + (state.hints ? " (" + state.hints + ")" : "")
+        ];
+        lines.forEach(text => { const row = node("div", "cs-stat"); row.textContent = text; summary.append(row); });
+        if (state.missed.length) {
+          const head = node("div", "cs-missed-h");
+          head.textContent = env.tr("Missed");
+          summary.append(head);
+          state.missed.forEach(id => {
+            const d = DIFFS.find(x => x.id === id);
+            const row = node("div", "cs-stat");
+            row.textContent = d ? labelOf(d) : id;
+            summary.append(row);
+          });
+        }
+        playBox.append(summary);
+        const missed = state.missed.join(",") || "-";
+        const detail = state.found.length + "/8|combo:" + state.combo + "|bonus:" + bonus + "|wrong:" + state.wrongs + "|hint:" + state.hints + "|miss:" + missed;
+        if (env.scheduleFit) env.scheduleFit();
+        if (env.onDone && connected(body)) env.onDone(total, detail, body);
+        resolve(total);
+      }
+      function onTap(x, y) {
+        if (state.ended) return;
+        const res = hitTest(state.found, x, y);
+        if (res.kind === "repeat") return;
+        if (res.kind === "hit") {
+          state.found = state.found.concat(res.diff.id);
+          const tAbs = nowMs();
+          let label = "+" + FIND_PTS;
+          if (lastFind && tAbs - lastFind < COMBO_MS) {
+            streak += 1;
+            const extra = comboExtra(streak);
+            state.combo += extra;
+            comboEl.textContent = env.tr("COMBO +{0}", String(extra));
+            window.setTimeout(() => { if (comboEl) comboEl.textContent = ""; }, 800);
+            label = "+" + FIND_PTS + "  +" + extra;
+          } else {
+            streak = 0;
+          }
+          lastFind = tAbs;
+          state.marks.push({ id: ++markId, x: res.diff.x, y: res.diff.y, t: state.now, kind: "ring" });
+          state.floaters.push({ id: ++markId, x: res.diff.x, y: res.diff.y, t: state.now, text: label });
+          paintHud();
+          paintScenes(false);
+          report();
+          if (state.found.length >= DIFFS.length) finish();
+          return;
+        }
+        streak = 0;
+        lastFind = 0;
+        penalty += WRONG_MS;
+        state.wrongs += 1;
+        state.marks.push({ id: ++markId, x: x, y: y, t: state.now, kind: "x" });
+        flashEl.textContent = env.tr("-4s");
+        window.setTimeout(() => { if (flashEl) flashEl.textContent = ""; }, 700);
+        paintHud();
+        paintScenes(false);
+        report();
+      }
+
+      const frameA = node("div", "cs-frame");
+      const labA = node("div", "cs-label");
+      labA.textContent = env.tr("Original");
+      const svgA = makeScene("a", onTap);
+      frameA.append(labA, svgA);
+      const frameB = node("div", "cs-frame");
+      const labB = node("div", "cs-label");
+      labB.textContent = env.tr("Tap the differences");
+      const svgB = makeScene("b", onTap);
+      frameB.append(labB, svgB);
+      scenes.append(frameA, frameB);
+      playBox.append(hud, scenes);
+      body.append(playBox);
+
+      hintBtn.addEventListener("click", () => {
+        if (state.ended || state.hints >= HINTS) return;
+        const leftIds = DIFFS.filter(d => state.found.indexOf(d.id) < 0 && d.id !== state.hintId);
+        if (!leftIds.length) return;
+        state.hintId = leftIds[0].id;
+        state.hints += 1;
+        paintHud();
+        paintScenes(false);
+        report();
+      });
+
+      function layout() {
+        const w = playBox.clientWidth || body.clientWidth || 390;
+        scenes.classList.toggle("cs-row", w >= STACK_AT);
+      }
+      layout();
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(layout);
+        ro.observe(playBox);
+      } else if (typeof window !== "undefined") {
+        window.addEventListener("resize", layout);
+      }
+
+      started = nowMs();
+      const tick = () => {
+        if (state.ended) return;
+        const t = nowMs() - started;
+        state.now = t;
+        state.left = Math.max(0, TIME_MS - t - penalty);
+        paintHud();
+        paintScenes(false);
+        if (state.left <= 0) { finish(); return; }
+        raf = requestAnimationFrame(tick);
+      };
+      paintHud();
+      paintScenes(false);
+      report();
+      if (env.scheduleFit) env.scheduleFit();
+      raf = requestAnimationFrame(tick);
+    });
+  }
+
+  async function run(env) {
+    if (!env || !on(env.day)) return 0;
+    await howto(env);
+    if (!env) return 0;
+    return play(env);
+  }
+
+  const api = {
+    DAYS: DAYS, DAY: DAYS[0], NAME: NAME, TIME_MS: TIME_MS, FIND_PTS: FIND_PTS,
+    TIME_BONUS: TIME_BONUS, WRONG_COST: WRONG_COST, HINT_COST: HINT_COST,
+    HINTS: HINTS, WRONG_MS: WRONG_MS, COMBO_MS: COMBO_MS, CAP: CAP,
+    VW: VW, VH: VH, STACK_AT: STACK_AT, HIT_PAD: HIT_PAD,
+    DIFFS: DIFFS, DIFF_ES: DIFF_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
+    on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
+    clampScore: clampScore, comboExtra: comboExtra, timeBonus: timeBonus,
+    scoreOf: scoreOf, hitTest: hitTest, hands: hands, run: run
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.CityStreet = api;
+})(typeof window !== "undefined" ? window : globalThis);

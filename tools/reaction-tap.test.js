@@ -86,7 +86,7 @@ t(/requestAnimationFrame\(step\)/.test(src) && /pointerdown/.test(src) && /click
 t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
 t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
 t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=tf29c") && admin.includes("reaction-tap.js?v=tf29c"), "the page loads reaction-tap.js at tf29c");
-t(/if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "slot 5 tries Reaction Tap before Eagle Eye");
+t(/if \(window\.CityStreet && CityStreet\.on\(session\.key\)\) return thinkFastCityStreet\(\);\n  if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/Sunday, Nov 29, 2026\. Reaction Tap/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap");
 
@@ -145,7 +145,7 @@ sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 sandbox.BC_NO_BOOT = true;
-for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "eagle-eye.js", "reaction-tap.js", "app.js"]) {
+for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
 }
 const day = sandbox.BCDaily.getDailySet("2026-11-29");
@@ -156,18 +156,19 @@ t(sandbox.CONTENT.sports.indexOf(day.sports) === 64, "11/29 sports index");
 t(sandbox.DGScore.slot5Name("2026-11-22") === "Think Fast", "a stored Think Fast day stays Think Fast");
 t(sandbox.DGScore.slot5Name("2026-11-26") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-11-28") === "Brain Teaser", "stored Brain Teaser days stay Brain Teaser");
 t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 is Reaction Tap");
-t(sandbox.DGScore.slot5Name("2026-11-30") === "Think Fast", "11/30 goes back to Think Fast");
+t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street", "11/30 slot 5 is City Street");
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000 && sandbox.DGTest.cap("2026-11-29", 0) === 1000, "11/29 category caps stay 1,000");
 t(/return 5000/.test(app), "the day total function still returns 5,000");
 
 const lbSrc = fs.readFileSync(path.join(root, "leaderboard.js"), "utf8");
-const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
+const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, CityStreet: { on: key => key === "2026-11-30" }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
 lbSandbox.window = lbSandbox;
 lbSandbox.BCDaily = { todayKey: () => "2026-11-29" };
 vm.createContext(lbSandbox);
 vm.runInContext(lbSrc, lbSandbox, { filename: "leaderboard.js" });
 const lb = lbSandbox.DailyBoard;
 t(lb.fifthName("2026-11-29") === "Reaction Tap", "11/29 board tab is Reaction Tap");
+t(lb.fifthName("2026-11-30") === "City Street", "11/30 board tab is City Street");
 t(lb.fifthName("2026-11-28") === "Brain Teaser" && lb.fifthName("2026-11-22") === "Think Fast", "board tabs keep the earlier slot-5 names");
 
 console.log(pass + " passed, " + fail + " failed");

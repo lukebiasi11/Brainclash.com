@@ -29,6 +29,7 @@ function isBrainTeaserDay(key) {
   return key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28";
 }
 function thinkCatName(key) {
+  if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
   return isBrainTeaserDay(key) ? "Brain Teaser" : "Think Fast";
 }
@@ -37,7 +38,8 @@ function catsFor(key) {
   if (list[4]) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
-    if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
+    if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
+    else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
   }
   return list;
 }
@@ -360,8 +362,13 @@ function liveTotal() {
   b.textContent = fmt(session.inProgress != null ? Math.round(session.partial || 0) : (session.lastCat != null ? session.lastCat : 0));
 }
 // November 26, 27, and 28 Brain Teaser is Cup Shuffle 375 plus Track the Dot 250 + 375.
-// November 29 Reaction Tap is 250 + 375 + 375. Every other category stays 1,000. The day total stays 5,000.
+// November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
+// Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
+  if (index === 4 && window.CityStreet && CityStreet.dayPlan) {
+    const street = CityStreet.dayPlan(key);
+    if (street) return street.cap;
+  }
   if (index === 4 && window.ReactionTap && ReactionTap.dayPlan) {
     const tap = ReactionTap.dayPlan(key);
     if (tap) return tap.cap;
@@ -722,7 +729,9 @@ function introText(id) {
         : window.Answers && Answers.anagramStrict(session.key)
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points. No penalty for wrong guesses.")
         : tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 25, 5 = 50, 6 = 100. No penalty for wrong guesses.")) },
-    think: (window.ReactionTap && ReactionTap.on(session.key))
+    think: (window.CityStreet && CityStreet.on(session.key))
+      ? tr(CityStreet.INTRO)
+      : (window.ReactionTap && ReactionTap.on(session.key))
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
       ? tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
@@ -2458,6 +2467,19 @@ function thinkFastPerception() {
     onDone: (total, detail, body) => catDone(body, total, detail)
   });
 }
+function thinkFastCityStreet() {
+  CityStreet.run({
+    seed: "citystreet|" + session.key,
+    day: session.key,
+    tr: tr,
+    screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
+    actionBar: actionBar,
+    nextBtn: nextBtn,
+    scheduleFit: scheduleFit,
+    onRound: track,
+    onDone: (total, detail, body) => catDone(body, total, detail)
+  });
+}
 function thinkFastReaction() {
   const seed = "reaction|" + session.key;
   ReactionTap.run({
@@ -2473,6 +2495,7 @@ function thinkFastReaction() {
   });
 }
 function thinkFast() {
+  if (window.CityStreet && CityStreet.on(session.key)) return thinkFastCityStreet();
   if (window.ReactionTap && ReactionTap.on(session.key)) return thinkFastReaction();
   if (window.EagleEye && EagleEye.on(session.key)) return thinkFastPerception();
   const qs = session.set.thinkFast.map(normPuzzle), vals = [400, 600];
@@ -3257,7 +3280,7 @@ function fitScreen() {
   }
   body.querySelectorAll("[data-kbfit]").forEach(a => { a.style.maxHeight = a.style.height = ""; delete a.dataset.kbfit; });
   const twDone = body.classList.contains("tw-done");
-  const kids = [...body.children].filter(k => !k.classList.contains("lmap") && !k.classList.contains("rt-arena") && !k.classList.contains("tf-svg") && !k.classList.contains("action-bar") && !k.classList.contains("order-wrap") && !k.classList.contains("match-board") && !k.classList.contains("bracket-opts") && !k.classList.contains("review") && !k.classList.contains("pair-cards") && !k.classList.contains("nudge-row") && !k.classList.contains("slider-range") && !k.classList.contains("slider-type-row") && !k.classList.contains("reveal-clues") && !k.matches(".btn.big") && !k.matches("form.answer") && !k.querySelector(".lmap") && !(twDone && k.classList.contains("cat-score")));
+  const kids = [...body.children].filter(k => !k.classList.contains("lmap") && !k.classList.contains("rt-arena") && !k.classList.contains("cs-play") && !k.classList.contains("tf-svg") && !k.classList.contains("action-bar") && !k.classList.contains("order-wrap") && !k.classList.contains("match-board") && !k.classList.contains("bracket-opts") && !k.classList.contains("review") && !k.classList.contains("pair-cards") && !k.classList.contains("nudge-row") && !k.classList.contains("slider-range") && !k.classList.contains("slider-type-row") && !k.classList.contains("reveal-clues") && !k.matches(".btn.big") && !k.matches("form.answer") && !k.querySelector(".lmap") && !(twDone && k.classList.contains("cat-score")));
   kids.forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });
   body.classList.toggle("fit-scroll", innerWidth >= 1000); // wide desktop: scroll the card rather than zoom text to unreadable
   // nov2a: prompt text must stay >= 16px after zoom; if that still overflows, the card scrolls (fit-scroll) instead.
