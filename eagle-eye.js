@@ -257,15 +257,33 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
+  // If requestAnimationFrame never fires (backgrounded WebViews, some in-app browsers),
+  // fall back to setTimeout so the round does not hang on a blank stage.
+  function waitFrame(ms) {
+    return new Promise(res => {
+      let done = false;
+      const finish = () => { if (done) return; done = true; res(); };
+      const t = setTimeout(finish, ms == null ? 1000 : ms);
+      try {
+        requestAnimationFrame(() => { clearTimeout(t); finish(); });
+      } catch (e) { clearTimeout(t); finish(); }
+    });
+  }
   function tween(ms, fn) {
     return new Promise(res => {
       const t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
+      let done = false;
+      const finish = () => { if (done) return; done = true; res(); };
       function f(now) {
         let t = Math.min(1, (now - t0) / ms);
         fn(t);
-        if (t < 1) requestAnimationFrame(f); else res();
+        if (t < 1) {
+          try { requestAnimationFrame(f); } catch (e) { setTimeout(() => f((typeof performance !== "undefined" ? performance.now() : Date.now())), 16); }
+        } else finish();
       }
-      requestAnimationFrame(f);
+      const hang = setTimeout(() => { fn(1); finish(); }, Math.max(250, (ms || 0) + 1000));
+      const wrap = now => { if (done) return; clearTimeout(hang); f(now); };
+      try { requestAnimationFrame(wrap); } catch (e) { setTimeout(() => wrap(t0), 16); }
     });
   }
   function setPhase(p) {
@@ -352,7 +370,8 @@
     const sub = node("div", "ee-sub");
     body.append(stage, st, sub);
     if (env.scheduleFit) env.scheduleFit();
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await waitFrame(1000);
+    await waitFrame(1000);
     const n = R.n;
     let G = {};
     let animating = false;
@@ -372,6 +391,15 @@
       G = { w: w, hh: hh, W: W, H: H, X: X, base: base, L: L, D: D };
     }
     geom();
+    if (!(stage.clientWidth || (stage.getBoundingClientRect && stage.getBoundingClientRect().width))) {
+      const t0 = Date.now();
+      while (Date.now() - t0 < 800) {
+        await waitFrame(200);
+        geom();
+        if (stage.clientWidth || (stage.getBoundingClientRect && stage.getBoundingClientRect().width)) break;
+      }
+      geom();
+    }
     const ballEl = node("div", "ee-ball");
     stage.append(ballEl);
     const mark = node("div", "ee-pick");
@@ -755,6 +783,7 @@
   }
 
   async function run(env) {
+    try {
     root.PERC = { state: { seed: env.seed }, debug: { cups: [], track: [] }, phase: "ee-start", applyMove: applyMove, makeMoves: makeMoves, planCup: planCup };
     env._trackRng = null;
     let total = 0;
@@ -784,6 +813,11 @@
       }
     }
     return total;
+    } catch (err) {
+      try { if (typeof console !== "undefined" && console.error) console.error("EagleEye.run", err); } catch (e) {}
+      if (env && typeof env.onError === "function") env.onError(err);
+      throw err;
+    }
   }
 
   const api = {
@@ -795,8 +829,8 @@
     rngFor: rngFor, applyMove: applyMove, makeMoves: makeMoves,
     planCup: planCup, replayBall: replayBall, replayCups: replayCups, scoreTrack: scoreTrack, trackPick: trackPick,
     dayPlan: dayPlan, playFor: playFor, DAY_SCORE: DAY_SCORE,
-    run: run
+    run: run, waitFrame: waitFrame
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.EagleEye = api;
+  root.EagleEye = api;
 })(typeof window !== "undefined" ? window : globalThis);

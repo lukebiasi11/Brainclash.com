@@ -12,7 +12,7 @@ let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-const vals = app.match(/function thinkFast\(\) \{\n(?:  if \(window\.CityStreet && CityStreet\.on\(session\.key\)\) return thinkFastCityStreet\(\);\n)?(?:  if \(window\.ReactionTap && ReactionTap\.on\(session\.key\)\) return thinkFastReaction\(\);\n)?  if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\);\n  const qs = session\.set\.thinkFast\.map\(normPuzzle\), vals = \[(\d+), (\d+)\]/);
+const vals = app.match(/function thinkFastPuzzles\(\) \{\n  const qs = session\.set\.thinkFast\.map\(normPuzzle\), vals = \[(\d+), (\d+)\]/);
 t(!!vals, "thinkFast still declares its two point values");
 t(vals && EE.THINK_PARTS[0] === +vals[1] && EE.THINK_PARTS[1] === +vals[2], "the point parts stay the Think Fast pair (" + (vals && vals.slice(1).join("+")) + ")");
 const max = EE.THINK_PARTS[0] + EE.THINK_PARTS[1];
@@ -200,7 +200,7 @@ t(bank.CONTENT.thinkFast[65][0].q.indexOf("truck gets stuck under a low bridge")
 t(nov23 && nov23.thinkFast === 63 && bank.CONTENT.thinkFast[63][0].q.indexOf("matchsticks") > 0, "11/23 still names the banked matchstick teaser");
 const scheduled63 = Object.keys(bank.DAY_OVERRIDES).filter(k => bank.DAY_OVERRIDES[k] && bank.DAY_OVERRIDES[k].thinkFast === 63);
 t(scheduled63.length === 1 && scheduled63[0] === "2026-11-23", "only the 11/23 override names the matchstick index");
-t(/if \(window\.EagleEye && EagleEye\.on\(session\.key\)\) return thinkFastPerception\(\)/.test(app), "11/26 runs inside thinkFast");
+t(/if \(ready === "eagle" && window\.EagleEye\) return thinkFastPerception\(\)/.test(app) && /slot5Wanted/.test(app), "11/26 runs inside thinkFast");
 t(!/eagleEye|eagleIntro|tr\("Eagle Eye"\)/.test(app), "the player never titles a screen Eagle Eye");
 t(/const go = \[worldRush, history, sports, wordChallenge, thinkFast\]/.test(app), "the fifth category is always thinkFast");
 

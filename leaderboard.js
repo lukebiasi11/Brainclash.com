@@ -174,12 +174,93 @@
       else store.removeItem(SKIP);
     } catch (e) {}
   }
-  function publicName(row) {
+  const AUTO_ADJ = [
+    "Agile","Amber","Arctic","Artful","Azure","Beaming","Blazing","Bold","Brave","Breezy",
+    "Bright","Brisk","Calm","Candid","Charming","Cheerful","Clever","Coastal","Cozy","Crisp",
+    "Curious","Dandy","Dapper","Daring","Dazzling","Eager","Early","Electric","Fancy","Festive",
+    "Feisty","Fuzzy","Gentle","Glad","Gleaming","Golden","Graceful","Gracious","Grand","Happy",
+    "Hardy","Honest","Humble","Ivory","Jade","Jolly","Keen","Kind","Lively","Lucky",
+    "Luminous","Maple","Merry","Mighty","Mild","Minty","Misty","Nimble","Noble","Pearl",
+    "Peppy","Plucky","Polar","Proud","Quick","Quiet","Radiant","Rapid","Ready","Rosy",
+    "Royal","Ruby","Rustic","Sandy","Savvy","Silver","Smart","Snappy","Snowy","Soft",
+    "Sparkly","Speedy","Spry","Starry","Steady","Sunny","Super","Swift","Valiant","Velvet",
+    "Vivid","Warm","Willow","Windy","Witty","Zesty","Cosmic","Ember","Frosty","Copper"
+  ];
+  const AUTO_ANIMAL = [
+    "Albatross","Alpaca","Antelope","Armadillo","Badger","Barracuda","Basilisk","Bear","Bison","Bobcat",
+    "Buffalo","Butterfly","Camel","Capybara","Cardinal","Cat","Cheetah","Chipmunk","Condor","Corgi",
+    "Crab","Crane","Cricket","Crow","Deer","Dolphin","Dove","Dragonfly","Duck","Eagle",
+    "Elephant","Elk","Falcon","Ferret","Finch","Firefly","Flamingo","Fox","Frog","Gazelle",
+    "Gecko","Giraffe","Goat","Goose","Gopher","Gorilla","Hawk","Hedgehog","Heron","Hippo",
+    "Horse","Hummingbird","Iguana","Jaguar","Jellyfish","Kangaroo","Koala","Ladybug","Lemur","Leopard",
+    "Lion","Llama","Lobster","Lynx","Macaw","Magpie","Mallard","Manta","Moose","Mouse",
+    "Narwhal","Newt","Octopus","Orca","Otter","Owl","Panda","Panther","Parrot","Peacock",
+    "Pelican","Penguin","Phoenix","Pigeon","Pony","Puffin","Quail","Rabbit","Raccoon","Raven",
+    "Robin","Salamander","Salmon","Seal","Sparrow","Squid","Squirrel","Stork","Swan","Tiger"
+  ];
+  const AUTO_ADJ_ES = [
+    "Ágil/Ágil","Ámbar/Ámbar","Ártico/Ártica","Ingenioso/Ingeniosa","Celeste/Celeste","Radiante/Radiante","Ardiente/Ardiente","Audaz/Audaz","Valiente/Valiente","Airoso/Airosa",
+    "Brillante/Brillante","Vivo/Viva","Calmado/Calmada","Sincero/Sincera","Encantador/Encantadora","Alegre/Alegre","Listo/Lista","Costero/Costera","Acogedor/Acogedora","Fresco/Fresca",
+    "Curioso/Curiosa","Elegante/Elegante","Pulcro/Pulcra","Osado/Osada","Deslumbrante/Deslumbrante","Entusiasta/Entusiasta","Temprano/Temprana","Eléctrico/Eléctrica","Lujoso/Lujosa","Festivo/Festiva",
+    "Pícaro/Pícara","Peludo/Peluda","Gentil/Gentil","Contento/Contenta","Reluciente/Reluciente","Dorado/Dorada","Grácil/Grácil","Amable/Amable","Grandioso/Grandiosa","Feliz/Feliz",
+    "Recio/Recia","Honesto/Honesta","Humilde/Humilde","Marfil/Marfil","Jade/Jade","Jovial/Jovial","Agudo/Aguda","Bondadoso/Bondadosa","Vivaz/Vivaz","Afortunado/Afortunada",
+    "Luminoso/Luminosa","Arce/Arce","Gozoso/Gozosa","Poderoso/Poderosa","Suave/Suave","Mentolado/Mentolada","Brumoso/Brumosa","Ligero/Ligera","Noble/Noble","Perlado/Perlada",
+    "Animado/Animada","Intrépido/Intrépida","Polar/Polar","Orgulloso/Orgullosa","Rápido/Rápida","Quieto/Quieta","Luminoso/Luminosa","Veloz/Veloz","Preparado/Preparada","Rosado/Rosada",
+    "Real/Real","Rubí/Rubí","Rústico/Rústica","Arenoso/Arenosa","Astuto/Astuta","Plateado/Plateada","Inteligente/Inteligente","Vivo/Viva","Nevado/Nevada","Suave/Suave",
+    "Destellante/Destellante","Veloz/Veloz","Espabilado/Espabilada","Estrellado/Estrellada","Firme/Firme","Soleado/Soleada","Súper/Súper","Raudo/Rauda","Valeroso/Valerosa","Aterciopelado/Aterciopelada",
+    "Vívido/Vívida","Cálido/Cálida","Sauce/Sauce","Ventoso/Ventosa","Ingenioso/Ingeniosa","Picante/Picante","Cósmico/Cósmica","Ígneo/Ígnea","Escarchado/Escarchada","Cobrizo/Cobriza"
+  ];
+  const AUTO_ANIMAL_ES = [
+    "Albatros/m","Alpaca/f","Antílope/m","Armadillo/m","Tejón/m","Barracuda/f","Basilisco/m","Oso/m","Bisonte/m","Gato montés/m",
+    "Búfalo/m","Mariposa/f","Camello/m","Capibara/m","Cardenal/m","Gato/m","Guepardo/m","Tamias/m","Cóndor/m","Corgi/m",
+    "Cangrejo/m","Grulla/f","Grillo/m","Grajo/m","Ciervo/m","Delfín/m","Paloma/f","Libélula/f","Pato/m","Águila/f",
+    "Elefante/m","Uapití/m","Halcón/m","Hurón/m","Pinzón/m","Luciérnaga/f","Flamenco/m","Zorro/m","Rana/f","Gacela/f",
+    "Geco/m","Jirafa/f","Cabra/f","Ganso/m","Tuza/f","Gorila/m","Azor/m","Erizo/m","Garza/f","Hipopótamo/m",
+    "Caballo/m","Colibrí/m","Iguana/f","Jaguar/m","Medusa/f","Canguro/m","Koala/m","Mariquita/f","Lémur/m","Leopardo/m",
+    "León/m","Llama/f","Langosta/f","Lince/m","Guacamayo/m","Urraca/f","Ánade/m","Manta/f","Alce/m","Ratón/m",
+    "Narval/m","Tritón/m","Pulpo/m","Orca/f","Nutria/f","Búho/m","Panda/m","Pantera/f","Loro/m","Pavo real/m",
+    "Pelícano/m","Pingüino/m","Fénix/m","Pichón/m","Poni/m","Frailecillo/m","Codorniz/f","Conejo/m","Mapache/m","Cuervo/m",
+    "Petirrojo/m","Salamandra/f","Salmón/m","Foca/f","Gorrión/m","Calamar/m","Ardilla/f","Cigüeña/f","Cisne/m","Tigre/m"
+  ];
+  function fnv1a(s) {
+    s = String(s || "");
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function autoNameSeed(row) {
+    const tag = Number(row && row.tag);
+    if (Number.isInteger(tag) && tag >= 1000 && tag <= 9999) return "tag:" + tag;
+    if (row && row.token) return "token:" + String(row.token);
+    return "";
+  }
+  function autoNameFromSeed(seed, lang) {
+    const h = fnv1a(seed || "none");
+    const ai = h % AUTO_ADJ.length;
+    const ni = Math.floor(h / AUTO_ADJ.length) % AUTO_ANIMAL.length;
+    const es = lang === "es" || (lang == null && root.document && root.document.documentElement && root.document.documentElement.lang === "es");
+    if (es) {
+      const adj = AUTO_ADJ_ES[ai].split("/");
+      const an = AUTO_ANIMAL_ES[ni].split("/");
+      const word = an[0];
+      const form = an[1] === "f" ? adj[1] : adj[0];
+      return word + " " + form;
+    }
+    return AUTO_ADJ[ai] + " " + AUTO_ANIMAL[ni];
+  }
+  function isAutoRow(row) {
+    const name = row && row.name != null ? String(row.name).trim() : "";
+    return !name;
+  }
+  function publicName(row, lang) {
     const name = row && row.name != null ? String(row.name).trim() : "";
     if (name) return name;
-    const tag = Number(row && row.tag);
-    if (Number.isInteger(tag) && tag >= 1000 && tag <= 9999) return tr("Player {0}", String(tag));
-    return tr("Player {0}", "----");
+    const seed = autoNameSeed(row);
+    if (seed) return autoNameFromSeed(seed, lang);
+    return autoNameFromSeed("none", lang);
   }
   function forgetIds() {
     clientP = null;
@@ -636,7 +717,7 @@
       const score = Number(row.score);
       const item = el("li", { class: "board-row" + (mine ? " you" : ""), "aria-current": mine ? "true" : false },
         el("span", { class: "board-rank", text: String(row.rank || "") }),
-        el("span", { class: "board-name", text: publicName(row) }),
+        el("span", { class: "board-name" + (isAutoRow(row) ? " board-auto" : ""), text: publicName(row), title: isAutoRow(row) ? tr("Automatic name") : false }),
         el("span", { class: "board-score", text: Number.isFinite(score) ? score.toLocaleString() : "" }));
       if (mine) item.append(el("span", { class: "sr-only", text: tr("(you)") }));
       return item;
@@ -885,6 +966,12 @@
     forgetIds: forgetIds,
     readSkip: readSkip,
     isOwnRow: isOwnRow,
+    publicName: publicName,
+    autoNameFromSeed: autoNameFromSeed,
+    autoNameSeed: autoNameSeed,
+    isAutoRow: isAutoRow,
+    AUTO_ADJ: AUTO_ADJ,
+    AUTO_ANIMAL: AUTO_ANIMAL,
     ownPlacement: ownPlacement,
     rankFromRows: rankFromRows,
     rankNow: rankNow,
