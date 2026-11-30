@@ -2,6 +2,7 @@
 // Never loaded by index.html, so nothing here is playable or affects live rotation.
 // Each date is keyed individually so item swaps or approvals can be updated cleanly.
 //
+// Slot 5 is always an interactive game, never Think Fast text puzzles.
 // Slot-5 plan (do not merge or schedule these until Luke OKs each day):
 //   Dec 1 — Memory Match (pending). Built separately; not in this draft.
 //   Dec 2 — Brain Teaser cups/dots, harder than 11/28. Add "2026-12-02" to
@@ -9,7 +10,7 @@
 //   Dec 3 — Reaction Tap. Add "2026-12-03" to reaction-tap.js DAY / DAY_TIMING.
 //   Dec 4 — City Street, a NEW scene (8 subtle but findable differences; not a
 //            10:10 vs 10:12 clock). New scene data + "2026-12-04" in city-street.js DAYS.
-//   Dec 5 — Think Fast (puzzles in this draft). No extra code.
+//   Dec 5 — Memory Match (pending). Same separate module as Dec 1; not in this draft.
 //   Dec 6 — Brain Teaser cups/dots. Add "2026-12-06" to eagle-eye.js DAY_SCORE.
 //   Dec 7 — Reaction Tap. Add "2026-12-07" to reaction-tap.js DAY / DAY_TIMING.
 // Word Nerd follows the code rotation: Imposter, Anagram Rush, Unscramble,
