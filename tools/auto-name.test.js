@@ -22,5 +22,10 @@ const names = new Set();
 for (let i = 1000; i <= 9999; i++) names.add(Board.autoNameFromSeed("tag:" + i, "en"));
 t("9000 tags map to many names", names.size >= 2000, names.size);
 
+const fs = require("fs");
+const path = require("path");
+const css = fs.readFileSync(path.join(__dirname, "../style.css"), "utf8");
+t("auto names share the typed-name font", !/\.board-name\.board-auto\{[^}]*font-style:italic/.test(css) && !/board-name\.board-auto::after\{[^}]*✦/.test(css));
+
 if (bad) { console.log(bad + " failed"); process.exit(1); }
-console.log("all " + (15) + " auto-name tests passed");
+console.log("all " + (16) + " auto-name tests passed");

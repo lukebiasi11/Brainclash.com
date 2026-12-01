@@ -1254,9 +1254,6 @@ body.in-game .game-body.reveal-play .reveal-scroll{flex:1 1 auto;min-height:0;ov
 body.in-game .game-body.reveal-play > form.answer{flex:none;margin-top:6px;margin-bottom:max(8px,env(safe-area-inset-bottom))}
 body.in-game .game-body.reveal-play > .q-diff{flex:none}
 .ee-fallback{text-align:center}
-.board-name.board-auto{font-style:italic}
-.board-name.board-auto::after{content:" ✦";opacity:.45;font-style:normal;font-size:.85em;font-weight:700}
-.board-row.you .board-name.board-auto::after{opacity:.7}
 .slider-readout{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:4px 0}
 .slider-val{font-size:42px;line-height:1}
 .slider-unit{font-weight:800}
