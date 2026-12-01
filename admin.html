@@ -36,6 +36,12 @@ ul{margin:0;padding-left:18px}li{margin:2px 0}
 details{margin-top:6px;background:var(--c);border-radius:10px;padding:6px 10px}summary{cursor:pointer;font-weight:800}
 .ans{color:#1d8a4a;font-weight:800}.dup{color:#c0262d;font-weight:800;font-size:12px}
 .unrecognized{font-size:12px;font-weight:800;color:#c0262d}
+.tag.plan{background:#0a7a3e;color:#fff}
+.tag.flag{background:#fff8d6;color:#8a5800;border:2px solid #c9a227}
+.flag-note,.plan-note{margin-top:6px;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.35}
+.flag-note{background:#fff8d6;border:2px solid #c9a227;color:#5c3d00}
+.plan-note{background:#e8f7ee;border:2px solid #0a7a3e;color:#0a3d1e}
+
 img.flag{height:22px;width:auto;vertical-align:-5px;margin-left:4px;border:1px solid var(--n);border-radius:2px;background:#fff}
 .rv{padding:0 14px 14px}.rv h3{margin:6px 0;font-size:14px;text-transform:uppercase;letter-spacing:.6px}
 .it{border:2px solid #e4d6bf;border-radius:12px;padding:9px 10px;margin:8px 0;background:#fffdf8}
@@ -71,7 +77,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=nov12"></script>
 <script src="content.js?v=dec1d"></script>
-<script src="drafts.js?v=nov30a"></script>
+<script src="drafts.js?v=dec2b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=nov17a"></script>
 <script src="i18n.js?v=mm1b"></script>
@@ -363,33 +369,67 @@ function failedDay(k) {
   d.innerHTML = `<div class="dh"><h2>${esc(nice(k))}</h2></div><div class="cats"><p class="unrecognized">unrecognized item</p></div>`;
   return d;
 }
+
+const SLOT5_PLAN = {
+  "2026-12-02": { name: "Brain Teaser", summary: "Cup Shuffle and Track the Dot, harder than Nov 28 (for example 3 cups, about 20 moves, about 220 ms; faster dots).", file: 'Add "2026-12-02" to eagle-eye.js DAY_SCORE when approved.' },
+  "2026-12-03": { name: "Reaction Tap", summary: "The same interactive Reaction Tap format as Nov 29.", file: 'Add "2026-12-03" to reaction-tap.js DAY / DAY_TIMING when approved.' },
+  "2026-12-04": { name: "City Street", summary: "A NEW City Street scene: 8 subtle but findable differences (not a 10:10 vs 10:12 clock, and not the Nov 30 street).", file: "New scene data plus 2026-12-04 in city-street.js DAYS when approved." },
+  "2026-12-05": { name: "Memory Match", summary: "The same Memory Match module as Dec 1 (4×4, 8 pairs).", file: 'Schedule "2026-12-05" on the Memory Match module when approved.' },
+  "2026-12-06": { name: "Brain Teaser", summary: "Cup Shuffle and Track the Dot (interactive, not a Think Fast text puzzle).", file: 'Add "2026-12-06" to eagle-eye.js DAY_SCORE when approved.' },
+  "2026-12-07": { name: "Reaction Tap", summary: "The same interactive Reaction Tap format as Nov 29.", file: 'Add "2026-12-07" to reaction-tap.js DAY / DAY_TIMING when approved.' }
+};
+
+function plannedSlot5Parts(plan) {
+  const items = `<li><span class="tag plan">planned interactive game</span>${esc(plan.summary)}</li>`
+    + `<li class="plan-note"><span class="tag plan">not scheduled yet</span>${esc(plan.file)} This is a planned interactive game for admin review only. It is not a Think Fast text puzzle, and it is not scheduled in the live game files yet.</li>`;
+  const answers = esc("Planned only — not scheduled in the live game files yet. " + plan.summary + " " + plan.file);
+  return { items, answers };
+}
+
+function reviewFlagHtml(k, section) {
+  const flags = ((window.ADMIN_REVIEW_FLAGS || {})[k] || {})[section] || {};
+  const keys = Object.keys(flags);
+  if (!keys.length) return { items: "", answers: "" };
+  let items = "", answers = [];
+  for (const i of keys) {
+    const f = flags[i];
+    if (!f) continue;
+    items += `<li class="flag-note"><span class="tag flag">household-name flag</span><b>Possibly not a household name:</b> ${esc(f.about || "")}. ${esc(f.note || "")} ${esc(f.swap || "")}</li>`;
+    answers.push(`FLAG: ${f.about || ""} — ${f.note || ""} ${f.swap || ""}`.trim());
+  }
+  return { items, answers: answers.map(esc).join("<br>") };
+}
+
 function card(k, dup, isToday) {
   const s = setFor(k), ok = !!appr()[k], w = wordHtml(s), n = B.gameNumber(B.dayOfKey(k)), isDraft = !!draftOf(k);
   const d = document.createElement("section"); d.className = "day" + (ok ? " ok" : "") + (isToday ? " today" : ""); d.dataset.key = k;
   const dupT = c => dup && dup[c] ? ` <span class="dup">repeats ${esc(dup[c])}</span>` : "";
-  const mm = window.MemoryMatch && MemoryMatch.on(k);
-  const cs = window.CityStreet && CityStreet.on(k);
-  const rt = window.ReactionTap && ReactionTap.on(k);
-  const ee = window.EagleEye && EagleEye.on(k);
-  const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports), tf = (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
-  const tfName = mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
+  const slotPlan = SLOT5_PLAN[k];
+  const mm = !slotPlan && window.MemoryMatch && MemoryMatch.on(k);
+  const cs = !slotPlan && window.CityStreet && CityStreet.on(k);
+  const rt = !slotPlan && window.ReactionTap && ReactionTap.on(k);
+  const ee = !slotPlan && window.EagleEye && EagleEye.on(k);
+  const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports);
+  const sportFlags = reviewFlagHtml(k, "sports");
+  const tf = slotPlan ? plannedSlot5Parts(slotPlan) : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
+  const tfName = slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
   const playAct = isDraft
     ? `<span class="tag" style="background:#fff;color:#c0262d;border:2px solid #c0262d;padding:5px 9px;font-size:12px">Unpublished draft</span>`
     : `<a class="btn" href="index.html?preview=${esc(k)}" target="_blank" rel="noopener">▶ Play this day</a>`;
-  const tfNote = isDraft ? (k === "2026-11-25" ? " (normal slot · Game maker)" : " (cups-and-ball placeholder · Game maker)") : "";
+  const tfNote = slotPlan ? ' <span class="tag plan">planned interactive game</span>' : (isDraft ? (k === "2026-11-25" ? " (normal slot · Game maker)" : " (cups-and-ball placeholder · Game maker)") : "");
   d.innerHTML = `<div class="dh"><h2>${esc(nice(k))}<small>${isToday ? "TODAY · " : ""}${isDraft ? "UNAPPROVED DRAFT · " : ""}#${n}</small></h2>
    <div class="acts"><label class="ap"><input type="checkbox" ${ok ? "checked" : ""}> Approved</label>
    ${playAct}</div></div>
   <div class="cats">
    <div class="cat"><h3>🌎 World Rush${dupT("world")}</h3><ul>${world.items}</ul></div>
    <div class="cat"><h3>📜 Time Warp${dupT("history")}</h3><ul>${hist.items}</ul></div>
-   <div class="cat"><h3>🏆 MVP${isDraft ? " (sports &amp; celebs)" : " (sports)"}${dupT("sports")}</h3><ul>${sp.items}</ul></div>
+   <div class="cat"><h3>🏆 MVP${isDraft ? " (sports &amp; celebs)" : " (sports)"}${dupT("sports")}</h3><ul>${sp.items}${sportFlags.items}</ul></div>
    <div class="cat"><h3>📝 Word Nerd: ${esc(w.title)}${dupT("word")}</h3><ul>${w.items}</ul></div>
    <div class="cat" data-section="think"><h3>🧠 ${esc(tfName)}${tfNote}${dupT("think")}</h3><ul>${tf.items}</ul></div>
    <details><summary>Show answers</summary>
     <p><b>World:</b><br>${world.answers}</p>
     <p><b>History order:</b><br>${hist.answers}</p>
-    <p><b>Sports:</b><br>${sp.answers}</p>
+    <p><b>Sports:</b><br>${sp.answers}${sportFlags.answers ? "<br>" + sportFlags.answers : ""}</p>
     <p><b>${esc(w.title)}:</b><br><span class="ans">${w.ans}</span></p>
     <p><b>${esc(tfName)}:</b><br>${tf.answers}</p>
    </details></div>`;

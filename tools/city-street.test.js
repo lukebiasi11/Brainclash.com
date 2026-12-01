@@ -80,7 +80,7 @@ t(/function slot5Wanted\(key\) \{[\s\S]*CityStreet[\s\S]*ReactionTap[\s\S]*Eagle
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/PREVIEW_KEY && !isNaN\(dayOfKey\(PREVIEW_KEY\)\)/.test(app) && /session = newSession\(true\); session\.key = PREVIEW_KEY/.test(app) && /if \(session && !session\.practice\) store\.set/.test(app), "?preview=YYYY-MM-DD starts a practice run and save() skips it");
 t(/Monday, Nov 30, 2026\. City Street/.test(admin) && /Calle de la Ciudad/.test(admin), "the admin card names City Street");
-t(/function cityStreetParts/.test(admin) && /tfName = (mm \? "Memory Match" : )?cs \? "City Street"/.test(admin), "admin uses the City Street card when the day is not a draft");
+t(/function cityStreetParts/.test(admin) && /tfName = (slotPlan \? slotPlan\.name : )?(mm \? "Memory Match" : )?cs \? "City Street"/.test(admin), "admin uses the City Street card when the day is not a draft");
 
 const i18n = require("../i18n.js");
 t(i18n.ES["City Street"] === "Calle de la Ciudad", "Spanish tab name");
