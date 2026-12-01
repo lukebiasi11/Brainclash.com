@@ -74,6 +74,27 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   global.BC_NO_BOOT = false;
   global.location = { pathname: "/index.html", search: "" };
 
+  ok("dgtest blocked", FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "?dgtest" } }) === "dgtest");
+  ok("tester=1 blocked", FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "?foo=1&tester=1" } }) === "tester");
+  const flagStore = {};
+  const prevStore2 = global.localStorage;
+  global.localStorage = { getItem: (k) => (k in flagStore ? flagStore[k] : null), setItem(k, v) { flagStore[k] = String(v); }, removeItem(k) { delete flagStore[k]; }, key() { return null; }, get length() { return 0; } };
+  FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "?tester=1" } });
+  ok("tester=1 sticks for field posts", flagStore["bc-board-tester"] === "1");
+  global.location = { pathname: "/index.html", search: "" };
+  ok("sticky tester flag blocks field posts", FC.blocked(liveSession()) === "tester");
+  FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "?tester=0" } });
+  ok("tester=0 clears the field block", !flagStore["bc-board-tester"] && FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "" } }) === "");
+  ok("webdriver blocks field posts", FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "" }, navigator: { webdriver: true, userAgent: "Mozilla/5.0" } }) === "tester");
+  ok("HeadlessChrome blocks field posts", FC.blocked(liveSession(), { location: { pathname: "/index.html", search: "" }, navigator: { webdriver: false, userAgent: "Mozilla/5.0 HeadlessChrome/131.0.0.0" } }) === "tester");
+  global.localStorage = prevStore2;
+  const beforeTester = hits.length;
+  global.location = { pathname: "/index.html", search: "?tester=1" };
+  FC.onPlay(liveSession({ scores: [] }));
+  FC.onFinish(liveSession());
+  t("tester=1 does not post field scores", hits.length, beforeTester);
+  global.location = { pathname: "/index.html", search: "" };
+
   const failures = [
     [{ error: new Error("offline") }, "network"],
     [{ status: 503, body: { ok: false, error: "collection_off" } }, "collection_off"],
@@ -238,7 +259,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=g1t12") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=g1t13") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
   ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");

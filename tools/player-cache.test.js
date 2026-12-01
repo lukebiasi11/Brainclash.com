@@ -35,7 +35,7 @@ const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 });
 if (adminSrc.some(s => s.includes("content.es.js"))) fail("admin loads Spanish content"); else pass("admin has no Spanish content loader");
 if (/content\.es\.js|import\(/.test(appSrc)) fail("app.js loads Spanish content dynamically"); else pass("Spanish content is only the index.html script");
-[["style", "style.css?v=mm1b"], ["i18n", "i18n.js?v=mm1b"], ["memory", "memory-match.js?v=mm1b"], ["eagle", "eagle-eye.js?v=dec1a"], ["tap", "reaction-tap.js?v=tf29c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t12"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=mm1b"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
+[["style", "style.css?v=mm1b"], ["i18n", "i18n.js?v=mm1b"], ["memory", "memory-match.js?v=mm1b"], ["eagle", "eagle-eye.js?v=dec1a"], ["tap", "reaction-tap.js?v=tf29c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t13"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=tflag1"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
   if (!has(indexSrc, s)) fail("kept " + n, s); else pass("kept " + n);
 });
 [["index icons", indexSrc, "assets/icons.js?v=nov22w"], ["admin icons", adminSrc, "assets/icons.js?v=nov22w"]].forEach(([n, list, s]) => {

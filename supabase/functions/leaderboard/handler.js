@@ -179,6 +179,11 @@ export function createBoardHandler(options = {}) {
       const identity = await verifyAnonymousClaims(getClaims, request.headers.get("authorization"));
       if (!identity.ok) return json(401, identity, headers);
       if (body.eligible !== true) return json(400, { ok: false, error: "not_eligible" }, headers);
+      // Defense in depth. The official client does not post tester runs.
+      // This branch is inert on the hosted function until this file is deployed (needs Luke's OK).
+      if (body.tester === true || request.headers.get("x-board-tester") === "1") {
+        return json(200, { ok: true, ignored: true, reason: "tester" }, headers);
+      }
       const scores = validScores(body.scores);
       const postedName = body.name == null || body.name === "" ? null : body.name;
       if (!validDay(body.day) || !scores || (postedName !== null && typeof postedName !== "string")) return json(400, { ok: false, error: "invalid_input" }, headers);

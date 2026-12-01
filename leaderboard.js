@@ -1,6 +1,6 @@
 /* Optional public nickname and the daily board.
-   Practice, preview, admin, and ?dgtest are the tester runs already kept
-   out of the daily field. They do not post and they are not counted.
+   Practice, preview, admin, ?dgtest, ?tester=1 (sticky until ?tester=0),
+   and headless/webdriver runs are kept off the daily board and are not counted.
    The birth year is read once and discarded. Only yes/no is stored. */
 (function (root, factory) {
   const api = factory(root);
@@ -10,6 +10,7 @@
   "use strict";
 
   const FLAG = "bc-board-eligible";
+  const TESTER_FLAG = "bc-board-tester";
   const NAME = "bc-board-name";
   const SKIP = "bc-board-name-skip";
   const ENTRY = "bc-board-entry";
@@ -88,11 +89,36 @@
   function path() { return String(root.location && root.location.pathname || ""); }
   function shot() { return /[?&]lbshot=1\b/.test(search()); }
 
+  function applyTesterParam() {
+    const q = search();
+    try {
+      const store = storage();
+      if (!store) return;
+      if (/[?&]tester=0\b/.test(q)) store.removeItem(TESTER_FLAG);
+      else if (/[?&]tester=1\b/.test(q)) store.setItem(TESTER_FLAG, "1");
+    } catch (e) {}
+  }
+  function testerFlagOn() {
+    applyTesterParam();
+    try { return !!(storage() && storage().getItem(TESTER_FLAG) === "1"); } catch (e) { return false; }
+  }
+  function isAutomation() {
+    try { if (root.navigator && root.navigator.webdriver === true) return true; } catch (e) {}
+    try {
+      const ua = String((root.navigator && root.navigator.userAgent) || "");
+      if (/HeadlessChrome/i.test(ua)) return true;
+    } catch (e) {}
+    return false;
+  }
   function isTester(session) {
+    applyTesterParam();
     if (root.BC_NO_BOOT === true) return true;
     if (/admin\.html$/i.test(path())) return true;
     if (/[?&]preview=/.test(search())) return true;
     if (/[?&]dgtest\b/.test(search())) return true;
+    if (/[?&]tester=1\b/.test(search())) return true;
+    if (testerFlagOn()) return true;
+    if (isAutomation()) return true;
     if (session && session.practice === true) return true;
     if (session && (session.key === "demo" || (session.key && !/^\d{4}-\d{2}-\d{2}$/.test(session.key)))) return true;
     return false;
@@ -948,9 +974,11 @@
   }
 
   if (readFlag() === "no") forgetIds();
+  applyTesterParam();
 
   return {
     isTester: isTester,
+    testerKey: TESTER_FLAG,
     readFlag: readFlag,
     lockYear: lockYear,
     beforeStart: beforeStart,
