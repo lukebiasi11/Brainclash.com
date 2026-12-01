@@ -57,6 +57,13 @@ function req(pathname, { method = "POST", body, headers = {}, search = "" } = {}
   const checkedBadBody = await checkedBad.json();
   t("check rejects on the server", checkedBad.status === 400 && checkedBadBody.error === "name_rejected" && !JSON.stringify(checkedBadBody).includes("Daily"));
   calls.length = 0;
+  const testerBody = await on(req("/leaderboard/post", { body: { day: "2026-11-21", name: "Luna", scores: [10, 20, 30, 40, 50], eligible: true, tester: true } }));
+  const testerJson = await testerBody.json();
+  t("tester body is ignored and does not reach sql", testerBody.status === 200 && testerJson.ok === true && testerJson.ignored === true && testerJson.reason === "tester" && !calls.some(c => c.name === "board_post"));
+  const testerHeader = await on(req("/leaderboard/post", { body: { day: "2026-11-21", name: "Luna", scores: [10, 20, 30, 40, 50], eligible: true }, headers: { "x-board-tester": "1" } }));
+  const testerHeaderJson = await testerHeader.json();
+  t("tester header is ignored and does not reach sql", testerHeader.status === 200 && testerHeaderJson.ignored === true && !calls.some(c => c.name === "board_post"));
+
   const posted = await on(req("/leaderboard/post", { body: { day: "2026-11-21", name: "Luna", scores: [10, 20, 30, 40, 50], eligible: true } }));
   const postedBody = await posted.json();
   t("eligible post reaches sql", posted.status === 200 && postedBody.ok === true && calls.some(c => c.name === "board_post" && c.args[0] === uid && c.args[2] === "Luna"));

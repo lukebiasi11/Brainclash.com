@@ -1,5 +1,6 @@
 /* Daily field client. Talks only to field-compare, and only when
-   FIELD_COMPARE_ENABLED is true. Practice, preview, and admin never post.
+   FIELD_COMPARE_ENABLED is true. Practice, preview, admin, ?dgtest,
+   ?tester=1 (sticky until ?tester=0), and headless/webdriver runs never post.
    A failure resolves to a quiet result. It does not throw, log, or rewrite a saved score.
    The posted flag lives in dg-field-meta, separate from dg-YYYY-MM-DD results. */
 (function (root, factory) {
@@ -11,6 +12,7 @@
 
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
   const STORAGE_PREFIX = "sb-field-";
+  const TESTER_FLAG = "bc-board-tester";
   const sent = new Set();
   const starts = new Map();
   const runIds = new Map();
@@ -49,6 +51,24 @@
       drop.forEach(k => store.removeItem(k));
     } catch (e) {}
   }
+  function syncTesterFlag(search) {
+    const q = String(search || "");
+    try {
+      const store = root.localStorage;
+      if (!store) return;
+      if (/[?&]tester=0\b/.test(q)) store.removeItem(TESTER_FLAG);
+      else if (/[?&]tester=1\b/.test(q)) store.setItem(TESTER_FLAG, "1");
+    } catch (e) {}
+  }
+  function isAutomation(extra) {
+    const nav = extra && extra.navigator ? extra.navigator : root.navigator;
+    try { if (nav && nav.webdriver === true) return true; } catch (e) {}
+    try {
+      const ua = String((nav && nav.userAgent) || "");
+      if (/HeadlessChrome/i.test(ua)) return true;
+    } catch (e) {}
+    return false;
+  }
   function blocked(session, extra) {
     if (under13()) { forget(); return "under13"; }
     if (root.FIELD_COMPARE_ENABLED !== true) return "flag";
@@ -59,7 +79,12 @@
     const path = String(here.loc && here.loc.pathname || "");
     if (/admin\.html$/i.test(path)) return "admin";
     const search = String(here.loc && here.loc.search || "");
-    if (/[?&]preview=\d{4}-\d{2}-\d{2}\b/.test(search)) return "preview";
+    if (/[?&]preview=/.test(search)) return "preview";
+    if (/[?&]dgtest\b/.test(search)) return "dgtest";
+    syncTesterFlag(search);
+    if (/[?&]tester=1\b/.test(search)) return "tester";
+    try { if (root.localStorage && root.localStorage.getItem(TESTER_FLAG) === "1") return "tester"; } catch (e) {}
+    if (isAutomation(extra)) return "tester";
     if (session && session.practice === true) return "practice";
     return "";
   }
