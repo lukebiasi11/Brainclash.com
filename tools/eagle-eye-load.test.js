@@ -20,6 +20,7 @@ t("root and module are the same api", fakeRoot.EagleEye === fakeModule.exports);
 const onlyRoot = {};
 vm.runInNewContext(src, { window: onlyRoot, globalThis: onlyRoot, console, setTimeout, clearTimeout });
 t("attaches EagleEye when module is absent", !!onlyRoot.EagleEye && onlyRoot.EagleEye.on("2026-11-28"));
+t("Dec 2 is scheduled on the attached API", !!onlyRoot.EagleEye && onlyRoot.EagleEye.on("2026-12-02") && !onlyRoot.EagleEye.on("2026-12-01"));
 
 t("waitFrame is exported", typeof fakeRoot.EagleEye.waitFrame === "function");
 const t0 = Date.now();

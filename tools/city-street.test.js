@@ -128,7 +128,8 @@ t(sandbox.DGScore.slot5Name("2026-11-26") === "Brain Teaser" && sandbox.DGScore.
 t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 stays Reaction Tap");
 t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street", "11/30 slot 5 is City Street");
 t(sandbox.DGScore.slot5Name("2026-12-01") === "Memory Match", "12/1 is Memory Match");
-t(sandbox.DGScore.slot5Name("2026-12-02") === "Think Fast", "a later unscheduled day stays Think Fast");
+t(sandbox.DGScore.slot5Name("2026-12-02") === "Brain Teaser", "12/2 slot 5 is Brain Teaser");
+t(sandbox.DGScore.slot5Name("2026-12-08") === "Think Fast", "a later unscheduled day stays Think Fast");
 t(sandbox.DGTest.cap("2026-11-30", 4) === 1000 && sandbox.DGTest.cap("2026-11-30", 0) === 1000, "11/30 category caps stay 1,000");
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000, "11/29 Reaction Tap cap is unchanged");
 t(/return 5000/.test(app), "the day total function still returns 5,000");

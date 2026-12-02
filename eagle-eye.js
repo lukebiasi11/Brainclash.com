@@ -2,6 +2,7 @@
    2026-11-26: Cup Shuffle tier 2 (4 cups, 375), then Track the Dot (250 + 375).
    2026-11-27: Cup Shuffle tier 2 with 3 cups (16 moves, 260 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 240 px/s, then 2 dots at 230 px/s.
    2026-11-28: Cup Shuffle tier 2 with 3 cups (18 moves, 240 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 255 px/s for 5.5 s, then 2 dots at 245 px/s for 6.0 s.
+   2026-12-02: Cup Shuffle tier 2 with 3 cups (20 moves, 220 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 270 px/s for 5.5 s, then 2 dots at 260 px/s for 6.0 s.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -32,6 +33,8 @@
   // 11/27 stays on tier 2 but uses 3 cups, a longer faster shuffle, and quicker dot rounds.
   // 11/28 stays on tier 2 and 3 cups, slightly harder than 11/27: 18 moves at 240 ms, 0 feints.
   // Dot counts match 11/27. Round 1 is 255 px/s and round 2 is 245 px/s.
+  // 12/02 stays on tier 2 and 3 cups, slightly harder than 11/28: 20 moves at 220 ms, 0 feints.
+  // Dot counts and durations match 11/28. Round 1 is 270 px/s and round 2 is 260 px/s.
   const DAY_SCORE = {
     "2026-11-26": { cups: 375, track: [250, 375], scale: 1, dayTotal: null, tier: 2 },
     "2026-11-27": {
@@ -48,6 +51,14 @@
       trackPlay: [
         { dots: 7, targets: 1, speed: 255, secs: 5.5 },
         { dots: 8, targets: 2, speed: 245, secs: 6.0 }
+      ]
+    },
+    "2026-12-02": {
+      cups: 375, track: [250, 375], scale: 1, dayTotal: null, tier: 2,
+      n: 3, moves: 20, ms: 220, feints: 0,
+      trackPlay: [
+        { dots: 7, targets: 1, speed: 270, secs: 5.5 },
+        { dots: 8, targets: 2, speed: 260, secs: 6.0 }
       ]
     }
   };
