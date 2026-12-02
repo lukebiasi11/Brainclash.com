@@ -273,9 +273,9 @@ window.ADMIN_DRAFTS = {
     "worldRush": {
       "pins": [
         {
-          "name": "Great Wall of China (Badaling), China",
-          "lat": 40.354,
-          "lon": 116.007
+          "name": "Chengdu, Sichuan, China",
+          "lat": 30.657,
+          "lon": 104.066
         },
         {
           "name": "Walled City of Cartagena, Colombia",
@@ -1244,9 +1244,9 @@ window.ADMIN_DRAFTS_ES = {
     "worldRush": {
       "pins": [
         {
-          "name": "Gran Muralla China (Badaling), China",
-          "lat": 40.354,
-          "lon": 116.007
+          "name": "Chengdu, Sichuan, China",
+          "lat": 30.657,
+          "lon": 104.066
         },
         {
           "name": "Ciudad amurallada de Cartagena, Colombia",
