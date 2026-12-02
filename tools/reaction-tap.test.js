@@ -1,4 +1,4 @@
-/* Reaction Tap is the fifth category on 2026-11-29 only.
+/* Reaction Tap is the fifth category on 2026-11-29 (standard) and 2026-12-03 (relaxed).
    2026-11-26 through 2026-11-28 stay Cup Shuffle and Track the Dot.
    Points: hits/targets × round points, minus 10% of the round per red tap, floored at 0.
    The category total is rounded. The cap is 1,000 and the day total stays 5,000. */
@@ -11,12 +11,15 @@ const root = path.join(__dirname, "..");
 let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
-t(RT.DAY === "2026-11-29" && RT.on("2026-11-29") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27"), "only 2026-11-29 runs Reaction Tap");
+t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03" && RT.on("2026-11-29") && RT.on("2026-12-03") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02"), "2026-11-29 and 2026-12-03 run Reaction Tap");
 t(EE.on("2026-11-26") && EE.on("2026-11-27") && EE.on("2026-11-28") && !EE.on("2026-11-29"), "11/26-11/28 stay on Eagle Eye and 11/29 does not");
 ["2026-11-26", "2026-11-27", "2026-11-28"].forEach(d => t(!RT.on(d) && EE.playFor(d) && EE.playFor(d).cap === 1000, d + " Brain Teaser is unchanged"));
 const plan = RT.dayPlan("2026-11-29");
 t(plan && plan.rounds.join(",") === "250,375,375" && plan.cap === 1000 && plan.dayTotal == null, "11/29 is 250 + 375 + 375 and the day total stays 5,000");
-t(RT.dayPlan("2026-11-28") == null && RT.playFor("2026-11-30") == null, "other days have no Reaction Tap plan");
+t(RT.dayPlan("2026-11-28") == null && RT.playFor("2026-11-30") == null && RT.playFor("2026-12-02") == null, "other days have no Reaction Tap plan");
+const plan03 = RT.dayPlan("2026-12-03");
+t(plan03 && plan03.rounds.join(",") === "250,375,375" && plan03.cap === 1000 && plan03.dayTotal == null, "12/03 is 250 + 375 + 375 and the day total stays 5,000");
+
 t(RT.ROUNDS[0].targets === 12 && RT.ROUNDS[0].life === 900 && RT.ROUNDS[0].every === 650 && RT.ROUNDS[0].size === 60 && RT.ROUNDS[0].decoys === 0 && RT.ROUNDS[0].pts === 250, "round 1 is 12 targets, 900 ms, every 650 ms, 60 px, 250");
 t(RT.ROUNDS[1].targets === 14 && RT.ROUNDS[1].life === 750 && RT.ROUNDS[1].every === 550 && RT.ROUNDS[1].size === 48 && RT.ROUNDS[1].decoys === 2 && RT.ROUNDS[1].pts === 375, "round 2 is 14 targets, 750 ms, every 550 ms, 48 px, 2 red, 375");
 t(RT.ROUNDS[2].targets === 16 && RT.ROUNDS[2].life === 600 && RT.ROUNDS[2].every === 450 && RT.ROUNDS[2].size === 38 && RT.ROUNDS[2].decoys === 4 && RT.ROUNDS[2].pts === 375, "round 3 is 16 targets, 600 ms, every 450 ms, 38 px, 4 red, 375");
@@ -26,7 +29,7 @@ t(RT.scoreRound(14, 14, 1, 375) === 337.5 && RT.scoreRound(16, 16, 4, 375) === 2
 t(RT.scoreRound(0, 12, 3, 250) === 0 && RT.scoreRound(1, 12, 20, 250) === 0, "a round floors at 0");
 t(RT.scoreTotal([187.5, 337.5, 225]) === 750, "the total rounds the sum");
 t(RT.scoreTotal([(10 / 12) * 250, 375, (12 / 16) * 375]) === 865, "a fractional sum rounds once at the end");
-t(RT.onEpoch(Math.floor(Date.parse("2026-11-29T00:00:00Z") / 864e5)) === true && RT.onEpoch(Math.floor(Date.parse("2026-11-28T00:00:00Z") / 864e5)) === false, "epoch matches the admin date key");
+t(RT.onEpoch(Math.floor(Date.parse("2026-11-29T00:00:00Z") / 864e5)) === true && RT.onEpoch(Math.floor(Date.parse("2026-12-03T00:00:00Z") / 864e5)) === true && RT.onEpoch(Math.floor(Date.parse("2026-11-28T00:00:00Z") / 864e5)) === false && RT.onEpoch(Math.floor(Date.parse("2026-12-02T00:00:00Z") / 864e5)) === false, "epoch matches the admin date key");
 
 function inside(layout) {
   return layout.circles.every(c => c.x - c.r >= -0.01 && c.x + c.r <= layout.width + 0.01 && c.y - c.r >= -0.01 && c.y + c.r <= layout.height + 0.01);
@@ -62,7 +65,15 @@ t(inside(RT.planRound(seed, 2, 320, 220)) && RT.planRound(seed, 2, 320, 220).cir
 t(RT.LEAD_MS === 400 && RT.VIS_MIN === 0.35 && RT.VIS_FLOOR === 8, "lead and shrink match the practice Page");
 t(RT.timingFor("2026-11-29").id === "standard" && RT.timingFor("2026-11-29").lifeScale === 1, "11/29 stays on standard timing");
 t(RT.TIMING.gentle.lifeScale === 1.18 && RT.lifeFor(RT.ROUNDS[0], RT.TIMING.gentle) === 1062 && RT.lifeFor(RT.ROUNDS[2], RT.TIMING.gentle) === 708, "gentle is +18% lifetimes and does not change the listed rounds");
-t(RT.playFor("2026-11-29").timing === "standard" && RT.playFor("2026-11-29").rounds[0].life === 900, "11/29 play plan keeps nominal lives");
+t(RT.playFor("2026-11-29").timing === "standard" && RT.playFor("2026-11-29").rounds[0].life === 900 && RT.playFor("2026-11-29").rounds[0].every === 650, "11/29 play plan keeps nominal lives and spawn intervals");
+t(RT.DAY_TIMING["2026-12-03"] === "relaxed" && RT.timingFor("2026-12-03").id === "relaxed" && RT.DAY_TIMING["2026-12-03"] !== "gentle" && RT.DAY_TIMING["2026-11-29"] === "standard", "12/03 uses relaxed, not gentle, and 11/29 stays standard");
+t(RT.TIMING.relaxed.lifeScale === 1.1 && RT.TIMING.relaxed.everyScale === 1.1, "relaxed is +10% lives and +10% spawn intervals");
+const p03 = RT.playFor("2026-12-03");
+t(p03 && p03.timing === "relaxed" && p03.rounds[0].life === 990 && p03.rounds[0].every === 715 && p03.rounds[0].targets === 12 && p03.rounds[0].size === 60 && p03.rounds[0].decoys === 0 && p03.rounds[0].pts === 250, "12/03 round 1 is 12 blue, 990 ms, every 715 ms, 60 px, 250");
+t(p03.rounds[1].life === 825 && p03.rounds[1].every === 605 && p03.rounds[1].targets === 14 && p03.rounds[1].size === 48 && p03.rounds[1].decoys === 2 && p03.rounds[1].pts === 375, "12/03 round 2 is 14 blue, 825 ms, every 605 ms, 48 px, 2 red, 375");
+t(p03.rounds[2].life === 660 && p03.rounds[2].every === 495 && p03.rounds[2].targets === 16 && p03.rounds[2].size === 38 && p03.rounds[2].decoys === 4 && p03.rounds[2].pts === 375, "12/03 round 3 is 16 blue, 660 ms, every 495 ms, 38 px, 4 red, 375");
+t(p03.cap === 1000 && p03.rounds[0].pts + p03.rounds[1].pts + p03.rounds[2].pts === 1000, "12/03 cap stays 1,000");
+t(RT.everyFor(RT.ROUNDS[0], RT.TIMING.gentle) === 650 && RT.everyFor(RT.ROUNDS[0], RT.TIMING.standard) === 650, "gentle and standard leave the spawn interval alone");
 t(RT.visualSize(60, 1) === 60 && RT.visualSize(60, 0) === Math.max(8, 60 * 0.35) && RT.visualSize(38, 0) === Math.max(8, 38 * 0.35), "visible disc shrinks to 35%, not to nothing");
 t(RT.hitSize(38) === 38 && RT.hitSize(60) === 60 && RT.hitSize(20) === 36, "the tap target stays at the starting size, floored at 36 px");
 [0, 1, 2].forEach(i => {
@@ -75,9 +86,21 @@ t(RT.hitSize(38) === 38 && RT.hitSize(60) === 60 && RT.hitSize(20) === 36, "the 
   t(layout.circles.every(c => c.life === spec.life), "round " + (i + 1) + " standard lives stay nominal");
 });
 const gentleR2 = RT.planRound(seed, 1, wide, tall, RT.TIMING.gentle);
-t(gentleR2.life === 885 && gentleR2.circles.every(c => c.life === 885) && gentleR2.circles[0].at === 400, "gentle lengthens lives only, not the spawn cadence");
+t(gentleR2.life === 885 && gentleR2.circles.every(c => c.life === 885) && gentleR2.circles[0].at === 400 && gentleR2.circles[1].at === 400 + 550, "gentle lengthens lives only, not the spawn cadence");
+const relaxedR1 = RT.planRound("reaction|2026-12-03", 0, wide, tall, RT.TIMING.relaxed);
+const relaxedPlay = RT.playFor("2026-12-03").rounds[0];
+t(relaxedR1.life === 990 && relaxedR1.every === 715 && relaxedR1.circles.every(c => c.life === 990) && relaxedR1.circles[0].at === 400 && relaxedR1.circles[1].at === 400 + 715, "relaxed lengthens lives and the spawn cadence");
+t(relaxedR1.circles.filter(c => c.kind === "good").length === 12 && relaxedR1.circles.filter(c => c.kind === "bad").length === 0 && relaxedPlay.size === 60, "relaxed keeps the same counts, sizes, and scoring");
+const relaxedR2 = RT.planRound("reaction|2026-12-03", 1, wide, tall, RT.TIMING.relaxed);
+t(relaxedR2.life === 825 && relaxedR2.every === 605 && relaxedR2.circles[1].at === 400 + 605 && relaxedR2.circles.filter(c => c.kind === "bad").length === 2, "relaxed round 2 uses 825/605 and still has 2 reds");
 
 const src = fs.readFileSync(path.join(root, "reaction-tap.js"), "utf8");
+{
+  const fakeRoot = {}, fakeModule = { exports: {} };
+  vm.runInNewContext(src, { window: fakeRoot, globalThis: fakeRoot, module: fakeModule, console, setTimeout, clearTimeout, setInterval, clearInterval });
+  t(!!fakeRoot.ReactionTap && fakeRoot.ReactionTap === fakeModule.exports && typeof fakeRoot.ReactionTap.on === "function" && fakeRoot.ReactionTap.on("2026-12-03"), "attaches ReactionTap even when module.exports exists");
+  t(!/else root\.ReactionTap = api/.test(src) && /root\.ReactionTap = api/.test(src), "UMD always assigns root.ReactionTap");
+}
 const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -85,7 +108,7 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 t(/requestAnimationFrame\(step\)/.test(src) && /pointerdown/.test(src) && /click/.test(src), "the arena shrinks on a frame loop and takes touch and mouse");
 t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
 t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
-t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=tf29c") && admin.includes("reaction-tap.js?v=tf29c"), "the page loads reaction-tap.js at tf29c");
+t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=dec3rt") && admin.includes("reaction-tap.js?v=dec3rt"), "the page loads reaction-tap.js at dec3rt");
 t(/function slot5Wanted\(key\) \{[\s\S]*CityStreet[\s\S]*ReactionTap[\s\S]*EagleEye/.test(app) && app.indexOf("thinkFastCityStreet") < app.indexOf("thinkFastReaction") && /if \(ready === "city" && window\.CityStreet\) return thinkFastCityStreet\(\);\n  if \(ready === "tap" && window\.ReactionTap\) return thinkFastReaction\(\);\n  if \(ready === "eagle" && window\.EagleEye\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/Sunday, Nov 29, 2026\. Reaction Tap/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap");
@@ -156,6 +179,9 @@ t(sandbox.CONTENT.sports.indexOf(day.sports) === 64, "11/29 sports index");
 t(sandbox.DGScore.slot5Name("2026-11-22") === "Think Fast", "a stored Think Fast day stays Think Fast");
 t(sandbox.DGScore.slot5Name("2026-11-26") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-11-28") === "Brain Teaser", "stored Brain Teaser days stay Brain Teaser");
 t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 is Reaction Tap");
+t(sandbox.DGScore.slot5Name("2026-12-03") === "Reaction Tap", "12/03 slot 5 is Reaction Tap");
+t(sandbox.DGScore.slot5Name("2026-12-02") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-12-01") === "Memory Match", "12/02 stays Brain Teaser and 12/01 stays Memory Match");
+t(sandbox.DGTest.cap("2026-12-03", 4) === 1000, "12/03 slot 5 cap stays 1,000");
 t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street", "11/30 slot 5 is City Street");
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000 && sandbox.DGTest.cap("2026-11-29", 0) === 1000, "11/29 category caps stay 1,000");
 t(/return 5000/.test(app), "the day total function still returns 5,000");
