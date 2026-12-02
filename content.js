@@ -1313,6 +1313,22 @@ window.CONTENT = {
           "lon": 25.432
         }
       ]
+    },
+
+    // 2026-12-02 approved: 2 pins only (Chichen Itza, Table Mountain).
+    {
+      "pins": [
+        {
+          "name": "Chichen Itza, Mexico",
+          "lat": 20.683,
+          "lon": -88.569
+        },
+        {
+          "name": "Table Mountain, Cape Town, South Africa",
+          "lat": -33.967,
+          "lon": 18.426
+        }
+      ]
     }
 
   ],
@@ -2546,6 +2562,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Queen released \"Bohemian Rhapsody\" as a single on Oct 31, 1975 (Official Charts; Billboard). Seinfeld's pilot aired on NBC on July 5, 1989 (Paley Center; Library of Congress). The Matrix opened in the US on March 31, 1999 (AFI Catalog; HISTORY.com). Breaking Bad premiered on AMC on Jan 20, 2008 (AMC). Stranger Things premiered on Netflix on July 15, 2016 (Netflix Tudum; Entertainment Weekly)."
+    },
+
+    // 2026-12-02 approved: one 5-event timeline.
+    {
+      "type": "timeline",
+      "theme": "From an underdog boxer to a Top Gun reunion",
+      "events": [
+        [
+          "🥊",
+          "Rocky hits theaters",
+          1976
+        ],
+        [
+          "💣",
+          "Die Hard hits theaters",
+          1988
+        ],
+        [
+          "⚔️",
+          "Gladiator hits theaters",
+          2000
+        ],
+        [
+          "🌀",
+          "Inception hits theaters",
+          2010
+        ],
+        [
+          "✈️",
+          "Top Gun: Maverick hits theaters",
+          2022
+        ]
+      ],
+      "explain": "Rocky premiered in the US on Nov 21, 1976, and went into general release on Dec 3, 1976 (HISTORY.com; AFI Catalog). Die Hard opened in the US on July 15, 1988 (AFI Catalog; Box Office Mojo). Gladiator opened in the US on May 5, 2000 (AFI Catalog; Box Office Mojo). Inception opened in the US on July 16, 2010 (Warner Bros.; IMDb). Top Gun: Maverick opened in the US on May 27, 2022 (Box Office Mojo; The Numbers)."
     }
 
   ],
@@ -4425,6 +4475,100 @@ window.CONTENT = {
         ],
         "explain": "Denzel Washington won the Academy Award for Best Actor for Training Day (2002 Oscars) and also starred in Malcolm X, Remember the Titans, and The Equalizer (Academy of Motion Picture Arts and Sciences)."
       }
+    ],
+
+    // 2026-12-02 approved: celebrity / sports MVP (Lewis Hamilton, Whitney Houston, Robert Downey Jr.).
+    [
+      {
+        "type": "mc",
+        "q": "Which British Formula One driver won his first world title in 2008 with McLaren and later tied Michael Schumacher with seven world championships?",
+        "options": [
+          "Lewis Hamilton",
+          "Max Verstappen",
+          "Fernando Alonso",
+          "Sebastian Vettel"
+        ],
+        "a": 0,
+        "explain": "Lewis Hamilton won his first Formula One world title in 2008 with McLaren and later won six more with Mercedes, tying Michael Schumacher with seven championships (Formula1.com; Guinness World Records). He drives for Ferrari as of 2026."
+      },
+      {
+        "type": "reveal",
+        "kind": "singer",
+        "prompt": "Name this singer.",
+        "clues": [
+          "This American pop and R&B superstar made her feature-film debut in 1992, starring opposite Kevin Costner.",
+          "For that film's soundtrack she recorded a cover of a Dolly Parton song that spent 14 weeks at No. 1 on the Billboard Hot 100.",
+          "The film is The Bodyguard, and the song is \"I Will Always Love You.\""
+        ],
+        "answer": "Whitney Houston",
+        "accept": [
+          "Whitney Houston",
+          "Whitney",
+          "Whitny Houston",
+          "Whitney Houstan",
+          "Whitney Huston",
+          "Whitnee Houston",
+          "Witney Houston"
+        ],
+        "exactOnly": [
+          "Whitney"
+        ],
+        "wrong": [
+          "houston",
+          "dolly parton",
+          "dolly",
+          "mariah carey",
+          "the bodyguard",
+          "i will always love you",
+          "celine dion",
+          "celine",
+          "kevin costner",
+          "costner"
+        ],
+        "explain": "Whitney Houston starred in The Bodyguard, which opened in the US on Nov 25, 1992 (Warner Bros.; WhitneyHouston.com; AFI Catalog). Her recording of Dolly Parton's \"I Will Always Love You\" spent 14 consecutive weeks at No. 1 on the Billboard Hot 100, from the Nov 28, 1992 chart through Feb 27, 1993 (Billboard; Guinness World Records)."
+      },
+      {
+        "type": "reveal",
+        "kind": "actor",
+        "prompt": "Name this actor.",
+        "clues": [
+          "The Avengers",
+          "Iron Man",
+          "Sherlock Holmes",
+          "Tropic Thunder",
+          "Oppenheimer"
+        ],
+        "answer": "Robert Downey Jr.",
+        "accept": [
+          "Robert Downey Jr.",
+          "Robert Downey Junior",
+          "Robert Downey Jr",
+          "Robert Downey",
+          "RDJ",
+          "R.D.J.",
+          "Downey Jr.",
+          "Downey Jr",
+          "Robert Downey Junior"
+        ],
+        "exactOnly": [
+          "RDJ",
+          "R.D.J."
+        ],
+        "wrong": [
+          "robert",
+          "downey",
+          "iron man",
+          "tony stark",
+          "chris evans",
+          "chris hemsworth",
+          "chris pratt",
+          "opppenheimer",
+          "oppenheimer",
+          "sherlock holmes",
+          "the avengers"
+        ],
+        "explain": "Robert Downey Jr. starred as Tony Stark / Iron Man in The Avengers (2012) and Iron Man (2008), played the title role in Sherlock Holmes (2009), starred in Tropic Thunder (2008), and won Best Supporting Actor for Oppenheimer at the 96th Academy Awards in 2024 (Marvel; IMDb; Academy of Motion Picture Arts and Sciences)."
+      }
     ]
 
   ],
@@ -5945,7 +6089,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately).
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -5973,5 +6117,7 @@ window.DAY_OVERRIDES["2026-11-29"] = {"worldRush":65,"history":66,"sports":64};
 window.DAY_OVERRIDES["2026-11-30"] = {"worldRush":66,"history":67,"sports":65,"connections":14};
 // 2026-12-01 approved: World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately; not pinned here).
 window.DAY_OVERRIDES["2026-12-01"] = {"worldRush":67,"history":68,"sports":66,"oddOneOut":13};
+// 2026-12-02 approved: World, Time Warp, MVP, and Anagram Rush. Slot 5 is Brain Teaser (scheduled in eagle-eye.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-02"] = {"worldRush":68,"history":69,"sports":67,"anagram":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
