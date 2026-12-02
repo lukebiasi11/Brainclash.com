@@ -291,12 +291,15 @@
     if (!n || !Number.isFinite(v) || v <= 0) return 0;
     return Math.round(v * c / n);
   }
-  // Reveal: correct on clue 1, 2, or 3 earns 3/3, 2/3, or 1/3. Any other stage is 0.
-  function revealScore(stage, value) {
+  // Reveal: correct on clue k of n earns (n+1-k)/n of the question value.
+  // When total is omitted, n defaults to 3 so existing 3-clue items keep 3/3, 2/3, 1/3.
+  function revealScore(stage, value, total) {
     const v = Number(value);
+    const n = total == null ? 3 : Number(total);
     if (!Number.isFinite(v) || v <= 0) return 0;
-    if (stage !== 1 && stage !== 2 && stage !== 3) return 0;
-    return Math.round(v * (4 - stage) / 3);
+    if (!Number.isInteger(n) || n < 1) return 0;
+    if (!Number.isInteger(stage) || stage < 1 || stage > n) return 0;
+    return Math.round(v * (n + 1 - stage) / n);
   }
   // Slider default mode is per_unit: score = max(0, points − per_unit × |guess−answer|).
   // tolerance (default 0) still awards full points when the absolute error is within it.

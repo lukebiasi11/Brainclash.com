@@ -23,6 +23,11 @@ t("reveal clue 2 of 250", A.revealScore(2, 250), 167);
 t("reveal clue 3 of 400", A.revealScore(3, 400), 133);
 t("reveal wrong", A.revealScore(0, 300), 0);
 t("reveal past end", A.revealScore(4, 300), 0);
+t("reveal clue 1 of 5", A.revealScore(1, 400, 5), 400);
+t("reveal clue 4 of 5", A.revealScore(4, 400, 5), 160);
+t("reveal clue 5 of 5", A.revealScore(5, 400, 5), 80);
+t("reveal past end of 5", A.revealScore(6, 400, 5), 0);
+
 
 const year = { per_unit: 12, tolerance: 0 };
 t("slider exact", A.sliderScore(1989, 1989, 300, year), 300);
@@ -71,7 +76,7 @@ t("given still blocks brent", A.checkAnswer("brent", ["Favre"], { aliases: ["Bre
 
 const content = fs.readFileSync(path.join(root, "content.js"), "utf8") + fs.readFileSync(path.join(root, "content.es.js"), "utf8");
 t("live pairs include Nov 12, Nov 14-16, the scheduled Nov 18-21 and Nov 23-24 pairs, the appended 11/20 sports and 11/21 world pairs, and the 11/23 elevation pair", (content.match(/"type"\s*:\s*"pair"/g) || []).length, 23);
-t("live reveals include Nov 14-16, the scheduled Nov 18-24 reveals, the 11/23 Tebow reveal kept on the appended sports day, three Spanish type copies, the Nov 28 Tyreek Hill reveal, the Nov 29 Jake Paul reveal, and the Nov 30 Marshawn Lynch reveal", (content.match(/"type"\s*:\s*"reveal"/g) || []).length, 19);
+t("live reveals include Nov 14-16, the scheduled Nov 18-24 reveals, the 11/23 Tebow reveal kept on the appended sports day, three Spanish type copies, the Nov 28 Tyreek Hill reveal, the Nov 29 Jake Paul reveal, the Nov 30 Marshawn Lynch reveal, the Dec 1 Denzel Washington reveal, and the Dec 2 Whitney Houston and Robert Downey Jr. reveals (EN+ES)", (content.match(/"type"\s*:\s*"reveal"/g) || []).length, 24);
 t("live sliders are the Nov 14 jelly beans, the Nov 17 marbles, and the Nov 19, 21, and 23 jars", (content.match(/"type"\s*:\s*"slider"/g) || []).length, 6);
 
 const win = {};

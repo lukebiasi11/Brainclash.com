@@ -712,6 +712,18 @@ window.CONTENT_ES = {
           "name": "Santorini, Grecia"
         }
       ]
+    },
+
+    // 2026-12-02 approved.
+    {
+      "pins": [
+        {
+          "name": "Chichén Itzá, México"
+        },
+        {
+          "name": "Montaña de la Mesa, Ciudad del Cabo, Sudáfrica"
+        }
+      ]
     }
 
   ], "history": [
@@ -2291,6 +2303,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Queen lanzó \"Bohemian Rhapsody\" como sencillo el 31 de octubre de 1975 (Official Charts; Billboard). El episodio piloto de Seinfeld se emitió en NBC el 5 de julio de 1989 (Paley Center; Biblioteca del Congreso). The Matrix se estrenó en EE. UU. el 31 de marzo de 1999 (catálogo AFI; HISTORY.com). Breaking Bad se estrenó en AMC el 20 de enero de 2008 (AMC). Stranger Things se estrenó en Netflix el 15 de julio de 2016 (Netflix Tudum; Entertainment Weekly)."
+    },
+
+    // 2026-12-02 approved.
+    {
+      "theme": "De un boxeador desvalido a una reunión de Top Gun",
+      "events": [
+        [
+          null,
+          "Rocky llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Die Hard llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Gladiator llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Inception llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Top Gun: Maverick llega a los cines",
+          null
+        ]
+      ],
+      "explain": "Rocky se estrenó en EE. UU. el 21 de noviembre de 1976 y tuvo estreno general el 3 de diciembre de 1976 (HISTORY.com; catálogo AFI). Die Hard se estrenó en EE. UU. el 15 de julio de 1988 (catálogo AFI; Box Office Mojo). Gladiator se estrenó en EE. UU. el 5 de mayo de 2000 (catálogo AFI; Box Office Mojo). Inception se estrenó en EE. UU. el 16 de julio de 2010 (Warner Bros.; IMDb). Top Gun: Maverick se estrenó en EE. UU. el 27 de mayo de 2022 (Box Office Mojo; The Numbers)."
     }
 
   ], "sports": [
@@ -3608,6 +3653,89 @@ window.CONTENT_ES = {
           "Su nombre de pila es Denzel."
         ],
         "explain": "Denzel Washington ganó el Óscar a mejor actor por Training Day (Oscars de 2002) y también protagonizó Malcolm X, Remember the Titans y The Equalizer (Academia de Artes y Ciencias Cinematográficas)."
+      }
+    ],
+
+    // 2026-12-02 approved.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué piloto británico de Fórmula 1 ganó su primer título mundial en 2008 con McLaren y más tarde igualó a Michael Schumacher con siete campeonatos mundiales?",
+        "options": [
+          "Lewis Hamilton",
+          "Max Verstappen",
+          "Fernando Alonso",
+          "Sebastian Vettel"
+        ],
+        "a": 0,
+        "explain": "Lewis Hamilton ganó su primer título mundial de Fórmula 1 en 2008 con McLaren y después ganó seis más con Mercedes, igualando los siete campeonatos de Michael Schumacher (Formula1.com; Guinness World Records). En 2026 corre para Ferrari."
+      },
+      {
+        "type": "reveal",
+        "kind": "singer",
+        "prompt": "Identifica a esta cantante.",
+        "clues": [
+          "Esta superestrella estadounidense del pop y el R&B debutó en el cine en 1992, protagonizando la película junto a Kevin Costner.",
+          "Para la banda sonora de esa película grabó una versión de una canción de Dolly Parton que estuvo 14 semanas en el número 1 del Billboard Hot 100.",
+          "La película es El guardaespaldas, y la canción es \"I Will Always Love You\"."
+        ],
+        "answer": "Whitney Houston",
+        "accept": [
+          "Whitney Houston",
+          "Whitney",
+          "Whitny Houston",
+          "Whitney Houstan",
+          "Whitney Huston"
+        ],
+        "exactOnly": [
+          "Whitney"
+        ],
+        "wrong": [
+          "houston",
+          "dolly parton",
+          "dolly",
+          "mariah carey",
+          "el guardaespaldas",
+          "the bodyguard",
+          "kevin costner",
+          "costner"
+        ],
+        "explain": "Whitney Houston protagonizó El guardaespaldas, que se estrenó en EE. UU. el 25 de noviembre de 1992 (Warner Bros.; WhitneyHouston.com; catálogo AFI). Su versión de \"I Will Always Love You\", de Dolly Parton, estuvo 14 semanas consecutivas en el número 1 del Billboard Hot 100, desde la lista del 28 de noviembre de 1992 hasta el 27 de febrero de 1993 (Billboard; Guinness World Records)."
+      },
+      {
+        "type": "reveal",
+        "kind": "actor",
+        "prompt": "Identifica a este actor.",
+        "clues": [
+          "The Avengers (Los Vengadores)",
+          "Iron Man",
+          "Sherlock Holmes",
+          "Tropic Thunder",
+          "Oppenheimer"
+        ],
+        "answer": "Robert Downey Jr.",
+        "accept": [
+          "Robert Downey Jr.",
+          "Robert Downey Junior",
+          "Robert Downey Jr",
+          "Robert Downey",
+          "RDJ",
+          "Downey Jr.",
+          "Downey Jr"
+        ],
+        "exactOnly": [
+          "RDJ"
+        ],
+        "wrong": [
+          "robert",
+          "downey",
+          "iron man",
+          "tony stark",
+          "chris evans",
+          "oppenheimer",
+          "los vengadores"
+        ],
+        "explain": "Robert Downey Jr. interpretó a Tony Stark / Iron Man en The Avengers (Los Vengadores, 2012) y en Iron Man (2008), fue Sherlock Holmes en Sherlock Holmes (2009), protagonizó Tropic Thunder (2008) y ganó el Óscar a mejor actor de reparto por Oppenheimer en la 96.ª ceremonia, en 2024 (Marvel; IMDb; Academia)."
       }
     ]
 

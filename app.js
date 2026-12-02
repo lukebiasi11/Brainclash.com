@@ -1912,7 +1912,7 @@ function revealQuestion(body, q, value, seconds, done) {
     input.disabled = true;
     form.querySelector("button")?.remove();
     next.remove();
-    const pts = window.Answers.revealScore(stage, value);
+    const pts = window.Answers.revealScore(stage, value, clues.length);
     if (session) { session.inProgress = session.inProgress == null ? 0 : session.inProgress; track(banked + pts); }
     const ans = titleCase(q.answer || "");
     const ok = !timedOut && stage > 0;
