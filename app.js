@@ -1840,7 +1840,7 @@ function revealAnswerOpts(q) {
   return { aliases: parts.aliases, given: given, exactOnly: q && q.exactOnly, q: showText((q && (q.prompt || q.q)) || ""), person: q && q.person, wrong: q && (q.wrong || q.options) };
 }
 function revealQuestion(body, q, value, seconds, done) {
-  const clues = Array.isArray(q.clues) ? q.clues.slice(0, 3) : [];
+  const clues = Array.isArray(q.clues) ? q.clues.slice() : [];
   const opts = revealAnswerOpts(q);
   let shown = 1, over = false;
   const banked = bankedPartial();
