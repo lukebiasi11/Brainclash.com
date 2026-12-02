@@ -80,19 +80,26 @@ window.ADMIN_DRAFTS = {
         "explain": "Lewis Hamilton won his first Formula One world title in 2008 with McLaren and later won six more with Mercedes, tying Michael Schumacher with seven championships (Formula1.com; Guinness World Records). He drives for Ferrari as of 2026."
       },
       {
-        "type": "text",
-        "q": "Which American singer starred in The Bodyguard and had a worldwide hit with \"I Will Always Love You\"?",
-        "answers": [
-          "whitney houston",
-          "whitney"
+        "type": "reveal",
+        "kind": "singer",
+        "prompt": "Name this singer.",
+        "clues": [
+          "This American pop and R&B superstar made her feature-film debut in 1992, starring opposite Kevin Costner.",
+          "For that film's soundtrack she recorded a cover of a Dolly Parton song that spent 14 weeks at No. 1 on the Billboard Hot 100.",
+          "The film is The Bodyguard, and the song is \"I Will Always Love You.\""
         ],
-        "aliases": [
-          "whitny houston",
-          "whitney houston",
-          "whitney houston"
+        "answer": "Whitney Houston",
+        "accept": [
+          "Whitney Houston",
+          "Whitney",
+          "Whitny Houston",
+          "Whitney Houstan",
+          "Whitney Huston",
+          "Whitnee Houston",
+          "Witney Houston"
         ],
         "exactOnly": [
-          "whitney"
+          "Whitney"
         ],
         "wrong": [
           "houston",
@@ -102,17 +109,22 @@ window.ADMIN_DRAFTS = {
           "the bodyguard",
           "i will always love you",
           "celine dion",
-          "celine"
+          "celine",
+          "kevin costner",
+          "costner"
         ],
-        "explain": "Whitney Houston recorded \"I Will Always Love You\" for The Bodyguard soundtrack in 1992. The song, written by Dolly Parton, spent 14 weeks at No. 1 on the Billboard Hot 100 (WhitneyHouston.com; Billboard)."
+        "explain": "Whitney Houston starred in The Bodyguard, which opened in the US on Nov 25, 1992 (Warner Bros.; WhitneyHouston.com; AFI Catalog). Her recording of Dolly Parton's \"I Will Always Love You\" spent 14 consecutive weeks at No. 1 on the Billboard Hot 100, from the Nov 28, 1992 chart through Feb 27, 1993 (Billboard; Guinness World Records)."
       },
       {
         "type": "reveal",
+        "kind": "actor",
         "prompt": "Name this actor.",
         "clues": [
-          "He is an American actor who became a global star playing a Marvel superhero in a red-and-gold metal suit.",
-          "He later won the Academy Award for Best Supporting Actor for playing Lewis Strauss in Oppenheimer.",
-          "His initials are RDJ."
+          "The Avengers",
+          "Iron Man",
+          "Sherlock Holmes",
+          "Tropic Thunder",
+          "Oppenheimer"
         ],
         "answer": "Robert Downey Jr.",
         "accept": [
@@ -126,6 +138,10 @@ window.ADMIN_DRAFTS = {
           "Downey Jr",
           "Robert Downey Junior"
         ],
+        "exactOnly": [
+          "RDJ",
+          "R.D.J."
+        ],
         "wrong": [
           "robert",
           "downey",
@@ -134,9 +150,12 @@ window.ADMIN_DRAFTS = {
           "chris evans",
           "chris hemsworth",
           "chris pratt",
-          "oppenheimer"
+          "opppenheimer",
+          "oppenheimer",
+          "sherlock holmes",
+          "the avengers"
         ],
-        "explain": "Robert Downey Jr. starred as Tony Stark / Iron Man and won Best Supporting Actor for Oppenheimer at the 96th Academy Awards in 2024 (Academy of Motion Picture Arts and Sciences; Reuters)."
+        "explain": "Robert Downey Jr. starred as Tony Stark / Iron Man in The Avengers (2012) and Iron Man (2008), played the title role in Sherlock Holmes (2009), starred in Tropic Thunder (2008), and won Best Supporting Actor for Oppenheimer at the 96th Academy Awards in 2024 (Marvel; IMDb; Academy of Motion Picture Arts and Sciences)."
       }
     ],
     "anagram": {
@@ -254,14 +273,14 @@ window.ADMIN_DRAFTS = {
     "worldRush": {
       "pins": [
         {
-          "name": "The Alhambra, Granada, Spain",
-          "lat": 37.177,
-          "lon": -3.59
+          "name": "Great Wall of China (Badaling), China",
+          "lat": 40.354,
+          "lon": 116.007
         },
         {
-          "name": "Dubrovnik, Croatia",
-          "lat": 42.641,
-          "lon": 18.11
+          "name": "Walled City of Cartagena, Colombia",
+          "lat": 10.423,
+          "lon": -75.549
         }
       ]
     },
@@ -1153,17 +1172,24 @@ window.ADMIN_DRAFTS_ES = {
         "explain": "Lewis Hamilton ganó su primer título mundial de Fórmula 1 en 2008 con McLaren y después ganó seis más con Mercedes, igualando los siete campeonatos de Michael Schumacher (Formula1.com; Guinness World Records). En 2026 corre para Ferrari."
       },
       {
-        "type": "text",
-        "q": "¿Qué cantante estadounidense protagonizó El guardaespaldas y tuvo un éxito mundial con \"I Will Always Love You\"?",
-        "answers": [
-          "whitney houston",
-          "whitney"
+        "type": "reveal",
+        "kind": "singer",
+        "prompt": "Identifica a esta cantante.",
+        "clues": [
+          "Esta superestrella estadounidense del pop y el R&B debutó en el cine en 1992, protagonizando la película junto a Kevin Costner.",
+          "Para la banda sonora de esa película grabó una versión de una canción de Dolly Parton que estuvo 14 semanas en el número 1 del Billboard Hot 100.",
+          "La película es El guardaespaldas, y la canción es \"I Will Always Love You\"."
         ],
-        "aliases": [
-          "whitny houston"
+        "answer": "Whitney Houston",
+        "accept": [
+          "Whitney Houston",
+          "Whitney",
+          "Whitny Houston",
+          "Whitney Houstan",
+          "Whitney Huston"
         ],
         "exactOnly": [
-          "whitney"
+          "Whitney"
         ],
         "wrong": [
           "houston",
@@ -1171,17 +1197,22 @@ window.ADMIN_DRAFTS_ES = {
           "dolly",
           "mariah carey",
           "el guardaespaldas",
-          "the bodyguard"
+          "the bodyguard",
+          "kevin costner",
+          "costner"
         ],
-        "explain": "Whitney Houston grabó \"I Will Always Love You\" para la banda sonora de El guardaespaldas en 1992. La canción, escrita por Dolly Parton, estuvo 14 semanas en el número 1 del Billboard Hot 100 (WhitneyHouston.com; Billboard)."
+        "explain": "Whitney Houston protagonizó El guardaespaldas, que se estrenó en EE. UU. el 25 de noviembre de 1992 (Warner Bros.; WhitneyHouston.com; catálogo AFI). Su versión de \"I Will Always Love You\", de Dolly Parton, estuvo 14 semanas consecutivas en el número 1 del Billboard Hot 100, desde la lista del 28 de noviembre de 1992 hasta el 27 de febrero de 1993 (Billboard; Guinness World Records)."
       },
       {
         "type": "reveal",
+        "kind": "actor",
         "prompt": "Identifica a este actor.",
         "clues": [
-          "Es un actor estadounidense que se hizo una estrella mundial interpretando a un superhéroe de Marvel con un traje de metal rojo y dorado.",
-          "Más tarde ganó el Óscar a mejor actor de reparto por interpretar a Lewis Strauss en Oppenheimer.",
-          "Sus iniciales son RDJ."
+          "The Avengers (Los Vengadores)",
+          "Iron Man",
+          "Sherlock Holmes",
+          "Tropic Thunder",
+          "Oppenheimer"
         ],
         "answer": "Robert Downey Jr.",
         "accept": [
@@ -1193,15 +1224,19 @@ window.ADMIN_DRAFTS_ES = {
           "Downey Jr.",
           "Downey Jr"
         ],
+        "exactOnly": [
+          "RDJ"
+        ],
         "wrong": [
           "robert",
           "downey",
           "iron man",
           "tony stark",
           "chris evans",
-          "oppenheimer"
+          "oppenheimer",
+          "los vengadores"
         ],
-        "explain": "Robert Downey Jr. interpretó a Tony Stark / Iron Man y ganó el Óscar a mejor actor de reparto por Oppenheimer en la 96.ª ceremonia de los Óscar, en 2024 (Academia; Reuters)."
+        "explain": "Robert Downey Jr. interpretó a Tony Stark / Iron Man en The Avengers (Los Vengadores, 2012) y en Iron Man (2008), fue Sherlock Holmes en Sherlock Holmes (2009), protagonizó Tropic Thunder (2008) y ganó el Óscar a mejor actor de reparto por Oppenheimer en la 96.ª ceremonia, en 2024 (Marvel; IMDb; Academia)."
       }
     ]
   },
@@ -1209,14 +1244,14 @@ window.ADMIN_DRAFTS_ES = {
     "worldRush": {
       "pins": [
         {
-          "name": "La Alhambra, Granada, España",
-          "lat": 37.177,
-          "lon": -3.59
+          "name": "Gran Muralla China (Badaling), China",
+          "lat": 40.354,
+          "lon": 116.007
         },
         {
-          "name": "Dubrovnik, Croacia",
-          "lat": 42.641,
-          "lon": 18.11
+          "name": "Ciudad amurallada de Cartagena, Colombia",
+          "lat": 10.423,
+          "lon": -75.549
         }
       ]
     },

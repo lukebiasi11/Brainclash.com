@@ -77,7 +77,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=nov12"></script>
 <script src="content.js?v=dec1d"></script>
-<script src="drafts.js?v=dec2b"></script>
+<script src="drafts.js?v=dec2c"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=nov17a"></script>
 <script src="i18n.js?v=mm1b"></script>
@@ -336,7 +336,7 @@ const rv = () => { try { return JSON.parse(localStorage.getItem(RVK)) || {}; } c
 const setRv = (k, id, patch) => { const r = rv(); r[k] = r[k] || {}; r[k][id] = { ...(r[k][id] || {}), ...patch }; localStorage.setItem(RVK, JSON.stringify(r)); };
 function review(k, d) {
   const box = document.createElement("div"); box.className = "rv"; box.innerHTML = "<h3>Review each question</h3>";
-  F.items(setFor(k)).forEach(it => {
+  F.items(setFor(k)).filter(it => !(SLOT5_PLAN[k] && /^Brain Teaser$/i.test(it.cat))).forEach(it => {
     const st = (rv()[k] || {})[it.id] || {}, el = document.createElement("div");
     el.className = "it" + (st.v ? " " + st.v : ""); el.dataset.id = it.id;
     el.innerHTML = `<div class="m"><code>${esc(k + "/" + it.id)}</code> · ${esc(it.cat)}</div><div class="p">${esc(it.prompt)}</div><div class="a">→ ${esc(it.answer)}</div>
@@ -355,7 +355,7 @@ function review(k, d) {
 function weekUrl(keys) {
   const r = rv(); let body = "**Admin week review** " + keys[0] + " → " + keys[keys.length - 1] + "\n";
   let nu = 0, nd = 0;
-  keys.forEach(k => { const its = F.items(setFor(k)), m = r[k] || {};
+  keys.forEach(k => { const its = F.items(setFor(k)).filter(it => !(SLOT5_PLAN[k] && /^Brain Teaser$/i.test(it.cat))), m = r[k] || {};
     const up = its.filter(i => (m[i.id] || {}).v === "up"), dn = its.filter(i => (m[i.id] || {}).v === "down"); nu += up.length; nd += dn.length;
     body += `\n### ${k}${appr()[k] ? " (day approved ✅)" : ""}\n`;
     if (dn.length) body += "**Disapproved:**\n" + dn.map(i => `- ❌ \`${i.id}\` ${F.cut(i.prompt, 120)} → ${F.cut(i.answer, 80)}${m[i.id].note ? "\n  - Note: " + F.cut(m[i.id].note, 400) : ""}`).join("\n") + "\n";
