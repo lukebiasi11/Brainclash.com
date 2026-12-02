@@ -2609,7 +2609,7 @@ const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=mm1b",
   EagleEye: "eagle-eye.js?v=dec2bt",
   CityStreet: "city-street.js?v=cs1a",
-  ReactionTap: "reaction-tap.js?v=tf29c"
+  ReactionTap: "reaction-tap.js?v=dec3rt"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

@@ -1,8 +1,14 @@
-/* Reaction Tap, played as the fifth category on 2026-11-29 only.
+/* Reaction Tap, played as the fifth category on scheduled days.
    Three rounds. Circles spawn and shrink away. Tap the blue ones. Red decoys cost points.
+   2026-11-29 (standard):
    Round 1: 12 targets, 900 ms life, every 650 ms, 60 px, 250 pts.
    Round 2: 14 targets, 750 ms life, every 550 ms, 48 px, 2 red, 375 pts.
    Round 3: 16 targets, 600 ms life, every 450 ms, 38 px, 4 red, 375 pts.
+   2026-12-03 (relaxed): about 10% more target life and about 10% longer spawn
+   intervals than standard, same counts, sizes, reds, and scoring.
+   Round 1: 12 targets, 990 ms life, every 715 ms, 60 px, 250 pts.
+   Round 2: 14 targets, 825 ms life, every 605 ms, 48 px, 2 red, 375 pts.
+   Round 3: 16 targets, 660 ms life, every 495 ms, 38 px, 4 red, 375 pts.
    A round is hits/targets × round points, minus 10% of that round's points per red tap, floored at 0.
    The category total is the rounded sum, max 1,000. The day total stays 5,000.
    2026-11-26 through 2026-11-28 stay on Cup Shuffle and Track the Dot.
@@ -11,11 +17,13 @@
    circle, decoys occupy evenly spaced spawn slots (they are not wedged into
    the gaps), the visible circle shrinks to 35% of its radius (not to nothing),
    and the tap target stays at the full starting size for the whole lifetime.
-   Nominal lives, spawn intervals, sizes, and scoring stay as listed above.
+   Nominal lives, spawn intervals, sizes, and scoring stay as listed under standard.
 
    TIMING.gentle is an opt-in for a future day only: it multiplies lifetimes
    by 1.18 and leaves spawn intervals alone. Set it in DAY_TIMING. It is not
-   used on 2026-11-29. Saved scores are never rewritten. */
+   used on 2026-11-29 or 2026-12-03. Saved scores are never rewritten.
+   TIMING.relaxed multiplies both lifetimes and spawn intervals by 1.1.
+   It is used on 2026-12-03 only. */
 (function (root) {
   "use strict";
   const DAY = "2026-11-29";
@@ -29,14 +37,18 @@
   const VIS_MIN = 0.35; // practice Page: shrinks to 35% of radius, never to 0
   const VIS_FLOOR = 8; // 4 px radius, same floor as the Page
   // "standard" is the Page feel. "gentle" is +18% lifetimes for a future day.
+  // "relaxed" is +10% lifetimes and +10% spawn intervals, used on 2026-12-03.
   const TIMING = {
-    standard: { id: "standard", lifeScale: 1 },
-    gentle: { id: "gentle", lifeScale: 1.18 }
+    standard: { id: "standard", lifeScale: 1, everyScale: 1 },
+    gentle: { id: "gentle", lifeScale: 1.18, everyScale: 1 },
+    relaxed: { id: "relaxed", lifeScale: 1.1, everyScale: 1.1 }
   };
   const DAY_TIMING = {
-    "2026-11-29": "standard"
+    "2026-11-29": "standard",
+    "2026-12-03": "relaxed"
     // Example for a later date: "2026-12-06": "gentle"
   };
+  const DAYS = Object.keys(DAY_TIMING);
   const HOW = [
     "Tap each blue circle before it shrinks away.",
     "Leave the red circles alone. They cost points."
@@ -47,7 +59,7 @@
   ];
   const INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points. Up to 1,000 points.";
 
-  function on(key) { return key === DAY; }
+  function on(key) { return DAYS.indexOf(key) >= 0; }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function dayPlan(key) {
     if (!on(key)) return null;
@@ -61,6 +73,10 @@
   function lifeFor(spec, timing) {
     const scale = (timing && timing.lifeScale) || 1;
     return Math.round(spec.life * scale);
+  }
+  function everyFor(spec, timing) {
+    const scale = timing && timing.everyScale != null ? timing.everyScale : 1;
+    return Math.round(spec.every * scale);
   }
   // Remaining-life fraction k (1 at spawn, 0 at expiry) → visible diameter in px.
   function visualSize(size, k) {
@@ -76,7 +92,7 @@
     const timing = timingFor(key);
     return {
       key: key,
-      rounds: ROUNDS.map(r => Object.assign({}, r, { life: lifeFor(r, timing) })),
+      rounds: ROUNDS.map(r => Object.assign({}, r, { life: lifeFor(r, timing), every: everyFor(r, timing) })),
       cap: plan.cap,
       dayTotal: null,
       timing: timing.id
@@ -114,6 +130,7 @@
     if (!spec) return null;
     const usedTiming = timing || TIMING.standard;
     const life = lifeFor(spec, usedTiming);
+    const every = everyFor(spec, usedTiming);
     const w = Math.max(spec.size, Number(width) || 340);
     const h = Math.max(spec.size, Number(height) || 280);
     const rad = spec.size / 2;
@@ -125,7 +142,7 @@
     while (redSlots.size < spec.decoys) redSlots.add(2 + Math.floor(rng() * Math.max(1, total - 2)));
     const spawns = [];
     for (let i = 0; i < total; i++) {
-      spawns.push({ kind: redSlots.has(i) ? "bad" : "good", at: LEAD_MS + i * spec.every });
+      spawns.push({ kind: redSlots.has(i) ? "bad" : "good", at: LEAD_MS + i * every });
     }
     const placed = [];
     spawns.forEach(s => {
@@ -151,7 +168,7 @@
         x: best.x, y: best.y
       });
     });
-    return { index: index, spec: spec, width: w, height: h, life: life, timing: usedTiming.id, circles: placed };
+    return { index: index, spec: spec, width: w, height: h, life: life, every: every, timing: usedTiming.id, circles: placed };
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -374,12 +391,12 @@
   }
 
   const api = {
-    DAY: DAY, ROUNDS: ROUNDS, MIN_TOUCH: MIN_TOUCH,
+    DAY: DAY, DAYS: DAYS, ROUNDS: ROUNDS, MIN_TOUCH: MIN_TOUCH,
     LEAD_MS: LEAD_MS, VIS_MIN: VIS_MIN, VIS_FLOOR: VIS_FLOOR,
     TIMING: TIMING, DAY_TIMING: DAY_TIMING,
     HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
-    timingFor: timingFor, lifeFor: lifeFor, visualSize: visualSize, hitSize: hitSize,
+    timingFor: timingFor, lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize,
     scoreRound: scoreRound, scoreTotal: scoreTotal,
     rngFor: rngFor, planRound: planRound, run: run
   };
