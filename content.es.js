@@ -724,6 +724,18 @@ window.CONTENT_ES = {
           "name": "Montaña de la Mesa, Ciudad del Cabo, Sudáfrica"
         }
       ]
+    },
+
+    // 2026-12-03 approved.
+    {
+      "pins": [
+        {
+          "name": "Desierto del Sahara, África"
+        },
+        {
+          "name": "Minneapolis, Minnesota"
+        }
+      ]
     }
 
   ], "history": [
@@ -2336,6 +2348,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Rocky se estrenó en EE. UU. el 21 de noviembre de 1976 y tuvo estreno general el 3 de diciembre de 1976 (HISTORY.com; catálogo AFI). Die Hard se estrenó en EE. UU. el 15 de julio de 1988 (catálogo AFI; Box Office Mojo). Gladiator se estrenó en EE. UU. el 5 de mayo de 2000 (catálogo AFI; Box Office Mojo). Inception se estrenó en EE. UU. el 16 de julio de 2010 (Warner Bros.; IMDb). Top Gun: Maverick se estrenó en EE. UU. el 27 de mayo de 2022 (Box Office Mojo; The Numbers)."
+    },
+
+    // 2026-12-03 approved.
+    {
+      "theme": "Favoritos navideños en pantalla",
+      "events": [
+        [
+          null,
+          "It's a Wonderful Life llega a los cines",
+          null
+        ],
+        [
+          null,
+          "A Christmas Story llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Mariah Carey lanza \"All I Want for Christmas Is You\"",
+          null
+        ],
+        [
+          null,
+          "How the Grinch Stole Christmas llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Elf llega a los cines",
+          null
+        ]
+      ],
+      "explain": "It's a Wonderful Life se estrenó en Nueva York el 20 de diciembre de 1946 (catálogo AFI; Biblioteca del Congreso). A Christmas Story se estrenó en EE. UU. el 18 de noviembre de 1983 (Warner Bros.; catálogo AFI). Mariah Carey lanzó \"All I Want for Christmas Is You\" como sencillo el 29 de octubre de 1994, del álbum Merry Christmas (Grammy.com). How the Grinch Stole Christmas, con Jim Carrey, se estrenó en EE. UU. el 17 de noviembre de 2000 (Box Office Mojo). Elf, con Will Ferrell, se estrenó en EE. UU. el 7 de noviembre de 2003 (Warner Bros.; catálogo AFI)."
     }
 
   ], "sports": [
@@ -4811,7 +4856,39 @@ window.CONTENT_ES = {
   ]
 ,
   null,
-  null
+  null,
+  [
+   [
+    "REGALO",
+    "riddle",
+    "Me envuelven para esconderme y me rompen el papel para descubrirme."
+   ],
+   [
+    "NIEVE",
+    "definition",
+    "Cristales de hielo de seis puntas que caen en copos cuando hace mucho frío."
+   ],
+   [
+    "ESTRELLA",
+    "definition",
+    "Esfera de gas que brilla por fusión nuclear; la más cercana a la Tierra es el Sol."
+   ],
+   [
+    "MONTAÑA",
+    "riddle",
+    "Tengo falda y pie, pero no camino; el Everest es la más alta de todas."
+   ],
+   [
+    "VENTANA",
+    "definition",
+    "Su nombre viene de «viento»: abertura en la pared que deja pasar luz y aire."
+   ],
+   [
+    "AMISTAD",
+    "synonym",
+    "Camaradería, compañerismo."
+   ]
+  ]
  ],
  "connections": [
   null,
