@@ -4569,6 +4569,74 @@ window.CONTENT = {
         ],
         "explain": "Robert Downey Jr. starred as Tony Stark / Iron Man in The Avengers (2012) and Iron Man (2008), played the title role in Sherlock Holmes (2009), starred in Tropic Thunder (2008), and won Best Supporting Actor for Oppenheimer at the 96th Academy Awards in 2024 (Marvel; IMDb; Academy of Motion Picture Arts and Sciences)."
       }
+    ],
+
+    // 2026-12-03 approved: celebrity / sports MVP (Pedro Pascal, Nikola Jokic, Elton John clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which actor plays the armored bounty hunter in The Mandalorian and Joel in The Last of Us?",
+        "options": [
+          "Pedro Pascal",
+          "Oscar Isaac",
+          "Diego Luna",
+          "Gael García Bernal"
+        ],
+        "a": 0,
+        "explain": "Pedro Pascal stars as Din Djarin in The Mandalorian and as Joel Miller in The Last of Us (Lucasfilm/Disney; HBO)."
+      },
+      {
+        "type": "text",
+        "q": "Which Denver Nuggets center was named NBA Finals MVP when the team won its first championship in 2023?",
+        "answers": [
+          "nikola jokic",
+          "jokic"
+        ],
+        "aliases": [
+          "nikola jokić",
+          "nicola jokic",
+          "nikolas jokic",
+          "nikola jokic",
+          "jokić"
+        ],
+        "wrong": [
+          "nikola",
+          "joel embiid",
+          "embiid",
+          "luka doncic",
+          "doncic",
+          "jamal murray",
+          "denver",
+          "nuggets"
+        ],
+        "explain": "Nikola Jokić led the Denver Nuggets to their first NBA title in 2023 and won the Bill Russell NBA Finals MVP Award (NBA.com). His regular-season MVP awards came in 2020-21, 2021-22, and 2023-24, not in 2022-23, when Joel Embiid won (NBA.com)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this musician.",
+        "clues": [
+          "He is a British singer and pianist famous for hits like \"Rocket Man\" and \"Tiny Dancer.\"",
+          "He was knighted in 1998, and his remake of \"Candle in the Wind\" was performed at Princess Diana's funeral.",
+          "His first name is Elton."
+        ],
+        "answer": "Elton John",
+        "accept": [
+          "Elton John",
+          "Elton",
+          "Sir Elton John",
+          "Sir Elton",
+          "Eltonjon"
+        ],
+        "wrong": [
+          "john",
+          "elton james",
+          "billy joel",
+          "rod stewart",
+          "rocket man",
+          "reginald dwight"
+        ],
+        "explain": "Elton John, born Reginald Dwight, is the British singer-pianist behind \"Rocket Man\" and \"Tiny Dancer.\" He was knighted on Feb 24, 1998, and performed \"Candle in the Wind 1997\" at Princess Diana's funeral (BBC; Kennedy Center)."
+      }
     ]
 
   ],
@@ -6089,7 +6157,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. 2026-12-03 pins MVP only (World Rush, Time Warp, and Unscramble play the rotation; slot 5 is Reaction Tap, scheduled in reaction-tap.js). Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -6119,5 +6187,7 @@ window.DAY_OVERRIDES["2026-11-30"] = {"worldRush":66,"history":67,"sports":65,"c
 window.DAY_OVERRIDES["2026-12-01"] = {"worldRush":67,"history":68,"sports":66,"oddOneOut":13};
 // 2026-12-02 approved: World, Time Warp, MVP, and Anagram Rush. Slot 5 is Brain Teaser (scheduled in eagle-eye.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-02"] = {"worldRush":68,"history":69,"sports":67,"anagram":15};
+// 2026-12-03 approved: MVP only. World Rush, Time Warp, and Unscramble are not pinned (rotation). Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-03"] = {"sports":68};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
