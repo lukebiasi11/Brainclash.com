@@ -1,5 +1,5 @@
 // Returning client: old app.js?v=g2local1 and content*.js?v=nov3k stay cached.
-// New HTML must request answers at v=dec2e, app.js at v=dec2e, i18n at v=mm1b, style.css at v=an1a, feedback.js at v=mm1b, memory-match.js at v=mm1b, eagle-eye.js at v=dec2bt, reaction-tap.js at v=dec3rt, leaderboard.js at v=tflag1, drafts.js at v=dec2d, English content at v=dec3b, Spanish content at v=dec3b, and icons at v=nov22w.
+// New HTML must request answers at v=dec2e, app.js at v=dec3c, i18n at v=dec3c, style.css at v=an1a, feedback.js at v=mm1b, memory-match.js at v=mm1b, eagle-eye.js at v=dec2bt, reaction-tap.js at v=dec3rt, leaderboard.js at v=seed1, drafts.js at v=dec2d, English content at v=dec3b, Spanish content at v=dec3b, and icons at v=nov22w.
 // dec1b is on style.css. dec1a is on app.js, i18n.js, leaderboard.js, and eagle-eye.js. cs30a stays on feedback.js. content.js and content.es.js are dec3b. drafts.js is dec2d. eagle-eye.js is dec2bt on index (admin stays dec1a). reaction-tap.js is dec3rt. icons.js stays nov22w. name-filter stays lb13. demo-types stays fmt25e. supabase.js is loaded on demand, not from index.html.
 // Spanish content is a static index.html script, not a dynamic loader. Admin has no Spanish file.
 const http = require("http");
@@ -8,7 +8,7 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "dec2e";
+const APP_V = "dec3c";
 const CONTENT_V = "dec3b";
 const ES_CONTENT_V = "dec3b";
 const ANSWERS_V = "dec2e";
@@ -37,7 +37,7 @@ if (adminSrc.some(s => s.includes("content.es.js"))) fail("admin loads Spanish c
 if (!has(adminSrc, "drafts.js?v=dec2d") || has(adminSrc, "drafts.js?v=dec2c") || has(adminSrc, "drafts.js?v=dec2b") || has(adminSrc, "drafts.js?v=nov30a")) fail("admin drafts key"); else pass("admin drafts key");
 if (/content\.es\.js|import\(/.test(appSrc)) fail("app.js loads Spanish content dynamically"); else pass("Spanish content is only the index.html script");
 if (/q\.clues\.slice\(\s*0\s*,\s*3\s*\)/.test(appSrc)) fail("reveal still caps clues at 3"); else pass("reveal plays the full clue list");
-[["style", "style.css?v=an1a"], ["i18n", "i18n.js?v=mm1b"], ["memory", "memory-match.js?v=mm1b"], ["eagle", "eagle-eye.js?v=dec2bt"], ["tap", "reaction-tap.js?v=dec3rt"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t13"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=seed1"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
+[["style", "style.css?v=an1a"], ["i18n", "i18n.js?v=dec3c"], ["memory", "memory-match.js?v=mm1b"], ["eagle", "eagle-eye.js?v=dec2bt"], ["tap", "reaction-tap.js?v=dec3rt"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=g1t13"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=seed1"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
   if (!has(indexSrc, s)) fail("kept " + n, s); else pass("kept " + n);
 });
 [["index icons", indexSrc, "assets/icons.js?v=nov22w"], ["admin icons", adminSrc, "assets/icons.js?v=nov22w"]].forEach(([n, list, s]) => {
