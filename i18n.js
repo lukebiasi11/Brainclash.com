@@ -208,6 +208,8 @@
     "Report a name": "Reportar un nombre",
     "No public names for this day yet.": "Todavía no hay nombres públicos para este día.",
     "The leaderboard isn't available right now.": "La clasificación no está disponible en este momento.",
+    "Tap to retry": "Toca para reintentar",
+    "Loading the leaderboard…": "Cargando la clasificación…",
     "That day's leaderboard is no longer shown.": "La clasificación de ese día ya no se muestra.",
     "Display names": "Nombres públicos",
     "Rename or remove a public nickname. The same name rules apply.": "Cambia o quita un apodo público. Se aplican las mismas reglas del nombre.",

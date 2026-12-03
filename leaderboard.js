@@ -70,6 +70,26 @@
     }, () => run());
   }
 
+  // Board reads retry with a short backoff (network blips, slow phones, a cold edge function) before
+  // the board shows its tap-to-retry message. A board_off answer is final and is never retried.
+  const BOARD_RETRY_MS = [700, 1800];
+  async function fetchBoardRetry(url, ms, stale) {
+    let last = null;
+    for (let i = 0; i <= BOARD_RETRY_MS.length; i++) {
+      try {
+        const got = await fetchBoard(url, ms);
+        if (got && (got.off || (got.body && got.body.error === "board_off"))) return got;
+        if (got && got.res && got.res.ok && got.body && got.body.ok !== false) return got;
+        last = got;
+      } catch (e) { last = null; }
+      if (i < BOARD_RETRY_MS.length) {
+        await new Promise(r => setTimeout(r, BOARD_RETRY_MS[i]));
+        if (stale && stale()) return last;
+      }
+    }
+    return last;
+  }
+
   function tr(s) {
     const i18n = root.BC_I18N;
     if (!i18n || typeof i18n.t !== "function") {
@@ -683,6 +703,7 @@
       el("p", { class: "board-note", text: tr("Rankings are for fun, with no prizes.") }),
       list,
       empty,
+      el("button", { type: "button", class: "board-retry", "data-board-retry": "1", hidden: "hidden", text: tr("Tap to retry") }),
       el("p", { class: "board-report" }, el("a", { href: MAIL, text: tr("Report a name") }))
     );
     let current = "overall";
@@ -713,6 +734,10 @@
       root.document.addEventListener("bc-board-refresh", refresh);
     }
     if (root.addEventListener) root.addEventListener("pageshow", refresh);
+    const retry = host.querySelector(".board-retry");
+    if (retry) retry.addEventListener("click", () => { load(host, host.getAttribute("data-board-current") || "overall"); });
+    // Back online: if the board was down, try it again without waiting for a tap.
+    if (root.addEventListener) root.addEventListener("online", () => { if (host.isConnected && retry && !retry.hidden) refresh(); });
     load(host, current);
     return host;
   }
@@ -720,6 +745,8 @@
   function paint(host, model) {
     const list = host.querySelector(".board-rows");
     const empty = host.querySelector(".board-empty");
+    const retry = host.querySelector(".board-retry");
+    if (retry) retry.hidden = !(model && model.unavailable);
     list.textContent = "";
     const rows = model && Array.isArray(model.rows) ? model.rows : [];
     if (!model || model.served === false) {
@@ -730,6 +757,11 @@
     if (model.unavailable) {
       empty.hidden = false;
       empty.textContent = tr("The leaderboard isn't available right now.");
+      return;
+    }
+    if (model.loading) {
+      empty.hidden = false;
+      empty.textContent = tr("Loading the leaderboard…");
       return;
     }
     if (!rows.length) {
@@ -781,19 +813,26 @@
     if (!enabled() || boardOff) { hideBoard(host); return; }
     const day = todayKey();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { hideBoard(host); return; }
+    const seq = (host._loadSeq = (host._loadSeq || 0) + 1);
+    const stale = () => host._loadSeq !== seq;
+    const hasRows = !!(host.querySelector(".board-rows") && host.querySelector(".board-rows").children.length);
+    if (!hasRows) { host.hidden = false; host.removeAttribute("data-board-off"); paint(host, { served: true, loading: true, rows: [] }); }
     try {
       const c = cfg();
       const entry = readEntry();
       const tokenQ = entry && entry.day === day && entry.token ? "&token=" + encodeURIComponent(entry.token) : "";
-      const got = await fetchBoard(String(c.url).replace(/\/$/, "") + "/functions/v1/leaderboard/board?day=" + encodeURIComponent(day) + "&section=" + encodeURIComponent(sectionId) + tokenQ, 8000);
-      if (!got || got.off || (got.body && got.body.error === "board_off")) { hideBoard(host); return; }
-      const res = got.res;
-      const body = got.body;
-      if (!res.ok || !body || body.ok === false) { host.hidden = false; paint(host, { unavailable: true, rows: [] }); return; }
+      const url = String(c.url).replace(/\/$/, "") + "/functions/v1/leaderboard/board?day=" + encodeURIComponent(day) + "&section=" + encodeURIComponent(sectionId) + tokenQ;
+      const got = await fetchBoardRetry(url, 8000, stale);
+      if (stale()) return;
+      if (got && (got.off || (got.body && got.body.error === "board_off"))) { hideBoard(host); return; }
+      const res = got && got.res;
+      const body = got && got.body;
+      if (!res || !res.ok || !body || body.ok === false) { host.hidden = false; paint(host, { unavailable: true, rows: [] }); return; }
       host.hidden = false;
       host.removeAttribute("data-board-off");
       paint(host, { served: body.served !== false, rows: Array.isArray(body.rows) ? body.rows : [], total: body.total, me: body.me || null });
     } catch (e) {
+      if (stale()) return;
       host.hidden = false;
       paint(host, { unavailable: true, rows: [] });
     }
