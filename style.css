@@ -1233,6 +1233,8 @@ body.in-game .game-body>[data-kbfit]>*{height:100%;max-height:100%;width:auto}
 .board-report{margin-top:8px}
 .board-report a{color:var(--ink-bc);font-weight:800}
 .board-empty{margin-top:8px}
+.board-retry{display:block;margin:8px 0 0;min-height:44px;padding:0 18px;border:2px solid var(--ink-bc);border-radius:10px;background:var(--cream);color:var(--ink-bc);font:800 15px/1 var(--body);cursor:pointer;touch-action:manipulation}
+.board-retry[hidden]{display:none}
 
 /* Pair, reveal, and slider. Tap targets stay at least 44px. Cards stack so 360px doesn't overflow sideways. */
 .q-diff{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
