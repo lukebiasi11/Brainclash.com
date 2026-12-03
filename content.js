@@ -5035,12 +5035,12 @@ window.CONTENT = {
       ]
     ],
 
-    // 2026-12-04 Word Bridge (EN). Puzzle 4 is ["JELLY","BAG","BEAN"] for now (one-line swap if Luke picks SOY).
+    // 2026-12-04 Word Bridge (EN). Puzzle 4 is ["SOY","BAG","BEAN"] (Luke, 2:36 PM ET; swapped from JELLY).
     [
       ["ROAD", "BUSTER", "BLOCK"],
       ["MOUSE", "DOOR", "TRAP"],
       ["DUST", "CAKE", "PAN"],
-      ["JELLY", "BAG", "BEAN"],
+      ["SOY", "BAG", "BEAN"],
       ["BLOOD", "GUN", "SHOT"],
       ["DRIFT", "PECKER", "WOOD"]
     ]
