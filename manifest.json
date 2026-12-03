@@ -1,0 +1,14 @@
+{
+  "name": "Daily Dose",
+  "short_name": "Daily Dose",
+  "description": "A new 5-round brain challenge every midnight ET. One shot a day.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#E8582A",
+  "theme_color": "#E8582A",
+  "icons": [
+    { "src": "https://dailydosetrivia.com/assets/icon-192.png?v=grow1a", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://dailydosetrivia.com/assets/icon-512.png?v=grow1a", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
