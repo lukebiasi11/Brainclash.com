@@ -736,6 +736,18 @@ window.CONTENT_ES = {
           "name": "Minneapolis, Minnesota"
         }
       ]
+    },
+
+    // 2026-12-04 approved.
+    {
+      "pins": [
+        {
+          "name": "Sídney, Australia"
+        },
+        {
+          "name": "Auburn, Alabama"
+        }
+      ]
     }
 
   ], "history": [
@@ -2381,6 +2393,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "It's a Wonderful Life se estrenó en Nueva York el 20 de diciembre de 1946 (catálogo AFI; Biblioteca del Congreso). A Christmas Story se estrenó en EE. UU. el 18 de noviembre de 1983 (Warner Bros.; catálogo AFI). Mariah Carey lanzó \"All I Want for Christmas Is You\" como sencillo el 29 de octubre de 1994, del álbum Merry Christmas (Grammy.com). How the Grinch Stole Christmas, con Jim Carrey, se estrenó en EE. UU. el 17 de noviembre de 2000 (Box Office Mojo). Elf, con Will Ferrell, se estrenó en EE. UU. el 7 de noviembre de 2003 (Warner Bros.; catálogo AFI)."
+    },
+
+    // 2026-12-04 approved.
+    {
+      "theme": "De un clásico de bloques que caen a una fiebre por construir",
+      "events": [
+        [
+          null,
+          "Se crea Tetris",
+          null
+        ],
+        [
+          null,
+          "Sale Sonic the Hedgehog",
+          null
+        ],
+        [
+          null,
+          "Sale Halo: Combat Evolved",
+          null
+        ],
+        [
+          null,
+          "Sale la Nintendo Wii en EE. UU.",
+          null
+        ],
+        [
+          null,
+          "Se lanza oficialmente Minecraft 1.0",
+          null
+        ]
+      ],
+      "explain": "Alexey Pajitnov terminó la primera versión jugable de Tetris el 6 de junio de 1984 en Moscú (WIRED; Reuters; Tetris.com). Sonic the Hedgehog salió para la consola de 16 bits de Sega en 1991 (el lanzamiento en Japón se cita a menudo el 23 de junio de 1991). Halo: Combat Evolved salió para Xbox en EE. UU. el 15 de noviembre de 2001 (Microsoft). La Nintendo Wii se lanzó en EE. UU. el 19 de noviembre de 2006 (Nintendo; BBC). Minecraft Java Edition 1.0.0 se lanzó oficialmente el 18 de noviembre de 2011, en la MineCon (Minecraft Wiki)."
     }
 
   ], "sports": [
@@ -3844,6 +3889,68 @@ window.CONTENT_ES = {
           "reginald dwight"
         ],
         "explain": "Elton John, nacido Reginald Dwight, es el cantante y pianista británico de \"Rocket Man\" y \"Tiny Dancer\". Fue nombrado caballero el 24 de febrero de 1998 e interpretó \"Candle in the Wind 1997\" en el funeral de la princesa Diana (BBC; Kennedy Center)."
+      }
+    ],
+
+    // 2026-12-04 approved.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué estrella de la música country escribió \"Jolene\" y \"9 to 5\", y es copropietaria de un parque temático que lleva su nombre?",
+        "options": [
+          "Dolly Parton",
+          "Reba McEntire",
+          "Shania Twain",
+          "Loretta Lynn"
+        ],
+        "a": 0,
+        "explain": "Dolly Parton escribió y grabó \"Jolene\" y \"9 to 5\" y es copropietaria de Dollywood, el parque temático que lleva su nombre en Pigeon Forge, Tennessee (sitio oficial de Dolly Parton; Dollywood)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué actriz estadounidense protagonizó Pretty Woman y ganó el Óscar a mejor actriz por interpretar a Erin Brockovich?",
+        "answers": [
+          "julia roberts"
+        ],
+        "aliases": [
+          "julie roberts",
+          "julia robert",
+          "julia robarts"
+        ],
+        "wrong": [
+          "julia",
+          "roberts",
+          "erin brockovich",
+          "pretty woman",
+          "sandra bullock",
+          "meg ryan"
+        ],
+        "explain": "Julia Roberts protagonizó Pretty Woman (1990) y ganó el Óscar a mejor actriz por Erin Brockovich en la 73.ª ceremonia de los Óscar, en 2001 (Academia)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a esta estrella del hockey.",
+        "clues": [
+          "Es un centro canadiense y capitán de larga data de los Pittsburgh Penguins.",
+          "Fue la primera selección del draft de 2005 y ayudó a los Penguins a ganar la Copa Stanley en 2009, 2016 y 2017.",
+          "Usa el número 87 y a menudo lo llaman \"Sid the Kid\"."
+        ],
+        "answer": "Sidney Crosby",
+        "accept": [
+          "Sidney Crosby",
+          "Crosby",
+          "Sid Crosby",
+          "Sid the Kid"
+        ],
+        "wrong": [
+          "sidney",
+          "evgeni malkin",
+          "malkin",
+          "penguins",
+          "pittsburgh",
+          "wayne gretzky"
+        ],
+        "explain": "Sidney Crosby, capitán de los Pittsburgh Penguins, fue la primera selección del draft de la NHL de 2005 y ganó la Copa Stanley en 2009, 2016 y 2017 (NHL.com)."
       }
     ]
 

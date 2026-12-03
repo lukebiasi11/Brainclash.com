@@ -1345,6 +1345,22 @@ window.CONTENT = {
           "lon": -93.265
         }
       ]
+    },
+
+    // 2026-12-04 approved: 2 pins only (Sydney, Auburn).
+    {
+      "pins": [
+        {
+          "name": "Sydney, Australia",
+          "lat": -33.869,
+          "lon": 151.209
+        },
+        {
+          "name": "Auburn, Alabama",
+          "lat": 32.61,
+          "lon": -85.481
+        }
+      ]
     }
 
   ],
@@ -2646,6 +2662,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "It's a Wonderful Life premiered in New York on Dec 20, 1946 (AFI Catalog; Library of Congress). A Christmas Story opened in the US on Nov 18, 1983 (Warner Bros.; AFI Catalog). Mariah Carey released \"All I Want for Christmas Is You\" as a single on Oct 29, 1994, from the album Merry Christmas (Grammy.com). How the Grinch Stole Christmas, starring Jim Carrey, opened in the US on Nov 17, 2000 (Box Office Mojo). Elf, starring Will Ferrell, opened in the US on Nov 7, 2003 (Warner Bros.; AFI Catalog)."
+    },
+
+    // 2026-12-04 approved: one 5-event timeline.
+    {
+      "type": "timeline",
+      "theme": "From a falling-block classic to a building craze",
+      "events": [
+        [
+          "🧱",
+          "Tetris is created",
+          1984
+        ],
+        [
+          "💨",
+          "Sonic the Hedgehog is released",
+          1991
+        ],
+        [
+          "🪖",
+          "Halo: Combat Evolved is released",
+          2001
+        ],
+        [
+          "🎾",
+          "The Nintendo Wii is released in the US",
+          2006
+        ],
+        [
+          "⛏️",
+          "Minecraft 1.0 is officially released",
+          2011
+        ]
+      ],
+      "explain": "Alexey Pajitnov completed the first playable version of Tetris on June 6, 1984, in Moscow (WIRED; Reuters; Tetris.com). Sonic the Hedgehog was released for Sega's 16-bit console in 1991 (the Japanese launch is widely cited as June 23, 1991; Video Games Chronicle). Halo: Combat Evolved was released for Xbox in the US on Nov 15, 2001 (Microsoft; MobyGames). The Nintendo Wii launched in the US on Nov 19, 2006 (Nintendo official launch details; BBC). Minecraft Java Edition 1.0.0 was officially released on Nov 18, 2011, at MineCon (Minecraft Wiki; Xbox Wire)."
     }
 
   ],
@@ -4687,6 +4737,74 @@ window.CONTENT = {
         ],
         "explain": "Elton John, born Reginald Dwight, is the British singer-pianist behind \"Rocket Man\" and \"Tiny Dancer.\" He was knighted on Feb 24, 1998, and performed \"Candle in the Wind 1997\" at Princess Diana's funeral (BBC; Kennedy Center)."
       }
+    ],
+
+    // 2026-12-04 approved: MVP (Dolly Parton, Julia Roberts, Sidney Crosby clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which country star wrote \"Jolene\" and \"9 to 5,\" and co-owns a theme park named after herself?",
+        "options": [
+          "Dolly Parton",
+          "Reba McEntire",
+          "Shania Twain",
+          "Loretta Lynn"
+        ],
+        "a": 0,
+        "explain": "Dolly Parton wrote and recorded \"Jolene\" and \"9 to 5\" and co-owns Dollywood, the theme park named after her in Pigeon Forge, Tennessee (Dolly Parton official site; Dollywood)."
+      },
+      {
+        "type": "text",
+        "q": "Which American actress starred in Pretty Woman and won a Best Actress Oscar for playing Erin Brockovich?",
+        "answers": [
+          "julia roberts"
+        ],
+        "aliases": [
+          "julie roberts",
+          "julia robert",
+          "julia robarts",
+          "julia roberts"
+        ],
+        "wrong": [
+          "julia",
+          "roberts",
+          "erin brockovich",
+          "pretty woman",
+          "sandra bullock",
+          "meg ryan",
+          "julianne moore",
+          "julia louis dreyfus"
+        ],
+        "explain": "Julia Roberts starred in Pretty Woman (1990) and won the Academy Award for Best Actress for Erin Brockovich at the 73rd Academy Awards in 2001 (Academy of Motion Picture Arts and Sciences)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this hockey star.",
+        "clues": [
+          "He is a Canadian center and longtime captain of the Pittsburgh Penguins.",
+          "He was the first overall pick in 2005 and helped the Penguins win the Stanley Cup in 2009, 2016, and 2017.",
+          "He wears No. 87 and is often called \"Sid the Kid.\""
+        ],
+        "answer": "Sidney Crosby",
+        "accept": [
+          "Sidney Crosby",
+          "Crosby",
+          "Sid Crosby",
+          "Sidney Patrick Crosby",
+          "Sid the Kid",
+          "SidtheKid"
+        ],
+        "wrong": [
+          "sidney",
+          "evgeni malkin",
+          "malkin",
+          "penguins",
+          "pittsburgh",
+          "wayne gretzky",
+          "gretzky"
+        ],
+        "explain": "Sidney Crosby, captain of the Pittsburgh Penguins, was the first overall pick in the 2005 NHL Draft and won the Stanley Cup in 2009, 2016, and 2017 (NHL.com)."
+      }
     ]
 
   ],
@@ -6241,7 +6359,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. 2026-12-03 pins World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js). Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. 2026-12-03 pins World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js). 2026-12-04 pins World, Time Warp, and MVP only (Word Nerd and slot 5 are scheduled separately). Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -6273,5 +6391,7 @@ window.DAY_OVERRIDES["2026-12-01"] = {"worldRush":67,"history":68,"sports":66,"o
 window.DAY_OVERRIDES["2026-12-02"] = {"worldRush":68,"history":69,"sports":67,"anagram":15};
 // 2026-12-03 approved: World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-03"] = {"worldRush":69,"history":70,"sports":68,"wordFlip":13};
+// 2026-12-04 approved: World (Sydney, Auburn), Time Warp, and MVP. Word Nerd is not pinned yet.
+window.DAY_OVERRIDES["2026-12-04"] = {"worldRush":70,"history":71,"sports":69};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
