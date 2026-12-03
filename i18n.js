@@ -317,6 +317,7 @@
     "Practice run complete": "Práctica terminada", "Today's Clash complete": "Clash de hoy terminado", "Final score": "Puntaje final", "Share result": "Compartir resultado", "Home": "Inicio", "Copied!": "¡Copiado!",
     "Add a nickname to appear on today's leaderboard.": "Agrega un apodo para aparecer en la clasificación de hoy.",
     "Rank #{0} of {1} today": "Puesto #{0} de {1} hoy",
+    "Top {0}% today": "Top {0}% hoy", "Post to X": "Publicar en X", "Copy": "Copiar", "More": "Más", "Select and copy": "Selecciona y copia",
     "See leaderboard": "Ver clasificación",
     "That name isn't allowed. Choose another.": "Ese nombre no está permitido. Elige otro.",
     // quips

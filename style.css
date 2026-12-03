@@ -1459,3 +1459,9 @@ body.in-game .game-body>.mm-play{flex:1 1 auto;min-height:0;display:flex;flex-di
 .mm-peek-callout b{font-weight:800}.mm-peek-ic{font-size:1.15em}
 /* Nothing blinks while Memory Match is on screen, including the header bolt's flicker. */
 body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play) .brand::after,body:has(.mm-play) .logo::after{animation:none!important}
+
+/* Share row directly under the score (results page): Post to X, Copy, More. */
+.share-row{margin:8px 0 6px;gap:8px}
+.share-row .btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 8px;text-align:center;text-decoration:none;box-sizing:border-box}
+.share-row .btn.primary{flex:1.4 1 0}
+.final + .share-row + pre.share{margin-top:6px;font-size:14px;line-height:1.35}

@@ -202,7 +202,7 @@ const SCORES = [
       const info = await evalJson(cdp, `(() => {
         const g1 = document.getElementById('results-g1'), g2 = document.getElementById('results-g2');
         const share = document.querySelector('#app [data-action=share-results]');
-        const order = !!(g1 && g2 && share) && (g1.compareDocumentPosition(g2) & Node.DOCUMENT_POSITION_FOLLOWING) && (g2.compareDocumentPosition(share) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const order = !!(g1 && g2 && share) && (share.compareDocumentPosition(g1) & Node.DOCUMENT_POSITION_FOLLOWING) && (g1.compareDocumentPosition(g2) & Node.DOCUMENT_POSITION_FOLLOWING);
         const g1t = g1 ? g1.textContent : '';
         return {
           order, collection: g1 && g1.getAttribute('data-collection'), state: g1 && g1.getAttribute('data-g1-state'),
@@ -220,7 +220,7 @@ const SCORES = [
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
         };
       })()`);
-      if (!info.order) fail("desktop order", info); else pass("desktop G1 before G2 before share");
+      if (!info.order) fail("desktop order (share row under the score, then G1, then G2)", info); else pass("desktop share before G1 before G2");
       const folded = await evalJson(cdp, `(() => { const box = document.querySelector('.my-stats'); const g1 = document.getElementById('results-g1'); const g2 = document.getElementById('results-g2'); return { closed: !!(box && !box.open), summary: box ? box.querySelector('summary').textContent : '', g2in: !!(g2 && g2.closest('.my-stats')), g1out: !!(g1 && !g1.closest('.my-stats')) }; })()`);
       if (!folded.closed || folded.summary !== "My stats" || !folded.g2in || !folded.g1out) fail("desktop my stats collapsed", folded); else pass("desktop history stays behind My stats");
       if (info.collection !== "off" || info.state !== "collection-off") fail("desktop collection", info); else pass("desktop collection off");
