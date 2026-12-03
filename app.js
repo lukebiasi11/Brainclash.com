@@ -766,7 +766,7 @@ function introText(id) {
     think: memoryMatchDay(session.key)
       ? tr(window.MemoryMatch ? MemoryMatch.INTRO : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is 100 points. Clear the board to earn up to 200 more for time left. Your first 4 misses are free; after that each miss costs 15. Up to 1,000 points.")
       : (window.CityStreet && CityStreet.on(session.key))
-      ? tr(CityStreet.INTRO)
+      ? tr(CityStreet.introFor ? CityStreet.introFor(session.key) : CityStreet.INTRO)
       : (window.ReactionTap && ReactionTap.on(session.key))
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
@@ -2627,7 +2627,7 @@ function trackQuiet(pts) {
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=rm1a",
   EagleEye: "eagle-eye.js?v=rm1a",
-  CityStreet: "city-street.js?v=rm1a",
+  CityStreet: "city-street.js?v=dec4a",
   ReactionTap: "reaction-tap.js?v=rm1a"
 };
 function loadScriptOnce(src) {
