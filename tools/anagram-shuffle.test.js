@@ -48,7 +48,8 @@ const f0 = appSrc.indexOf("function wordFlip()");
 const f1 = appSrc.indexOf("\nfunction ", f0 + 10);
 const flipFn = appSrc.slice(f0, f1);
 t("unscramble uses shuffleFreeTiles", flipFn.indexOf("shuffleFreeTiles") >= 0);
-t("unscramble has no skipBtn", flipFn.indexOf("skipBtn") < 0);
+t("unscramble has skipBtn", flipFn.indexOf("skipBtn") >= 0);
+t("unscramble skip is a miss and does not requeue", flipFn.indexOf("results[i] = false") >= 0 && flipFn.indexOf("pts: 0") >= 0 && flipFn.indexOf("queue.push(queue.shift())") < 0);
 t("unscramble has no skip-note", flipFn.indexOf("skip-note") < 0);
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
