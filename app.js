@@ -2188,9 +2188,12 @@ function wordFlip() {
   const dict = new Set(Object.values(window.ANAGRAM_SETS || {}).flatMap(s => s.valid || []).map(w => w.toUpperCase()));
   const hintEl = h("div", { class: "hint" }), slots = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), prog = h("div", { class: "prog" });
   const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built.pop(); draw(); } }, tr("↩ Undo")), h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built = []; draw(); } }, tr("Clear")), h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { if (busy) return; clearFlipVerdict(); letters = shuffleFreeTiles(letters, built); draw(); } }, tr("Shuffle")));
+  // Skip is mid-screen in its own row so Undo/Clear/Shuffle still fit at 375px (especially in Spanish).
+  // A skip is a miss: 0 points, the word does not return, and the 60s clock keeps running.
+  const skipRow = h("div", { class: "row flip-skip-row" }, skipBtn(() => skipWord()));
   const results = [];
   let queue = list.slice(0, 6).map((_, k) => k), cur = 0;
-  body.append(prog, hintEl, slots, tiles, ctrls);
+  body.append(prog, hintEl, slots, tiles, ctrls, skipRow);
   let letters = [];
   const val = k => k < 4 ? 150 : 200;
   const clearFlipVerdict = () => { body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); slots.classList.remove("right", "wrong"); };
@@ -2217,8 +2220,24 @@ function wordFlip() {
     else { slots.classList.add("shake", "wrong"); answerBanner(body, { ok: false, reveal: false, quiet: true }); setTimeout(() => { slots.classList.remove("shake"); busy = false; if (over) return; built = []; draw(); }, 400); }
   };
   const advance = () => { if (over) return; queue.shift(); if (!queue.length) end(); else load(); };
+  const skipWord = () => {
+    if (over || busy) return;
+    busy = true;
+    const w = list[i][0];
+    results[i] = false;
+    clearFlipVerdict();
+    slots.classList.add("wrong");
+    answerBanner(body, { ok: false, answer: w, skipped: true, reveal: true, quiet: true, pts: 0 });
+    setTimeout(() => {
+      if (!body.isConnected) return;
+      slots.classList.remove("wrong");
+      busy = false;
+      if (over) return;
+      advance();
+    }, 350);
+  };
   const end = () => {
-    if (over) return; over = true; timer.stop(); clearFlipVerdict(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
+    if (over) return; over = true; timer.stop(); clearFlipVerdict(); skipRow.remove(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
     body.append(h("ul", { class: "review" }, list.map(([w], k) => h("li", { class: results[k] ? "ok" : "no" }, (results[k] ? "✓ " : "✗ ") + w))));
     catDone(body, total, "flip");
   };

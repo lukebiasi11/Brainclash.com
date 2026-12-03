@@ -874,6 +874,8 @@ body.in-game .action-bar .btn.primary.big{flex:1 1 0;min-width:0}
 body.in-game .action-bar .skip-btn{flex:0 0 auto;min-height:52px}
 body.in-game .game-body>.row:has(.skip-btn){flex-wrap:nowrap;gap:6px}
 body.in-game .game-body>.row:has(.skip-btn) .btn{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
+body.in-game .game-body>.row.flip-skip-row{flex-wrap:nowrap;justify-content:center;gap:8px;margin:0 0 8px}
+body.in-game .game-body>.row.flip-skip-row .skip-btn{flex:0 1 auto;min-width:120px;min-height:44px;padding:10px 20px}
 @media (min-width:601px){body.in-game .action-bar.after-result{margin:14px -12px 0 !important}}
 /* ---------- end-of-run FX (Oct 30): soft rain for low scores ----------
    Temp bands (Luke locks later): low ≤1999 → body.fx-low-rain; high ≥4000 → existing confetti.
