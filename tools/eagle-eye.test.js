@@ -26,6 +26,14 @@ t(EE.trackPick(dbl, 6, 1000) && dbl.picks.join(",") === "6", "the first tap coun
 t(!EE.trackPick(dbl, 2, 1200) && dbl.picks.join(",") === "6", "a second tap inside 300 ms does not pick another dot");
 t(!EE.trackPick(dbl, 6, 1400) && dbl.picks.length === 1, "the same dot is not picked twice");
 t(EE.trackPick(dbl, 2, 1400) && dbl.picks.join(",") === "6,2", "the second dot counts after the lock");
+// With tap points, a quick tap on a DIFFERENT spot (two fingers, fast second tap) counts; a repeat on the same spot is still a double tap.
+const fast = { picks: [], lastAt: null, lastX: null, lastY: null };
+t(EE.trackPick(fast, 6, 1000, 100, 100) && fast.picks.join(",") === "6", "point rule: first tap counts");
+t(!EE.trackPick(fast, 2, 1100, 108, 104) && fast.picks.join(",") === "6", "point rule: a repeat on the same spot inside 300 ms is a double tap and is dropped");
+t(EE.trackPick(fast, 2, 1100, 220, 190) && fast.picks.join(",") === "6,2", "point rule: a quick tap on another dot, far from the first, counts");
+const fast2 = { picks: [], lastAt: null, lastX: null, lastY: null };
+EE.trackPick(fast2, 6, 1000, 100, 100);
+t(!EE.trackPick(fast2, 2, 1100), "no tap point given: the old 300 ms rule still applies");
 ["2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-12-01"].forEach(d => t(!EE.on(d), d + " stays Think Fast"));
 t(EE.on("2026-11-26") && EE.DAY === "2026-11-26", "2026-11-26 still swaps in Cup Shuffle and Track the Dot");
 t(EE.on("2026-11-27"), "2026-11-27 also swaps in Cup Shuffle and Track the Dot");
@@ -164,7 +172,10 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 t(!/hop/.test(eeSrc) && !/One of two/.test(eeSrc) && !/glowing/.test(eeSrc), "no hop feint, partial credit, or glowing copy");
 t(/Track round 2 is all or nothing/.test(admin) && !/pts per dot/.test(admin), "admin says track round 2 is all or nothing");
 t(/className = "sr-only"/.test(eeSrc) && /aria-label", cupName/.test(eeSrc) && /Cup \{0\} of \{1\}/.test(eeSrc), "cup buttons carry Cup 1 of 4 as text and aria-label");
-t(/t - at < 300/.test(eeSrc) && /now - state.lastAt < 300/.test(eeSrc) && /now - pickState.lastAt < 300/.test(eeSrc), "a click is dropped only when it repeats the same touch inside 300 ms");
+t(/t - at < 300/.test(eeSrc) && /now - state.lastAt >= DOUBLE_MS/.test(eeSrc) && /DOUBLE_MS = 300/.test(eeSrc), "a click is dropped only when it repeats the same touch inside 300 ms");
+t(!/if \(reducedMotion\(\)\)/.test(eeSrc), "gameplay never branches on prefers-reduced-motion: cups and dots always move");
+t(/setInterval\(\(\) => \{ if \(performance\.now\(\) - lastFrame > 120\) advance\(\); \}, 50\)/.test(eeSrc) && /dog = setTimeout\(finish, R\.secs \* 1000 \+ 1500\)/.test(eeSrc), "the dot move has a timer fallback and a watchdog if requestAnimationFrame stops");
+t(/const SOFT = reducedMotion\(\)/.test(eeSrc) && /SOFT \? 1 : c\.s/.test(eeSrc), "reduced motion only drops the cup size pulse and dimming");
 t(/c\.el\.tabIndex = -1/.test(eeSrc) && /removeAttribute\("role"\)/.test(eeSrc), "cups leave the tab order after a pick");
 
 function realMoves(moves) { return moves.filter(m => m.t !== "feint"); }

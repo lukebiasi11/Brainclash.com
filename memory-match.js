@@ -175,6 +175,14 @@
   }
   function nowMs() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
   function connected(el) { return !!(el && el.isConnected !== false); }
+  // One frame later, or 100 ms later if the browser stops delivering frames (some in-app browsers and
+  // WebViews). Gameplay clocks must never depend on requestAnimationFrame alone.
+  function nextFrame(fn) {
+    let called = false, timer = 0;
+    const go = () => { if (called) return; called = true; clearTimeout(timer); fn(); };
+    timer = setTimeout(go, 100);
+    try { return requestAnimationFrame(go); } catch (e) { return 0; }
+  }
   function reducedMotion() {
     try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; }
     catch (e) { return false; }
@@ -376,9 +384,9 @@
             state.left = Math.max(0, TIME_MS - (nowMs() - started));
             paintHud();
             if (state.left <= 0) { finish(); return; }
-            raf = requestAnimationFrame(tick);
+            raf = nextFrame(tick);
           };
-          raf = requestAnimationFrame(tick);
+          raf = nextFrame(tick);
         }, PEEK_MS);
       }, reducedMotion() ? 200 : PEEK_LEAD_MS);
     });
