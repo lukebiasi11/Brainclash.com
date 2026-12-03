@@ -34,8 +34,15 @@ q("update private.board_seed_config set enabled = true, start_day = (timezone('A
 const day = q("select (timezone('America/New_York', now()))::date");
 const early = q(`select private.board_seed_plan('${day}', ('${day}'::date + time '06:00') at time zone 'America/New_York')`);
 t("full-day plan inserts 20 rows", early === "20", early);
+t("config refuses a cap of 4,000 or more", (() => { try { q("update private.board_seed_config set max_total = 4000 where id"); return false; } catch (e) { return true; } })());
 t("plan is idempotent", q(`select private.board_seed_plan('${day}', ('${day}'::date + time '06:00') at time zone 'America/New_York')`) === "0");
 t("totals stay in 1..3950 and split adds up", q("select count(*) from private.board_post where seeded and (total > 3950 or total < 1 or total <> scores[1]+scores[2]+scores[3]+scores[4]+scores[5])") === "0");
+// 40 more days: about 70-75% of filler totals sit under 3,000, a few are very low, none reach 4,000.
+for (let i = 0; i < 40; i++) q(`select private.board_seed_plan('2030-01-01'::date + ${i}, (('2030-01-01'::date + ${i}) + time '06:00') at time zone 'America/New_York')`);
+const dist = q("select count(*)||'/'||round((count(*) filter (where total < 3000))::numeric / count(*), 2)||'/'||(count(*) filter (where total < 700))||'/'||max(total)||'/'||min(total) from private.board_post where seeded and day_key >= '2030-01-01'").split("/").map(Number);
+t("about 70-75% of filler totals are under 3,000", dist[1] >= 0.66 && dist[1] <= 0.8, dist);
+t("a few very low, none at or above 4,000", dist[2] >= 20 && dist[3] <= 3950 && dist[4] >= 300, dist);
+q("delete from private.board_post where seeded and day_key >= '2030-01-01'; delete from private.board_seed_day where day_key >= '2030-01-01'");
 t("Time Warp moves in 100s", q("select count(*) from private.board_post where seeded and scores[2] % 100 <> 0") === "0");
 t("no repeated name today", q(`select count(*) from (select lower(display_name) from private.board_post where day_key='${day}' group by 1 having count(*) > 1) x`) === "0");
 t("never a real player's name", q("select count(*) from private.board_post where seeded and lower(display_name) = 'megan ross'") === "0");

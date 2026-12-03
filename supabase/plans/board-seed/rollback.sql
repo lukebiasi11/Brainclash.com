@@ -151,6 +151,7 @@ delete from private.board_post where seeded is true;
 drop function if exists private.board_seed_tick();
 drop function if exists private.board_seed_plan(date, timestamptz);
 drop function if exists private.board_seed_split(integer);
+drop function if exists private.board_seed_quantile(float8, jsonb, integer, integer);
 drop table if exists private.board_seed_day;
 drop table if exists private.board_seed_name;
 drop table if exists private.board_seed_config;

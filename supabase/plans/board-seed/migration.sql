@@ -20,10 +20,11 @@ create table if not exists private.board_seed_config (
   enabled boolean not null default false,          -- false: no new plans AND every seeded row is hidden at once
   start_day date,                                  -- first New York day to seed (null = none)
   per_day integer not null default 20 check (per_day between 0 and 40),
-  min_total integer not null default 500 check (min_total between 0 and 3950),
-  max_total integer not null default 3950 check (max_total between 0 and 3950),
-  mean_total integer not null default 2550 check (mean_total between 500 and 3950),
-  sd_total integer not null default 850 check (sd_total between 0 and 2000),
+  min_total integer not null default 300 check (min_total between 0 and 3950),
+  max_total integer not null default 3950 check (max_total between 0 and 3950),  -- hard cap 3,950: nothing at or above 4,000, and the config cannot accept more
+  -- Shape of the day's totals: [share of players, fraction of the min..max range]. Linear between points.
+  -- Defaults: ~8% under 600, ~73% under 3,000, the rest 3,000..3,950.
+  shape jsonb not null default '[[0,0],[0.08,0.082],[0.3,0.33],[0.5,0.507],[0.72,0.726],[0.9,0.877],[1,1]]'::jsonb,
   start_hour integer not null default 7 check (start_hour between 0 and 22),   -- ET
   end_hour integer not null default 23 check (end_hour between 1 and 23),     -- ET, last row by end_hour:45
   updated_at timestamptz not null default now(),
@@ -248,6 +249,28 @@ begin
 end;
 $function$;
 
+-- Totals follow the config's shape: u in 0..1 -> min_total + fraction * (max_total - min_total).
+create or replace function private.board_seed_quantile(p_u float8, p_shape jsonb, p_min int, p_max int)
+ returns integer
+ language plpgsql
+ immutable
+ set search_path to ''
+as $function$
+declare
+  a float8; fa float8; b float8; fb float8; i int; n int := jsonb_array_length(p_shape);
+begin
+  for i in 1..n - 1 loop
+    a := (p_shape -> (i - 1) ->> 0)::float8; fa := (p_shape -> (i - 1) ->> 1)::float8;
+    b := (p_shape -> i ->> 0)::float8; fb := (p_shape -> i ->> 1)::float8;
+    if p_u <= b or i = n - 1 then
+      return least(p_max, greatest(p_min,
+        round(p_min + (fa + (fb - fa) * least(1, greatest(0, (p_u - a) / nullif(b - a, 0)))) * (p_max - p_min))::int));
+    end if;
+  end loop;
+  return p_min;
+end;
+$function$;
+
 -- 6. Plan one New York day: insert ~per_day seeded rows with future posted_at times.
 --    p_now is only for previews/tests; the tick always passes the real clock.
 --    Rows stay hidden until posted_at <= now(). Idempotent: a planned day is never planned again.
@@ -298,15 +321,10 @@ begin
   if v_from > v_start then
     v_catch := greatest(1, round(v_n * extract(epoch from (v_from - v_start)) / extract(epoch from (v_end - v_start)))::int);
   end if;
-  -- Totals: stratified draw from a bell curve (logistic, sd = sd_total) so every day covers the
-  -- low and high ends, then folded back inside [min_total, max_total] (max_total <= 3950 by check) and shuffled.
-  select array_agg(t order by random()) into v_totals
-    from (select case when r > c.max_total then c.max_total - (random() * 250)::int
-                      when r < c.min_total then c.min_total + (random() * 250)::int
-                      else r end as t
-            from (select round(c.mean_total + c.sd_total * 0.5513 * ln(u / (1 - u)))::int as r
-                    from (select (k - 1 + (0.02 + random() * 0.96)) / v_n as u
-                            from generate_series(1, v_n) k) q) q2) z;
+  -- Totals: one draw per equal slice of the shape (stratified), so every day has a few very low scores,
+  -- most below 3,000 and some in 3,000..3,950; never above max_total (<= 3,950 by check). Shuffled.
+  select array_agg(private.board_seed_quantile(u, c.shape, c.min_total, c.max_total) order by random()) into v_totals
+    from (select (k - 1 + (0.02 + random() * 0.96)) / v_n as u from generate_series(1, v_n) k) q;
   for i in 1..v_n loop
     -- Name: unused today (real or seeded, any case), never a real player's name on any day.
     select s.name into v_name
@@ -382,6 +400,7 @@ end;
 $function$;
 
 revoke all on function private.board_seed_split(integer) from public, anon, authenticated;
+revoke all on function private.board_seed_quantile(float8, jsonb, integer, integer) from public, anon, authenticated;
 revoke all on function private.board_seed_plan(date, timestamptz) from public, anon, authenticated;
 revoke all on function private.board_seed_tick() from public, anon, authenticated;
 
