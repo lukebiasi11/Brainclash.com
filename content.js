@@ -1329,6 +1329,22 @@ window.CONTENT = {
           "lon": 18.426
         }
       ]
+    },
+
+    // 2026-12-03 approved: 2 pins only (Sahara Desert, Minneapolis).
+    {
+      "pins": [
+        {
+          "name": "Sahara Desert, Africa",
+          "lat": 23.4,
+          "lon": 12.9
+        },
+        {
+          "name": "Minneapolis, Minnesota",
+          "lat": 44.978,
+          "lon": -93.265
+        }
+      ]
     }
 
   ],
@@ -2596,6 +2612,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Rocky premiered in the US on Nov 21, 1976, and went into general release on Dec 3, 1976 (HISTORY.com; AFI Catalog). Die Hard opened in the US on July 15, 1988 (AFI Catalog; Box Office Mojo). Gladiator opened in the US on May 5, 2000 (AFI Catalog; Box Office Mojo). Inception opened in the US on July 16, 2010 (Warner Bros.; IMDb). Top Gun: Maverick opened in the US on May 27, 2022 (Box Office Mojo; The Numbers)."
+    },
+
+    // 2026-12-03 approved: one 5-event timeline.
+    {
+      "type": "timeline",
+      "theme": "Holiday screen favorites",
+      "events": [
+        [
+          "🔔",
+          "It's a Wonderful Life hits theaters",
+          1946
+        ],
+        [
+          "🧣",
+          "A Christmas Story hits theaters",
+          1983
+        ],
+        [
+          "🎁",
+          "Mariah Carey releases \"All I Want for Christmas Is You\"",
+          1994
+        ],
+        [
+          "💚",
+          "How the Grinch Stole Christmas hits theaters",
+          2000
+        ],
+        [
+          "🧝",
+          "Elf hits theaters",
+          2003
+        ]
+      ],
+      "explain": "It's a Wonderful Life premiered in New York on Dec 20, 1946 (AFI Catalog; Library of Congress). A Christmas Story opened in the US on Nov 18, 1983 (Warner Bros.; AFI Catalog). Mariah Carey released \"All I Want for Christmas Is You\" as a single on Oct 29, 1994, from the album Merry Christmas (Grammy.com). How the Grinch Stole Christmas, starring Jim Carrey, opened in the US on Nov 17, 2000 (Box Office Mojo). Elf, starring Will Ferrell, opened in the US on Nov 7, 2003 (Warner Bros.; AFI Catalog)."
     }
 
   ],
@@ -4569,6 +4619,74 @@ window.CONTENT = {
         ],
         "explain": "Robert Downey Jr. starred as Tony Stark / Iron Man in The Avengers (2012) and Iron Man (2008), played the title role in Sherlock Holmes (2009), starred in Tropic Thunder (2008), and won Best Supporting Actor for Oppenheimer at the 96th Academy Awards in 2024 (Marvel; IMDb; Academy of Motion Picture Arts and Sciences)."
       }
+    ],
+
+    // 2026-12-03 approved: celebrity / sports MVP (Pedro Pascal, Nikola Jokic, Elton John clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which actor plays the armored bounty hunter in The Mandalorian and Joel in The Last of Us?",
+        "options": [
+          "Pedro Pascal",
+          "Oscar Isaac",
+          "Diego Luna",
+          "Gael García Bernal"
+        ],
+        "a": 0,
+        "explain": "Pedro Pascal stars as Din Djarin in The Mandalorian and as Joel Miller in The Last of Us (Lucasfilm/Disney; HBO)."
+      },
+      {
+        "type": "text",
+        "q": "Which Denver Nuggets center was named NBA Finals MVP when the team won its first championship in 2023?",
+        "answers": [
+          "nikola jokic",
+          "jokic"
+        ],
+        "aliases": [
+          "nikola jokić",
+          "nicola jokic",
+          "nikolas jokic",
+          "nikola jokic",
+          "jokić"
+        ],
+        "wrong": [
+          "nikola",
+          "joel embiid",
+          "embiid",
+          "luka doncic",
+          "doncic",
+          "jamal murray",
+          "denver",
+          "nuggets"
+        ],
+        "explain": "Nikola Jokić led the Denver Nuggets to their first NBA title in 2023 and won the Bill Russell NBA Finals MVP Award (NBA.com). His regular-season MVP awards came in 2020-21, 2021-22, and 2023-24, not in 2022-23, when Joel Embiid won (NBA.com)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this musician.",
+        "clues": [
+          "He is a British singer and pianist famous for hits like \"Rocket Man\" and \"Tiny Dancer.\"",
+          "He was knighted in 1998, and his remake of \"Candle in the Wind\" was performed at Princess Diana's funeral.",
+          "His first name is Elton."
+        ],
+        "answer": "Elton John",
+        "accept": [
+          "Elton John",
+          "Elton",
+          "Sir Elton John",
+          "Sir Elton",
+          "Eltonjon"
+        ],
+        "wrong": [
+          "john",
+          "elton james",
+          "billy joel",
+          "rod stewart",
+          "rocket man",
+          "reginald dwight"
+        ],
+        "explain": "Elton John, born Reginald Dwight, is the British singer-pianist behind \"Rocket Man\" and \"Tiny Dancer.\" He was knighted on Feb 24, 1998, and performed \"Candle in the Wind 1997\" at Princess Diana's funeral (BBC; Kennedy Center)."
+      }
     ]
 
   ],
@@ -4651,6 +4769,40 @@ window.CONTENT = {
         "ASTRONAUT",
         "riddle",
         "I wear a suit with a bubble helmet and float around outside the Earth"
+      ]
+    ],
+
+    // 2026-12-03 approved: Unscramble (harder hints).
+    [
+      [
+        "HORIZON",
+        "riddle",
+        "The more you chase me, the farther I run, though I am always in sight."
+      ],
+      [
+        "CANDLE",
+        "definition",
+        "The power of this wax light was once the standard unit for measuring brightness."
+      ],
+      [
+        "LOYAL",
+        "antonym",
+        "Opposite of fickle."
+      ],
+      [
+        "CRYSTAL",
+        "definition",
+        "A solid whose atoms line up in a repeating lattice, such as quartz or salt."
+      ],
+      [
+        "HARVEST",
+        "riddle",
+        "A September full moon takes my name, because farmers once worked by its light."
+      ],
+      [
+        "LIGHTHOUSE",
+        "definition",
+        "The Pharos of Alexandria, one of the Seven Wonders, was the most famous one."
       ]
     ]
   ],
@@ -6089,7 +6241,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. 2026-12-03 pins World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js). Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -6119,5 +6271,7 @@ window.DAY_OVERRIDES["2026-11-30"] = {"worldRush":66,"history":67,"sports":65,"c
 window.DAY_OVERRIDES["2026-12-01"] = {"worldRush":67,"history":68,"sports":66,"oddOneOut":13};
 // 2026-12-02 approved: World, Time Warp, MVP, and Anagram Rush. Slot 5 is Brain Teaser (scheduled in eagle-eye.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-02"] = {"worldRush":68,"history":69,"sports":67,"anagram":15};
+// 2026-12-03 approved: World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-03"] = {"worldRush":69,"history":70,"sports":68,"wordFlip":13};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

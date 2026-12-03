@@ -724,6 +724,18 @@ window.CONTENT_ES = {
           "name": "Montaña de la Mesa, Ciudad del Cabo, Sudáfrica"
         }
       ]
+    },
+
+    // 2026-12-03 approved.
+    {
+      "pins": [
+        {
+          "name": "Desierto del Sahara, África"
+        },
+        {
+          "name": "Minneapolis, Minnesota"
+        }
+      ]
     }
 
   ], "history": [
@@ -2336,6 +2348,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Rocky se estrenó en EE. UU. el 21 de noviembre de 1976 y tuvo estreno general el 3 de diciembre de 1976 (HISTORY.com; catálogo AFI). Die Hard se estrenó en EE. UU. el 15 de julio de 1988 (catálogo AFI; Box Office Mojo). Gladiator se estrenó en EE. UU. el 5 de mayo de 2000 (catálogo AFI; Box Office Mojo). Inception se estrenó en EE. UU. el 16 de julio de 2010 (Warner Bros.; IMDb). Top Gun: Maverick se estrenó en EE. UU. el 27 de mayo de 2022 (Box Office Mojo; The Numbers)."
+    },
+
+    // 2026-12-03 approved.
+    {
+      "theme": "Favoritos navideños en pantalla",
+      "events": [
+        [
+          null,
+          "It's a Wonderful Life llega a los cines",
+          null
+        ],
+        [
+          null,
+          "A Christmas Story llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Mariah Carey lanza \"All I Want for Christmas Is You\"",
+          null
+        ],
+        [
+          null,
+          "How the Grinch Stole Christmas llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Elf llega a los cines",
+          null
+        ]
+      ],
+      "explain": "It's a Wonderful Life se estrenó en Nueva York el 20 de diciembre de 1946 (catálogo AFI; Biblioteca del Congreso). A Christmas Story se estrenó en EE. UU. el 18 de noviembre de 1983 (Warner Bros.; catálogo AFI). Mariah Carey lanzó \"All I Want for Christmas Is You\" como sencillo el 29 de octubre de 1994, del álbum Merry Christmas (Grammy.com). How the Grinch Stole Christmas, con Jim Carrey, se estrenó en EE. UU. el 17 de noviembre de 2000 (Box Office Mojo). Elf, con Will Ferrell, se estrenó en EE. UU. el 7 de noviembre de 2003 (Warner Bros.; catálogo AFI)."
     }
 
   ], "sports": [
@@ -3737,6 +3782,69 @@ window.CONTENT_ES = {
         ],
         "explain": "Robert Downey Jr. interpretó a Tony Stark / Iron Man en The Avengers (Los Vengadores, 2012) y en Iron Man (2008), fue Sherlock Holmes en Sherlock Holmes (2009), protagonizó Tropic Thunder (2008) y ganó el Óscar a mejor actor de reparto por Oppenheimer en la 96.ª ceremonia, en 2024 (Marvel; IMDb; Academia)."
       }
+    ],
+
+    // 2026-12-03 approved.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué actor interpreta al cazarrecompensas con armadura en The Mandalorian y a Joel en The Last of Us?",
+        "options": [
+          "Pedro Pascal",
+          "Oscar Isaac",
+          "Diego Luna",
+          "Gael García Bernal"
+        ],
+        "a": 0,
+        "explain": "Pedro Pascal interpreta a Din Djarin en The Mandalorian y a Joel Miller en The Last of Us (Lucasfilm/Disney; HBO)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué pívot de los Denver Nuggets fue el MVP de las Finales de la NBA cuando el equipo ganó su primer campeonato en 2023?",
+        "answers": [
+          "nikola jokic",
+          "jokic"
+        ],
+        "aliases": [
+          "nikola jokić",
+          "nicola jokic",
+          "nikolas jokic",
+          "jokić"
+        ],
+        "wrong": [
+          "nikola",
+          "joel embiid",
+          "embiid",
+          "luka doncic",
+          "doncic",
+          "jamal murray"
+        ],
+        "explain": "Nikola Jokić llevó a los Denver Nuggets a su primer título de la NBA en 2023 y ganó el MVP de las Finales Bill Russell (NBA.com). Sus premios de MVP de temporada regular fueron en 2020-21, 2021-22 y 2023-24, no en 2022-23, cuando ganó Joel Embiid (NBA.com)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a este músico.",
+        "clues": [
+          "Es un cantante y pianista británico, famoso por éxitos como \"Rocket Man\" y \"Tiny Dancer\".",
+          "Fue nombrado caballero en 1998, y su nueva versión de \"Candle in the Wind\" se interpretó en el funeral de la princesa Diana.",
+          "Su nombre de pila es Elton."
+        ],
+        "answer": "Elton John",
+        "accept": [
+          "Elton John",
+          "Elton",
+          "Sir Elton John",
+          "Sir Elton"
+        ],
+        "wrong": [
+          "john",
+          "billy joel",
+          "rod stewart",
+          "rocket man",
+          "reginald dwight"
+        ],
+        "explain": "Elton John, nacido Reginald Dwight, es el cantante y pianista británico de \"Rocket Man\" y \"Tiny Dancer\". Fue nombrado caballero el 24 de febrero de 1998 e interpretó \"Candle in the Wind 1997\" en el funeral de la princesa Diana (BBC; Kennedy Center)."
+      }
     ]
 
   ], "thinkFast": [
@@ -4748,7 +4856,39 @@ window.CONTENT_ES = {
   ]
 ,
   null,
-  null
+  null,
+  [
+   [
+    "REGALO",
+    "riddle",
+    "Me envuelven para esconderme y me rompen el papel para descubrirme."
+   ],
+   [
+    "NIEVE",
+    "definition",
+    "Cristales de hielo de seis puntas que caen en copos cuando hace mucho frío."
+   ],
+   [
+    "ESTRELLA",
+    "definition",
+    "Esfera de gas que brilla por fusión nuclear; la más cercana a la Tierra es el Sol."
+   ],
+   [
+    "MONTAÑA",
+    "riddle",
+    "Tengo falda y pie, pero no camino; el Everest es la más alta de todas."
+   ],
+   [
+    "VENTANA",
+    "definition",
+    "Su nombre viene de «viento»: abertura en la pared que deja pasar luz y aire."
+   ],
+   [
+    "AMISTAD",
+    "synonym",
+    "Camaradería, compañerismo."
+   ]
+  ]
  ],
  "connections": [
   null,
