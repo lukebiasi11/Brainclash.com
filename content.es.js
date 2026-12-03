@@ -23,7 +23,17 @@ window.CONTENT_ES = {
   null,
   null,
   null,
-  null,
+  {
+    "pins": [
+      { "name": "París, Francia" },
+      { "name": "Petra, Jordania" }
+    ],
+    "mc": {
+      "q": "¿Cuál es la capital de Brasil?",
+      "options": ["São Paulo", "Río de Janeiro", "Brasilia", "Salvador"],
+      "a": 2
+    }
+  },
   null,
   null,
   null,

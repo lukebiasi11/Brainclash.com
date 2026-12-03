@@ -70,7 +70,7 @@ window.CONTENT = {
       mc: { q: "The Danube River empties into which sea?", options: ["Black Sea", "Baltic Sea", "Adriatic Sea", "Caspian Sea"], a: 0 } },
     { pins: [{ name: "Helsinki, Finland", lat: 60.17, lon: 24.94 }, { name: "Hanoi, Vietnam", lat: 21.03, lon: 105.85 }],
       mc: { q: "Which is the largest US state by area?", options: ["Texas", "Alaska", "California", "Montana"], a: 1 } },
-    { pins: [{ name: "Paris, France", lat: 48.86, lon: 2.35 }, { name: "Sydney, Australia", lat: -33.87, lon: 151.21 }],
+    { pins: [{ name: "Paris, France", lat: 48.86, lon: 2.35 }, { name: "Petra, Jordan", lat: 30.329, lon: 35.442 }],
       mc: { q: "What is the capital of Brazil?", options: ["São Paulo", "Rio de Janeiro", "Brasília", "Salvador"], a: 2 } },
     { pins: [{ name: "London, UK", lat: 51.51, lon: -0.13 }, { name: "Kinshasa, DR Congo", lat: -4.32, lon: 15.31 }],
       mc: { q: "Lake Baikal, the world's deepest lake, is in which country?", options: ["Mongolia", "Russia", "Kazakhstan", "China"], a: 1 } },
