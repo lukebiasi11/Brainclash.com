@@ -900,7 +900,22 @@
         return send(session.key, checked.name, scores);
       }
       if (readSkip()) return send(session.key, null, scores);
+      // No nickname and no skip tapped (Luke, Dec 3): the finish still posts, under the automatic
+      // name, the same path Skip takes. One post per day: a day that already has an entry, or a post
+      // still in flight, is left alone.
+      return sendAuto(session.key, scores);
     } catch (e) {}
+  }
+  const autoSent = {};
+  function sendAuto(day, scores) {
+    const entry = readEntry();
+    if (entry && entry.day === day) return;
+    if (autoSent[day]) return;
+    autoSent[day] = true;
+    return send(day, null, scores).then(() => {
+      const after = readEntry();
+      if (!(after && after.day === day)) delete autoSent[day];
+    });
   }
 
   function pokeBoards() {
@@ -951,7 +966,7 @@
   }
   async function fetchRank() {
     if (readFlag() !== "yes" || isTester(null) || readFlag() === "no") return null;
-    if (!readName() && !readSkip()) return null;
+    // A finish posted under the automatic name has a saved entry for today even with no name and no skip.
     const entry = readEntry();
     if (!entry || entry.day !== todayKey()) return null;
     const canned = fixture("overall");
