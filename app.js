@@ -3303,7 +3303,11 @@ async function syncTop5() {
   if (seq !== top5Seq) return;
   if (!document.querySelector("#app [data-top5]")) return;
   if (!session || session.practice || session.key !== todayKey()) { paintTop5(); return; }
-  if (got && got.day === todayKey() && Number.isFinite(got.rank)) noteTop5(got.day, got.rank);
+  // Filler board rows never push a real player out of the top 5: use the real-player rank when the server sends it.
+  if (got && got.day === todayKey()) {
+    const r = Number.isFinite(got.realRank) ? got.realRank : got.rank;
+    if (Number.isFinite(r)) noteTop5(got.day, r);
+  }
   paintTop5();
 }
 function watchTop5() {

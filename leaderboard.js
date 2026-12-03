@@ -904,6 +904,12 @@
     }
     return null;
   }
+  // Filler (seeded) board rows: the server's me.rank / me.total count every row on the public
+  // list, so "Rank #N of M today" matches what the player sees. me.real_rank / me.real_total
+  // leave filler rows out; Top 5 finishes uses those when the server sends them.
+  function realNum(v) {
+    return v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
+  }
   async function fetchRank() {
     if (readFlag() !== "yes" || isTester(null) || readFlag() === "no") return null;
     if (!readName() && !readSkip()) return null;
@@ -911,7 +917,7 @@
     if (!entry || entry.day !== todayKey()) return null;
     const canned = fixture("overall");
     if (canned && canned.me && Number.isFinite(Number(canned.me.rank)) && Number.isFinite(Number(canned.me.total))) {
-      return { rank: Number(canned.me.rank), total: Number(canned.me.total) };
+      return { rank: Number(canned.me.rank), total: Number(canned.me.total), realRank: realNum(canned.me.real_rank), realTotal: realNum(canned.me.real_total) };
     }
     if (canned && Array.isArray(canned.rows)) return rankFromRows(canned.rows, entry.token, canned.total);
     if (!enabled() || boardOff) return null;
@@ -925,7 +931,7 @@
       const body = got.body;
       if (!res.ok || !body || body.ok === false || body.served === false) return null;
       if (body.me && body.me.found === true && Number.isFinite(Number(body.me.rank)) && Number.isFinite(Number(body.me.total))) {
-        return { rank: Number(body.me.rank), total: Number(body.me.total) };
+        return { rank: Number(body.me.rank), total: Number(body.me.total), realRank: realNum(body.me.real_rank), realTotal: realNum(body.me.real_total) };
       }
       return rankFromRows(Array.isArray(body.rows) ? body.rows : [], entry.token, body.total);
     } catch (e) { return null; }
@@ -942,7 +948,7 @@
       if (!got || nowDay !== day || !/^\d{4}-\d{2}-\d{2}$/.test(nowDay)) return null;
       const rank = Number(got.rank);
       if (!Number.isFinite(rank)) return null;
-      return { day: nowDay, rank: rank, total: Number(got.total) };
+      return { day: nowDay, rank: rank, total: Number(got.total), realRank: got.realRank == null ? null : got.realRank, realTotal: got.realTotal == null ? null : got.realTotal };
     }).finally(() => { rankP = null; });
     return rankP;
   }
