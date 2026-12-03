@@ -80,4 +80,20 @@ t("nov28 grant hill", A.checkAnswer("grant hill", [hillQ.answer], hillOpts), fal
 t("nov28 tyreek", A.checkAnswer("tyreek", [hillQ.answer], hillOpts), true);
 t("nov28 hill typo is not enough", A.checkAnswer("hil", [hillQ.answer], hillOpts), false);
 
+// 2026-12-04 Julia Roberts: bare surname is accepted (same pattern as Crosby "Crosby").
+function loadContent(file, key) {
+  const w = {};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", file), "utf8"), { window: w });
+  return w[key];
+}
+const juliaEN = loadContent("content.js", "CONTENT").sports[69][1];
+const juliaES = loadContent("content.es.js", "CONTENT_ES").sports[69][1];
+function juliaOpts(q) { return { aliases: q.aliases, wrong: q.wrong, q: q.q }; }
+[["en", juliaEN], ["es", juliaES]].forEach(([lang, q]) => {
+  t("dec4 julia " + lang + " lists roberts as alias not wrong", q.aliases.map(A.norm).includes("roberts") && !(q.wrong || []).map(A.norm).includes("roberts"), true);
+  ["Roberts", "Julia Roberts", "julia roberts"].forEach(s => t("dec4 julia " + lang + " accepts " + s, A.checkAnswer(s, q.answers, juliaOpts(q)), true));
+  t("dec4 julia " + lang + " still rejects bare Julia", A.checkAnswer("julia", q.answers, juliaOpts(q)), false);
+});
+
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
+

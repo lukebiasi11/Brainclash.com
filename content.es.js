@@ -2425,7 +2425,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "Alexey Pajitnov terminó la primera versión jugable de Tetris el 6 de junio de 1984 en Moscú (WIRED; Reuters; Tetris.com). Sonic the Hedgehog salió para la consola de 16 bits de Sega en 1991 (el lanzamiento en Japón se cita a menudo el 23 de junio de 1991). Halo: Combat Evolved salió para Xbox en EE. UU. el 15 de noviembre de 2001 (Microsoft). La Nintendo Wii se lanzó en EE. UU. el 19 de noviembre de 2006 (Nintendo; BBC). Minecraft Java Edition 1.0.0 se lanzó oficialmente el 18 de noviembre de 2011, en la MineCon (Minecraft Wiki)."
+      "explain": "Alexey Pajitnov terminó la primera versión jugable de Tetris el 6 de junio de 1984 en Moscú (WIRED; Reuters; Tetris.com). Sonic the Hedgehog salió para la consola de 16 bits de Sega en 1991 (el lanzamiento en Norteamérica y Europa fue el 23 de junio de 1991; en Japón, el 26 de julio de 1991; historia oficial de Sega; Famitsu). Halo: Combat Evolved salió para Xbox en EE. UU. el 15 de noviembre de 2001 (Microsoft). La Nintendo Wii se lanzó en EE. UU. el 19 de noviembre de 2006 (Nintendo; BBC). Minecraft Java Edition 1.0.0 se lanzó oficialmente el 18 de noviembre de 2011, en la MineCon (Minecraft Wiki)."
     }
 
   ], "sports": [
@@ -3915,11 +3915,11 @@ window.CONTENT_ES = {
         "aliases": [
           "julie roberts",
           "julia robert",
-          "julia robarts"
+          "julia robarts",
+          "roberts"
         ],
         "wrong": [
           "julia",
-          "roberts",
           "erin brockovich",
           "pretty woman",
           "sandra bullock",
@@ -3940,7 +3940,9 @@ window.CONTENT_ES = {
           "Sidney Crosby",
           "Crosby",
           "Sid Crosby",
-          "Sid the Kid"
+          "Sidney Patrick Crosby",
+          "Sid the Kid",
+          "SidtheKid"
         ],
         "wrong": [
           "sidney",

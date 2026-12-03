@@ -2695,7 +2695,7 @@ window.CONTENT = {
           2011
         ]
       ],
-      "explain": "Alexey Pajitnov completed the first playable version of Tetris on June 6, 1984, in Moscow (WIRED; Reuters; Tetris.com). Sonic the Hedgehog was released for Sega's 16-bit console in 1991 (the Japanese launch is widely cited as June 23, 1991; Video Games Chronicle). Halo: Combat Evolved was released for Xbox in the US on Nov 15, 2001 (Microsoft; MobyGames). The Nintendo Wii launched in the US on Nov 19, 2006 (Nintendo official launch details; BBC). Minecraft Java Edition 1.0.0 was officially released on Nov 18, 2011, at MineCon (Minecraft Wiki; Xbox Wire)."
+      "explain": "Alexey Pajitnov completed the first playable version of Tetris on June 6, 1984, in Moscow (WIRED; Reuters; Tetris.com). Sonic the Hedgehog was released for Sega's 16-bit console in 1991 (North America and Europe on June 23, 1991; Japan on July 26, 1991; Sega official history; Famitsu). Halo: Combat Evolved was released for Xbox in the US on Nov 15, 2001 (Microsoft; MobyGames). The Nintendo Wii launched in the US on Nov 19, 2006 (Nintendo official launch details; BBC). Minecraft Java Edition 1.0.0 was officially released on Nov 18, 2011, at MineCon (Minecraft Wiki; Xbox Wire)."
     }
 
   ],
@@ -4763,11 +4763,11 @@ window.CONTENT = {
           "julie roberts",
           "julia robert",
           "julia robarts",
-          "julia roberts"
+          "julia roberts",
+          "roberts"
         ],
         "wrong": [
           "julia",
-          "roberts",
           "erin brockovich",
           "pretty woman",
           "sandra bullock",
@@ -5033,6 +5033,16 @@ window.CONTENT = {
         "SEEING",
         "SIGHT"
       ]
+    ],
+
+    // 2026-12-04 Word Bridge (EN). Puzzle 4 is ["JELLY","BAG","BEAN"] for now (one-line swap if Luke picks SOY).
+    [
+      ["ROAD", "BUSTER", "BLOCK"],
+      ["MOUSE", "DOOR", "TRAP"],
+      ["DUST", "CAKE", "PAN"],
+      ["JELLY", "BAG", "BEAN"],
+      ["BLOOD", "GUN", "SHOT"],
+      ["DRIFT", "PECKER", "WOOD"]
     ]
   ],
   connections: [
@@ -6359,7 +6369,7 @@ window.CONTENT = {
 // 2026-11-12 only. Nazca Lines and the Bruce Smith sack slider are approved alternates and are not scheduled.
 // 2026-11-14, 2026-11-15 and 2026-11-16 pin appended sets. Banked alternates are not scheduled.
 // 2026-11-17 pins the appended tennis day. Banked alternates are not scheduled.
-// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. 2026-12-03 pins World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js). 2026-12-04 pins World, Time Warp, and MVP only (Word Nerd and slot 5 are scheduled separately). Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
+// 2026-11-18 through 2026-11-29 pin appended World, Time Warp, and MVP sets. 2026-11-26 Think Fast is scheduled separately. 2026-11-29 Think Fast is Reaction Tap. 2026-11-30 slot 5 is City Street (scheduled in city-street.js DAYS). 2026-12-01 pins World, Time Warp, MVP, and Imposter. Slot 5 is Memory Match (scheduled separately). 2026-12-02 pins World, Time Warp, MVP, and Anagram Rush. 2026-12-03 pins World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js). 2026-12-04 pins World, Time Warp, MVP, and Word Bridge. Slot 5 is City Street (scheduled in city-street.js DAYS). Slot 5 is Brain Teaser (scheduled in eagle-eye.js).
 // 2026-11-20 through 2026-11-24 pin appended replacements. banked-* keeps the replaced indexes out of the fresh queue.
 window.DAY_OVERRIDES = window.DAY_OVERRIDES || {};
 window.DAY_OVERRIDES["2026-11-12"] = {"worldRush":46,"history":46,"sports":46,"thinkFast":48,"anagram":12};
@@ -6391,7 +6401,7 @@ window.DAY_OVERRIDES["2026-12-01"] = {"worldRush":67,"history":68,"sports":66,"o
 window.DAY_OVERRIDES["2026-12-02"] = {"worldRush":68,"history":69,"sports":67,"anagram":15};
 // 2026-12-03 approved: World, Time Warp, MVP, and Unscramble. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-03"] = {"worldRush":69,"history":70,"sports":68,"wordFlip":13};
-// 2026-12-04 approved: World (Sydney, Auburn), Time Warp, and MVP. Word Nerd is not pinned yet.
-window.DAY_OVERRIDES["2026-12-04"] = {"worldRush":70,"history":71,"sports":69};
+// 2026-12-04 approved: World (Sydney, Auburn), Time Warp, MVP, and Word Bridge. Slot 5 is City Street (scheduled in city-street.js DAYS; not pinned here).
+window.DAY_OVERRIDES["2026-12-04"] = {"worldRush":70,"history":71,"sports":69,"wordBridge":14};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
