@@ -172,6 +172,14 @@
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // One frame later, or 100 ms later if the browser stops delivering frames (some in-app browsers and
+  // WebViews). Gameplay clocks must never depend on requestAnimationFrame alone.
+  function nextFrame(fn) {
+    let called = false, timer = 0;
+    const go = () => { if (called) return; called = true; clearTimeout(timer); fn(); };
+    timer = setTimeout(go, 100);
+    try { return requestAnimationFrame(go); } catch (e) { return 0; }
+  }
   function reducedMotion() {
     try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; }
     catch (e) { return false; }
@@ -251,7 +259,7 @@
     setRoundHead(env, index);
     const arena = ui.arena;
     if (!connected(arena)) return { hits: 0, reds: 0, raw: 0 };
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await new Promise(r => nextFrame(() => nextFrame(r)));
     const width = arena.clientWidth || arena.getBoundingClientRect().width || 340;
     const height = arena.clientHeight || arena.getBoundingClientRect().height || 280;
     const plan = planRound(seed, index, width, height, timingFor(env && env.day));
@@ -305,8 +313,9 @@
     }
 
     await new Promise(res => {
-      const step = now => {
-        if (!connected(arena)) { cancelAnimationFrame(frame); res(); return; }
+      const step = () => {
+        if (!connected(arena)) { res(); return; }
+        const now = typeof performance !== "undefined" ? performance.now() : Date.now();
         const t = now - started;
         while (spawned < plan.circles.length && plan.circles[spawned].at <= t) {
           const c = plan.circles[spawned++];
@@ -342,10 +351,10 @@
           if (remain <= 0) { dot.done = true; if (dot.off) dot.off(); dot.el.remove(); }
           else place(dot, remain);
         }
-        if (t >= finishAt && spawned >= plan.circles.length) { cancelAnimationFrame(frame); res(); return; }
-        frame = requestAnimationFrame(step);
+        if (t >= finishAt && spawned >= plan.circles.length) { res(); return; }
+        frame = nextFrame(step);
       };
-      frame = requestAnimationFrame(step);
+      frame = nextFrame(step);
     });
     live.forEach(dot => { if (dot.off) dot.off(); });
     arena.querySelectorAll(".rt-dot").forEach(el => el.remove());

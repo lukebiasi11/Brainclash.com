@@ -116,6 +116,14 @@
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // One frame later, or 100 ms later if the browser stops delivering frames (some in-app browsers and
+  // WebViews). Gameplay clocks must never depend on requestAnimationFrame alone.
+  function nextFrame(fn) {
+    let called = false, timer = 0;
+    const go = () => { if (called) return; called = true; clearTimeout(timer); fn(); };
+    timer = setTimeout(go, 100);
+    try { return requestAnimationFrame(go); } catch (e) { return 0; }
+  }
   function reducedMotion() {
     try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; }
     catch (e) { return false; }
@@ -608,13 +616,13 @@
         paintHud();
         paintScenes(false);
         if (state.left <= 0) { finish(); return; }
-        raf = requestAnimationFrame(tick);
+        raf = nextFrame(tick);
       };
       paintHud();
       paintScenes(false);
       report();
       if (env.scheduleFit) env.scheduleFit();
-      raf = requestAnimationFrame(tick);
+      raf = nextFrame(tick);
     });
   }
 

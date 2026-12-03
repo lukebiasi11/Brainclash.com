@@ -225,13 +225,23 @@
     const R = TRACK[round];
     return hits === R.targets ? R.pts : 0;
   }
-  // A second tap inside this window is the rest of a double tap, not a new dot.
-  function trackPick(state, index, now) {
+  // A second tap inside this window on the same spot is the rest of a double tap, not a new dot.
+  // A quick tap on a different dot (two fingers, or a fast second tap) counts. When no tap point is
+  // given the old rule applies: any tap inside the window is dropped.
+  const DOUBLE_MS = 300, DOUBLE_NEAR = 20;
+  function isDoubleTap(state, now, x, y) {
+    if (state.lastAt == null || now - state.lastAt >= DOUBLE_MS) return false;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || state.lastX == null) return true;
+    return Math.hypot(x - state.lastX, y - state.lastY) < DOUBLE_NEAR;
+  }
+  function trackPick(state, index, now, x, y) {
     if (index < 0 || !Number.isFinite(now)) return false;
-    if (state.lastAt != null && now - state.lastAt < 300) return false;
+    if (isDoubleTap(state, now, x, y)) return false;
     if (state.picks.indexOf(index) >= 0) return false;
     state.picks.push(index);
     state.lastAt = now;
+    state.lastX = Number.isFinite(x) ? x : null;
+    state.lastY = Number.isFinite(y) ? y : null;
     return true;
   }
 
@@ -430,13 +440,16 @@
     }
     const ballCup = cups[ballSlot];
     ballCup.el.dataset.ball = "1";
+    const SOFT = reducedMotion();
     function render(c) {
       c.el.style.width = G.W + "px";
       c.el.style.height = G.H + "px";
-      c.el.style.transform = "translate(" + (c.x - G.W / 2) + "px," + (G.base - G.H - c.lift + c.depth) + "px) scale(" + c.s + ")";
+      // Reduced motion keeps every swap and the ball reveal, but drops the size pulse and the dimming.
+      const sc = SOFT ? 1 : c.s, dim = SOFT ? 0 : c.dim;
+      c.el.style.transform = "translate(" + (c.x - G.W / 2) + "px," + (G.base - G.H - c.lift + c.depth) + "px) scale(" + sc + ")";
       c.el.style.zIndex = String(c.z);
-      c.el.style.filter = c.dim ? "brightness(" + (1 - c.dim) + ")" : "";
-      const lf = Math.min(1, c.lift / G.L), sw = G.W * (0.98 - 0.25 * lf) * c.s, shh = sw * 0.22;
+      c.el.style.filter = dim ? "brightness(" + (1 - dim) + ")" : "";
+      const lf = Math.min(1, c.lift / G.L), sw = G.W * (0.98 - 0.25 * lf) * sc, shh = sw * 0.22;
       c.sh.style.width = sw + "px";
       c.sh.style.height = shh + "px";
       c.sh.style.opacity = String(0.85 - 0.45 * lf);
@@ -470,21 +483,6 @@
     const ms = R.ms, gap = R.gap;
     const reset = list => list.forEach(c => { c.depth = 0; c.s = 1; c.z = 10; c.dim = 0; });
     const at = s => cups.find(c => c.slot === s);
-    if (reducedMotion()) {
-      ballEl.style.visibility = "hidden";
-      plan.moves.forEach(m => {
-        if (m.t === "swap") {
-          const a = at(m.a), b = at(m.b);
-          a.slot = m.b; b.slot = m.a; a.x = G.X[m.b]; b.x = G.X[m.a]; a.lift = 0; b.lift = 0;
-        } else if (m.t === "rot") {
-          const i = m.i, c0 = at(i), c1 = at(i + 1), c2 = at(i + 2);
-          const plan3 = m.dir === 1 ? [[c0, i, i + 1], [c1, i + 1, i + 2], [c2, i + 2, i]] : [[c0, i, i + 2], [c1, i + 1, i], [c2, i + 2, i + 1]];
-          plan3.forEach(([c, , s1]) => { c.slot = s1; c.x = G.X[s1]; c.lift = 0; });
-        }
-      });
-      cups.forEach(c => { c.lift = 0; });
-      renderAll();
-    } else {
     await sleep(1300);
     st.textContent = env.tr("Keep your eye on it");
     animating = true;
@@ -541,7 +539,6 @@
       }
       animating = false;
       if (gap) await sleep(gap);
-    }
     }
     dbg.domFinalSlot = ballCup.slot;
     const rank = cups.slice().sort((a, b) => a.x - b.x).indexOf(ballCup);
@@ -693,25 +690,41 @@
         }
       }
     }
-    if (reducedMotion()) {
-      while (done < steps) { step(); done++; }
-      draw();
-    } else {
+    // The motion is the game, so it runs the same with or without prefers-reduced-motion.
+    // Frames draw the dots. If frames stop (some in-app browsers and WebViews), a timer keeps the
+    // same clock going, and a watchdog finishes the move so the round can never hang.
     await new Promise(res => {
       const t0 = performance.now();
-      function f(now) {
-        const want = Math.min(steps, Math.floor((now - t0) / 1000 / DT));
+      let over = false, raf = 0, lastFrame = t0, poll = 0, dog = 0;
+      function finish() {
+        if (over) return;
+        over = true;
+        clearInterval(poll); clearTimeout(dog);
+        try { cancelAnimationFrame(raf); } catch (e) {}
+        while (done < steps) { step(); done++; }
+        draw();
+        res();
+      }
+      function advance() {
+        if (over) return;
+        const want = Math.min(steps, Math.floor((performance.now() - t0) / 1000 / DT));
         while (done < want) { step(); done++; }
         draw();
-        if (done < steps) requestAnimationFrame(f); else res();
+        if (done >= steps) finish();
       }
-      requestAnimationFrame(f);
+      function f() {
+        lastFrame = performance.now();
+        advance();
+        if (!over) { try { raf = requestAnimationFrame(f); } catch (e) {} }
+      }
+      try { raf = requestAnimationFrame(f); } catch (e) {}
+      poll = setInterval(() => { if (performance.now() - lastFrame > 120) advance(); }, 50);
+      dog = setTimeout(finish, R.secs * 1000 + 1500);
     });
-    }
     dbg.final = dots.map(d => [+d.x.toFixed(2), +d.y.toFixed(2)]);
     setPhase("track-" + idx + "-pick");
     st.textContent = trackCue(env, R.targets, "tap");
-    const pickState = { picks: [], lastAt: null };
+    const pickState = { picks: [], lastAt: null, lastX: null, lastY: null };
     gs.forEach((g, i) => {
       g.setAttribute("role", "button");
       g.setAttribute("tabindex", "0");
@@ -722,7 +735,7 @@
       const finish = () => { if (done) return; done = true; off(); gs.forEach(g => g.removeEventListener("keydown", onKey)); res(); };
       const choose = (best, now, x, y) => {
         if (done || best < 0) return;
-        if (!trackPick(pickState, best, now)) return;
+        if (!trackPick(pickState, best, now, x, y)) return;
         const tp = document.createElementNS(NS, "circle");
         tp.setAttribute("class", "ee-tap");
         tp.setAttribute("cx", String(x));
@@ -749,7 +762,6 @@
       gs.forEach(g => g.addEventListener("keydown", onKey));
       const off = bindTap(arena, ev => {
         const now = typeof performance !== "undefined" ? performance.now() : Date.now();
-        if (pickState.lastAt != null && now - pickState.lastAt < 300) return;
         const pt = arena.createSVGPoint();
         pt.x = ev.clientX; pt.y = ev.clientY;
         const ctm = arena.getScreenCTM();
