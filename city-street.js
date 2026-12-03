@@ -8,10 +8,11 @@
 
    SLOT-5 SCHEDULE. Swap or add dates in DAYS to play City Street on another
    day. Leave a date in the list after it has been played so stored results
-   keep the City Street name. */
+   keep the City Street name. Each date names its scene in SCENES: 2026-11-30
+   is the cafe street, 2026-12-04 is Bakery Row. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-11-30"];
+  const DAYS = ["2026-11-30", "2026-12-04"];
   const NAME = "City Street";
   const TIME_MS = 45000;
   const FIND_PTS = 100;
@@ -53,6 +54,30 @@
     puddle: "Reflejo de la farola en el charco"
   };
 
+  // 2026-12-04 scene: Bakery Row. No clock-time difference and none of the Nov 30 street.
+  const DIFFS_1204 = [
+    { id: "flag", label: "Rooftop flag red vs blue", x: 167, y: 14, r: 14 },
+    { id: "cat", label: "Cat in the arched window missing", x: 156, y: 64, r: 18 },
+    { id: "stripe", label: "Bakery awning stripe pink vs teal", x: 55, y: 112, r: 16 },
+    { id: "basket", label: "Bike basket missing", x: 158, y: 171, r: 15 },
+    { id: "plant", label: "Balcony plant pot missing", x: 262, y: 92, r: 18 },
+    { id: "lamp", label: "Street lamp lit vs dark", x: 204, y: 104, r: 16 },
+    { id: "bus", label: "Bus stop sign 14 vs 41", x: 250, y: 146, r: 15 },
+    { id: "zebra", label: "Crosswalk stripe missing", x: 86, y: 214, r: 18 }
+  ];
+  const DIFF_ES_1204 = {
+    flag: "Bandera del tejado roja vs azul",
+    cat: "Falta el gato en la ventana con arco",
+    stripe: "Franja del toldo de la panadería rosa vs turquesa",
+    basket: "Falta la canasta de la bicicleta",
+    plant: "Falta la maceta del balcón",
+    lamp: "Farola encendida vs apagada",
+    bus: "Letrero de la parada de autobús 14 vs 41",
+    zebra: "Falta una franja del cruce peatonal"
+  };
+  const INTRO_1204 = "Eight subtle differences on Bakery Row, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for a flag, a cat, an awning stripe, a bike basket, a plant, a street lamp, a bus sign and the crosswalk. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
+  const INTRO_ES_1204 = "Ocho diferencias sutiles en la Calle de las Panaderías, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en una bandera, un gato, una franja del toldo, la canasta de una bicicleta, una planta, una farola, un letrero de autobús y el cruce peatonal. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
+
   const HOW = [
     "Both pictures fit on the screen, one above the other (or side by side on a wider screen).",
     "Double-tap a difference to mark it. Single taps and swipes don't count.",
@@ -68,14 +93,21 @@
 
   function on(key) { return DAYS.indexOf(key) >= 0; }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
+  // SCENES maps a scheduled date to its picture, its 8 differences and its copy. draw is set below.
+  const SCENES = {
+    "2026-11-30": { id: "street", diffs: DIFFS, diffEs: DIFF_ES, intro: INTRO, introEs: INTRO_ES, draw: null },
+    "2026-12-04": { id: "bakery", diffs: DIFFS_1204, diffEs: DIFF_ES_1204, intro: INTRO_1204, introEs: INTRO_ES_1204, draw: null }
+  };
+  function sceneFor(key) { return on(key) && SCENES[key] ? SCENES[key] : null; }
   function dayPlan(key) {
-    if (!on(key)) return null;
-    return { cap: CAP, dayTotal: null, diffs: DIFFS.length, time: TIME_MS, find: FIND_PTS };
+    const scene = sceneFor(key);
+    if (!scene) return null;
+    return { cap: CAP, dayTotal: null, diffs: scene.diffs.length, time: TIME_MS, find: FIND_PTS };
   }
   function playFor(key) {
     const plan = dayPlan(key);
     if (!plan) return null;
-    return { key: key, cap: plan.cap, dayTotal: null, diffs: DIFFS.slice(), time: TIME_MS };
+    return { key: key, cap: plan.cap, dayTotal: null, diffs: sceneFor(key).diffs.slice(), time: TIME_MS };
   }
 
   function clampScore(n) { return Math.max(0, Math.min(CAP, Math.round(n))); }
@@ -92,12 +124,13 @@
     const penalty = Math.max(0, Number(wrongs) || 0) * WRONG_COST + Math.max(0, Number(hints) || 0) * HINT_COST;
     return clampScore(finds + extra + bonus - penalty);
   }
-  function hitTest(found, x, y) {
+  function hitTest(found, x, y, list) {
     const seen = found || [];
+    const diffs = list || DIFFS;
     let best = null;
     let bestD = 1e9;
-    for (let i = 0; i < DIFFS.length; i++) {
-      const d = DIFFS[i];
+    for (let i = 0; i < diffs.length; i++) {
+      const d = diffs[i];
       const dist = Math.hypot(x - d.x, y - d.y);
       if (dist <= d.r + HIT_PAD && dist < bestD) { best = d; bestD = dist; }
     }
@@ -319,12 +352,96 @@
     );
   }
 
-  function makeScene(variant, onTap) {
+
+  // Bakery Row (2026-12-04). Variant "a" is the original; "b" has the 8 differences in DIFFS_1204.
+  function bakeryMarkup(variant) {
+    const a = variant === "a";
+    const font = "Bricolage Grotesque,system-ui,sans-serif";
+    let s = "";
+    s += '<rect width="' + VW + '" height="' + VH + '" fill="#55555C"/>';
+    s += '<rect width="' + VW + '" height="132" fill="#A8D0EA"/>';
+    s += '<ellipse cx="62" cy="26" rx="26" ry="8" fill="#F4F9FC" opacity="0.85"/><ellipse cx="80" cy="22" rx="16" ry="7" fill="#F4F9FC" opacity="0.85"/>';
+    s += '<ellipse cx="270" cy="22" rx="22" ry="7" fill="#F4F9FC" opacity="0.8"/>';
+    // left: bakery
+    s += '<rect x="0" y="40" width="100" height="128" fill="#8FBFA8"/><rect x="0" y="40" width="100" height="8" fill="#6FA08A"/>';
+    s += '<rect x="14" y="54" width="22" height="26" fill="#F2E6B8" stroke="#5E7F70" stroke-width="1.5"/><rect x="62" y="54" width="22" height="26" fill="#F2E6B8" stroke="#5E7F70" stroke-width="1.5"/>';
+    s += '<rect x="10" y="86" width="80" height="17" rx="2" fill="#7A4A3A"/>';
+    s += '<text x="50" y="99" text-anchor="middle" font-size="11" font-weight="700" font-family="' + font + '" fill="#FBE8C8">BAKERY</text>';
+    for (let i = 0; i < 6; i++) {
+      const fill = i % 2 === 0 ? "#FFFFFF" : (!a && i === 3 ? "#3FA7A0" : "#F2A0B5");
+      s += '<rect x="' + (6 + i * 14) + '" y="106" width="14" height="12" fill="' + fill + '"/>';
+    }
+    s += '<path d="M6 118 q7 7 14 0 q7 7 14 0 q7 7 14 0 q7 7 14 0 q7 7 14 0 q7 7 14 0" fill="#E9DCCB" opacity="0.9"/>';
+    s += '<rect x="64" y="124" width="26" height="30" fill="#FCE9B8" stroke="#5E4030" stroke-width="1.5"/>';
+    s += '<ellipse cx="72" cy="148" rx="5" ry="3" fill="#C98A3E"/><ellipse cx="82" cy="148" rx="5" ry="3" fill="#D9A04F"/><ellipse cx="77" cy="140" rx="5" ry="3" fill="#C98A3E"/>';
+    s += '<rect x="22" y="124" width="32" height="44" fill="#5E3A2A"/><rect x="27" y="129" width="22" height="18" fill="#CDE8F2"/><circle cx="48" cy="150" r="1.8" fill="#E8C86A"/>';
+    // middle: cycle shop with arched windows
+    s += '<rect x="100" y="28" width="112" height="140" fill="#EADCC0"/><rect x="100" y="28" width="112" height="8" fill="#CDBB98"/>';
+    s += '<line x1="160" y1="6" x2="160" y2="28" stroke="#4A4A50" stroke-width="2"/>';
+    s += '<polygon points="160,6 177,11 160,18" fill="' + (a ? "#D9423A" : "#2E6FD0") + '"/>';
+    [110, 146, 182].forEach(x => {
+      [44, 86].forEach(y => {
+        s += '<path d="M' + x + ' ' + (y + 28) + ' V' + (y + 8) + ' a10 8 0 0 1 20 0 V' + (y + 28) + ' Z" fill="#F2E2A8" stroke="#8A7A5C" stroke-width="1.5"/>';
+      });
+    });
+    if (a) {
+      s += '<ellipse cx="156" cy="70" rx="6.5" ry="5" fill="#3A3036"/><circle cx="156" cy="62" r="4.2" fill="#3A3036"/>';
+      s += '<polygon points="152.4,60 153,55.5 156,58.5" fill="#3A3036"/><polygon points="159.6,60 159,55.5 156,58.5" fill="#3A3036"/>';
+      s += '<path d="M162 70 q6 -2 5 -8" fill="none" stroke="#3A3036" stroke-width="1.8" stroke-linecap="round"/>';
+    }
+    s += '<rect x="118" y="126" width="76" height="14" rx="2" fill="#2F5D7C"/>';
+    s += '<text x="156" y="137" text-anchor="middle" font-size="10" font-weight="700" font-family="' + font + '" fill="#F4E6C8">CYCLES</text>';
+    s += '<rect x="124" y="144" width="64" height="24" fill="#BFE0EE" stroke="#5E7F90" stroke-width="1"/>';
+    // right: deli with balcony
+    s += '<rect x="212" y="36" width="108" height="132" fill="#7B8DB5"/><rect x="212" y="36" width="108" height="8" fill="#5F7099"/>';
+    s += '<rect x="226" y="50" width="20" height="22" fill="#E8E0B8" stroke="#46557A" stroke-width="1.5"/><rect x="286" y="50" width="20" height="22" fill="#E8E0B8" stroke="#46557A" stroke-width="1.5"/>';
+    s += '<rect x="238" y="70" width="48" height="34" fill="#F2E2A8" stroke="#46557A" stroke-width="1.5"/>';
+    s += '<rect x="232" y="102" width="62" height="6" fill="#46557A"/>';
+    for (let i = 0; i < 8; i++) s += '<line x1="' + (236 + i * 8.6) + '" y1="92" x2="' + (236 + i * 8.6) + '" y2="102" stroke="#33405F" stroke-width="1.6"/>';
+    s += '<line x1="232" y1="92" x2="294" y2="92" stroke="#33405F" stroke-width="2"/>';
+    if (a) {
+      s += '<rect x="255" y="82" width="14" height="10" fill="#B5573A"/>';
+      s += '<circle cx="262" cy="76" r="6" fill="#3F9F55"/><circle cx="255" cy="79" r="5" fill="#57B86A"/><circle cx="269" cy="79" r="5" fill="#57B86A"/>';
+    }
+    s += '<rect x="226" y="114" width="80" height="12" fill="#2C3A52"/>';
+    s += '<text x="266" y="123.5" text-anchor="middle" font-size="9" font-weight="700" font-family="' + font + '" fill="#F4E6C8">DELI</text>';
+    s += '<rect x="226" y="128" width="80" height="40" fill="#3A4A64"/><rect x="232" y="134" width="30" height="28" fill="#6F86A8" opacity="0.7"/><rect x="270" y="134" width="30" height="28" fill="#6F86A8" opacity="0.7"/>';
+    // sidewalk and road
+    s += '<rect y="168" width="' + VW + '" height="22" fill="#CFC8BC"/><rect y="188" width="' + VW + '" height="3" fill="#E4DED2"/>';
+    s += '<path d="M0 226 H320" stroke="#D4C45A" stroke-width="3" stroke-dasharray="12 10" opacity="0.8"/>';
+    for (let i = 0; i < 6; i++) {
+      if (!a && i === 3) continue;
+      s += '<rect x="' + (40 + i * 14) + '" y="194" width="8" height="40" fill="#EDEDED"/>';
+    }
+    // hydrant, bike, lamp, bus sign, bin, car
+    s += '<rect x="22" y="172" width="9" height="13" rx="2" fill="#C44536"/><rect x="20" y="170" width="13" height="4" rx="2" fill="#A33328"/>';
+    s += '<circle cx="128" cy="184" r="8" fill="none" stroke="#2A2A2E" stroke-width="2"/><circle cx="156" cy="184" r="8" fill="none" stroke="#2A2A2E" stroke-width="2"/>';
+    s += '<path d="M128 184 L141 172 L156 184 M141 172 L134 172 M141 172 L148 184 M154 172 L151 164" fill="none" stroke="#2A2A2E" stroke-width="2" stroke-linecap="round"/>';
+    if (a) {
+      s += '<rect x="151" y="166" width="14" height="9" rx="1" fill="#B8864B" stroke="#7A5530" stroke-width="1"/>';
+      s += '<path d="M154 166 V175 M158 166 V175 M162 166 V175 M151 170.5 H165" stroke="#7A5530" stroke-width="0.8"/>';
+    }
+    s += '<rect x="202" y="112" width="4" height="76" fill="#3C3C42"/><rect x="198" y="108" width="12" height="4" rx="2" fill="#3C3C42"/>';
+    if (a) s += '<circle cx="204" cy="104" r="14" fill="#FFE98A" opacity="0.3"/>';
+    s += '<circle cx="204" cy="104" r="6" fill="' + (a ? "#FFE98A" : "#8A8A92") + '" stroke="#3C3C42" stroke-width="1"/>';
+    s += '<rect x="249" y="152" width="3" height="36" fill="#55555C"/>';
+    s += '<circle cx="250.5" cy="146" r="10" fill="#1E5FA8" stroke="#FFFFFF" stroke-width="1.5"/>';
+    s += '<text x="250.5" y="149.5" text-anchor="middle" font-size="10" font-weight="700" font-family="' + font + '" fill="#FFFFFF">' + (a ? "14" : "41") + '</text>';
+    s += '<rect x="296" y="172" width="12" height="16" rx="2" fill="#4A6A58"/><rect x="294" y="170" width="16" height="4" rx="2" fill="#3A5546"/>';
+    s += '<rect x="176" y="204" width="64" height="18" rx="4" fill="#E3B63A"/><rect x="188" y="196" width="34" height="10" rx="3" fill="#E3B63A"/><rect x="192" y="198" width="26" height="7" fill="#6A8CAA"/>';
+    s += '<circle cx="190" cy="224" r="6" fill="#2A2A2E"/><circle cx="226" cy="224" r="6" fill="#2A2A2E"/>';
+    return s;
+  }
+
+  SCENES["2026-11-30"].draw = streetMarkup;
+  SCENES["2026-12-04"].draw = bakeryMarkup;
+
+  function makeScene(variant, onTap, scene) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 " + VW + " " + VH);
     svg.setAttribute("width", "100%");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = streetMarkup(variant) + '<g class="cs-overlay"></g>';
+    svg.innerHTML = (scene && scene.draw ? scene.draw(variant) : streetMarkup(variant)) + '<g class="cs-overlay"></g>';
     bindTap(svg, ev => {
       if (ev && ev.preventDefault) ev.preventDefault();
       const rect = svg.getBoundingClientRect();
@@ -335,7 +452,8 @@
     return svg;
   }
 
-  function paintOverlay(svg, state, env, showLabels) {
+  function paintOverlay(svg, state, env, showLabels, scene) {
+    const DIFFS = scene.diffs, DIFF_ES = scene.diffEs;
     const g = svg.querySelector(".cs-overlay");
     if (!g) return;
     const still = reducedMotion();
@@ -399,6 +517,8 @@
 
   function play(env) {
     return new Promise(resolve => {
+      const scene = sceneFor(env && env.day) || SCENES[DAYS[0]];
+      const DIFFS = scene.diffs, DIFF_ES = scene.diffEs;
       const body = env.screen(env.tr("City Street"), env.tr("Find 8 differences · 45 seconds"));
       const playBox = node("div", "cs-play");
       const hud = node("div", "cs-hud");
@@ -452,8 +572,8 @@
         if (sub && !state.ended) sub.textContent = env.tr("Found {0} of 8 · {1}s left", String(state.found.length), String(secs));
       }
       function paintScenes(showLabels) {
-        paintOverlay(svgA, state, env, false);
-        paintOverlay(svgB, state, env, !!showLabels);
+        paintOverlay(svgA, state, env, false, scene);
+        paintOverlay(svgB, state, env, !!showLabels, scene);
       }
       function report() {
         if (env.onRound) env.onRound(state.ended ? finalScore() : liveScore());
@@ -507,7 +627,7 @@
         if (state.ended) return;
         const tAbs = nowMs();
         if (tapDebounced(tAbs, lastTapAt)) return;
-        const res = hitTest(state.found, x, y);
+        const res = hitTest(state.found, x, y, DIFFS);
         if (res.kind === "repeat") return; // already-found spots never cost a miss
         lastTapAt = tAbs;
         if (res.kind === "hit") {
@@ -547,12 +667,12 @@
       const frameA = node("div", "cs-frame");
       const labA = node("div", "cs-label");
       labA.textContent = env.tr("Original");
-      const svgA = makeScene("a", onTap);
+      const svgA = makeScene("a", onTap, scene);
       frameA.append(labA, svgA);
       const frameB = node("div", "cs-frame");
       const labB = node("div", "cs-label");
       labB.textContent = env.tr("Tap the differences");
-      const svgB = makeScene("b", onTap);
+      const svgB = makeScene("b", onTap, scene);
       frameB.append(labB, svgB);
       scenes.append(frameA, frameB);
       playBox.append(hud, scenes);
@@ -645,7 +765,10 @@
     clampScore: clampScore, comboExtra: comboExtra, timeBonus: timeBonus,
     scoreOf: scoreOf, hitTest: hitTest, isCleanTap: isCleanTap, isDoubleTap: isDoubleTap,
     fitScene: fitScene, tapDebounced: tapDebounced,
-    isIgnoredTarget: isIgnoredTarget, hands: hands, run: run
+    isIgnoredTarget: isIgnoredTarget, hands: hands, run: run,
+    SCENES: SCENES, sceneFor: sceneFor, DIFFS_1204: DIFFS_1204, DIFF_ES_1204: DIFF_ES_1204, INTRO_1204: INTRO_1204, INTRO_ES_1204: INTRO_ES_1204,
+    introFor: function (key) { const s = sceneFor(key); return s ? s.intro : INTRO; },
+    drawScene: function (key, variant) { const s = sceneFor(key); return s && s.draw ? s.draw(variant) : ""; }
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CityStreet = api;
