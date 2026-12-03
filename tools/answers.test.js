@@ -95,5 +95,17 @@ function juliaOpts(q) { return { aliases: q.aliases, wrong: q.wrong, q: q.q }; }
   t("dec4 julia " + lang + " still rejects bare Julia", A.checkAnswer("julia", q.answers, juliaOpts(q)), false);
 });
 
+// 2026-12-04 Mike Tyson (MC with typed accept/wrong lists from Fact Checker).
+const tysonEN = loadContent("content.js", "CONTENT").sports[69][0];
+const tysonES = loadContent("content.es.js", "CONTENT_ES").sports[69][0];
+function tysonOpts(q) { return { aliases: q.aliases, wrong: q.wrong, q: q.q }; }
+[["en", tysonEN], ["es", tysonES]].forEach(([lang, q]) => {
+  t("dec4 tyson " + lang + " is MC option 0", q.type === "mc" && q.a === 0 && q.options[0] === "Mike Tyson", true);
+  t("dec4 tyson " + lang + " lists tyson as alias not wrong", q.aliases.map(A.norm).includes("tyson") && !(q.wrong || []).map(A.norm).includes("tyson"), true);
+  ["Tyson", "Mike Tyson", "mike tyson", "Iron Mike", "Michael Gerard Tyson"].forEach(s => t("dec4 tyson " + lang + " accepts " + s, A.checkAnswer(s, q.answers, tysonOpts(q)), true));
+  ["mike", "Muhammad Ali", "ali", "Tyson Gay", "neil tyson"].forEach(s => t("dec4 tyson " + lang + " rejects " + s, A.checkAnswer(s, q.answers, tysonOpts(q)), false));
+});
+
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
+
 

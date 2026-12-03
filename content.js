@@ -4739,19 +4739,43 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-04 approved: MVP (Dolly Parton, Julia Roberts, Sidney Crosby clue reveal).
+    // 2026-12-04 approved: MVP (Mike Tyson, Julia Roberts, Sidney Crosby clue reveal; Luke exception 3:01 PM ET to the one-sport/film/music mix).
     [
       {
         "type": "mc",
-        "q": "Which country star wrote \"Jolene\" and \"9 to 5,\" and co-owns a theme park named after herself?",
+        "q": "Which boxer became the youngest heavyweight champion in history in 1986, at age 20?",
         "options": [
-          "Dolly Parton",
-          "Reba McEntire",
-          "Shania Twain",
-          "Loretta Lynn"
+          "Mike Tyson",
+          "Muhammad Ali",
+          "George Foreman",
+          "Evander Holyfield"
         ],
         "a": 0,
-        "explain": "Dolly Parton wrote and recorded \"Jolene\" and \"9 to 5\" and co-owns Dollywood, the theme park named after her in Pigeon Forge, Tennessee (Dolly Parton official site; Dollywood)."
+        "answers": [
+          "mike tyson"
+        ],
+        "aliases": [
+          "michael tyson",
+          "michael gerard tyson",
+          "iron mike",
+          "iron mike tyson",
+          "michael tisen",
+          "mike tysen",
+          "tyson"
+        ],
+        "wrong": [
+          "mike",
+          "neil tyson",
+          "neil degrasse tyson",
+          "muhammad ali",
+          "ali",
+          "george foreman",
+          "foreman",
+          "evander holyfield",
+          "holyfield",
+          "tyson gay"
+        ],
+        "explain": "Mike Tyson won the WBC heavyweight title on Nov 22, 1986, in Las Vegas, stopping Trevor Berbick at 20 years old, and remains the youngest world heavyweight champion (Guinness World Records; BoxRec, list updated Sept 11, 2026)."
       },
       {
         "type": "text",
