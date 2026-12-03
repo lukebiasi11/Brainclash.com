@@ -44,6 +44,17 @@
     const box = node("div", { class: "nrow", "data-board-id": row.id });
     const label = row.name ? row.name : (row.tag ? tr("Player {0}", String(row.tag)) : tr("Player {0}", "----"));
     const title = node("b", null, label + " · " + Number(row.score || 0).toLocaleString());
+    // Filler rows (seeded) are marked so they are never mistaken for real players.
+    let badge = null;
+    if (row.seeded === true) {
+      box.setAttribute("data-seeded", "1");
+      let text = tr("Filler");
+      if (row.upcoming === true && row.at) {
+        const when = new Date(row.at);
+        if (!isNaN(when.getTime())) text = tr("Filler · appears {0} ET", when.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }));
+      }
+      badge = node("small", { class: "seed-badge", "data-seed-badge": "1" }, text);
+    }
     const input = node("input", { type: "text", maxlength: "20", "aria-label": tr("New nickname"), autocomplete: "off" });
     input.value = row.name || "";
     const rename = node("button", { type: "button", class: "ok" }, tr("Rename"));
@@ -66,7 +77,9 @@
       box.remove();
       msg(tr("Removed."));
     });
-    box.append(title, input, line);
+    box.append(title);
+    if (badge) box.append(badge);
+    box.append(input, line);
     return box;
   }
   function paint(rows) {
