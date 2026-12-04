@@ -1425,6 +1425,51 @@ html.cs-lock,body.cs-lock{overflow:hidden;overscroll-behavior:none}
 .cs-stat{display:flex;justify-content:space-between;gap:12px;color:var(--mut);padding:1px 0}
 .cs-missed-h{font-weight:800;margin:8px 0 2px}
 
+/* Streak flame, milestone moment and Next Clash countdown (Batch 3). Reduce Motion: no flicker, no pop, no sparks; opacity fades only. */
+.flame{--fo:#E8582A;--fc:#F2B52A;--fg:#ff7a2a;display:inline-block;width:30px;height:38px;flex:none;vertical-align:middle;transform-origin:50% 100%;filter:drop-shadow(0 0 5px var(--fg));animation:flame-flick 1.4s ease-in-out infinite}
+.flame--lg{width:44px;height:55px;filter:drop-shadow(0 0 9px var(--fg))}
+.flame svg{display:block;width:100%;height:100%;overflow:visible}
+.flame .fl-out{fill:var(--fo);stroke:#120B2E;stroke-width:1.6;stroke-linejoin:round}
+.flame .fl-core{fill:var(--fc)}
+.flame .fl-tongue{fill:var(--fo);display:none}
+.flame .fl-crown{fill:#FFD34D;stroke:#120B2E;stroke-width:1.2;stroke-linejoin:round;display:none}
+.flame--t1{--fo:#F0642A;--fc:#FFD34D}
+.flame--t2{--fo:#F2761F;--fc:#FFE27A;--fg:#ffa030}
+.flame--t3{--fo:#FFA21F;--fc:#FFF3B0;--fg:#ffc040}
+.flame--t4{--fo:#FFC83D;--fc:#7FD3FF;--fg:#7fd3ff}
+.flame--t5{--fo:#B25CFF;--fc:#FFE9FF;--fg:#c985ff}
+.flame--t6{--fo:#FFC21F;--fc:#FFFFFF;--fg:#ffe27a}
+.flame--t2 .fl-tongue,.flame--t3 .fl-tongue,.flame--t4 .fl-tongue,.flame--t5 .fl-tongue,.flame--t6 .fl-tongue{display:inline}
+.flame--t6 .fl-crown{display:inline}
+@keyframes flame-flick{0%,100%{transform:scale(1,1) rotate(-1.5deg)}35%{transform:scale(.96,1.05) rotate(1.5deg)}70%{transform:scale(1.03,.97) rotate(-.5deg)}}
+.streak-chip{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 10px;padding:3px 16px 3px 8px;background:var(--navy,#1F2C7A);color:var(--cream,#FFF6E8);border:2px solid var(--ink-bc,#120B2E);box-shadow:4px 4px 0 var(--ink-bc,#120B2E);font-family:var(--display);font-size:20px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.streak-chip.is-idle .flame{filter:grayscale(.3) drop-shadow(0 0 3px var(--fg));opacity:.92;animation-duration:2.6s}
+.streak-block{margin:10px auto 4px;text-align:center}
+.streak-block__row{display:flex;align-items:center;justify-content:center;gap:10px}
+.streak-block__n{font-family:var(--display);font-size:24px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;color:var(--cream,#FFF6E8)}
+.streak-block__flame{position:relative;display:inline-block;width:44px;height:55px;flex:none}
+.streak-block__flame .flame-new,.streak-block__flame .flame-old{position:absolute;inset:0}
+.streak-block__ms{margin:6px auto 0;max-width:30ch;font-weight:800;font-size:16px;line-height:1.25;color:var(--bolt,#FFD93B)}
+.next-clash{margin:6px 0 0;font-weight:800;font-size:14px;letter-spacing:.04em;color:var(--cream,#FFF6E8);font-variant-numeric:tabular-nums}
+.next-clash.is-live{color:var(--bolt,#FFD93B)}
+/* Milestone moment: old flame fades out, new one pops in with a ring of sparks, then the line rises. */
+.has-ms .flame-old{animation:ms-old .35s var(--ms-delay,0s) both}
+.has-ms .flame-new{animation:ms-pop 1.1s var(--ms-delay,0s) both}
+.has-ms .streak-block__ms{animation:ms-line .5s calc(var(--ms-delay,0s) + .35s) both}
+.has-ms .sparks{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.has-ms .sparks i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--bolt,#FFD93B);box-shadow:0 0 6px 1px #ffd93b;opacity:0;animation:ms-spark .9s calc(var(--ms-delay,0s) + .15s) ease-out both}
+@keyframes ms-old{to{opacity:0;transform:scale(.7)}}
+@keyframes ms-pop{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.8)}70%{transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+@keyframes ms-line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ms-spark{0%{opacity:0;transform:rotate(var(--a)) translateY(-6px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-52px) scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .flame,.streak-chip.is-idle .flame{animation:none!important}
+  .has-ms .flame-old,.has-ms .sparks{display:none!important}
+  .has-ms .flame-new,.has-ms .streak-block__ms{animation:ms-fade .3s ease-out both!important}
+}
+@keyframes ms-fade{from{opacity:0}to{opacity:1}}
+@media (max-height:700px){.result-modal .streak-block{margin:4px auto 0}.result-modal .streak-block__n{font-size:20px}.result-modal .streak-block__flame,.result-modal .flame--lg{width:30px;height:38px}.result-modal .streak-block__ms{font-size:14px;margin-top:2px}.result-modal .next-clash{margin-top:2px;font-size:13px}}
+
 /* Memory Match, slot-5 4x4 card flip (2026-12-01). The grid is sized in JS to fit under the HUD, so phones never scroll. */
 body.in-game .game-body>.mm-play{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .mm-play{display:flex;flex-direction:column;margin-top:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
