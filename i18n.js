@@ -507,6 +507,7 @@
     "Day {streak}: {best} remembers you. {worst} does not.": "Día {streak}: {best} te recuerda. {worst} no.",
     "Top {pct}% today. The rest say hi.": "Top {pct}% hoy. El resto te manda saludos.",
     "Stormy day": "Día de tormenta",
+    "A gentle breeze": "Una brisa suave",
     "+{0} vs yesterday": "+{0} vs ayer",
     "{0} vs yesterday": "{0} vs ayer",
     "Same as yesterday": "Igual que ayer",

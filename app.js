@@ -3289,8 +3289,9 @@ async function doShare(btn) {
 }
 // ---- results moment: count-up, roast, tiered FX (Batch 2) ----
 const COUNT_MS = 1200, BEAT_MS = 300, LINE_MS = 250;
-const FX_LOW_MAX = 2100, FX_SPARKLE_MIN = 3001, FX_SPARKLE_MAX = 3949;
-const FX_CONFETTI_MIN = 3950, FX_CONFETTI_MAX = 4450, FX_FINALE_MIN = 4451; // locked on/off: rain <= 2100, never with confetti
+const FX_STORM_MAX = 1499, FX_RAIN_MAX = 2100, FX_BREEZE_MIN = 2101, FX_BREEZE_MAX = 3000;
+const FX_SPARKLE_MIN = 3001, FX_SPARKLE_MAX = 3950, FX_CONFETTI_MIN = 3951, FX_CONFETTI_MAX = 4499, FX_FINALE_MIN = 4500;
+// Rain/storm only at <= 2100, never with confetti. Storm (lightning) is 0-1499; steady rain 1500-2100.
 function prefersReduce() {
   try { return !!(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
 }
@@ -3302,9 +3303,9 @@ function scaledDayScore(tot, key) {
 }
 function scoreBandFromScaled(s) {
   if (s <= 0) return "zero";
-  if (s <= 999) return "meltdown";
-  if (s <= FX_LOW_MAX) return "rough";
-  if (s <= 3000) return "mid";
+  if (s <= FX_STORM_MAX) return "meltdown";
+  if (s <= FX_RAIN_MAX) return "rough";
+  if (s <= FX_BREEZE_MAX) return "mid";
   if (s <= FX_SPARKLE_MAX) return "solid";
   if (s <= FX_CONFETTI_MAX) return "great";
   if (s < 5000) return "legend";
@@ -3312,21 +3313,23 @@ function scoreBandFromScaled(s) {
 }
 function scoreBand(tot, key) { return scoreBandFromScaled(scaledDayScore(tot, key)); }
 function fxKindFromScaled(s) {
-  if (s <= FX_LOW_MAX) return "rain";
+  if (s <= FX_RAIN_MAX) return "rain";
   if (s >= FX_FINALE_MIN) return "finale";
   if (s >= FX_CONFETTI_MIN && s <= FX_CONFETTI_MAX) return "confetti";
   if (s >= FX_SPARKLE_MIN && s <= FX_SPARKLE_MAX) return "sparkle";
+  if (s >= FX_BREEZE_MIN && s <= FX_BREEZE_MAX) return "breeze";
   return "none";
 }
 function runFxKind(tot, key) { return fxKindFromScaled(scaledDayScore(tot, key)); }
 function fxSpecFromScaled(kind, s) {
   const mobile = (typeof innerWidth === "number" ? innerWidth : 390) < 900;
   if (kind === "rain") {
-    const melt = s <= 999;
-    return melt
+    const storm = s <= FX_STORM_MAX;
+    return storm
       ? { drops: mobile ? 140 : 220, len: [28, 60], w: [2, 3], fall: [700, 1300], ms: 5500, cloud: true, tint: 0.35, lightning: 2, deflate: true }
       : { drops: mobile ? 70 : 110, len: [22, 44], w: [2, 2.5], fall: [900, 1600], ms: 4000, cloud: true, tint: 0.20, lightning: 0, deflate: true };
   }
+  if (kind === "breeze") return { clouds: mobile ? 4 : 5, petals: mobile ? 14 : 20, streaks: mobile ? 6 : 8, ms: 5500 };
   if (kind === "sparkle") return { pieces: mobile ? 60 : 90, ms: 1600, bursts: 1, palette: "gold" };
   if (kind === "confetti") return { pieces: mobile ? 260 : 380, ms: 4200, bursts: 2, palette: "brand" };
   if (kind === "finale") return { pieces: mobile ? 500 : 700, ms: 6500, bursts: 4, palette: "gold", bolts: true, flash: true, gold: true };
@@ -3339,7 +3342,7 @@ function clearRunFx() {
   fxTimers.forEach(id => clearTimeout(id)); fxTimers = new Set();
   fxRafs.forEach(id => cancelAnimationFrame(id)); fxRafs = new Set();
   document.querySelectorAll(".rain-layer, .confetti-canvas, .fx-canvas, .fx-flash, .fx-weather").forEach(n => n.remove());
-  document.body.classList.remove("fx-low-rain", "fx-finale");
+  document.body.classList.remove("fx-low-rain", "fx-finale", "fx-breeze");
   document.querySelectorAll(".fx-deflate").forEach(n => n.classList.remove("fx-deflate"));
   document.querySelectorAll(".fx-gold-score").forEach(n => n.classList.remove("fx-gold-score"));
   document.querySelectorAll(".fx-gold-card").forEach(n => n.classList.remove("fx-gold-card"));
@@ -3533,12 +3536,99 @@ function confettiFx(kind, spec, host, card) {
   });
 }
 
+
+function breezeFx(spec, host, card) {
+  document.body.classList.add("fx-breeze");
+  const c = appendFxCanvas("breeze-layer");
+  watchFxHost(host, c);
+  const reduce = prefersReduce();
+  fxFrame(() => {
+    const { dpr, W, H, ctx } = sizeFxCanvas(c);
+    if (!ctx) return;
+    const LIFE = spec.ms || 5500;
+    const clouds = Array.from({ length: spec.clouds }, (_, i) => ({
+      x: W * (0.02 + i * 0.22), y: H * (i % 2 ? rand(0.02, 0.13) : rand(0.84, 0.95)),
+      r: W * rand(0.18, 0.28),
+      vx: rand(0.10, 0.24) * dpr * (i % 2 ? 1 : -1), a: rand(0.40, 0.58)
+    }));
+    const petals = Array.from({ length: spec.petals }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: rand(5, 10) * dpr,
+      vx: rand(0.18, 0.45) * dpr, vy: rand(-0.06, 0.16) * dpr,
+      wob: rand(0, 6.28), ws: rand(0.008, 0.018), rot: rand(0, 6), vr: rand(-0.02, 0.02),
+      c: ["#FFF6E8", "#F2C230", "#E8C547", "#F4D7A8", "#FFE9A3"][Math.random() * 5 | 0], a: rand(0.45, 0.8)
+    }));
+    const streaks = Array.from({ length: spec.streaks }, () => ({
+      x: Math.random() * W, y: H * rand(0.15, 0.75), len: rand(28, 64) * dpr,
+      vx: rand(0.25, 0.55) * dpr, a: rand(0.08, 0.18)
+    }));
+    const puff = (x, y, r, a) => {
+      const g = ctx.createRadialGradient(x, y, r * 0.18, x, y, r);
+      g.addColorStop(0, "rgba(255,246,232," + a + ")");
+      g.addColorStop(0.4, "rgba(245,232,205," + (a * 0.75) + ")");
+      g.addColorStop(1, "rgba(255,246,232,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    };
+    const drawCloud = (cl, alpha) => {
+      const a = cl.a * alpha;
+      puff(cl.x, cl.y, cl.r, a);
+      puff(cl.x + cl.r * 0.45, cl.y + cl.r * 0.08, cl.r * 0.72, a * 0.85);
+      puff(cl.x - cl.r * 0.4, cl.y + cl.r * 0.1, cl.r * 0.65, a * 0.8);
+    };
+    const drawPetal = (p, alpha) => {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.a * alpha; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    };
+    const drawStreak = (s, alpha) => {
+      ctx.strokeStyle = "rgba(255,246,232," + (s.a * alpha) + ")"; ctx.lineWidth = 1.2 * (dpr); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + s.len, s.y); ctx.stroke();
+    };
+    const fade = (k) => {
+      if (k < 900) return k / 900;
+      if (k > LIFE - 1200) return Math.max(0, (LIFE - k) / 1200);
+      return 1;
+    };
+    if (reduce) {
+      ctx.clearRect(0, 0, W, H);
+      clouds.forEach(cl => drawCloud(cl, 1));
+      c.style.transition = "opacity 1.2s linear";
+      fxTimeout(() => { c.style.opacity = 0; }, 400);
+      fxTimeout(() => { c.remove(); document.body.classList.remove("fx-breeze"); }, 1700);
+      return;
+    }
+    const t0 = performance.now();
+    const step = t => {
+      if (!c.isConnected) return;
+      if (tabHidden()) { fxFrame(step); return; }
+      const k = t - t0, a = fade(k);
+      ctx.clearRect(0, 0, W, H);
+      clouds.forEach(cl => {
+        cl.x += cl.vx; if (cl.x < -cl.r) cl.x = W + cl.r; if (cl.x > W + cl.r) cl.x = -cl.r;
+        drawCloud(cl, a);
+      });
+      streaks.forEach(s => {
+        s.x += s.vx; if (s.x > W + s.len) s.x = -s.len;
+        drawStreak(s, a);
+      });
+      petals.forEach(p => {
+        p.wob += p.ws; p.x += p.vx; p.y += p.vy + Math.sin(p.wob) * 0.35 * dpr; p.rot += p.vr;
+        if (p.x > W + 20) p.x = -20; if (p.y > H + 20) p.y = -20; if (p.y < -20) p.y = H + 20;
+        drawPetal(p, a);
+      });
+      if (k < LIFE) fxFrame(step);
+      else { c.remove(); document.body.classList.remove("fx-breeze"); }
+    };
+    fxFrame(step);
+  });
+}
+
 function startFx(kind, scaled, host, card) {
   const node = card || host;
   if (node && node.setAttribute) { node.setAttribute("data-fx", kind); node.setAttribute("data-fx-tier", scoreBandFromScaled(scaled)); }
   if (kind === "none") return;
   const spec = fxSpecFromScaled(kind, scaled);
   if (kind === "rain") stormFx(spec, host, card);
+  else if (kind === "breeze") breezeFx(spec, host, card);
   else confettiFx(kind, spec, host, card);
   if (kind === "rain" && spec.lightning && !prefersReduce() && typeof navigator !== "undefined" && navigator.vibrate) {
     try { navigator.vibrate([30, 60, 30]); } catch (e) {}
@@ -3907,6 +3997,7 @@ function yesterdayDelta(tot) {
 }
 function weatherWord(kind) {
   if (kind === "rain") return tr("Stormy day");
+  if (kind === "breeze") return tr("A gentle breeze");
   return null;
 }
 function playResultsMoment(scoreEl, quipEl, tot, host, card) {

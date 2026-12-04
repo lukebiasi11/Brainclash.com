@@ -878,7 +878,7 @@ body.in-game .game-body>.row.flip-skip-row{flex-wrap:nowrap;justify-content:cent
 body.in-game .game-body>.row.flip-skip-row .skip-btn{flex:0 1 auto;min-width:120px;min-height:44px;padding:10px 20px}
 @media (min-width:601px){body.in-game .action-bar.after-result{margin:14px -12px 0 !important}}
 /* ---------- end-of-run FX (Batch 2): canvas storm / sparkle / confetti / finale ----------
-   Locked bands: rain/storm ≤2100, sparkle 3001-3949, confetti 3950-4450, finale >4450. Never both rain and confetti.
+   Locked bands: rain/storm ≤2100 (heavy storm 0-1499, steady rain 1500-2100), breeze 2101-3000, sparkle 3001-3950, confetti 3951-4499, finale ≥4500. Never both rain and confetti.
    Canvas sits in a fixed .fx-canvas (also .rain-layer / .confetti-canvas) at z-index 2001, pointer-events none.
 */
 .fx-canvas,.rain-layer,.confetti-canvas{
@@ -903,7 +903,7 @@ body.in-game .game-body>.row.flip-skip-row .skip-btn{flex:0 1 auto;min-width:120
 body.fx-finale .result-modal__card,body.fx-finale .final.fx-gold-card{
   box-shadow:0 0 0 3px #F2C230, 0 0 48px rgba(242,194,48,.6);
 }
-.final[data-fx=rain],.final[data-fx=sparkle],.final[data-fx=confetti],.final[data-fx=finale],.final.fx-deflate,.final.fx-gold-card{position:relative;z-index:2002}
+.final[data-fx=rain],.final[data-fx=breeze],.final[data-fx=sparkle],.final[data-fx=confetti],.final[data-fx=finale],.final.fx-deflate,.final.fx-gold-card{position:relative;z-index:2002}
 .fx-weather,.quip-delta{
   margin:8px 0 0;font-size:14px;font-weight:700;letter-spacing:.02em;
 }
