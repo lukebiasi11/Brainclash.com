@@ -3896,15 +3896,39 @@ window.CONTENT_ES = {
     [
       {
         "type": "mc",
-        "q": "¿Qué estrella de la música country escribió \"Jolene\" y \"9 to 5\", y es copropietaria de un parque temático que lleva su nombre?",
+        "q": "¿Qué boxeador se convirtió en 1986, a los 20 años, en el campeón de peso pesado más joven de la historia?",
         "options": [
-          "Dolly Parton",
-          "Reba McEntire",
-          "Shania Twain",
-          "Loretta Lynn"
+          "Mike Tyson",
+          "Muhammad Ali",
+          "George Foreman",
+          "Evander Holyfield"
         ],
         "a": 0,
-        "explain": "Dolly Parton escribió y grabó \"Jolene\" y \"9 to 5\" y es copropietaria de Dollywood, el parque temático que lleva su nombre en Pigeon Forge, Tennessee (sitio oficial de Dolly Parton; Dollywood)."
+        "answers": [
+          "mike tyson"
+        ],
+        "aliases": [
+          "michael tyson",
+          "michael gerard tyson",
+          "iron mike",
+          "iron mike tyson",
+          "michael tisen",
+          "mike tysen",
+          "tyson"
+        ],
+        "wrong": [
+          "mike",
+          "neil tyson",
+          "neil degrasse tyson",
+          "muhammad ali",
+          "ali",
+          "george foreman",
+          "foreman",
+          "evander holyfield",
+          "holyfield",
+          "tyson gay"
+        ],
+        "explain": "Mike Tyson ganó el título de peso pesado del CMB el 22 de noviembre de 1986, en Las Vegas, al noquear a Trevor Berbick a los 20 años, y sigue siendo el campeón mundial de peso pesado más joven (Guinness World Records; BoxRec, lista actualizada el 11 de septiembre de 2026)."
       },
       {
         "type": "text",
