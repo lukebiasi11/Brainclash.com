@@ -877,40 +877,42 @@ body.in-game .game-body>.row:has(.skip-btn) .btn{flex:1 1 auto;min-width:0;paddi
 body.in-game .game-body>.row.flip-skip-row{flex-wrap:nowrap;justify-content:center;gap:8px;margin:0 0 8px}
 body.in-game .game-body>.row.flip-skip-row .skip-btn{flex:0 1 auto;min-width:120px;min-height:44px;padding:10px 20px}
 @media (min-width:601px){body.in-game .action-bar.after-result{margin:14px -12px 0 !important}}
-/* ---------- end-of-run FX (Oct 30): soft rain for low scores ----------
-   Temp bands (Luke locks later): low ≤1999 → body.fx-low-rain; high ≥4000 → existing confetti.
-   JS: on resultsPopup/results, if tot<=1999 add class to body (and .result-modal__card / .final),
-   spawn ~40 .rain-drop children into a fixed .rain-layer, remove after ~2.8s.
-   High confetti: full-viewport spawn (top + side edges), brand colors only.
+/* ---------- end-of-run FX (Batch 2): canvas storm / sparkle / confetti / finale ----------
+   Locked bands: rain/storm ≤2100, sparkle 3001-3949, confetti 3950-4450, finale >4450. Never both rain and confetti.
+   Canvas sits in a fixed .fx-canvas (also .rain-layer / .confetti-canvas) at z-index 2001, pointer-events none.
 */
-.rain-layer{
+.fx-canvas,.rain-layer,.confetti-canvas{
   position:fixed;inset:0;z-index:2001;pointer-events:none;overflow:hidden;
-}
-.rain-drop{
-  position:absolute;top:-12%;width:2px;height:18px;border-radius:1px;
-  background:var(--cream);opacity:.55;
-  animation:bc-rain-fall 2.4s linear forwards;
-}
-.rain-drop:nth-child(3n){background:var(--navy);opacity:.7;width:2.5px;height:22px}
-.rain-drop:nth-child(5n){opacity:.4;height:14px}
-@keyframes bc-rain-fall{
-  0%{transform:translate3d(0,-10%,0) rotate(12deg);opacity:0}
-  8%{opacity:.6}
-  100%{transform:translate3d(8px,115vh,0) rotate(12deg);opacity:0}
+  width:100%;height:100vh;height:100dvh;
 }
 .fx-deflate{
   animation:bc-deflate .65s cubic-bezier(.2,.8,.2,1) both;
 }
 @keyframes bc-deflate{
-  0%{transform:scale(1)}
-  40%{transform:scale(.97)}
-  100%{transform:scale(1)}
+  0%{transform:scale(1) translateY(0)}
+  40%{transform:scale(.97) translateY(6px)}
+  100%{transform:scale(.97) translateY(6px)}
 }
+.fx-gold-score{
+  color:#F2C230 !important;
+  text-shadow:0 0 18px rgba(242,194,48,.7), 0 2px 0 #1F2C7A;
+}
+.fx-gold-card{
+  box-shadow:0 0 0 3px #F2C230, 0 0 36px rgba(242,194,48,.55) !important;
+}
+body.fx-finale .result-modal__card,body.fx-finale .final.fx-gold-card{
+  box-shadow:0 0 0 3px #F2C230, 0 0 48px rgba(242,194,48,.6);
+}
+.final[data-fx=rain],.final[data-fx=sparkle],.final[data-fx=confetti],.final[data-fx=finale],.final.fx-deflate,.final.fx-gold-card{position:relative;z-index:2002}
+.fx-weather,.quip-delta{
+  margin:8px 0 0;font-size:14px;font-weight:700;letter-spacing:.02em;
+}
+.fx-weather{color:#1F2C7A;text-transform:uppercase}
+.result-modal .fx-weather,.result-modal .quip-delta{color:#FFF6E8}
+.quip-delta{font-weight:600;opacity:.9}
 @media (prefers-reduced-motion:reduce){
-  .rain-drop{animation:none!important;opacity:.35;top:20%;bottom:20%;height:12px}
-  .rain-layer{animation:bc-rain-fade 1.2s ease both}
-  .fx-deflate{animation:none!important}
-  @keyframes bc-rain-fade{from{opacity:.5}to{opacity:0}}
+  .fx-deflate{animation:none!important;transform:none}
+  /* Canvas FX fades via element opacity in JS (no CSS keyframe motion). */
 }
 /* Oct 31: Clusters navy group (g2) needs light text on #1F2C7A */
 .group.g2{color:#FFF6E8}.group.g2.missed{color:#FFF6E8}

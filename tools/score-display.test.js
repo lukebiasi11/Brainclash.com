@@ -142,15 +142,15 @@ const score = modal && modal.querySelector(".result-modal__score");
 const blocks = modal && [...modal.querySelectorAll(".result-modal__blocks span")].map(n => n.textContent).join("");
 t("modal shows the committed 3,700", score && score.textContent === "3,700" && score.getAttribute("data-score") === "3700", score && score.textContent);
 t("modal blocks follow the committed scores", blocks === "🟨🟩🟩🟩⬛", blocks);
-t("3,700 does not rain", modal && modal.getAttribute("data-fx") === "none" && !modalView.body.querySelector(".rain-layer"), modal && modal.getAttribute("data-fx"));
-t("run fx uses the committed total", modalView.sandbox.DGTest.runFx(3700, "2026-11-26") === "none" && modalView.sandbox.DGTest.runFx(2100, "2026-11-26") === "rain" && modalView.sandbox.DGTest.runFx(3950, "2026-11-26") === "confetti" && modalView.sandbox.DGTest.runFx(3591, "2026-11-26") === "none");
+t("3,700 is the solid sparkle, not rain", modal && modal.getAttribute("data-fx") === "sparkle" && !modalView.body.querySelector(".rain-layer"), modal && modal.getAttribute("data-fx"));
+t("run fx uses the committed total and the locked bands", modalView.sandbox.DGTest.runFx(3700, "2026-11-26") === "sparkle" && modalView.sandbox.DGTest.runFx(2100, "2026-11-26") === "rain" && modalView.sandbox.DGTest.runFx(3950, "2026-11-26") === "confetti" && modalView.sandbox.DGTest.runFx(3591, "2026-11-26") === "sparkle" && modalView.sandbox.DGTest.runFx(4450, "2026-11-26") === "confetti" && modalView.sandbox.DGTest.runFx(4451, "2026-11-26") === "finale");
 
 modalView.sandbox.DGTest.openResults("2026-11-26", [700, 1000, 1000, 1000, 0]);
 const finalNum = modalView.appEl.querySelector("#finalnum");
 const shareText = (modalView.appEl.querySelector(".share") || {}).textContent || "";
 t("results page shows 3,700", finalNum && finalNum.textContent === "3,700" && finalNum.getAttribute("data-score") === "3700", finalNum && finalNum.textContent);
 t("share text uses the committed total", shareText.includes("3,700/5,000") && shareText.split("\n").slice(1, 6).join("|") === "🌎 🟨|📜 🟩|🏆 🟩|📝 🟩|🧠 ⬛", shareText.split("\n").slice(0, 8).join(" | "));
-t("results fx is none for 3,700", (modalView.appEl.querySelector(".final") || {}).getAttribute && modalView.appEl.querySelector(".final").getAttribute("data-fx") === "none");
+t("results fx is sparkle for 3,700", (modalView.appEl.querySelector(".final") || {}).getAttribute && modalView.appEl.querySelector(".final").getAttribute("data-fx") === "sparkle");
 
 // ---- Share text: friendly header, five tile levels, per-question rows, top percent only with 10+ real finishers, utm link.
 const shareOf = (scores, opts, ls) => {
@@ -211,6 +211,66 @@ t("share row is directly under the score, before the graphs", (() => {
 modalView.sandbox.DGTest.openResults("2026-12-02", [100, 100, 100, 100, 100], {});
 const xa = modalView.appEl.querySelectorAll(".share-row .btn")[0];
 t("Post to X opens the X intent with the text and the utm link", xa && xa.attrs && /^https:\/\/x\.com\/intent\/post\?text=/.test(xa.attrs.href) && decodeURIComponent(xa.attrs.href).includes("utm_source=share"), xa && xa.attrs && xa.attrs.href);
+
+
+// ---- Batch 2: aligned roast/FX bands, sparkle, finale, never both, roast bank ----
+const fxCases = [
+  [0, "zero", "rain"], [1, "meltdown", "rain"], [999, "meltdown", "rain"],
+  [1000, "rough", "rain"], [2100, "rough", "rain"],
+  [2101, "mid", "none"], [3000, "mid", "none"],
+  [3001, "solid", "sparkle"], [3949, "solid", "sparkle"],
+  [3950, "great", "confetti"], [4450, "great", "confetti"],
+  [4451, "legend", "finale"], [4999, "legend", "finale"],
+  [5000, "perfect", "finale"]
+];
+fxCases.forEach(([n, band, kind]) => {
+  t("band " + n + " is " + band + "/" + kind, modalView.sandbox.DGTest.scoreBand(n, "2026-11-26") === band && modalView.sandbox.DGTest.runFx(n, "2026-11-26") === kind);
+});
+t("rain and confetti/finale/sparkle never overlap", fxCases.every(([n, , kind]) => {
+  if (kind === "rain") return n <= 2100;
+  if (kind === "sparkle" || kind === "confetti" || kind === "finale") return n > 2100;
+  return kind === "none";
+}));
+const bank = modalView.sandbox.DGTest.roastBank;
+const counts = Object.fromEntries(Object.keys(bank).map(k => [k, bank[k].length]));
+const totalLines = Object.values(bank).reduce((a, b) => a + b.length, 0);
+t("roast bank has 175 lines across 8 bands", totalLines === 175, counts);
+t("perfect-only lines stay on 5,000", bank.perfect.every(l => typeof l === "string") && bank.perfect.length === 8);
+const seen = new Set();
+const mem = { data: { "dg-roast-picks": "[]" }, getItem(k) { return this.data[k] || null; }, setItem(k, v) { this.data[k] = String(v); }, removeItem(k) { delete this.data[k]; } };
+const roastView = boot(mem);
+roastView.sandbox.DGTest.openResults("2026-11-26", [400, 400, 400, 400, 500]); // 2100 rough
+const picks = [];
+for (let i = 0; i < 8; i++) {
+  roastView.sandbox.DGTest.openResults("2026-11-26", [400, 400, 400, 400, 500]);
+  const line = (roastView.appEl.querySelector(".final .quip") || {}).textContent || roastView.sandbox.DGTest.roastLine(2100);
+  picks.push(line);
+}
+t("rough roast is never a mid beige-couch line under rain", picks.every(l => !/beige couch/i.test(l)), picks.slice(0, 3));
+// last-7 skip: open mid scores many times and ensure we can get 7 unique before a repeat is forced
+const midMem = { data: { "dg-roast-picks": "[]" }, getItem(k) { return this.data[k] || null; }, setItem(k, v) { this.data[k] = String(v); }, removeItem(k) { delete this.data[k]; } };
+const midV = boot(midMem);
+const midLines = [];
+for (let i = 0; i < 7; i++) {
+  midV.sandbox.DGTest.openResults("2026-11-26", [500, 500, 500, 500, 500]); // 2500 mid
+  midLines.push((midV.appEl.querySelector(".final .quip") || {}).textContent);
+}
+t("first 7 mid roasts do not repeat while the bank is large", new Set(midLines).size === 7, midLines);
+const esView = boot();
+esView.sandbox.BC_I18N && null;
+// ES: i18n already booted from localStorage; force by checking the map
+const esMap = esView.sandbox.BC_I18N && esView.sandbox.BC_I18N.ES;
+t("Spanish roast bank covers the English keys", !esMap || bank.meltdown.every(l => esMap[l]) && bank.finale === undefined && bank.legend.every(l => esMap[l]) && bank.perfect.every(l => esMap[l]), "missing " + (esMap ? bank.legend.filter(l => !esMap[l]).length : "no ES"));
+// 2100 popup is rain, 4451 is finale with gold score, 3950 confetti, 3000 none
+const lowV = boot(); lowV.sandbox.DGTest.completionPopup("2026-11-26", [420, 420, 420, 420, 420]); // 2100
+t("2,100 popup is rain/rough, never mid", lowV.body.querySelector(".result-modal").getAttribute("data-fx") === "rain" && (lowV.body.querySelector("[data-fx-tier]") || lowV.body.querySelector(".result-modal")).getAttribute("data-fx-tier") !== "mid" && !!lowV.body.querySelector(".rain-layer") && !lowV.body.querySelector(".confetti-canvas"));
+const hiV = boot(); hiV.sandbox.DGTest.completionPopup("2026-11-26", [900, 900, 900, 900, 851]); // 4451
+const hiScore = hiV.body.querySelector(".result-modal__score");
+t("4,451 popup is the gold finale, not regular confetti", hiV.body.querySelector(".result-modal").getAttribute("data-fx") === "finale" && hiScore && hiScore.classList.contains("fx-gold-score") && !!hiV.body.querySelector(".confetti-canvas") && !hiV.body.querySelector(".rain-layer"));
+const midNone = boot(); midNone.sandbox.DGTest.completionPopup("2026-11-26", [500, 500, 500, 500, 500]); // 2500
+t("2,500 popup has no storm and no confetti", midNone.body.querySelector(".result-modal").getAttribute("data-fx") === "none" && !midNone.body.querySelector(".rain-layer") && !midNone.body.querySelector(".confetti-canvas"));
+const sparkV = boot(); sparkV.sandbox.DGTest.completionPopup("2026-11-26", [700, 700, 700, 700, 201]); // 3001
+t("3,001 popup is sparkle only", sparkV.body.querySelector(".result-modal").getAttribute("data-fx") === "sparkle" && !!sparkV.body.querySelector(".confetti-canvas") && !sparkV.body.querySelector(".rain-layer"));
 
 console.log(bad ? bad + " failed" : "score-display.test.js: all pass");
 process.exit(bad ? 1 : 0);

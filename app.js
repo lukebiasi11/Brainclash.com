@@ -213,9 +213,21 @@ window.globeBase = globeBase;
 function countUp(el, to, ms = 900, onDone) {
   const n = Math.round(Number(to));
   const v = Number.isFinite(n) ? n : 0;
-  el.textContent = fmt(v);
-  if (el.setAttribute) el.setAttribute("data-score", String(v));
-  if (onDone) onDone();
+  if (el && el.setAttribute) el.setAttribute("data-score", String(v));
+  const skip = !ms || prefersReduce() || window.BC_NO_BOOT;
+  const done = () => { if (el) el.textContent = fmt(v); if (onDone) onDone(); };
+  if (!el) { if (onDone) onDone(); return 0; }
+  if (skip) { done(); return 0; }
+  const t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - t0) / ms);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(v * eased));
+    if (k < 1) requestAnimationFrame(step);
+    else done();
+  };
+  el.textContent = fmt(0);
+  requestAnimationFrame(step);
   return ms;
 }
 function burst(x, y, n = 18) {
@@ -3275,89 +3287,275 @@ async function doShare(btn) {
   }
   await copyShare(btn);
 }
-// Lightweight confetti on a single canvas (~2 s, no library).
-// Fix (Oct 26): the canvas used to sit at z-index 1 INSIDE the modal, under the card (z-index 2), which covers
-// nearly the whole phone width, so the burst was hidden. It now sits ABOVE the card (pointer-events: none),
-// is sized from its own layout box after insertion (never 0), and starts on the next frame after the modal paints.
-// Reduced motion: one static scatter that fades out with no movement.
-function confetti(host) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Oct 30 (Luke): full-viewport burst. The canvas is a direct child of <body> (NOT inside the modal: its backdrop-filter
-  // makes it the containing block for position:fixed, which clipped the burst), fixed inset 0, pointer-events none.
-  const c = h("canvas", { class: "confetti-canvas", "aria-hidden": "true" }); document.body.append(c);
-  if (host) new MutationObserver((_, o) => { if (!host.isConnected) { c.remove(); o.disconnect(); } }).observe(document.body, { childList: true });
-  requestAnimationFrame(() => {
-    if (!c.isConnected) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const cw = Math.max(c.clientWidth, innerWidth || 0, document.documentElement.clientWidth), ch = Math.max(c.clientHeight, innerHeight || 0);
-    const W = c.width = Math.max(1, Math.round(cw * dpr)), H = c.height = Math.max(1, Math.round(ch * dpr)), ctx = c.getContext("2d");
-    const cols = ["#E8582A", "#F2C230", "#FFF6E8", "#1F2C7A"];
-    const N = W < 900 * dpr ? 160 : 220;
-    // Half burst from both side edges, half rain from across the full top edge, so it fills the whole screen.
-    const ps = Array.from({ length: N }, (_, n) => { const side = n % 2 === 0, left = n % 4 === 0; return side ? {
-      x: left ? 0 : W, y: H * (.1 + Math.random() * .5),
-      vx: (left ? 1 : -1) * (4 + Math.random() * 12) * dpr, vy: (-4 - Math.random() * 10) * dpr,
-      r: (5 + Math.random() * 6) * dpr, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.random() * 4 | 0] } : {
-      x: Math.random() * W, y: -Math.random() * H * .6,
-      vx: (Math.random() - .5) * 3 * dpr, vy: (2 + Math.random() * 4) * dpr,
-      r: (5 + Math.random() * 6) * dpr, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.random() * 4 | 0] }; });
-    const paint = (alpha) => ps.forEach(p => { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = alpha; ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore(); });
-    if (reduce) {
-      ps.forEach(p => { p.x = Math.random() * W; p.y = Math.random() * H; });
-      paint(.9); c.style.transition = "opacity .6s"; setTimeout(() => { c.style.opacity = 0; }, 1200); setTimeout(() => c.remove(), 1900); return;
-    }
-    const t0 = performance.now(), LIFE = 2800;
-    const step = t => {
-      if (!c.isConnected) return; const k = t - t0; ctx.clearRect(0, 0, W, H);
-      ps.forEach(p => { p.vy += .28 * dpr; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; });
-      paint(Math.max(0, Math.min(1, 1.6 - 1.6 * k / LIFE)));
-      if (k < LIFE) requestAnimationFrame(step); else c.remove();
+// ---- results moment: count-up, roast, tiered FX (Batch 2) ----
+const COUNT_MS = 1200, BEAT_MS = 300, LINE_MS = 250;
+const FX_LOW_MAX = 2100, FX_SPARKLE_MIN = 3001, FX_SPARKLE_MAX = 3949;
+const FX_CONFETTI_MIN = 3950, FX_CONFETTI_MAX = 4450, FX_FINALE_MIN = 4451; // locked on/off: rain <= 2100, never with confetti
+function prefersReduce() {
+  try { return !!(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
+}
+function scaledDayScore(tot, key) {
+  const cap = dayCap(key || (session && session.key));
+  const n = Number(tot);
+  const v = Number.isFinite(n) ? n : 0;
+  return cap === 5000 ? v : v / cap * 5000;
+}
+function scoreBandFromScaled(s) {
+  if (s <= 0) return "zero";
+  if (s <= 999) return "meltdown";
+  if (s <= FX_LOW_MAX) return "rough";
+  if (s <= 3000) return "mid";
+  if (s <= FX_SPARKLE_MAX) return "solid";
+  if (s <= FX_CONFETTI_MAX) return "great";
+  if (s < 5000) return "legend";
+  return "perfect";
+}
+function scoreBand(tot, key) { return scoreBandFromScaled(scaledDayScore(tot, key)); }
+function fxKindFromScaled(s) {
+  if (s <= FX_LOW_MAX) return "rain";
+  if (s >= FX_FINALE_MIN) return "finale";
+  if (s >= FX_CONFETTI_MIN && s <= FX_CONFETTI_MAX) return "confetti";
+  if (s >= FX_SPARKLE_MIN && s <= FX_SPARKLE_MAX) return "sparkle";
+  return "none";
+}
+function runFxKind(tot, key) { return fxKindFromScaled(scaledDayScore(tot, key)); }
+function fxSpecFromScaled(kind, s) {
+  const mobile = (typeof innerWidth === "number" ? innerWidth : 390) < 900;
+  if (kind === "rain") {
+    const melt = s <= 999;
+    return melt
+      ? { drops: mobile ? 140 : 220, len: [28, 60], w: [2, 3], fall: [700, 1300], ms: 5500, cloud: true, tint: 0.35, lightning: 2, deflate: true }
+      : { drops: mobile ? 70 : 110, len: [22, 44], w: [2, 2.5], fall: [900, 1600], ms: 4000, cloud: true, tint: 0.20, lightning: 0, deflate: true };
+  }
+  if (kind === "sparkle") return { pieces: mobile ? 60 : 90, ms: 1600, bursts: 1, palette: "gold" };
+  if (kind === "confetti") return { pieces: mobile ? 260 : 380, ms: 4200, bursts: 2, palette: "brand" };
+  if (kind === "finale") return { pieces: mobile ? 500 : 700, ms: 6500, bursts: 4, palette: "gold", bolts: true, flash: true, gold: true };
+  return null;
+}
+let fxTimers = new Set(), fxRafs = new Set();
+function fxTimeout(fn, ms) { const id = setTimeout(() => { fxTimers.delete(id); fn(); }, ms); fxTimers.add(id); return id; }
+function fxFrame(fn) { const id = requestAnimationFrame(t => { fxRafs.delete(id); fn(t); }); fxRafs.add(id); return id; }
+function clearRunFx() {
+  fxTimers.forEach(id => clearTimeout(id)); fxTimers = new Set();
+  fxRafs.forEach(id => cancelAnimationFrame(id)); fxRafs = new Set();
+  document.querySelectorAll(".rain-layer, .confetti-canvas, .fx-canvas, .fx-flash, .fx-weather").forEach(n => n.remove());
+  document.body.classList.remove("fx-low-rain", "fx-finale");
+  document.querySelectorAll(".fx-deflate").forEach(n => n.classList.remove("fx-deflate"));
+  document.querySelectorAll(".fx-gold-score").forEach(n => n.classList.remove("fx-gold-score"));
+  document.querySelectorAll(".fx-gold-card").forEach(n => n.classList.remove("fx-gold-card"));
+}
+function sizeFxCanvas(c) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cw = Math.max(c.clientWidth || 0, innerWidth || 0, (document.documentElement && document.documentElement.clientWidth) || 0);
+  const ch = Math.max(c.clientHeight || 0, innerHeight || 0);
+  const W = Math.max(1, Math.round(cw * dpr)), H = Math.max(1, Math.round(ch * dpr));
+  c.width = W; c.height = H;
+  if (c.style) { c.style.width = cw + "px"; c.style.height = ch + "px"; }
+  return { dpr, cw, ch, W, H, ctx: c.getContext && c.getContext("2d") };
+}
+function watchFxHost(host, c) {
+  if (!host || !window.MutationObserver) return;
+  new MutationObserver((_, o) => { if (!host.isConnected) { c.remove(); o.disconnect(); } }).observe(document.body, { childList: true });
+}
+function appendFxCanvas(cls) {
+  const c = h("canvas", { class: "fx-canvas " + cls, "aria-hidden": "true" });
+  document.body.append(c);
+  return c;
+}
+function rand(a, b) { return a + Math.random() * (b - a); }
+function pickOne(arr) { return arr[Math.random() * arr.length | 0]; }
+function tabHidden() { return typeof document !== "undefined" && document.visibilityState === "hidden"; }
+
+function stormFx(spec, host, card) {
+  document.body.classList.add("fx-low-rain");
+  if (spec.deflate) card && card.classList.add("fx-deflate");
+  const c = appendFxCanvas("rain-layer");
+  watchFxHost(host, c);
+  const reduce = prefersReduce();
+  fxFrame(() => {
+    const { dpr, W, H, ctx } = sizeFxCanvas(c);
+    if (!ctx) return;
+    const N = spec.drops;
+    const cols = ["#CFE3FF", "#1F2C7A"];
+    const ang = 14 * Math.PI / 180, dx = Math.sin(ang), dy = Math.cos(ang);
+    const drops = Array.from({ length: N }, () => ({
+      x: Math.random() * W, y: Math.random() * H, len: rand(spec.len[0], spec.len[1]) * dpr,
+      w: rand(spec.w[0], spec.w[1]) * dpr, spd: (H / (rand(spec.fall[0], spec.fall[1]) / 16.6)),
+      c: pickOne(cols), a: rand(0.55, 0.9)
+    }));
+    const clouds = Array.from({ length: 4 }, (_, i) => ({
+      x: W * (0.15 + i * 0.22), y: H * rand(0.02, 0.1), r: W * rand(0.18, 0.28),
+      vx: rand(0.08, 0.18) * dpr * (i % 2 ? 1 : -1)
+    }));
+    const drawClouds = (alpha) => {
+      clouds.forEach(cl => {
+        const g = ctx.createRadialGradient(cl.x, cl.y, cl.r * 0.15, cl.x, cl.y, cl.r);
+        g.addColorStop(0, "rgba(18,11,46," + (0.75 * alpha) + ")");
+        g.addColorStop(1, "rgba(18,11,46,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cl.x, cl.y, cl.r, 0, Math.PI * 2); ctx.fill();
+      });
     };
-    requestAnimationFrame(step);
+    const drawDrops = (moving) => {
+      drops.forEach(d => {
+        ctx.strokeStyle = d.c; ctx.globalAlpha = d.a; ctx.lineWidth = d.w; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + dx * d.len, d.y + dy * d.len); ctx.stroke();
+        ctx.globalAlpha = 1;
+        if (moving) {
+          d.x += dx * d.spd; d.y += dy * d.spd;
+          if (d.y > H + d.len) { d.y = -d.len; d.x = Math.random() * W; }
+        }
+      });
+    };
+    const drawTint = (a) => { if (a <= 0) return; ctx.fillStyle = "rgba(18,11,46," + a + ")"; ctx.fillRect(0, 0, W, H); };
+    const drawBolt = (a) => { if (a <= 0) return; ctx.fillStyle = "rgba(255,255,255," + a + ")"; ctx.fillRect(0, 0, W, H); };
+    const tintAt = (k, life) => {
+      const base = spec.tint;
+      if (k < 1000) return base * (k / 1000);
+      if (k > life - 1200) return base * Math.max(0, (life - k) / 1200);
+      return base;
+    };
+    const flashAt = (k) => {
+      if (!spec.lightning) return 0;
+      let a = 0;
+      [1400, 3100].forEach(t0 => { const d = k - t0; if (d >= 0 && d <= 120) { const p = d / 120; a = Math.max(a, 0.3 * (p < 0.5 ? p * 2 : (1 - p) * 2)); } });
+      return a;
+    };
+    if (reduce) {
+      const handful = drops.slice(0, Math.min(12, drops.length));
+      ctx.clearRect(0, 0, W, H); drawTint(spec.tint); drawClouds(1);
+      handful.forEach(d => { d.y = rand(H * 0.08, H * 0.55); });
+      drops.length = 0; handful.forEach(d => drops.push(d));
+      drawDrops(false);
+      c.style.transition = "opacity 1.2s linear";
+      fxTimeout(() => { c.style.opacity = 0; }, 40);
+      fxTimeout(() => { c.remove(); document.body.classList.remove("fx-low-rain"); card && card.classList.remove("fx-deflate"); }, 1300);
+      return;
+    }
+    const t0 = performance.now(), LIFE = spec.ms;
+    const step = t => {
+      if (!c.isConnected) return;
+      if (tabHidden()) { fxFrame(step); return; }
+      const k = t - t0;
+      ctx.clearRect(0, 0, W, H);
+      const ta = tintAt(k, LIFE);
+      drawTint(ta); clouds.forEach(cl => { cl.x += cl.vx; if (cl.x < -cl.r) cl.x = W + cl.r; if (cl.x > W + cl.r) cl.x = -cl.r; });
+      drawClouds(k < 1000 ? k / 1000 : (k > LIFE - 1200 ? Math.max(0, (LIFE - k) / 1200) : 1));
+      drawDrops(true);
+      drawBolt(flashAt(k));
+      if (k < LIFE) fxFrame(step);
+      else { c.remove(); document.body.classList.remove("fx-low-rain"); card && card.classList.remove("fx-deflate"); }
+    };
+    fxFrame(step);
   });
 }
-// End-of-run FX. Bands LOCKED by Luke (Oct 30): low <= 2100 soft rain (Designer asset), high >= 3950 full-viewport confetti, mid none. Never both.
-const FX_LOW_MAX = 2100, FX_HIGH_MIN = 3950; // locked by Luke
-function softRain(hostCard) {
-  document.body.classList.add("fx-low-rain"); hostCard?.classList.add("fx-deflate");
-  const layer = h("div", { class: "rain-layer", "aria-hidden": "true" });
-  for (let i = 0; i < 40; i++) {
-    const d = h("div", { class: "rain-drop" });
-    d.style.left = (Math.random() * 100) + "%"; d.style.animationDelay = (Math.random() * 0.9) + "s"; d.style.animationDuration = (2.1 + Math.random() * 0.7) + "s";
-    layer.append(d);
+
+function confettiPalette(kind) {
+  if (kind === "gold") return ["#F2C230", "#FFE9A3", "#FFF6E8", "#FFFFFF", "#E8C547", "#E8582A"];
+  return ["#E8582A", "#F2C230", "#FFF6E8", "#1F2C7A", "#FFFFFF", "#CFE3FF"];
+}
+function spawnConfettiBurst(W, H, dpr, n, mode, cols, bolts) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const c = pickOne(cols), r = rand(6, 14) * dpr, shape = bolts && i % 7 === 0 ? "bolt" : (i % 3 === 0 ? "circle" : "rect");
+    let x, y, vx, vy;
+    if (mode === "left") { x = 0; y = H * rand(0.15, 0.7); vx = rand(4, 14) * dpr; vy = rand(-10, -3) * dpr; }
+    else if (mode === "right") { x = W; y = H * rand(0.15, 0.7); vx = -rand(4, 14) * dpr; vy = rand(-10, -3) * dpr; }
+    else if (mode === "top") { x = Math.random() * W; y = -rand(0, H * 0.2); vx = rand(-2, 2) * dpr; vy = rand(2, 6) * dpr; }
+    else { x = W * rand(0.3, 0.7); y = H * 0.15; vx = rand(-8, 8) * dpr; vy = rand(-12, -2) * dpr; } // center pop (sparkle / finale)
+    out.push({ x, y, vx, vy, r, a: Math.random() * 6, va: rand(-0.4, 0.4), c, shape });
   }
-  document.body.append(layer);
-  setTimeout(() => { layer.remove(); document.body.classList.remove("fx-low-rain"); hostCard?.classList.remove("fx-deflate"); }, 2800);
+  return out;
 }
-function runFxKind(tot, key) {
-  const cap = dayCap(key || (session && session.key));
-  const s = cap === 5000 ? tot : tot / cap * 5000;
-  if (s >= FX_HIGH_MIN) return "confetti";
-  if (s <= FX_LOW_MAX) return "rain";
-  return "none";
+function paintPiece(ctx, p, alpha) {
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = alpha; ctx.fillStyle = p.c;
+  if (p.shape === "circle") { ctx.beginPath(); ctx.arc(0, 0, p.r / 2, 0, Math.PI * 2); ctx.fill(); }
+  else if (p.shape === "bolt") {
+    ctx.beginPath();
+    ctx.moveTo(0, -p.r); ctx.lineTo(p.r * 0.25, -p.r * 0.15); ctx.lineTo(0, -p.r * 0.15);
+    ctx.lineTo(p.r * 0.45, p.r); ctx.lineTo(-p.r * 0.1, p.r * 0.1); ctx.lineTo(p.r * 0.1, p.r * 0.1);
+    ctx.closePath(); ctx.fill();
+  } else ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
+  ctx.restore();
 }
-function clearRunFx() {
-  document.querySelectorAll(".rain-layer, .confetti-canvas").forEach(n => n.remove());
-  document.body.classList.remove("fx-low-rain");
-  document.querySelectorAll(".fx-deflate").forEach(n => n.classList.remove("fx-deflate"));
+function confettiFx(kind, spec, host, card) {
+  if (spec.gold && card) card.classList.add("fx-gold-card");
+  if (kind === "finale") document.body.classList.add("fx-finale");
+  const cls = kind === "sparkle" ? "confetti-canvas fx-sparkle" : (kind === "finale" ? "confetti-canvas fx-finale-layer" : "confetti-canvas");
+  const c = appendFxCanvas(cls);
+  watchFxHost(host, c);
+  const reduce = prefersReduce();
+  fxFrame(() => {
+    const { dpr, W, H, ctx } = sizeFxCanvas(c);
+    if (!ctx) return;
+    const cols = confettiPalette(spec.palette);
+    const bursts = spec.bursts || 1;
+    let ps = [];
+    const seed = (mode, n) => { spawnConfettiBurst(W, H, dpr, n, mode, cols, spec.bolts).forEach(p => ps.push(p)); };
+    if (reduce) {
+      ps = spawnConfettiBurst(W, H, dpr, Math.min(spec.pieces, 40), "top", cols, spec.bolts);
+      ps.forEach(p => { p.x = Math.random() * W; p.y = Math.random() * H; p.vx = 0; p.vy = 0; });
+      if (spec.flash) {
+        const g = ctx.createRadialGradient(W / 2, H * 0.28, 8 * dpr, W / 2, H * 0.28, Math.max(W, H) * 0.7);
+        g.addColorStop(0, "rgba(242,194,48,0.45)"); g.addColorStop(1, "rgba(242,194,48,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
+      ps.forEach(p => paintPiece(ctx, p, 0.9));
+      c.style.transition = "opacity 1.2s linear";
+      fxTimeout(() => { c.style.opacity = 0; }, 40);
+      fxTimeout(() => { c.remove(); document.body.classList.remove("fx-finale"); card && card.classList.remove("fx-gold-card"); }, 1300);
+      return;
+    }
+    const t0 = performance.now(), LIFE = spec.ms;
+    const per = Math.max(1, Math.round(spec.pieces / bursts));
+    // Burst schedule: sparkle = one center pop; confetti = sides at 0s, top at 0.7s; finale = sides, top, center, sides again.
+    const sched = kind === "sparkle" ? [[0, "center", per]]
+      : kind === "confetti" ? [[0, "left", per / 2], [0, "right", per / 2], [700, "top", per]]
+      : [[0, "left", per / 2], [0, "right", per / 2], [500, "top", per], [1100, "center", per], [1800, "left", per / 4], [1800, "right", per / 4]];
+    const started = sched.map(() => false);
+    const step = t => {
+      if (!c.isConnected) return;
+      if (tabHidden()) { fxFrame(step); return; }
+      const k = t - t0;
+      sched.forEach((s, i) => { if (!started[i] && k >= s[0]) { seed(s[1], Math.round(s[2])); started[i] = true; } });
+      ctx.clearRect(0, 0, W, H);
+      if (spec.flash && k < 250) {
+        const a = k < 80 ? k / 80 : (250 - k) / 170;
+        const g = ctx.createRadialGradient(W / 2, H * 0.28, 10 * dpr, W / 2, H * 0.28, Math.max(W, H) * 0.75);
+        g.addColorStop(0, "rgba(242,194,48," + (0.55 * a) + ")"); g.addColorStop(1, "rgba(242,194,48,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
+      const fade = Math.max(0, Math.min(1, 1.15 - 1.15 * k / LIFE));
+      ps.forEach(p => { p.vy += 0.22 * dpr; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va; paintPiece(ctx, p, fade); });
+      if (k < LIFE) fxFrame(step);
+      else { c.remove(); document.body.classList.remove("fx-finale"); card && card.classList.remove("fx-gold-card"); }
+    };
+    fxFrame(step);
+  });
+}
+
+function startFx(kind, scaled, host, card) {
+  const node = card || host;
+  if (node && node.setAttribute) { node.setAttribute("data-fx", kind); node.setAttribute("data-fx-tier", scoreBandFromScaled(scaled)); }
+  if (kind === "none") return;
+  const spec = fxSpecFromScaled(kind, scaled);
+  if (kind === "rain") stormFx(spec, host, card);
+  else confettiFx(kind, spec, host, card);
+  if (kind === "rain" && spec.lightning && !prefersReduce() && typeof navigator !== "undefined" && navigator.vibrate) {
+    try { navigator.vibrate([30, 60, 30]); } catch (e) {}
+  }
 }
 function endFx(tot, host, card) {
-  const kind = runFxKind(tot);
-  const node = card || host;
-  if (node && node.setAttribute) node.setAttribute("data-fx", kind);
-  if (kind === "confetti") confetti(host); else if (kind === "rain") softRain(card);
+  const s = scaledDayScore(tot);
+  startFx(fxKindFromScaled(s), s, host, card);
 }
 function categoryFxKind(score, cap) {
-  const day = scaledThousand(score, cap) / 1000 * 5000;
-  if (day >= FX_HIGH_MIN) return "confetti";
-  if (day <= FX_LOW_MAX) return "rain";
-  return "none";
+  return fxKindFromScaled(scaledThousand(score, cap) / 1000 * 5000);
 }
 function categoryFx(score, cap, card) {
-  const kind = categoryFxKind(score, cap);
-  if (kind === "confetti") confetti(card || document.body);
-  else if (kind === "rain") softRain(card);
+  const s = scaledThousand(score, cap) / 1000 * 5000;
+  startFx(categoryFxKind(score, cap), s, card || document.body, card);
 }
+
 // Top 5 finishes: days the player placed 1–5 on the overall daily leaderboard.
 // Stored on this device like streak and games played, but one flag per New York day
 // (dg-top5) so the same day never counts twice. Only days on or after 2026-11-26 count.
@@ -3450,20 +3648,299 @@ function countStats() {
   store.set("dg-stats", st);
 }
 // Pop-up shown the moment the 5th category finishes. Styling: .result-modal* / .confetti-canvas in style.css.
-// Snarky one-liners by score band; picked by day so the line is stable on reload.
-const SNARK = {
-  perfect: ["Flawless. Are you cheating, or just insufferable?", tr("5,000. Go outside, you've earned it."), "Perfect score. We're calling your mom to brag."],
-  great: ["Big brain energy. Mildly annoying, honestly.", tr("Strong showing. Don't let it go to your head."), "Impressive. The other brains are taking notes."],
-  mid: ["Solidly… fine. Like a beige couch.", tr("Not bad, not great. Peak Tuesday energy."), "Your brain showed up. Mostly."],
-  rough: ["Rough one. Your brain called in sick?", tr("Well, at least you finished."), "Bold strategy: guess everything."],
-  zero: ["Zero. Impressive in its own way.", tr("A perfect zero. Was the phone upside down?"), "Nothing! Tomorrow can only go up."]
+// Roast bank by score band (aligned with FX). Random per player, no repeat in the last 7 picks.
+const ROAST_BANK = {
+  zero: [
+    "Zero. Impressive in its own way.",
+    "A perfect zero. Was the phone upside down?",
+    "Nothing! Tomorrow can only go up.",
+    "Zero points and a clean conscience.",
+    "Your brain called in sick and so did your thumbs.",
+    "That is the lowest possible score. Nowhere to go but up, which is the plan.",
+    "A flawless run of not scoring. We respect the commitment."
+  ],
+  meltdown: [
+    "A bold experiment in not knowing things.",
+    "Your brain left the chat. We left a light on.",
+    "That was less a score, more a weather report.",
+    "The good news: tomorrow's Clash is a fresh start.",
+    "You did say you were here for the vibes.",
+    "We checked. The questions were in English. And Spanish.",
+    "Even the loading screen scored higher.",
+    "Brain.exe has stopped responding.",
+    "Don't worry, the rain is only for you.",
+    "Plot twist: you are the underdog now.",
+    "Somewhere, a trivia host just felt a chill.",
+    "Your guesses were confident. Your answers were creative.",
+    "That run deserves a moment of silence. And a snack.",
+    "At least you showed up. That is 90% of a streak.",
+    "Tough crowd. Tougher questions. Fresh storm tomorrow.",
+    "Think of it as research for tomorrow.",
+    "Even Einstein had off days. Fine, maybe not this off.",
+    "Your brain said 'guess' and you listened. Respect.",
+    "The globe was right there. It was so right there.",
+    "A rough one. The sun comes out at midnight ET.",
+    "Your score is being held for ransom by geography.",
+    "Low score, high resilience. Come back and prove it.",
+    "That is the kind of run you screenshot and never mention again.",
+    "We'd roast you harder, but the rain is already doing it.",
+    "Clouds gather. Brain cells regroup.",
+    "Not your day. Statistically, it has to be somebody's.",
+    "The weather is bad. The comeback is scheduled."
+  ],
+  rough: [
+    "Not your best Clash, but nobody's checking. (The leaderboard is.)",
+    "Some answers were right. We saw them. Briefly.",
+    "A solid effort at being a little bit wrong.",
+    "You're not lost, you're taking the scenic route through the questions.",
+    "Close enough counts in horseshoes, not in trivia.",
+    "Your brain showed up in sweatpants.",
+    "Half asleep, fully committed.",
+    "That is a 'we'll get them tomorrow' kind of score.",
+    "The map pins were more of a suggestion, huh.",
+    "Respectable chaos.",
+    "You win some, you learn some.",
+    "Brain cells: present. Coordination: pending.",
+    "If effort were points, you'd be killing it.",
+    "A little drizzle never hurt anyone.",
+    "Your future self is already studying for this.",
+    "Not a disaster. Just a very damp day.",
+    "Today's lesson: confidence is not an answer.",
+    "You were in the game the whole time. Mostly.",
+    "There is potential in there. We can hear it knocking.",
+    "Your brain is warming up. It'll be ready by tomorrow.",
+    "A few bright spots in the fog. Check the breakdown.",
+    "Tough questions today. (Yes, we are telling everyone that.)",
+    "Time Warp took you to the wrong century. Happens.",
+    "Not bad for someone who may have been multitasking.",
+    "You've got the 'show up' part down. Now the 'be right' part.",
+    "The sports round didn't know what hit it. Neither did you.",
+    "Rain delay. Play resumes at midnight Eastern."
+  ],
+  mid: [
+    "Perfectly respectable. The beige couch of scores.",
+    "Middle of the pack, and proud of it.",
+    "Not bad, not great, very you.",
+    "You'd win at a pub quiz. A quiet one.",
+    "Your brain showed up and did a decent job.",
+    "The B+ of brain days.",
+    "Just enough to feel smart, not enough to be insufferable.",
+    "Strong in places. Mysterious in others.",
+    "A balanced diet of right and wrong answers.",
+    "The reliable middle child of the leaderboard.",
+    "Good run. The great run is hiding in the next category.",
+    "You know things. Not all the things. Some things.",
+    "That is a score you can mention at dinner.",
+    "Warm-up complete. Main event tomorrow.",
+    "Respectable. Unmemorable. Come back and change that.",
+    "Honest work.",
+    "You carried the first half. The second half carried you.",
+    "A few more right answers and we'd have to be nice to you.",
+    "Neither confetti nor rain. Just a calm, well-lit room.",
+    "Too good for rain, not good enough for confetti. Forecast: partly sunny.",
+    "Your trivia style: steady, with occasional chaos.",
+    "Solid. The leaderboard noticed.",
+    "You're one lucky guess from a great day.",
+    "Slightly above fine. Absolutely.",
+    "That is a score with a lot of upside.",
+    "Mid today, main character tomorrow.",
+    "Not flashy. Not broken. Ship it."
+  ],
+  solid: [
+    "Strong showing. Don't let it go to your head.",
+    "Big brain energy, almost. Close enough to feel it.",
+    "You're good. Annoyingly close to great.",
+    "That is the sound of a brain doing its job.",
+    "Smart. Smug-adjacent. We allow it.",
+    "You've earned a mildly smug smile.",
+    "Nice. The leaderboard felt that.",
+    "Three-quarters genius, one-quarter lucky. Perfect ratio.",
+    "Your friends are going to hear about this.",
+    "Quietly impressive.",
+    "A few more points and you'd be insufferable. Keep going.",
+    "Sharp. Like a very well-organized pencil.",
+    "You make this look suspiciously easy.",
+    "Great run. The confetti is still warming up.",
+    "A flex-worthy score. Light flex.",
+    "You know your stuff, and it knows you back.",
+    "Top-shelf trivia. Mid-shelf modesty.",
+    "Strong in nearly every round. Rude, honestly.",
+    "You'd make a great teammate on trivia night.",
+    "Brain cells: busy. Results: tasty.",
+    "That is the kind of run people screenshot.",
+    "Don't look now, but you're good at this.",
+    "A strong day. Tomorrow's Clash is nervous.",
+    "Almost confetti. Almost. Next time.",
+    "If trivia were a sport, you'd have a small endorsement deal.",
+    "Walking encyclopedia, minus the dust.",
+    "Solid work. A few points from the party."
+  ],
+  great: [
+    "Big brain energy. Mildly annoying, honestly.",
+    "Impressive. The other brains are taking notes.",
+    "Did you study? You can tell us. We won't tell.",
+    "Certified smarty-pants.",
+    "That score has its own gravitational pull.",
+    "The leaderboard just sat up straight.",
+    "Your brain is showing off and we're here for it.",
+    "Elite. Sharp. A little smug. Perfect.",
+    "Somewhere, a trivia host is nervous.",
+    "Confetti's on us. You earned every piece.",
+    "That wasn't a Clash, that was a victory lap.",
+    "Your brain deserves a trophy and a sandwich.",
+    "Pub quiz teams would fight to have you.",
+    "Did you just win trivia? Yes. Yes you did.",
+    "Absolute weapon.",
+    "A scoreboard-shaking performance.",
+    "Genius-level. We checked twice.",
+    "Cue the confetti cannons.",
+    "Clean, confident, and slightly unfair.",
+    "This is the version of you that goes in the group chat.",
+    "Your brain just flexed. We all saw it.",
+    "A day to remember. Or at least screenshot.",
+    "Rare air up here. Enjoy the view.",
+    "Brilliant. Now do it again tomorrow.",
+    "You're making the rest of us look bad. We love it.",
+    "Four-figure brain, five-star run.",
+    "The globe, the timeline, the playbook. You handled them all."
+  ],
+  legend: [
+    "Legend status unlocked.",
+    "Is there anything you don't know?",
+    "The questions never stood a chance.",
+    "Hall of Fame material.",
+    "That is not a score, that is a flex with a number.",
+    "Absolutely unreal. Screenshot this.",
+    "Genius isn't a strong enough word. Neither is 'sorcerer'.",
+    "The leaderboard is bowing.",
+    "You didn't play the Clash. You solved it.",
+    "We're going to need to see your notes.",
+    "A masterclass in being right.",
+    "Bow before the brain.",
+    "Even the confetti is impressed.",
+    "Retire undefeated. Or come back tomorrow, we won't stop you.",
+    "Your streak just got a hype man.",
+    "The globe, the timeline, the sports. All yours.",
+    "Plot twist: you are the main character.",
+    "Tell no one. Actually, tell everyone.",
+    "Trivia royalty. Long may you reign.",
+    "That is what 'locked in' looks like.",
+    "Your brain should be on a poster.",
+    "So good it's a little suspicious. We love it.",
+    "A few points from perfect and somehow still terrifying.",
+    "Brain: 1. Daily Dose: 0.",
+    "You made a hard day look like practice."
+  ],
+  perfect: [
+    "Flawless. Are you cheating, or just insufferable?",
+    "Perfect score. We're calling your mom to brag.",
+    "5,000. Go outside, you've earned it.",
+    "Zero mistakes. Zero notes. Zero chill.",
+    "A perfect Clash. Frame it.",
+    "Perfection. Screenshot it before it fades.",
+    "You just beat the game. See you tomorrow, champion.",
+    "Every point, every round. Absolutely unhinged."
+  ],
 };
-function snarkLine(tot) {
-  const cap = dayCap(session && session.key);
-  const s = cap === 5000 ? tot : tot / cap * 5000;
-  const band = s >= 5000 ? "perfect" : s >= 3750 ? "great" : s >= 2000 ? "mid" : s > 0 ? "rough" : "zero";
-  const l = SNARK[band]; return tr(l[((session ? session.day : 0) % l.length + l.length) % l.length]);
+const ROAST_TEMPLATES = [
+  "Your {best} was elite. Your {worst}? A creative interpretation.",
+  "{best} carried you. {worst} dragged you. Balanced, really.",
+  "You crushed {best}. {worst} is still crying in the corner.",
+  "{worst} humbled you today. {best} says you'll be fine.",
+  "If this were only {best}, you'd be on the podium.",
+  "{score} points and a {streak}-day streak. That is a habit now.",
+  "Day {streak}: {best} remembers you. {worst} does not.",
+  "Top {pct}% today. The rest say hi."
+];
+function roastContext(tot) {
+  const scores = (session && session.scores) || [];
+  let bestI = 0, worstI = 0;
+  scores.forEach((x, i) => { if (x > (scores[bestI] || 0)) bestI = i; if (x < (scores[worstI] || Infinity)) worstI = i; });
+  const cats = (session && typeof catsFor === "function") ? catsFor(session.key) : CATS;
+  const st = store.get("dg-stats", { streak: 0 }) || { streak: 0 };
+  return {
+    best: cats[bestI] && cats[bestI].name, worst: cats[worstI] && cats[worstI].name,
+    unique: scores.length >= 2 && bestI !== worstI,
+    score: fmt(tot), streak: st.streak || 0,
+    pct: (session && !session.practice && topPctNow != null) ? topPctNow : null
+  };
 }
+function fillTemplate(s, ctx) {
+  return s.replace(/\{best\}/g, ctx.best || "").replace(/\{worst\}/g, ctx.worst || "").replace(/\{score\}/g, ctx.score || "").replace(/\{streak\}/g, String(ctx.streak)).replace(/\{pct\}/g, String(ctx.pct));
+}
+function templateReady(s, ctx) {
+  if (s.indexOf("{pct}") >= 0 && ctx.pct == null) return false;
+  if (s.indexOf("{streak}") >= 0 && (!(ctx.streak >= 2) || (session && session.practice))) return false;
+  if ((s.indexOf("{best}") >= 0 || s.indexOf("{worst}") >= 0) && !ctx.unique) return false;
+  return true;
+}
+function snarkLine(tot) {
+  const band = scoreBand(tot);
+  const lines = (ROAST_BANK[band] || ROAST_BANK.mid);
+  const ctx = roastContext(tot);
+  const pool = lines.map((text, i) => ({ id: band + ":" + i, en: text }));
+  if (band !== "zero" && band !== "perfect") {
+    ROAST_TEMPLATES.forEach((text, i) => { if (templateReady(text, ctx)) pool.push({ id: "tpl:" + i, en: text, tpl: true }); });
+  }
+  let recent = [];
+  try { recent = store.get("dg-roast-picks", []) || []; } catch (e) { recent = []; }
+  if (!Array.isArray(recent)) recent = [];
+  const fresh = pool.filter(p => recent.indexOf(p.id) < 0);
+  const use = fresh.length ? fresh : pool;
+  let pick = null;
+  try { if (use.length) pick = use[Math.floor(Math.random() * use.length)]; } catch (e) { pick = null; }
+  if (!pick) pick = { id: band + ":day", en: lines[(((session && session.day) || 0) % lines.length + lines.length) % lines.length] };
+  try { store.set("dg-roast-picks", recent.concat(pick.id).slice(-7)); } catch (e) {}
+  return pick.tpl ? fillTemplate(tr(pick.en), ctx) : tr(pick.en);
+}
+function yesterdayDelta(tot) {
+  if (!session || session.practice || !session.key) return null;
+  try {
+    const y = keyOf(dayOfKey(session.key) - 1);
+    const prev = store.get("dg-" + y);
+    if (!prev || !Array.isArray(prev.scores) || !prev.scores.length) return null;
+    const d = Math.round(tot - prev.scores.reduce((a, b) => a + b, 0));
+    if (d === 0) return tr("Same as yesterday");
+    if (d > 0) return tr("+{0} vs yesterday", fmt(d));
+    return tr("{0} vs yesterday", fmt(d));
+  } catch (e) { return null; }
+}
+function weatherWord(kind) {
+  if (kind === "rain") return tr("Stormy day");
+  return null;
+}
+function playResultsMoment(scoreEl, quipEl, tot, host, card) {
+  const kind = runFxKind(tot);
+  const band = scoreBand(tot);
+  if (card && card.setAttribute) { card.setAttribute("data-fx", kind); card.setAttribute("data-fx-tier", band); }
+  if (host && host !== card && host.setAttribute) host.setAttribute("data-fx", kind);
+  if (kind === "finale" && scoreEl && scoreEl.classList) scoreEl.classList.add("fx-gold-score");
+  const reveal = () => {
+    if (quipEl) {
+      quipEl.style.opacity = "";
+      quipEl.style.visibility = "";
+      if (quipEl.removeAttribute) quipEl.removeAttribute("aria-hidden");
+      quipEl.classList.add("quip-in");
+    }
+    if (prefersReduce() && card) {
+      const w = weatherWord(kind);
+      if (w && !card.querySelector(".fx-weather")) {
+        const p = h("p", { class: "fx-weather" }, w);
+        card.append(p);
+      }
+    }
+    if (band === "mid" && quipEl && quipEl.parentNode) {
+      const d = yesterdayDelta(tot);
+      if (d) quipEl.parentNode.insertBefore(h("p", { class: "quip-delta" }, d), quipEl.nextSibling);
+    }
+  };
+  const goFx = () => endFx(tot, host, card);
+  if (window.BC_NO_BOOT) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
+  if (prefersReduce()) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
+  if (quipEl) { quipEl.style.opacity = "0"; if (quipEl.setAttribute) quipEl.setAttribute("aria-hidden", "true"); }
+  countUp(scoreEl, tot, COUNT_MS, () => { fxTimeout(reveal, BEAT_MS); fxTimeout(goFx, BEAT_MS + LINE_MS); });
+}
+
 // Category-level quips (per 1,000-point category): roast low, praise high. Stable per day + category.
 const CAT_QUIP = {
   top: ["Showing off now, are we?", tr("Clean sweep. Rude, honestly."), "That category never stood a chance."],
@@ -3498,9 +3975,7 @@ function resultsPopup() {
   document.body.append(m);
   loadTopPercent();
   clearRunFx();
-  countUp(num, tot, 0);
-  m.setAttribute("data-fx", runFxKind(tot));
-  endFx(tot, m, m.querySelector(".result-modal__card"));
+  playResultsMoment(num, m.querySelector(".result-modal__quip"), tot, m, m.querySelector(".result-modal__card"));
 }
 function results() {
   const tot = session.scores.reduce((a, b) => a + b, 0);
@@ -3530,9 +4005,8 @@ function results() {
   if (foot) app.append(foot);
   watchTop5();
   syncTop5();
-  countUp($("#finalnum"), tot, 0);
   clearRunFx();
-  if ($("#finalnum")) endFx(tot, null, $(".final"));
+  playResultsMoment($("#finalnum"), app.querySelector(".final .quip"), tot, null, $(".final"));
 }
 
 document.addEventListener("click", e => { if (e.target.closest(".brand")) { if (!session || session.inProgress == null || confirm(tr("Leave this game? Progress in the current category is lost."))) home(); } });
@@ -3667,6 +4141,10 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   thinkFast(day) { if (Array.isArray(day)) { session = newSession(true); session.set = { ...session.set, thinkFast: day }; session.scores = [0, 0, 0, 0]; return runNext(); } DGTest.at(day, 4); },
   cap(key, index) { return catCapFor(key, index); },
   runFx(total, key) { return runFxKind(total, key); },
+  scoreBand(total, key) { return scoreBand(total, key); },
+  roastLine(total) { return snarkLine(total); },
+  roastBank: ROAST_BANK,
+
   categoryCard(score, detail) {
     session = { key: "2026-11-26", practice: true, counted: true, scores: [700, 1000], details: ["304/396", "1000"], day: dayOfKey("2026-11-26") };
     session.set = getDailySet(session.key);
@@ -3684,7 +4162,7 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
       cap: cap,
       quip: s >= 900 ? "top" : s >= 650 ? "good" : s >= 350 ? "mid" : s > 0 ? "low" : "zero",
       block: s >= 900 ? "🟩" : s >= 600 ? "🟨" : s >= 300 ? "🟧" : "🟥",
-      fx: day >= 3950 ? "confetti" : day <= 2100 ? "rain" : "none"
+      fx: fxKindFromScaled(day)
     };
   },
   sports(i) { session = newSession(true); session.set = { ...session.set, sports: C.sports[i] }; session.scores = [0, 0]; runNext(); },
