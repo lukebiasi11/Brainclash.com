@@ -3329,7 +3329,7 @@ function fxSpecFromScaled(kind, s) {
       ? { drops: mobile ? 140 : 220, len: [28, 60], w: [2, 3], fall: [700, 1300], ms: 5500, cloud: true, tint: 0.35, lightning: 2, deflate: true }
       : { drops: mobile ? 70 : 110, len: [22, 44], w: [2, 2.5], fall: [900, 1600], ms: 4000, cloud: true, tint: 0.20, lightning: 0, deflate: true };
   }
-  if (kind === "breeze") return { clouds: mobile ? 4 : 5, petals: mobile ? 14 : 20, streaks: mobile ? 6 : 8, ms: 5500 };
+  if (kind === "breeze") return { weeds: 3, streaks: mobile ? 6 : 8, ms: 5500 };
   if (kind === "sparkle") return { pieces: mobile ? 60 : 90, ms: 1600, bursts: 1, palette: "gold" };
   if (kind === "confetti") return { pieces: mobile ? 260 : 380, ms: 4200, bursts: 2, palette: "brand" };
   if (kind === "finale") return { pieces: mobile ? 500 : 700, ms: 6500, bursts: 4, palette: "gold", bolts: true, flash: true, gold: true };
@@ -3537,6 +3537,64 @@ function confettiFx(kind, spec, host, card) {
 }
 
 
+function makeTumbleweedSprite(r, seed) {
+  const pad = Math.ceil(r * 0.22) + 4;
+  const s = Math.ceil(r * 2 + pad * 2);
+  const oc = document.createElement("canvas");
+  oc.width = s; oc.height = s;
+  const g = oc.getContext("2d");
+  if (!g) return oc;
+  const cx = s / 2, cy = s / 2;
+  let st = (seed % 2147483646) + 1;
+  const rnd = () => { st = st * 16807 % 2147483647; return (st - 1) / 2147483646; };
+  const palette = [[92, 54, 28], [120, 74, 36], [160, 112, 58], [196, 154, 96], [74, 44, 22], [176, 130, 70], [138, 90, 42]];
+  const col = (a) => {
+    const c = palette[(rnd() * palette.length) | 0];
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+  };
+  for (let i = 0; i < 6; i++) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(rnd() * Math.PI);
+    g.strokeStyle = col(0.5);
+    g.lineWidth = Math.max(1.2, r * 0.035);
+    g.beginPath();
+    g.ellipse(0, 0, r * (0.55 + rnd() * 0.35), r * (0.45 + rnd() * 0.35), rnd(), 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+  }
+  const twigs = r < 40 * (r / r) ? 28 : 36;
+  for (let i = 0; i < 36; i++) {
+    const ang = (i / 36) * Math.PI * 2 + (rnd() - 0.5) * 0.35;
+    const inner = r * (0.04 + rnd() * 0.2);
+    const outer = r * (0.72 + rnd() * 0.34);
+    const mid = (inner + outer) * 0.5;
+    const side = (rnd() - 0.5) * r * 0.55;
+    g.strokeStyle = col(0.72 + rnd() * 0.28);
+    g.lineWidth = Math.max(1.15, r * (0.025 + rnd() * 0.04));
+    g.lineCap = "round";
+    const x0 = cx + Math.cos(ang) * inner, y0 = cy + Math.sin(ang) * inner;
+    const nx = Math.cos(ang + Math.PI / 2), ny = Math.sin(ang + Math.PI / 2);
+    const xm = cx + Math.cos(ang) * mid + nx * side;
+    const ym = cy + Math.sin(ang) * mid + ny * side;
+    const a2 = ang + (rnd() - 0.5) * 0.5;
+    const x1 = cx + Math.cos(a2) * outer, y1 = cy + Math.sin(a2) * outer;
+    g.beginPath();
+    g.moveTo(x0, y0);
+    g.quadraticCurveTo(xm, ym, x1, y1);
+    g.stroke();
+    if (rnd() > 0.42) {
+      const ang3 = a2 + (rnd() - 0.5) * 0.95;
+      const len = outer * (0.14 + rnd() * 0.24);
+      g.beginPath();
+      g.moveTo(x1, y1);
+      g.lineTo(x1 + Math.cos(ang3) * len, y1 + Math.sin(ang3) * len);
+      g.stroke();
+    }
+  }
+  return oc;
+}
+
 function breezeFx(spec, host, card) {
   document.body.classList.add("fx-breeze");
   const c = appendFxCanvas("breeze-layer");
@@ -3546,51 +3604,64 @@ function breezeFx(spec, host, card) {
     const { dpr, W, H, ctx } = sizeFxCanvas(c);
     if (!ctx) return;
     const LIFE = spec.ms || 5500;
-    const clouds = Array.from({ length: spec.clouds }, (_, i) => ({
-      x: W * (0.02 + i * 0.22), y: H * (i % 2 ? rand(0.02, 0.13) : rand(0.84, 0.95)),
-      r: W * rand(0.18, 0.28),
-      vx: rand(0.10, 0.24) * dpr * (i % 2 ? 1 : -1), a: rand(0.40, 0.58)
+    const nWeeds = spec.weeds || 3;
+    // CSS-pixel radii so the big weed stays 100+ px at both 375 and 390 wide.
+    const plans = [
+      { rCss: 70, yFrac: 0.74, dir: 1, travel: 5200, delay: 0, bounce: 16, seed: 17 },
+      { rCss: 48, yFrac: 0.18, dir: 1, travel: 4300, delay: 180, bounce: 11, seed: 29 },
+      { rCss: 36, yFrac: 0.50, dir: -1, travel: 4700, delay: 320, bounce: 9, seed: 41 }
+    ].slice(0, nWeeds);
+    const weeds = plans.map(pl => {
+      const r = pl.rCss * dpr;
+      const startX = pl.dir > 0 ? -r - 8 * dpr : W + r + 8 * dpr;
+      const dist = W + 2 * r + 16 * dpr;
+      return {
+        sprite: makeTumbleweedSprite(r, pl.seed),
+        r: r,
+        startX: startX,
+        vx: pl.dir * dist / pl.travel,
+        baseY: H * pl.yFrac,
+        bounce: pl.bounce * dpr,
+        delay: pl.delay,
+        rot0: rand(0, Math.PI * 2)
+      };
+    });
+    const streaks = Array.from({ length: spec.streaks || 6 }, () => ({
+      x: Math.random() * W, y: H * rand(0.12, 0.82), len: rand(28, 70) * dpr,
+      vx: rand(0.22, 0.5) * dpr, a: rand(0.10, 0.20)
     }));
-    const petals = Array.from({ length: spec.petals }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: rand(5, 10) * dpr,
-      vx: rand(0.18, 0.45) * dpr, vy: rand(-0.06, 0.16) * dpr,
-      wob: rand(0, 6.28), ws: rand(0.008, 0.018), rot: rand(0, 6), vr: rand(-0.02, 0.02),
-      c: ["#FFF6E8", "#F2C230", "#E8C547", "#F4D7A8", "#FFE9A3"][Math.random() * 5 | 0], a: rand(0.45, 0.8)
-    }));
-    const streaks = Array.from({ length: spec.streaks }, () => ({
-      x: Math.random() * W, y: H * rand(0.15, 0.75), len: rand(28, 64) * dpr,
-      vx: rand(0.25, 0.55) * dpr, a: rand(0.08, 0.18)
-    }));
-    const puff = (x, y, r, a) => {
-      const g = ctx.createRadialGradient(x, y, r * 0.18, x, y, r);
-      g.addColorStop(0, "rgba(255,246,232," + a + ")");
-      g.addColorStop(0.4, "rgba(245,232,205," + (a * 0.75) + ")");
-      g.addColorStop(1, "rgba(255,246,232,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    };
-    const drawCloud = (cl, alpha) => {
-      const a = cl.a * alpha;
-      puff(cl.x, cl.y, cl.r, a);
-      puff(cl.x + cl.r * 0.45, cl.y + cl.r * 0.08, cl.r * 0.72, a * 0.85);
-      puff(cl.x - cl.r * 0.4, cl.y + cl.r * 0.1, cl.r * 0.65, a * 0.8);
-    };
-    const drawPetal = (p, alpha) => {
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.a * alpha; ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    };
     const drawStreak = (s, alpha) => {
-      ctx.strokeStyle = "rgba(255,246,232," + (s.a * alpha) + ")"; ctx.lineWidth = 1.2 * (dpr); ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(255,246,232," + (s.a * alpha) + ")";
+      ctx.lineWidth = 1.2 * dpr; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + s.len, s.y); ctx.stroke();
     };
+    const drawWeed = (tw, x, y, rot, alpha) => {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "rgba(18, 11, 46, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(x, y + tw.r * 0.92, tw.r * 0.72, tw.r * 0.16, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      const spr = tw.sprite, sw = spr.width, sh = spr.height;
+      ctx.drawImage(spr, -sw / 2, -sh / 2);
+      ctx.restore();
+    };
     const fade = (k) => {
-      if (k < 900) return k / 900;
-      if (k > LIFE - 1200) return Math.max(0, (LIFE - k) / 1200);
+      if (k < 700) return k / 700;
+      if (k > LIFE - 1100) return Math.max(0, (LIFE - k) / 1100);
       return 1;
     };
     if (reduce) {
       ctx.clearRect(0, 0, W, H);
-      clouds.forEach(cl => drawCloud(cl, 1));
+      ctx.fillStyle = "rgba(255,246,232,0.08)";
+      ctx.fillRect(0, 0, W, H);
+      streaks.forEach(s => drawStreak(s, 1));
+      // Two static weeds, no rolling or drifting.
+      const shown = [weeds[0], weeds[1] || weeds[0]];
+      const spots = [{ x: W * 0.28, y: H * 0.22 }, { x: W * 0.72, y: H * 0.78 }];
+      shown.forEach((tw, i) => drawWeed(tw, spots[i].x, spots[i].y, tw.rot0, 1));
       c.style.transition = "opacity 1.2s linear";
       fxTimeout(() => { c.style.opacity = 0; }, 400);
       fxTimeout(() => { c.remove(); document.body.classList.remove("fx-breeze"); }, 1700);
@@ -3602,18 +3673,17 @@ function breezeFx(spec, host, card) {
       if (tabHidden()) { fxFrame(step); return; }
       const k = t - t0, a = fade(k);
       ctx.clearRect(0, 0, W, H);
-      clouds.forEach(cl => {
-        cl.x += cl.vx; if (cl.x < -cl.r) cl.x = W + cl.r; if (cl.x > W + cl.r) cl.x = -cl.r;
-        drawCloud(cl, a);
-      });
       streaks.forEach(s => {
         s.x += s.vx; if (s.x > W + s.len) s.x = -s.len;
         drawStreak(s, a);
       });
-      petals.forEach(p => {
-        p.wob += p.ws; p.x += p.vx; p.y += p.vy + Math.sin(p.wob) * 0.35 * dpr; p.rot += p.vr;
-        if (p.x > W + 20) p.x = -20; if (p.y > H + 20) p.y = -20; if (p.y < -20) p.y = H + 20;
-        drawPetal(p, a);
+      weeds.forEach(tw => {
+        const elapsed = k - tw.delay;
+        if (elapsed < 0) return;
+        const x = tw.startX + tw.vx * elapsed;
+        const rot = tw.rot0 + (x - tw.startX) / tw.r;
+        const y = tw.baseY - Math.abs(Math.sin(rot)) * tw.bounce;
+        drawWeed(tw, x, y, rot, a);
       });
       if (k < LIFE) fxFrame(step);
       else { c.remove(); document.body.classList.remove("fx-breeze"); }
@@ -3997,7 +4067,7 @@ function yesterdayDelta(tot) {
 }
 function weatherWord(kind) {
   if (kind === "rain") return tr("Stormy day");
-  if (kind === "breeze") return tr("A gentle breeze");
+  if (kind === "breeze") return tr("Breeze and tumbleweeds");
   return null;
 }
 function playResultsMoment(scoreEl, quipEl, tot, host, card) {
