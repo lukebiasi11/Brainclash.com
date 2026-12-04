@@ -748,6 +748,18 @@ window.CONTENT_ES = {
           "name": "Auburn, Alabama"
         }
       ]
+    },
+
+    // 2026-12-05 approved.
+    {
+      "pins": [
+        {
+          "name": "Florencia, Italia"
+        },
+        {
+          "name": "Parque Nacional Arches, Utah, EE. UU."
+        }
+      ]
     }
 
   ], "history": [
@@ -2426,6 +2438,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Alexey Pajitnov terminó la primera versión jugable de Tetris el 6 de junio de 1984 en Moscú (WIRED; Reuters; Tetris.com). Sonic the Hedgehog salió para la consola de 16 bits de Sega en 1991 (el lanzamiento en Norteamérica y Europa fue el 23 de junio de 1991; en Japón, el 26 de julio de 1991; historia oficial de Sega; Famitsu). Halo: Combat Evolved salió para Xbox en EE. UU. el 15 de noviembre de 2001 (Microsoft). La Nintendo Wii se lanzó en EE. UU. el 19 de noviembre de 2006 (Nintendo; BBC). Minecraft Java Edition 1.0.0 se lanzó oficialmente el 18 de noviembre de 2011, en la MineCon (Minecraft Wiki)."
+    },
+
+    // 2026-12-05 approved.
+    {
+      "theme": "De un éxito del mundo material a un hit silbado",
+      "events": [
+        [
+          null,
+          "Madonna lanza \"Like a Virgin\"",
+          null
+        ],
+        [
+          null,
+          "Nirvana lanza Nevermind",
+          null
+        ],
+        [
+          null,
+          "Britney Spears lanza el sencillo \"...Baby One More Time\"",
+          null
+        ],
+        [
+          null,
+          "Se estrena American Idol en Fox",
+          null
+        ],
+        [
+          null,
+          "Pharrell Williams lanza \"Happy\"",
+          null
+        ]
+      ],
+      "explain": "Madonna lanzó el sencillo \"Like a Virgin\" el 31 de octubre de 1984; el álbum del mismo nombre salió el 12 de noviembre de 1984. Nevermind de Nirvana se lanzó el 24 de septiembre de 1991 (Sub Pop; Grammy.com; Billboard). Britney Spears lanzó \"...Baby One More Time\" como sencillo el 29 de septiembre de 1998 (Grammy.com; Legacy Recordings). American Idol se estrenó en Fox el 11 de junio de 2002 (Grammy.com; Variety). \"Happy\" de Pharrell Williams, de la banda sonora de Despicable Me 2, se lanzó como sencillo en 2013 (a menudo se cita el 21 de noviembre de 2013)."
     }
 
   ], "sports": [
@@ -3978,6 +4023,77 @@ window.CONTENT_ES = {
         ],
         "explain": "Sidney Crosby, capitán de los Pittsburgh Penguins, fue la primera selección del draft de la NHL de 2005 y ganó la Copa Stanley en 2009, 2016 y 2017 (NHL.com)."
       }
+    ],
+
+    // 2026-12-05 approved.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué gimnasta ha ganado más medallas en total entre Juegos Olímpicos y Campeonatos Mundiales?",
+        "options": [
+          "Gabby Douglas",
+          "Simone Biles",
+          "Nadia Comăneci",
+          "Mary Lou Retton"
+        ],
+        "a": 1,
+        "explain": "Simone Biles tiene 41 medallas: 11 olímpicas y 30 de Campeonatos Mundiales, las más de la historia de la gimnasia."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué rapero de Detroit ganó un Óscar por la canción \"Lose Yourself\" de la película 8 Mile?",
+        "answers": [
+          "eminem",
+          "marshall mathers"
+        ],
+        "aliases": [
+          "slim shady",
+          "marshall bruce mathers",
+          "marshall bruce mathers iii",
+          "m&m"
+        ],
+        "exactOnly": [
+          "eminem"
+        ],
+        "wrong": [
+          "8 mile",
+          "lose yourself",
+          "dr dre",
+          "50 cent",
+          "marshall",
+          "mathers"
+        ],
+        "explain": "Eminem, nacido Marshall Mathers, ganó el Óscar a mejor canción original por \"Lose Yourself\", de 8 Mile, en la 75.ª ceremonia de los Óscar, en 2003 (Academia)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a este actor.",
+        "clues": [
+          "Protagonizó el papel principal en Mrs. Doubtfire.",
+          "Dio voz al Genio en la versión original en inglés de Aladdín (1992).",
+          "Su nombre de pila es Robin."
+        ],
+        "answer": "Robin Williams",
+        "accept": [
+          "Robin Williams",
+          "Williams",
+          "Robin William",
+          "Robin Wiliams",
+          "Robyn Williams",
+          "Robin Willams"
+        ],
+        "wrong": [
+          "robin",
+          "doubtfire",
+          "mrs doubtfire",
+          "genio",
+          "aladdin",
+          "aladdín",
+          "tom hanks",
+          "jim carrey"
+        ],
+        "explain": "Robin Williams protagonizó Mrs. Doubtfire (1993) y dio voz al Genio en la versión original en inglés de Aladdín (1992) (Academia; Disney)."
+      }
     ]
 
   ], "thinkFast": [
@@ -5143,6 +5259,39 @@ window.CONTENT_ES = {
       {
         "name": "Empresas",
         "words": ["APPLE", "AMAZON", "TARGET"],
+        "pts": 400
+      }
+    ]
+  },
+
+  // 2026-12-05 Clusters. Presidents group first word is LINCOLN (one-line swap to CARTER if Luke chooses).
+  {
+    "groups": [
+      {
+        "name": "Presidentes de EE. UU.",
+        "words": [
+          "LINCOLN",
+          "GRANT",
+          "FORD"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Monedas de EE. UU.",
+        "words": [
+          "DÓLAR",
+          "CENTAVO",
+          "CUARTO"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Vehículos Ford",
+        "words": [
+          "MUSTANG",
+          "BRONCO",
+          "EXPLORER"
+        ],
         "pts": 400
       }
     ]
