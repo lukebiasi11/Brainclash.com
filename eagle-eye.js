@@ -359,6 +359,7 @@
     return env.tr("Tap all three dots");
   }
   async function howto(env, kind) {
+    if (env && env.skipHowto) return; // first-time intro card (or an already-seen one) covers the rules
     setPhase(kind === "cups" ? "howto-cups" : "howto-dot");
     const lines = kind === "cups" ? CUPS_HOW : DOT_HOW;
     const slot = kind === "cups" ? 1 : 2;
