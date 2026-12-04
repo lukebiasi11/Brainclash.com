@@ -506,6 +506,7 @@
   }
 
   async function howto(env) {
+    if (env && env.skipHowto) return null; // first-time intro card (or an already-seen one) covers the rules
     const body = env.screen(env.tr("City Street"), env.tr("Up to {0} points", "1,000"));
     const p = node("p", "prompt");
     p.textContent = HOW.map(line => env.tr(line)).join(" ");
