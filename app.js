@@ -3171,16 +3171,109 @@ function bcGraphs() {
 }
 
 // ---------- results ----------
-const blocks = (score, cap) => { const s = scaledThousand(score, cap == null ? 1000 : cap); return s >= 900 ? "🟩" : s >= 600 ? "🟨" : s >= 300 ? "🟧" : "🟥"; };
+// Five tile levels on a 1,000-point scale: green 800+, yellow 550+, orange 300+, red above 0, black for 0.
+const tileFor = s => s >= 800 ? "🟩" : s >= 550 ? "🟨" : s >= 300 ? "🟧" : s > 0 ? "🟥" : "⬛";
+const blocks = (score, cap) => tileFor(scaledThousand(score, cap == null ? 1000 : cap));
 const SITE_URL = "https://dailydosetrivia.com/";
-const shareText = (rankLine) => `Daily Dose ${session.practice ? "(practice)" : "#" + gameNumber(dayOfKey(session.key)) + " · " + session.key}\n${session.scores.map((s, i) => CATS[i].icon + " " + blocks(s, catCapFor(session.key, i)) + " " + s).join("\n")}\n🏁 ${session.scores.reduce((a, b) => a + b, 0).toLocaleString()} / ${dayCap(session.key) === 5000 ? "5,000" : fmt(dayCap(session.key))}${rankLine ? "\n" + rankLine : ""}\n${SITE_URL}`;
-async function doShare(btn) {
-  let rankLine = "";
-  try { if (window.DailyBoard && DailyBoard.rankPhrase) rankLine = await DailyBoard.rankPhrase() || ""; } catch (e) { rankLine = ""; }
+const SHARE_URL = SITE_URL + "?utm_source=share&utm_medium=share";
+// Per-question maximums for the categories that save a per-question list in session.details ("250/350/400").
+// Null means this category has no per-question list, so its row is a single tile.
+function questionMaxes(key, i, set) {
+  try {
+    if (i === 0) { const p = worldPlan(set && set.worldRush); return p.count ? Array.from({ length: p.count }, () => p.each).concat(p.third ? [100] : []) : null; }
+    if (i === 1) { const r = historyPlan(set && set.history); return r.length > 1 ? r.map(x => x.max) : null; }
+    if (i === 2) return [250, 350, 400];
+  } catch (e) {}
+  return null;
+}
+// One row of tiles for category i: one tile per question when the per-question points were saved and add up
+// to the category score, otherwise one tile for the whole category.
+function tileRow(i) {
+  const score = session.scores[i], cap = catCapFor(session.key, i);
+  const maxes = questionMaxes(session.key, i, session.set), det = (session.details || [])[i];
+  if (maxes && typeof det === "string" && /^\d+(\/\d+)+$/.test(det)) {
+    const pts = det.split("/").map(Number);
+    if (pts.length === maxes.length && Math.abs(pts.reduce((a, b) => a + b, 0) - score) <= 2) return pts.map((p, k) => tileFor(p / maxes[k] * 1000)).join("");
+  }
+  return blocks(score, cap);
+}
+let topPctNow = null, topPctKey = null; // "Top X% today" for the share text; set when the board answers with 10+ real finishers
+function topPercentOf(got) {
+  if (!got || got.realRank == null || got.realTotal == null) return null;
+  const rank = Number(got.realRank), total = Number(got.realTotal);
+  if (!(total >= 10) || !(rank >= 1) || rank > total) return null;
+  return Math.max(1, Math.min(100, Math.ceil(rank / total * 100)));
+}
+function loadTopPercent(done) {
+  if (session && session.practice) return;
+  try {
+    if (!(window.DailyBoard && DailyBoard.rankNow)) return;
+    DailyBoard.rankNow().then(got => { const p = topPercentOf(got); if (p != null) { topPctNow = p; topPctKey = session && session.key; if (done) done(); } }).catch(() => {});
+  } catch (e) {}
+}
+// Friendly share: "Daily Dose #42 🔥7", one row of tiles per category, total (+ top percent), then the link.
+function shareParts() {
+  const tot = session.scores.reduce((a, b) => a + b, 0);
+  let head = "Daily Dose";
+  if (session.practice) head += " (practice)";
+  else {
+    head += " #" + gameNumber(dayOfKey(session.key));
+    const st = store.get("dg-stats", { streak: 0 });
+    if (st && st.streak >= 2) head += " 🔥" + st.streak;
+  }
+  const rows = session.scores.map((x, i) => CATS[i].icon + " " + tileRow(i));
+  const line = fmt(tot) + "/" + dayTotalLabel(session.key) + (!session.practice && topPctNow != null && topPctKey === session.key ? " · " + tr("Top {0}% today", topPctNow) : "");
+  const text = [head].concat(rows, [line]).join("\n");
+  return { text: text, url: SHARE_URL, full: text + "\n" + SHARE_URL };
+}
+const shareText = () => shareParts().full;
+const xIntentUrl = p => "https://x.com/intent/post?text=" + encodeURIComponent(p.text) + "&url=" + encodeURIComponent(p.url);
+function refreshShareUi() {
+  const p = shareParts();
   const pre = document.querySelector("pre.share");
-  if (pre) pre.textContent = shareText(rankLine);
-  const t = shareText(rankLine);
-  try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); btn.textContent = tr("Copied!"); } } catch (e) {}
+  if (pre) pre.textContent = p.full;
+  const x = document.querySelector("[data-action=share-x]");
+  if (x) x.href = xIntentUrl(p);
+}
+// Copy with fallbacks: Clipboard API, then execCommand, then select the text on screen so it can be copied by hand.
+async function copyShare(btn) {
+  const p = shareParts();
+  const orig = btn.dataset.label || btn.textContent;
+  btn.dataset.label = orig;
+  let ok = false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(p.full); ok = true; } } catch (e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = p.full; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:0;top:0;opacity:0;font-size:16px";
+      document.body.append(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, p.full.length);
+      ok = !!document.execCommand("copy"); ta.remove();
+    } catch (e) { ok = false; }
+  }
+  if (!ok) { selectShareText(btn); return false; }
+  btn.textContent = tr("Copied!");
+  setTimeout(() => { btn.textContent = orig; }, 2000);
+  return true;
+}
+function selectShareText(btn) {
+  const pre = document.querySelector("pre.share");
+  if (!pre) { const m = document.querySelector(".result-modal__card"); if (m) { m.querySelectorAll(".share-manual").forEach(n => n.remove()); const box = h("pre", { class: "share share-manual" }, shareText()); m.append(box); selectNode(box); } return; }
+  pre.textContent = shareText();
+  selectNode(pre);
+  if (btn) { const orig = btn.dataset.label || btn.textContent; btn.dataset.label = orig; btn.textContent = tr("Select and copy"); setTimeout(() => { btn.textContent = orig; }, 2500); }
+}
+function selectNode(node) {
+  try { const r = document.createRange(); r.selectNodeContents(node); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+}
+// Share sheet where the browser has one, otherwise copy. Never silent: if neither works the text is selected for the player.
+async function doShare(btn) {
+  const p = shareParts();
+  const pre = document.querySelector("pre.share");
+  if (pre) pre.textContent = p.full;
+  if (typeof navigator.share === "function") {
+    try { await navigator.share({ text: p.full }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  await copyShare(btn);
 }
 // Lightweight confetti on a single canvas (~2 s, no library).
 // Fix (Oct 26): the canvas used to sit at z-index 1 INSIDE the modal, under the card (z-index 2), which covers
@@ -3403,6 +3496,7 @@ function resultsPopup() {
       h("button", { class: "btn result-modal__full", "data-action": "see-results", onclick: () => { close(); results(); } }, tr("See results"))));
   document.addEventListener("keydown", esc);
   document.body.append(m);
+  loadTopPercent();
   clearRunFx();
   countUp(num, tot, 0);
   m.setAttribute("data-fx", runFxKind(tot));
@@ -3416,26 +3510,26 @@ function results() {
   document.body.classList.remove("in-game");
   app.classList.remove("enter");
   app.innerHTML = ""; window.scrollTo(0, 0);
-  const share = shareText(); // ends with SITE_URL
+  loadTopPercent(refreshShareUi);
+  const share = shareParts();
   const foot = resultsNickFoot();
+  const canShareSheet = typeof navigator.share === "function";
   app.append(
     h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice ? tr("Practice run complete") : tr("Today's Clash complete"))),
     h("div", { class: "final" }, h("small", {}, tr("Final score")), h("b", { id: "finalnum", "data-score": String(tot) }, fmt(tot)), h("small", {}, "/ " + dayTotalLabel(session.key)), h("p", { class: "quip" }, snarkLine(tot))),
+    // Share sits right under the score, above the leaderboard and graphs.
+    h("div", { class: "row share-row", "data-share-row": "1" },
+      h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener" }, tr("Post to X")),
+      h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
+      canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
+    h("pre", { class: "share" }, share.full),
     bcGraphs(),
-    h("pre", { class: "share" }, share),
     h("div", { class: "row center" },
-      h("button", { class: "btn primary", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("Share result")),
       h("button", { class: "btn", onclick: home }, tr("Home"))));
   app.append(statBoxes());
   if (foot) app.append(foot);
   watchTop5();
   syncTop5();
-  if (window.DailyBoard && DailyBoard.rankPhrase) {
-    DailyBoard.rankPhrase().then(line => {
-      const node = document.querySelector("pre.share");
-      if (node && line) node.textContent = shareText(line);
-    }).catch(() => {});
-  }
   countUp($("#finalnum"), tot, 0);
   clearRunFx();
   if ($("#finalnum")) endFx(tot, null, $(".final"));
@@ -3601,7 +3695,8 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   _view(key, scores, opts) {
     opts = opts || {};
     const k = typeof key === "string" ? key : DGTest._key(key);
-    session = { key: k, practice: opts.practice === true, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: [] };
+    session = { key: k, practice: opts.practice === true, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
+    topPctNow = opts.topPct == null ? null : opts.topPct; topPctKey = k;
     session.day = dayOfKey(k); session.set = getDailySet(k);
   },
   openResults(key, scores, opts) { DGTest._view(key, scores, opts); results(); },
