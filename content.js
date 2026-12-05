@@ -1377,6 +1377,22 @@ window.CONTENT = {
           "lon": -109.499
         }
       ]
+    },
+
+    // 2026-12-06 approved: 2 pins only (Porto, Acadia).
+    {
+      "pins": [
+        {
+          "name": "Porto, Portugal",
+          "lat": 41.141,
+          "lon": -8.611
+        },
+        {
+          "name": "Acadia National Park, Maine, USA",
+          "lat": 44.351,
+          "lon": -68.226
+        }
+      ]
     }
 
   ],
@@ -2746,6 +2762,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Madonna released the single \"Like a Virgin\" on Oct 31, 1984; the album of the same name followed on Nov 12, 1984 (Madonna official discography archives; Wikipedia). Nirvana's Nevermind was released on Sept 24, 1991 (Sub Pop; Grammy.com; Billboard). Britney Spears released \"...Baby One More Time\" as a single on Sept 29, 1998 (Grammy.com; Legacy Recordings). American Idol premiered on Fox on June 11, 2002 (Grammy.com; Variety). Pharrell Williams's \"Happy,\" from the Despicable Me 2 soundtrack, was released as a single in 2013 (widely cited official single date Nov 21, 2013)."
+    },
+
+    // 2026-12-06 approved: closer-years movie timeline (Jurassic Park, Titanic, Fellowship, Finding Nemo, The Dark Knight).
+    {
+      "type": "timeline",
+      "theme": "From a dinosaur blockbuster to a Dark Knight",
+      "events": [
+        [
+          "🦖",
+          "Jurassic Park hits theaters",
+          1993
+        ],
+        [
+          "🚢",
+          "Titanic hits theaters",
+          1997
+        ],
+        [
+          "💍",
+          "The Lord of the Rings: The Fellowship of the Ring hits theaters",
+          2001
+        ],
+        [
+          "🐠",
+          "Finding Nemo hits theaters",
+          2003
+        ],
+        [
+          "🦇",
+          "The Dark Knight hits theaters",
+          2008
+        ]
+      ],
+      "explain": "Jurassic Park opened in the US on June 11, 1993 (AFI Catalog; Box Office Mojo). Titanic opened in the US on Dec 19, 1997 (AFI Catalog; Box Office Mojo; The Numbers). The Lord of the Rings: The Fellowship of the Ring opened in the US on Dec 19, 2001 (Warner Bros.; AFI Catalog; Box Office Mojo). Finding Nemo opened in the US on May 30, 2003 (AFI Catalog; Box Office Mojo). The Dark Knight opened in the US on July 18, 2008 (Warner Bros.; AFI Catalog)."
     }
 
   ],
@@ -4949,6 +4999,80 @@ window.CONTENT = {
         ],
         "explain": "Robin Williams starred in Mrs. Doubtfire (1993) and voiced the Genie in Disney's Aladdin (1992) (Academy of Motion Picture Arts and Sciences; Disney)."
       }
+    ],
+
+    // 2026-12-06 approved: MVP (Ryan Reynolds, David Ortiz, Stevie Wonder clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which Canadian actor stars as the wisecracking Marvel antihero Deadpool?",
+        "options": [
+          "Ryan Reynolds",
+          "Ryan Gosling",
+          "Chris Pratt",
+          "Chris Hemsworth"
+        ],
+        "a": 0,
+        "explain": "Ryan Reynolds stars as Deadpool / Wade Wilson in the Deadpool films (20th Century / Marvel)."
+      },
+      {
+        "type": "text",
+        "q": "Which Boston Red Sox slugger, nicknamed \"Big Papi,\" helped end the Curse of the Bambino with a World Series title in 2004?",
+        "answers": [
+          "david ortiz",
+          "ortiz",
+          "big papi"
+        ],
+        "aliases": [
+          "david americo ortiz",
+          "david américo ortiz",
+          "david americo ortiz arias",
+          "david américo ortiz arias"
+        ],
+        "wrong": [
+          "david",
+          "papi",
+          "manny ramirez",
+          "ramirez",
+          "pedro martinez",
+          "pedro",
+          "derek jeter",
+          "jeter",
+          "red sox",
+          "boston",
+          "bambino"
+        ],
+        "explain": "David Ortiz, nicknamed Big Papi, was the Boston Red Sox designated hitter who helped the team win the 2004 World Series, Boston's first title since 1918, ending the Curse of the Bambino. He also won in 2007 and 2013 and was elected to the Hall of Fame in 2022 (MLB.com; National Baseball Hall of Fame)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this musician.",
+        "clues": [
+          "He is an American Motown legend, famous for hits like \"Superstition\" and \"Isn't She Lovely.\"",
+          "He has been blind since infancy and is also known for his harmonica playing.",
+          "His first name is Stevie."
+        ],
+        "answer": "Stevie Wonder",
+        "accept": [
+          "Stevie Wonder",
+          "Stevie",
+          "Stevland Morris",
+          "Stevland Hardaway Morris",
+          "Stevie Woner",
+          "Stevy Wonder",
+          "Steveie Wonder",
+          "Stevie Wander"
+        ],
+        "wrong": [
+          "wonder",
+          "stevie nicks",
+          "nicks",
+          "stevie ray vaughan",
+          "motown",
+          "superstition"
+        ],
+        "explain": "Stevie Wonder, the Motown star behind \"Superstition\" and \"Isn't She Lovely,\" has been blind since infancy (Motown biographies; Kennedy Center)."
+      }
     ]
 
   ],
@@ -5644,6 +5768,50 @@ window.CONTENT = {
         "odd": 2,
         "prompt": "Which is not a way to cook eggs?",
         "why": "Toasted isn't a way to cook eggs; the others are"
+      }
+    ],
+
+    // 2026-12-06 approved: Imposter (8 puzzles).
+    [
+      {
+        "words": ["Up", "Coco", "The Incredibles", "Moana"],
+        "odd": 3,
+        "why": "Moana is from Walt Disney Animation Studios; the others are Pixar films"
+      },
+      {
+        "words": ["Crocodile", "Camel", "Donkey", "Zebra"],
+        "odd": 0,
+        "why": "A crocodile is a reptile; the others are hoofed mammals"
+      },
+      {
+        "words": ["Batman", "Superman", "Spider-Man", "Aquaman"],
+        "odd": 2,
+        "why": "Spider-Man is a Marvel character; the others are DC heroes"
+      },
+      {
+        "words": ["Skiing", "Surfing", "Snowboarding", "Ice skating"],
+        "odd": 1,
+        "why": "Surfing isn't a winter sport"
+      },
+      {
+        "words": ["Gryffindor", "Slytherin", "Ravenclaw", "Hogwarts"],
+        "odd": 3,
+        "why": "Hogwarts is the school; the others are its houses"
+      },
+      {
+        "words": ["Parsley", "Cinnamon", "Nutmeg", "Clove"],
+        "odd": 0,
+        "why": "Parsley is a fresh herb; the others are dried spices"
+      },
+      {
+        "words": ["Monopoly", "Scrabble", "Clue", "Tetris"],
+        "odd": 3,
+        "why": "Tetris is a video game; the others are board games"
+      },
+      {
+        "words": ["Wheat", "Peanut", "Rice", "Oats"],
+        "odd": 1,
+        "why": "A peanut is a legume, not a grain"
       }
     ]
 
@@ -6583,5 +6751,7 @@ window.DAY_OVERRIDES["2026-12-03"] = {"worldRush":69,"history":70,"sports":68,"w
 window.DAY_OVERRIDES["2026-12-04"] = {"worldRush":70,"history":71,"sports":69,"wordBridge":14};
 // 2026-12-05 approved: World (Florence, Arches), Time Warp, MVP, and Clusters. Slot 5 is Memory Match (scheduled in memory-match.js DAYS; not pinned here).
 window.DAY_OVERRIDES["2026-12-05"] = {"worldRush":71,"history":72,"sports":70,"connections":15};
+// 2026-12-06 approved: World (Porto, Acadia), Time Warp, MVP, and Imposter. Slot 5 Path Recall is a separate PR (not pinned here).
+window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"oddOneOut":14};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
