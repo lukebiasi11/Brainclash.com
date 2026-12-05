@@ -174,7 +174,7 @@ t(/Track round 2 is all or nothing/.test(admin) && !/pts per dot/.test(admin), "
 t(/className = "sr-only"/.test(eeSrc) && /aria-label", cupName/.test(eeSrc) && /Cup \{0\} of \{1\}/.test(eeSrc), "cup buttons carry Cup 1 of 4 as text and aria-label");
 t(/t - at < 300/.test(eeSrc) && /now - state.lastAt >= DOUBLE_MS/.test(eeSrc) && /DOUBLE_MS = 300/.test(eeSrc), "a click is dropped only when it repeats the same touch inside 300 ms");
 t(!/if \(reducedMotion\(\)\)/.test(eeSrc), "gameplay never branches on prefers-reduced-motion: cups and dots always move");
-t(/setInterval\(\(\) => \{ if \(performance\.now\(\) - lastFrame > 120\) advance\(\); \}, 50\)/.test(eeSrc) && /dog = setTimeout\(finish, R\.secs \* 1000 \+ 1500\)/.test(eeSrc), "the dot move has a timer fallback and a watchdog if requestAnimationFrame stops");
+t(/setInterval\(\(\) => \{ if \(rawNow\(\) - lastFrame > 120\) advance\(\); \}, 50\)/.test(eeSrc) && /el > R\.secs \* 1000 \+ 1500\) finish\(\)/.test(eeSrc) && !/dog = setTimeout/.test(eeSrc), "the dot move has a timer fallback and a play-clock watchdog if requestAnimationFrame stops (no wall-clock watchdog that fires after an app switch)");
 t(/const SOFT = reducedMotion\(\)/.test(eeSrc) && /SOFT \? 1 : c\.s/.test(eeSrc), "reduced motion only drops the cup size pulse and dimming");
 t(/c\.el\.tabIndex = -1/.test(eeSrc) && /removeAttribute\("role"\)/.test(eeSrc), "cups leave the tab order after a pick");
 
