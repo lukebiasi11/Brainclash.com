@@ -2738,7 +2738,10 @@ function thinkFastCityStreet() {
 }
 function thinkFastReaction() {
   const seed = "reaction|" + session.key;
-  ReactionTap.run({
+  let failed = false;
+  const fail = () => { if (failed) return; failed = true; showSlot5Fallback(); };
+  try {
+  const run = ReactionTap.run({
     seed: seed,
     day: session.key,
     tr: tr,
@@ -2747,8 +2750,13 @@ function thinkFastReaction() {
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
     onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail)
+    onDone: (total, detail, body) => catDone(body, total, detail),
+    onError: fail
   });
+  if (run && typeof run.then === "function") run.catch(fail);
+  } catch (e) {
+    fail();
+  }
 }
 function thinkFastMemory() {
   try {
@@ -2776,9 +2784,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec5a",
-  EagleEye: "eagle-eye.js?v=rm1a",
+  EagleEye: "eagle-eye.js?v=s5f1a",
   CityStreet: "city-street.js?v=dec4a",
-  ReactionTap: "reaction-tap.js?v=rm1a"
+  ReactionTap: "reaction-tap.js?v=s5f1a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
