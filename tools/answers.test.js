@@ -150,6 +150,7 @@ function wonderOpts(q) {
   t("dec6 " + lang + " stevie wonder", A.checkAnswer("Stevie Wonder", [q.answer], opts), true);
   t("dec6 " + lang + " stevland morris", A.checkAnswer("Stevland Morris", [q.answer], opts), true);
   t("dec6 " + lang + " rejects bare wonder", A.checkAnswer("wonder", [q.answer], opts), false);
+  t("dec6 " + lang + " rejects bare stevie", A.checkAnswer("stevie", [q.answer], opts), false);
   t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
 });
 

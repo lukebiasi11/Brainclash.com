@@ -5055,7 +5055,6 @@ window.CONTENT = {
         "answer": "Stevie Wonder",
         "accept": [
           "Stevie Wonder",
-          "Stevie",
           "Stevland Morris",
           "Stevland Hardaway Morris",
           "Stevie Woner",
@@ -5064,6 +5063,7 @@ window.CONTENT = {
           "Stevie Wander"
         ],
         "wrong": [
+          "stevie",
           "wonder",
           "stevie nicks",
           "nicks",
@@ -5784,7 +5784,7 @@ window.CONTENT = {
         "why": "A crocodile is a reptile; the others are hoofed mammals"
       },
       {
-        "words": ["Batman", "Superman", "Spider-Man", "Aquaman"],
+        "words": ["The Flash", "Superman", "Spider-Man", "Aquaman"],
         "odd": 2,
         "why": "Spider-Man is a Marvel character; the others are DC heroes"
       },

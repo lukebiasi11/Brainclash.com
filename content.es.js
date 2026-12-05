@@ -2487,7 +2487,7 @@ window.CONTENT_ES = {
 
     // 2026-12-06 approved.
     {
-      "theme": "De un éxito de dinosaurios a un caballero oscuro",
+      "theme": "De un éxito de dinosaurios al caballero de la noche.",
       "events": [
         [
           null,
@@ -2501,21 +2501,21 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "The Lord of the Rings: The Fellowship of the Ring llega a los cines",
+          "El Señor de los Anillos: La comunidad del anillo llega a los cines",
           null
         ],
         [
           null,
-          "Finding Nemo llega a los cines",
+          "Buscando a Nemo llega a los cines",
           null
         ],
         [
           null,
-          "The Dark Knight llega a los cines",
+          "Batman: El caballero de la noche llega a los cines",
           null
         ]
       ],
-      "explain": "Jurassic Park se estrenó en EE. UU. el 11 de junio de 1993 (catálogo AFI; Box Office Mojo). Titanic se estrenó en EE. UU. el 19 de diciembre de 1997 (catálogo AFI; Box Office Mojo; The Numbers). The Lord of the Rings: The Fellowship of the Ring se estrenó en EE. UU. el 19 de diciembre de 2001 (Warner Bros.; catálogo AFI; Box Office Mojo). Finding Nemo se estrenó en EE. UU. el 30 de mayo de 2003 (catálogo AFI; Box Office Mojo). The Dark Knight se estrenó en EE. UU. el 18 de julio de 2008 (Warner Bros.; catálogo AFI)."
+      "explain": "Jurassic Park se estrenó en EE. UU. el 11 de junio de 1993 (catálogo AFI; Box Office Mojo). Titanic se estrenó en EE. UU. el 19 de diciembre de 1997 (catálogo AFI; Box Office Mojo; The Numbers). El Señor de los Anillos: La comunidad del anillo se estrenó en EE. UU. el 19 de diciembre de 2001 (Warner Bros.; catálogo AFI; Box Office Mojo). Buscando a Nemo se estrenó en EE. UU. el 30 de mayo de 2003 (catálogo AFI; Box Office Mojo). Batman: El caballero de la noche se estrenó en EE. UU. el 18 de julio de 2008 (Warner Bros.; catálogo AFI)."
     }
 
   ], "sports": [
@@ -4195,7 +4195,6 @@ window.CONTENT_ES = {
         "answer": "Stevie Wonder",
         "accept": [
           "Stevie Wonder",
-          "Stevie",
           "Stevland Morris",
           "Stevland Hardaway Morris",
           "Stevie Woner",
@@ -4204,6 +4203,7 @@ window.CONTENT_ES = {
           "Stevie Wander"
         ],
         "wrong": [
+          "stevie",
           "wonder",
           "stevie nicks",
           "nicks",
@@ -5652,7 +5652,7 @@ window.CONTENT_ES = {
         "why": "El cocodrilo es un reptil; los demás son mamíferos con pezuñas"
       },
       {
-        "words": ["Batman", "Superman", "Spider-Man", "Aquaman"],
+        "words": ["Flash", "Superman", "Spider-Man", "Aquaman"],
         "odd": 2,
         "why": "Spider-Man es un personaje de Marvel; los demás son héroes de DC"
       },
