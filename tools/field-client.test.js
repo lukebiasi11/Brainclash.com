@@ -266,7 +266,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   ok("g1 links the same notice", app.includes('href: "privacy.html?v=dec1a"'));
   ok("empty snapshot names the status", app.includes('tr("Loading…")') && app.includes('tr("No other results yet")'));
   ok("run start is wired", /function runNext\(\) \{[\s\S]{0,220}fieldNotePlay\(/.test(app));
-  ok("finish is wired", /session\.scores\.length >= 5\) fieldNoteFinish\(/.test(app));
+  ok("finish is wired", /session\.scores\.length >= 5 && !agePending\(\)\) fieldNoteFinish\(/.test(app));
   ok("app still has one fetch", (app.match(/\bfetch\(/g) || []).length === 1);
   ok("app has no field POST", !/functions\/v1|method:\s*["']POST["']/.test(app));
   ok("one deadline covers the sdk", /const token = await within\(started, \(\) => tokenFor\(\)\)/.test(fcSrc) && fcSrc.includes("loadSdk") && fcSrc.includes("deadlineMs"));

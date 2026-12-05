@@ -330,7 +330,7 @@ function renderThinkFast(lang, day) {
   t(lang === "es" ? /Vale hasta\s*1,000 puntos/.test(text) : /Worth up to\s*1,000 points/.test(text), lang + " start card says up to 1,000");
   t(/\/1,000 pts/.test(text), lang + " header is /1,000");
   const perfect = view.grade(1000, 4), zero = view.grade(0, 4);
-  t(perfect.quip === "top" && perfect.block === "🟩" && perfect.fx === "finale", lang + " 1,000/1,000 is the top-tier finale");
+  t(perfect.quip === "top" && perfect.block === "🟩" && perfect.fx === "sparkle", lang + " 1,000/1,000 is the top-tier section sparkle (finale is final results only)");
   t(zero.quip === "zero" && zero.block === "🟥" && zero.fx === "rain", lang + " 0/1,000 is the bottom tier");
 });
 ["en", "es"].forEach(lang => {

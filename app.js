@@ -137,19 +137,75 @@ function msToReset() {
   let m = nextMidLocal - offAt(t); m = nextMidLocal - offAt(m);
   return Math.max(0, m - t);
 }
-// Trusted time: read the HTTP Date header of the site itself once. If the device
-// clock is >10 min ahead, use server time. Silently ignored offline / on file://.
-function syncClock() {
-  if (!/^https?:/.test(location.protocol)) return;
-  fetch(location.href, { method: "HEAD", cache: "no-store" }).then(r => {
-    const srv = Date.parse(r.headers.get("Date")); if (!srv) return;
-    const ahead = Date.now() - srv;
-    if (ahead > 10 * 60e3) {
-      clockSkew = -ahead;
-      const real = zoneDay(now()); if (store.get("dg-maxday", 0) > real) store.set("dg-maxday", real); // undo a day reached by a fast clock
-      if (!session) home();
+// ---- Same game for everyone: trusted time + fresh build (one request) ----
+// GET this page with no-store and a unique query, so no browser, in-app WebView or CDN copy can answer.
+// 1) The HTTP Date header fixes a device clock that is off by more than 10 min in EITHER direction
+//    (a slow clock used to get an older day's game; a day reached by a fast clock is undone).
+// 2) The script ?v= keys in that fresh HTML are compared with the ones this tab actually runs. If they
+//    differ, this tab is an old build (restored tab, cached in-app browser, stale HTML) whose content.js
+//    may not have today's DAY_OVERRIDES, which falls back to the old rotation. It reloads once onto the
+//    fresh build before a daily run starts (never mid-category). Silently ignored offline / on file://.
+const FRESH_PARAM = "_fresh";
+function buildKeys(html) {
+  const out = {};
+  String(html || "").replace(/<script\b[^>]*\bsrc=["']([^"'?#]+)\?v=([^"'&#]+)["']/gi, (m, f, v) => { out[f.replace(/^\.?\//, "")] = v; return m; });
+  return out;
+}
+function staleBuild(fresh, mine) {
+  const names = Object.keys(fresh || {});
+  if (!names.length || !mine || !Object.keys(mine).length) return false;
+  return names.some(n => mine[n] !== fresh[n]);
+}
+function keysSig(keys) {
+  let x = 2166136261; const str = Object.keys(keys).sort().map(k => k + "=" + keys[k]).join("&");
+  for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
+  return (x >>> 0).toString(36);
+}
+function myBuildKeys() { return buildKeys(Array.from(document.scripts || []).map(el => el.outerHTML).join("\n")); }
+// A fresh-build reload already tried in this tab (URL param, also kept in sessionStorage) is never repeated.
+const triedFresh = (() => {
+  let tried = null;
+  try {
+    const u = new URL(location.href); tried = u.searchParams.get(FRESH_PARAM);
+    if (tried) {
+      sessionStorage.setItem("dg-fresh-tried:" + tried, "1");
+      u.searchParams.delete(FRESH_PARAM); window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
     }
+  } catch (e) {}
+  return tried;
+})();
+let staleTarget = null, serverCheck = null, serverCheckAt = 0;
+function moveToFreshBuild() {
+  if (!staleTarget || window.BC_NO_BOOT || playingNow()) return false;
+  if (triedFresh === staleTarget) return false;
+  try { if (sessionStorage.getItem("dg-fresh-tried:" + staleTarget)) return false; } catch (e) {}
+  try { const u = new URL(location.href); u.searchParams.set(FRESH_PARAM, staleTarget); clearScreenTimers(); location.replace(u.toString()); return true; } catch (e) { return false; }
+}
+function syncClock() {
+  if (!/^https?:/.test(location.protocol)) return Promise.resolve();
+  if (serverCheck && Date.now() - serverCheckAt < 60e3) return serverCheck;
+  serverCheckAt = Date.now();
+  const u = new URL(location.href); u.search = "?_t=" + Date.now().toString(36); u.hash = "";
+  serverCheck = fetch(u.toString(), { cache: "no-store", credentials: "same-origin" }).then(r => {
+    const srv = Date.parse(r.headers.get("Date"));
+    if (srv) {
+      const before = dayIndex(), off = Date.now() - srv;
+      clockSkew = Math.abs(off) > 10 * 60e3 ? -off : 0;
+      const real = zoneDay(now()); if (store.get("dg-maxday", 0) > real) store.set("dg-maxday", real); // undo a day reached by a fast clock
+      if (dayIndex() !== before && !window.BC_NO_BOOT && (!session || (!session.practice && !session.scores.length && session.inProgress == null && !playingNow()))) { session = null; home(); }
+    }
+    return r.ok ? r.text() : "";
+  }).then(html => {
+    const fresh = buildKeys(html);
+    if (staleBuild(fresh, myBuildKeys())) { staleTarget = keysSig(fresh); if (!session || !playingNow()) moveToFreshBuild(); }
   }).catch(() => {});
+  return serverCheck;
+}
+// Start waits (at most 2.5 s) for that check, so a daily run never begins on the wrong day or an old build.
+function afterServerCheck(fn) {
+  const p = serverCheck || Promise.resolve();
+  let done = false; const once = () => { if (!done) { done = true; fn(); } };
+  p.then(once, once); setTimeout(once, 2500);
 }
 const gameNumber = day => day - dayOfKey(LAUNCH_DATE) + 1;
 const pick = (arr, i) => (Array.isArray(arr) && arr.length ? arr[((i % arr.length) + arr.length) % arr.length] : (console.error("Empty content list"), undefined));
@@ -198,8 +254,8 @@ function reloadIfNewDayIdle() {
   if (!idleDayScreen()) return false;
   return claimDayReload();
 }
-window.addEventListener("pageshow", e => { if (e && e.persisted) reloadIfNewDayIdle(); });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reloadIfNewDayIdle(); });
+window.addEventListener("pageshow", e => { if (e && e.persisted) reloadIfNewDayIdle() || syncClock(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reloadIfNewDayIdle() || syncClock(); });
 window.addEventListener("beforeunload", e => { if (session && session.inProgress != null) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("keydown", e => {
   if (!onKey || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -244,6 +300,12 @@ function burst(x, y, n = 18) {
 // locked in at whatever was earned so far (no replays).
 function loadToday() {
   const s = store.get("dg-" + todayKey());
+  // An unfinished run started on different content for this day (old build / fallback) restarts on today's
+  // real game. Finished runs are never touched; runs saved before signatures existed resume as before.
+  if (s && s.sig && Array.isArray(s.scores) && s.scores.length < 5 && s.sig !== daySig(s.key)) {
+    try { localStorage.removeItem("dg-" + s.key); } catch (e) {}
+    return null;
+  }
   if (s && s.inProgress != null) {
     if (s.inProgress === s.scores.length && s.scores.length < 5) { s.scores.push(Math.round(Math.max(0, Math.min(1000, s.partialCat === s.inProgress ? s.partial || 0 : 0)))); s.details.push("left mid-category");
       const c = catsFor(s.key)[s.scores.length - 1]; toast(tr("{0} was locked in at {1} pts — you left mid-round, so it can't be replayed.", c ? c.name : tr("That category"), fmt(s.scores[s.scores.length - 1]))); }
@@ -337,7 +399,19 @@ function esLocalize(set) {
     if (i >= 0 && Array.isArray(E[name]) && E[name][i] != null) set[name] = esMerge(en, E[name][i]); }
   return set;
 }
-function getDailySet(dayKey) {
+function getDailySet(dayKey) { return esLocalize(baseDailySet(dayKey)); }
+// Identity of a day's game (list index per category, word format, slot 5). Language-independent, and an
+// in-place typo fix keeps it. A saved in-progress run whose identity differs was started on other content.
+function daySig(dayKey) {
+  const s = baseDailySet(dayKey), parts = [];
+  for (const k of ["worldRush", "history", "sports", "wordFlip", "wordBridge", "connections", "oddOneOut", "anagram", "thinkFast"]) {
+    const list = k === "anagram" ? window.ANAGRAM_SETS : C[k];
+    parts.push(k + ":" + (Array.isArray(list) ? list.indexOf(s[k]) : -1));
+  }
+  parts.push("wg:" + (s.wordGame && s.wordGame.id), "t5:" + thinkCatName(dayKey));
+  return keysSig({ s: parts.join("|") });
+}
+function baseDailySet(dayKey) {
   const d = dayOfKey(dayKey), w = Math.floor(d / WORD_GAMES.length);
   const set = { day: d, worldRush: sched("worldRush", C.worldRush, d), history: sched("history", C.history, d), sports: sched("sports", C.sports, d),
     // Word formats rotate daily (period 5); each format's list advances once per 5-day cycle: w = floor(day / 5).
@@ -354,7 +428,7 @@ function getDailySet(dayKey) {
       if (Array.isArray(list) && Number.isInteger(idx) && idx >= 0 && idx < list.length) set[key] = list[idx];
     }
   }
-  return esLocalize(set);
+  return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
 // or a future day. Before there are past days it falls back to a pre-launch day.
@@ -367,7 +441,7 @@ function newSession(practice) {
   let s;
   if (!practice) s = loadToday();
   if (s) s.practice = false;
-  else s = { key: practice ? practiceKey() : todayKey(), practice, scores: [], details: [] };
+  else { s = { key: practice ? practiceKey() : todayKey(), practice, scores: [], details: [] }; if (!practice) s.sig = daySig(s.key); }
   s.day = dayOfKey(s.key);
   Object.defineProperty(s, "set", { value: getDailySet(s.key), enumerable: false, writable: true }); // not saved
   return s;
@@ -655,6 +729,7 @@ function scoreGraph(scores, day) {
 function home() {
   // Opening home after midnight must not paint the new day with yesterday's scripts.
   if (claimDayReload()) return;
+  if (moveToFreshBuild()) return;
   document.body.classList.remove("in-game");
   $(".result-modal")?.remove();
   session = null; onKey = null; clearScreenTimers();
@@ -691,7 +766,11 @@ function home() {
           if (btn && btn.dataset.starting === "1") return;
           if (btn) btn.dataset.starting = "1";
           const release = () => { if (btn) delete btn.dataset.starting; };
-          const go = () => { session = newSession(false); runNext(); };
+          const go = () => afterServerCheck(() => {
+            if (moveToFreshBuild()) return;
+            if (document.querySelector(".cta .btn.primary") !== btn) return; // home was redrawn for the corrected day
+            session = newSession(false); runNext();
+          });
           if (!window.DailyBoard) return go();
           const gate = window.DailyBoard.beforeStart({ started: !!(s && s.scores.length) });
           if (gate && typeof gate.then === "function") { gate.then(ok => { if (ok !== false) go(); else release(); }); return; }
@@ -710,6 +789,8 @@ function home() {
     window.DailyBoard ? window.DailyBoard.section() : null,
     statBoxes(),
     h("p", { class: "fine" }, tr("Beta prototype · scores saved on this device only. An optional nickname can appear on today's leaderboard. "), h("a", { href: "credits.html" }, tr("Credits & licenses"))));
+  // A finished day whose end step was never answered (tab closed on it) asks again here, so the score is not left unposted.
+  if (done && window.DailyBoard) { try { const fin = newSession(false); if (fin && !fin.practice) { session = fin; if (!gateEnd(home)) { fieldCatchUp(); DailyBoard.retryFinish(fin); } } } catch (e) {} }
   if (!done && window.DailyBoard) window.DailyBoard.decorate($(".cta"), { started: !!(s && s.scores.length), refresh: home });
   const cd = () => {
     const el = $("#countdown"); if (!el) return;
@@ -720,6 +801,16 @@ function home() {
   cd(); cdInterval = setInterval(cd, 1000);
 }
 
+// The one end-of-game step (Dec 4): a new player's birth year and name are asked together, right before the
+// results. Returns true when it took over (the modal is up); next() runs once the player answers, skips or closes.
+function gateEnd(next) {
+  const board = window.DailyBoard;
+  if (!board || !session || session.practice || !board.needsEnd(session)) return false;
+  const mine = session;
+  const go = () => { if (session === mine) { fieldCatchUp(); next(); } };
+  board.finishStep(mine, { save: () => { if (session === mine) save(); } }).then(go, go);
+  return true;
+}
 // Saves a category score immediately (before the score screen is shown). One-shot per category.
 function commitCat(score, detail) {
   if (session.inProgress == null) return;
@@ -727,7 +818,7 @@ function commitCat(score, detail) {
   session.details.push(detail || "");
   delete session.inProgress; delete session.partial; delete session.partialCat;
   save(); session.lastCat = session.scores[session.scores.length - 1]; liveTotal(); session.lastCat = null;
-  if (session.scores.length >= 5) fieldNoteFinish();
+  if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
 const WG_SECS = { flip: 60, bridge: 60, conn: 90, odd: 60, anag: 60 };
@@ -816,7 +907,7 @@ function catDone(body, score, detail) {
   countUp(b, committed, 0, () => { quip.style.visibility = ""; quip.classList.add("quip-in"); });
   // The last category's own rain/confetti used to sit on the completion modal. The modal uses the day total.
   // Deflate stays on the score card. A transform on the whole game body would trap a fixed Next button.
-  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5) resultsPopup(); }, 500); }
+  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5 && !gateEnd(resultsPopup)) resultsPopup(); }, 500); }
   else categoryFx(committed, doneCap, card);
   nextBtn(body, session.scores.length >= 5 ? tr("See final results") : tr("Next: {0} →", catsFor(session.key)[session.scores.length].name), runNext);
   setTimeout(scheduleFit, 500);
@@ -2778,7 +2869,11 @@ function thinkFastPuzzles() {
 // ---------- results graphs ----------
 // Graph 1 calls the field only when FIELD_COMPARE_ENABLED is true.
 function fieldOn() { try { return window.FIELD_COMPARE_ENABLED === true; } catch (e) { return false; } }
-function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onPlay(session); } catch (e) {} }
+// A new player's birth year is asked after the game (Dec 4), so the field start/finish wait for that answer.
+// Under 13 sends nothing, same as before. Skipping the year behaves as it did when the old Start prompt was closed.
+function agePending() { try { return !!(window.DailyBoard && session && !session.practice && !session.endDone && DailyBoard.readFlag() === ""); } catch (e) { return false; } }
+function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) window.FieldCompare.onPlay(session); } catch (e) {} }
+function fieldCatchUp() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) { window.FieldCompare.onPlay(Object.assign({}, session, { scores: [] })); if (session.scores.length >= 5) window.FieldCompare.onFinish(session); } } catch (e) {} }
 function fieldNoteFinish() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onFinish(session); } catch (e) {} }
 function clockDayKey() { return keyOf(zoneDay(now())); }
 function fmtDayKey(key, style) {
@@ -3212,11 +3307,6 @@ function myStats(nodes) {
     body.querySelectorAll("svg").forEach(svg => { svg.style.width = "100%"; svg.getBoundingClientRect(); });
   });
   return details;
-}
-function resultsNickFoot() {
-  const board = window.DailyBoard;
-  if (!board || board.readFlag() !== "yes" || board.readName()) return null;
-  return h("p", { class: "fine", "data-results-nick": "1" }, tr("Add a nickname to appear on today's leaderboard."));
 }
 function bcGraphs() {
   try {
@@ -3739,11 +3829,11 @@ function breezeFx(spec, host, card) {
   });
 }
 
-function startFx(kind, scaled, host, card) {
+function startFx(kind, scaled, host, card, specOverride) {
   const node = card || host;
   if (node && node.setAttribute) { node.setAttribute("data-fx", kind); node.setAttribute("data-fx-tier", scoreBandFromScaled(scaled)); }
   if (kind === "none") return;
-  const spec = fxSpecFromScaled(kind, scaled);
+  const spec = specOverride || fxSpecFromScaled(kind, scaled);
   if (kind === "rain") stormFx(spec, host, card);
   else if (kind === "breeze") breezeFx(spec, host, card);
   else confettiFx(kind, spec, host, card);
@@ -3755,12 +3845,30 @@ function endFx(tot, host, card) {
   const s = scaledDayScore(tot);
   startFx(fxKindFromScaled(s), s, host, card);
 }
+// Per-section feedback (after categories 1-4; the 5th hands off to the final results moment).
+// Only the two ends of the range get an effect: a terrible section gets a light rain, a good one
+// gets small gold sparkles, and anything in between gets nothing. Tumbleweeds, storm, confetti and
+// the finale belong to the final results screen only. Both thresholds are fractions of the
+// section's own max points, so they scale with the 250/375/1,000-style slot caps.
+const SECTION_FX_RAIN_BELOW = 0.30;   // score < 30% of the section max -> light rain
+const SECTION_FX_SPARKLE_AT = 0.80;   // score >= 80% of the section max -> small gold sparkles
 function categoryFxKind(score, cap) {
-  return fxKindFromScaled(scaledThousand(score, cap) / 1000 * 5000);
+  const frac = scaledThousand(score, cap) / 1000;
+  if (frac < SECTION_FX_RAIN_BELOW) return "rain";
+  if (frac >= SECTION_FX_SPARKLE_AT) return "sparkle";
+  return "none";
+}
+function categoryFxSpec(kind) {
+  const mobile = (typeof innerWidth === "number" ? innerWidth : 390) < 900;
+  // Light rain: no lightning, no card deflate, soft tint. Sparkle: one small gold pop.
+  if (kind === "rain") return { drops: mobile ? 55 : 90, len: [20, 38], w: [1.6, 2.2], fall: [1000, 1700], ms: 3200, cloud: true, tint: 0.10, lightning: 0, deflate: false };
+  if (kind === "sparkle") return { pieces: mobile ? 36 : 54, ms: 1400, bursts: 1, palette: "gold" };
+  return null;
 }
 function categoryFx(score, cap, card) {
+  const kind = categoryFxKind(score, cap);
   const s = scaledThousand(score, cap) / 1000 * 5000;
-  startFx(categoryFxKind(score, cap), s, card || document.body, card);
+  startFx(kind, s, card || document.body, card, categoryFxSpec(kind));
 }
 
 // Top 5 finishes: days the player placed 1–5 on the overall daily leaderboard.
@@ -4186,6 +4294,8 @@ function resultsPopup() {
   playResultsMoment(num, m.querySelector(".result-modal__quip"), tot, m, m.querySelector(".result-modal__card"));
 }
 function results() {
+  if (gateEnd(results)) return;
+  try { if (window.DailyBoard && !session.practice) { fieldCatchUp(); DailyBoard.retryFinish(session); } } catch (e) {}
   const tot = session.scores.reduce((a, b) => a + b, 0);
   clearScreenTimers(); onKey = null;
   $(".result-modal")?.remove();
@@ -4195,7 +4305,6 @@ function results() {
   app.innerHTML = ""; window.scrollTo(0, 0);
   loadTopPercent(refreshShareUi);
   const share = shareParts();
-  const foot = resultsNickFoot();
   const canShareSheet = typeof navigator.share === "function";
   app.append(
     h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice ? tr("Practice run complete") : tr("Today's Clash complete"))),
@@ -4210,7 +4319,6 @@ function results() {
     h("div", { class: "row center" },
       h("button", { class: "btn", onclick: home }, tr("Home"))));
   app.append(statBoxes());
-  if (foot) app.append(foot);
   watchTop5();
   syncTop5();
   clearRunFx();
@@ -4355,6 +4463,8 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   scoreBand(total, key) { return scoreBand(total, key); },
   roastLine(total) { return snarkLine(total); },
   roastBank: ROAST_BANK,
+  sectionFx(score, cap) { return categoryFxKind(score, cap); },
+  sectionFxThresholds: { rainBelow: SECTION_FX_RAIN_BELOW, sparkleAt: SECTION_FX_SPARKLE_AT },
 
   categoryCard(score, detail) {
     session = { key: "2026-11-26", practice: true, counted: true, scores: [700, 1000], details: ["304/396", "1000"], day: dayOfKey("2026-11-26") };
@@ -4373,7 +4483,7 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
       cap: cap,
       quip: s >= 900 ? "top" : s >= 650 ? "good" : s >= 350 ? "mid" : s > 0 ? "low" : "zero",
       block: s >= 900 ? "🟩" : s >= 600 ? "🟨" : s >= 300 ? "🟧" : "🟥",
-      fx: fxKindFromScaled(day)
+      fx: categoryFxKind(score, cap)
     };
   },
   sports(i) { session = newSession(true); session.set = { ...session.set, sports: C.sports[i] }; session.scores = [0, 0]; runNext(); },

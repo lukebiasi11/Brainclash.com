@@ -1202,6 +1202,8 @@ body.in-game .game-body>[data-kbfit]>*{height:100%;max-height:100%;width:auto}
 .board-help,.board-note,.board-empty,.board-report{color:var(--ink-bc)}
 .board-error{color:#8A0E22;margin-top:8px}
 .board-year-go,.board-save-change{margin-top:4px}
+.board-end-block{margin:0 0 12px}
+.board-end-block .board-input{margin-bottom:6px}
 .board-saved-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px;font-weight:800}
 .board-change,.board-skip,.board-add{min-height:44px;padding:8px 4px;font:800 14px/1.2 var(--body);background:transparent;color:var(--ink-bc);border:0;text-decoration:underline;cursor:pointer}
 .board-add{display:block;margin:4px auto 0}
