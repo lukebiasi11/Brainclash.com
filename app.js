@@ -3054,10 +3054,15 @@ function g1Percent(above, others) {
 }
 // Dec 5: rank 1 showed "Top 0%" and last of 4 showed "Top 100%". The label now comes from FieldCompare.standing:
 // "#2 of 2" for small fields and last place, otherwise "Top X%" held to 1-99.
-function g1Standing(above, others) {
+function g1Standing(above, others, you, avg) {
   const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others) : null;
   if (!s) return { label: "—", pct: null };
-  return s.kind === "rank" ? { label: tr("#{0} of {1}", s.rank, s.n), pct: null, rank: s.rank, n: s.n } : { label: tr("Top {0}%", s.pct), pct: s.pct, rank: s.rank, n: s.n };
+  if (s.kind === "top") return { label: tr("Top {0}%", s.pct), pct: s.pct, rank: s.rank, n: s.n };
+  // vs-average words for small fields and last place, so this card never shows a rank that can disagree
+  // with the Daily Leaderboard on the same page.
+  const delta = (you != null && avg != null && Number.isFinite(Number(you)) && Number.isFinite(Number(avg))) ? Number(you) - Number(avg) : (s.tone === "up" ? 1 : s.tone === "down" ? -1 : 0);
+  const label = delta > 0 ? tr("Above average") : delta < 0 ? tr("Below average") : tr("At the average");
+  return { label: label, pct: null, rank: s.rank, n: s.n, kind: "vs" };
 }
 function g1OnSection() {
   const practice = !!(session && session.practice);
@@ -3106,19 +3111,16 @@ function g1OnSection() {
     status.textContent = "";
     note.textContent = "";
     if (!ready) {
-      if (!skipped && saved) { status.textContent = tr("Saved"); retryBtn.hidden = false; }
-      else {
-        retryBtn.hidden = true;
-        // Dec 5: "No other results yet" only when nobody else has finished. A read that failed is retried
-        // (Loading…), then offers Retry; too few players for a fair compare says so instead of "no results".
-        if (!skipped) {
-          const reason = snap && snap.reason;
-          if (!snap) status.textContent = window.FieldCompare && session ? tr("Loading…") : tr("No other results yet");
-          else if (reason === "below_threshold") status.textContent = snap.restFinishes > 0 ? tr("Not enough players yet today") : tr("No other results yet");
-          else if (view.retry && (retryTimer || retryN < 4)) status.textContent = tr("Loading…");
-          else if (view.retry) { status.textContent = tr("Comparison unavailable"); retryBtn.hidden = false; }
-          else status.textContent = tr("No other results yet");
-        }
+      retryBtn.hidden = true;
+      if (!skipped) {
+        const reason = snap && snap.reason;
+        const waiting = !snap || (view.retry && (retryTimer || retryN < 4));
+        // Dec 5: show Loading while automatic retries are still queued. "Saved" + Retry used to appear
+        // for ~25s even though a reread was already scheduled. Retry only after those retries are done.
+        if (waiting) status.textContent = window.FieldCompare && session ? tr("Loading…") : tr("No other results yet");
+        else if (reason === "below_threshold") status.textContent = snap.restFinishes > 0 ? tr("Not enough players yet today") : tr("No other results yet");
+        else if (view.retry) { status.textContent = saved ? tr("Saved") : tr("Comparison unavailable"); retryBtn.hidden = false; }
+        else status.textContent = tr("No other results yet");
       }
       return;
     }
@@ -3128,8 +3130,10 @@ function g1OnSection() {
     const avg = mode === "total" ? snap.restAverage : snap.restCategoryAverage[cat];
     // The server bins count other finished games only. Add this game to the
     // player's own bin so the orange bar has a height when nobody else is there.
-    let bins = (mode === "total" ? snap.scoreBins : snap.categoryBins[cat]).slice();
-    const above = mode === "total" ? snap.othersAtOrAbove : snap.categoryAtOrAbove[cat];
+    // Dec 5: when this player's finish has not landed, categoryAtOrAbove is null (ownMissing). Don't throw.
+    const rawBins = mode === "total" ? snap.scoreBins : (snap.categoryBins && snap.categoryBins[cat]);
+    let bins = Array.isArray(rawBins) ? rawBins.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const above = mode === "total" ? snap.othersAtOrAbove : (Array.isArray(snap.categoryAtOrAbove) ? snap.categoryAtOrAbove[cat] : null);
     const catCap = mode === "category" ? catCapFor(session && session.key, cat) : 1000;
     let ownBin = mode === "total" ? g1Bin(total, 500) : g1Bin(youScores[cat], 100);
     if (mode === "category" && catCap !== 1000) {
@@ -3140,7 +3144,7 @@ function g1OnSection() {
       else if (ownBin >= 0) folded[ownBin] += 1;
       bins = folded;
     } else if (ownBin >= 0 && ownBin < bins.length) bins[ownBin] += 1;
-    const stand = g1Standing(above, snap.restFinishes);
+    const stand = g1Standing(above, snap.restFinishes, you, avg);
     const pct = stand.pct;
     const delta = Math.round(you - avg);
     section.setAttribute("data-you", String(Math.round(you)));
@@ -3152,7 +3156,7 @@ function g1OnSection() {
     strip.append(
       h("div", {}, h("span", {}, tr("Your score")), h("b", {}, fmt(you))),
       h("div", {}, h("span", {}, tr("Player average")), h("b", {}, fmt(avg))),
-      h("div", {}, h("span", {}, stand.rank && pct == null ? tr("Rank") : tr("Percentile")), h("b", {}, stand.label))
+      h("div", {}, h("span", {}, tr("Percentile")), h("b", {}, stand.label))
     );
     const xTicks = mode === "total" ? [0, 1000, 2000, 3000, 4000, 5000] : (catCap === 1000 ? [0, 200, 400, 600, 800, 1000] : [0, 100, 200, 300, 400]);
     const xMax = mode === "total" ? 5000 : catCap;
@@ -3183,7 +3187,7 @@ function g1OnSection() {
     let stop = null;
     const scheduleQuietRetry = () => {
       if (retryTimer || retryN >= 4 || !section.isConnected) return;
-      const wait = [1500, 4000, 9000, 15000][retryN] || 15000;
+      const wait = [400, 1200, 3000, 6000][retryN] || 6000;
       retryN += 1;
       retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) load(false); }, wait);
     };

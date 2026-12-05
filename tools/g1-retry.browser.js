@@ -99,7 +99,7 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     let v = await until(x => x.state === "ready", 3000);
     check("360 case: field shows at once even before the finish lands", v, v && v.state === "ready" && !/No other results yet/.test(v.quiet || ""));
     v = await until(x => x.state === "ready" && x.standing && x.standing !== "—", 6000);
-    check("360 case: finish re-posted and the card re-read with a rank", v, v && v.n.save >= 2 && v.n.day >= 2 && v.standing === "#5 of 5");
+    check("360 case: finish re-posted and the card re-read, last place is Below average (not a board rank)", v, v && v.n.save >= 2 && v.n.day >= 2 && v.standing === "Below average");
     // 2. "unavailable" twice, then the read works.
     await card(null, [{ ok: true }], [B({ ok: true, comparison_available: true, reason: "ok" }), { state: "quiet", reason: "unavailable" }, B(full(9, 0))]);
     v = await until(x => x.state === "quiet", 2000);
@@ -121,15 +121,36 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     v = await until(x => x.state === "quiet", 3000);
     check("es below threshold copy", v, v && v.quiet === "Todavía no hay suficientes jugadores hoy");
     // 5. Standing labels on the card: n = 1, 2, 3, 4, 10; first and last.
-    const cases = [[0, 0, "#1 of 1"], [1, 0, "#1 of 2"], [1, 1, "#2 of 2"], [2, 0, "Top 34%"], [2, 2, "#3 of 3"], [3, 3, "#4 of 4"], [9, 0, "Top 10%"], [9, 9, "#10 of 10"], [9, 8, "Top 90%"]];
-    for (const [rest, above, want] of cases) {
-      await card(null, [{ ok: true }], [B(full(rest, above))]);
+    const cases = [
+      [0, 0, "At the average", { rest_average: 3360 }],
+      [1, 0, "Above average", { rest_average: 2000 }],
+      [1, 1, "Below average", { rest_average: 4486 }],
+      [2, 0, "Top 34%", {}],
+      [2, 2, "Below average", {}],
+      [3, 3, "Below average", {}],
+      [9, 0, "Top 10%", {}],
+      [9, 9, "Below average", {}],
+      [9, 8, "Top 90%", {}]
+    ];
+    for (const [rest, above, want, extra] of cases) {
+      await card(null, [{ ok: true }], [B(full(rest, above, extra))]);
       v = await until(x => x.state === "ready", 3000);
-      check("standing n=" + (rest + 1) + " rank " + (above + 1) + " → " + want, v, v && v.standing === want && !/Top 0%|Top 100%/.test(v.strip || "") && (want[0] === "#" ? /Rank/.test(v.strip) && v.pct === "" : /Percentile/.test(v.strip)));
+      check("standing n=" + (rest + 1) + " rank " + (above + 1) + " → " + want, v, v && v.standing === want && !/Top 0%|Top 100%|#\d/.test(v.strip || "") && /Percentile/.test(v.strip));
     }
     await card("es", [{ ok: true }], [B(full(1, 1))]);
     v = await until(x => x.state === "ready", 3000);
-    check("es rank words", v, v && v.standing === "#2 de 2" && /Puesto/.test(v.strip));
+    check("es below-average words, never a rank", v, v && v.standing === "Por debajo del promedio" && /Percentil/.test(v.strip) && !/#/.test(v.strip));
+    // Saved finish + failed first read: Loading, no Retry button, then the card fills itself.
+    await card(null, [{ ok: true }], [{ state: "quiet", reason: "network" }, B(full(9, 9))]);
+    v = await until(x => x.quiet === "Loading…", 2000);
+    check("saved + failed read shows Loading, not Saved + Retry", v, v && v.quiet === "Loading…" && v.retry === false);
+    v = await until(x => x.state === "ready", 5000);
+    check("saved + failed read then fills with Below average (Elena-style last of 10)", v, v && v.standing === "Below average" && v.retry === false);
+    // By Category must not throw when the finish has not landed (categoryAtOrAbove is null).
+    await card(null, [{ ok: true }], [B(full(4, null, { own_included: false, others_at_or_above: null, category_at_or_above: null }))]);
+    v = await until(x => x.state === "ready", 3000);
+    const catClick = await ev(cdp, `(() => { const b = document.querySelector("[data-g1-view=category]"); try { b.click(); const g = document.getElementById("results-g1"); return { mode: g.getAttribute("data-g1-mode"), standing: g.getAttribute("data-standing"), err: null }; } catch (e) { return { err: String(e) }; } })()`);
+    check("By Category with ownMissing does not throw", catClick, catClick && !catClick.err && catClick.mode === "category");
   } finally {
     try { chrome.kill("SIGKILL"); } catch (e) {}
     srv.close();

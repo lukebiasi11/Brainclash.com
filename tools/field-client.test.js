@@ -115,18 +115,18 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   t("ready without bins stays quiet", FC.interpret({ status: 200, body: { ok: true, comparison_available: true, rest_average: 1500, rest_category_average: [100, 200, 300, 400, 500], rest_finishes: 4 } }).state, "quiet");
   t("percentile", [FC.percentile(39, 100), FC.percentile(0, 4), FC.percentile(1, 1), FC.percentile(null, 4)], [39, 0, 100, null]);
   // Dec 5 standing labels: n = others + 1 players, rank = above + 1. Never "Top 0%" or "Top 100%".
-  const st = (a, o) => { const r = FC.standing(a, o); return r && (r.kind === "rank" ? "#" + r.rank + " of " + r.n : "Top " + r.pct + "%"); };
-  t("standing n=1", st(0, 0), "#1 of 1");
-  t("standing n=2 first / last", [st(0, 1), st(1, 1)], ["#1 of 2", "#2 of 2"]);
-  t("standing n=3 first / middle / last", [st(0, 2), st(1, 2), st(2, 2)], ["Top 34%", "Top 67%", "#3 of 3"]);
-  t("standing n=4 last (Tester's 3,470 vs 3 others)", st(3, 3), "#4 of 4");
-  t("standing n=10 first / second / ninth / last", [st(0, 9), st(1, 9), st(8, 9), st(9, 9)], ["Top 10%", "Top 20%", "Top 90%", "#10 of 10"]);
+  const st = (a, o) => { const r = FC.standing(a, o); return r && (r.kind === "top" ? "Top " + r.pct + "%" : r.kind + ":" + r.tone); };
+  t("standing n=1", st(0, 0), "vs:even");
+  t("standing n=2 first / last", [st(0, 1), st(1, 1)], ["vs:up", "vs:down"]);
+  t("standing n=3 first / middle / last", [st(0, 2), st(1, 2), st(2, 2)], ["Top 34%", "Top 67%", "vs:down"]);
+  t("standing n=4 last (Tester's 3,470 vs 3 others)", st(3, 3), "vs:down");
+  t("standing n=10 first / second / ninth / last (Elena V last)", [st(0, 9), st(1, 9), st(8, 9), st(9, 9)], ["Top 10%", "Top 20%", "Top 90%", "vs:down"]);
   t("standing n=200 first stays >= 1%", st(0, 199), "Top 1%");
   t("standing missing", [FC.standing(null, 3), FC.standing(1, null)], [null, null]);
   {
     const labels = [];
     for (let n = 1; n <= 60; n++) for (let a = 0; a < n; a++) labels.push(st(a, n - 1));
-    t("no standing ever reads Top 0% or Top 100%", labels.filter(l => l === "Top 0%" || l === "Top 100%"), []);
+    t("no standing ever reads Top 0%, Top 100%, or #N of M", labels.filter(l => l === "Top 0%" || l === "Top 100%" || /^#/.test(l)), []);
   }
   // Own finish not landed yet: field shows, no rank, and the card is told to post + re-read.
   const ownless = Object.assign({}, readyBody, { own_included: false, others_at_or_above: null, category_at_or_above: null });
@@ -282,7 +282,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=d5pt1") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=d5pt2") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
   ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
@@ -360,6 +360,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   }, client => client.dayFor(liveSession({ key: "2026-11-02" })));
   {
     global.FIELD_COMPARE.deadlineMs = 220;
+    global.FIELD_COMPARE.dayRetries = 0;
     global.FIELD_COMPARE.createClient = () => ({ auth: readyAuth });
     const aborts = { finish: 0, day: 0 };
     global.fetch = (url, init) => new Promise((resolve, reject) => {
@@ -400,6 +401,24 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
     t("a day failure without a finish is not Saved (but is retried)", retry.saveView({ ok: false, reason: "network" }, missed), { saved: false, state: "quiet", reason: "network", retry: true });
     t("too few players stays quiet with no retry", retry.saveView({ ok: true }, { state: "quiet", reason: "below_threshold" }), { saved: false, state: "quiet", reason: "below_threshold", retry: false });
     t("an unresolved threshold does not re-read", retry.saveView({ ok: true }, { state: "quiet", reason: "threshold_unresolved" }), { saved: false, state: "quiet", reason: "threshold_unresolved", retry: false });
+    // A cancelled / failed day GET is retried quickly inside dayFor (fresh 8s deadline), so the card
+    // does not sit on Saved + Retry for the long UI backoff.
+    let dayCalls = 0;
+    global.fetch = async (url) => {
+      const u = String(url);
+      if (u.indexOf("/day") >= 0) {
+        dayCalls++;
+        if (dayCalls === 1) throw new TypeError("Failed to fetch");
+        return { status: 200, async text() { return JSON.stringify(readyBody); } };
+      }
+      return { status: 200, async text() { return JSON.stringify({ ok: true }); } };
+    };
+    delete require.cache[require.resolve(path.join(root, "field-compare.js"))];
+    delete global.FIELD_COMPARE.dayRetries;
+    const bounce = require(path.join(root, "field-compare.js"));
+    const tBounce = Date.now();
+    const bounced = await bounce.dayFor(liveSession({ key: "2026-11-01" }));
+    t("a failed day GET is retried quickly and then succeeds", [bounced.state, dayCalls, Date.now() - tBounce < 2000], ["ready", 2, true]);
   }
   {
     // Dec 5 (360 signup): signInAnonymously that fails is retried with backoff inside one call.
