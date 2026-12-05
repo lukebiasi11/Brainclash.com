@@ -982,8 +982,11 @@ function globeMap(el, onPick) {
     // nov3e: 0.45°/px horiz, 0.3°/px vert on mouse; touch was a third of that, no inertia, and felt stiff.
     // nov29: modestly more rotation per pixel, plus a short coast after a flick. Touch is about half of
     // mouse (was a third). Latitude still clamped to ±70°. Coast is capped so a flick cannot flip a pole.
+    // dec5: mouse was 0.55°/px, about 3× a true "grab" on desktop, so a short drag overshot by countries.
+    // Mouse now never turns faster than the point under the cursor moves (57.3/base °/px). Touch unchanged.
     const touch = pointer === "touch" || pointer === "pen";
-    const hx = touch ? 0.24 : 0.55, hy = touch ? 0.16 : 0.36;
+    const gx = Math.min(0.55, 57.3 / Math.max(1, base));
+    const hx = touch ? 0.24 : gx, hy = touch ? 0.16 : gx * 0.65;
     const r = proj.rotate(), ddx = dx * hx / k, ddy = dy * hy / k;
     proj.rotate([r[0] + ddx, Math.max(-70, Math.min(70, r[1] - ddy)), 0]); req();
     return [ddx, -ddy]; // degrees actually applied (lat sign matches the tilt)
@@ -995,11 +998,12 @@ function globeMap(el, onPick) {
       proj.rotate([r[0] + (((b[0] - a[0]) + 540) % 360 - 180), Math.max(-89, Math.min(89, r[1] + b[1] - a[1])), 0]); }
     if (gl) gl.zoom(k); req(); }
   // Pointer handling: one pointer spins (tap = drop pin), two pointers pinch.
-  const pts = new Map(); let start = null, last = null, pinch0 = 0, k0 = 1, moved = false, lastT = 0;
+  const pts = new Map(); let start = null, last = null, pinch0 = 0, k0 = 1, moved = false, lastT = 0, wasSpinning = false;
   const TAP_PX = 7;
   cv.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) wasSpinning = !!anim && !locked; // a tap on a still-coasting globe just stops it (no stray pin)
     stopAnim(); vel = [0, 0];
     if (pts.size === 1) { start = last = [e.clientX, e.clientY]; moved = false; lastT = performance.now(); }
     else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k; moved = true; }
@@ -1021,34 +1025,47 @@ function globeMap(el, onPick) {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
     if (pts.size === 1) { const p = [...pts.values()][0]; start = last = p; pinch0 = 0; moved = true; vel = [0, 0]; return; } // finishing a pinch never drops a pin
     if (pts.size) return;
-    if (e.type === "pointerup" && !moved && start) tapAt(e.clientX, e.clientY);
-    else if (e.type === "pointerup" && moved) coast(e.pointerType);
+    if (e.type === "pointerup" && !moved && start) { if (!wasSpinning) tapAt(e.clientX, e.clientY); }
+    else if (e.type === "pointerup" && moved) {
+      // dec5: the velocity is only "live" if the finger/mouse was still moving when it lifted. Dragging the
+      // place under the ✛, holding still, then letting go used to replay the old flick (up to ~19° on desktop).
+      if (performance.now() - lastT > 80) vel = [0, 0];
+      coast(e.pointerType);
+    }
+    wasSpinning = false;
     start = null;
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; }
+  function stopSpin() { if (!locked) stopAnim(); vel = [0, 0]; } // Lock in / pin: freeze exactly what the player sees
   // Light momentum after a drag. High friction, short glide, hard cap on residual degrees
   // so the globe is not floaty and cannot flip over a pole.
   function coast(pointer) {
     const speed = Math.hypot(vel[0], vel[1]);
-    if (speed < 0.04) { vel = [0, 0]; return; } // px/ms: a slow lift should just stop
-    const maxPx = 1.1; // cap a wild flick
+    // dec5: tamer glide (was 0.04 floor, 1.1 px/ms cap, 0.88 friction, 36° cap → flings of 2,000+ km).
+    if (speed < 0.15) { vel = [0, 0]; return; } // px/ms: a slow or careful lift should just stop
+    const maxPx = 0.6; // cap a wild flick
     if (speed > maxPx) { vel[0] *= maxPx / speed; vel[1] *= maxPx / speed; }
     stopAnim();
-    let leftover = 36; // max residual degrees
+    let leftover = 8 / k; // max residual degrees (less when zoomed in)
     let tPrev = performance.now();
     const step = now => {
       const dt = Math.min(32, Math.max(8, now - tPrev)); tPrev = now;
-      vel[0] *= Math.pow(0.88, dt / 16.67);
-      vel[1] *= Math.pow(0.88, dt / 16.67);
-      if (Math.hypot(vel[0], vel[1]) < 0.02 || leftover <= 0.4) { vel = [0, 0]; anim = null; return; }
+      vel[0] *= Math.pow(0.78, dt / 16.67);
+      vel[1] *= Math.pow(0.78, dt / 16.67);
+      if (locked || Math.hypot(vel[0], vel[1]) < 0.03 || leftover <= 0.1) { vel = [0, 0]; anim = null; return; }
       const applied = rotateBy(vel[0] * dt, vel[1] * dt, pointer) || [0, 0];
       leftover -= Math.hypot(applied[0], applied[1]);
       anim = requestAnimationFrame(step);
     };
     anim = requestAnimationFrame(step);
   }
-  cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect(); zoomBy(Math.exp(-e.deltaY * 0.0015), e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
+  // dec5: wheel deltas normalised (line/page modes, e.g. Firefox mice) and capped per event so one notch or a
+  // trackpad burst cannot jump the zoom; trackpad pinch (ctrlKey) gets its own gentler-per-pixel rate.
+  cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? (H || 400) : 1);
+    const f = Math.max(0.8, Math.min(1.25, Math.exp(-dy * (e.ctrlKey ? 0.008 : 0.0015))));
+    zoomBy(f, e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
   function pickAt(x, y) { // canvas-local px → exact lat/lng; ignores clicks off the disc
     const [cx, cy] = proj.translate(); if (Math.hypot(x - cx, y - cy) > proj.scale()) return;
     const ll = proj.invert([x, y]); if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return;
@@ -1063,7 +1080,7 @@ function globeMap(el, onPick) {
     if (m) { e.preventDefault(); rotateBy(m[0] * proj.scale() / 90 * 0.25, m[1] * proj.scale() / 90 * 0.25); }
     else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.25); }
     else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(0.8); }
-    else if ((e.key === "Enter" || e.key === " ") && !locked) { e.preventDefault(); pickAt(W / 2, H / 2); }
+    else if ((e.key === "Enter" || e.key === " ") && !locked) { e.preventDefault(); stopSpin(); pickAt(W / 2, H / 2); }
   });
   cv.addEventListener("focus", () => { focusX = cv.matches(":focus-visible"); req(); });
   cv.addEventListener("blur", () => { focusX = false; req(); });
@@ -1085,7 +1102,7 @@ function globeMap(el, onPick) {
       kk = Math.max(K_MIN, Math.min(4, 0.7 / Math.max(Math.sin(Math.min(half, Math.PI / 2 - 0.05)), 0.12))); if (half > 1.2) kk = K_MIN; }
     flyTo([-c[0], -c[1]], kk);
   },
-    aim() { if (!locked && !guess) pickAt(W / 2, H / 2); return guess; }, touched: () => touched,
+    aim() { stopSpin(); if (!locked && !guess) pickAt(W / 2, H / 2); return guess; }, touched: () => touched, stop: stopSpin,
     // test hooks
     _proj: proj, _draw: draw, _gl: () => !!(gl && gl.ready), _state: () => ({ k, rotate: proj.rotate(), guess, target }) };
   el._globe = api;
@@ -1238,9 +1255,12 @@ function worldRush() {
     const onPick = p => { if (locked) return; guess = p; btn.disabled = false; hideHint(); };
     api = window.d3 && window.d3.geoOrthographic && window.topojson && window.WORLD_ATLAS_110M ? globeMap(mapEl, onPick) : svgMap(mapEl, onPick);
     if (api.aim) btn.disabled = false; // globe: Lock in with no pin drops it at the aim crosshair
+    // dec5: freeze any glide the moment Lock in is pressed, so the pin lands under the ✛ the player saw.
+    btn.addEventListener("pointerdown", () => { if (api.stop) api.stop(); });
     const timer = Timer(TBD.pin, () => submit(true), body.parentNode.querySelector(".game-head"));
     function submit(timedOut) {
       if (locked) return;
+      if (api.stop) api.stop();
       // Aim fallback: player spun the globe (or pressed Lock in) without tapping → pin at the crosshair.
       if (!guess && api.aim && (!timedOut || api.touched())) api.aim();
       locked = true; timer.stop(); btn.remove();
