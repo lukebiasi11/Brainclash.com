@@ -146,6 +146,27 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await pressButton(/^Start Brain Teaser$/i);
     await pressButton(/^Start$/i);
     const label = day + " Brain Teaser " + JSON.stringify(opts);
+    if (day >= "2026-12-06") {
+      // Path Recall (12/06 on): three rounds, every square tapped in order. Cup Shuffle must never show.
+      for (let i = 0; i < 3; i++) {
+        if (opts.away && i === 1) {
+          await waitFor(`document.body.dataset.phase === "path-1-show" && !!document.querySelector(".pr-cell.lit")`, 20000);
+          const lit = await ev(cdp, `document.querySelector(".pr-cell.lit").dataset.cell`);
+          await away(opts.away);
+          const still = await ev(cdp, `document.body.dataset.phase + "|" + ((document.querySelector(".pr-cell.lit") || {}).dataset || {}).cell`);
+          if (still === "path-1-show|" + lit) pass(label + ": the lit square waits while hidden"); else fail(label + " path moved on while hidden", { lit, still });
+        }
+        if (!(await waitFor(`document.body.dataset.phase === "path-${i}-pick"`, 30000))) throw new Error("path never finished lighting " + i);
+        const cells = await ev(cdp, `PERC.debug.path[${i}].path.map(c => { const r = document.querySelector('.pr-cell[data-cell="' + c + '"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, vis: r.top >= 0 && r.bottom <= innerHeight }; })`);
+        if (cells.every(c => c.vis && c.w >= 44)) pass(label + ": round " + (i + 1) + " squares are on screen and at least 44px"); else fail(label + " path squares off screen or small", cells);
+        for (const c of cells) { await tap(c.x, c.y); if (opts.double) await tap(c.x, c.y); await sleep(60); }
+        if (!(await waitFor(`document.body.dataset.phase === "path-${i}-reveal"`, 5000))) throw new Error("path round did not end " + i);
+        if (i < 2) await pressButton(/Next round/);
+      }
+      const pr = await ev(cdp, `PERC.debug.path.map(d => d.pts).join("/")`);
+      if (pr === "100/125/150") pass(label + ": a perfect path scores 100/125/150"); else fail(label + " path points", pr);
+      if (await ev(cdp, `!/Cup Shuffle|Vasos/.test(document.body.innerText) && !document.querySelector(".ee-cup")`)) pass(label + ": no Cup Shuffle"); else fail(label + " Cup Shuffle showed");
+    } else {
     if (opts.away) {
       await waitFor(`document.body.dataset.phase === "cups-0-shuffle"`, 20000); await sleep(700);
       const a = await snap(); await away(opts.away); const b = await snap();
@@ -154,6 +175,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (!(await waitFor(`document.body.dataset.phase === "cups-0-pick"`, 40000))) throw new Error("cups never stopped");
     const cup = await ev(cdp, `(() => { const r = document.querySelector(".ee-cup[data-ball]").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
     await sleep(200); await tap(cup.x, cup.y);
+    }
     await pressButton(/Final puzzle/);
     await pressButton(/^Start$/i);
     for (let i = 0; i < 2; i++) {
@@ -240,6 +262,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await playReaction("2026-12-03", { turn: true });
     await playBrainTeaser("2026-12-02", { away: 2500 });
     await playBrainTeaser("2026-12-02", { turn: true, double: true });
+    await playBrainTeaser("2026-12-06", { away: 2500 });
+    await playBrainTeaser("2026-12-06", { double: true });
     await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
     await playReaction("2026-11-29", { double: true });
     await playBrainTeaser("2026-11-28", {});

@@ -1522,3 +1522,14 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
 .share-row .btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 8px;text-align:center;text-decoration:none;box-sizing:border-box}
 .share-row .btn.primary{flex:1.4 1 0}
 .final + .share-row + pre.share{margin-top:6px;font-size:14px;line-height:1.35}
+/* Dec 6: Path Recall (slot 5 Brain Teaser puzzle 1). 4x4 grid, square tap targets of at least 56px at 360 wide. */
+.pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,340px);margin:12px auto 0;touch-action:manipulation}
+.pr-cell{aspect-ratio:1/1;min-width:56px;min-height:56px;padding:0;border:3px solid #1F2C7A;border-radius:12px;background:#FFF6E8;color:#120B2E;
+  font-family:var(--display);font-weight:400;font-size:clamp(20px,6vw,28px);line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-cell:disabled{cursor:default;opacity:1;color:#120B2E}
+.pr-cell.lit{background:#E85A2B;border-color:#9c3412;box-shadow:0 0 0 4px #F2C230}
+.pr-cell.ok{background:#1F9D55;border-color:#0E7A3E;color:#fff}
+.pr-cell.bad{background:#D7263D;border-color:#8f1022;color:#fff}
+.pr-cell.miss{background:#FFF6E8;border-style:dashed;border-color:#E85A2B;color:#E85A2B}
+.pr-cell:focus-visible{outline:3px solid #F2C230;outline-offset:2px}
+.pr-howto{margin-top:8px}
