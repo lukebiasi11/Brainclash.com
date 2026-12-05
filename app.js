@@ -709,6 +709,8 @@ function home() {
     window.DailyBoard ? window.DailyBoard.section() : null,
     statBoxes(),
     h("p", { class: "fine" }, tr("Beta prototype · scores saved on this device only. An optional nickname can appear on today's leaderboard. "), h("a", { href: "credits.html" }, tr("Credits & licenses"))));
+  // A finished day whose end step was never answered (tab closed on it) asks again here, so the score is not left unposted.
+  if (done && window.DailyBoard) { try { const fin = newSession(false); if (fin && !fin.practice) { session = fin; if (!gateEnd(home)) { fieldCatchUp(); DailyBoard.retryFinish(fin); } } } catch (e) {} }
   if (!done && window.DailyBoard) window.DailyBoard.decorate($(".cta"), { started: !!(s && s.scores.length), refresh: home });
   const cd = () => {
     const el = $("#countdown"); if (!el) return;
@@ -719,6 +721,16 @@ function home() {
   cd(); cdInterval = setInterval(cd, 1000);
 }
 
+// The one end-of-game step (Dec 4): a new player's birth year and name are asked together, right before the
+// results. Returns true when it took over (the modal is up); next() runs once the player answers, skips or closes.
+function gateEnd(next) {
+  const board = window.DailyBoard;
+  if (!board || !session || session.practice || !board.needsEnd(session)) return false;
+  const mine = session;
+  const go = () => { if (session === mine) { fieldCatchUp(); next(); } };
+  board.finishStep(mine, { save: () => { if (session === mine) save(); } }).then(go, go);
+  return true;
+}
 // Saves a category score immediately (before the score screen is shown). One-shot per category.
 function commitCat(score, detail) {
   if (session.inProgress == null) return;
@@ -726,7 +738,7 @@ function commitCat(score, detail) {
   session.details.push(detail || "");
   delete session.inProgress; delete session.partial; delete session.partialCat;
   save(); session.lastCat = session.scores[session.scores.length - 1]; liveTotal(); session.lastCat = null;
-  if (session.scores.length >= 5) fieldNoteFinish();
+  if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
 const WG_SECS = { flip: 60, bridge: 60, conn: 90, odd: 60, anag: 60 };
@@ -815,7 +827,7 @@ function catDone(body, score, detail) {
   countUp(b, committed, 0, () => { quip.style.visibility = ""; quip.classList.add("quip-in"); });
   // The last category's own rain/confetti used to sit on the completion modal. The modal uses the day total.
   // Deflate stays on the score card. A transform on the whole game body would trap a fixed Next button.
-  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5) resultsPopup(); }, 500); }
+  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5 && !gateEnd(resultsPopup)) resultsPopup(); }, 500); }
   else categoryFx(committed, doneCap, card);
   nextBtn(body, session.scores.length >= 5 ? tr("See final results") : tr("Next: {0} →", catsFor(session.key)[session.scores.length].name), runNext);
   setTimeout(scheduleFit, 500);
@@ -2731,7 +2743,11 @@ function thinkFastPuzzles() {
 // ---------- results graphs ----------
 // Graph 1 calls the field only when FIELD_COMPARE_ENABLED is true.
 function fieldOn() { try { return window.FIELD_COMPARE_ENABLED === true; } catch (e) { return false; } }
-function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onPlay(session); } catch (e) {} }
+// A new player's birth year is asked after the game (Dec 4), so the field start/finish wait for that answer.
+// Under 13 sends nothing, same as before. Skipping the year behaves as it did when the old Start prompt was closed.
+function agePending() { try { return !!(window.DailyBoard && session && !session.practice && !session.endDone && DailyBoard.readFlag() === ""); } catch (e) { return false; } }
+function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) window.FieldCompare.onPlay(session); } catch (e) {} }
+function fieldCatchUp() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) { window.FieldCompare.onPlay(Object.assign({}, session, { scores: [] })); if (session.scores.length >= 5) window.FieldCompare.onFinish(session); } } catch (e) {} }
 function fieldNoteFinish() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onFinish(session); } catch (e) {} }
 function clockDayKey() { return keyOf(zoneDay(now())); }
 function fmtDayKey(key, style) {
@@ -3165,11 +3181,6 @@ function myStats(nodes) {
     body.querySelectorAll("svg").forEach(svg => { svg.style.width = "100%"; svg.getBoundingClientRect(); });
   });
   return details;
-}
-function resultsNickFoot() {
-  const board = window.DailyBoard;
-  if (!board || board.readFlag() !== "yes" || board.readName()) return null;
-  return h("p", { class: "fine", "data-results-nick": "1" }, tr("Add a nickname to appear on today's leaderboard."));
 }
 function bcGraphs() {
   try {
@@ -4139,6 +4150,8 @@ function resultsPopup() {
   playResultsMoment(num, m.querySelector(".result-modal__quip"), tot, m, m.querySelector(".result-modal__card"));
 }
 function results() {
+  if (gateEnd(results)) return;
+  try { if (window.DailyBoard && !session.practice) { fieldCatchUp(); DailyBoard.retryFinish(session); } } catch (e) {}
   const tot = session.scores.reduce((a, b) => a + b, 0);
   clearScreenTimers(); onKey = null;
   $(".result-modal")?.remove();
@@ -4148,7 +4161,6 @@ function results() {
   app.innerHTML = ""; window.scrollTo(0, 0);
   loadTopPercent(refreshShareUi);
   const share = shareParts();
-  const foot = resultsNickFoot();
   const canShareSheet = typeof navigator.share === "function";
   app.append(
     h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice ? tr("Practice run complete") : tr("Today's Clash complete"))),
@@ -4163,7 +4175,6 @@ function results() {
     h("div", { class: "row center" },
       h("button", { class: "btn", onclick: home }, tr("Home"))));
   app.append(statBoxes());
-  if (foot) app.append(foot);
   watchTop5();
   syncTop5();
   clearRunFx();
