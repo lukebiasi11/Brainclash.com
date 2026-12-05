@@ -370,7 +370,7 @@ t("rendered tabs have no Eagle Eye", !/Eagle Eye|Ojo de Águila/.test(enTabs + e
   body.append(firstBoard, secondBoard);
   await new Promise(r => setTimeout(r, 40));
   t("a closed board is requested once", boardGets === 1 && firstBoard.getAttribute("data-board-off") === "1" && secondBoard.getAttribute("data-board-off") === "1");
-  Board.beforeStart({}).catch(() => {});
+  Board.finishStep({ key: "2026-12-05", practice: false, scores: [1, 1, 1, 1, 1] }, {}).catch(() => {});
   const year = global.document.activeElement;
   t("year field is focused after the pop-up is appended", !!year && year.attrs && year.attrs.id === "board-year" && year.connectedOnFocus === true);
   console.log(bad ? bad + " failures" : "name-filter.test.js: all pass");
