@@ -139,6 +139,10 @@
     } else if (!catAbove || catAbove.length !== 5 || catAbove.some(n => !Number.isFinite(n))) return quiet("unavailable");
     const above = ownMissing || body.others_at_or_above == null ? null : Number(body.others_at_or_above);
     if (above != null && !Number.isFinite(above)) return quiet("unavailable");
+    const aboveStrict = ownMissing || body.others_above == null ? null : Number(body.others_above);
+    if (aboveStrict != null && !Number.isFinite(aboveStrict)) return quiet("unavailable");
+    const catStrict = Array.isArray(body.category_above) ? body.category_above.map(Number) : null;
+    if (catStrict && (catStrict.length !== 5 || catStrict.some(n => !Number.isFinite(n)))) return quiet("unavailable");
     return {
       state: "ready",
       reason: "ok",
@@ -149,6 +153,8 @@
       categoryBins: catBins,
       othersAtOrAbove: above,
       categoryAtOrAbove: ownMissing ? null : catAbove,
+      othersAbove: ownMissing ? null : aboveStrict,
+      categoryAbove: ownMissing ? null : catStrict,
       ownMissing: ownMissing
     };
   }
@@ -157,26 +163,37 @@
     if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
     return Math.round(100 * Number(above) / Number(others));
   }
-  // Dec 5 afternoon: never "#N of M" (field vs named board disagreed). Dec 5 evening: Total Score and
-  // By Category share this one function. A below-average World Rush (472 vs 751) used to read "Top 82%"
-  // because the player was not last in that category; the same score vs average on Total said "Below average".
-  // If you and avg are passed, a score at or below the average never gets a "Top X%" label. Small fields
-  // and last place still use vs-average wording. "Top X%" is held to 1-99.
-  function standing(above, others, you, avg) {
+  // Dec 5: never "#N of M". Total Score and By Category share this function. A below-average
+  // score never gets "Top X%". `above` is the number of other scores strictly above this one,
+  // so ties share the best rank. A max possible score, or anyone tied for highest (rank 1),
+  // reads "Top score". "Top X%" is held to 1-99.
+  // atOrAbove includes ties; when the score is the max possible those ties cannot be ahead,
+  // so the strict count is 0. A server `strict` count (others_above) wins when present.
+  function strictAbove(atOrAbove, you, max, strict) {
+    if (strict != null && Number.isFinite(Number(strict)) && Number(strict) >= 0) return Math.round(Number(strict));
+    if (you != null && max != null && Number.isFinite(Number(you)) && Number.isFinite(Number(max)) && Number(you) >= Number(max)) return 0;
+    if (atOrAbove == null || !Number.isFinite(Number(atOrAbove)) || Number(atOrAbove) < 0) return null;
+    return Math.round(Number(atOrAbove));
+  }
+  function standing(above, others, you, avg, maxScore) {
     const a = Number(above), o = Number(others);
     if (above == null || others == null || !Number.isFinite(a) || !Number.isFinite(o) || o < 0 || a < 0) return null;
     const n = Math.round(o) + 1, rank = Math.min(n, Math.round(a) + 1);
     const has = you != null && avg != null && Number.isFinite(Number(you)) && Number.isFinite(Number(avg));
     const delta = has ? Number(you) - Number(avg) : null;
+    const isMax = maxScore != null && you != null && Number.isFinite(Number(you)) && Number.isFinite(Number(maxScore)) && Number(you) >= Number(maxScore);
+    // Tied or unique first, or a score equal to the cap (1000 / 5000), is "Top score" — never "Top 70%".
+    if (isMax || rank === 1) return { kind: "best", rank: 1, n: n, pct: null };
     if (n <= 2 || rank === n || (delta != null && delta <= 0)) {
       const tone = delta != null ? (delta > 0 ? "up" : delta < 0 ? "down" : "even")
-        : (rank === 1 && n > 1 ? "up" : rank === n && n > 1 ? "down" : "even");
+        : (rank === n && n > 1 ? "down" : "even");
       return { kind: "vs", rank: rank, n: n, pct: null, tone: tone };
     }
     return { kind: "top", rank: rank, n: n, pct: Math.max(1, Math.min(99, Math.ceil(100 * rank / n))) };
   }
   function standingLabel(s) {
     if (!s) return null;
+    if (s.kind === "best") return { kind: "best", key: "Top score", pct: null, rank: s.rank, n: s.n };
     if (s.kind === "top") return { kind: "top", key: "Top {0}%", pct: s.pct, rank: s.rank, n: s.n };
     const key = s.tone === "up" ? "Above average" : s.tone === "down" ? "Below average" : "At the average";
     return { kind: "vs", key: key, pct: null, rank: s.rank, n: s.n };
@@ -526,6 +543,7 @@
     percentile: percentile,
     standing: standing,
     standingLabel: standingLabel,
+    strictAbove: strictAbove,
     scoreBin: scoreBin,
     categoryBin: categoryBin,
     wireScores: wireScores,

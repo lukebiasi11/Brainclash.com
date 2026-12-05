@@ -147,7 +147,7 @@
     "Collection stays off. This view does not download scores or send results. Counts would be completed games, not verified players.": "La recolección sigue apagada. Esta vista no descarga puntajes ni envía resultados. El conteo sería de juegos terminados, no de jugadores verificados.",
     "Not enough players yet today": "Todavía no hay suficientes jugadores hoy",
     "Today's Competition": "La competencia de hoy", "Total Score": "Puntaje total", "By Category": "Por categoría",
-    "Player average": "Promedio de los jugadores", "Percentile": "Percentil", "Top {0}%": "Top {0}%", "Rank": "Puesto", "#{0} of {1}": "#{0} de {1}", "Above average": "Por encima del promedio", "Below average": "Por debajo del promedio", "At the average": "En el promedio",
+    "Player average": "Promedio de los jugadores", "Percentile": "Percentil", "Top {0}%": "Top {0}%", "Rank": "Puesto", "#{0} of {1}": "#{0} de {1}", "Above average": "Por encima del promedio", "Below average": "Por debajo del promedio", "At the average": "En el promedio", "Top score": "Puntuación más alta",
     "Your score range": "Tu rango de puntaje", "Other completed games": "Otros juegos terminados",
     "No other results yet": "Aún no hay otros resultados", "Loading…": "Cargando…", "Saved": "Guardado", "Retry comparison": "Reintentar la comparación", "More players": "Más jugadores", "vs average": "vs el promedio",
     "↑ Number of completed games": "↑ Número de juegos terminados",
