@@ -101,13 +101,13 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     v = await until(x => x.state === "ready" && x.standing && x.standing !== "—", 6000);
     check("360 case: finish re-posted and the card re-read, last place is Below average (not a board rank)", v, v && v.n.save >= 2 && v.n.day >= 2 && v.standing === "Below average");
     // 2. "unavailable" twice, then the read works.
-    await card(null, [{ ok: true }], [B({ ok: true, comparison_available: true, reason: "ok" }), { state: "quiet", reason: "unavailable" }, B(full(9, 0))]);
+    await card(null, [{ ok: true }], [B({ ok: true, comparison_available: true, reason: "ok" }), { state: "quiet", reason: "unavailable" }, B(full(9, 0, { rest_average: 2000 }))]);
     v = await until(x => x.state === "quiet", 2000);
     check("unavailable shows Loading while it retries, not the empty copy", v, v && v.quiet === "Loading…");
     v = await until(x => x.state === "ready", 9000);
     check("unavailable is re-read until it works", v, v && v.state === "ready" && v.standing === "Top 10%");
     // 3. Cancelled / timed-out read after a good save.
-    await card(null, [{ ok: true }], [{ state: "quiet", reason: "network" }, B(full(3, 1))]);
+    await card(null, [{ ok: true }], [{ state: "quiet", reason: "network" }, B(full(3, 1, { rest_average: 2000 }))]);
     v = await until(x => x.state === "ready", 5000);
     check("a cancelled read is retried", v, v && v.state === "ready" && v.standing === "Top 50%");
     // 4. Too few players: others have finished, so never "No other results yet".
@@ -125,12 +125,13 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
       [0, 0, "At the average", { rest_average: 3360 }],
       [1, 0, "Above average", { rest_average: 2000 }],
       [1, 1, "Below average", { rest_average: 4486 }],
-      [2, 0, "Top 34%", {}],
+      [2, 0, "Top 34%", { rest_average: 2000 }],
       [2, 2, "Below average", {}],
       [3, 3, "Below average", {}],
-      [9, 0, "Top 10%", {}],
+      [9, 0, "Top 10%", { rest_average: 2000 }],
       [9, 9, "Below average", {}],
-      [9, 8, "Top 90%", {}]
+      [9, 8, "Top 90%", { rest_average: 2000 }],
+      [9, 8, "Below average", { rest_average: 4486 }]
     ];
     for (const [rest, above, want, extra] of cases) {
       await card(null, [{ ok: true }], [B(full(rest, above, extra))]);
@@ -146,6 +147,27 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     check("saved + failed read shows Loading, not Saved + Retry", v, v && v.quiet === "Loading…" && v.retry === false);
     v = await until(x => x.state === "ready", 5000);
     check("saved + failed read then fills with Below average (Elena-style last of 10)", v, v && v.standing === "Below average" && v.retry === false);
+    // Tester #186: World Rush 472 vs average 751 showed "Top 82%" while Total Score said "Below average".
+    const owen = [472, 200, 750, 700, 200]; // 2,322
+    const owenBody = Object.assign({}, full(10, 10), { rest_average: 4242, rest_category_average: [751, 800, 900, 800, 700], others_at_or_above: 10, category_at_or_above: [8, 9, 6, 7, 9] });
+    await ev(cdp, `(() => {
+      const real = window.FieldCompare;
+      window.__n = { save: 0, day: 0 };
+      window.FieldCompare = Object.assign({}, real, {
+        watch: null,
+        backfillToday: () => Promise.resolve({ ok: true }),
+        dayFor: () => Promise.resolve(real.interpret({ status: 200, body: ${JSON.stringify(owenBody).replace('`','')} }))
+      });
+      window.FIELD_COMPARE_ENABLED = true;
+      DGTest.openResults(BCDaily.todayKey(), ${JSON.stringify(owen)});
+      return true;
+    })()`);
+    v = await until(x => x.state === "ready", 3000);
+    check("Owen total 2322 vs 4242 is Below average", v, v && v.standing === "Below average");
+    const cat = await ev(cdp, `(() => { document.querySelector("[data-g1-view=category]").click(); const g = document.getElementById("results-g1"); return { mode: g.getAttribute("data-g1-mode"), standing: g.getAttribute("data-standing"), you: g.getAttribute("data-you"), rest: g.getAttribute("data-rest"), strip: (g.querySelector(".g1-strip")||{}).textContent }; })()`);
+    check("By Category WR 472 vs 751 uses the same Below average label, not Top 82%", cat, cat && cat.mode === "category" && cat.standing === "Below average" && cat.you === "472" && cat.rest === "751" && !/Top 82%/.test(cat.strip || ""));
+    const back = await ev(cdp, `(() => { document.querySelector("[data-g1-view=total]").click(); const g = document.getElementById("results-g1"); return { mode: g.getAttribute("data-g1-mode"), standing: g.getAttribute("data-standing") }; })()`);
+    check("back to Total Score stays Below average", back, back && back.mode === "total" && back.standing === "Below average");
     // By Category must not throw when the finish has not landed (categoryAtOrAbove is null).
     await card(null, [{ ok: true }], [B(full(4, null, { own_included: false, others_at_or_above: null, category_at_or_above: null }))]);
     v = await until(x => x.state === "ready", 3000);

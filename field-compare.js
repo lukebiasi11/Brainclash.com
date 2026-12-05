@@ -157,19 +157,29 @@
     if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
     return Math.round(100 * Number(above) / Number(others));
   }
-  // Dec 5 afternoon: never "#N of M". The field counts every completed game (including people who skipped
-  // the name) and does not include filler on the Daily Leaderboard, so a rank here disagreed with the board
-  // (Elena V: field #10 of 10, board #7 of 8). Small fields and last place use vs-average wording instead.
-  // Everyone else gets "Top X%" held to 1-99 (never Top 0% or Top 100%).
-  function standing(above, others) {
+  // Dec 5 afternoon: never "#N of M" (field vs named board disagreed). Dec 5 evening: Total Score and
+  // By Category share this one function. A below-average World Rush (472 vs 751) used to read "Top 82%"
+  // because the player was not last in that category; the same score vs average on Total said "Below average".
+  // If you and avg are passed, a score at or below the average never gets a "Top X%" label. Small fields
+  // and last place still use vs-average wording. "Top X%" is held to 1-99.
+  function standing(above, others, you, avg) {
     const a = Number(above), o = Number(others);
     if (above == null || others == null || !Number.isFinite(a) || !Number.isFinite(o) || o < 0 || a < 0) return null;
     const n = Math.round(o) + 1, rank = Math.min(n, Math.round(a) + 1);
-    if (n <= 2 || rank === n) {
-      const tone = rank === 1 && n > 1 ? "up" : rank === n && n > 1 ? "down" : "even";
+    const has = you != null && avg != null && Number.isFinite(Number(you)) && Number.isFinite(Number(avg));
+    const delta = has ? Number(you) - Number(avg) : null;
+    if (n <= 2 || rank === n || (delta != null && delta <= 0)) {
+      const tone = delta != null ? (delta > 0 ? "up" : delta < 0 ? "down" : "even")
+        : (rank === 1 && n > 1 ? "up" : rank === n && n > 1 ? "down" : "even");
       return { kind: "vs", rank: rank, n: n, pct: null, tone: tone };
     }
     return { kind: "top", rank: rank, n: n, pct: Math.max(1, Math.min(99, Math.ceil(100 * rank / n))) };
+  }
+  function standingLabel(s) {
+    if (!s) return null;
+    if (s.kind === "top") return { kind: "top", key: "Top {0}%", pct: s.pct, rank: s.rank, n: s.n };
+    const key = s.tone === "up" ? "Above average" : s.tone === "down" ? "Below average" : "At the average";
+    return { kind: "vs", key: key, pct: null, rank: s.rank, n: s.n };
   }
   function scoreBin(total) {
     if (!Number.isFinite(Number(total))) return 0;
@@ -290,7 +300,9 @@
       // A sign-in that never arrives is not worth two more 8s waits. A fetch that aborted is.
       if (!token) return quiet("network", { retryable: false });
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, Math.max(0, deadlineMs() - (Date.now() - started)));
+      // The GET/POST gets a full deadline of its own. Subtracting the sign-in wait used to abort a
+      // healthy day read a second or two after it started, and the card sat empty for ~8–10s.
+      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, deadlineMs());
       const base = String(c.url).replace(/\/$/, "") + "/functions/v1/field-compare/";
       let url = base + op;
       const headers = { apikey: c.publishableKey, Authorization: "Bearer " + token };
@@ -346,14 +358,18 @@
     if (result.retryable === false) return false;
     return /^(network|unavailable|rate_limited|db_unavailable|not_configured)$/.test(result.reason || "");
   }
+  const days = new Map();
   function dayFor(session) {
     const why = blocked(session);
     if (why) return Promise.resolve(quiet(why));
     if (!session || !validDay(session.key)) return Promise.resolve(quiet("invalid"));
+    const key = session.key;
+    if (days.has(key)) return days.get(key);
     // Dec 5: the first day GET was often cancelled at 8s on a phone (cold function). A second try with a
     // fresh deadline usually lands in under a second. Do those retries here so the card is not left on
-    // "Saved / Retry" for the long UI backoff.
-    return (async () => {
+    // "Saved / Retry" for the long UI backoff. In-flight reads are shared so the overlay prefetch and
+    // the card load are the same request.
+    const job = (async () => {
       const n = Number(cfg().dayRetries);
       const extra = Number.isFinite(n) ? Math.max(0, n) : 2;
       let last = await call("day", session, null);
@@ -363,6 +379,9 @@
       }
       return last;
     })();
+    days.set(key, job);
+    job.then(() => { if (days.get(key) === job) days.delete(key); }, () => { if (days.get(key) === job) days.delete(key); });
+    return job;
   }
 
   function metaAll() {
@@ -406,7 +425,7 @@
       const token = await within(started, () => tokenFor());
       if (!token) return { ok: false, error: "network" };
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, Math.max(0, deadlineMs() - (Date.now() - started)));
+      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, deadlineMs());
       const headers = { apikey: c.publishableKey, Authorization: "Bearer " + token, "Content-Type": "application/json" };
       const init = { method: "POST", headers: headers, body: JSON.stringify(op === "finish" ? { runId: runId, day: day, scores: scores } : { runId: runId, day: day }) };
       if (ctrl) init.signal = ctrl.signal;
@@ -467,17 +486,46 @@
     };
   }
 
+  const warms = new Map();
+  // Kick off backfill + the day read as soon as the name step ends (the completion overlay is still up),
+  // so the Competition card can be ready on first look instead of waiting another 8s. Same promise is
+  // reused if the results card starts its own load.
+  function warm(session, today) {
+    const why = blocked(session);
+    if (why) return Promise.resolve({ saved: null, result: quiet(why) });
+    if (!session || !validDay(session.key)) return Promise.resolve({ saved: null, result: quiet("invalid") });
+    const key = session.key;
+    if (warms.has(key)) return warms.get(key);
+    const fc = (typeof window !== "undefined" && window.FieldCompare) ? window.FieldCompare : null;
+    const doSave = (fc && fc.backfillToday) || backfillToday;
+    const doDay = (fc && fc.dayFor) || dayFor;
+    const job = (async () => {
+      const saveJob = doSave(session, today || session.key);
+      const dayJob = doDay(session);
+      const saved = await saveJob;
+      let result = await dayJob;
+      if (saved && saved.ok && (softDay(result) || (result && result.ownMissing))) result = await doDay(session);
+      return { saved: saved, result: result };
+    })();
+    warms.set(key, job);
+    // Share only while in flight so a later Retry or watch re-read is not stuck on the first answer.
+    job.then(() => { if (warms.get(key) === job) warms.delete(key); }, () => { if (warms.get(key) === job) warms.delete(key); });
+    return job;
+  }
+
   return {
     blocked: blocked,
     onPlay: onPlay,
     onFinish: onFinish,
     dayFor: dayFor,
+    warm: warm,
     backfillToday: backfillToday,
     saveView: saveView,
     watch: watch,
     interpret: interpret,
     percentile: percentile,
     standing: standing,
+    standingLabel: standingLabel,
     scoreBin: scoreBin,
     categoryBin: categoryBin,
     wireScores: wireScores,
