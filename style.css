@@ -1261,6 +1261,10 @@ body.in-game .game-body.reveal-play{overflow:hidden;min-height:0}
 body.in-game .game-body.reveal-play .reveal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 body.in-game .game-body.reveal-play > form.answer{flex:none;margin-top:6px;margin-bottom:max(8px,env(safe-area-inset-bottom))}
 body.in-game .game-body.reveal-play > .q-diff{flex:none}
+/* Dec 5: answered MVP clue question. The clue list gives up its space so Next is never below the fold. */
+body.in-game .game-body.reveal-play.rv-over .reveal-scroll{flex:0 1 auto;min-height:0}
+body.in-game .game-body.reveal-play.rv-over > :not(.reveal-scroll){flex-shrink:0}
+body.in-game .game-body.reveal-play.rv-over{overflow-y:auto}
 /* MVP clue screen (rvl1a). Clues pop in, nothing else moves: the answer bar is pinned to the bottom, Next clue keeps its space. */
 @keyframes rv-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @keyframes rv-fade{from{opacity:0}to{opacity:1}}

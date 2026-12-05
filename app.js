@@ -632,6 +632,10 @@ function answerAmount(formatted, unit) {
 // column above the Next button (never fixed over the score or the action bar).
 // spec: { ok, answer, skipped, timedOut, reveal, extra, quiet, pts, clue }
 function answerBanner(parent, spec) {
+  // Dec 5: drop the keyboard as soon as the answer is in. Disabling a focused input does not fire blur, so iOS kept
+  // the keyboard up and the explanation, category score and Next sat under it (MVP Q3 at 375). The fit pass re-runs
+  // when the keyboard has gone.
+  dropKeyboard(parent);
   if (!parent) return null;
   spec = spec || {};
   parent.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove());
@@ -670,12 +674,18 @@ function afterBanner(parent, node) {
 // One-shot button: ignores double-clicks and key-repeat.
 // Once an answer is locked, the Next/Continue button appears: freeze every running timer on the
 // screen and remove Skip (applies to every mode, since they all advance through nextBtn/catDone).
+function dropKeyboard(scope) {
+  const ae = document.activeElement;
+  if (!ae || !/^(INPUT|TEXTAREA)$/.test(ae.tagName) || !(scope && scope.contains ? scope.contains(ae) : true)) return;
+  try { ae.blur(); } catch (e) {}
+  scheduleFit(); setTimeout(scheduleFit, 400); setTimeout(scheduleFit, 900);
+}
 function answerLocked() {
   timers.forEach(t => t.stop());
   document.querySelectorAll("#app .timer").forEach(t => t.classList.add("stopped"));
   document.querySelectorAll("#app .skip-btn").forEach(b => b.remove());
 }
-function nextBtn(parent, label, fn) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) answerLocked(); let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < 300) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
+function nextBtn(parent, label, fn) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) { answerLocked(); dropKeyboard(parent.closest(".game-body")); } let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < 300) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
 // Sticky bottom bar for the main action on game screens (always reachable on phones).
 const actionBar = body => { const bar = h("div", { class: "action-bar" }); body.append(bar); return bar; };
 // Visible Skip control for every play screen — lives in the action bar so it stays above the browser chrome.
@@ -2076,7 +2086,11 @@ function revealQuestion(body, q, value, seconds, done) {
     timer && timer.stop();
     release();
     body.classList.remove("rv-live");
+    // Dec 5: after the answer the clue area stops filling the screen (it shrinks and scrolls inside itself when
+    // space is short), so the banner, explanation, category score and Next always fit on screen at 360-430 wide.
+    body.classList.add("rv-over");
     scroll.className = "reveal-scroll";
+    dropKeyboard(body); // before disabling: a disabled input never fires blur, so iOS kept the keyboard up
     input.disabled = true;
     form.querySelector("button")?.remove();
     next.remove();
@@ -3038,6 +3052,13 @@ function g1Percent(above, others) {
   if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
   return Math.round(100 * Number(above) / Number(others));
 }
+// Dec 5: rank 1 showed "Top 0%" and last of 4 showed "Top 100%". The label now comes from FieldCompare.standing:
+// "#2 of 2" for small fields and last place, otherwise "Top X%" held to 1-99.
+function g1Standing(above, others) {
+  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others) : null;
+  if (!s) return { label: "—", pct: null };
+  return s.kind === "rank" ? { label: tr("#{0} of {1}", s.rank, s.n), pct: null, rank: s.rank, n: s.n } : { label: tr("Top {0}%", s.pct), pct: s.pct, rank: s.rank, n: s.n };
+}
 function g1OnSection() {
   const practice = !!(session && session.practice);
   const preview = /[?&]preview=\d{4}-\d{2}-\d{2}\b/.test(location.search);
@@ -3088,7 +3109,16 @@ function g1OnSection() {
       if (!skipped && saved) { status.textContent = tr("Saved"); retryBtn.hidden = false; }
       else {
         retryBtn.hidden = true;
-        if (!skipped) status.textContent = snap ? tr("No other results yet") : (window.FieldCompare && session ? tr("Loading…") : tr("No other results yet"));
+        // Dec 5: "No other results yet" only when nobody else has finished. A read that failed is retried
+        // (Loading…), then offers Retry; too few players for a fair compare says so instead of "no results".
+        if (!skipped) {
+          const reason = snap && snap.reason;
+          if (!snap) status.textContent = window.FieldCompare && session ? tr("Loading…") : tr("No other results yet");
+          else if (reason === "below_threshold") status.textContent = snap.restFinishes > 0 ? tr("Not enough players yet today") : tr("No other results yet");
+          else if (view.retry && (retryTimer || retryN < 4)) status.textContent = tr("Loading…");
+          else if (view.retry) { status.textContent = tr("Comparison unavailable"); retryBtn.hidden = false; }
+          else status.textContent = tr("No other results yet");
+        }
       }
       return;
     }
@@ -3110,17 +3140,19 @@ function g1OnSection() {
       else if (ownBin >= 0) folded[ownBin] += 1;
       bins = folded;
     } else if (ownBin >= 0 && ownBin < bins.length) bins[ownBin] += 1;
-    const pct = g1Percent(above, snap.restFinishes);
+    const stand = g1Standing(above, snap.restFinishes);
+    const pct = stand.pct;
     const delta = Math.round(you - avg);
     section.setAttribute("data-you", String(Math.round(you)));
     section.setAttribute("data-rest", String(Math.round(avg)));
     section.setAttribute("data-percentile", pct == null ? "" : String(pct));
+    section.setAttribute("data-standing", stand.label);
     section.setAttribute("data-delta", String(delta));
     section.setAttribute("data-bin", String(ownBin));
     strip.append(
       h("div", {}, h("span", {}, tr("Your score")), h("b", {}, fmt(you))),
       h("div", {}, h("span", {}, tr("Player average")), h("b", {}, fmt(avg))),
-      h("div", {}, h("span", {}, tr("Percentile")), h("b", {}, pct == null ? "—" : tr("Top {0}%", pct)))
+      h("div", {}, h("span", {}, stand.rank && pct == null ? tr("Rank") : tr("Percentile")), h("b", {}, stand.label))
     );
     const xTicks = mode === "total" ? [0, 1000, 2000, 3000, 4000, 5000] : (catCap === 1000 ? [0, 200, 400, 600, 800, 1000] : [0, 100, 200, 300, 400]);
     const xMax = mode === "total" ? 5000 : catCap;
@@ -3153,15 +3185,18 @@ function g1OnSection() {
       if (retryTimer || retryN >= 4 || !section.isConnected) return;
       const wait = [1500, 4000, 9000, 15000][retryN] || 15000;
       retryN += 1;
-      retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) readDay(); }, wait);
+      retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) load(false); }, wait);
     };
     const apply = result => {
       if (!section.isConnected) { if (stop) stop(); if (retryTimer) clearTimeout(retryTimer); return; }
-      snap = result && result.state === "ready" ? result : { state: "quiet", reason: (result && result.reason) || "network" };
+      snap = result && (result.state === "ready" || result.state === "quiet") ? result : { state: "quiet", reason: (result && result.reason) || "network" };
       paint();
       const view = FieldCompare.saveView ? FieldCompare.saveView(lastSave, snap) : { saved: false, retry: false };
-      if (view.saved && view.retry) scheduleQuietRetry();
+      // Dec 5: any retryable answer re-runs the whole load (post the finish if it has not landed, then read),
+      // not just the read, and not only after a successful save.
+      if (view.retry) scheduleQuietRetry();
       else if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      paint();
     };
     const readDay = () => window.FieldCompare.dayFor(session).then(result => apply(result)).catch(() => apply(null));
     const load = fromWatch => {
@@ -3169,7 +3204,7 @@ function g1OnSection() {
       const job = window.FieldCompare.backfillToday ? window.FieldCompare.backfillToday(session, clock) : Promise.resolve(null);
       Promise.resolve(job).then(saved => {
         if (!section.isConnected) { if (stop) stop(); return null; }
-        if (saved && saved.ok) { lastSave = saved; retryN = 0; paint(); }
+        if (saved && saved.ok) { if (!saved.skipped && !(lastSave && lastSave.ok)) retryN = 0; lastSave = saved; paint(); }
         else if (!lastSave) lastSave = saved;
         return readDay();
       }).catch(() => apply(null));
@@ -3177,7 +3212,8 @@ function g1OnSection() {
     retryBtn.addEventListener("click", () => {
       retryN = 0;
       if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
-      readDay();
+      status.textContent = tr("Loading…"); retryBtn.hidden = true;
+      load(false);
     });
     if (window.FieldCompare.watch) stop = window.FieldCompare.watch(() => load(true));
     load(false);
@@ -3383,8 +3419,8 @@ let topPctNow = null, topPctKey = null; // "Top X% today" for the share text; se
 function topPercentOf(got) {
   if (!got || got.realRank == null || got.realTotal == null) return null;
   const rank = Number(got.realRank), total = Number(got.realTotal);
-  if (!(total >= 10) || !(rank >= 1) || rank > total) return null;
-  return Math.max(1, Math.min(100, Math.ceil(rank / total * 100)));
+  if (!(total >= 10) || !(rank >= 1) || rank >= total) return null; // Dec 5: last place never brags "Top 100%"
+  return Math.max(1, Math.min(99, Math.ceil(rank / total * 100)));
 }
 function loadTopPercent(done) {
   if (session && session.practice) return;
