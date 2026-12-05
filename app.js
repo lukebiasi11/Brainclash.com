@@ -2724,7 +2724,8 @@ function thinkFastPerception() {
   }
 }
 function thinkFastCityStreet() {
-  CityStreet.run({
+  try {
+  const run = CityStreet.run({
     seed: "citystreet|" + session.key,
     day: session.key,
     tr: tr,
@@ -2735,6 +2736,10 @@ function thinkFastCityStreet() {
     onRound: track,
     onDone: (total, detail, body) => catDone(body, total, detail)
   });
+  if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
+  } catch (e) {
+    showSlot5Fallback();
+  }
 }
 function thinkFastReaction() {
   const seed = "reaction|" + session.key;
@@ -2783,9 +2788,9 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec5a",
+  MemoryMatch: "memory-match.js?v=s5f2a",
   EagleEye: "eagle-eye.js?v=s5f1a",
-  CityStreet: "city-street.js?v=dec4a",
+  CityStreet: "city-street.js?v=s5f2a",
   ReactionTap: "reaction-tap.js?v=s5f1a"
 };
 function loadScriptOnce(src) {

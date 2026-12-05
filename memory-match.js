@@ -174,6 +174,21 @@
     return e;
   }
   function nowMs() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+  // Like setTimeout, but only time the page is visible counts (and a silent freeze counts as at
+  // most 200 ms). Used for "Get ready" and the 1.5 s peek, so switching apps or locking the phone
+  // never uses up the peek before the player has seen the board.
+  function visibleTimeout(ms, fn) {
+    let left = ms, last = nowMs();
+    const hidden = () => typeof document !== "undefined" && document.visibilityState === "hidden";
+    const tick = () => {
+      const t = nowMs();
+      if (!hidden()) left -= Math.min(200, Math.max(0, t - last));
+      last = t;
+      if (left <= 0) { fn(); return; }
+      setTimeout(tick, Math.min(50, Math.max(16, left)));
+    };
+    setTimeout(tick, Math.min(50, Math.max(16, ms)));
+  }
   function connected(el) { return !!(el && el.isConnected !== false); }
   // One frame later, or 100 ms later if the browser stops delivering frames (some in-app browsers and
   // WebViews). Gameplay clocks must never depend on requestAnimationFrame alone.
@@ -366,13 +381,13 @@
       if (env.scheduleFit) env.scheduleFit();
       msgEl.textContent = tr("Get ready…");
       msgEl.className = "mm-msg";
-      window.setTimeout(() => {
+      visibleTimeout(reducedMotion() ? 200 : PEEK_LEAD_MS, () => {
         if (!connected(body)) return;
         layout(); sizeLocked = true;
         state.peeking = true;
         msgEl.textContent = tr("Memorize the board…");
         paint(); paintHud();
-        window.setTimeout(() => {
+        visibleTimeout(PEEK_MS, () => {
           if (!connected(body)) return;
           state.peeking = false;
           state.busy = false;
@@ -387,8 +402,8 @@
             raf = nextFrame(tick);
           };
           raf = nextFrame(tick);
-        }, PEEK_MS);
-      }, reducedMotion() ? 200 : PEEK_LEAD_MS);
+        });
+      });
     });
   }
 

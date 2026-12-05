@@ -1,5 +1,5 @@
-// Slot-5 stress test in a real browser (phone emulation, touch, 6x slow CPU): Reaction Tap (12/03)
-// and Cup Shuffle + Track the Dot (12/02). Covers switching apps mid-round (page hidden and frozen),
+// Slot-5 stress test in a real browser (phone emulation, touch, 6x slow CPU): Reaction Tap (12/03),
+// Cup Shuffle + Track the Dot (12/02), Memory Match (12/05) and City Street (12/04, 11/30). Covers switching apps mid-round (page hidden and frozen),
 // rotating the phone mid-round, double taps, Reduce Motion, and three games back to back in one page.
 // Circles, cups and dots must not move or expire while the page is hidden, nothing may render
 // outside the arena, a perfect player must score 1,000, and there must be no JS errors.
@@ -179,6 +179,59 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (s.score === 1000 && s.detail === "375/625") pass(label + ": perfect play scores 1,000"); else fail(label + " score", s);
   }
 
+  async function playMemory(day, opts) {
+    await fresh(day);
+    await pressButton(/^Start Memory Match$/i);
+    const label = day + " Memory Match " + JSON.stringify(opts);
+    if (opts.away) {
+      if (!(await waitFor(`/Memorize/.test((document.querySelector(".mm-msg") || {}).textContent || "")`, 10000))) throw new Error("no peek");
+      await away(opts.away);
+      const s = await ev(cdp, `({ msg: document.querySelector(".mm-msg").textContent, up: document.querySelectorAll(".mm-card.up").length })`);
+      if (/Memorize/.test(s.msg) && s.up === 16) pass(label + ": the peek waits while hidden"); else fail(label + " peek ran out while hidden", s);
+    }
+    if (!(await waitFor(`/Go!/.test((document.querySelector(".mm-msg") || {}).textContent || "")`, 15000))) throw new Error("memory never started");
+    const cards = await ev(cdp, `[...document.querySelectorAll(".mm-card")].map(b => { const r = b.getBoundingClientRect(); return { e: b.querySelector(".mm-emoji").textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, vis: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }; })`);
+    if (cards.length === 16 && cards.every(c => c.vis)) pass(label + ": all 16 cards fit on screen"); else fail(label + " cards off screen", cards.filter(c => !c.vis).length);
+    const pairs = {};
+    cards.forEach((c, i) => { (pairs[c.e] = pairs[c.e] || []).push(i); });
+    for (const [a, b] of Object.values(pairs)) {
+      await tap(cards[a].x, cards[a].y); if (opts.double) await tap(cards[a].x, cards[a].y);
+      await tap(cards[b].x, cards[b].y);
+      await sleep(320);
+    }
+    await waitFor(`DGTest.state().scores.length >= 5`, 10000);
+    const s = await ev(cdp, lastDetail);
+    if (s.score === 1000 && /^8\/8\|/.test(s.detail)) pass(label + ": perfect play scores 1,000"); else fail(label + " score", s);
+  }
+  async function playCity(day, opts) {
+    await fresh(day);
+    await pressButton(/^Start City Street$/i);
+    await pressButton(/^Start$/i);
+    const label = day + " City Street " + JSON.stringify(opts);
+    if (!(await waitFor(`document.querySelectorAll(".cs-frame svg").length === 2`, 10000))) throw new Error("no scenes");
+    await sleep(400);
+    if (opts.leave) {
+      await ev(cdp, `document.querySelector(".brand").click()`);
+      await sleep(800);
+      const locked = await ev(cdp, `document.documentElement.classList.contains("cs-lock") || document.body.classList.contains("cs-lock")`);
+      if (!locked) pass(label + ": leaving mid-game releases the scroll lock"); else fail(label + " page stays scroll-locked after leaving");
+      return;
+    }
+    const geo = () => ev(cdp, `(() => { const svgs = [...document.querySelectorAll(".cs-frame svg")]; const a = svgs[0].getBoundingClientRect(), b = svgs[1].getBoundingClientRect();
+      return { fit: a.top >= 0 && b.bottom <= innerHeight + 1 && document.scrollingElement.scrollHeight <= innerHeight + 1, diffs: CityStreet.sceneFor("${day}").diffs.map(d => ({ x: b.left + d.x / CityStreet.VW * b.width, y: b.top + d.y / CityStreet.VH * b.height })) }; })()`);
+    let g = await geo();
+    if (g.fit) pass(label + ": both pictures fit without scrolling"); else fail(label + " pictures do not fit");
+    for (let k = 0; k < g.diffs.length; k++) {
+      g = await geo();
+      const d = g.diffs[k];
+      await tap(d.x, d.y); await sleep(80); await tap(d.x, d.y);
+      await sleep(450);
+    }
+    await waitFor(`DGTest.state().scores.length >= 5`, 10000);
+    const s = await ev(cdp, lastDetail);
+    if (s.score > 0 && /^8\/8\|/.test(s.detail)) pass(label + ": every difference found by double tap (" + s.score + ")"); else fail(label + " score", s);
+  }
+
   try {
     await cdp.send("Page.navigate", { url: origin + "/index.html?preview=2026-12-03&dgtest" });
     if (!(await waitFor(`window.DGTest && window.BCPreview && window.ReactionTap && window.EagleEye`))) throw new Error("page did not boot");
@@ -190,6 +243,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
     await playReaction("2026-11-29", { double: true });
     await playBrainTeaser("2026-11-28", {});
+    await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+    await playMemory("2026-12-05", { away: 2500 });
+    await playMemory("2026-12-01", { double: true });
+    await playCity("2026-12-04", { leave: true });
+    await playCity("2026-12-04", {});
+    await playCity("2026-11-30", {});
     const after = await ev(cdp, `Object.keys(localStorage).filter(k => /^dg-\\d{4}-|^dg-stats/.test(k)).length`);
     if (after === before) pass("?preview saved nothing"); else fail("preview saved", { before, after });
     if (!errors.length) pass("no JS errors"); else fail("JS errors", errors.slice(0, 5));
