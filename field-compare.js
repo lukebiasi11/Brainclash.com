@@ -157,15 +157,18 @@
     if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
     return Math.round(100 * Number(above) / Number(others));
   }
-  // Dec 5: what the card shows for "where you stand". above = other games at or above yours, others = other
-  // finished games. The field is n = others + 1 and your rank is above + 1 (ties count as ahead of you).
-  // Small fields (n <= 2) and last place get rank words ("#2 of 2"); everyone else gets "Top X%" with X
-  // rounded up from rank / n and held to 1-99, so first place is never "Top 0%" and nobody is "Top 100%".
+  // Dec 5 afternoon: never "#N of M". The field counts every completed game (including people who skipped
+  // the name) and does not include filler on the Daily Leaderboard, so a rank here disagreed with the board
+  // (Elena V: field #10 of 10, board #7 of 8). Small fields and last place use vs-average wording instead.
+  // Everyone else gets "Top X%" held to 1-99 (never Top 0% or Top 100%).
   function standing(above, others) {
     const a = Number(above), o = Number(others);
     if (above == null || others == null || !Number.isFinite(a) || !Number.isFinite(o) || o < 0 || a < 0) return null;
     const n = Math.round(o) + 1, rank = Math.min(n, Math.round(a) + 1);
-    if (n <= 2 || rank === n) return { kind: "rank", rank: rank, n: n, pct: null };
+    if (n <= 2 || rank === n) {
+      const tone = rank === 1 && n > 1 ? "up" : rank === n && n > 1 ? "down" : "even";
+      return { kind: "vs", rank: rank, n: n, pct: null, tone: tone };
+    }
     return { kind: "top", rank: rank, n: n, pct: Math.max(1, Math.min(99, Math.ceil(100 * rank / n))) };
   }
   function scoreBin(total) {
@@ -284,7 +287,8 @@
       const runId = runIdFor(day);
       if (!runId || !validDay(day)) return quiet("invalid");
       const token = await within(started, () => tokenFor());
-      if (!token) return quiet("network");
+      // A sign-in that never arrives is not worth two more 8s waits. A fetch that aborted is.
+      if (!token) return quiet("network", { retryable: false });
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
       timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, Math.max(0, deadlineMs() - (Date.now() - started)));
       const base = String(c.url).replace(/\/$/, "") + "/functions/v1/field-compare/";
@@ -336,11 +340,29 @@
     }).catch(() => {});
   }
 
+  function softDay(result) {
+    if (result && result.ownMissing) return true;
+    if (!result || result.state !== "quiet") return false;
+    if (result.retryable === false) return false;
+    return /^(network|unavailable|rate_limited|db_unavailable|not_configured)$/.test(result.reason || "");
+  }
   function dayFor(session) {
     const why = blocked(session);
     if (why) return Promise.resolve(quiet(why));
     if (!session || !validDay(session.key)) return Promise.resolve(quiet("invalid"));
-    return call("day", session, null);
+    // Dec 5: the first day GET was often cancelled at 8s on a phone (cold function). A second try with a
+    // fresh deadline usually lands in under a second. Do those retries here so the card is not left on
+    // "Saved / Retry" for the long UI backoff.
+    return (async () => {
+      const n = Number(cfg().dayRetries);
+      const extra = Number.isFinite(n) ? Math.max(0, n) : 2;
+      let last = await call("day", session, null);
+      for (let i = 0; i < extra && softDay(last); i++) {
+        await pause(i === 0 ? 400 : 800);
+        last = await call("day", session, null);
+      }
+      return last;
+    })();
   }
 
   function metaAll() {

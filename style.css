@@ -904,6 +904,9 @@ body.fx-finale .result-modal__card,body.fx-finale .final.fx-gold-card{
   box-shadow:0 0 0 3px #F2C230, 0 0 48px rgba(242,194,48,.6);
 }
 .final[data-fx=rain],.final[data-fx=breeze],.final[data-fx=sparkle],.final[data-fx=confetti],.final[data-fx=finale],.final.fx-deflate,.final.fx-gold-card{position:relative;z-index:2002}
+/* Dec 5: tumbleweeds were painting over the DAILY DOSE wordmark and Post to X / Copy. Keep the breeze
+   canvas behind those, while confetti/finale can still burst over the page. */
+body.fx-breeze .hero.small,body.fx-breeze .share-row,body.fx-breeze pre.share{position:relative;z-index:2002}
 .fx-weather,.quip-delta{
   margin:8px 0 0;font-size:14px;font-weight:700;letter-spacing:.02em;
 }
