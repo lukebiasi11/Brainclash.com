@@ -3054,14 +3054,14 @@ function g1Percent(above, others) {
 }
 // Dec 5: rank 1 showed "Top 0%" and last of 4 showed "Top 100%". The label now comes from FieldCompare.standing:
 // "#2 of 2" for small fields and last place, otherwise "Top X%" held to 1-99.
-function g1Standing(above, others, you, avg) {
+function g1Standing(above, others, you, avg, maxScore) {
   // One function (FieldCompare.standing + standingLabel) for Total Score and By Category, so a
   // below-average category score cannot read "Top 82%" while Total Score says "Below average".
-  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others, you, avg) : null;
+  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others, you, avg, maxScore) : null;
   const lab = s && window.FieldCompare.standingLabel ? FieldCompare.standingLabel(s) : null;
   if (!lab) return { label: "—", pct: null };
   if (lab.kind === "top") return { label: tr(lab.key, lab.pct), pct: lab.pct, rank: lab.rank, n: lab.n };
-  return { label: tr(lab.key), pct: null, rank: lab.rank, n: lab.n, kind: "vs" };
+  return { label: tr(lab.key), pct: null, rank: lab.rank, n: lab.n, kind: lab.kind || "vs" };
 }
 function g1OnSection() {
   const practice = !!(session && session.practice);
@@ -3132,8 +3132,11 @@ function g1OnSection() {
     // Dec 5: when this player's finish has not landed, categoryAtOrAbove is null (ownMissing). Don't throw.
     const rawBins = mode === "total" ? snap.scoreBins : (snap.categoryBins && snap.categoryBins[cat]);
     let bins = Array.isArray(rawBins) ? rawBins.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-    const above = mode === "total" ? snap.othersAtOrAbove : (Array.isArray(snap.categoryAtOrAbove) ? snap.categoryAtOrAbove[cat] : null);
+    const at = mode === "total" ? snap.othersAtOrAbove : (Array.isArray(snap.categoryAtOrAbove) ? snap.categoryAtOrAbove[cat] : null);
+    const givenStrict = mode === "total" ? snap.othersAbove : (Array.isArray(snap.categoryAbove) ? snap.categoryAbove[cat] : null);
     const catCap = mode === "category" ? catCapFor(session && session.key, cat) : 1000;
+    const maxScore = mode === "total" ? dayCap(session && session.key) : catCap;
+    const above = window.FieldCompare && FieldCompare.strictAbove ? FieldCompare.strictAbove(at, you, maxScore, givenStrict) : at;
     let ownBin = mode === "total" ? g1Bin(total, 500) : g1Bin(youScores[cat], 100);
     if (mode === "category" && catCap !== 1000) {
       const n = Math.max(1, Math.round(catCap / 100));
@@ -3143,7 +3146,7 @@ function g1OnSection() {
       else if (ownBin >= 0) folded[ownBin] += 1;
       bins = folded;
     } else if (ownBin >= 0 && ownBin < bins.length) bins[ownBin] += 1;
-    const stand = g1Standing(above, snap.restFinishes, you, avg);
+    const stand = g1Standing(above, snap.restFinishes, you, avg, maxScore);
     const pct = stand.pct;
     const delta = Math.round(you - avg);
     section.setAttribute("data-you", String(Math.round(you)));
@@ -3501,6 +3504,7 @@ async function doShare(btn) {
 }
 // ---- results moment: count-up, roast, tiered FX (Batch 2) ----
 const COUNT_MS = 1200, BEAT_MS = 300, LINE_MS = 250;
+let dgFx = null;
 const FX_STORM_MAX = 1499, FX_RAIN_MAX = 2100, FX_BREEZE_MIN = 2101, FX_BREEZE_MAX = 3000;
 const FX_SPARKLE_MIN = 3001, FX_SPARKLE_MAX = 3950, FX_CONFETTI_MIN = 3951, FX_CONFETTI_MAX = 4499, FX_FINALE_MIN = 4500;
 // Rain/storm only at <= 2100, never with confetti. Storm (lightning) is 0-1499; steady rain 1500-2100.
@@ -4301,8 +4305,10 @@ function weatherWord(kind) {
   return null;
 }
 function playResultsMoment(scoreEl, quipEl, tot, host, card) {
-  const kind = runFxKind(tot);
+  const kind = (dgFx && dgFx.kind) || runFxKind(tot);
   const band = scoreBand(tot);
+  const instantFx = !!(dgFx && dgFx.immediate);
+  dgFx = null;
   if (card && card.setAttribute) { card.setAttribute("data-fx", kind); card.setAttribute("data-fx-tier", band); }
   if (host && host !== card && host.setAttribute) host.setAttribute("data-fx", kind);
   if (kind === "finale" && scoreEl && scoreEl.classList) scoreEl.classList.add("fx-gold-score");
@@ -4326,7 +4332,7 @@ function playResultsMoment(scoreEl, quipEl, tot, host, card) {
     }
   };
   const goFx = () => endFx(tot, host, card);
-  if (window.BC_NO_BOOT) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
+  if (instantFx || window.BC_NO_BOOT) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
   if (prefersReduce()) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
   if (quipEl) { quipEl.style.opacity = "0"; if (quipEl.setAttribute) quipEl.setAttribute("aria-hidden", "true"); }
   countUp(scoreEl, tot, COUNT_MS, () => { fxTimeout(reveal, BEAT_MS); fxTimeout(goFx, BEAT_MS + LINE_MS); });
@@ -4569,9 +4575,12 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   _view(key, scores, opts) {
     opts = opts || {};
     const k = typeof key === "string" ? key : DGTest._key(key);
-    session = { key: k, practice: opts.practice === true, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
+    // Preview and explicit practice never post. counted is set first so countStats does not write.
+    const practice = opts.practice === true || (opts.practice !== false && !!PREVIEW_KEY);
+    session = { key: k, practice: practice, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
     topPctNow = opts.topPct == null ? null : opts.topPct; topPctKey = k;
     session.day = dayOfKey(k); session.set = getDailySet(k);
+    dgFx = opts.fx ? { kind: String(opts.fx), immediate: opts.immediate !== false } : null;
   },
   openResults(key, scores, opts) { DGTest._view(key, scores, opts); results(); },
   completionPopup(key, scores, opts) { DGTest._view(key, scores, opts); resultsPopup(); },

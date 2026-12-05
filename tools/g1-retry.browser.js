@@ -105,7 +105,7 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     v = await until(x => x.state === "quiet", 2000);
     check("unavailable shows Loading while it retries, not the empty copy", v, v && v.quiet === "Loading…");
     v = await until(x => x.state === "ready", 9000);
-    check("unavailable is re-read until it works", v, v && v.state === "ready" && v.standing === "Top 10%");
+    check("unavailable is re-read until it works", v, v && v.state === "ready" && v.standing === "Top score");
     // 3. Cancelled / timed-out read after a good save.
     await card(null, [{ ok: true }], [{ state: "quiet", reason: "network" }, B(full(3, 1, { rest_average: 2000 }))]);
     v = await until(x => x.state === "ready", 5000);
@@ -122,16 +122,17 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     check("es below threshold copy", v, v && v.quiet === "Todavía no hay suficientes jugadores hoy");
     // 5. Standing labels on the card: n = 1, 2, 3, 4, 10; first and last.
     const cases = [
-      [0, 0, "At the average", { rest_average: 3360 }],
-      [1, 0, "Above average", { rest_average: 2000 }],
+      [0, 0, "Top score", { rest_average: 3360 }],
+      [1, 0, "Top score", { rest_average: 2000 }],
       [1, 1, "Below average", { rest_average: 4486 }],
-      [2, 0, "Top 34%", { rest_average: 2000 }],
+      [2, 0, "Top score", { rest_average: 2000 }],
       [2, 2, "Below average", {}],
       [3, 3, "Below average", {}],
-      [9, 0, "Top 10%", { rest_average: 2000 }],
+      [9, 0, "Top score", { rest_average: 2000 }],
       [9, 9, "Below average", {}],
       [9, 8, "Top 90%", { rest_average: 2000 }],
-      [9, 8, "Below average", { rest_average: 4486 }]
+      [9, 8, "Below average", { rest_average: 4486 }],
+      [9, 1, "Top 20%", { rest_average: 2000 }]
     ];
     for (const [rest, above, want, extra] of cases) {
       await card(null, [{ ok: true }], [B(full(rest, above, extra))]);
@@ -168,6 +169,48 @@ const full = (rest, above, extra) => Object.assign({ ok: true, comparison_availa
     check("By Category WR 472 vs 751 uses the same Below average label, not Top 82%", cat, cat && cat.mode === "category" && cat.standing === "Below average" && cat.you === "472" && cat.rest === "751" && !/Top 82%/.test(cat.strip || ""));
     const back = await ev(cdp, `(() => { document.querySelector("[data-g1-view=total]").click(); const g = document.getElementById("results-g1"); return { mode: g.getAttribute("data-g1-mode"), standing: g.getAttribute("data-standing") }; })()`);
     check("back to Total Score stays Below average", back, back && back.mode === "total" && back.standing === "Below average");
+    // Tester #187: MVP 1,000 vs 894 read "Top 70%", Word Nerd 1,000 vs 950 read "Top 85%" because ties
+    // were counted as being ahead. Both are the cap and should read "Top score".
+    const perfect = [0, 200, 1000, 1000, 100]; // 2,300
+    const perfectBody = Object.assign({}, full(9, 8), {
+      rest_average: 4110,
+      rest_category_average: [738, 742, 894, 950, 786],
+      others_at_or_above: 8,
+      category_at_or_above: [9, 8, 6, 16, 9],
+      category_above: [9, 8, 0, 0, 9]
+    });
+    await ev(cdp, `(() => {
+      const real = window.FieldCompare;
+      window.__n = { save: 0, day: 0 };
+      window.FieldCompare = Object.assign({}, real, {
+        watch: null,
+        backfillToday: () => Promise.resolve({ ok: true }),
+        dayFor: () => Promise.resolve(real.interpret({ status: 200, body: ${JSON.stringify(perfectBody)} }))
+      });
+      window.FIELD_COMPARE_ENABLED = true;
+      DGTest.openResults(BCDaily.todayKey(), ${JSON.stringify(perfect)});
+      return true;
+    })()`);
+    v = await until(x => x.state === "ready", 3000);
+    const pickCat = async (i, name) => ev(cdp, `(() => { document.querySelector("[data-g1-view=category]").click(); const p = document.getElementById("g1-cat"); p.value = "${i}"; p.dispatchEvent(new Event("change")); const g = document.getElementById("results-g1"); return { name: "${name}", mode: g.getAttribute("data-g1-mode"), standing: g.getAttribute("data-standing"), you: g.getAttribute("data-you"), rest: g.getAttribute("data-rest"), strip: (g.querySelector(".g1-strip")||{}).textContent }; })()`);
+    const mvp = await pickCat(2, "MVP");
+    check("MVP 1000 vs 894 is Top score, not Top 70%", mvp, mvp && mvp.standing === "Top score" && mvp.you === "1000" && mvp.rest === "894" && !/Top 70%/.test(mvp.strip || ""));
+    const wn = await pickCat(3, "Word Nerd");
+    check("Word Nerd 1000 vs 950 is Top score, not Top 85%", wn, wn && wn.standing === "Top score" && wn.you === "1000" && wn.rest === "950" && !/Top 85%/.test(wn.strip || ""));
+    const midTie = Object.assign({}, full(9, 4), { rest_average: 3000, others_at_or_above: 4, others_above: 2 });
+    await ev(cdp, `(() => {
+      const real = window.FieldCompare;
+      window.FieldCompare = Object.assign({}, real, {
+        watch: null,
+        backfillToday: () => Promise.resolve({ ok: true }),
+        dayFor: () => Promise.resolve(real.interpret({ status: 200, body: ${JSON.stringify(midTie)} }))
+      });
+      window.FIELD_COMPARE_ENABLED = true;
+      DGTest.openResults(BCDaily.todayKey(), [800, 800, 800, 800, 800]);
+      return true;
+    })()`);
+    v = await until(x => x.state === "ready", 3000);
+    check("mid-field tie (2 strictly above of 9) is Top 30%, not Top 50%", v, v && v.standing === "Top 30%" && !/Top 50%/.test(v.strip || ""));
     // By Category must not throw when the finish has not landed (categoryAtOrAbove is null).
     await card(null, [{ ok: true }], [B(full(4, null, { own_included: false, others_at_or_above: null, category_at_or_above: null }))]);
     v = await until(x => x.state === "ready", 3000);
