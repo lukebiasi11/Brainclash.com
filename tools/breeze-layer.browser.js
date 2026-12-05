@@ -1,5 +1,5 @@
-// Breeze tumbleweeds must sit behind the DAILY DOSE wordmark and the Post to X / Copy buttons (Dec 5,
-// Elena V 2,572 on 375: weeds overlapped both). Confetti can still burst over the page.
+// Breeze and rain must sit behind ALL results content (Competition card, leaderboard, logo,
+// share buttons, rank line). Confetti may still burst over the page. Preview + dgtest, nothing posts.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -68,7 +68,7 @@ const SCORES = [472, 200, 1000, 700, 200]; // 2,572, mid / breeze band
       await cdp.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true });
       await cdp.send("Page.navigate", { url: origin + "/index.html?preview=2026-12-05&dgtest&lang=en" });
       await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => window.DGTest ? r(true) : Date.now() - t > 10000 ? r(false) : setTimeout(tick, 40); tick(); })`);
-      await ev(cdp, `DGTest.completionPopup("2026-12-05", ${JSON.stringify(SCORES)})`);
+      await ev(cdp, `DGTest.completionPopup("2026-12-05", ${JSON.stringify(SCORES)}, { practice: true, fx: "breeze", immediate: true })`);
       const overlay = await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => {
         const c = document.querySelector("canvas.breeze-layer, canvas.fx-canvas");
         const modal = document.querySelector(".result-modal");
@@ -90,20 +90,59 @@ const SCORES = [472, 200, 1000, 700, 200]; // 2,572, mid / breeze band
       else if (overlay.pe !== "none") fail(tag + " fx canvas still captures pointers", overlay);
       else if (!overlay.hit) fail(tag + " See results not on top of weeds", overlay);
       else pass();
-      await ev(cdp, `DGTest.openResults("2026-12-05", ${JSON.stringify(SCORES)})`);
-      const info = await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => {
-        const c = document.querySelector("canvas.breeze-layer, canvas.fx-canvas");
+      const STACK = `(() => {
+        const z = el => { if (!el) return null; const n = parseInt(getComputedStyle(el).zIndex, 10); return Number.isFinite(n) ? n : 0; };
+        const canvas = document.querySelector("canvas.breeze-layer, canvas.rain-layer, canvas.fx-canvas:not(.confetti-canvas)");
+        const confetti = document.querySelector("canvas.confetti-canvas");
+        const g1 = document.getElementById("results-g1") || document.querySelector(".g1-card");
+        const board = document.querySelector("[data-day-board], .board, #day-board");
         const logo = document.querySelector(".hero.small");
         const row = document.querySelector(".share-row");
         const final = document.querySelector(".final");
-        if (!c || !logo || !row || !document.body.classList.contains("fx-breeze")) {
-          return Date.now() - t > 8000 ? r({ missing: true, body: document.body.className, fx: final && final.getAttribute("data-fx") }) : setTimeout(tick, 50);
-        }
-        const z = el => parseInt(getComputedStyle(el).zIndex, 10) || 0;
-        r({ zLogo: z(logo), zRow: z(row), zFinal: z(final), zCanvas: z(c), fx: final.getAttribute("data-fx"), tier: final.getAttribute("data-fx-tier") });
-      }; tick(); })`);
-      if (!info || info.missing || info.fx !== "breeze") fail(tag + " breeze never appeared", info);
-      else if (!(info.zLogo > info.zCanvas && info.zRow > info.zCanvas && info.zFinal > info.zCanvas)) fail(tag + " logo/buttons not above tumbleweeds", info);
+        const rank = document.querySelector(".board-rankline");
+        if (g1) g1.scrollIntoView({ block: "center" });
+        const zCanvas = z(canvas);
+        const bits = [logo, row, final, g1, board, rank].filter(Boolean);
+        const behind = bits.every(el => z(el) > zCanvas);
+        return {
+          zCanvas, zConfetti: z(confetti), zLogo: z(logo), zRow: z(row), zFinal: z(final),
+          zG1: z(g1), zBoard: z(board), zRank: z(rank), pe: canvas && getComputedStyle(canvas).pointerEvents,
+          fx: final && final.getAttribute("data-fx"), body: document.body.className, behind,
+          hasG1: !!g1, hasBoard: !!board
+        };
+      })()`;
+
+      async function resultsFx(kind, scores) {
+        await ev(cdp, `DGTest.openResults("2026-12-05", ${JSON.stringify(scores).replace('`','')}, { practice: true, fx: "${kind}", immediate: true })`);
+        const info = await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => {
+          const c = document.querySelector("${kind}" === "confetti" || "${kind}" === "finale" ? "canvas.confetti-canvas" : "${kind}" === "rain" ? "canvas.rain-layer, canvas.fx-canvas" : "canvas.breeze-layer, canvas.fx-canvas");
+          if (!c) return Date.now() - t > 6000 ? r({ missing: true, body: document.body.className }) : setTimeout(tick, 40);
+          const g1 = document.getElementById("results-g1");
+          if (g1) g1.scrollIntoView({ block: "center" });
+          r(${STACK});
+        }; tick(); })`);
+        return info;
+      }
+
+      const breeze = await resultsFx("breeze", [472, 200, 750, 700, 200]);
+      if (!breeze || breeze.missing) fail(tag + " results breeze never appeared", breeze);
+      else if (!(breeze.behind && breeze.hasG1 && breeze.pe === "none" && breeze.zCanvas < 0)) fail(tag + " breeze not behind all results content", breeze);
+      else pass();
+      const g1Hit = await ev(cdp, `(() => { const g = document.getElementById("results-g1") || document.querySelector(".g1-card"); if (!g) return false; g.scrollIntoView({ block: "center" }); const r = g.getBoundingClientRect(); const el = document.elementFromPoint(r.left + 24, r.top + 48); return !!(el && (el === g || (el.closest && el.closest("#results-g1, .g1-card")))); })()`);
+      if (!g1Hit) fail(tag + " Competition card not on top of weeds at its left edge", g1Hit);
+      else pass();
+      const boardEl = await ev(cdp, `(() => { const b = document.querySelector("[data-day-board]"); if (b) b.scrollIntoView({ block: "center" }); return ${STACK}; })()`);
+      if (!(boardEl && boardEl.behind && (boardEl.hasBoard ? boardEl.zBoard > boardEl.zCanvas : true))) fail(tag + " leaderboard not above breeze", boardEl);
+      else pass();
+
+      const rain = await resultsFx("rain", [300, 300, 300, 300, 300]);
+      if (!rain || rain.missing) fail(tag + " results rain never appeared", rain);
+      else if (!(rain.behind && rain.hasG1 && rain.pe === "none" && rain.zCanvas < 0)) fail(tag + " rain not behind all results content", rain);
+      else pass();
+
+      const confetti = await resultsFx("confetti", [800, 800, 800, 800, 751]);
+      if (!confetti || confetti.missing) fail(tag + " results confetti never appeared", confetti);
+      else if (!(confetti.zConfetti >= 2001)) fail(tag + " confetti should still burst over the page", confetti);
       else pass();
     }
   } finally {

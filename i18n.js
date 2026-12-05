@@ -323,6 +323,7 @@
     "Skip: stay off the leaderboard": "Omitir: no aparecer en la clasificación",
     "Saving…": "Guardando…",
     "Rank #{0} of {1} today": "Puesto #{0} de {1} hoy",
+    "Rank #{0} of {1} today (tied)": "Puesto #{0} de {1} hoy (empatado)",
     "Top {0}% today": "Top {0}% hoy", "Post to X": "Publicar en X", "Copy": "Copiar", "More": "Más", "Select and copy": "Selecciona y copia",
     "See leaderboard": "Ver clasificación",
     "That name isn't allowed. Choose another.": "Ese nombre no está permitido. Elige otro.",
