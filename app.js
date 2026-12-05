@@ -632,6 +632,10 @@ function answerAmount(formatted, unit) {
 // column above the Next button (never fixed over the score or the action bar).
 // spec: { ok, answer, skipped, timedOut, reveal, extra, quiet, pts, clue }
 function answerBanner(parent, spec) {
+  // Dec 5: drop the keyboard as soon as the answer is in. Disabling a focused input does not fire blur, so iOS kept
+  // the keyboard up and the explanation, category score and Next sat under it (MVP Q3 at 375). The fit pass re-runs
+  // when the keyboard has gone.
+  dropKeyboard(parent);
   if (!parent) return null;
   spec = spec || {};
   parent.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove());
@@ -670,12 +674,18 @@ function afterBanner(parent, node) {
 // One-shot button: ignores double-clicks and key-repeat.
 // Once an answer is locked, the Next/Continue button appears: freeze every running timer on the
 // screen and remove Skip (applies to every mode, since they all advance through nextBtn/catDone).
+function dropKeyboard(scope) {
+  const ae = document.activeElement;
+  if (!ae || !/^(INPUT|TEXTAREA)$/.test(ae.tagName) || !(scope && scope.contains ? scope.contains(ae) : true)) return;
+  try { ae.blur(); } catch (e) {}
+  scheduleFit(); setTimeout(scheduleFit, 400); setTimeout(scheduleFit, 900);
+}
 function answerLocked() {
   timers.forEach(t => t.stop());
   document.querySelectorAll("#app .timer").forEach(t => t.classList.add("stopped"));
   document.querySelectorAll("#app .skip-btn").forEach(b => b.remove());
 }
-function nextBtn(parent, label, fn) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) answerLocked(); let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < 300) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
+function nextBtn(parent, label, fn) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) { answerLocked(); dropKeyboard(parent.closest(".game-body")); } let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < 300) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
 // Sticky bottom bar for the main action on game screens (always reachable on phones).
 const actionBar = body => { const bar = h("div", { class: "action-bar" }); body.append(bar); return bar; };
 // Visible Skip control for every play screen — lives in the action bar so it stays above the browser chrome.
@@ -982,8 +992,11 @@ function globeMap(el, onPick) {
     // nov3e: 0.45°/px horiz, 0.3°/px vert on mouse; touch was a third of that, no inertia, and felt stiff.
     // nov29: modestly more rotation per pixel, plus a short coast after a flick. Touch is about half of
     // mouse (was a third). Latitude still clamped to ±70°. Coast is capped so a flick cannot flip a pole.
+    // dec5: mouse was 0.55°/px, about 3× a true "grab" on desktop, so a short drag overshot by countries.
+    // Mouse now never turns faster than the point under the cursor moves (57.3/base °/px). Touch unchanged.
     const touch = pointer === "touch" || pointer === "pen";
-    const hx = touch ? 0.24 : 0.55, hy = touch ? 0.16 : 0.36;
+    const gx = Math.min(0.55, 57.3 / Math.max(1, base));
+    const hx = touch ? 0.24 : gx, hy = touch ? 0.16 : gx * 0.65;
     const r = proj.rotate(), ddx = dx * hx / k, ddy = dy * hy / k;
     proj.rotate([r[0] + ddx, Math.max(-70, Math.min(70, r[1] - ddy)), 0]); req();
     return [ddx, -ddy]; // degrees actually applied (lat sign matches the tilt)
@@ -995,11 +1008,12 @@ function globeMap(el, onPick) {
       proj.rotate([r[0] + (((b[0] - a[0]) + 540) % 360 - 180), Math.max(-89, Math.min(89, r[1] + b[1] - a[1])), 0]); }
     if (gl) gl.zoom(k); req(); }
   // Pointer handling: one pointer spins (tap = drop pin), two pointers pinch.
-  const pts = new Map(); let start = null, last = null, pinch0 = 0, k0 = 1, moved = false, lastT = 0;
+  const pts = new Map(); let start = null, last = null, pinch0 = 0, k0 = 1, moved = false, lastT = 0, wasSpinning = false;
   const TAP_PX = 7;
   cv.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) wasSpinning = !!anim && !locked; // a tap on a still-coasting globe just stops it (no stray pin)
     stopAnim(); vel = [0, 0];
     if (pts.size === 1) { start = last = [e.clientX, e.clientY]; moved = false; lastT = performance.now(); }
     else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k; moved = true; }
@@ -1021,34 +1035,47 @@ function globeMap(el, onPick) {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
     if (pts.size === 1) { const p = [...pts.values()][0]; start = last = p; pinch0 = 0; moved = true; vel = [0, 0]; return; } // finishing a pinch never drops a pin
     if (pts.size) return;
-    if (e.type === "pointerup" && !moved && start) tapAt(e.clientX, e.clientY);
-    else if (e.type === "pointerup" && moved) coast(e.pointerType);
+    if (e.type === "pointerup" && !moved && start) { if (!wasSpinning) tapAt(e.clientX, e.clientY); }
+    else if (e.type === "pointerup" && moved) {
+      // dec5: the velocity is only "live" if the finger/mouse was still moving when it lifted. Dragging the
+      // place under the ✛, holding still, then letting go used to replay the old flick (up to ~19° on desktop).
+      if (performance.now() - lastT > 80) vel = [0, 0];
+      coast(e.pointerType);
+    }
+    wasSpinning = false;
     start = null;
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; }
+  function stopSpin() { if (!locked) stopAnim(); vel = [0, 0]; } // Lock in / pin: freeze exactly what the player sees
   // Light momentum after a drag. High friction, short glide, hard cap on residual degrees
   // so the globe is not floaty and cannot flip over a pole.
   function coast(pointer) {
     const speed = Math.hypot(vel[0], vel[1]);
-    if (speed < 0.04) { vel = [0, 0]; return; } // px/ms: a slow lift should just stop
-    const maxPx = 1.1; // cap a wild flick
+    // dec5: tamer glide (was 0.04 floor, 1.1 px/ms cap, 0.88 friction, 36° cap → flings of 2,000+ km).
+    if (speed < 0.15) { vel = [0, 0]; return; } // px/ms: a slow or careful lift should just stop
+    const maxPx = 0.6; // cap a wild flick
     if (speed > maxPx) { vel[0] *= maxPx / speed; vel[1] *= maxPx / speed; }
     stopAnim();
-    let leftover = 36; // max residual degrees
+    let leftover = 8 / k; // max residual degrees (less when zoomed in)
     let tPrev = performance.now();
     const step = now => {
       const dt = Math.min(32, Math.max(8, now - tPrev)); tPrev = now;
-      vel[0] *= Math.pow(0.88, dt / 16.67);
-      vel[1] *= Math.pow(0.88, dt / 16.67);
-      if (Math.hypot(vel[0], vel[1]) < 0.02 || leftover <= 0.4) { vel = [0, 0]; anim = null; return; }
+      vel[0] *= Math.pow(0.78, dt / 16.67);
+      vel[1] *= Math.pow(0.78, dt / 16.67);
+      if (locked || Math.hypot(vel[0], vel[1]) < 0.03 || leftover <= 0.1) { vel = [0, 0]; anim = null; return; }
       const applied = rotateBy(vel[0] * dt, vel[1] * dt, pointer) || [0, 0];
       leftover -= Math.hypot(applied[0], applied[1]);
       anim = requestAnimationFrame(step);
     };
     anim = requestAnimationFrame(step);
   }
-  cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect(); zoomBy(Math.exp(-e.deltaY * 0.0015), e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
+  // dec5: wheel deltas normalised (line/page modes, e.g. Firefox mice) and capped per event so one notch or a
+  // trackpad burst cannot jump the zoom; trackpad pinch (ctrlKey) gets its own gentler-per-pixel rate.
+  cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? (H || 400) : 1);
+    const f = Math.max(0.8, Math.min(1.25, Math.exp(-dy * (e.ctrlKey ? 0.008 : 0.0015))));
+    zoomBy(f, e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
   function pickAt(x, y) { // canvas-local px → exact lat/lng; ignores clicks off the disc
     const [cx, cy] = proj.translate(); if (Math.hypot(x - cx, y - cy) > proj.scale()) return;
     const ll = proj.invert([x, y]); if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return;
@@ -1063,7 +1090,7 @@ function globeMap(el, onPick) {
     if (m) { e.preventDefault(); rotateBy(m[0] * proj.scale() / 90 * 0.25, m[1] * proj.scale() / 90 * 0.25); }
     else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.25); }
     else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(0.8); }
-    else if ((e.key === "Enter" || e.key === " ") && !locked) { e.preventDefault(); pickAt(W / 2, H / 2); }
+    else if ((e.key === "Enter" || e.key === " ") && !locked) { e.preventDefault(); stopSpin(); pickAt(W / 2, H / 2); }
   });
   cv.addEventListener("focus", () => { focusX = cv.matches(":focus-visible"); req(); });
   cv.addEventListener("blur", () => { focusX = false; req(); });
@@ -1085,7 +1112,7 @@ function globeMap(el, onPick) {
       kk = Math.max(K_MIN, Math.min(4, 0.7 / Math.max(Math.sin(Math.min(half, Math.PI / 2 - 0.05)), 0.12))); if (half > 1.2) kk = K_MIN; }
     flyTo([-c[0], -c[1]], kk);
   },
-    aim() { if (!locked && !guess) pickAt(W / 2, H / 2); return guess; }, touched: () => touched,
+    aim() { stopSpin(); if (!locked && !guess) pickAt(W / 2, H / 2); return guess; }, touched: () => touched, stop: stopSpin,
     // test hooks
     _proj: proj, _draw: draw, _gl: () => !!(gl && gl.ready), _state: () => ({ k, rotate: proj.rotate(), guess, target }) };
   el._globe = api;
@@ -1238,9 +1265,12 @@ function worldRush() {
     const onPick = p => { if (locked) return; guess = p; btn.disabled = false; hideHint(); };
     api = window.d3 && window.d3.geoOrthographic && window.topojson && window.WORLD_ATLAS_110M ? globeMap(mapEl, onPick) : svgMap(mapEl, onPick);
     if (api.aim) btn.disabled = false; // globe: Lock in with no pin drops it at the aim crosshair
+    // dec5: freeze any glide the moment Lock in is pressed, so the pin lands under the ✛ the player saw.
+    btn.addEventListener("pointerdown", () => { if (api.stop) api.stop(); });
     const timer = Timer(TBD.pin, () => submit(true), body.parentNode.querySelector(".game-head"));
     function submit(timedOut) {
       if (locked) return;
+      if (api.stop) api.stop();
       // Aim fallback: player spun the globe (or pressed Lock in) without tapping → pin at the crosshair.
       if (!guess && api.aim && (!timedOut || api.touched())) api.aim();
       locked = true; timer.stop(); btn.remove();
@@ -2056,7 +2086,11 @@ function revealQuestion(body, q, value, seconds, done) {
     timer && timer.stop();
     release();
     body.classList.remove("rv-live");
+    // Dec 5: after the answer the clue area stops filling the screen (it shrinks and scrolls inside itself when
+    // space is short), so the banner, explanation, category score and Next always fit on screen at 360-430 wide.
+    body.classList.add("rv-over");
     scroll.className = "reveal-scroll";
+    dropKeyboard(body); // before disabling: a disabled input never fires blur, so iOS kept the keyboard up
     input.disabled = true;
     form.querySelector("button")?.remove();
     next.remove();
@@ -3018,6 +3052,13 @@ function g1Percent(above, others) {
   if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
   return Math.round(100 * Number(above) / Number(others));
 }
+// Dec 5: rank 1 showed "Top 0%" and last of 4 showed "Top 100%". The label now comes from FieldCompare.standing:
+// "#2 of 2" for small fields and last place, otherwise "Top X%" held to 1-99.
+function g1Standing(above, others) {
+  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others) : null;
+  if (!s) return { label: "—", pct: null };
+  return s.kind === "rank" ? { label: tr("#{0} of {1}", s.rank, s.n), pct: null, rank: s.rank, n: s.n } : { label: tr("Top {0}%", s.pct), pct: s.pct, rank: s.rank, n: s.n };
+}
 function g1OnSection() {
   const practice = !!(session && session.practice);
   const preview = /[?&]preview=\d{4}-\d{2}-\d{2}\b/.test(location.search);
@@ -3068,7 +3109,16 @@ function g1OnSection() {
       if (!skipped && saved) { status.textContent = tr("Saved"); retryBtn.hidden = false; }
       else {
         retryBtn.hidden = true;
-        if (!skipped) status.textContent = snap ? tr("No other results yet") : (window.FieldCompare && session ? tr("Loading…") : tr("No other results yet"));
+        // Dec 5: "No other results yet" only when nobody else has finished. A read that failed is retried
+        // (Loading…), then offers Retry; too few players for a fair compare says so instead of "no results".
+        if (!skipped) {
+          const reason = snap && snap.reason;
+          if (!snap) status.textContent = window.FieldCompare && session ? tr("Loading…") : tr("No other results yet");
+          else if (reason === "below_threshold") status.textContent = snap.restFinishes > 0 ? tr("Not enough players yet today") : tr("No other results yet");
+          else if (view.retry && (retryTimer || retryN < 4)) status.textContent = tr("Loading…");
+          else if (view.retry) { status.textContent = tr("Comparison unavailable"); retryBtn.hidden = false; }
+          else status.textContent = tr("No other results yet");
+        }
       }
       return;
     }
@@ -3090,17 +3140,19 @@ function g1OnSection() {
       else if (ownBin >= 0) folded[ownBin] += 1;
       bins = folded;
     } else if (ownBin >= 0 && ownBin < bins.length) bins[ownBin] += 1;
-    const pct = g1Percent(above, snap.restFinishes);
+    const stand = g1Standing(above, snap.restFinishes);
+    const pct = stand.pct;
     const delta = Math.round(you - avg);
     section.setAttribute("data-you", String(Math.round(you)));
     section.setAttribute("data-rest", String(Math.round(avg)));
     section.setAttribute("data-percentile", pct == null ? "" : String(pct));
+    section.setAttribute("data-standing", stand.label);
     section.setAttribute("data-delta", String(delta));
     section.setAttribute("data-bin", String(ownBin));
     strip.append(
       h("div", {}, h("span", {}, tr("Your score")), h("b", {}, fmt(you))),
       h("div", {}, h("span", {}, tr("Player average")), h("b", {}, fmt(avg))),
-      h("div", {}, h("span", {}, tr("Percentile")), h("b", {}, pct == null ? "—" : tr("Top {0}%", pct)))
+      h("div", {}, h("span", {}, stand.rank && pct == null ? tr("Rank") : tr("Percentile")), h("b", {}, stand.label))
     );
     const xTicks = mode === "total" ? [0, 1000, 2000, 3000, 4000, 5000] : (catCap === 1000 ? [0, 200, 400, 600, 800, 1000] : [0, 100, 200, 300, 400]);
     const xMax = mode === "total" ? 5000 : catCap;
@@ -3133,15 +3185,18 @@ function g1OnSection() {
       if (retryTimer || retryN >= 4 || !section.isConnected) return;
       const wait = [1500, 4000, 9000, 15000][retryN] || 15000;
       retryN += 1;
-      retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) readDay(); }, wait);
+      retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) load(false); }, wait);
     };
     const apply = result => {
       if (!section.isConnected) { if (stop) stop(); if (retryTimer) clearTimeout(retryTimer); return; }
-      snap = result && result.state === "ready" ? result : { state: "quiet", reason: (result && result.reason) || "network" };
+      snap = result && (result.state === "ready" || result.state === "quiet") ? result : { state: "quiet", reason: (result && result.reason) || "network" };
       paint();
       const view = FieldCompare.saveView ? FieldCompare.saveView(lastSave, snap) : { saved: false, retry: false };
-      if (view.saved && view.retry) scheduleQuietRetry();
+      // Dec 5: any retryable answer re-runs the whole load (post the finish if it has not landed, then read),
+      // not just the read, and not only after a successful save.
+      if (view.retry) scheduleQuietRetry();
       else if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      paint();
     };
     const readDay = () => window.FieldCompare.dayFor(session).then(result => apply(result)).catch(() => apply(null));
     const load = fromWatch => {
@@ -3149,7 +3204,7 @@ function g1OnSection() {
       const job = window.FieldCompare.backfillToday ? window.FieldCompare.backfillToday(session, clock) : Promise.resolve(null);
       Promise.resolve(job).then(saved => {
         if (!section.isConnected) { if (stop) stop(); return null; }
-        if (saved && saved.ok) { lastSave = saved; retryN = 0; paint(); }
+        if (saved && saved.ok) { if (!saved.skipped && !(lastSave && lastSave.ok)) retryN = 0; lastSave = saved; paint(); }
         else if (!lastSave) lastSave = saved;
         return readDay();
       }).catch(() => apply(null));
@@ -3157,7 +3212,8 @@ function g1OnSection() {
     retryBtn.addEventListener("click", () => {
       retryN = 0;
       if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
-      readDay();
+      status.textContent = tr("Loading…"); retryBtn.hidden = true;
+      load(false);
     });
     if (window.FieldCompare.watch) stop = window.FieldCompare.watch(() => load(true));
     load(false);
@@ -3363,8 +3419,8 @@ let topPctNow = null, topPctKey = null; // "Top X% today" for the share text; se
 function topPercentOf(got) {
   if (!got || got.realRank == null || got.realTotal == null) return null;
   const rank = Number(got.realRank), total = Number(got.realTotal);
-  if (!(total >= 10) || !(rank >= 1) || rank > total) return null;
-  return Math.max(1, Math.min(100, Math.ceil(rank / total * 100)));
+  if (!(total >= 10) || !(rank >= 1) || rank >= total) return null; // Dec 5: last place never brags "Top 100%"
+  return Math.max(1, Math.min(99, Math.ceil(rank / total * 100)));
 }
 function loadTopPercent(done) {
   if (session && session.practice) return;
