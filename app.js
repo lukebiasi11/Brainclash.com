@@ -160,7 +160,8 @@ const store = {
 let session = null;
 let onKey = null; // per-screen physical keyboard handler
 let timers = new Set(), cdInterval = null;
-function clearScreenTimers() { timers.forEach(t => t.stop()); timers.clear(); clearInterval(cdInterval); cdInterval = null; }
+var rvRelease = null; // MVP clue screen: undoes its visual-viewport pinning when any other screen replaces it
+function clearScreenTimers() { timers.forEach(t => t.stop()); timers.clear(); clearInterval(cdInterval); cdInterval = null; if (rvRelease) rvRelease(); }
 // New York day these scripts were loaded for. A tab left open past midnight still
 // has that day's content.js and eagle-eye.js in memory until location.reload().
 // Admin (BC_NO_BOOT) does not stamp a day or reload.
@@ -1854,20 +1855,22 @@ function revealAnswerOpts(q) {
 function revealQuestion(body, q, value, seconds, done) {
   const clues = Array.isArray(q.clues) ? q.clues.slice() : [];
   const opts = revealAnswerOpts(q);
-  let shown = 1, over = false;
+  let shown = 1, drawn = 0, over = false;
   const banked = bankedPartial();
   const revealDiff = typeDiff(q); if (revealDiff) body.append(revealDiff);
-  body.classList.add("reveal-play");
+  body.classList.add("reveal-play", "rv-live");
   const scroll = h("div", { class: "reveal-scroll" });
   scroll.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
   const list = h("div", { class: "reveal-clues" });
   scroll.append(list);
   body.append(scroll);
-  const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": tr("Type your answer") });
+  const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go", "aria-label": tr("Type your answer") });
   const form = h("form", { class: "answer", onsubmit: e => { e.preventDefault(); submit(); } }, input, h("button", { class: "btn primary", type: "submit" }, tr("Lock in")));
   body.append(form);
   const next = h("button", { type: "button", class: "btn clue-btn", "aria-label": tr("Next clue") }, tr("Next clue"));
   next.onclick = () => advance();
+  // Keep the input focused (and the keyboard up) while Next clue is tapped, so the screen does not jump.
+  next.addEventListener("mousedown", e => e.preventDefault());
   const head = typeHead(body);
   const timer = seconds ? Timer(seconds, () => end(0, true), head) : null;
   if (head) {
@@ -1880,28 +1883,73 @@ function revealQuestion(body, q, value, seconds, done) {
   } else {
     body.append(next);
   }
-  const liftForKeyboard = () => {
-    if (!body.isConnected) return;
-    const vv = window.visualViewport;
-    const kb = vv ? Math.max(0, Math.round(innerHeight - (vv.height + vv.offsetTop))) : 0;
-    body.style.paddingBottom = kb ? kb + "px" : "";
-  };
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", liftForKeyboard);
-    window.visualViewport.addEventListener("scroll", liftForKeyboard);
+  // Pin the page to the visible area. With the keyboard up (iOS and current Android Chrome shrink only the visual
+  // viewport) the page is fixed to that area, so the header, timer, clues, Next clue and Lock in always stay on screen,
+  // and short areas switch to compact chips and a one-row answer bar.
+  const root = document.documentElement;
+  const COMPACT_BELOW = 600;
+  const tiers = ["", "rv-t1", "rv-t2", "rv-t3", "rv-t4"];
+  function fitClues() {
+    if (over || !scroll.isConnected) return;
+    for (const t of tiers) {
+      scroll.className = "reveal-scroll" + (t ? " " + t : "");
+      if (scroll.scrollHeight <= scroll.clientHeight + 1) break;
+    }
   }
-  addEventListener("resize", liftForKeyboard);
-  function draw() {
-    list.replaceChildren();
-    clues.slice(0, shown).forEach((c, n) => list.append(h("p", { class: "reveal-clue" }, h("b", {}, tr("Clue {0} of {1}", n + 1, clues.length)), " ", showText(c))));
-    next.hidden = shown >= clues.length;
+  function syncView() {
+    if (over) return;
+    if (!body.isConnected) { release(); return; }
+    const v = window.visualViewport;
+    const vh = Math.round(v ? v.height : innerHeight), top = Math.round(v ? v.offsetTop : 0);
+    root.classList.add("rv-pin");
+    root.style.setProperty("--app-h", vh + "px");
+    root.style.setProperty("--rv-tf", top > 0 ? "translateY(" + top + "px)" : "none");
+    document.body.classList.toggle("rv-compact", vh < COMPACT_BELOW);
+    if (scrollX || scrollY) scrollTo(0, 0);
+    fitClues();
+  }
+  function release() {
+    if (rvRelease === release) rvRelease = null;
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", syncView);
+      window.visualViewport.removeEventListener("scroll", syncView);
+    }
+    removeEventListener("resize", syncView);
+    removeEventListener("orientationchange", syncView);
+    root.classList.remove("rv-pin");
+    root.style.removeProperty("--app-h");
+    root.style.removeProperty("--rv-tf");
+    document.body.classList.remove("rv-compact");
+  }
+  rvRelease = release;
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncView);
+    window.visualViewport.addEventListener("scroll", syncView);
+  }
+  addEventListener("resize", syncView);
+  addEventListener("orientationchange", syncView);
+  // Each new clue is appended (never rebuilt) and pops in (scale + fade, 200 ms; fade only under Reduce Motion).
+  // Everything else stays where it is: the answer bar is pinned to the bottom and Next clue keeps its space.
+  function draw(animate) {
+    while (drawn < shown) {
+      const n = drawn++;
+      const el = h("p", { class: "reveal-clue" + (animate !== false ? " rv-new" : "") }, h("b", {}, tr("Clue {0} of {1}", n + 1, clues.length)), " ", showText(clues[n]));
+      el.addEventListener("animationend", () => el.classList.remove("rv-new"), { once: true });
+      list.append(el);
+    }
+    const last = shown >= clues.length;
+    next.disabled = last;
+    next.classList.toggle("rv-off", last);
+    next.setAttribute("aria-hidden", last ? "true" : "false");
+    fitClues();
+    if (scroll.scrollHeight > scroll.clientHeight + 1) scroll.scrollTop = scroll.scrollHeight;
   }
   function advance() {
     if (over || shown >= clues.length) return;
     shown++;
     input.value = "";
     draw();
-    input.focus();
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
   }
   function submit() {
     if (over) return;
@@ -1915,12 +1963,9 @@ function revealQuestion(body, q, value, seconds, done) {
     if (over) return;
     over = true;
     timer && timer.stop();
-    if (window.visualViewport) {
-      window.visualViewport.removeEventListener("resize", liftForKeyboard);
-      window.visualViewport.removeEventListener("scroll", liftForKeyboard);
-    }
-    removeEventListener("resize", liftForKeyboard);
-    body.style.paddingBottom = "";
+    release();
+    body.classList.remove("rv-live");
+    scroll.className = "reveal-scroll";
     input.disabled = true;
     form.querySelector("button")?.remove();
     next.remove();
@@ -1934,9 +1979,11 @@ function revealQuestion(body, q, value, seconds, done) {
     done(pts);
   }
   draw();
+  syncView();
   setTimeout(() => {
+    if (over) return;
     try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (err) {} }
-    liftForKeyboard();
+    syncView();
   }, 50);
 }
 window.BCReveal = Object.freeze({ opts: revealAnswerOpts });
@@ -4187,6 +4234,9 @@ function scheduleFit() { if (!fitQueued) { fitQueued = true; requestAnimationFra
 function fitScreen() {
   const body = $(".game-body");
   if (!body || !document.body.classList.contains("in-game") || document.body.classList.contains("is-dragging")) return;
+  // MVP clue screen manages its own layout (compact clue chips + visual viewport). The generic zoom / scrollIntoView pass
+  // is what zoomed the clues and scrolled the header and timer away when the keyboard opened or a clue was added.
+  if (body.classList.contains("rv-live")) { body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; }); return; }
   // 375x667 order results only. Time Warp ordering keeps the fit pass, same as main, so all five cards stay tappable.
   if (innerWidth === 375 && innerHeight === 667 && body.querySelector(":scope > .order-reveal")) {
     body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });
