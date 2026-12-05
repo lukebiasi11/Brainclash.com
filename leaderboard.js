@@ -923,8 +923,10 @@
     const place = ownPlacement(model, readEntry(), todayKey());
     const rowEl = (row, mine) => {
       const score = Number(row.score);
+      const shared = sharedPlace(rows, row.score);
+      const shown = shared ? shared.rank : (row.rank || "");
       const item = el("li", { class: "board-row" + (mine ? " you" : ""), "aria-current": mine ? "true" : false },
-        el("span", { class: "board-rank", text: String(row.rank || "") }),
+        el("span", { class: "board-rank", text: String(shown) }),
         el("span", { class: "board-name" + (isAutoRow(row) ? " board-auto" : ""), text: publicName(row), title: isAutoRow(row) ? tr("Automatic name") : false }),
         el("span", { class: "board-score", text: Number.isFinite(score) ? score.toLocaleString() : "" }));
       if (mine) item.append(el("span", { class: "sr-only", text: tr("(you)") }));
@@ -1143,14 +1145,32 @@
     }).catch(() => "skipped");
   }
 
+  // Shared (competition) rank: only scores strictly above you count, so a tie for 11th
+  // is #11 for every tied player, not #11 and #12. The server window also orders by
+  // name/id, which made Nora L #12 of 14 next to Marcus T at the same 2,300.
+  function sharedPlace(rows, score) {
+    const s = Number(score);
+    if (!Array.isArray(rows) || !Number.isFinite(s)) return null;
+    const nums = rows.map(r => Number(r && r.score)).filter(n => Number.isFinite(n));
+    return { rank: nums.filter(n => n > s).length + 1, tied: nums.filter(n => n === s).length > 1 };
+  }
   function rankFromRows(rows, token, total) {
     if (!Array.isArray(rows) || typeof token !== "string" || !token) return null;
     const count = Number.isFinite(Number(total)) ? Number(total) : rows.length;
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
-      if (row && row.token === token && Number.isFinite(Number(row.rank))) return { rank: Number(row.rank), total: count };
+      if (!(row && row.token === token)) continue;
+      const place = sharedPlace(rows, row.score);
+      if (place) return { rank: place.rank, total: count, tied: place.tied };
+      if (Number.isFinite(Number(row.rank))) return { rank: Number(row.rank), total: count, tied: false };
     }
     return null;
+  }
+  function withSharedPlace(got, rows, token) {
+    if (!got) return got;
+    const place = rankFromRows(rows, token, got.total);
+    if (!place) return got;
+    return Object.assign({}, got, { rank: place.rank, total: place.total, tied: place.tied });
   }
   // Filler (seeded) board rows: the server's me.rank / me.total count every row on the public
   // list, so "Rank #N of M today" matches what the player sees. me.real_rank / me.real_total
@@ -1159,13 +1179,15 @@
     return v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
   }
   async function fetchRank() {
-    if (readFlag() !== "yes" || isTester(null) || readFlag() === "no") return null;
-    // A finish posted under the automatic name has a saved entry for today even with no name and no skip.
+    // A posted run (named or automatic) should always get the banner. isTester still
+    // blocks posting; it must not hide "Rank #N of M today" once an entry exists.
+    if (readFlag() !== "yes") return null;
     const entry = readEntry();
     if (!entry || entry.day !== todayKey()) return null;
     const canned = fixture("overall");
     if (canned && canned.me && Number.isFinite(Number(canned.me.rank)) && Number.isFinite(Number(canned.me.total))) {
-      return { rank: Number(canned.me.rank), total: Number(canned.me.total), realRank: realNum(canned.me.real_rank), realTotal: realNum(canned.me.real_total) };
+      const got = { rank: Number(canned.me.rank), total: Number(canned.me.total), realRank: realNum(canned.me.real_rank), realTotal: realNum(canned.me.real_total) };
+      return withSharedPlace(got, Array.isArray(canned.rows) ? canned.rows : [], entry.token);
     }
     if (canned && Array.isArray(canned.rows)) return rankFromRows(canned.rows, entry.token, canned.total);
     if (!enabled() || boardOff) return null;
@@ -1178,10 +1200,11 @@
       const res = got.res;
       const body = got.body;
       if (!res.ok || !body || body.ok === false || body.served === false) return null;
+      const rows = Array.isArray(body.rows) ? body.rows : [];
       if (body.me && body.me.found === true && Number.isFinite(Number(body.me.rank)) && Number.isFinite(Number(body.me.total))) {
-        return { rank: Number(body.me.rank), total: Number(body.me.total), realRank: realNum(body.me.real_rank), realTotal: realNum(body.me.real_total) };
+        return withSharedPlace({ rank: Number(body.me.rank), total: Number(body.me.total), realRank: realNum(body.me.real_rank), realTotal: realNum(body.me.real_total) }, rows, entry.token);
       }
-      return rankFromRows(Array.isArray(body.rows) ? body.rows : [], entry.token, body.total);
+      return rankFromRows(rows, entry.token, body.total);
     } catch (e) { return null; }
   }
   // Same overall rank the results rank line already shows. In-flight calls share one read.
@@ -1196,22 +1219,28 @@
       if (!got || nowDay !== day || !/^\d{4}-\d{2}-\d{2}$/.test(nowDay)) return null;
       const rank = Number(got.rank);
       if (!Number.isFinite(rank)) return null;
-      return { day: nowDay, rank: rank, total: Number(got.total), realRank: got.realRank == null ? null : got.realRank, realTotal: got.realTotal == null ? null : got.realTotal };
+      return { day: nowDay, rank: rank, total: Number(got.total), realRank: got.realRank == null ? null : got.realRank, realTotal: got.realTotal == null ? null : got.realTotal, tied: got.tied === true };
     }).finally(() => { rankP = null; });
     return rankP;
   }
   async function rankPhrase() {
     const got = await rankNow();
-    return got ? tr("Rank #{0} of {1} today", got.rank, got.total) : "";
+    if (!got) return "";
+    return tr(got.tied ? "Rank #{0} of {1} today (tied)" : "Rank #{0} of {1} today", got.rank, got.total);
   }
   function rankLine() {
     const line = el("p", { class: "board-rankline", "data-board-rank": "1", hidden: "hidden" });
     const paint = async () => {
-      const text = await rankPhrase();
+      const got = await rankNow();
+      const text = got ? (got.tied ? tr("Rank #{0} of {1} today (tied)", got.rank, got.total) : tr("Rank #{0} of {1} today", got.rank, got.total)) : "";
       line.textContent = "";
+      line.removeAttribute("data-tied");
+      line.removeAttribute("data-place");
       if (!text) { line.hidden = true; return; }
       line.hidden = false;
       line.textContent = text;
+      line.setAttribute("data-place", String(got.rank));
+      if (got.tied) line.setAttribute("data-tied", "1");
     };
     paint();
     if (root.document && root.document.addEventListener) {
@@ -1261,6 +1290,7 @@
     ownPlacement: ownPlacement,
     rankFromRows: rankFromRows,
     rankNow: rankNow,
+    sharedPlace: sharedPlace,
     rankPhrase: rankPhrase,
     rankLine: rankLine,
     entryKey: ENTRY

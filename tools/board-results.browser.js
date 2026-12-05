@@ -72,7 +72,7 @@ async function evalJson(cdp, expression) { const r = await cdp.send("Runtime.eva
       else if (Date.now()-start>8000) resolve({ missing: true }); else setTimeout(tick, 40);
     }; tick(); })`);
     const namedFoot = await evalJson(named, `({ nick: !!document.querySelector('[data-results-nick]'), nulls: [...document.querySelectorAll('#app *')].filter(el => el.childNodes.length === 1 && el.childNodes[0].nodeType === 3 && el.textContent.trim() === 'null').map(el => el.className) })`);
-    if (!namedInfo.order || namedInfo.note.indexOf("Rankings are for fun") < 0 || !namedInfo.report || namedInfo.yous !== 1 || namedInfo.see || namedInfo.off || namedInfo.rank.indexOf("Rank #2 of 2 today") < 0 || namedFoot.nick || namedFoot.nulls.length) fail("results board with a name", { namedInfo, namedFoot }); else pass("results board highlights only the saved entry");
+    if (!namedInfo.order || namedInfo.note.indexOf("Rankings are for fun") < 0 || !namedInfo.report || namedInfo.yous !== 1 || namedInfo.see || namedInfo.off || namedInfo.rank.indexOf("Rank #1 of 2 today (tied)") < 0 || namedFoot.nick || namedFoot.nulls.length) fail("results board with a name", { namedInfo, namedFoot }); else pass("results board highlights only the saved entry");
     const shared = await evalJson(named, `(document.querySelector('pre.share') || {}).textContent || ''`);
     if (!/^Daily Dose/.test(shared) || shared.indexOf("Rank #") >= 0 || shared.indexOf("utm_source=share") < 0) fail("share text has no Rank #N of M and carries the utm link", shared); else pass("share text has no rank line and carries the utm link");
     const refreshed = await evalJson(named, `new Promise(resolve => {
