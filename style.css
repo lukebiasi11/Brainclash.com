@@ -1294,7 +1294,7 @@ body.rv-compact.in-game .game-head .muted{display:none}
 body.rv-compact.in-game .game-head h2{font-size:18px;margin:0;line-height:1.1;grid-column:1;grid-row:2}
 body.rv-compact.in-game .game-head .runtotal{grid-row:1 / span 2}
 body.rv-compact.in-game .game-head .timer-row{margin-top:4px}
-body.rv-compact.in-game .game-head .clue-btn{min-height:42px;min-width:104px;padding:6px 12px;font-size:16px}
+body.rv-compact.in-game .game-head .clue-btn{min-height:44px;min-width:104px;padding:6px 12px;font-size:16px}
 body.rv-compact.in-game .game-body.reveal-play .prompt{font-size:16px;margin:0 0 4px}
 body.rv-compact.in-game .game-body.reveal-play .reveal-scroll{padding-top:2px}
 body.rv-compact.in-game .game-body.reveal-play > form.answer{flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:8px;margin-top:6px;margin-bottom:max(6px,env(safe-area-inset-bottom))}
