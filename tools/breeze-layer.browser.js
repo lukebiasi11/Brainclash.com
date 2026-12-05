@@ -68,6 +68,28 @@ const SCORES = [472, 200, 1000, 700, 200]; // 2,572, mid / breeze band
       await cdp.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true });
       await cdp.send("Page.navigate", { url: origin + "/index.html?preview=2026-12-05&dgtest&lang=en" });
       await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => window.DGTest ? r(true) : Date.now() - t > 10000 ? r(false) : setTimeout(tick, 40); tick(); })`);
+      await ev(cdp, `DGTest.completionPopup("2026-12-05", ${JSON.stringify(SCORES)})`);
+      const overlay = await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => {
+        const c = document.querySelector("canvas.breeze-layer, canvas.fx-canvas");
+        const modal = document.querySelector(".result-modal");
+        const card = document.querySelector(".result-modal__card");
+        const see = [...document.querySelectorAll(".result-modal button, .result-modal a")].find(b => /See results/i.test(b.textContent));
+        const score = document.querySelector(".result-modal__score");
+        if (!c || !modal || !card || !see || !document.body.classList.contains("fx-breeze")) {
+          return Date.now() - t > 8000 ? r({ missing: true, body: document.body.className, hasModal: !!modal }) : setTimeout(tick, 50);
+        }
+        const z = el => parseInt(getComputedStyle(el).zIndex, 10) || 0;
+        const pe = getComputedStyle(c).pointerEvents;
+        const br = see.getBoundingClientRect();
+        const hit = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
+        r({ zModal: z(modal), zCard: z(card), zCanvas: z(c), pe, hit: hit && (hit === see || see.contains(hit) || (hit.closest && hit.closest(".result-modal__card"))), fx: card.getAttribute("data-fx") });
+      }; tick(); })`);
+      const tag = w + "x" + h;
+      if (!overlay || overlay.missing || overlay.fx !== "breeze") fail(tag + " overlay breeze never appeared", overlay);
+      else if (!(overlay.zModal > overlay.zCanvas && overlay.zCard > overlay.zCanvas)) fail(tag + " overlay card not above tumbleweeds", overlay);
+      else if (overlay.pe !== "none") fail(tag + " fx canvas still captures pointers", overlay);
+      else if (!overlay.hit) fail(tag + " See results not on top of weeds", overlay);
+      else pass();
       await ev(cdp, `DGTest.openResults("2026-12-05", ${JSON.stringify(SCORES)})`);
       const info = await ev(cdp, `new Promise(r => { const t = Date.now(); const tick = () => {
         const c = document.querySelector("canvas.breeze-layer, canvas.fx-canvas");
@@ -80,7 +102,6 @@ const SCORES = [472, 200, 1000, 700, 200]; // 2,572, mid / breeze band
         const z = el => parseInt(getComputedStyle(el).zIndex, 10) || 0;
         r({ zLogo: z(logo), zRow: z(row), zFinal: z(final), zCanvas: z(c), fx: final.getAttribute("data-fx"), tier: final.getAttribute("data-fx-tier") });
       }; tick(); })`);
-      const tag = w + "x" + h;
       if (!info || info.missing || info.fx !== "breeze") fail(tag + " breeze never appeared", info);
       else if (!(info.zLogo > info.zCanvas && info.zRow > info.zCanvas && info.zFinal > info.zCanvas)) fail(tag + " logo/buttons not above tumbleweeds", info);
       else pass();

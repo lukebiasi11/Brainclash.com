@@ -257,7 +257,7 @@ body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbin
 .group.missed { opacity: .6; }
 
 /* UX 9: results pop-up + confetti */
-.result-modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 16px; background: #07031acc; backdrop-filter: blur(4px); animation: fade-in .25s; }
+.result-modal { position: fixed; inset: 0; z-index: 2002; display: grid; place-items: center; padding: 16px; background: #07031acc; backdrop-filter: blur(4px); animation: fade-in .25s; }
 @keyframes fade-in { from { opacity: 0 } }
 .result-modal__card { position: relative; z-index: 2; width: min(420px, 100%); text-align: center; background: linear-gradient(160deg, var(--panel2), var(--panel)); border: 2px solid var(--cyan); border-radius: var(--r); padding: 22px 18px; box-shadow: 0 0 40px #00f0ff55; }
 .result-modal__kicker { display: block; text-transform: uppercase; letter-spacing: .14em; color: var(--pink); font-weight: 800; }
@@ -266,7 +266,7 @@ body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbin
 .result-modal__blocks { font-size: 28px; letter-spacing: 4px; margin: 10px 0; }
 .result-modal__share { margin: 12px 0 8px; }
 .result-modal__full { width: 100%; }
-.confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; pointer-events: none; z-index: 2001; } /* direct child of body, full viewport, above .result-modal (2000) */
+.confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; pointer-events: none; z-index: 2001; } /* direct child of body, full viewport. The completion card (z-index 2002) stays above this so weeds never cover See results or the score. */
 .map-wrap .map-hint { bottom: 40px; }  /* sit above the map credit */
 
 /* ===== World Rush globe (Oct 26) — d3-geo orthographic on canvas ===== */
@@ -904,9 +904,12 @@ body.fx-finale .result-modal__card,body.fx-finale .final.fx-gold-card{
   box-shadow:0 0 0 3px #F2C230, 0 0 48px rgba(242,194,48,.6);
 }
 .final[data-fx=rain],.final[data-fx=breeze],.final[data-fx=sparkle],.final[data-fx=confetti],.final[data-fx=finale],.final.fx-deflate,.final.fx-gold-card{position:relative;z-index:2002}
-/* Dec 5: tumbleweeds were painting over the DAILY DOSE wordmark and Post to X / Copy. Keep the breeze
-   canvas behind those, while confetti/finale can still burst over the page. */
-body.fx-breeze .hero.small,body.fx-breeze .share-row,body.fx-breeze pre.share{position:relative;z-index:2002}
+/* Dec 5: tumbleweeds were painting over the DAILY DOSE wordmark, Post to X / Copy, and (on the
+   completion overlay) See results and the score. Keep every FX canvas behind those tappable bits
+   and the score. pointer-events:none is already on .fx-canvas. */
+body:not(.in-game) .hero.small,body:not(.in-game) .share-row,body:not(.in-game) pre.share{position:relative;z-index:2002}
+.result-modal,.result-modal__card{z-index:2002}
+.result-modal__card{position:relative}
 .fx-weather,.quip-delta{
   margin:8px 0 0;font-size:14px;font-weight:700;letter-spacing:.02em;
 }

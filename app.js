@@ -2920,7 +2920,7 @@ function fieldOn() { try { return window.FIELD_COMPARE_ENABLED === true; } catch
 // Under 13 sends nothing, same as before. Skipping the year behaves as it did when the old Start prompt was closed.
 function agePending() { try { return !!(window.DailyBoard && session && !session.practice && !session.endDone && DailyBoard.readFlag() === ""); } catch (e) { return false; } }
 function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) window.FieldCompare.onPlay(session); } catch (e) {} }
-function fieldCatchUp() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) { window.FieldCompare.onPlay(Object.assign({}, session, { scores: [] })); if (session.scores.length >= 5) window.FieldCompare.onFinish(session); } } catch (e) {} }
+function fieldCatchUp() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) { window.FieldCompare.onPlay(Object.assign({}, session, { scores: [] })); if (session.scores.length >= 5) { window.FieldCompare.onFinish(session); if (window.FieldCompare.warm) window.FieldCompare.warm(session, session.key); } } } catch (e) {} }
 function fieldNoteFinish() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onFinish(session); } catch (e) {} }
 function clockDayKey() { return keyOf(zoneDay(now())); }
 function fmtDayKey(key, style) {
@@ -3055,14 +3055,13 @@ function g1Percent(above, others) {
 // Dec 5: rank 1 showed "Top 0%" and last of 4 showed "Top 100%". The label now comes from FieldCompare.standing:
 // "#2 of 2" for small fields and last place, otherwise "Top X%" held to 1-99.
 function g1Standing(above, others, you, avg) {
-  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others) : null;
-  if (!s) return { label: "—", pct: null };
-  if (s.kind === "top") return { label: tr("Top {0}%", s.pct), pct: s.pct, rank: s.rank, n: s.n };
-  // vs-average words for small fields and last place, so this card never shows a rank that can disagree
-  // with the Daily Leaderboard on the same page.
-  const delta = (you != null && avg != null && Number.isFinite(Number(you)) && Number.isFinite(Number(avg))) ? Number(you) - Number(avg) : (s.tone === "up" ? 1 : s.tone === "down" ? -1 : 0);
-  const label = delta > 0 ? tr("Above average") : delta < 0 ? tr("Below average") : tr("At the average");
-  return { label: label, pct: null, rank: s.rank, n: s.n, kind: "vs" };
+  // One function (FieldCompare.standing + standingLabel) for Total Score and By Category, so a
+  // below-average category score cannot read "Top 82%" while Total Score says "Below average".
+  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others, you, avg) : null;
+  const lab = s && window.FieldCompare.standingLabel ? FieldCompare.standingLabel(s) : null;
+  if (!lab) return { label: "—", pct: null };
+  if (lab.kind === "top") return { label: tr(lab.key, lab.pct), pct: lab.pct, rank: lab.rank, n: lab.n };
+  return { label: tr(lab.key), pct: null, rank: lab.rank, n: lab.n, kind: "vs" };
 }
 function g1OnSection() {
   const practice = !!(session && session.practice);
@@ -3205,13 +3204,16 @@ function g1OnSection() {
     const readDay = () => window.FieldCompare.dayFor(session).then(result => apply(result)).catch(() => apply(null));
     const load = fromWatch => {
       if (fromWatch && !section.isConnected) { if (stop) stop(); return; }
+      // Start the finish post and the day read together (and reuse any in-flight work from warm()
+      // on the completion overlay) so the card can fill without waiting for one then the other.
       const job = window.FieldCompare.backfillToday ? window.FieldCompare.backfillToday(session, clock) : Promise.resolve(null);
       Promise.resolve(job).then(saved => {
         if (!section.isConnected) { if (stop) stop(); return null; }
         if (saved && saved.ok) { if (!saved.skipped && !(lastSave && lastSave.ok)) retryN = 0; lastSave = saved; paint(); }
         else if (!lastSave) lastSave = saved;
-        return readDay();
+        if (saved && saved.ok && snap && (snap.ownMissing || snap.state !== "ready")) return readDay();
       }).catch(() => apply(null));
+      readDay();
     };
     retryBtn.addEventListener("click", () => {
       retryN = 0;

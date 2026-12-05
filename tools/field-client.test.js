@@ -115,13 +115,19 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   t("ready without bins stays quiet", FC.interpret({ status: 200, body: { ok: true, comparison_available: true, rest_average: 1500, rest_category_average: [100, 200, 300, 400, 500], rest_finishes: 4 } }).state, "quiet");
   t("percentile", [FC.percentile(39, 100), FC.percentile(0, 4), FC.percentile(1, 1), FC.percentile(null, 4)], [39, 0, 100, null]);
   // Dec 5 standing labels: n = others + 1 players, rank = above + 1. Never "Top 0%" or "Top 100%".
-  const st = (a, o) => { const r = FC.standing(a, o); return r && (r.kind === "top" ? "Top " + r.pct + "%" : r.kind + ":" + r.tone); };
-  t("standing n=1", st(0, 0), "vs:even");
-  t("standing n=2 first / last", [st(0, 1), st(1, 1)], ["vs:up", "vs:down"]);
-  t("standing n=3 first / middle / last", [st(0, 2), st(1, 2), st(2, 2)], ["Top 34%", "Top 67%", "vs:down"]);
-  t("standing n=4 last (Tester's 3,470 vs 3 others)", st(3, 3), "vs:down");
-  t("standing n=10 first / second / ninth / last (Elena V last)", [st(0, 9), st(1, 9), st(8, 9), st(9, 9)], ["Top 10%", "Top 20%", "Top 90%", "vs:down"]);
+  const lab = (a, o, you, avg) => { const r = FC.standing(a, o, you, avg); const l = r && FC.standingLabel(r); return l && (l.kind === "top" ? "Top " + l.pct + "%" : l.key); };
+  const st = (a, o) => lab(a, o);
+  t("standing n=1", st(0, 0), "At the average");
+  t("standing n=2 first / last", [st(0, 1), st(1, 1)], ["Above average", "Below average"]);
+  t("standing n=3 first / middle / last", [st(0, 2), st(1, 2), st(2, 2)], ["Top 34%", "Top 67%", "Below average"]);
+  t("standing n=4 last (Tester's 3,470 vs 3 others)", st(3, 3), "Below average");
+  t("standing n=10 first / second / ninth / last (Elena V last)", [st(0, 9), st(1, 9), st(8, 9), st(9, 9)], ["Top 10%", "Top 20%", "Top 90%", "Below average"]);
   t("standing n=200 first stays >= 1%", st(0, 199), "Top 1%");
+  // Same function for Total Score and By Category: a below-average score is never "Top X%".
+  t("WR 472 vs avg 751 is Below average, not Top 82%", lab(8, 10, 472, 751), "Below average");
+  t("Total 2322 vs 4242 is Below average", lab(10, 10, 2322, 4242), "Below average");
+  t("above-average mid field stays Top X%", lab(0, 9, 4701, 4393), "Top 10%");
+  t("Total and By Category share standing()", [FC.standing, FC.standingLabel].every(fn => typeof fn === "function"), true);
   t("standing missing", [FC.standing(null, 3), FC.standing(1, null)], [null, null]);
   {
     const labels = [];
@@ -282,7 +288,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=d5pt2") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=d5pt3") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
   ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
