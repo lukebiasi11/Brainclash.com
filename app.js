@@ -3771,11 +3771,11 @@ function breezeFx(spec, host, card) {
   });
 }
 
-function startFx(kind, scaled, host, card) {
+function startFx(kind, scaled, host, card, specOverride) {
   const node = card || host;
   if (node && node.setAttribute) { node.setAttribute("data-fx", kind); node.setAttribute("data-fx-tier", scoreBandFromScaled(scaled)); }
   if (kind === "none") return;
-  const spec = fxSpecFromScaled(kind, scaled);
+  const spec = specOverride || fxSpecFromScaled(kind, scaled);
   if (kind === "rain") stormFx(spec, host, card);
   else if (kind === "breeze") breezeFx(spec, host, card);
   else confettiFx(kind, spec, host, card);
@@ -3787,12 +3787,30 @@ function endFx(tot, host, card) {
   const s = scaledDayScore(tot);
   startFx(fxKindFromScaled(s), s, host, card);
 }
+// Per-section feedback (after categories 1-4; the 5th hands off to the final results moment).
+// Only the two ends of the range get an effect: a terrible section gets a light rain, a good one
+// gets small gold sparkles, and anything in between gets nothing. Tumbleweeds, storm, confetti and
+// the finale belong to the final results screen only. Both thresholds are fractions of the
+// section's own max points, so they scale with the 250/375/1,000-style slot caps.
+const SECTION_FX_RAIN_BELOW = 0.30;   // score < 30% of the section max -> light rain
+const SECTION_FX_SPARKLE_AT = 0.80;   // score >= 80% of the section max -> small gold sparkles
 function categoryFxKind(score, cap) {
-  return fxKindFromScaled(scaledThousand(score, cap) / 1000 * 5000);
+  const frac = scaledThousand(score, cap) / 1000;
+  if (frac < SECTION_FX_RAIN_BELOW) return "rain";
+  if (frac >= SECTION_FX_SPARKLE_AT) return "sparkle";
+  return "none";
+}
+function categoryFxSpec(kind) {
+  const mobile = (typeof innerWidth === "number" ? innerWidth : 390) < 900;
+  // Light rain: no lightning, no card deflate, soft tint. Sparkle: one small gold pop.
+  if (kind === "rain") return { drops: mobile ? 55 : 90, len: [20, 38], w: [1.6, 2.2], fall: [1000, 1700], ms: 3200, cloud: true, tint: 0.10, lightning: 0, deflate: false };
+  if (kind === "sparkle") return { pieces: mobile ? 36 : 54, ms: 1400, bursts: 1, palette: "gold" };
+  return null;
 }
 function categoryFx(score, cap, card) {
+  const kind = categoryFxKind(score, cap);
   const s = scaledThousand(score, cap) / 1000 * 5000;
-  startFx(categoryFxKind(score, cap), s, card || document.body, card);
+  startFx(kind, s, card || document.body, card, categoryFxSpec(kind));
 }
 
 // Top 5 finishes: days the player placed 1–5 on the overall daily leaderboard.
@@ -4384,6 +4402,8 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   scoreBand(total, key) { return scoreBand(total, key); },
   roastLine(total) { return snarkLine(total); },
   roastBank: ROAST_BANK,
+  sectionFx(score, cap) { return categoryFxKind(score, cap); },
+  sectionFxThresholds: { rainBelow: SECTION_FX_RAIN_BELOW, sparkleAt: SECTION_FX_SPARKLE_AT },
 
   categoryCard(score, detail) {
     session = { key: "2026-11-26", practice: true, counted: true, scores: [700, 1000], details: ["304/396", "1000"], day: dayOfKey("2026-11-26") };
@@ -4402,7 +4422,7 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
       cap: cap,
       quip: s >= 900 ? "top" : s >= 650 ? "good" : s >= 350 ? "mid" : s > 0 ? "low" : "zero",
       block: s >= 900 ? "🟩" : s >= 600 ? "🟨" : s >= 300 ? "🟧" : "🟥",
-      fx: fxKindFromScaled(day)
+      fx: categoryFxKind(score, cap)
     };
   },
   sports(i) { session = newSession(true); session.set = { ...session.set, sports: C.sports[i] }; session.scores = [0, 0]; runNext(); },

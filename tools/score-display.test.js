@@ -283,5 +283,23 @@ t("4,500 popup is the gold finale, not regular confetti", hiV.body.querySelector
 const sparkV = boot(); sparkV.sandbox.DGTest.completionPopup("2026-11-26", [700, 700, 700, 700, 201]); // 3001
 t("3,001 popup is sparkle only", sparkV.body.querySelector(".result-modal").getAttribute("data-fx") === "sparkle" && !!sparkV.body.querySelector(".confetti-canvas") && !sparkV.body.querySelector(".rain-layer"));
 
+// ---- Per-section FX: light rain under 30% of the section max, gold sparkle at 80%+, nothing between ----
+const secV = boot();
+const sf = (sc, cap) => secV.sandbox.DGTest.sectionFx(sc, cap);
+const th = secV.sandbox.DGTest.sectionFxThresholds;
+t("section thresholds are 30% rain and 80% sparkle", th.rainBelow === 0.30 && th.sparkleAt === 0.80, th);
+t("section: 0 and 299 of 1,000 are light rain", sf(0, 1000) === "rain" && sf(299, 1000) === "rain");
+t("section: 300 to 799 of 1,000 show nothing", sf(300, 1000) === "none" && sf(500, 1000) === "none" && sf(650, 1000) === "none" && sf(799, 1000) === "none");
+t("section: 800 and 1,000 of 1,000 are sparkle", sf(800, 1000) === "sparkle" && sf(1000, 1000) === "sparkle");
+t("section: never breeze, confetti or finale", [0, 100, 299, 300, 450, 600, 799, 800, 899, 900, 1000].every(n => ["rain", "none", "sparkle"].includes(sf(n, 1000))));
+t("section thresholds scale with a 375 cap", sf(112, 375) === "rain" && sf(113, 375) === "none" && sf(299, 375) === "none" && sf(300, 375) === "sparkle");
+const secCase = (score) => { const v = boot(); v.sandbox.DGTest.categoryCard(score, "x"); const c = v.appEl.querySelector(".cat-score"); return { v, c, fx: c && c.getAttribute("data-fx") }; };
+const bad1 = secCase(100), mid1 = secCase(550), good1 = secCase(900);
+t("bad section shows only rain", bad1.fx === "rain" && !!bad1.v.body.querySelector(".rain-layer") && !bad1.v.body.querySelector(".confetti-canvas"), bad1.fx);
+t("bad section has no lightning flash spec and no deflate", !bad1.c.classList.contains("fx-deflate"));
+t("mediocre section shows no effect at all", mid1.fx === "none" && !mid1.v.body.querySelector(".rain-layer") && !mid1.v.body.querySelector(".confetti-canvas") && !mid1.v.body.querySelector(".fx-canvas"), mid1.fx);
+t("good section shows only gold sparkle", good1.fx === "sparkle" && !!good1.v.body.querySelector(".fx-sparkle") && !good1.v.body.querySelector(".rain-layer") && !good1.c.classList.contains("fx-gold-card"), good1.fx);
+t("final results still keep tumbleweeds for the mid band", secV.sandbox.DGTest.runFx(2500, "2026-11-26") === "breeze" && secV.sandbox.DGTest.runFx(1499, "2026-11-26") === "rain" && secV.sandbox.DGTest.runFx(4500, "2026-11-26") === "finale");
+
 console.log(bad ? bad + " failed" : "score-display.test.js: all pass");
 process.exit(bad ? 1 : 0);
