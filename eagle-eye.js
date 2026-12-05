@@ -275,7 +275,49 @@
 </svg>`;
   }
 
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Play clock: performance.now() that stands still while the page is hidden (app switch, lock
+  // screen, another tab) and skips any long freeze where the browser suspended the page without
+  // an event. Cups and dots never move, and the "remember" highlight never runs out, while the
+  // player cannot see them.
+  const FREEZE_MS = 1000;
+  function rawNow() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+  function pageHidden() { return typeof document !== "undefined" && document.visibilityState === "hidden"; }
+  function makeClock() {
+    let off = 0, hidAt = null, last = rawNow();
+    if (pageHidden()) hidAt = last;
+    function sync() {
+      const t = rawNow();
+      if (pageHidden()) { if (hidAt == null) hidAt = t; }
+      else if (hidAt != null) { off += t - hidAt; hidAt = null; }
+      last = t;
+    }
+    if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", sync);
+    return {
+      now() {
+        const t = rawNow();
+        if (hidAt != null) { if (pageHidden()) return hidAt - off; sync(); return t - off; }
+        if (pageHidden()) { sync(); return t - off; }
+        if (t - last > FREEZE_MS) off += t - last - 50;
+        last = t;
+        return t - off;
+      },
+      paused() { return hidAt != null || pageHidden(); },
+      stop() { if (typeof document !== "undefined" && document.removeEventListener) document.removeEventListener("visibilitychange", sync); }
+    };
+  }
+  let clock = makeClock();
+  // A wait that only counts time the page is visible.
+  const sleep = ms => {
+    const end = clock.now() + ms;
+    return new Promise(res => {
+      const check = () => {
+        const left = end - clock.now();
+        if (left <= 0) { res(); return; }
+        setTimeout(check, Math.min(100, Math.max(16, left)));
+      };
+      setTimeout(check, Math.min(100, Math.max(16, ms)));
+    });
+  };
   const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
   // If requestAnimationFrame never fires (backgrounded WebViews, some in-app browsers),
@@ -290,21 +332,28 @@
       } catch (e) { clearTimeout(t); finish(); }
     });
   }
+  // Progress follows the play clock, so a swap that was mid-way when the player switched apps
+  // carries on from the same spot instead of snapping to the end. Frames draw it; a 100 ms timer
+  // keeps it going if the browser stops delivering frames, so a tween can never hang.
   function tween(ms, fn) {
     return new Promise(res => {
-      const t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
-      let done = false;
-      const finish = () => { if (done) return; done = true; res(); };
-      function f(now) {
-        let t = Math.min(1, (now - t0) / ms);
+      const t0 = clock.now();
+      let done = false, raf = 0, timer = 0;
+      function f() {
+        if (done) return;
+        clearTimeout(timer);
+        try { cancelAnimationFrame(raf); } catch (e) {}
+        if (clock.paused()) { schedule(); return; }
+        const t = ms > 0 ? Math.min(1, (clock.now() - t0) / ms) : 1;
         fn(t);
-        if (t < 1) {
-          try { requestAnimationFrame(f); } catch (e) { setTimeout(() => f((typeof performance !== "undefined" ? performance.now() : Date.now())), 16); }
-        } else finish();
+        if (t >= 1) { done = true; res(); return; }
+        schedule();
       }
-      const hang = setTimeout(() => { fn(1); finish(); }, Math.max(250, (ms || 0) + 1000));
-      const wrap = now => { if (done) return; clearTimeout(hang); f(now); };
-      try { requestAnimationFrame(wrap); } catch (e) { setTimeout(() => wrap(t0), 16); }
+      function schedule() {
+        timer = setTimeout(f, 100);
+        try { raf = requestAnimationFrame(f); } catch (e) {}
+      }
+      schedule();
     });
   }
   function setPhase(p) {
@@ -394,6 +443,7 @@
     await waitFrame(1000);
     await waitFrame(1000);
     const n = R.n;
+    let needLayout = false;
     let G = {};
     let animating = false;
     function geom() {
@@ -471,7 +521,9 @@
       mark.style.transform = "translate(" + (G.X[picked.slot] - d / 2) + "px," + (G.base - d * 0.15) + "px)";
     }
     function relayout() {
-      if (animating) return;
+      // A resize during a swap (rotating the phone) is applied as soon as the swap ends.
+      if (animating) { needLayout = true; return; }
+      needLayout = false;
       geom();
       cups.forEach(c => { c.x = G.X[c.slot]; });
       renderAll();
@@ -538,6 +590,7 @@
         reset([a, b]); a.x = xa; b.x = xb; a.lift = 0; b.lift = 0; render(a); render(b);
       }
       animating = false;
+      if (needLayout) relayout();
       if (gap) await sleep(gap);
     }
     dbg.domFinalSlot = ballCup.slot;
@@ -693,13 +746,14 @@
     // The motion is the game, so it runs the same with or without prefers-reduced-motion.
     // Frames draw the dots. If frames stop (some in-app browsers and WebViews), a timer keeps the
     // same clock going, and a watchdog finishes the move so the round can never hang.
+    // The clock pauses while the page is hidden, so the dots wait for the player to come back.
     await new Promise(res => {
-      const t0 = performance.now();
-      let over = false, raf = 0, lastFrame = t0, poll = 0, dog = 0;
+      const t0 = clock.now();
+      let over = false, raf = 0, lastFrame = rawNow(), poll = 0;
       function finish() {
         if (over) return;
         over = true;
-        clearInterval(poll); clearTimeout(dog);
+        clearInterval(poll);
         try { cancelAnimationFrame(raf); } catch (e) {}
         while (done < steps) { step(); done++; }
         draw();
@@ -707,19 +761,20 @@
       }
       function advance() {
         if (over) return;
-        const want = Math.min(steps, Math.floor((performance.now() - t0) / 1000 / DT));
+        if (clock.paused()) return;
+        const el = clock.now() - t0;
+        const want = Math.min(steps, Math.floor(el / 1000 / DT));
         while (done < want) { step(); done++; }
         draw();
-        if (done >= steps) finish();
+        if (done >= steps || el > R.secs * 1000 + 1500) finish();
       }
       function f() {
-        lastFrame = performance.now();
+        lastFrame = rawNow();
         advance();
         if (!over) { try { raf = requestAnimationFrame(f); } catch (e) {} }
       }
       try { raf = requestAnimationFrame(f); } catch (e) {}
-      poll = setInterval(() => { if (performance.now() - lastFrame > 120) advance(); }, 50);
-      dog = setTimeout(finish, R.secs * 1000 + 1500);
+      poll = setInterval(() => { if (rawNow() - lastFrame > 120) advance(); }, 50);
     });
     dbg.final = dots.map(d => [+d.x.toFixed(2), +d.y.toFixed(2)]);
     setPhase("track-" + idx + "-pick");
@@ -807,6 +862,8 @@
 
   async function run(env) {
     try {
+    clock.stop();
+    clock = makeClock();
     root.PERC = { state: { seed: env.seed }, debug: { cups: [], track: [] }, phase: "ee-start", applyMove: applyMove, makeMoves: makeMoves, planCup: planCup };
     env._trackRng = null;
     let total = 0;
