@@ -108,7 +108,7 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 t(/nextFrame\(step\)/.test(src) && /requestAnimationFrame\(go\)/.test(src) && /pointerdown/.test(src) && /click/.test(src), "the arena shrinks on a frame loop and takes touch and mouse");
 t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
 t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
-t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=int3b") && admin.includes("reaction-tap.js?v=int3b"), "the page loads reaction-tap.js at int3b");
+t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=int3c") && admin.includes("reaction-tap.js?v=int3c"), "the page loads reaction-tap.js at int3c");
 t(/function slot5Wanted\(key\) \{[\s\S]*CityStreet[\s\S]*ReactionTap[\s\S]*EagleEye/.test(app) && app.indexOf("thinkFastCityStreet") < app.indexOf("thinkFastReaction") && /if \(ready === "city" && window\.CityStreet\) return thinkFastCityStreet\(\);\n  if \(ready === "tap" && window\.ReactionTap\) return thinkFastReaction\(\);\n  if \(ready === "eagle" && window\.EagleEye\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/Sunday, Nov 29, 2026\. Reaction Tap/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap");
