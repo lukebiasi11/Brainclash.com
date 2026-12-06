@@ -4,7 +4,7 @@
    2026-11-28: Cup Shuffle tier 2 with 3 cups (18 moves, 240 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 255 px/s for 5.5 s, then 2 dots at 245 px/s for 6.0 s.
    2026-12-02: Cup Shuffle tier 2 with 3 cups (20 moves, 220 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 270 px/s for 5.5 s, then 2 dots at 260 px/s for 6.0 s.
    2026-12-06 on: Path Recall replaces Cup Shuffle (Luke, Dec 5). A path lights up on a 4x4 grid one
-   square at a time; the player retraces it. Rounds of 6 then 7 steps (Luke, Dec 5: the 4 and 5 step rounds were too easy), 150 + 225 pts, per correct step in
+   square at a time; the player retraces it. Rounds of 8 then 10 steps (Luke, Dec 5: shorter rounds were too easy), 150 + 225 pts, per correct step in
    order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
    2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
@@ -25,7 +25,7 @@
   const PATH_HOW_ES = ["Mira cómo se ilumina el camino, una casilla a la vez.", "Luego toca las casillas en el mismo orden."];
   // First day Cup Shuffle is retired. From this ET day key on, puzzle 1 is always Path Recall.
   const PATH_FROM = "2026-12-06";
-  const PATH_DEFAULT = { grid: 4, steps: [6, 7], pts: [150, 225] };
+  const PATH_DEFAULT = { grid: 4, steps: [8, 10], pts: [150, 225] };
   const TIERS = {
     1: { n: 3, moves: 10, ms: 450, gap: 60, rot: 0, far: 0, feints: 0, pts: POINTS[0] },
     2: { n: 4, moves: 14, ms: 330, gap: 40, rot: 0.2, far: 0.14, feints: 0, pts: POINTS[1] },
@@ -70,17 +70,19 @@
         { dots: 8, targets: 2, speed: 260, secs: 6.0 }
       ]
     },
-    // 12/06: Path Recall (375 = 150 for 6 steps + 225 for 7 steps) replaces Cup Shuffle.
-    // Track the Dot keeps 250 + 375 but is clearly harder (Luke, Dec 5: both rounds were too easy).
-    // Was (12/02): round 1 = 7 dots, 1 target, 270 px/s, 5.5 s; round 2 = 8 dots, 2 targets, 260 px/s, 6.0 s.
-    // Now: round 1 = 9 dots (8 decoys, +2), 320 px/s, 6.0 s; round 2 = 11 dots (9 decoys, +3), 340 px/s, 6.5 s,
-    // so round 2 is harder than round 1. Dot and tap sizes are unchanged (arena 340x300, dot radius 15).
+    // 12/06: Path Recall (375 = 150 for 8 steps + 225 for 10 steps) replaces Cup Shuffle.
+    // Luke (Dec 5): the early short rounds were too easy, so Path Recall is 8 then 10. Track the
+    // Dot was still too easy after a first harden, so both rounds are much harder from 12/06 only.
+    // 12/02 was: r1 7 dots / 1 target / 270 px/s / 5.5 s; r2 8 / 2 / 260 / 6.0.
+    // Now: r1 12 dots / 2 targets / 400 px/s / 6.5 s, mid-run turns;
+    //      r2 14 dots / 3 targets / 440 px/s / 7.0 s, more turns, decoys weave toward the targets.
+    // Scoring stays all-or-nothing (every orange dot, or 0). Dot and tap sizes are unchanged (340x300, r=15).
     "2026-12-06": {
       first: "path", path: 375, track: [250, 375], scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { grid: 4, steps: [6, 7], pts: [150, 225] },
+      pathPlay: { grid: 4, steps: [8, 10], pts: [150, 225] },
       trackPlay: [
-        { dots: 9, targets: 1, speed: 320, secs: 6.0 },
-        { dots: 11, targets: 2, speed: 340, secs: 6.5 }
+        { dots: 12, targets: 2, speed: 400, secs: 6.5, turnSecs: 0.70, weave: false },
+        { dots: 14, targets: 3, speed: 440, secs: 7.0, turnSecs: 0.55, weave: true }
       ]
     }
   };
@@ -131,15 +133,17 @@
         targets: over.targets != null ? over.targets : b.targets,
         speed: over.speed != null ? over.speed : b.speed,
         secs: over.secs != null ? over.secs : b.secs,
+        turnSecs: over.turnSecs != null ? over.turnSecs : (b.turnSecs || 0),
+        weave: over.weave != null ? over.weave : !!b.weave,
         pts: plan.track[i]
       };
     });
     const path = plan.first === "path" ? pathSpec(plan.pathPlay, plan.path) : null;
     return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal };
   }
-  // Path Recall points. Round caps are explicit (150 for 6 steps, 225 for 7) and must add up to the
-  // Path Recall total (375). Inside a round every step is worth the same whole number of points and
-  // the last step takes the remainder: 6 x 25 = 150 and 6 x 32 + 33 = 225.
+  // Path Recall points. Round caps are explicit (150 for 8 steps, 225 for 10) and must add up to
+  // the Path Recall total (375). Step values are whole numbers that add up exactly: the first
+  // remainder steps get one extra point (8 steps: 6 x 19 + 2 x 18; 10 steps: 5 x 23 + 5 x 22).
   function pathSpec(pp, total) {
     const steps = pp.steps.slice();
     const pts = (pp.pts || []).slice();
@@ -148,9 +152,9 @@
     }
     const vals = steps.map((k, i) => {
       const base = Math.floor(pts[i] / k);
+      const rem = pts[i] - base * k;
       const v = [];
-      for (let j = 0; j < k; j++) v.push(base);
-      v[k - 1] += pts[i] - base * k;
+      for (let j = 0; j < k; j++) v.push(j < rem ? base + 1 : base);
       return v;
     });
     return { grid: pp.grid, steps: steps, pts: pts, vals: vals, total: total };
@@ -332,8 +336,10 @@
     }
     return at.indexOf(ballCup);
   }
-  function scoreTrack(hits, round) {
-    const R = TRACK[round];
+  // Track the Dot is all-or-nothing on every day, including 12/06's 2-target and 3-target rounds:
+  // every orange dot, or 0. `play` is optional; tests and older days use the default TRACK table.
+  function scoreTrack(hits, round, play) {
+    const R = (play && play.track && play.track[round]) || TRACK[round];
     return hits === R.targets ? R.pts : 0;
   }
   // A second tap inside this window on the same spot is the rest of a double tap, not a new dot.
@@ -810,7 +816,7 @@
     body.append(head, grid, st, sub);
     if (env.scheduleFit) env.scheduleFit();
     await sleep(700);
-    const ON = 520, GAP = 160;
+    const ON = 400, GAP = 120;
     for (let k = 0; k < len; k++) {
       const c = cells[path[k]];
       c.classList.add("lit");
@@ -875,6 +881,44 @@
     return dots;
   }
 
+  // Mid-run heading changes, only when a day sets turnSecs. A separate named stream keeps
+  // this off the placement RNG, so past days that do not opt in are bit-for-bit unchanged.
+  function planTrackSteer(seed, idx, nDots, targets, steps, DT, R) {
+    const plan = [];
+    const every = R && R.turnSecs > 0 ? Math.max(1, Math.round(R.turnSecs / DT)) : 0;
+    if (!every) return plan;
+    const r = rngFor(seed, "track-steer-" + idx);
+    for (let s = every; s < steps; s += every) {
+      const angles = [];
+      for (let i = 0; i < nDots; i++) angles.push((r() * 2 - 1) * Math.PI * 0.75);
+      const weaveTo = R.weave && targets.length ? targets[Math.floor(r() * targets.length)] : -1;
+      let weaver = -1;
+      if (R.weave) {
+        const decoys = [];
+        for (let i = 0; i < nDots; i++) if (targets.indexOf(i) < 0) decoys.push(i);
+        if (decoys.length) weaver = decoys[Math.floor(r() * decoys.length)];
+      }
+      plan[s] = { angles: angles, weaveTo: weaveTo, weaver: weaver };
+    }
+    return plan;
+  }
+  function applyTrackSteer(dots, targets, turn, speed) {
+    if (!turn) return;
+    dots.forEach((d, i) => {
+      const a = Math.atan2(d.vy, d.vx) + turn.angles[i];
+      d.vx = Math.cos(a) * speed;
+      d.vy = Math.sin(a) * speed;
+    });
+    if (turn.weaver >= 0 && turn.weaveTo >= 0) {
+      const d = dots[turn.weaver], t = dots[turn.weaveTo];
+      if (d && t) {
+        const a = Math.atan2(t.y - d.y, t.x - d.x);
+        d.vx = Math.cos(a) * speed;
+        d.vy = Math.sin(a) * speed;
+      }
+    }
+  }
+
   async function trackRound(env, idx) {
     const play = activePlay(env);
     const R = (play && play.track && play.track[idx]) || TRACK[idx];
@@ -933,8 +977,10 @@
     setPhase("track-" + idx + "-move");
     st.textContent = trackCue(env, R.targets, "follow");
     const DT = 1 / 120, steps = Math.round(R.secs / DT);
+    const turnPlan = planTrackSteer(playSeed(env), idx, dots.length, targets, steps, DT, R);
     let done = 0;
     function step() {
+      applyTrackSteer(dots, targets, turnPlan[done], speed);
       for (const d of dots) {
         d.x += d.vx * DT; d.y += d.vy * DT;
         if (d.x < RAD) { d.x = RAD; d.vx = Math.abs(d.vx); }
@@ -1131,7 +1177,7 @@
   const api = {
     DAY: DAY, THINK_PARTS: THINK_PARTS, THINK_MAX: THINK_MAX, WEIGHTS: WEIGHTS,
     CUPS_HOW: CUPS_HOW, CUPS_HOW_ES: CUPS_HOW_ES, PATH_HOW: PATH_HOW, PATH_HOW_ES: PATH_HOW_ES, PATH_FROM: PATH_FROM,
-    planPath: planPath, placeDots: placeDots, scorePath: scorePath, pathSpec: pathSpec, firstName: firstName, firstHow: firstHow,
+    planPath: planPath, placeDots: placeDots, planTrackSteer: planTrackSteer, scorePath: scorePath, pathSpec: pathSpec, firstName: firstName, firstHow: firstHow,
     DOT_HOW: DOT_HOW, DOT_HOW_ES: DOT_HOW_ES,
     TIERS: TIERS, TRACK: TRACK, POINTS: POINTS,
     on: on, onEpoch: onEpoch, roundPoints: roundPoints,
