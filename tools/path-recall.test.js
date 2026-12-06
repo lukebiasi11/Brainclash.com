@@ -85,13 +85,12 @@ t(prac.size === 50, "practice seeds vary");
 
 // Track the Dot is harder from 12/06 on; every earlier day keeps its exact plan
 const T6 = EE.playFor("2026-12-06").track, T2 = EE.playFor("2026-12-02").track;
-t(T6[0].dots === 12 && T6[0].targets === 2 && T6[0].speed === 400 && T6[0].secs === 6.5 && T6[0].pts === 250 && T6[0].turnSecs === 0.7 && T6[0].weave === false, "12/06 track round 1: 12 dots, 2 targets, 400 px/s, 6.5 s, turns every 0.7 s, 250 pts");
-t(T6[1].dots === 14 && T6[1].targets === 3 && T6[1].speed === 440 && T6[1].secs === 7.0 && T6[1].pts === 375 && T6[1].turnSecs === 0.55 && T6[1].weave === true, "12/06 track round 2: 14 dots, 3 targets, 440 px/s, 7.0 s, turns every 0.55 s, decoys weave, 375 pts");
-t(T6[0].dots - T2[0].dots === 5 && T6[1].dots - T2[1].dots === 6 && T6[0].targets === 2 && T6[1].targets === 3 && T6[0].speed >= 400 && T6[1].speed >= 440, "both rounds add many decoys, a second/third target, and a large speed jump over 12/02");
-t(T6[1].dots > T6[0].dots && T6[1].speed > T6[0].speed && T6[1].secs > T6[0].secs && T6[1].targets > T6[0].targets && T6[1].turnSecs < T6[0].turnSecs && T6[1].weave, "round 2 is harder than round 1 on every axis");
-t(T6[0].speed <= 480 && T6[1].speed <= 480, "speeds stay at or under 480 px/s so a 360 px phone can still follow them");
+t(T6[0].dots === 11 && T6[0].targets === 2 && T6[0].speed === 360 && T6[0].secs === 6.0 && T6[0].pts === 250 && T6[0].turnSecs === 1.4 && T6[0].weave === false, "12/06 track round 1: 11 dots, 2 targets, 360 px/s, 6.0 s, turns every 1.4 s, 250 pts");
+t(T6[1].dots === 13 && T6[1].targets === 2 && T6[1].speed === 390 && T6[1].secs === 6.5 && T6[1].pts === 375 && T6[1].turnSecs === 1.1 && T6[1].weave === false, "12/06 track round 2: 13 dots, 2 targets, 390 px/s, 6.5 s, turns every 1.1 s, 375 pts");
+t(T6[0].dots === 11 && T6[1].dots === 13 && T6[0].targets === 2 && T6[1].targets === 2 && T6[0].speed === 360 && T6[1].speed === 390, "middle of the too-easy 9/1/320 and 11/2/340 and the too-hard 12/2/400 and 14/3/440");
+t(T6[1].dots > T6[0].dots && T6[1].speed > T6[0].speed && T6[1].secs > T6[0].secs && T6[1].turnSecs < T6[0].turnSecs && T6[0].turnSecs >= 1.2 && T6[1].turnSecs >= 1.0, "round 2 is a bit harder; turns are about half as often as the hard pass (0.7 / 0.55)");
 t(EE.scoreTrack(1, 0, EE.playFor("2026-12-06")) === 0 && EE.scoreTrack(2, 0, EE.playFor("2026-12-06")) === 250, "12/06 track round 1 is all-or-nothing: both orange dots, or 0");
-t(EE.scoreTrack(2, 1, EE.playFor("2026-12-06")) === 0 && EE.scoreTrack(3, 1, EE.playFor("2026-12-06")) === 375, "12/06 track round 2 is all-or-nothing: all three orange dots, or 0");
+t(EE.scoreTrack(1, 1, EE.playFor("2026-12-06")) === 0 && EE.scoreTrack(2, 1, EE.playFor("2026-12-06")) === 375, "12/06 track round 2 is all-or-nothing: both orange dots, or 0");
 t(EE.scoreTrack(1, 0) === 250 && EE.scoreTrack(2, 1) === 375, "the default TRACK table is still all-or-nothing at 250 and 375");
 const oldTrack = { "2026-11-26": [[6, 1, 175, 5.0], [7, 2, 190, 5.5]], "2026-11-27": [[7, 1, 240, 5.5], [8, 2, 230, 6.0]], "2026-11-28": [[7, 1, 255, 5.5], [8, 2, 245, 6.0]], "2026-12-02": [[7, 1, 270, 5.5], [8, 2, 260, 6.0]] };
 Object.keys(oldTrack).forEach(k => {
@@ -101,27 +100,28 @@ Object.keys(oldTrack).forEach(k => {
 // Placement: the same seed gives the same dots; the full count always fits with room between dots
 const AW = 340, AH = 300, RAD = 15;
 const place = (seed, n) => EE.placeDots(EE.rngFor(seed, "track"), n, AW, AH, RAD);
-t(JSON.stringify(place("eagleeye|2026-12-06", 12)) === JSON.stringify(place("eagleeye|2026-12-06", 12)), "same day seed places the same dots for every player");
+t(JSON.stringify(place("eagleeye|2026-12-06", 11)) === JSON.stringify(place("eagleeye|2026-12-06", 11)), "same day seed places the same dots for every player");
 let fits = true, gap = true, inside = true;
 for (let d = 0; d < 300; d++) {
   const key = new Date(Date.UTC(2026, 11, 6) + d * 864e5).toISOString().slice(0, 10);
   const rng = EE.rngFor("eagleeye|" + key, "track");
-  const r1 = EE.placeDots(rng, 12, AW, AH, RAD), r2 = EE.placeDots(rng, 14, AW, AH, RAD);
+  const r1 = EE.placeDots(rng, 11, AW, AH, RAD), r2 = EE.placeDots(rng, 13, AW, AH, RAD);
   [r1, r2].forEach((dots, i) => {
-    if (dots.length !== [12, 14][i]) fits = false;
+    if (dots.length !== [11, 13][i]) fits = false;
     for (let a = 0; a < dots.length; a++) {
       if (dots[a].x < RAD || dots[a].x > AW - RAD || dots[a].y < RAD || dots[a].y > AH - RAD) inside = false;
       for (let b = a + 1; b < dots.length; b++) if (Math.hypot(dots[a].x - dots[b].x, dots[a].y - dots[b].y) <= RAD * 2 + 14) gap = false;
     }
   });
 }
-t(fits, "300 days: every round places all of its dots (12, then 14)");
+t(fits, "300 days: every round places all of its dots (11, then 13)");
 t(gap && inside, "300 days: dots start inside the arena and at least 44 px apart");
 const srcAll = fs.readFileSync(path.join(root, "eagle-eye.js"), "utf8");
 t(/const AW = 340, AH = 300, RAD = 15;/.test(srcAll), "dot size and arena are unchanged (radius 15, 340 x 300)");
-const steerA = EE.planTrackSteer("eagleeye|2026-12-06", 1, 14, [1, 2, 3], Math.round(7 / (1/120)), 1/120, T6[1]);
-const steerB = EE.planTrackSteer("eagleeye|2026-12-06", 1, 14, [1, 2, 3], Math.round(7 / (1/120)), 1/120, T6[1]);
-t(JSON.stringify(steerA) === JSON.stringify(steerB) && steerA.filter(Boolean).length >= 8, "12/06 steer schedule is deterministic and has frequent mid-run turns");
+const steerA = EE.planTrackSteer("eagleeye|2026-12-06", 1, 13, [1, 2], Math.round(6.5 / (1/120)), 1/120, T6[1]);
+const steerB = EE.planTrackSteer("eagleeye|2026-12-06", 1, 13, [1, 2], Math.round(6.5 / (1/120)), 1/120, T6[1]);
+const hardTurns = Math.floor(6.5 / 0.55);
+t(JSON.stringify(steerA) === JSON.stringify(steerB) && steerA.filter(Boolean).length >= 4 && steerA.filter(Boolean).length <= Math.ceil(hardTurns / 2) + 1, "12/06 steer schedule is deterministic and about half as frequent as the hard pass");
 t(EE.planTrackSteer("eagleeye|2026-12-02", 0, 7, [0], 600, 1/120, T2[0]).filter(Boolean).length === 0, "earlier days have no mid-run turns");
 t(/const ON = 400, GAP = 120;/.test(srcAll), "path lighting is a bit quicker (400/120) so an 8 and 10 step path stays readable");
 
