@@ -685,7 +685,7 @@ function answerLocked() {
   document.querySelectorAll("#app .timer").forEach(t => t.classList.add("stopped"));
   document.querySelectorAll("#app .skip-btn").forEach(b => b.remove());
 }
-function nextBtn(parent, label, fn) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) { answerLocked(); dropKeyboard(parent.closest(".game-body")); } let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < 300) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
+function nextBtn(parent, label, fn, armMs) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) { answerLocked(); dropKeyboard(parent.closest(".game-body")); } let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < (armMs || 300)) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
 // Sticky bottom bar for the main action on game screens (always reachable on phones).
 const actionBar = body => { const bar = h("div", { class: "action-bar" }); body.append(bar); return bar; };
 // Visible Skip control for every play screen — lives in the action bar so it stays above the browser chrome.
@@ -832,7 +832,98 @@ function commitCat(score, detail) {
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
 const WG_SECS = { flip: 60, bridge: 60, conn: 90, odd: 60, anag: 60 };
+// ---- first-time intros (Batch 3): each game type's intro card shows once per device ----
+// Seen flags live in localStorage ("dg-intros-seen"). If storage is blocked nothing is remembered,
+// so the card simply shows every time (rules are never lost). Preview, tester, automation, admin and
+// ?dgtest runs keep the old always-on intro screen; ?intros=force shows the new card every time without
+// saving, and ?intros=real makes a tester/automation run behave like a normal player (for previews).
+const INTRO_SEEN_KEY = "dg-intros-seen";
+const INTRO_PARAM = (location.search.match(/[?&]intros=(force|real)\b/) || [])[1] || "";
+let introNoHowto = false; // slot-5 modules skip their own second rules screen when the intro card covers it
+function introSeenMap() { const m = store.get(INTRO_SEEN_KEY, {}); return m && typeof m === "object" ? m : {}; }
+function introSeen(type) { return !!introSeenMap()[type]; }
+function introMarkSeen(type) { const m = introSeenMap(); if (m[type]) return; m[type] = 1; store.set(INTRO_SEEN_KEY, m); }
+function introMode() {
+  if (window.BC_NO_BOOT) return "legacy";
+  if (INTRO_PARAM === "force") return "force";
+  if (INTRO_PARAM === "real") return "once";
+  if (/[?&](preview|tester)=/.test(location.search) || /[?&]dgtest\b/.test(location.search)) return "legacy";
+  let tester = false;
+  try { tester = !!(window.DailyBoard && window.DailyBoard.isTester && window.DailyBoard.isTester({ practice: false, key: session && session.key })); } catch (e) {}
+  return tester ? "legacy" : "once";
+}
+function pathRecallDay(key) {
+  if (key && window.EagleEye && typeof window.EagleEye.firstName === "function") return window.EagleEye.firstName(key) === "Path Recall";
+  return !!(key && String(key) >= "2026-12-06");
+}
+function introTypeFor(i) {
+  if (i === 0) return "world";
+  if (i === 1) return "history";
+  if (i === 2) return "sports";
+  if (i === 3) return "word:" + wordGameFor(session.day).id;
+  const slot = slot5Wanted(session.key) || "puzzles";
+  if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
+  return "think:" + slot;
+}
+const INTRO_CARDS = {
+  "world": { tag: "Drop pins. Closest wins.", rule: "Spin the globe, put the ✛ on your guess, then Lock in. 45 seconds a pin.", chips: ["⏱ 45 s per pin"] },
+  "history": { tag: "Put history in order.", rule: "Drag the picture cards, earliest first. 45 seconds a round.", chips: ["⏱ 45 s per round"] },
+  "sports": { tag: "Three questions. Rising stakes.", rule: "Worth 250, 350, then 400 points. Matching and ordering give partial credit.", chips: ["3 questions"] },
+  "word:flip": { tag: "Unscramble the word.", rule: "Read the hint, tap the letters to spell it. Six words, 60 seconds.", chips: [] },
+  "word:bridge": { tag: "Find the middle word.", rule: "It ends the first word and starts the second: SUN _ HOUSE → LIGHT. Six puzzles.", chips: [] },
+  "word:conn": { tag: "Sort 9 words into 3 groups.", rule: "Three words per group. Three wrong guesses ends the round.", chips: [] },
+  "word:odd": { tag: "Spot the odd one out.", rule: "Tap the word that doesn't belong. Eight sets of four.", chips: [] },
+  "word:anag": { tag: "Words from six letters.", rule: "Make as many 3–6 letter words as you can. Wrong guesses cost nothing.", chips: [] },
+  "think:memory": { tag: "Peek, then match.", rule: "You get a 1.5-second peek, then the cards flip. Find all 8 pairs in 60 seconds.", chips: ["⏱ 60 s"] },
+  "think:city": { tag: "Spot the differences.", rule: "Double-tap a difference to mark it. Eight differences, 45 seconds.", chips: ["⏱ 45 s"] },
+  "think:tap": { tag: "Tap before they vanish.", rule: "Tap the blue circles before they shrink away. Red ones are decoys.", chips: ["3 rounds"] },
+  "think:eagle": { tag: "Watch closely.", rule: "Cup Shuffle: tap the cup with the ball. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
+  "think:path": { tag: "Watch, then retrace.", rule: "Path Recall: tap the squares in order. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
+  "think:puzzles": { tag: "Two brain puzzles.", rule: "One submission each, worth 400 and 600 points.", chips: ["2 puzzles"] }
+};
+// Swallows stray taps for a moment so a double-tap on NEXT cannot hit the screen that replaces it.
+function tapShield(ms) {
+  if (window.BC_NO_BOOT || !document.body || typeof document.createElement !== "function") return;
+  const s = h("div", { class: "tap-shield", "aria-hidden": "true" });
+  const stop = e => { if (e.cancelable) e.preventDefault(); e.stopPropagation(); };
+  ["pointerdown", "pointerup", "click", "mousedown", "mouseup", "touchstart", "touchend"].forEach(ev => s.addEventListener(ev, stop, { capture: true, passive: false }));
+  document.body.append(s);
+  setTimeout(() => { if (s.remove) s.remove(); }, ms || 500);
+}
 function catIntro(i, start) {
+  const mode = introMode();
+  if (mode === "legacy") { introNoHowto = false; return catIntroLegacy(i, start); }
+  const type = introTypeFor(i);
+  const go = () => { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); start(); };
+  if (mode === "once" && introSeen(type)) { tapShield(500); return go(); }
+  introCard(i, type, mode, go);
+}
+function introCard(i, type, mode, go) {
+  const c = catsFor(session.key)[i];
+  const wg = i === 3 ? wordGameFor(session.day) : null;
+  const name = wg ? wg.name : c.name;
+  const info = INTRO_CARDS[type] || INTRO_CARDS["think:puzzles"];
+  const body = screen(c.icon + " " + c.name, wg ? tr("Rotates daily · today's format below") : null);
+  const cap = catCapFor(session.key, i);
+  const chips = info.chips.map(s => h("span", { class: "wg-chip" }, tr(s)));
+  if (wg) chips.unshift(h("span", { class: "wg-chip" }, "⏱ " + tr("{0} seconds", WG_SECS[wg.id])));
+  chips.push(h("span", { class: "wg-chip" }, cap === 1000 ? tr("Up to 1,000 pts") : tr("Up to {0} pts", fmt(cap))));
+  body.append(h("div", { class: "intro intro1", "data-intro-type": type },
+    h("div", { class: "big-ic intro1__ic" }, ic(c.icon, c.img)),
+    wg ? h("div", { class: "intro1__name" }, wg.name) : null,
+    h("p", { class: "intro1__tag" }, tr(info.tag)),
+    h("p", { class: "intro1__rule" }, tr(info.rule)),
+    h("div", { class: "intro1__chips" }, chips),
+    h("details", { class: "intro1__more" }, h("summary", {}, tr("Full rules")), introText(["world", "history", "sports", "word", "think"][i]))));
+  const bar = actionBar(body);
+  bar.classList.add("has-skip");
+  const born = performance.now();
+  let done = false;
+  const finish = () => { if (done) return; done = true; if (mode === "once") introMarkSeen(type); go(); };
+  nextBtn(bar, tr("Start {0}", name), finish, 700);
+  bar.append(h("button", { type: "button", class: "btn ghost intro-skip", onclick: () => { if (performance.now() - born < 700) return; finish(); } }, tr("Skip")));
+}
+function catIntroLegacy(i, start) {
   const c = catsFor(session.key)[i];
   if (i === 3) {
     const wg = wordGameFor(session.day);
@@ -2744,6 +2835,7 @@ function thinkFastPerception() {
       seed: seed,
       day: session.key,
       tr: tr,
+      skipHowto: introNoHowto,
       screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
       actionBar: actionBar,
       nextBtn: nextBtn,
@@ -2763,6 +2855,7 @@ function thinkFastCityStreet() {
     seed: "citystreet|" + session.key,
     day: session.key,
     tr: tr,
+    skipHowto: introNoHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
@@ -2784,6 +2877,7 @@ function thinkFastReaction() {
     seed: seed,
     day: session.key,
     tr: tr,
+    skipHowto: introNoHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
@@ -2803,6 +2897,7 @@ function thinkFastMemory() {
       seed: MemoryMatch.seedFor(session.key),
       day: session.key,
       tr: tr,
+      skipHowto: introNoHowto,
       screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
       actionBar: actionBar,
       nextBtn: nextBtn,
@@ -2823,9 +2918,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=s5f2a",
-  EagleEye: "eagle-eye.js?v=d6cl1",
-  CityStreet: "city-street.js?v=s5f2a",
-  ReactionTap: "reaction-tap.js?v=s5f1a"
+  EagleEye: "eagle-eye.js?v=int3c",
+  CityStreet: "city-street.js?v=int3c",
+  ReactionTap: "reaction-tap.js?v=int3c"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

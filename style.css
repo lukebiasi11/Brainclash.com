@@ -240,6 +240,27 @@ img.ico.inline-flag{display:block;width:auto;max-width:100%;height:auto;max-heig
 .wg-intro__chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
 .wg-chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-weight: 800; background: #0006; }
 .wg-intro__how { text-align: left; } .wg-intro__how .muted { margin: 4px 0 0; }
+/* First-time category intro card (Batch 3): shown once per game type. */
+.intro1{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.intro1__ic{animation:intro1-pop .55s cubic-bezier(.2,1.4,.4,1) both,bob 2s .6s ease-in-out infinite}
+.intro1__name{font-family:var(--display);font-size:clamp(26px,7.5vw,36px);line-height:1;color:var(--navy,#1F2C7A);text-transform:uppercase;animation:intro1-rise .4s .15s ease-out both}
+.intro1__tag{margin:0;font-family:var(--display);font-size:clamp(22px,6.4vw,30px);line-height:1.08;text-transform:uppercase;animation:intro1-rise .4s .22s ease-out both}
+.intro1__rule{margin:0;font-weight:700;line-height:1.35;animation:intro1-rise .4s .34s ease-out both}
+.intro1__chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;animation:intro1-rise .4s .46s ease-out both}
+.intro1__chips .wg-chip{background:var(--navy,#1F2C7A);color:var(--cream,#FFF6E8);border:0}
+.intro1__more{width:100%;text-align:left;font-size:14px}
+.intro1__more summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}
+.intro1__more p{margin:4px 0 0}
+.intro1__more summary::before{content:"▸ ";display:inline-block;margin-right:4px}
+.intro1__more[open] summary::before{content:"▾ "}
+.action-bar.has-skip .btn.primary.big,body.in-game .action-bar.has-skip .btn.primary.big{flex:1 1 100%;white-space:normal;line-height:1.1;min-height:52px}
+.action-bar.has-skip .intro-skip,body.in-game .action-bar.has-skip .intro-skip{flex:1 1 100%;min-height:44px;padding:8px 16px;font-size:16px;background:none;border:0;box-shadow:none;text-decoration:underline}
+@media (max-height:700px){.intro1{gap:4px}.intro1__ic{display:block;transform:scale(.72);transform-origin:center;margin:-14px 0}.intro1__rule{font-size:15px;line-height:1.25}.intro1__chips{gap:6px}.intro1__chips .wg-chip{padding:3px 10px;font-size:14px}.intro1__more summary{min-height:28px}.action-bar.has-skip .intro-skip,body.in-game .action-bar.has-skip .intro-skip{min-height:36px;padding:4px 16px}}
+.tap-shield{position:fixed;inset:0;z-index:5000;background:transparent;touch-action:none}
+@keyframes intro1-pop{0%{transform:scale(.3) rotate(-14deg);opacity:0}60%{transform:scale(1.18) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes intro1-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes intro1-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro1__ic,.intro1__name,.intro1__tag,.intro1__rule,.intro1__chips{animation:intro1-fade .25s ease-out both!important}}
 
 /* UX 7 */
 .skip-note { text-align: center; font-size: 14px; opacity: .75; margin: 6px 0; }
