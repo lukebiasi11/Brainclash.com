@@ -141,6 +141,11 @@ t(/EagleEye\.firstName\(session\.key\)/.test(app) && /EagleEye\.firstHow\(sessio
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const m = index.match(/eagle-eye\.js\?v=([a-z0-9]+)/);
 t(m && m[1] !== "s5f1a" && app.includes("eagle-eye.js?v=" + m[1]), "eagle-eye.js cache key bumped in index.html and app.js (" + (m && m[1]) + ")");
+
+t(/only=slot5/.test(app) && /session\.scores = \[0, 0, 0, 0\]/.test(app), "?only=slot5 fills four skipped category scores so preview opens on slot 5");
+t(app.indexOf("if (/[?&]only=slot5") > app.indexOf("PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))") && app.indexOf("if (/[?&]only=slot5") < app.indexOf("} else home();"), "?only=slot5 is inert unless the URL also has ?preview=YYYY-MM-DD");
+t(/if \(session && !session\.practice\) store\.set/.test(app), "preview (including only=slot5) still uses a practice session that save() skips");
+
 t(/\} else \{\s*await howto\(env, "cups"\);\s*const res = await cupRound/.test(src) && /await howto\(env, "path"\)/.test(src), "past cup days still show their how-to screen before the cups; path days show theirs");
 // Path Recall cells are real buttons with labels
 t(/node\("button", "pr-cell"\)/.test(src) && /aria-label", env\.tr\("Row \{0\}, column \{1\}"/.test(src) && /role", "group"/.test(src), "cells are labelled buttons in a labelled group");

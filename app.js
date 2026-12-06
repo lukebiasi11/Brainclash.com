@@ -2823,7 +2823,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=s5f2a",
-  EagleEye: "eagle-eye.js?v=d6pr3",
+  EagleEye: "eagle-eye.js?v=d6pr4",
   CityStreet: "city-street.js?v=s5f2a",
   ReactionTap: "reaction-tap.js?v=s5f1a"
 };
@@ -4523,6 +4523,9 @@ else if (FORMAT_PREVIEW) {
   document.title = "Type demo — Daily Dose"; runTypeDemo();
 } else if (PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))) {
   session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY);
+  // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
+  // Still a practice run; save() and the board never write. Inert without ?preview=YYYY-MM-DD.
+  if (/[?&]only=slot5\b/.test(location.search)) session.scores = [0, 0, 0, 0];
   document.title = "Preview " + PREVIEW_KEY + " — Daily Dose"; window.BCPreview = Object.freeze({ key: PREVIEW_KEY, cat: () => session.scores.length }); runNext();
 } else home();
 // Dev/test only (inert unless the URL has ?dgtest): jump straight to a category / word-game format for layout tests.
