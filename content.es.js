@@ -760,6 +760,18 @@ window.CONTENT_ES = {
           "name": "Parque Nacional Arches, Utah, EE. UU."
         }
       ]
+    },
+
+    // 2026-12-06 approved.
+    {
+      "pins": [
+        {
+          "name": "Oporto, Portugal"
+        },
+        {
+          "name": "Parque Nacional Acadia, Maine, EE. UU."
+        }
+      ]
     }
 
   ], "history": [
@@ -2471,6 +2483,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Madonna lanzó el sencillo \"Like a Virgin\" el 31 de octubre de 1984; el álbum del mismo nombre salió el 12 de noviembre de 1984. Nevermind de Nirvana se lanzó el 24 de septiembre de 1991 (Sub Pop; Grammy.com; Billboard). Britney Spears lanzó \"...Baby One More Time\" como sencillo el 29 de septiembre de 1998 (Grammy.com; Legacy Recordings). American Idol se estrenó en Fox el 11 de junio de 2002 (Grammy.com; Variety). \"Happy\" de Pharrell Williams, de la banda sonora de Despicable Me 2, se lanzó como sencillo en 2013 (a menudo se cita el 21 de noviembre de 2013)."
+    },
+
+    // 2026-12-06 approved.
+    {
+      "theme": "De un éxito de dinosaurios al caballero de la noche.",
+      "events": [
+        [
+          null,
+          "Jurassic Park llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Titanic llega a los cines",
+          null
+        ],
+        [
+          null,
+          "El Señor de los Anillos: La comunidad del anillo llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Buscando a Nemo llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Batman: El caballero de la noche llega a los cines",
+          null
+        ]
+      ],
+      "explain": "Jurassic Park se estrenó en EE. UU. el 11 de junio de 1993 (catálogo AFI; Box Office Mojo). Titanic se estrenó en EE. UU. el 19 de diciembre de 1997 (catálogo AFI; Box Office Mojo; The Numbers). El Señor de los Anillos: La comunidad del anillo se estrenó en EE. UU. el 19 de diciembre de 2001 (Warner Bros.; catálogo AFI; Box Office Mojo). Buscando a Nemo se estrenó en EE. UU. el 30 de mayo de 2003 (catálogo AFI; Box Office Mojo). Batman: El caballero de la noche se estrenó en EE. UU. el 18 de julio de 2008 (Warner Bros.; catálogo AFI)."
     }
 
   ], "sports": [
@@ -4094,6 +4139,80 @@ window.CONTENT_ES = {
         ],
         "explain": "Robin Williams protagonizó Mrs. Doubtfire (1993) y dio voz al Genio en la versión original en inglés de Aladdín (1992) (Academia; Disney)."
       }
+    ],
+
+    // 2026-12-06 approved.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué actor canadiense interpreta al antihéroe bromista de Marvel, Deadpool?",
+        "options": [
+          "Ryan Reynolds",
+          "Ryan Gosling",
+          "Chris Pratt",
+          "Chris Hemsworth"
+        ],
+        "a": 0,
+        "explain": "Ryan Reynolds interpreta a Deadpool / Wade Wilson en las películas de Deadpool (20th Century / Marvel)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué jonronero de los Red Sox de Boston, apodado \"Big Papi\", ayudó a acabar con la Maldición del Bambino al ganar la Serie Mundial de 2004?",
+        "answers": [
+          "david ortiz",
+          "ortiz",
+          "big papi"
+        ],
+        "aliases": [
+          "david americo ortiz",
+          "david américo ortiz",
+          "david americo ortiz arias",
+          "david américo ortiz arias"
+        ],
+        "wrong": [
+          "david",
+          "papi",
+          "manny ramirez",
+          "ramirez",
+          "pedro martinez",
+          "pedro",
+          "derek jeter",
+          "jeter",
+          "red sox",
+          "boston",
+          "bambino"
+        ],
+        "explain": "David Ortiz, apodado Big Papi, fue el bateador designado de los Red Sox de Boston que ayudó al equipo a ganar la Serie Mundial de 2004, el primer título de Boston desde 1918, y acabar con la Maldición del Bambino. También ganó en 2007 y 2013 y fue elegido para el Salón de la Fama en 2022 (MLB.com; Salón de la Fama)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a este músico.",
+        "clues": [
+          "Es una leyenda estadounidense de Motown, famoso por éxitos como \"Superstition\" e \"Isn't She Lovely\".",
+          "Es ciego desde la infancia y también se lo conoce por tocar la armónica.",
+          "Su nombre de pila es Stevie."
+        ],
+        "answer": "Stevie Wonder",
+        "accept": [
+          "Stevie Wonder",
+          "Stevland Morris",
+          "Stevland Hardaway Morris",
+          "Stevie Woner",
+          "Stevy Wonder",
+          "Steveie Wonder",
+          "Stevie Wander"
+        ],
+        "wrong": [
+          "stevie",
+          "wonder",
+          "stevie nicks",
+          "nicks",
+          "stevie ray vaughan",
+          "motown",
+          "superstition"
+        ],
+        "explain": "Stevie Wonder, la estrella de Motown de \"Superstition\" e \"Isn't She Lovely\", es ciego desde la infancia (biografías de Motown; Kennedy Center)."
+      }
     ]
 
   ], "thinkFast": [
@@ -5517,6 +5636,50 @@ window.CONTENT_ES = {
         "odd": 2,
         "prompt": "¿Cuál no es una forma de cocinar huevos?",
         "why": "Tostado no es una forma de cocinar huevos; las demás sí lo son"
+      }
+    ],
+
+    // 2026-12-06 approved: Imposter.
+    [
+      {
+        "words": ["Up", "Coco", "Los Increíbles", "Moana"],
+        "odd": 3,
+        "why": "Moana es de Walt Disney Animation Studios; las demás son películas de Pixar"
+      },
+      {
+        "words": ["Cocodrilo", "Camello", "Burro", "Cebra"],
+        "odd": 0,
+        "why": "El cocodrilo es un reptil; los demás son mamíferos con pezuñas"
+      },
+      {
+        "words": ["Flash", "Superman", "Spider-Man", "Aquaman"],
+        "odd": 2,
+        "why": "Spider-Man es un personaje de Marvel; los demás son héroes de DC"
+      },
+      {
+        "words": ["Esquí", "Surf", "Snowboard", "Patinaje sobre hielo"],
+        "odd": 1,
+        "why": "El surf no es un deporte de invierno"
+      },
+      {
+        "words": ["Gryffindor", "Slytherin", "Ravenclaw", "Hogwarts"],
+        "odd": 3,
+        "why": "Hogwarts es la escuela; las demás son sus casas"
+      },
+      {
+        "words": ["Perejil", "Canela", "Nuez moscada", "Clavo"],
+        "odd": 0,
+        "why": "El perejil es una hierba fresca; las demás son especias secas"
+      },
+      {
+        "words": ["Monopoly", "Scrabble", "Clue", "Tetris"],
+        "odd": 3,
+        "why": "Tetris es un videojuego; los demás son juegos de mesa"
+      },
+      {
+        "words": ["Trigo", "Maní", "Arroz", "Avena"],
+        "odd": 1,
+        "why": "El maní es una legumbre, no un cereal"
       }
     ]
  ]

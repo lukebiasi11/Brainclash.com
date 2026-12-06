@@ -129,6 +129,31 @@ const rOptsES = { aliases: rPartsES.aliases, given: rPartsES.given, wrong: robin
   t("dec5 " + lang + " rejects bare robin", A.checkAnswer("robin", ["Robin Williams"], opts), false);
 });
 
+// 2026-12-06 Reynolds / Ortiz / Stevie Wonder
+const dec6en = loadContent("content.js", "CONTENT").sports[71];
+const dec6es = loadContent("content.es.js", "CONTENT_ES").sports[71];
+t("dec6 reynolds en is MC option 0", dec6en[0].type === "mc" && dec6en[0].a === 0 && dec6en[0].options[0] === "Ryan Reynolds", true);
+t("dec6 reynolds es is MC option 0", dec6es[0].type === "mc" && dec6es[0].a === 0 && dec6es[0].options[0] === "Ryan Reynolds", true);
+const ortizEN = dec6en[1], ortizES = dec6es[1];
+function ortizOpts(q) { return { aliases: q.aliases, wrong: q.wrong, q: q.q }; }
+[["en", ortizEN], ["es", ortizES]].forEach(([lang, q]) => {
+  ["David Ortiz", "Ortiz", "Big Papi"].forEach(s => t("dec6 " + lang + " accepts " + s, A.checkAnswer(s, q.answers, ortizOpts(q)), true));
+  ["david", "papi", "Manny Ramirez", "jeter"].forEach(s => t("dec6 " + lang + " rejects " + s, A.checkAnswer(s, q.answers, ortizOpts(q)), false));
+});
+const wonderEN = dec6en[2], wonderES = dec6es[2];
+function wonderOpts(q) {
+  const acc = A.splitAccept ? A.splitAccept(q.accept || []) : { aliases: q.accept || [], given: [] };
+  return { aliases: acc.aliases || q.accept || [], given: acc.given || [], wrong: q.wrong, q: q.prompt };
+}
+[["en", wonderEN], ["es", wonderES]].forEach(([lang, q]) => {
+  const opts = wonderOpts(q);
+  t("dec6 " + lang + " stevie wonder", A.checkAnswer("Stevie Wonder", [q.answer], opts), true);
+  t("dec6 " + lang + " stevland morris", A.checkAnswer("Stevland Morris", [q.answer], opts), true);
+  t("dec6 " + lang + " rejects bare wonder", A.checkAnswer("wonder", [q.answer], opts), false);
+  t("dec6 " + lang + " rejects bare stevie", A.checkAnswer("stevie", [q.answer], opts), false);
+  t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
+});
+
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
 
 
