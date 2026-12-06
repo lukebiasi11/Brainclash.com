@@ -174,7 +174,7 @@ t(/Track round 2 is all or nothing/.test(admin) && !/pts per dot/.test(admin), "
 t(/className = "sr-only"/.test(eeSrc) && /aria-label", cupName/.test(eeSrc) && /Cup \{0\} of \{1\}/.test(eeSrc), "cup buttons carry Cup 1 of 4 as text and aria-label");
 t(/t - at < 300/.test(eeSrc) && /now - state.lastAt >= DOUBLE_MS/.test(eeSrc) && /DOUBLE_MS = 300/.test(eeSrc), "a click is dropped only when it repeats the same touch inside 300 ms");
 t(!/if \(reducedMotion\(\)\)/.test(eeSrc), "gameplay never branches on prefers-reduced-motion: cups and dots always move");
-t(/setInterval\(\(\) => \{ if \(performance\.now\(\) - lastFrame > 120\) advance\(\); \}, 50\)/.test(eeSrc) && /dog = setTimeout\(finish, R\.secs \* 1000 \+ 1500\)/.test(eeSrc), "the dot move has a timer fallback and a watchdog if requestAnimationFrame stops");
+t(/setInterval\(\(\) => \{ if \(rawNow\(\) - lastFrame > 120\) advance\(\); \}, 50\)/.test(eeSrc) && /el > R\.secs \* 1000 \+ 1500\) finish\(\)/.test(eeSrc) && !/dog = setTimeout/.test(eeSrc), "the dot move has a timer fallback and a play-clock watchdog if requestAnimationFrame stops (no wall-clock watchdog that fires after an app switch)");
 t(/const SOFT = reducedMotion\(\)/.test(eeSrc) && /SOFT \? 1 : c\.s/.test(eeSrc), "reduced motion only drops the cup size pulse and dimming");
 t(/c\.el\.tabIndex = -1/.test(eeSrc) && /removeAttribute\("role"\)/.test(eeSrc), "cups leave the tab order after a pick");
 
@@ -330,7 +330,7 @@ function renderThinkFast(lang, day) {
   t(lang === "es" ? /Vale hasta\s*1,000 puntos/.test(text) : /Worth up to\s*1,000 points/.test(text), lang + " start card says up to 1,000");
   t(/\/1,000 pts/.test(text), lang + " header is /1,000");
   const perfect = view.grade(1000, 4), zero = view.grade(0, 4);
-  t(perfect.quip === "top" && perfect.block === "🟩" && perfect.fx === "finale", lang + " 1,000/1,000 is the top-tier finale");
+  t(perfect.quip === "top" && perfect.block === "🟩" && perfect.fx === "sparkle", lang + " 1,000/1,000 is the top-tier section sparkle (finale is final results only)");
   t(zero.quip === "zero" && zero.block === "🟥" && zero.fx === "rain", lang + " 0/1,000 is the bottom tier");
 });
 ["en", "es"].forEach(lang => {

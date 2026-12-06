@@ -13,7 +13,7 @@ const I18N = require("../i18n.js");
 const ES = I18N.ES;
 
 // ---- clock helpers (real source), evaluated with a frozen Date.now ----
-const clockStart = app.indexOf("let clockSkew = 0;"), clockEnd = app.indexOf("// Trusted time:");
+const clockStart = app.indexOf("let clockSkew = 0;"), clockEnd = app.indexOf("// ---- Same game for everyone");
 t("clock helpers found", clockStart > 0 && clockEnd > clockStart);
 function clock(iso, mem) {
   const fixed = Date.parse(iso);
@@ -102,7 +102,8 @@ t("popup, results page and home use the new pieces", /const streak = streakBlock
 t("both screens start the shared countdown ticker", (app.match(/if \(streak\) startNextClash\(\)/g) || []).length === 2);
 t("home countdown reuses fmtCountdown", app.includes("tr(\"Resets in \")) + fmtCountdown(t * 1000)"));
 t("results page reloads on a new day through the existing idle-day guard", /if \(fresh\) reloadIfNewDayIdle\(\)/.test(app));
-t("practice runs show no flame or countdown block", /if \(!session \|\| session\.practice\) return null;/.test(app));
+t("practice runs show no flame or countdown block", /const preview = !!\(streakEvent && streakEvent\.preview\);\s*if \(!preview && \(!session \|\| session\.practice\)\) return null;/.test(app));
+t("?streak= on a dated preview is display-only", /Does not read or write dg-stats or dg-streak-ms/.test(app) && /streakEvent = \{ key: session\.key, n: n, milestone: ms, pending: !!ms, preview: true \}/.test(app) && /if \(streakPreview && !\/\[\?&\]only=slot5/.test(app));
 t("the Streak tile uses the effective streak", app.includes("streakNow(stats, dayIndex()).n"));
 
 // ---- copy ----
@@ -113,8 +114,8 @@ t("ES streak label substitutes the number", I18N.t("{0}-day streak", 12) === "12
 t("flame flicker is off under Reduce Motion", /prefers-reduced-motion:reduce\)\{[^}]*\.flame[^}]*animation:none!important/.test(css));
 t("milestone pop and sparks are off, opacity fade only, under Reduce Motion", /\.has-ms \.flame-old,\.has-ms \.sparks\{display:none!important\}/.test(css) && /\.has-ms \.flame-new,\.has-ms \.streak-block__ms\{animation:ms-fade \.3s ease-out both!important\}/.test(css));
 // ---- keys ----
-t("app/i18n/style cache keys are stk3a in index and admin", ["style.css", "i18n.js", "app.js"].every(f => index.includes(f + "?v=stk3a") && admin.includes(f + "?v=stk3a")));
-t("old fx2c key is gone", !/v=fx2c/.test(index) && !/v=fx2c/.test(admin));
+t("app/i18n/style cache keys are stk3b in index and admin", ["style.css", "i18n.js", "app.js"].every(f => index.includes(f + "?v=stk3b") && admin.includes(f + "?v=stk3b")));
+t("old stk3a and d6pr6 app keys are gone; module and content keys stay", !/v=stk3a/.test(index) && !/v=stk3a/.test(admin) && !/app\.js\?v=d6pr6/.test(index) && !/style\.css\?v=d6pr6/.test(index) && index.includes("eagle-eye.js?v=d6pr6") && index.includes("content.js?v=dec6b") && index.includes("memory-match.js?v=s5f2a"));
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("streak-flame: all ok");

@@ -172,6 +172,47 @@
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Play clock: performance.now() that stands still while the page is hidden (app switch, lock
+  // screen, another tab) and skips any long freeze where the browser suspended the page without
+  // an event. Circles never spawn or expire while the player cannot see them.
+  const FREEZE_MS = 1000;
+  function rawNow() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+  function pageHidden() { return typeof document !== "undefined" && document.visibilityState === "hidden"; }
+  function makeClock() {
+    let off = 0, hidAt = null, last = rawNow();
+    if (pageHidden()) hidAt = last;
+    function sync() {
+      const t = rawNow();
+      if (pageHidden()) { if (hidAt == null) hidAt = t; }
+      else if (hidAt != null) { off += t - hidAt; hidAt = null; }
+      last = t;
+    }
+    if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", sync);
+    return {
+      now() {
+        const t = rawNow();
+        if (hidAt != null) { if (pageHidden()) return hidAt - off; sync(); return t - off; }
+        if (pageHidden()) { sync(); return t - off; }
+        if (t - last > FREEZE_MS) off += t - last - 50;
+        last = t;
+        return t - off;
+      },
+      paused() { return hidAt != null || pageHidden(); },
+      stop() { if (typeof document !== "undefined" && document.removeEventListener) document.removeEventListener("visibilitychange", sync); }
+    };
+  }
+  // A wait that only counts time the page is visible.
+  function playSleep(clock, ms) {
+    const end = clock.now() + ms;
+    return new Promise(res => {
+      const check = () => {
+        const left = end - clock.now();
+        if (left <= 0) { res(); return; }
+        setTimeout(check, Math.min(100, Math.max(16, left)));
+      };
+      setTimeout(check, Math.min(100, Math.max(16, ms)));
+    });
+  }
   // One frame later, or 100 ms later if the browser stops delivering frames (some in-app browsers and
   // WebViews). Gameplay clocks must never depend on requestAnimationFrame alone.
   function nextFrame(fn) {
@@ -224,14 +265,14 @@
     return body;
   }
 
-  async function countdown(box) {
+  async function countdown(box, clock) {
     const count = node("div", "rt-count");
     count.setAttribute("aria-live", "polite");
     box.append(count);
     for (const n of ["3", "2", "1"]) {
       if (!connected(box)) return;
       count.textContent = n;
-      await sleep(600);
+      await (clock ? playSleep(clock, 600) : sleep(600));
     }
     count.remove();
   }
@@ -254,7 +295,8 @@
     if (sub) sub.textContent = env.tr("Round {0} of 3 · {1} pts", String(index + 1), String(spec.pts));
   }
 
-  async function playRound(env, ui, index, seed) {
+  async function playRound(env, ui, index, seed, clockIn) {
+    const clock = clockIn || makeClock();
     const spec = ROUNDS[index];
     setRoundHead(env, index);
     const arena = ui.arena;
@@ -263,18 +305,23 @@
     const width = arena.clientWidth || arena.getBoundingClientRect().width || 340;
     const height = arena.clientHeight || arena.getBoundingClientRect().height || 280;
     const plan = planRound(seed, index, width, height, timingFor(env && env.day));
-    const scaleX = width / plan.width;
-    const scaleY = height / plan.height;
+    // Re-measured every frame: rotating the phone or the address bar resizing the arena moves
+    // the circles with it, so none end up clipped outside the arena.
+    let curW = width, curH = height;
+    const measure = () => {
+      const w = arena.clientWidth, h = arena.clientHeight;
+      if (w > 0 && h > 0) { curW = w; curH = h; }
+    };
     arena.setAttribute("data-rt-round", String(index + 1));
     arena.setAttribute("data-rt-targets", String(spec.targets));
     arena.setAttribute("data-rt-decoys", String(spec.decoys));
     let hits = 0;
     let reds = 0;
     const live = [];
-    const started = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const started = clock.now();
     let spawned = 0;
     let frame = 0;
-    const finishAt = plan.circles.reduce((m, c) => Math.max(m, c.at + c.life), 0) + 40;
+    let finishAt = plan.circles.reduce((m, c) => Math.max(m, c.at + c.life), 0) + 40;
 
     function report() {
       if (!env.onRound) return;
@@ -287,8 +334,9 @@
     function place(dot, remain) {
       const hit = hitSize(dot.size);
       const vis = visualSize(dot.size, remain);
-      const x = dot.x * scaleX;
-      const y = dot.y * scaleY;
+      const half = hit / 2;
+      const x = Math.max(half, Math.min(curW - half, dot.x * (curW / plan.width)));
+      const y = Math.max(half, Math.min(curH - half, dot.y * (curH / plan.height)));
       // The button stays at full size so the tap target does not shrink.
       // Only the inner disc shrinks, down to 35% like the practice Page.
       dot.el.style.width = hit + "px";
@@ -315,8 +363,9 @@
     await new Promise(res => {
       const step = () => {
         if (!connected(arena)) { res(); return; }
-        const now = typeof performance !== "undefined" ? performance.now() : Date.now();
-        const t = now - started;
+        if (clock.paused()) { frame = nextFrame(step); return; }
+        const t = clock.now() - started;
+        measure();
         while (spawned < plan.circles.length && plan.circles[spawned].at <= t) {
           const c = plan.circles[spawned++];
           const el = node("button", "rt-dot");
@@ -327,7 +376,10 @@
           const vis = node("span", "rt-dot-vis");
           vis.setAttribute("aria-hidden", "true");
           el.append(vis);
-          const dot = { el: el, vis: vis, x: c.x, y: c.y, size: c.size, at: c.at, life: c.life, kind: c.kind, done: false };
+          // A circle drawn late (slow phone, busy frame) still gets its whole lifetime on screen.
+          const bornAt = Math.max(c.at, t);
+          if (bornAt + c.life + 40 > finishAt) finishAt = bornAt + c.life + 40;
+          const dot = { el: el, vis: vis, x: c.x, y: c.y, size: c.size, at: bornAt, life: c.life, kind: c.kind, done: false };
           place(dot, 1);
           const off = bindTap(el, ev => {
             if (ev && ev.preventDefault) ev.preventDefault();
@@ -356,6 +408,7 @@
       };
       frame = nextFrame(step);
     });
+    if (!clockIn) clock.stop();
     live.forEach(dot => { if (dot.off) dot.off(); });
     arena.querySelectorAll(".rt-dot").forEach(el => el.remove());
     const raw = scoreRound(hits, spec.targets, reds, spec.pts);
@@ -369,6 +422,14 @@
   }
 
   async function run(env) {
+    try { return await runInner(env); }
+    catch (err) {
+      try { if (typeof console !== "undefined" && console.error) console.error("ReactionTap.run", err); } catch (e) {}
+      if (env && typeof env.onError === "function") env.onError(err);
+      throw err;
+    }
+  }
+  async function runInner(env) {
     const seed = String((env && env.seed) || ("reaction|" + ((env && env.day) || DAY)));
     env._rtParts = [];
     await howto(env);
@@ -376,13 +437,15 @@
     const ui = openPlay(env);
     const parts = [];
     const log = [];
+    const clock = makeClock();
+    try {
     for (let i = 0; i < ROUNDS.length; i++) {
       if (!connected(ui.body)) return scoreTotal(parts);
       setRoundHead(env, i);
-      await countdown(ui.arena);
+      await countdown(ui.arena, clock);
       if (!connected(ui.body)) return scoreTotal(parts);
       ui.status.textContent = env.tr("Tap the blue circles.");
-      const result = await playRound(env, ui, i, seed);
+      const result = await playRound(env, ui, i, seed, clock);
       parts[i] = result.raw;
       env._rtParts = parts.slice();
       log.push(result.hits + "/" + result.targets + "/" + result.reds);
@@ -390,8 +453,9 @@
       const line = toastLine(env, i, result);
       ui.status.textContent = line;
       showToast(line);
-      if (i < ROUNDS.length - 1) await sleep(1100);
+      if (i < ROUNDS.length - 1) await playSleep(clock, 1100);
     }
+    } finally { clock.stop(); }
     const total = scoreTotal(parts);
     ui.arena.remove();
     ui.status.textContent = env.tr("Reaction Tap · +{0}", String(total));
@@ -407,7 +471,7 @@
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
     timingFor: timingFor, lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize,
     scoreRound: scoreRound, scoreTotal: scoreTotal,
-    rngFor: rngFor, planRound: planRound, run: run
+    rngFor: rngFor, planRound: planRound, makeClock: makeClock, run: run
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ReactionTap = api;

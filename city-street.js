@@ -730,6 +730,9 @@
       started = nowMs();
       const tick = () => {
         if (state.ended) return;
+        // Left the game mid-round (logo tap, new screen): release the page scroll lock right away
+        // instead of keeping the next screen unscrollable until the 45 s clock runs out.
+        if (!connected(playBox)) { state.ended = true; lockScroll(false); return; }
         const t = nowMs() - started;
         state.now = t;
         state.left = Math.max(0, TIME_MS - t - penalty);

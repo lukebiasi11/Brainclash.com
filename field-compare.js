@@ -18,6 +18,7 @@
   const runIds = new Map();
   let clientP = null;
   let tokenP = null;
+  let tokenAt = 0;
 
   function cfg() { return root.FIELD_COMPARE || {}; }
 
@@ -102,7 +103,7 @@
     return out;
   }
 
-  function quiet(reason) { return { state: "quiet", reason: reason || "network" }; }
+  function quiet(reason, extra) { return Object.assign({ state: "quiet", reason: reason || "network" }, extra || {}); }
 
   function interpret(input) {
     const src = input || {};
@@ -115,7 +116,11 @@
     if (status === 429 || err === "rate_limited") return quiet("rate_limited");
     if (status === 503 || err === "collection_off") return quiet(err || "collection_off");
     if (reason === "threshold_unresolved" || err === "threshold_unresolved") return quiet("threshold_unresolved");
-    if (reason === "below_threshold" || err === "below_threshold") return quiet("below_threshold");
+    if (reason === "below_threshold" || err === "below_threshold") {
+      // Dec 5: keep the count so the card never says "No other results yet" when others have finished.
+      const rest = Number(body.rest_finishes);
+      return quiet("below_threshold", Number.isFinite(rest) && rest > 0 ? { restFinishes: rest } : null);
+    }
     if (status !== 200 || body.ok === false || body.comparison_available !== true) return quiet(reason || err || "unavailable");
     const avg = Number(body.rest_average);
     const cats = Array.isArray(body.rest_category_average) ? body.rest_category_average.map(Number) : null;
@@ -125,9 +130,19 @@
     const ten = row => Array.isArray(row) && row.length === 10 && row.every(n => Number.isFinite(n));
     if (!Number.isFinite(avg) || !cats || cats.length !== 5 || cats.some(n => !Number.isFinite(n))) return quiet("unavailable");
     if (!ten(bins) || !catBins || catBins.length !== 5 || !catBins.every(ten)) return quiet("unavailable");
-    if (!catAbove || catAbove.length !== 5 || catAbove.some(n => !Number.isFinite(n))) return quiet("unavailable");
-    const above = body.others_at_or_above == null ? null : Number(body.others_at_or_above);
+    // Dec 5: when this player's own finish has not landed yet (own_included false) the server sends the field
+    // without the at-or-above counts. That used to read as "unavailable" and the card never re-read. Now the
+    // field shows (no rank yet) and ownMissing tells the card to post the finish again and re-read.
+    const ownMissing = body.own_included === false;
+    if (ownMissing) {
+      if (catAbove && (catAbove.length !== 5 || catAbove.some(n => !Number.isFinite(n)))) return quiet("unavailable");
+    } else if (!catAbove || catAbove.length !== 5 || catAbove.some(n => !Number.isFinite(n))) return quiet("unavailable");
+    const above = ownMissing || body.others_at_or_above == null ? null : Number(body.others_at_or_above);
     if (above != null && !Number.isFinite(above)) return quiet("unavailable");
+    const aboveStrict = ownMissing || body.others_above == null ? null : Number(body.others_above);
+    if (aboveStrict != null && !Number.isFinite(aboveStrict)) return quiet("unavailable");
+    const catStrict = Array.isArray(body.category_above) ? body.category_above.map(Number) : null;
+    if (catStrict && (catStrict.length !== 5 || catStrict.some(n => !Number.isFinite(n)))) return quiet("unavailable");
     return {
       state: "ready",
       reason: "ok",
@@ -137,13 +152,51 @@
       scoreBins: bins,
       categoryBins: catBins,
       othersAtOrAbove: above,
-      categoryAtOrAbove: catAbove
+      categoryAtOrAbove: ownMissing ? null : catAbove,
+      othersAbove: ownMissing ? null : aboveStrict,
+      categoryAbove: ownMissing ? null : catStrict,
+      ownMissing: ownMissing
     };
   }
 
   function percentile(above, others) {
     if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
     return Math.round(100 * Number(above) / Number(others));
+  }
+  // Dec 5: never "#N of M". Total Score and By Category share this function. A below-average
+  // score never gets "Top X%". `above` is the number of other scores strictly above this one,
+  // so ties share the best rank. A max possible score, or anyone tied for highest (rank 1),
+  // reads "Top score". "Top X%" is held to 1-99.
+  // atOrAbove includes ties; when the score is the max possible those ties cannot be ahead,
+  // so the strict count is 0. A server `strict` count (others_above) wins when present.
+  function strictAbove(atOrAbove, you, max, strict) {
+    if (strict != null && Number.isFinite(Number(strict)) && Number(strict) >= 0) return Math.round(Number(strict));
+    if (you != null && max != null && Number.isFinite(Number(you)) && Number.isFinite(Number(max)) && Number(you) >= Number(max)) return 0;
+    if (atOrAbove == null || !Number.isFinite(Number(atOrAbove)) || Number(atOrAbove) < 0) return null;
+    return Math.round(Number(atOrAbove));
+  }
+  function standing(above, others, you, avg, maxScore) {
+    const a = Number(above), o = Number(others);
+    if (above == null || others == null || !Number.isFinite(a) || !Number.isFinite(o) || o < 0 || a < 0) return null;
+    const n = Math.round(o) + 1, rank = Math.min(n, Math.round(a) + 1);
+    const has = you != null && avg != null && Number.isFinite(Number(you)) && Number.isFinite(Number(avg));
+    const delta = has ? Number(you) - Number(avg) : null;
+    const isMax = maxScore != null && you != null && Number.isFinite(Number(you)) && Number.isFinite(Number(maxScore)) && Number(you) >= Number(maxScore);
+    // Tied or unique first, or a score equal to the cap (1000 / 5000), is "Top score" — never "Top 70%".
+    if (isMax || rank === 1) return { kind: "best", rank: 1, n: n, pct: null };
+    if (n <= 2 || rank === n || (delta != null && delta <= 0)) {
+      const tone = delta != null ? (delta > 0 ? "up" : delta < 0 ? "down" : "even")
+        : (rank === n && n > 1 ? "down" : "even");
+      return { kind: "vs", rank: rank, n: n, pct: null, tone: tone };
+    }
+    return { kind: "top", rank: rank, n: n, pct: Math.max(1, Math.min(99, Math.ceil(100 * rank / n))) };
+  }
+  function standingLabel(s) {
+    if (!s) return null;
+    if (s.kind === "best") return { kind: "best", key: "Top score", pct: null, rank: s.rank, n: s.n };
+    if (s.kind === "top") return { kind: "top", key: "Top {0}%", pct: s.pct, rank: s.rank, n: s.n };
+    const key = s.tone === "up" ? "Above average" : s.tone === "down" ? "Below average" : "At the average";
+    return { kind: "vs", key: key, pct: null, rank: s.rank, n: s.n };
   }
   function scoreBin(total) {
     if (!Number.isFinite(Number(total))) return 0;
@@ -209,20 +262,34 @@
     return clientP;
   }
 
+  // Dec 5: a failed anonymous sign-in is retried with backoff (it used to fail once and stay failed), and a
+  // sign-in still in flight when a call's deadline passes is kept and reused by the next call instead of
+  // being thrown away (a slow SDK load used to start a second and third anonymous sign-up). A sign-in
+  // that has hung for 30 s is dropped so the next call starts fresh.
+  const ANON_BACKOFF = [0, 600, 1800];
+  function pause(ms) { return new Promise(r => setTimeout(r, ms)); }
   function tokenFor() {
     if (under13()) return Promise.reject(new Error("under13"));
-    if (tokenP) return tokenP;
-    tokenP = (async () => {
+    if (tokenP && Date.now() - tokenAt < 30000) return tokenP;
+    tokenAt = Date.now();
+    const mine = tokenP = (async () => {
       const supabase = await clientFor();
       const got = await supabase.auth.getSession();
       const existing = got && got.data && got.data.session && got.data.session.access_token;
       if (existing) return existing;
-      const signed = await supabase.auth.signInAnonymously();
-      const token = signed && signed.data && signed.data.session && signed.data.session.access_token;
-      if (!token) throw new Error("anon");
-      return token;
-    })().catch(err => { tokenP = null; throw err; });
-    return tokenP;
+      let lastErr = null;
+      for (let i = 0; i < ANON_BACKOFF.length; i++) {
+        if (ANON_BACKOFF[i]) await pause(ANON_BACKOFF[i]);
+        try {
+          const signed = await supabase.auth.signInAnonymously();
+          const token = signed && signed.data && signed.data.session && signed.data.session.access_token;
+          if (token) return token;
+          lastErr = (signed && signed.error) || new Error("anon");
+        } catch (e) { lastErr = e; }
+      }
+      throw lastErr || new Error("anon");
+    })().catch(err => { if (tokenP === mine) tokenP = null; throw err; });
+    return mine;
   }
 
   function deadlineMs() {
@@ -247,9 +314,12 @@
       const runId = runIdFor(day);
       if (!runId || !validDay(day)) return quiet("invalid");
       const token = await within(started, () => tokenFor());
-      if (!token) { tokenP = null; clientP = null; return quiet("network"); }
+      // A sign-in that never arrives is not worth two more 8s waits. A fetch that aborted is.
+      if (!token) return quiet("network", { retryable: false });
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, Math.max(0, deadlineMs() - (Date.now() - started)));
+      // The GET/POST gets a full deadline of its own. Subtracting the sign-in wait used to abort a
+      // healthy day read a second or two after it started, and the card sat empty for ~8–10s.
+      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, deadlineMs());
       const base = String(c.url).replace(/\/$/, "") + "/functions/v1/field-compare/";
       let url = base + op;
       const headers = { apikey: c.publishableKey, Authorization: "Bearer " + token };
@@ -299,11 +369,36 @@
     }).catch(() => {});
   }
 
+  function softDay(result) {
+    if (result && result.ownMissing) return true;
+    if (!result || result.state !== "quiet") return false;
+    if (result.retryable === false) return false;
+    return /^(network|unavailable|rate_limited|db_unavailable|not_configured)$/.test(result.reason || "");
+  }
+  const days = new Map();
   function dayFor(session) {
     const why = blocked(session);
     if (why) return Promise.resolve(quiet(why));
     if (!session || !validDay(session.key)) return Promise.resolve(quiet("invalid"));
-    return call("day", session, null);
+    const key = session.key;
+    if (days.has(key)) return days.get(key);
+    // Dec 5: the first day GET was often cancelled at 8s on a phone (cold function). A second try with a
+    // fresh deadline usually lands in under a second. Do those retries here so the card is not left on
+    // "Saved / Retry" for the long UI backoff. In-flight reads are shared so the overlay prefetch and
+    // the card load are the same request.
+    const job = (async () => {
+      const n = Number(cfg().dayRetries);
+      const extra = Number.isFinite(n) ? Math.max(0, n) : 2;
+      let last = await call("day", session, null);
+      for (let i = 0; i < extra && softDay(last); i++) {
+        await pause(i === 0 ? 400 : 800);
+        last = await call("day", session, null);
+      }
+      return last;
+    })();
+    days.set(key, job);
+    job.then(() => { if (days.get(key) === job) days.delete(key); }, () => { if (days.get(key) === job) days.delete(key); });
+    return job;
   }
 
   function metaAll() {
@@ -327,11 +422,14 @@
     const saved = !!(saveResult && saveResult.ok === true);
     const ready = !!(dayResult && dayResult.state === "ready");
     const reason = (dayResult && dayResult.reason) || (saved ? "" : (saveResult && saveResult.reason)) || "";
-    if (ready) return { saved: saved, state: "ready", reason: "ok", retry: false };
-    // Saved + retry is only a failed comparison read. Too few players (below_threshold)
-    // and the other quiet server answers stay "No other results yet", with no re-read.
+    // Dec 5: the field showed but this player's finish has not landed: post again and re-read.
+    if (ready) return { saved: saved, state: "ready", reason: "ok", retry: dayResult.ownMissing === true };
     if (saved && reason === "network") return { saved: true, state: "saved", reason: "network", retry: true };
-    return { saved: false, state: "quiet", reason: reason || "network", retry: false };
+    // Dec 5: a failed read ("unavailable", a timed-out or cancelled fetch, a busy server) is re-read on a
+    // backoff whether or not the finish was saved. Too few players and an unset threshold stay quiet.
+    const soft = /^(network|unavailable|rate_limited|db_unavailable|not_configured)$/;
+    const again = soft.test(reason || "network") || (!saved && !!saveResult && saveResult.ok === false && soft.test(saveResult.reason || ""));
+    return { saved: false, state: "quiet", reason: reason || "network", retry: again };
   }
   async function rawCall(op, session, scores) {
     const started = Date.now();
@@ -342,9 +440,9 @@
       const runId = runIdFor(day);
       if (!runId || !validDay(day)) return { ok: false, error: "invalid" };
       const token = await within(started, () => tokenFor());
-      if (!token) { tokenP = null; clientP = null; return { ok: false, error: "network" }; }
+      if (!token) return { ok: false, error: "network" };
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, Math.max(0, deadlineMs() - (Date.now() - started)));
+      timerBox.id = setTimeout(() => { if (ctrl) ctrl.abort(); }, deadlineMs());
       const headers = { apikey: c.publishableKey, Authorization: "Bearer " + token, "Content-Type": "application/json" };
       const init = { method: "POST", headers: headers, body: JSON.stringify(op === "finish" ? { runId: runId, day: day, scores: scores } : { runId: runId, day: day }) };
       if (ctrl) init.signal = ctrl.signal;
@@ -405,16 +503,47 @@
     };
   }
 
+  const warms = new Map();
+  // Kick off backfill + the day read as soon as the name step ends (the completion overlay is still up),
+  // so the Competition card can be ready on first look instead of waiting another 8s. Same promise is
+  // reused if the results card starts its own load.
+  function warm(session, today) {
+    const why = blocked(session);
+    if (why) return Promise.resolve({ saved: null, result: quiet(why) });
+    if (!session || !validDay(session.key)) return Promise.resolve({ saved: null, result: quiet("invalid") });
+    const key = session.key;
+    if (warms.has(key)) return warms.get(key);
+    const fc = (typeof window !== "undefined" && window.FieldCompare) ? window.FieldCompare : null;
+    const doSave = (fc && fc.backfillToday) || backfillToday;
+    const doDay = (fc && fc.dayFor) || dayFor;
+    const job = (async () => {
+      const saveJob = doSave(session, today || session.key);
+      const dayJob = doDay(session);
+      const saved = await saveJob;
+      let result = await dayJob;
+      if (saved && saved.ok && (softDay(result) || (result && result.ownMissing))) result = await doDay(session);
+      return { saved: saved, result: result };
+    })();
+    warms.set(key, job);
+    // Share only while in flight so a later Retry or watch re-read is not stuck on the first answer.
+    job.then(() => { if (warms.get(key) === job) warms.delete(key); }, () => { if (warms.get(key) === job) warms.delete(key); });
+    return job;
+  }
+
   return {
     blocked: blocked,
     onPlay: onPlay,
     onFinish: onFinish,
     dayFor: dayFor,
+    warm: warm,
     backfillToday: backfillToday,
     saveView: saveView,
     watch: watch,
     interpret: interpret,
     percentile: percentile,
+    standing: standing,
+    standingLabel: standingLabel,
+    strictAbove: strictAbove,
     scoreBin: scoreBin,
     categoryBin: categoryBin,
     wireScores: wireScores,

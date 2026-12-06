@@ -1,7 +1,9 @@
 /* Optional public nickname and the daily board.
    Practice, preview, admin, ?dgtest, ?tester=1 (sticky until ?tester=0),
    and headless/webdriver runs are kept off the daily board and are not counted.
-   The birth year is read once and discarded. Only yes/no is stored. */
+   The birth year is read once and discarded. Only yes/no is stored.
+   Dec 4: neither the birth year nor the name is asked at Start. A new player plays straight through,
+   then one combined step (finishStep) asks both right before the results. */
 (function (root, factory) {
   const api = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -532,22 +534,169 @@
       render();
   }
 
+  // Start never asks anything now (Luke, Dec 4). The birth year and the name are asked once,
+  // after the last category, by finishStep. This only keeps the under-13 clean-up that ran here.
   async function beforeStart(opts) {
     opts = opts || {};
     if (opts.started || opts.practice) return true;
     if (isTester(null)) return true;
-    if (readFlag() === "no") { forgetIds(); return true; }
-    const askAgain = askWindow() && !readAsked();
-    if (readName()) {
-      const saved = filter() ? filter().checkName(readName()) : { ok: true };
-      if (!(saved.ok && saved.skip !== true)) {
-        writeName("");
-        writeSkip(false);
-        noteBlocked();
-      } else if (!askAgain) return true;
+    if (readFlag() === "no") forgetIds();
+    return true;
+  }
+
+  // ---- End-of-game step (Luke, Dec 4): one screen, right before the results ----
+  // A new player is asked the birth year (13+ check) and the name together. Returning players with
+  // both answers never see it. Skip, close and Escape always let the results open.
+  let endOpen = null;
+  function openEnd(need, note) {
+    if (endOpen) return endOpen;
+    let resolveEnd;
+    const pending = new Promise(resolve => { resolveEnd = resolve; });
+    endOpen = pending;
+    buildEnd(need, note, (outcome) => { if (endOpen === pending) endOpen = null; resolveEnd(outcome); });
+    return pending;
+  }
+  function buildEnd(need, note, resolve) {
+    const doc = root.document;
+    let askAge = !!need.age;
+    let settled = false;
+    let busy = false;
+    const host = el("div", { class: "board-modal", "data-board-modal": "1", "data-board-end": "1" });
+    const dialog = el("div", { class: "board-modal__card", role: "dialog", "aria-modal": "true", "aria-labelledby": "board-modal-title" });
+    const title = el("h2", { id: "board-modal-title", class: "board-label", text: tr("Before your results") });
+    const body = el("div", { "data-board-modal-body": "1" });
+    const closeBtn = el("button", { type: "button", class: "board-modal__close", "data-board-close": "1", "aria-label": tr("Close") }, "×");
+    dialog.append(closeBtn, title, body);
+    host.append(dialog);
+    let onKey = null;
+    function done(outcome) {
+      if (settled) return;
+      settled = true;
+      if (onKey) doc.removeEventListener("keydown", onKey);
+      if (host.parentNode) host.remove();
+      resolve(outcome);
     }
-    if (!askAgain && readSkip() && !opts.add) return true;
-    return openAsk(opts.add ? "add" : "start");
+    function dismiss() {
+      if (busy) return;
+      // Closing is a skip. A saved age answer stays. A name-only close keeps today's behaviour: no name, automatic alias.
+      if (readFlag() === "yes") { if (!readName()) writeSkip(true); done("answered"); return; }
+      done("skipped");
+    }
+    function focusables() {
+      return Array.prototype.filter.call(dialog.querySelectorAll("button, input, a, [href], [tabindex]"), node => !node.disabled && node.getAttribute("tabindex") !== "-1" && !node.hidden);
+    }
+    onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); dismiss(); return; }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) { e.preventDefault(); return; }
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    doc.addEventListener("keydown", onKey);
+    closeBtn.addEventListener("click", dismiss);
+    function render(showNote) {
+      body.textContent = "";
+      dialog.setAttribute("data-board-name", "1");
+      let yearIn = null;
+      let yearErr = null;
+      const kids = [];
+      kids.push(el("p", { class: "board-help", "data-board-lead": "1", text: askAge ? tr("Add a name to join today's leaderboard.") : tr("Type the name you want on the leaderboard.") }));
+      if (askAge) {
+        yearIn = el("input", {
+          id: "board-year", class: "board-input", "data-board-year-input": "1", type: "text", inputmode: "numeric", maxlength: "4",
+          autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "next",
+          "aria-describedby": "board-year-hint"
+        });
+        yearIn.readOnly = true;
+        const unlock = () => { yearIn.readOnly = false; };
+        yearIn.addEventListener("pointerdown", unlock);
+        yearIn.addEventListener("focus", unlock);
+        yearErr = el("p", { class: "board-error", id: "board-year-hint", "data-board-year-error": "1", hidden: "hidden" });
+        kids.push(el("div", { class: "board-end-block", "data-board-end-age": "1" },
+          el("label", { class: "board-label", for: "board-year", text: tr("What year were you born?") }),
+          yearIn, yearErr,
+          el("p", { class: "board-help", text: tr("Only used to check you're 13 or older. Your birth year isn't saved.") })));
+      }
+      const fields = nameFields("");
+      kids.push(el("div", { class: "board-end-block", "data-board-end-name": "1" },
+        askAge ? el("label", { class: "board-label", text: tr("Name for the leaderboard") }) : null,
+        fields.input, fields.err, fields.help,
+        el("p", { class: "board-help", text: tr("Leave it blank for an automatic name.") })));
+      const go = el("button", { type: "button", class: "btn board-year-go", "data-board-save": "1" }, tr("See my results"));
+      const skip = el("button", { type: "button", class: "board-skip", "data-board-skip": "1" }, askAge ? tr("Skip: stay off the leaderboard") : tr("Play without a name"));
+      const reset = () => { busy = false; go.disabled = false; go.textContent = tr("See my results"); };
+      const submit = async () => {
+        if (busy || settled) return;
+        busy = true; go.disabled = true; go.textContent = tr("Saving…");
+        let relock = false;
+        try {
+          if (askAge) {
+            let raw = yearIn.value;
+            yearIn.value = "";
+            const result = lockYear(raw, todayKey());
+            raw = "";
+            if (!result.ok) {
+              yearErr.hidden = false;
+              yearErr.textContent = tr("Enter the year you were born.");
+              try { yearIn.focus(); } catch (e) {}
+              reset();
+              return;
+            }
+            if (!result.eligible) { done("under13"); return; }
+            askAge = false;
+            relock = true;
+          }
+          const result = await acceptName(fields.input.value);
+          if (settled) return;
+          if (result.skip) { writeName(""); writeSkip(true); done("answered"); return; }
+          if (!result.ok) {
+            takeNote();
+            reset();
+            if (relock) { render(true); return; }
+            showNameError(body);
+            return;
+          }
+          writeSkip(false);
+          done("answered");
+        } catch (e) { reset(); }
+      };
+      go.addEventListener("click", submit);
+      skip.addEventListener("click", () => {
+        if (busy) return;
+        if (askAge) { done("skipped"); return; }
+        writeName(""); writeSkip(true); done("answered");
+      });
+      const enter = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
+      fields.input.addEventListener("keydown", enter);
+      if (yearIn) yearIn.addEventListener("keydown", enter);
+      body.append.apply(body, kids.concat([go, skip]));
+      if (showNote) showNameError(body);
+      const field = yearIn || fields.input;
+      try { field.focus(); } catch (e) {}
+    }
+    doc.body.append(host);
+    render(!!note);
+  }
+
+  // Runs once per finished day, right before the results. Resolves { outcome, post } with the modal result
+  // ("none" when nothing was owed) and the post promise. It never waits for the network: the results open
+  // as soon as the player answers, skips or closes, and the board lines refresh when the post lands.
+  async function finishStep(session, opts) {
+    opts = opts || {};
+    let outcome = "none";
+    try {
+      const need = endNeeds(session);
+      if (need && root.document) {
+        outcome = await openEnd(need, takeNote());
+        // Set after the answer, so closing the tab on the step asks again on the next visit.
+        session.endDone = true;
+        if (typeof opts.save === "function") { try { opts.save(); } catch (e) {} }
+      }
+    } catch (e) {}
+    return { outcome: outcome, post: retryFinish(session) };
   }
 
   function underLine() {
@@ -774,8 +923,10 @@
     const place = ownPlacement(model, readEntry(), todayKey());
     const rowEl = (row, mine) => {
       const score = Number(row.score);
+      const shared = sharedPlace(rows, row.score);
+      const shown = shared ? shared.rank : (row.rank || "");
       const item = el("li", { class: "board-row" + (mine ? " you" : ""), "aria-current": mine ? "true" : false },
-        el("span", { class: "board-rank", text: String(row.rank || "") }),
+        el("span", { class: "board-rank", text: String(shown) }),
         el("span", { class: "board-name" + (isAutoRow(row) ? " board-auto" : ""), text: publicName(row), title: isAutoRow(row) ? tr("Automatic name") : false }),
         el("span", { class: "board-score", text: Number.isFinite(score) ? score.toLocaleString() : "" }));
       if (mine) item.append(el("span", { class: "sr-only", text: tr("(you)") }));
@@ -887,34 +1038,77 @@
     return tokenP;
   }
 
+  // What the end-of-game step still needs from this player, or null when nothing is owed.
+  // age: the yes/no birth-year answer has never been given on this device.
+  // name: a signed-off player (age yes) who has neither a saved name nor chosen to skip.
+  // A saved name that no longer passes the filter is cleared here, so it is asked again with the note.
+  function endNeeds(session) {
+    if (!session || session.practice === true || session.endDone === true) return null;
+    if (isTester(session)) return null;
+    const flag = readFlag();
+    if (flag === "no") return null;
+    if (!wireScores(session.scores)) return null;
+    if (readName()) {
+      const saved = filter() ? filter().checkName(readName()) : { ok: true };
+      if (!(saved.ok && saved.skip !== true)) { writeName(""); writeSkip(false); noteBlocked(); }
+    }
+    const age = flag !== "yes";
+    const name = !readName() && !readSkip();
+    return age || name ? { age: age, name: age ? true : name } : null;
+  }
+  function needsEnd(session) { try { return !!endNeeds(session); } catch (e) { return false; } }
+
+  const inflight = {};
+  // Resolves "posted", "rejected" (the name was refused), or "skipped" (nothing was sent or it failed).
   function noteFinish(session) {
     try {
-      if (!session || isTester(session) || shot() || readFlag() !== "yes") return;
+      if (!session || isTester(session) || shot() || readFlag() !== "yes") return Promise.resolve("skipped");
       const scores = wireScores(session.scores);
-      if (!scores) return;
-      const name = readName();
-      if (name) {
-        if (!filter()) return;
-        const checked = filter().checkName(name);
-        if (!checked.ok || checked.skip || !checked.name) return;
-        return send(session.key, checked.name, scores);
-      }
-      if (readSkip()) return send(session.key, null, scores);
-      // No nickname and no skip tapped (Luke, Dec 3): the finish still posts, under the automatic
-      // name, the same path Skip takes. One post per day: a day that already has an entry, or a post
-      // still in flight, is left alone.
-      return sendAuto(session.key, scores);
-    } catch (e) {}
+      if (!scores) return Promise.resolve("skipped");
+      // The finish waits for the end step: a new player's name (and age) is settled before anything is posted.
+      if (endNeeds(session)) return Promise.resolve("skipped");
+      if (inflight[session.key]) return inflight[session.key];
+      const run = postFinish(session, scores);
+      inflight[session.key] = run;
+      const clear = () => { if (inflight[session.key] === run) delete inflight[session.key]; };
+      run.then(clear, clear);
+      return run;
+    } catch (e) { return Promise.resolve("skipped"); }
+  }
+  function postFinish(session, scores) {
+    const name = readName();
+    if (name) {
+      if (!filter()) return Promise.resolve("skipped");
+      const checked = filter().checkName(name);
+      if (!checked.ok || checked.skip || !checked.name) return Promise.resolve("skipped");
+      return send(session.key, checked.name, scores);
+    }
+    if (readSkip()) return send(session.key, null, scores);
+    // No nickname and no skip tapped (Luke, Dec 3): the finish still posts, under the automatic
+    // name, the same path Skip takes. One post per day: a day that already has an entry, or a post
+    // still in flight, is left alone.
+    return sendAuto(session.key, scores);
+  }
+  // Retry for a finish whose post never landed (network drop, app closed): a finished day with a settled
+  // name and no saved entry is posted again. Never posts while the end step is still owed.
+  function retryFinish(session) {
+    try {
+      if (!session || !session.key) return Promise.resolve("skipped");
+      const entry = readEntry();
+      if (entry && entry.day === session.key) return Promise.resolve("posted");
+      return noteFinish(session);
+    } catch (e) { return Promise.resolve("skipped"); }
   }
   const autoSent = {};
   function sendAuto(day, scores) {
     const entry = readEntry();
-    if (entry && entry.day === day) return;
-    if (autoSent[day]) return;
+    if (entry && entry.day === day) return Promise.resolve("posted");
+    if (autoSent[day]) return Promise.resolve("skipped");
     autoSent[day] = true;
-    return send(day, null, scores).then(() => {
+    return send(day, null, scores).then((status) => {
       const after = readEntry();
       if (!(after && after.day === day)) delete autoSent[day];
+      return status;
     });
   }
 
@@ -925,7 +1119,7 @@
   }
 
   function send(day, name, scores) {
-    if (!enabled()) return Promise.resolve();
+    if (!enabled()) return Promise.resolve("skipped");
     const c = cfg();
     name = typeof name === "string" && name ? name : null;
     return tokenFor().then(token => {
@@ -940,23 +1134,43 @@
         clearTimeout(timer);
         let body = {};
         try { body = await res.json(); } catch (e) { body = {}; }
-        if (body && body.error === "name_rejected") { writeName(""); writeSkip(false); noteBlocked(); }
-        else if (body && typeof body.token === "string" && body.token) {
+        if (body && body.error === "name_rejected") { writeName(""); writeSkip(false); noteBlocked(); return "rejected"; }
+        if (body && typeof body.token === "string" && body.token) {
           writeEntry(day, body.token);
           pokeBoards();
+          return "posted";
         }
-      }, () => { clearTimeout(timer); });
-    }).catch(() => {});
+        return "skipped";
+      }, () => { clearTimeout(timer); return "skipped"; });
+    }).catch(() => "skipped");
   }
 
+  // Shared (competition) rank: only scores strictly above you count, so a tie for 11th
+  // is #11 for every tied player, not #11 and #12. The server window also orders by
+  // name/id, which made Nora L #12 of 14 next to Marcus T at the same 2,300.
+  function sharedPlace(rows, score) {
+    const s = Number(score);
+    if (!Array.isArray(rows) || !Number.isFinite(s)) return null;
+    const nums = rows.map(r => Number(r && r.score)).filter(n => Number.isFinite(n));
+    return { rank: nums.filter(n => n > s).length + 1, tied: nums.filter(n => n === s).length > 1 };
+  }
   function rankFromRows(rows, token, total) {
     if (!Array.isArray(rows) || typeof token !== "string" || !token) return null;
     const count = Number.isFinite(Number(total)) ? Number(total) : rows.length;
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
-      if (row && row.token === token && Number.isFinite(Number(row.rank))) return { rank: Number(row.rank), total: count };
+      if (!(row && row.token === token)) continue;
+      const place = sharedPlace(rows, row.score);
+      if (place) return { rank: place.rank, total: count, tied: place.tied };
+      if (Number.isFinite(Number(row.rank))) return { rank: Number(row.rank), total: count, tied: false };
     }
     return null;
+  }
+  function withSharedPlace(got, rows, token) {
+    if (!got) return got;
+    const place = rankFromRows(rows, token, got.total);
+    if (!place) return got;
+    return Object.assign({}, got, { rank: place.rank, total: place.total, tied: place.tied });
   }
   // Filler (seeded) board rows: the server's me.rank / me.total count every row on the public
   // list, so "Rank #N of M today" matches what the player sees. me.real_rank / me.real_total
@@ -965,13 +1179,15 @@
     return v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
   }
   async function fetchRank() {
-    if (readFlag() !== "yes" || isTester(null) || readFlag() === "no") return null;
-    // A finish posted under the automatic name has a saved entry for today even with no name and no skip.
+    // A posted run (named or automatic) should always get the banner. isTester still
+    // blocks posting; it must not hide "Rank #N of M today" once an entry exists.
+    if (readFlag() !== "yes") return null;
     const entry = readEntry();
     if (!entry || entry.day !== todayKey()) return null;
     const canned = fixture("overall");
     if (canned && canned.me && Number.isFinite(Number(canned.me.rank)) && Number.isFinite(Number(canned.me.total))) {
-      return { rank: Number(canned.me.rank), total: Number(canned.me.total), realRank: realNum(canned.me.real_rank), realTotal: realNum(canned.me.real_total) };
+      const got = { rank: Number(canned.me.rank), total: Number(canned.me.total), realRank: realNum(canned.me.real_rank), realTotal: realNum(canned.me.real_total) };
+      return withSharedPlace(got, Array.isArray(canned.rows) ? canned.rows : [], entry.token);
     }
     if (canned && Array.isArray(canned.rows)) return rankFromRows(canned.rows, entry.token, canned.total);
     if (!enabled() || boardOff) return null;
@@ -984,10 +1200,11 @@
       const res = got.res;
       const body = got.body;
       if (!res.ok || !body || body.ok === false || body.served === false) return null;
+      const rows = Array.isArray(body.rows) ? body.rows : [];
       if (body.me && body.me.found === true && Number.isFinite(Number(body.me.rank)) && Number.isFinite(Number(body.me.total))) {
-        return { rank: Number(body.me.rank), total: Number(body.me.total), realRank: realNum(body.me.real_rank), realTotal: realNum(body.me.real_total) };
+        return withSharedPlace({ rank: Number(body.me.rank), total: Number(body.me.total), realRank: realNum(body.me.real_rank), realTotal: realNum(body.me.real_total) }, rows, entry.token);
       }
-      return rankFromRows(Array.isArray(body.rows) ? body.rows : [], entry.token, body.total);
+      return rankFromRows(rows, entry.token, body.total);
     } catch (e) { return null; }
   }
   // Same overall rank the results rank line already shows. In-flight calls share one read.
@@ -1002,22 +1219,28 @@
       if (!got || nowDay !== day || !/^\d{4}-\d{2}-\d{2}$/.test(nowDay)) return null;
       const rank = Number(got.rank);
       if (!Number.isFinite(rank)) return null;
-      return { day: nowDay, rank: rank, total: Number(got.total), realRank: got.realRank == null ? null : got.realRank, realTotal: got.realTotal == null ? null : got.realTotal };
+      return { day: nowDay, rank: rank, total: Number(got.total), realRank: got.realRank == null ? null : got.realRank, realTotal: got.realTotal == null ? null : got.realTotal, tied: got.tied === true };
     }).finally(() => { rankP = null; });
     return rankP;
   }
   async function rankPhrase() {
     const got = await rankNow();
-    return got ? tr("Rank #{0} of {1} today", got.rank, got.total) : "";
+    if (!got) return "";
+    return tr(got.tied ? "Rank #{0} of {1} today (tied)" : "Rank #{0} of {1} today", got.rank, got.total);
   }
   function rankLine() {
     const line = el("p", { class: "board-rankline", "data-board-rank": "1", hidden: "hidden" });
     const paint = async () => {
-      const text = await rankPhrase();
+      const got = await rankNow();
+      const text = got ? (got.tied ? tr("Rank #{0} of {1} today (tied)", got.rank, got.total) : tr("Rank #{0} of {1} today", got.rank, got.total)) : "";
       line.textContent = "";
+      line.removeAttribute("data-tied");
+      line.removeAttribute("data-place");
       if (!text) { line.hidden = true; return; }
       line.hidden = false;
       line.textContent = text;
+      line.setAttribute("data-place", String(got.rank));
+      if (got.tied) line.setAttribute("data-tied", "1");
     };
     paint();
     if (root.document && root.document.addEventListener) {
@@ -1046,6 +1269,9 @@
     section: section,
     paint: paint,
     noteFinish: noteFinish,
+    needsEnd: needsEnd,
+    finishStep: finishStep,
+    retryFinish: retryFinish,
     readName: readName,
     writeName: writeName,
     acceptName: acceptName,
@@ -1064,6 +1290,7 @@
     ownPlacement: ownPlacement,
     rankFromRows: rankFromRows,
     rankNow: rankNow,
+    sharedPlace: sharedPlace,
     rankPhrase: rankPhrase,
     rankLine: rankLine,
     entryKey: ENTRY
