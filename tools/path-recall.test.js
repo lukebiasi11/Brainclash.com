@@ -85,9 +85,9 @@ t(prac.size === 50, "practice seeds vary");
 
 // Track the Dot is harder from 12/06 on; every earlier day keeps its exact plan
 const T6 = EE.playFor("2026-12-06").track, T2 = EE.playFor("2026-12-02").track;
-t(T6[0].dots === 11 && T6[0].targets === 2 && T6[0].speed === 360 && T6[0].secs === 6.0 && T6[0].pts === 250 && T6[0].turnSecs === 1.4 && T6[0].weave === false, "12/06 track round 1: 11 dots, 2 targets, 360 px/s, 6.0 s, turns every 1.4 s, 250 pts");
-t(T6[1].dots === 13 && T6[1].targets === 2 && T6[1].speed === 390 && T6[1].secs === 6.5 && T6[1].pts === 375 && T6[1].turnSecs === 1.1 && T6[1].weave === false, "12/06 track round 2: 13 dots, 2 targets, 390 px/s, 6.5 s, turns every 1.1 s, 375 pts");
-t(T6[0].dots === 11 && T6[1].dots === 13 && T6[0].targets === 2 && T6[1].targets === 2 && T6[0].speed === 360 && T6[1].speed === 390, "middle of the too-easy 9/1/320 and 11/2/340 and the too-hard 12/2/400 and 14/3/440");
+t(T6[0].dots === 11 && T6[0].targets === 2 && T6[0].speed === 340 && T6[0].secs === 6.0 && T6[0].pts === 250 && T6[0].turnSecs === 1.4 && T6[0].weave === false, "12/06 track round 1: 11 dots, 2 targets, 340 px/s, 6.0 s, turns every 1.4 s, 250 pts");
+t(T6[1].dots === 13 && T6[1].targets === 2 && T6[1].speed === 370 && T6[1].secs === 6.5 && T6[1].pts === 375 && T6[1].turnSecs === 1.1 && T6[1].weave === false, "12/06 track round 2: 13 dots, 2 targets, 370 px/s, 6.5 s, turns every 1.1 s, 375 pts");
+t(T6[0].dots === 11 && T6[1].dots === 13 && T6[0].targets === 2 && T6[1].targets === 2 && T6[0].speed === 340 && T6[1].speed === 370, "a hair slower than the mid 360/390: 11/2/340 then 13/2/370, still above the too-easy 320/340");
 t(T6[1].dots > T6[0].dots && T6[1].speed > T6[0].speed && T6[1].secs > T6[0].secs && T6[1].turnSecs < T6[0].turnSecs && T6[0].turnSecs >= 1.2 && T6[1].turnSecs >= 1.0, "round 2 is a bit harder; turns are about half as often as the hard pass (0.7 / 0.55)");
 t(EE.scoreTrack(1, 0, EE.playFor("2026-12-06")) === 0 && EE.scoreTrack(2, 0, EE.playFor("2026-12-06")) === 250, "12/06 track round 1 is all-or-nothing: both orange dots, or 0");
 t(EE.scoreTrack(1, 1, EE.playFor("2026-12-06")) === 0 && EE.scoreTrack(2, 1, EE.playFor("2026-12-06")) === 375, "12/06 track round 2 is all-or-nothing: both orange dots, or 0");

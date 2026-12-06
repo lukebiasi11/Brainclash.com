@@ -74,16 +74,16 @@
     // Luke (Dec 5): the early short rounds were too easy, so Path Recall is 8 then 10. Track the
     // Dot was still too easy after a first harden, so both rounds are much harder from 12/06 only.
     // 12/02 was: r1 7 dots / 1 target / 270 px/s / 5.5 s; r2 8 / 2 / 260 / 6.0.
-    // Mid difficulty (Luke, Dec 5: 9/1/320 and 11/2/340 were too easy; 12/2/400 and 14/3/440 were way too hard).
-    // Now: r1 11 dots / 2 targets / 360 px/s / 6.0 s, turns every 1.4 s;
-    //      r2 13 dots / 2 targets / 390 px/s / 6.5 s, turns every 1.1 s (about half as often as the hard pass).
+    // Mid difficulty, then slowed a hair more (Luke, Dec 5: "slow down track the dot a hair more and lock it in").
+    // Now: r1 11 dots / 2 targets / 340 px/s / 6.0 s, turns every 1.4 s;
+    //      r2 13 dots / 2 targets / 370 px/s / 6.5 s, turns every 1.1 s (about half as often as the hard pass).
     // Scoring stays all-or-nothing (every orange dot, or 0). Dot and tap sizes are unchanged (340x300, r=15).
     "2026-12-06": {
       first: "path", path: 375, track: [250, 375], scale: 1, dayTotal: null, tier: 2,
       pathPlay: { grid: 4, steps: [8, 10], pts: [150, 225] },
       trackPlay: [
-        { dots: 11, targets: 2, speed: 360, secs: 6.0, turnSecs: 1.4, weave: false },
-        { dots: 13, targets: 2, speed: 390, secs: 6.5, turnSecs: 1.1, weave: false }
+        { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
+        { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
       ]
     }
   };
