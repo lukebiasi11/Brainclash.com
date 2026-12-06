@@ -767,11 +767,11 @@ function home() {
         h("span", { class: "pts" }, sc != null ? fmt(sc) : state === "locked" ? "🔒" : (catCapFor(todayKey(), i) === 1000 ? "1,000" : fmt(catCapFor(todayKey(), i)))));
     })),
     done
-      ? h("div", { class: "cta" }, h("p", {}, tr("You've finished today's Clash: "), h("b", {}, fmt(s.scores.reduce((a, b) => a + b, 0)) + " / " + dayTotalLabel(s.key || todayKey()))),
+      ? h("div", { class: "cta" }, streakChip(), h("p", {}, tr("You've finished today's Clash: "), h("b", {}, fmt(s.scores.reduce((a, b) => a + b, 0)) + " / " + dayTotalLabel(s.key || todayKey()))),
           h("button", { class: "btn primary big", "data-action": "view-results", onclick: () => { session = newSession(false); results(); } }, tr("View results")),
           h("p", { class: "muted", id: "countdown" }),
           myStats([scoreGraph(s.scores, day)]))
-      : h("div", { class: "cta" }, h("button", { class: "btn primary big" + (s && s.scores.length ? " long" : ""), onclick: () => {
+      : h("div", { class: "cta" }, streakChip(), h("button", { class: "btn primary big" + (s && s.scores.length ? " long" : ""), onclick: () => {
           const btn = document.querySelector(".cta .btn.primary");
           if (btn && btn.dataset.starting === "1") return;
           if (btn) btn.dataset.starting = "1";
@@ -806,7 +806,7 @@ function home() {
     const el = $("#countdown"); if (!el) return;
     if (dayIndex() !== day) return reloadIfNewDayIdle();
     const t = Math.floor(msToReset() / 1000);
-    el.textContent = tr(done ? tr("Next Clash in ") : tr("Resets in ")) + [t / 3600, t % 3600 / 60, t % 60].map(x => String(Math.floor(x)).padStart(2, "0")).join(":");
+    el.textContent = tr(done ? tr("Next Clash in ") : tr("Resets in ")) + fmtCountdown(t * 1000);
   };
   cd(); cdInterval = setInterval(cd, 1000);
 }
@@ -4028,7 +4028,7 @@ function statBoxes() {
   return h("div", { class: "stats stats-top5", "data-stat-row": "1" },
     h("div", {}, h("b", {}, stats.played), h("small", {}, tr("Played"))),
     h("div", {}, h("b", {}, fmt(stats.best)), h("small", {}, tr("Best"))),
-    h("div", {}, h("b", {}, stats.streak), h("small", {}, tr("Streak"))),
+    h("div", {}, h("b", {}, streakNow(stats, dayIndex()).n), h("small", {}, tr("Streak"))),
     h("div", { "data-top5": "1" }, h("b", { "data-top5-count": "1" }, top5Count()), h("small", {}, tr("Top 5 finishes"))));
 }
 function countStats() {
@@ -4040,6 +4040,104 @@ function countStats() {
   const gap = st.last ? dayOfKey(session.key) - dayOfKey(st.last) : null;
   st.streak = gap === 1 ? st.streak + 1 : gap === 0 ? st.streak : 1; st.last = session.key; st.played++; st.best = Math.max(st.best, tot);
   store.set("dg-stats", st);
+  noteStreakEvent(st, gap === 1);
+}
+
+// ---------- Streak flame, milestones and the Next Clash countdown (Batch 3) ----------
+// Reads dg-stats only (the same {played,best,streak,last} that countStats() and the share text use). Never
+// writes a saved day (dg-YYYY-MM-DD) or anything the leaderboard reads. Milestone flags live in dg-streak-ms.
+const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100];
+const STREAK_MS_LINES = {
+  3: "Three days running. That's a habit forming.",
+  7: "One full week. Don't stop now.",
+  14: "Two weeks strong. Your flame is hot.",
+  30: "30 days. Legend status loading.",
+  50: "50 days. Your brain runs on this.",
+  100: "100 days. Welcome to the Hall of Flame."
+};
+// Flame look steps up at each milestone: 0 (1-2 days), 1 (3+), 2 (7+), 3 (14+), 4 (30+), 5 (50+), 6 (100+).
+function streakTier(n) { return n >= 100 ? 6 : n >= 50 ? 5 : n >= 30 ? 4 : n >= 14 ? 3 : n >= 7 ? 2 : n >= 3 ? 1 : 0; }
+// The streak a player should SEE on a given NY day index. It is alive if they played today or yesterday
+// (yesterday's streak can still be saved today); older than that it has gone out.
+function streakNow(st, today) {
+  if (!st || !st.last || !(st.streak > 0)) return { n: 0, today: false };
+  const gap = today - dayOfKey(st.last);
+  if (gap <= 0) return { n: st.streak, today: true };
+  if (gap === 1) return { n: st.streak, today: false };
+  return { n: 0, today: false };
+}
+const streakMsId = (st, m) => keyOf(dayOfKey(st.last) - st.streak + 1) + ":" + m; // streak start day + milestone
+const streakLabel = n => n === 1 ? tr("1-day streak") : tr("{0}-day streak", n);
+function fmtCountdown(ms) {
+  const t = Math.max(0, Math.floor(ms / 1000));
+  return [t / 3600, t % 3600 / 60, t % 60].map(x => String(Math.floor(x)).padStart(2, "0")).join(":");
+}
+// In memory for this page only: what the run that just finished did to the streak.
+let streakEvent = null;
+function noteStreakEvent(st, up) {
+  let milestone = 0;
+  if (up && STREAK_MILESTONES.includes(st.streak)) {
+    const seen = store.get("dg-streak-ms", []), id = streakMsId(st, st.streak);
+    if (!Array.isArray(seen) || !seen.includes(id)) { milestone = st.streak; store.set("dg-streak-ms", (Array.isArray(seen) ? seen : []).concat(id).slice(-60)); }
+  }
+  streakEvent = { key: session.key, n: st.streak, milestone, pending: !!milestone };
+}
+const FLAME_SVG = '<svg viewBox="0 -9 32 49" focusable="false" aria-hidden="true">'
+  + '<path class="fl-crown" d="M9 -1 L10 -8 L13.5 -4 L16 -9 L18.5 -4 L22 -8 L23 -1 Z"/>'
+  + '<path class="fl-tongue" d="M5.5 22 C3 26 3.5 31 7 34 C6.5 30 8 27 5.5 22Z M26.5 22 C29 26 28.5 31 25 34 C25.5 30 24 27 26.5 22Z"/>'
+  + '<path class="fl-out" d="M16 1 C17 8 25 11 25 21 C25 30 21 38 16 38 C10 38 6 31 6 24 C6 18 10 15 11 9 C13 12 14 14 14 14 C15 9 15 5 16 1Z"/>'
+  + '<path class="fl-core" d="M16 38 C12 38 10.5 33 11.5 29 C12.5 25 15 24 16 20 C17.5 23 20.5 27 20.5 31 C20.5 35 18.5 38 16 38Z"/></svg>';
+function flameEl(tier, size) {
+  const el = h("span", { class: "flame flame--t" + tier + (size ? " flame--" + size : ""), "aria-hidden": "true" });
+  el.innerHTML = FLAME_SVG;
+  return el;
+}
+// Home: compact chip above the Start / View results button.
+function streakChip() {
+  const info = streakNow(store.get("dg-stats", null), dayIndex());
+  if (info.n < 1) return null;
+  const chip = h("div", { class: "streak-chip" + (info.today ? "" : " is-idle"), "data-streak": String(info.n), "data-tier": String(streakTier(info.n)), "data-today": info.today ? "1" : "0" },
+    flameEl(streakTier(info.n)), h("span", { class: "streak-chip__n" }, streakLabel(info.n)));
+  if (!info.today) chip.title = tr("Play today to keep your streak");
+  return chip;
+}
+function nextClashText() { return tr("Next Clash in ") + fmtCountdown(msToReset()); }
+// One shared once-a-second ticker (a self-rescheduling timeout, not a polling interval) for every [data-next-clash] on screen. It recomputes from the clock (never counts
+// down by itself) so it stays right across DST, a sleeping phone, or a tab left open past midnight.
+let nextClashTimer = null, nextClashDay = null;
+function tickNextClash() {
+  clearTimeout(nextClashTimer); nextClashTimer = null;
+  const els = document.querySelectorAll("[data-next-clash]");
+  if (!els.length) return;
+  const fresh = nextClashDay != null && dayIndex() !== nextClashDay;
+  els.forEach(el => { el.textContent = fresh ? tr("A new Clash is live!") : nextClashText(); el.classList.toggle("is-live", fresh); });
+  if (fresh) reloadIfNewDayIdle();
+  nextClashTimer = setTimeout(tickNextClash, 1000 - (now() % 1000) + 15); // lands just after each second
+}
+function startNextClash() { nextClashDay = dayIndex(); tickNextClash(); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && nextClashTimer) tickNextClash(); });
+// Popup + results page: flame, streak count, optional milestone moment, countdown.
+// where = "popup" | "results". The milestone plays once (event.pending), after the score moment.
+function streakBlock(where) {
+  const preview = !!(streakEvent && streakEvent.preview);
+  if (!preview && (!session || session.practice)) return null;
+  const info = preview ? { n: streakEvent.n, today: true } : streakNow(store.get("dg-stats", null), dayIndex());
+  if (info.n < 1) return null;
+  const ev = streakEvent && streakEvent.key === session.key && streakEvent.pending ? streakEvent : null;
+  const ms = ev && ev.milestone === info.n ? ev.milestone : 0;
+  if (ms) ev.pending = false;
+  const tier = streakTier(info.n);
+  const flame = h("span", { class: "streak-block__flame" });
+  if (ms) {
+    flame.append(h("span", { class: "flame-old" }, flameEl(streakTier(info.n - 1), "lg")));
+    flame.append(h("span", { class: "sparks", "aria-hidden": "true" }, [0, 45, 90, 135, 180, 225, 270, 315].map(a => h("i", { style: "--a:" + a + "deg" }))));
+  }
+  flame.append(h("span", { class: "flame-new" }, flameEl(tier, "lg")));
+  const delay = ms ? (window.BC_NO_BOOT ? 0 : COUNT_MS + BEAT_MS + LINE_MS + 250) : 0;
+  return h("div", { class: "streak-block streak-block--" + where + (ms ? " has-ms" : ""), "data-streak": String(info.n), "data-tier": String(tier), "data-milestone": ms ? String(ms) : "0", style: ms ? "--ms-delay:" + delay + "ms" : null },
+    h("div", { class: "streak-block__row" }, flame, h("span", { class: "streak-block__n" }, streakLabel(info.n))),
+    ms ? h("p", { class: "streak-block__ms" }, tr(STREAK_MS_LINES[ms])) : null,
+    h("p", { class: "next-clash", "data-next-clash": "1" }, nextClashText()));
 }
 // Pop-up shown the moment the 5th category finishes. Styling: .result-modal* / .confetti-canvas in style.css.
 // Roast bank by score band (aligned with FX). Random per player, no repeat in the last 7 picks.
@@ -4284,7 +4382,7 @@ function snarkLine(tot) {
   let pick = null;
   try { if (use.length) pick = use[Math.floor(Math.random() * use.length)]; } catch (e) { pick = null; }
   if (!pick) pick = { id: band + ":day", en: lines[(((session && session.day) || 0) % lines.length + lines.length) % lines.length] };
-  try { store.set("dg-roast-picks", recent.concat(pick.id).slice(-7)); } catch (e) {}
+  try { if (!(streakEvent && streakEvent.preview)) store.set("dg-roast-picks", recent.concat(pick.id).slice(-7)); } catch (e) {}
   return pick.tpl ? fillTemplate(tr(pick.en), ctx) : tr(pick.en);
 }
 function yesterdayDelta(tot) {
@@ -4360,16 +4458,19 @@ function resultsPopup() {
   const close = () => { m.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => doShare(shareBtn) }, tr("📤 Share result"));
+  const streak = streakBlock("popup");
   const m = h("div", { class: "result-modal", role: "dialog", "aria-modal": "true", "aria-label": "Clash complete" },
     h("div", { class: "result-modal__card" },
-      h("small", { class: "result-modal__kicker" }, session.practice ? tr("Practice complete") : tr("Clash complete!")),
+      h("small", { class: "result-modal__kicker" }, session.practice && !(streakEvent && streakEvent.preview) ? tr("Practice complete") : tr("Clash complete!")),
       num, h("small", { class: "result-modal__of" }, "/ " + dayTotalLabel(session.key)),
       h("p", { class: "result-modal__quip" }, snarkLine(tot)),
       h("div", { class: "result-modal__blocks" }, session.scores.map((x, i) => h("span", {}, blocks(x, catCapFor(session.key, i))))),
+      streak,
       shareBtn,
       h("button", { class: "btn result-modal__full", "data-action": "see-results", onclick: () => { close(); results(); } }, tr("See results"))));
   document.addEventListener("keydown", esc);
   document.body.append(m);
+  if (streak) startNextClash();
   loadTopPercent();
   clearRunFx();
   playResultsMoment(num, m.querySelector(".result-modal__quip"), tot, m, m.querySelector(".result-modal__card"));
@@ -4387,9 +4488,10 @@ function results() {
   loadTopPercent(refreshShareUi);
   const share = shareParts();
   const canShareSheet = typeof navigator.share === "function";
+  const streak = streakBlock("results");
   app.append(
-    h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice ? tr("Practice run complete") : tr("Today's Clash complete"))),
-    h("div", { class: "final" }, h("small", {}, tr("Final score")), h("b", { id: "finalnum", "data-score": String(tot) }, fmt(tot)), h("small", {}, "/ " + dayTotalLabel(session.key)), h("p", { class: "quip" }, snarkLine(tot))),
+    h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice && !(streakEvent && streakEvent.preview) ? tr("Practice run complete") : tr("Today's Clash complete"))),
+    h("div", { class: "final" }, h("small", {}, tr("Final score")), h("b", { id: "finalnum", "data-score": String(tot) }, fmt(tot)), h("small", {}, "/ " + dayTotalLabel(session.key)), h("p", { class: "quip" }, snarkLine(tot)), streak),
     // Share sits right under the score, above the leaderboard and graphs.
     h("div", { class: "row share-row", "data-share-row": "1" },
       h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener" }, tr("Post to X")),
@@ -4403,6 +4505,7 @@ function results() {
   watchTop5();
   syncTop5();
   clearRunFx();
+  if (streak) startNextClash();
   playResultsMoment($("#finalnum"), app.querySelector(".final .quip"), tot, null, $(".final"));
 }
 
@@ -4526,7 +4629,18 @@ else if (FORMAT_PREVIEW) {
   // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
   // Still a practice run; save() and the board never write. Inert without ?preview=YYYY-MM-DD.
   if (/[?&]only=slot5\b/.test(location.search)) session.scores = [0, 0, 0, 0];
-  document.title = "Preview " + PREVIEW_KEY + " — Daily Dose"; window.BCPreview = Object.freeze({ key: PREVIEW_KEY, cat: () => session.scores.length }); runNext();
+  document.title = "Preview " + PREVIEW_KEY + " — Daily Dose"; window.BCPreview = Object.freeze({ key: PREVIEW_KEY, cat: () => session.scores.length });
+  // Preview-only: ?streak=N paints the flame, a milestone when N is one, and the Next Clash countdown
+  // on the results page. Inert without ?preview=YYYY-MM-DD. Does not read or write dg-stats or dg-streak-ms.
+  const streakPreview = (location.search.match(/[?&]streak=(\d{1,3})\b/) || [])[1];
+  if (streakPreview && !/[?&]only=slot5\b/.test(location.search)) {
+    const n = Math.max(1, Math.min(999, parseInt(streakPreview, 10) || 0));
+    session.scores = [800, 720, 640, 700, 680];
+    session.counted = true;
+    const ms = STREAK_MILESTONES.includes(n) ? n : 0;
+    streakEvent = { key: session.key, n: n, milestone: ms, pending: !!ms, preview: true };
+    results();
+  } else runNext();
 } else home();
 // Dev/test only (inert unless the URL has ?dgtest): jump straight to a category / word-game format for layout tests.
 if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.freeze({
@@ -4578,9 +4692,10 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   _view(key, scores, opts) {
     opts = opts || {};
     const k = typeof key === "string" ? key : DGTest._key(key);
-    // Preview and explicit practice never post. counted is set first so countStats does not write.
+    // Preview and explicit practice never post. counted stays true unless a dgtest caller passes {count:true},
+    // which runs countStats (dg-stats only). A dated preview still forces practice, so that path cannot write.
     const practice = opts.practice === true || (opts.practice !== false && !!PREVIEW_KEY);
-    session = { key: k, practice: practice, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
+    session = { key: k, practice: practice, counted: opts.count !== true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
     topPctNow = opts.topPct == null ? null : opts.topPct; topPctKey = k;
     session.day = dayOfKey(k); session.set = getDailySet(k);
     dgFx = opts.fx ? { kind: String(opts.fx), immediate: opts.immediate !== false } : null;

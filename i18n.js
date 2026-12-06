@@ -126,6 +126,9 @@
     "Played": "Jugadas", "Best": "Mejor", "Streak": "Racha", "Top 5 finishes": "Top 5",
     "Beta prototype · scores saved on this device only. An optional nickname can appear on today's leaderboard. ": "Prototipo beta · los puntajes se guardan solo en este dispositivo. Un apodo opcional puede aparecer en la clasificación de hoy. ",
     "Credits & licenses": "Créditos y licencias", "Next Clash in ": "Próximo Clash en ", "Resets in ": "Se reinicia en ", " · Clash #": " · Clash #",
+    "{0}-day streak": "Racha de {0} días", "1-day streak": "Racha de 1 día", "Play today to keep your streak": "Juega hoy para mantener tu racha", "A new Clash is live!": "¡Ya hay un Clash nuevo!",
+    "Three days running. That's a habit forming.": "Tres días seguidos. Ya se está haciendo hábito.", "One full week. Don't stop now.": "Una semana completa. No pares ahora.", "Two weeks strong. Your flame is hot.": "Dos semanas seguidas. Tu llama arde.",
+    "30 days. Legend status loading.": "30 días. Estatus de leyenda en camino.", "50 days. Your brain runs on this.": "50 días. Tu cerebro funciona con esto.", "100 days. Welcome to the Hall of Flame.": "100 días. Bienvenido al Salón de la Llama.",
     "Practice mode (doesn't count)": "Modo práctica (no cuenta)", "Language": "Idioma",
     // results graph
     "Today's points by category": "Puntos de hoy por categoría", "Today's scores · ": "Puntajes de hoy · ", "Points by category": "Puntos por categoría", "Total": "Total",
