@@ -2823,7 +2823,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=s5f2a",
-  EagleEye: "eagle-eye.js?v=d6pr6",
+  EagleEye: "eagle-eye.js?v=d6cl1",
   CityStreet: "city-street.js?v=s5f2a",
   ReactionTap: "reaction-tap.js?v=s5f1a"
 };
