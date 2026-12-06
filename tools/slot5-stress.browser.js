@@ -147,8 +147,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await pressButton(/^Start$/i);
     const label = day + " Brain Teaser " + JSON.stringify(opts);
     if (day >= "2026-12-06") {
-      // Path Recall (12/06 on): three rounds, every square tapped in order. Cup Shuffle must never show.
-      for (let i = 0; i < 3; i++) {
+      // Path Recall (12/06 on): a 6-step then a 7-step round, every square tapped in order. Cup Shuffle must never show.
+      for (let i = 0; i < 2; i++) {
         if (opts.away && i === 1) {
           await waitFor(`document.body.dataset.phase === "path-1-show" && !!document.querySelector(".pr-cell.lit")`, 20000);
           const lit = await ev(cdp, `document.querySelector(".pr-cell.lit").dataset.cell`);
@@ -161,10 +161,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         if (cells.every(c => c.vis && c.w >= 44)) pass(label + ": round " + (i + 1) + " squares are on screen and at least 44px"); else fail(label + " path squares off screen or small", cells);
         for (const c of cells) { await tap(c.x, c.y); if (opts.double) await tap(c.x, c.y); await sleep(60); }
         if (!(await waitFor(`document.body.dataset.phase === "path-${i}-reveal"`, 5000))) throw new Error("path round did not end " + i);
-        if (i < 2) await pressButton(/Next round/);
+        if (i < 1) await pressButton(/Next round/);
       }
       const pr = await ev(cdp, `PERC.debug.path.map(d => d.pts).join("/")`);
-      if (pr === "100/125/150") pass(label + ": a perfect path scores 100/125/150"); else fail(label + " path points", pr);
+      if (pr === "150/225") pass(label + ": a perfect path scores 150/225"); else fail(label + " path points", pr);
       if (await ev(cdp, `!/Cup Shuffle|Vasos/.test(document.body.innerText) && !document.querySelector(".ee-cup")`)) pass(label + ": no Cup Shuffle"); else fail(label + " Cup Shuffle showed");
     } else {
     if (opts.away) {

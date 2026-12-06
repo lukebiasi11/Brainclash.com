@@ -4,7 +4,7 @@
    2026-11-28: Cup Shuffle tier 2 with 3 cups (18 moves, 240 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 255 px/s for 5.5 s, then 2 dots at 245 px/s for 6.0 s.
    2026-12-02: Cup Shuffle tier 2 with 3 cups (20 moves, 220 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 270 px/s for 5.5 s, then 2 dots at 260 px/s for 6.0 s.
    2026-12-06 on: Path Recall replaces Cup Shuffle (Luke, Dec 5). A path lights up on a 4x4 grid one
-   square at a time; the player retraces it. Rounds of 4, 5 and 6 steps, 25 pts per correct step in
+   square at a time; the player retraces it. Rounds of 6 then 7 steps (Luke, Dec 5: the 4 and 5 step rounds were too easy), 150 + 225 pts, per correct step in
    order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
    2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
@@ -25,7 +25,7 @@
   const PATH_HOW_ES = ["Mira cómo se ilumina el camino, una casilla a la vez.", "Luego toca las casillas en el mismo orden."];
   // First day Cup Shuffle is retired. From this ET day key on, puzzle 1 is always Path Recall.
   const PATH_FROM = "2026-12-06";
-  const PATH_DEFAULT = { grid: 4, steps: [4, 5, 6] };
+  const PATH_DEFAULT = { grid: 4, steps: [6, 7], pts: [150, 225] };
   const TIERS = {
     1: { n: 3, moves: 10, ms: 450, gap: 60, rot: 0, far: 0, feints: 0, pts: POINTS[0] },
     2: { n: 4, moves: 14, ms: 330, gap: 40, rot: 0.2, far: 0.14, feints: 0, pts: POINTS[1] },
@@ -70,13 +70,17 @@
         { dots: 8, targets: 2, speed: 260, secs: 6.0 }
       ]
     },
-    // 12/06: Path Recall (375 = 15 steps x 25) replaces Cup Shuffle. Track the Dot keeps 250 + 375 at the 12/02 speeds.
+    // 12/06: Path Recall (375 = 150 for 6 steps + 225 for 7 steps) replaces Cup Shuffle.
+    // Track the Dot keeps 250 + 375 but is clearly harder (Luke, Dec 5: both rounds were too easy).
+    // Was (12/02): round 1 = 7 dots, 1 target, 270 px/s, 5.5 s; round 2 = 8 dots, 2 targets, 260 px/s, 6.0 s.
+    // Now: round 1 = 9 dots (8 decoys, +2), 320 px/s, 6.0 s; round 2 = 11 dots (9 decoys, +3), 340 px/s, 6.5 s,
+    // so round 2 is harder than round 1. Dot and tap sizes are unchanged (arena 340x300, dot radius 15).
     "2026-12-06": {
       first: "path", path: 375, track: [250, 375], scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { grid: 4, steps: [4, 5, 6] },
+      pathPlay: { grid: 4, steps: [6, 7], pts: [150, 225] },
       trackPlay: [
-        { dots: 7, targets: 1, speed: 270, secs: 5.5 },
-        { dots: 8, targets: 2, speed: 260, secs: 6.0 }
+        { dots: 9, targets: 1, speed: 320, secs: 6.0 },
+        { dots: 11, targets: 2, speed: 340, secs: 6.5 }
       ]
     }
   };
@@ -98,7 +102,7 @@
     const pp = spec.pathPlay || PATH_DEFAULT;
     return {
       first: first, firstPts: firstPts, path: pathPts,
-      pathPlay: first === "path" ? { grid: pp.grid || PATH_DEFAULT.grid, steps: (pp.steps || PATH_DEFAULT.steps).slice() } : null,
+      pathPlay: first === "path" ? { grid: pp.grid || PATH_DEFAULT.grid, steps: (pp.steps || PATH_DEFAULT.steps).slice(), pts: (pp.pts || PATH_DEFAULT.pts).slice() } : null,
       cups: cups, track: track, cap: firstPts + track.reduce((a, b) => a + b, 0), scale: scale,
       dayTotal: spec.dayTotal || null, tier: spec.tier == null ? 2 : spec.tier,
       n: spec.n == null ? null : spec.n,
@@ -133,15 +137,23 @@
     const path = plan.first === "path" ? pathSpec(plan.pathPlay, plan.path) : null;
     return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal };
   }
-  // Path Recall points: every step is worth the same, so the round caps follow the step counts.
-  // 4 + 5 + 6 = 15 steps and 375 pts gives 25 per step and rounds of 100, 125 and 150.
+  // Path Recall points. Round caps are explicit (150 for 6 steps, 225 for 7) and must add up to the
+  // Path Recall total (375). Inside a round every step is worth the same whole number of points and
+  // the last step takes the remainder: 6 x 25 = 150 and 6 x 32 + 33 = 225.
   function pathSpec(pp, total) {
     const steps = pp.steps.slice();
-    const n = steps.reduce((a, b) => a + b, 0);
-    const per = Math.floor(total / n);
-    const pts = steps.map(k => k * per);
-    pts[pts.length - 1] += total - pts.reduce((a, b) => a + b, 0);
-    return { grid: pp.grid, steps: steps, per: per, pts: pts, total: total };
+    const pts = (pp.pts || []).slice();
+    if (pts.length !== steps.length || pts.reduce((a, b) => a + b, 0) !== total) {
+      throw new Error("Path Recall round points must add up to " + total);
+    }
+    const vals = steps.map((k, i) => {
+      const base = Math.floor(pts[i] / k);
+      const v = [];
+      for (let j = 0; j < k; j++) v.push(base);
+      v[k - 1] += pts[i] - base * k;
+      return v;
+    });
+    return { grid: pp.grid, steps: steps, pts: pts, vals: vals, total: total };
   }
   const played = dayPlan(DAY);
   TIERS[2].pts = played.cups;
@@ -236,13 +248,15 @@
     return out;
   }
   // Partial credit: each square tapped in the right order scores; the first wrong tap ends the round.
-  function scorePath(path, taps, per) {
-    let ok = 0;
+  // vals is the per-step value list for the round (a plain number means every step is worth that).
+  function scorePath(path, taps, vals) {
+    let ok = 0, pts = 0;
     for (let i = 0; i < path.length && i < taps.length; i++) {
       if (taps[i] !== path[i]) break;
       ok++;
+      pts += Array.isArray(vals) ? vals[i] : vals;
     }
-    return { correct: ok, pts: ok * per, perfect: ok === path.length };
+    return { correct: ok, pts: pts, perfect: ok === path.length };
   }
 
   function applyMove(ball, m) {
@@ -517,8 +531,8 @@
     body.append(p);
     if (kind === "path") {
       const more = node("p", "ee-sub pr-howto");
-      more.textContent = env.tr("{0} rounds: {1} steps. Each square in the right order scores {2}. A wrong tap ends the round.",
-        String(play.path.steps.length), play.path.steps.join(" / "), String(play.path.per));
+      more.textContent = env.tr("{0} rounds: {1} steps ({2} pts). Every square in the right order scores. A wrong tap ends the round.",
+        String(play.path.steps.length), play.path.steps.join(" / "), play.path.pts.join(" / "));
       body.append(more);
     }
     if (env.scheduleFit) env.scheduleFit();
@@ -830,7 +844,7 @@
         });
       });
     });
-    const score = scorePath(path, taps, P.per);
+    const score = scorePath(path, taps, P.vals[idx]);
     const pts = Math.min(cap, score.pts);
     dbg.taps = taps.slice(); dbg.correct = score.correct; dbg.pts = pts;
     // Reveal the whole path with step numbers; squares the player missed get an outline.
@@ -849,6 +863,18 @@
     return { pts: pts, body: body };
   }
 
+  // Start positions and headings for the dots. The draw order is the same as it always was, so
+  // earlier days' rounds are unchanged.
+  function placeDots(rng, count, AW, AH, RAD) {
+    const dots = [];
+    let guard = 0;
+    while (dots.length < count && guard++ < 5000) {
+      const x = RAD + 6 + rng() * (AW - 2 * RAD - 12), y = RAD + 6 + rng() * (AH - 2 * RAD - 12);
+      if (dots.every(d => Math.hypot(d.x - x, d.y - y) > RAD * 2 + 14)) { const a = rng() * Math.PI * 2; dots.push({ x: x, y: y, a: a }); }
+    }
+    return dots;
+  }
+
   async function trackRound(env, idx) {
     const play = activePlay(env);
     const R = (play && play.track && play.track[idx]) || TRACK[idx];
@@ -856,12 +882,7 @@
     if (!env._trackRng) env._trackRng = rngFor(playSeed(env), "track");
     const rng = env._trackRng;
     const AW = 340, AH = 300, RAD = 15;
-    const dots = [];
-    let guard = 0;
-    while (dots.length < R.dots && guard++ < 5000) {
-      const x = RAD + 6 + rng() * (AW - 2 * RAD - 12), y = RAD + 6 + rng() * (AH - 2 * RAD - 12);
-      if (dots.every(d => Math.hypot(d.x - x, d.y - y) > RAD * 2 + 14)) { const a = rng() * Math.PI * 2; dots.push({ x: x, y: y, a: a }); }
-    }
+    const dots = placeDots(rng, R.dots, AW, AH, RAD);
     const targets = shuffle(rng, dots.map((_, i) => i)).slice(0, R.targets);
     const speed = R.speed;
     dots.forEach(d => { d.vx = Math.cos(d.a) * speed; d.vy = Math.sin(d.a) * speed; });
@@ -1110,7 +1131,7 @@
   const api = {
     DAY: DAY, THINK_PARTS: THINK_PARTS, THINK_MAX: THINK_MAX, WEIGHTS: WEIGHTS,
     CUPS_HOW: CUPS_HOW, CUPS_HOW_ES: CUPS_HOW_ES, PATH_HOW: PATH_HOW, PATH_HOW_ES: PATH_HOW_ES, PATH_FROM: PATH_FROM,
-    planPath: planPath, scorePath: scorePath, pathSpec: pathSpec, firstName: firstName, firstHow: firstHow,
+    planPath: planPath, placeDots: placeDots, scorePath: scorePath, pathSpec: pathSpec, firstName: firstName, firstHow: firstHow,
     DOT_HOW: DOT_HOW, DOT_HOW_ES: DOT_HOW_ES,
     TIERS: TIERS, TRACK: TRACK, POINTS: POINTS,
     on: on, onEpoch: onEpoch, roundPoints: roundPoints,

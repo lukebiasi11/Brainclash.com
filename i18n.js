@@ -87,7 +87,7 @@
     "Path Recall": "Recuerda el camino",
     "Watch the path light up one square at a time.": "Mira cómo se ilumina el camino, una casilla a la vez.",
     "Then tap the squares in the same order.": "Luego toca las casillas en el mismo orden.",
-    "{0} rounds: {1} steps. Each square in the right order scores {2}. A wrong tap ends the round.": "{0} rondas: {1} pasos. Cada casilla en el orden correcto suma {2}. Un toque equivocado termina la ronda.",
+    "{0} rounds: {1} steps ({2} pts). Every square in the right order scores. A wrong tap ends the round.": "{0} rondas: {1} pasos ({2} pts). Cada casilla en el orden correcto suma. Un toque equivocado termina la ronda.",
     "Watch the path…": "Mira el camino…", "Your turn: tap the path": "Tu turno: toca el camino",
     "{0} steps": "{0} pasos", "{0} pts": "{0} pts", "{0} more": "{0} más", "Path grid": "Cuadrícula del camino",
     "Row {0}, column {1}": "Fila {0}, columna {1}",
