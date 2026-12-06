@@ -4382,7 +4382,7 @@ function snarkLine(tot) {
   let pick = null;
   try { if (use.length) pick = use[Math.floor(Math.random() * use.length)]; } catch (e) { pick = null; }
   if (!pick) pick = { id: band + ":day", en: lines[(((session && session.day) || 0) % lines.length + lines.length) % lines.length] };
-  try { store.set("dg-roast-picks", recent.concat(pick.id).slice(-7)); } catch (e) {}
+  try { if (!(streakEvent && streakEvent.preview)) store.set("dg-roast-picks", recent.concat(pick.id).slice(-7)); } catch (e) {}
   return pick.tpl ? fillTemplate(tr(pick.en), ctx) : tr(pick.en);
 }
 function yesterdayDelta(tot) {

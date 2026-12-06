@@ -104,6 +104,7 @@ t("home countdown reuses fmtCountdown", app.includes("tr(\"Resets in \")) + fmtC
 t("results page reloads on a new day through the existing idle-day guard", /if \(fresh\) reloadIfNewDayIdle\(\)/.test(app));
 t("practice runs show no flame or countdown block", /const preview = !!\(streakEvent && streakEvent\.preview\);\s*if \(!preview && \(!session \|\| session\.practice\)\) return null;/.test(app));
 t("?streak= on a dated preview is display-only", /Does not read or write dg-stats or dg-streak-ms/.test(app) && /streakEvent = \{ key: session\.key, n: n, milestone: ms, pending: !!ms, preview: true \}/.test(app) && /if \(streakPreview && !\/\[\?&\]only=slot5/.test(app));
+t("streak preview does not record a roast pick", /if \(!\(streakEvent && streakEvent\.preview\)\) store\.set\("dg-roast-picks"/.test(app));
 t("the Streak tile uses the effective streak", app.includes("streakNow(stats, dayIndex()).n"));
 
 // ---- copy ----
