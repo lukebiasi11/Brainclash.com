@@ -8,7 +8,7 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "intstk1";
+const APP_V = "nm1a";
 const CONTENT_V = "dec6b";
 const ES_CONTENT_V = "dec6b";
 const ANSWERS_V = "dec2e";
@@ -37,7 +37,7 @@ if (adminSrc.some(s => s.includes("content.es.js"))) fail("admin loads Spanish c
 if (!has(adminSrc, "drafts.js?v=dec2d") || has(adminSrc, "drafts.js?v=dec2c") || has(adminSrc, "drafts.js?v=dec2b") || has(adminSrc, "drafts.js?v=nov30a")) fail("admin drafts key"); else pass("admin drafts key");
 if (/content\.es\.js|import\(/.test(appSrc)) fail("app.js loads Spanish content dynamically"); else pass("Spanish content is only the index.html script");
 if (/q\.clues\.slice\(\s*0\s*,\s*3\s*\)/.test(appSrc)) fail("reveal still caps clues at 3"); else pass("reveal plays the full clue list");
-[["style", "style.css?v=intstk1"], ["i18n", "i18n.js?v=intstk1"], ["memory", "memory-match.js?v=s5f2a"], ["eagle", "eagle-eye.js?v=int3c"], ["tap", "reaction-tap.js?v=int3c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=d5pt5"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=d5pt5"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
+[["style", "style.css?v=nm1a"], ["i18n", "i18n.js?v=nm1a"], ["memory", "memory-match.js?v=s5f2a"], ["eagle", "eagle-eye.js?v=int3c"], ["tap", "reaction-tap.js?v=int3c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=d5pt5"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=nm1a"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
   if (!has(indexSrc, s)) fail("kept " + n, s); else pass("kept " + n);
 });
 [["index icons", indexSrc, "assets/icons.js?v=nov22w"], ["admin icons", adminSrc, "assets/icons.js?v=nov22w"]].forEach(([n, list, s]) => {

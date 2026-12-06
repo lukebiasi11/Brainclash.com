@@ -209,6 +209,7 @@
     "Change name": "Cambiar nombre",
     "Play without a name": "Jugar sin nombre",
     "Add a name": "Agregar un nombre",
+    "Join the leaderboard": "Unirme a la clasificación",
     "Close": "Cerrar",
     "Player {0}": "Jugador {0}",
     "Automatic name": "Nombre automático",

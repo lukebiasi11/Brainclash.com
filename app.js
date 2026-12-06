@@ -800,8 +800,21 @@ function home() {
     statBoxes(),
     h("p", { class: "fine" }, tr("Beta prototype · scores saved on this device only. An optional nickname can appear on today's leaderboard. "), h("a", { href: "credits.html" }, tr("Credits & licenses"))));
   // A finished day whose end step was never answered (tab closed on it) asks again here, so the score is not left unposted.
-  if (done && window.DailyBoard) { try { const fin = newSession(false); if (fin && !fin.practice) { session = fin; if (!gateEnd(home)) { fieldCatchUp(); DailyBoard.retryFinish(fin); } } } catch (e) {} }
-  if (!done && window.DailyBoard) window.DailyBoard.decorate($(".cta"), { started: !!(s && s.scores.length), refresh: home });
+  // Change name / Join the leaderboard stay available after a finish, not only before the first play.
+  let boardSession = null;
+  if (window.DailyBoard) {
+    try {
+      if (done) {
+        const fin = newSession(false);
+        if (fin && !fin.practice) {
+          boardSession = fin;
+          session = fin;
+          if (!gateEnd(home)) { fieldCatchUp(); DailyBoard.retryFinish(fin); }
+        }
+      }
+    } catch (e) {}
+    window.DailyBoard.decorate($(".cta"), { started: !!(s && s.scores.length), refresh: home, session: boardSession });
+  }
   const cd = () => {
     const el = $("#countdown"); if (!el) return;
     if (dayIndex() !== day) return reloadIfNewDayIdle();
@@ -4593,6 +4606,7 @@ function results() {
       h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
       canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
     h("pre", { class: "share" }, share.full),
+    (!session.practice && window.DailyBoard && DailyBoard.nameBar) ? DailyBoard.nameBar({ placement: "results", refresh: results, session: session }) : null,
     bcGraphs(),
     h("div", { class: "row center" },
       h("button", { class: "btn", onclick: home }, tr("Home"))));
