@@ -885,8 +885,8 @@ function introText(id) {
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
       ? tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
-        tr("Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
-        tr("Watch the cup with the ball."), tr("Tap it when the cups stop."),
+        tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
+        tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[0]), tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[1]),
         tr("Track the Dot"), EagleEye.roundPoints(session.key)[3] + EagleEye.roundPoints(session.key)[4],
         tr("Follow the orange dots."), tr("Tap them when they stop."))
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
@@ -2823,7 +2823,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=s5f2a",
-  EagleEye: "eagle-eye.js?v=s5f1a",
+  EagleEye: "eagle-eye.js?v=d6pr6",
   CityStreet: "city-street.js?v=s5f2a",
   ReactionTap: "reaction-tap.js?v=s5f1a"
 };
@@ -4523,6 +4523,9 @@ else if (FORMAT_PREVIEW) {
   document.title = "Type demo — Daily Dose"; runTypeDemo();
 } else if (PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))) {
   session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY);
+  // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
+  // Still a practice run; save() and the board never write. Inert without ?preview=YYYY-MM-DD.
+  if (/[?&]only=slot5\b/.test(location.search)) session.scores = [0, 0, 0, 0];
   document.title = "Preview " + PREVIEW_KEY + " — Daily Dose"; window.BCPreview = Object.freeze({ key: PREVIEW_KEY, cat: () => session.scores.length }); runNext();
 } else home();
 // Dev/test only (inert unless the URL has ?dgtest): jump straight to a category / word-game format for layout tests.
