@@ -55,17 +55,22 @@ function sandbox(opts) {
   t("fixed categories", ty(0) === "world" && ty(1) === "history" && ty(2) === "sports");
   t("each Word Nerd game is its own type", ["flip", "bridge", "conn", "odd", "anag"].every(id => ty(3, { wg: id }) === "word:" + id));
   t("each slot-5 game is its own type", ["memory", "city", "tap", "eagle"].every(k => ty(4, { slot5: k }) === "think:" + k) && ty(4, { slot5: null }) === "think:puzzles");
+  t("Path Recall days use think:path", ty(4, { slot5: "eagle", session: { key: "2026-12-06", day: 100 } }) === "think:path");
+  t("Cup Shuffle days stay think:eagle", ty(4, { slot5: "eagle", session: { key: "2026-12-02", day: 100 } }) === "think:eagle");
+  t("EagleEye.firstName wins over the date fallback", ty(4, { slot5: "eagle", session: { key: "2026-12-06", day: 100 }, win: { EagleEye: { firstName: () => "Cup Shuffle" } } }) === "think:eagle");
 }
 
 // Card copy: every type has a tag and a rule, and Spanish for every string.
 const cards = new Function(app.slice(end, app.indexOf("\n};", end) + 3).replace("const INTRO_CARDS = ", "return "))();
-const types = ["world", "history", "sports", "word:flip", "word:bridge", "word:conn", "word:odd", "word:anag", "think:memory", "think:city", "think:tap", "think:eagle", "think:puzzles"];
-t("13 game types have a card", types.every(k => cards[k] && cards[k].tag && cards[k].rule && Array.isArray(cards[k].chips)) && Object.keys(cards).length === 13, Object.keys(cards).join());
+const types = ["world", "history", "sports", "word:flip", "word:bridge", "word:conn", "word:odd", "word:anag", "think:memory", "think:city", "think:tap", "think:eagle", "think:path", "think:puzzles"];
+t("14 game types have a card", types.every(k => cards[k] && cards[k].tag && cards[k].rule && Array.isArray(cards[k].chips)) && Object.keys(cards).length === 14, Object.keys(cards).join());
 const strings = [];
 types.forEach(k => { strings.push(cards[k].tag, cards[k].rule, ...cards[k].chips); });
 strings.push("Full rules", "Skip", "Up to {0} pts", "Up to 1,000 pts");
 const missing = strings.filter(s => !Object.prototype.hasOwnProperty.call(ES, s));
 t("every card string has a Spanish line", missing.length === 0, missing.join(" | "));
+t("Cup Shuffle copy stays on think:eagle", cards["think:eagle"].rule.indexOf("Cup Shuffle") >= 0 && cards["think:eagle"].rule.indexOf("Path Recall") < 0);
+t("Path Recall copy is on think:path", cards["think:path"].rule.indexOf("Path Recall") >= 0 && cards["think:path"].rule.indexOf("Track the Dot") >= 0 && cards["think:path"].rule.indexOf("Cup Shuffle") < 0);
 t("card hooks are one short line", types.every(k => cards[k].tag.length <= 40 && cards[k].rule.length <= 110), types.filter(k => cards[k].tag.length > 40 || cards[k].rule.length > 110).join());
 
 // Wiring.
@@ -79,6 +84,6 @@ t("memory-match has no second rules screen to skip", !/skipHowto/.test(read("mem
 t("Reduce Motion: opacity-only fade for the card", /@media \(prefers-reduced-motion:reduce\)\{\.intro1__ic,\.intro1__name,\.intro1__tag,\.intro1__rule,\.intro1__chips\{animation:intro1-fade \.25s ease-out both!important\}\}/.test(css));
 t("tap shield covers the screen and ignores touches", /\.tap-shield\{position:fixed;inset:0;z-index:5000/.test(css) && /function tapShield/.test(app));
 t("cache key is int3c on the page and the changed modules", ["app.js", "i18n.js"].every(f => index.includes(f + "?v=int3c") && admin.includes(f + "?v=int3c")) && index.includes("style.css?v=int3c") && ["eagle-eye.js", "reaction-tap.js", "city-street.js"].every(f => index.includes(f + "?v=int3c") && admin.includes(f + "?v=int3c")) && index.includes("memory-match.js?v=s5f2a") && index.includes("content.js?v=dec6b"));
-t("old keys are gone", !/v=int3a/.test(index) && !/v=int3a/.test(admin) && !/style\.css\?v=d6pr6/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=rm1a/.test(index));
+t("old keys are gone", !/v=int3a/.test(index) && !/v=int3a/.test(admin) && !/v=int3b/.test(index) && !/v=int3b/.test(admin) && !/style\.css\?v=d6cl1/.test(index) && !/app\.js\?v=d6cl1/.test(index) && !/i18n\.js\?v=d6cl1/.test(index) && !/eagle-eye\.js\?v=d6cl1/.test(index) && !/style\.css\?v=d6pr6/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=rm1a/.test(index));
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all passed");

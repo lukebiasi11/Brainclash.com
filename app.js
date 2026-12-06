@@ -852,12 +852,18 @@ function introMode() {
   try { tester = !!(window.DailyBoard && window.DailyBoard.isTester && window.DailyBoard.isTester({ practice: false, key: session && session.key })); } catch (e) {}
   return tester ? "legacy" : "once";
 }
+function pathRecallDay(key) {
+  if (key && window.EagleEye && typeof window.EagleEye.firstName === "function") return window.EagleEye.firstName(key) === "Path Recall";
+  return !!(key && String(key) >= "2026-12-06");
+}
 function introTypeFor(i) {
   if (i === 0) return "world";
   if (i === 1) return "history";
   if (i === 2) return "sports";
   if (i === 3) return "word:" + wordGameFor(session.day).id;
-  return "think:" + (slot5Wanted(session.key) || "puzzles");
+  const slot = slot5Wanted(session.key) || "puzzles";
+  if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
+  return "think:" + slot;
 }
 const INTRO_CARDS = {
   "world": { tag: "Drop pins. Closest wins.", rule: "Spin the globe, put the ✛ on your guess, then Lock in. 45 seconds a pin.", chips: ["⏱ 45 s per pin"] },
@@ -872,6 +878,7 @@ const INTRO_CARDS = {
   "think:city": { tag: "Spot the differences.", rule: "Double-tap a difference to mark it. Eight differences, 45 seconds.", chips: ["⏱ 45 s"] },
   "think:tap": { tag: "Tap before they vanish.", rule: "Tap the blue circles before they shrink away. Red ones are decoys.", chips: ["3 rounds"] },
   "think:eagle": { tag: "Watch closely.", rule: "Cup Shuffle: tap the cup with the ball. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
+  "think:path": { tag: "Watch, then retrace.", rule: "Path Recall: tap the squares in order. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
   "think:puzzles": { tag: "Two brain puzzles.", rule: "One submission each, worth 400 and 600 points.", chips: ["2 puzzles"] }
 };
 // Swallows stray taps for a moment so a double-tap on NEXT cannot hit the screen that replaces it.
