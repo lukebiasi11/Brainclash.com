@@ -3,7 +3,10 @@
    and headless/webdriver runs are kept off the daily board and are not counted.
    The birth year is read once and discarded. Only yes/no is stored.
    Dec 4: neither the birth year nor the name is asked at Start. A new player plays straight through,
-   then one combined step (finishStep) asks both right before the results. */
+   then one combined step (finishStep) asks both right before the results.
+   Dec 6: that step is only for a player's first finished game on this device. The name they
+   used (typed, or an automatic name if they left it blank) and the 13+ pass flag are saved.
+   Skip (stay off the leaderboard) is remembered too, with a Join the leaderboard link. */
 (function (root, factory) {
   const api = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -15,6 +18,7 @@
   const TESTER_FLAG = "bc-board-tester";
   const NAME = "bc-board-name";
   const SKIP = "bc-board-name-skip";
+  const OFF = "bc-board-stay-off";
   const ENTRY = "bc-board-entry";
   // One ask per device from this New York day on, including players who already saved a name.
   const ASKED = "bc_name_reconfirm_v2";
@@ -223,6 +227,33 @@
       else store.removeItem(SKIP);
     } catch (e) {}
   }
+  function readStayOff() {
+    try { return !!(storage() && storage().getItem(OFF) === "1"); } catch (e) { return false; }
+  }
+  function writeStayOff(on) {
+    try {
+      const store = storage();
+      if (!store) return;
+      if (on) { store.setItem(OFF, "1"); store.removeItem(NAME); store.removeItem(SKIP); }
+      else store.removeItem(OFF);
+    } catch (e) {}
+  }
+  // Pick a filter-safe automatic name and save it, so later games reuse the same username.
+  function assignAutoName() {
+    const existing = readName();
+    if (existing) return existing;
+    const check = filter() && filter().checkName;
+    for (let i = 0; i < 80; i++) {
+      const candidate = autoNameFromSeed("pick:" + i + ":" + Date.now() + ":" + Math.random(), "en");
+      if (!check) {
+        if (candidate && candidate.length >= 3 && candidate.length <= 20) { writeName(candidate); return candidate; }
+        continue;
+      }
+      const got = check(candidate);
+      if (got && got.ok && !got.skip && got.name) { writeName(got.name); return got.name; }
+    }
+    return "";
+  }
   const AUTO_ADJ = [
     "Agile","Amber","Arctic","Artful","Azure","Beaming","Blazing","Bold","Brave","Breezy",
     "Bright","Brisk","Calm","Candid","Charming","Cheerful","Clever","Coastal","Cozy","Crisp",
@@ -331,7 +362,7 @@
     try {
       const store = storage();
       if (!store) return;
-      if (name) { store.setItem(NAME, name); store.removeItem(SKIP); }
+      if (name) { store.setItem(NAME, name); store.removeItem(SKIP); store.removeItem(OFF); }
       else store.removeItem(NAME);
       store.removeItem("bc-board-nick");
       store.removeItem("bc-board-pending");
@@ -548,22 +579,23 @@
   // A new player is asked the birth year (13+ check) and the name together. Returning players with
   // both answers never see it. Skip, close and Escape always let the results open.
   let endOpen = null;
-  function openEnd(need, note) {
+  function openEnd(need, note, purpose) {
     if (endOpen) return endOpen;
     let resolveEnd;
     const pending = new Promise(resolve => { resolveEnd = resolve; });
     endOpen = pending;
-    buildEnd(need, note, (outcome) => { if (endOpen === pending) endOpen = null; resolveEnd(outcome); });
+    buildEnd(need, note, (outcome) => { if (endOpen === pending) endOpen = null; resolveEnd(outcome); }, purpose);
     return pending;
   }
-  function buildEnd(need, note, resolve) {
+  function buildEnd(need, note, resolve, purpose) {
     const doc = root.document;
     let askAge = !!need.age;
     let settled = false;
     let busy = false;
     const host = el("div", { class: "board-modal", "data-board-modal": "1", "data-board-end": "1" });
     const dialog = el("div", { class: "board-modal__card", role: "dialog", "aria-modal": "true", "aria-labelledby": "board-modal-title" });
-    const title = el("h2", { id: "board-modal-title", class: "board-label", text: tr("Before your results") });
+    const joining = purpose === "join";
+    const title = el("h2", { id: "board-modal-title", class: "board-label", text: joining ? tr("Join the leaderboard") : tr("Before your results") });
     const body = el("div", { "data-board-modal-body": "1" });
     const closeBtn = el("button", { type: "button", class: "board-modal__close", "data-board-close": "1", "aria-label": tr("Close") }, "×");
     dialog.append(closeBtn, title, body);
@@ -578,8 +610,15 @@
     }
     function dismiss() {
       if (busy) return;
-      // Closing is a skip. A saved age answer stays. A name-only close keeps today's behaviour: no name, automatic alias.
-      if (readFlag() === "yes") { if (!readName()) writeSkip(true); done("answered"); return; }
+      // Closing is a skip. A saved age answer stays; a name-only close keeps an automatic name.
+      // A new player who closes without the 13+ check stays off the board, and is not asked again.
+      if (readFlag() === "yes") {
+        if (!readName()) { if (!assignAutoName()) writeSkip(true); }
+        writeStayOff(false);
+        done("answered");
+        return;
+      }
+      writeStayOff(true);
       done("skipped");
     }
     function focusables() {
@@ -625,9 +664,10 @@
         askAge ? el("label", { class: "board-label", text: tr("Name for the leaderboard") }) : null,
         fields.input, fields.err, fields.help,
         el("p", { class: "board-help", text: tr("Leave it blank for an automatic name.") })));
-      const go = el("button", { type: "button", class: "btn board-year-go", "data-board-save": "1" }, tr("See my results"));
+      const goLabel = joining ? tr("Save name") : tr("See my results");
+      const go = el("button", { type: "button", class: "btn board-year-go", "data-board-save": "1" }, goLabel);
       const skip = el("button", { type: "button", class: "board-skip", "data-board-skip": "1" }, askAge ? tr("Skip: stay off the leaderboard") : tr("Play without a name"));
-      const reset = () => { busy = false; go.disabled = false; go.textContent = tr("See my results"); };
+      const reset = () => { busy = false; go.disabled = false; go.textContent = goLabel; };
       const submit = async () => {
         if (busy || settled) return;
         busy = true; go.disabled = true; go.textContent = tr("Saving…");
@@ -651,7 +691,12 @@
           }
           const result = await acceptName(fields.input.value);
           if (settled) return;
-          if (result.skip) { writeName(""); writeSkip(true); done("answered"); return; }
+          if (result.skip) {
+            if (!assignAutoName()) { writeName(""); writeSkip(true); }
+            writeStayOff(false);
+            done("answered");
+            return;
+          }
           if (!result.ok) {
             takeNote();
             reset();
@@ -660,14 +705,17 @@
             return;
           }
           writeSkip(false);
+          writeStayOff(false);
           done("answered");
         } catch (e) { reset(); }
       };
       go.addEventListener("click", submit);
       skip.addEventListener("click", () => {
         if (busy) return;
-        if (askAge) { done("skipped"); return; }
-        writeName(""); writeSkip(true); done("answered");
+        if (askAge) { writeStayOff(true); done("skipped"); return; }
+        if (!assignAutoName()) { writeName(""); writeSkip(true); }
+        writeStayOff(false);
+        done("answered");
       });
       const enter = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
       fields.input.addEventListener("keydown", enter);
@@ -702,29 +750,84 @@
   function underLine() {
     return el("p", { class: "board-help", "data-board-under": "1", text: tr("Leaderboard names aren't available on this device. You can still play!") });
   }
-  function addLink(cta) {
+  function joinLink(opts) {
+    const link = el("button", { type: "button", class: "board-add", "data-board-join": "1" }, tr("Join the leaderboard"));
+    link.addEventListener("click", () => { openJoin(opts || {}); });
+    return link;
+  }
+  function addNameLink() {
     const link = el("button", { type: "button", class: "board-add", "data-board-add": "1" }, tr("Add a name"));
     link.addEventListener("click", () => { openAsk("add"); });
+    return link;
+  }
+  function addLink(cta) {
+    const link = addNameLink();
     const button = cta.querySelector(".btn.primary");
     if (button) button.insertAdjacentElement("afterend", link);
     else cta.append(link);
+  }
+  function openJoin(opts) {
+    opts = opts || {};
+    const need = { age: readFlag() !== "yes", name: true };
+    return openEnd(need, false, "join").then((outcome) => {
+      if (outcome === "answered") {
+        writeStayOff(false);
+        if (opts.session) {
+          return retryFinish(opts.session).then(() => {
+            if (typeof opts.refresh === "function") opts.refresh();
+            return outcome;
+          });
+        }
+      } else if (outcome === "skipped") {
+        writeStayOff(true);
+      }
+      if (typeof opts.refresh === "function") opts.refresh();
+      return outcome;
+    });
+  }
+  function nameBar(opts) {
+    opts = opts || {};
+    if (!root.document || !filter()) return null;
+    if (opts.practice === true || (opts.session && isTester(opts.session))) return null;
+    const flag = readFlag();
+    if (flag === "no") {
+      if (opts.placement === "results") return null;
+      forgetIds();
+      return underLine();
+    }
+    const results = opts.placement === "results";
+    const wrapClass = results ? "board-results-name" : "board-ask";
+    if (readName()) {
+      const card = savedCard(opts.refresh);
+      if (results) card.className = (card.className ? card.className + " " : "") + "board-results-name";
+      card.setAttribute("data-board-name-bar", results ? "results" : "home");
+      return card;
+    }
+    if (readStayOff()) {
+      return el("div", { class: wrapClass, "data-board-name-bar": results ? "results" : "home" }, joinLink(opts));
+    }
+    if (readSkip()) {
+      return el("div", { class: wrapClass, "data-board-name-bar": results ? "results" : "home" }, addNameLink());
+    }
+    return null;
   }
 
   function decorate(cta, opts) {
     if (!cta || !root.document || !filter()) return;
     opts = opts || {};
     homeRefresh = opts.refresh || homeRefresh;
-    const flag = readFlag();
-    if (flag === "no") {
-      forgetIds();
+    const bar = nameBar(Object.assign({}, opts, { placement: "home" }));
+    if (!bar) return;
+    if (bar.getAttribute("data-board-under") === "1") {
       const button = cta.querySelector(".btn.primary");
-      const note = underLine();
-      if (button) button.insertAdjacentElement("afterend", note);
-      else cta.append(note);
+      if (button) button.insertAdjacentElement("afterend", bar);
+      else cta.append(bar);
       return;
     }
-    if (readName()) { cta.insertBefore(savedCard(opts.refresh), cta.firstChild); return; }
-    if (readSkip()) addLink(cta);
+    if (readName()) { cta.insertBefore(bar, cta.firstChild); return; }
+    const button = cta.querySelector(".btn.primary");
+    if (button) button.insertAdjacentElement("afterend", bar);
+    else cta.append(bar);
   }
 
   function yearCard(refresh) {
@@ -1045,6 +1148,7 @@
   function endNeeds(session) {
     if (!session || session.practice === true || session.endDone === true) return null;
     if (isTester(session)) return null;
+    if (readStayOff()) return null;
     const flag = readFlag();
     if (flag === "no") return null;
     if (!wireScores(session.scores)) return null;
@@ -1266,6 +1370,7 @@
     lockYear: lockYear,
     beforeStart: beforeStart,
     decorate: decorate,
+    nameBar: nameBar,
     section: section,
     paint: paint,
     noteFinish: noteFinish,
@@ -1280,6 +1385,8 @@
     fifthName: fifthName,
     forgetIds: forgetIds,
     readSkip: readSkip,
+    readStayOff: readStayOff,
+    stayOffKey: OFF,
     isOwnRow: isOwnRow,
     publicName: publicName,
     autoNameFromSeed: autoNameFromSeed,

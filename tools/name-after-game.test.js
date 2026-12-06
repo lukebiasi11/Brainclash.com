@@ -175,7 +175,7 @@ const tick = () => new Promise(r => setTimeout(r, 5));
 (async () => {
   t("filter still rejects a blocked name", Filter.checkName("admin").ok === false && Filter.checkName("Daily Dose").ok === false && Filter.checkName("Luna").ok === true);
   const ES = i18n.ES;
-  t("spanish end step copy", ["Before your results", "Add a name to join today's leaderboard.", "Only used to check you're 13 or older. Your birth year isn't saved.", "Leave it blank for an automatic name.", "See my results", "Skip: stay off the leaderboard", "Saving…"].every(k => typeof ES[k] === "string" && ES[k].length > 0));
+  t("spanish end step copy", ["Before your results", "Add a name to join today's leaderboard.", "Only used to check you're 13 or older. Your birth year isn't saved.", "Leave it blank for an automatic name.", "See my results", "Skip: stay off the leaderboard", "Saving…", "Join the leaderboard", "Change name"].every(k => typeof ES[k] === "string" && ES[k].length > 0));
   t("the stale results footer string is gone", !Object.prototype.hasOwnProperty.call(ES, "Add a nickname to appear on today's leaderboard."));
 
   // Start never asks
@@ -219,7 +219,19 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   yearIn().value = "1985";
   await click("[data-board-save]");
   let res = await r; await res.post;
-  t("blank name keeps today's automatic alias", res.outcome === "answered" && bag["bc-board-name-skip"] === "1" && !bag["bc-board-name"] && posts().length === 1 && posts()[0].body.name === null);
+  const auto = bag["bc-board-name"];
+  t("blank name saves a filter-safe automatic name", res.outcome === "answered" && !bag["bc-board-name-skip"] && typeof auto === "string" && auto.length >= 3 && Filter.checkName(auto).ok === true && posts().length === 1 && posts()[0].body.name === auto);
+  t("blank name does not store the birth year", !Object.keys(bag).some(k => String(bag[k]).indexOf("1985") >= 0));
+  const firstAuto = auto;
+  const prevDay = day;
+  day = "2026-12-07";
+  delete bag["bc-board-entry"];
+  let later = mk();
+  t("a later game with the saved auto name does not ask", Board.needsEnd(later) === false);
+  await Board.noteFinish(later);
+  t("the later game posts the same saved auto name", posts().length === 2 && posts()[1].body.name === firstAuto && posts()[1].body.day === "2026-12-07");
+  day = prevDay;
+
 
   // Missing year: stays open, error, nothing posts
   reset(); s = mk();
@@ -265,21 +277,23 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   r = Board.finishStep(s, {}); await tick();
   await click("[data-board-skip]");
   res = await r; await res.post;
-  t("skip: results open, no flag, no post, no entry", res.outcome === "skipped" && !modal() && !bag["bc-board-eligible"] && calls.length === 0 && !bag["bc-board-entry"] && s.endDone === true);
+  t("skip: results open, no flag, no post, no entry", res.outcome === "skipped" && !modal() && !bag["bc-board-eligible"] && calls.length === 0 && !bag["bc-board-entry"] && s.endDone === true && bag["bc-board-stay-off"] === "1");
   t("skip: not asked again for that day and a retry still posts nothing", !Board.needsEnd(s) && (await Board.retryFinish(s)) === "skipped" && posts().length === 0);
+  t("skip is remembered on a later game, with no nag and no post", !Board.needsEnd(mk()) && (await Board.noteFinish(mk())) === "skipped" && posts().length === 0);
+
 
   // Escape / close on a new player = skip
   reset(); s = mk();
   r = Board.finishStep(s, {}); await tick();
   pressEscape();
   res = await r; await res.post;
-  t("escape on a new player is a skip", res.outcome === "skipped" && !modal() && !bag["bc-board-eligible"] && posts().length === 0);
+  t("escape on a new player is a skip", res.outcome === "skipped" && !modal() && !bag["bc-board-eligible"] && bag["bc-board-stay-off"] === "1" && posts().length === 0);
   reset(); s = mk();
   r = Board.finishStep(s, {}); await tick();
   yearIn().value = "1990"; nameIn().value = "Luna";
   await click("[data-board-close]");
   res = await r; await res.post;
-  t("close drops what was typed and never blocks the results", res.outcome === "skipped" && !modal() && !bag["bc-board-eligible"] && !bag["bc-board-name"] && posts().length === 0);
+  t("close drops what was typed and never blocks the results", res.outcome === "skipped" && !modal() && !bag["bc-board-eligible"] && !bag["bc-board-name"] && bag["bc-board-stay-off"] === "1" && posts().length === 0);
 
   // Closing the tab on the step: nothing marked, asked again next visit
   reset(); s = mk();
@@ -296,7 +310,7 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   yearIn().value = "1990";
   await click("[data-board-save]");
   res = await again; await res.post;
-  t("and then posts", posts().length === 1 && posts()[0].body.name === null);
+  t("and then posts under a saved automatic name", posts().length === 1 && typeof posts()[0].body.name === "string" && posts()[0].body.name.length >= 3 && bag["bc-board-name"] === posts()[0].body.name);
 
   // Name-only step: a signed-off player who never chose a name
   reset(); s = mk(); bag["bc-board-eligible"] = "yes";
@@ -304,7 +318,7 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   t("a signed-off player with no name sees the name only", !!modal() && !yearIn() && !!nameIn());
   pressEscape();
   res = await r; await res.post;
-  t("closing it keeps the automatic alias and posts", res.outcome === "answered" && bag["bc-board-name-skip"] === "1" && posts().length === 1 && posts()[0].body.name === null);
+  t("closing it keeps the automatic alias and posts", res.outcome === "answered" && typeof bag["bc-board-name"] === "string" && bag["bc-board-name"].length >= 3 && posts().length === 1 && posts()[0].body.name === bag["bc-board-name"]);
 
   // Returning players
   reset(); s = mk(); bag["bc-board-eligible"] = "yes"; bag["bc-board-name"] = "Luna";
@@ -362,6 +376,56 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   const a1 = Board.finishStep(s, {}); const a2 = Board.finishStep(s, {}); await tick();
   t("two calls open one dialog", body.querySelectorAll("[data-board-end]").length === 1);
   await click("[data-board-skip]"); await (await a1).post; await a2;
+
+  // Change name and Join the leaderboard (home + results)
+  function mountCta() {
+    const cta = global.document.createElement("div");
+    cta.className = "cta";
+    const primary = global.document.createElement("button");
+    primary.className = "btn primary";
+    cta.append(primary);
+    body.append(cta);
+    return cta;
+  }
+  reset();
+  bag["bc-board-eligible"] = "yes"; bag["bc-board-name"] = "Luna";
+  let cta = mountCta();
+  Board.decorate(cta, {});
+  t("home shows Change name for a saved name", !!cta.querySelector("[data-board-change]") && cta.querySelector("[data-board-current]").textContent === "Luna");
+  const resultsBar = Board.nameBar({ placement: "results", session: mk() });
+  t("results also shows Change name", !!(resultsBar && resultsBar.querySelector("[data-board-change]")) && resultsBar.getAttribute("data-board-name-bar") === "results");
+  body.append(resultsBar);
+  await click("[data-board-change]");
+  nameIn().value = "admin";
+  await click("[data-board-save]");
+  t("Change name rejects a blocked name and keeps the old one", bag["bc-board-name"] === "Luna" && posts().length === 0);
+  nameIn().value = "Mira";
+  await click("[data-board-save]");
+  t("Change name saves a clean name for future posts only", bag["bc-board-name"] === "Mira" && posts().length === 0);
+
+  reset(); s = mk();
+  r = Board.finishStep(s, {}); await tick();
+  await click("[data-board-skip]"); await (await r).post;
+  cta = mountCta();
+  Board.decorate(cta, { session: s });
+  t("home shows Join the leaderboard after a stay-off skip", !!cta.querySelector("[data-board-join]"));
+  const offBar = Board.nameBar({ placement: "results", session: s });
+  t("results also shows Join the leaderboard", !!(offBar && offBar.querySelector("[data-board-join]")));
+  await click("[data-board-join]");
+  await tick();
+  t("Join opens the birth year and name step", !!modal() && !!yearIn() && !!nameIn());
+  yearIn().value = "1991"; nameIn().value = "Theo";
+  await click("[data-board-save]");
+  await tick();
+  await tick();
+  t("Join saves the name, clears stay-off, and can post today's finish", bag["bc-board-name"] === "Theo" && bag["bc-board-eligible"] === "yes" && !bag["bc-board-stay-off"] && posts().some(c => c.body && c.body.name === "Theo"));
+  t("Join does not store the birth year", !Object.keys(bag).some(k => String(bag[k]).indexOf("1991") >= 0));
+
+  reset(); s = mk(); s.practice = true;
+  t("practice results hide the name bar", Board.nameBar({ placement: "results", practice: true, session: s }) == null);
+  reset(); s = mk(); global.location.search = "?preview=2026-12-06";
+  t("preview results hide the name bar", Board.nameBar({ placement: "results", session: s }) == null);
+  global.location.search = "";
 
   console.log(bad ? bad + " failures" : "name-after-game.test.js: all pass");
   process.exit(bad ? 1 : 0);
