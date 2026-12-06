@@ -72,7 +72,7 @@ async function evalJson(cdp, expression) { const r = await cdp.send("Runtime.eva
       else if (Date.now()-start>8000) resolve({ missing: true }); else setTimeout(tick, 40);
     }; tick(); })`);
     const namedFoot = await evalJson(named, `({ nick: !!document.querySelector('[data-results-nick]'), nulls: [...document.querySelectorAll('#app *')].filter(el => el.childNodes.length === 1 && el.childNodes[0].nodeType === 3 && el.textContent.trim() === 'null').map(el => el.className) })`);
-    if (!namedInfo.order || namedInfo.note.indexOf("Rankings are for fun") < 0 || !namedInfo.report || namedInfo.yous !== 1 || namedInfo.see || namedInfo.off || namedInfo.rank.indexOf("Rank #2 of 2 today") < 0 || namedFoot.nick || namedFoot.nulls.length) fail("results board with a name", { namedInfo, namedFoot }); else pass("results board highlights only the saved entry");
+    if (!namedInfo.order || namedInfo.note.indexOf("Rankings are for fun") < 0 || !namedInfo.report || namedInfo.yous !== 1 || namedInfo.see || namedInfo.off || namedInfo.rank.indexOf("Rank #1 of 2 today (tied)") < 0 || namedFoot.nick || namedFoot.nulls.length) fail("results board with a name", { namedInfo, namedFoot }); else pass("results board highlights only the saved entry");
     const shared = await evalJson(named, `(document.querySelector('pre.share') || {}).textContent || ''`);
     if (!/^Daily Dose/.test(shared) || shared.indexOf("Rank #") >= 0 || shared.indexOf("utm_source=share") < 0) fail("share text has no Rank #N of M and carries the utm link", shared); else pass("share text has no rank line and carries the utm link");
     const refreshed = await evalJson(named, `new Promise(resolve => {
@@ -94,7 +94,7 @@ async function evalJson(cdp, expression) { const r = await cdp.send("Runtime.eva
     const anon = await results("localStorage.setItem('bc-board-eligible','yes');");
     const anonInfo = await evalJson(anon, `new Promise(resolve => { const start = Date.now(); const tick = () => { const board = document.querySelector('#app [data-day-board]'); if (board && board.querySelectorAll('.board-row').length) resolve({ yous: board.querySelectorAll('.board-row.you').length, rankHidden: !document.querySelector('[data-board-rank]') || document.querySelector('[data-board-rank]').hidden, foot: !!document.querySelector('[data-results-nick]') }); else if (Date.now()-start>8000) resolve({ missing: true }); else setTimeout(tick, 40); }; tick(); })`);
     const anonText = await evalJson(anon, `(document.querySelector('[data-results-nick]') || {}).textContent || ''`);
-    if (anonInfo.yous !== 0 || !anonInfo.rankHidden || !anonInfo.foot || anonText !== "Add a nickname to appear on today's leaderboard." || anonText === "null") fail("results board with no name", { anonInfo, anonText }); else pass("no name shows the board without a highlight or rank");
+    if (anonInfo.yous !== 0 || !anonInfo.rankHidden || anonInfo.foot || anonText !== "") fail("results board with no name", { anonInfo, anonText }); else pass("no name shows the board without a highlight or rank, and no stale Add-a-nickname footer (the end step asks instead)");
     await fetch("http://127.0.0.1:" + port + "/json/close/" + anon.id).catch(() => {});
 
     const off = await open("/index.html", "localStorage.clear(); const orig = window.fetch; window.fetch = function(url, opts) { if (String(url).indexOf('/leaderboard/board') >= 0) return Promise.resolve({ ok: false, status: 503, async json() { return { ok: false, error: 'board_off' }; } }); return orig.apply(this, arguments); };");

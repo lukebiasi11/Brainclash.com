@@ -137,19 +137,75 @@ function msToReset() {
   let m = nextMidLocal - offAt(t); m = nextMidLocal - offAt(m);
   return Math.max(0, m - t);
 }
-// Trusted time: read the HTTP Date header of the site itself once. If the device
-// clock is >10 min ahead, use server time. Silently ignored offline / on file://.
-function syncClock() {
-  if (!/^https?:/.test(location.protocol)) return;
-  fetch(location.href, { method: "HEAD", cache: "no-store" }).then(r => {
-    const srv = Date.parse(r.headers.get("Date")); if (!srv) return;
-    const ahead = Date.now() - srv;
-    if (ahead > 10 * 60e3) {
-      clockSkew = -ahead;
-      const real = zoneDay(now()); if (store.get("dg-maxday", 0) > real) store.set("dg-maxday", real); // undo a day reached by a fast clock
-      if (!session) home();
+// ---- Same game for everyone: trusted time + fresh build (one request) ----
+// GET this page with no-store and a unique query, so no browser, in-app WebView or CDN copy can answer.
+// 1) The HTTP Date header fixes a device clock that is off by more than 10 min in EITHER direction
+//    (a slow clock used to get an older day's game; a day reached by a fast clock is undone).
+// 2) The script ?v= keys in that fresh HTML are compared with the ones this tab actually runs. If they
+//    differ, this tab is an old build (restored tab, cached in-app browser, stale HTML) whose content.js
+//    may not have today's DAY_OVERRIDES, which falls back to the old rotation. It reloads once onto the
+//    fresh build before a daily run starts (never mid-category). Silently ignored offline / on file://.
+const FRESH_PARAM = "_fresh";
+function buildKeys(html) {
+  const out = {};
+  String(html || "").replace(/<script\b[^>]*\bsrc=["']([^"'?#]+)\?v=([^"'&#]+)["']/gi, (m, f, v) => { out[f.replace(/^\.?\//, "")] = v; return m; });
+  return out;
+}
+function staleBuild(fresh, mine) {
+  const names = Object.keys(fresh || {});
+  if (!names.length || !mine || !Object.keys(mine).length) return false;
+  return names.some(n => mine[n] !== fresh[n]);
+}
+function keysSig(keys) {
+  let x = 2166136261; const str = Object.keys(keys).sort().map(k => k + "=" + keys[k]).join("&");
+  for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
+  return (x >>> 0).toString(36);
+}
+function myBuildKeys() { return buildKeys(Array.from(document.scripts || []).map(el => el.outerHTML).join("\n")); }
+// A fresh-build reload already tried in this tab (URL param, also kept in sessionStorage) is never repeated.
+const triedFresh = (() => {
+  let tried = null;
+  try {
+    const u = new URL(location.href); tried = u.searchParams.get(FRESH_PARAM);
+    if (tried) {
+      sessionStorage.setItem("dg-fresh-tried:" + tried, "1");
+      u.searchParams.delete(FRESH_PARAM); window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
     }
+  } catch (e) {}
+  return tried;
+})();
+let staleTarget = null, serverCheck = null, serverCheckAt = 0;
+function moveToFreshBuild() {
+  if (!staleTarget || window.BC_NO_BOOT || playingNow()) return false;
+  if (triedFresh === staleTarget) return false;
+  try { if (sessionStorage.getItem("dg-fresh-tried:" + staleTarget)) return false; } catch (e) {}
+  try { const u = new URL(location.href); u.searchParams.set(FRESH_PARAM, staleTarget); clearScreenTimers(); location.replace(u.toString()); return true; } catch (e) { return false; }
+}
+function syncClock() {
+  if (!/^https?:/.test(location.protocol)) return Promise.resolve();
+  if (serverCheck && Date.now() - serverCheckAt < 60e3) return serverCheck;
+  serverCheckAt = Date.now();
+  const u = new URL(location.href); u.search = "?_t=" + Date.now().toString(36); u.hash = "";
+  serverCheck = fetch(u.toString(), { cache: "no-store", credentials: "same-origin" }).then(r => {
+    const srv = Date.parse(r.headers.get("Date"));
+    if (srv) {
+      const before = dayIndex(), off = Date.now() - srv;
+      clockSkew = Math.abs(off) > 10 * 60e3 ? -off : 0;
+      const real = zoneDay(now()); if (store.get("dg-maxday", 0) > real) store.set("dg-maxday", real); // undo a day reached by a fast clock
+      if (dayIndex() !== before && !window.BC_NO_BOOT && (!session || (!session.practice && !session.scores.length && session.inProgress == null && !playingNow()))) { session = null; home(); }
+    }
+    return r.ok ? r.text() : "";
+  }).then(html => {
+    const fresh = buildKeys(html);
+    if (staleBuild(fresh, myBuildKeys())) { staleTarget = keysSig(fresh); if (!session || !playingNow()) moveToFreshBuild(); }
   }).catch(() => {});
+  return serverCheck;
+}
+// Start waits (at most 2.5 s) for that check, so a daily run never begins on the wrong day or an old build.
+function afterServerCheck(fn) {
+  const p = serverCheck || Promise.resolve();
+  let done = false; const once = () => { if (!done) { done = true; fn(); } };
+  p.then(once, once); setTimeout(once, 2500);
 }
 const gameNumber = day => day - dayOfKey(LAUNCH_DATE) + 1;
 const pick = (arr, i) => (Array.isArray(arr) && arr.length ? arr[((i % arr.length) + arr.length) % arr.length] : (console.error("Empty content list"), undefined));
@@ -160,7 +216,8 @@ const store = {
 let session = null;
 let onKey = null; // per-screen physical keyboard handler
 let timers = new Set(), cdInterval = null;
-function clearScreenTimers() { timers.forEach(t => t.stop()); timers.clear(); clearInterval(cdInterval); cdInterval = null; }
+var rvRelease = null; // MVP clue screen: undoes its visual-viewport pinning when any other screen replaces it
+function clearScreenTimers() { timers.forEach(t => t.stop()); timers.clear(); clearInterval(cdInterval); cdInterval = null; if (rvRelease) rvRelease(); }
 // New York day these scripts were loaded for. A tab left open past midnight still
 // has that day's content.js and eagle-eye.js in memory until location.reload().
 // Admin (BC_NO_BOOT) does not stamp a day or reload.
@@ -197,8 +254,8 @@ function reloadIfNewDayIdle() {
   if (!idleDayScreen()) return false;
   return claimDayReload();
 }
-window.addEventListener("pageshow", e => { if (e && e.persisted) reloadIfNewDayIdle(); });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reloadIfNewDayIdle(); });
+window.addEventListener("pageshow", e => { if (e && e.persisted) reloadIfNewDayIdle() || syncClock(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reloadIfNewDayIdle() || syncClock(); });
 window.addEventListener("beforeunload", e => { if (session && session.inProgress != null) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("keydown", e => {
   if (!onKey || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -243,6 +300,12 @@ function burst(x, y, n = 18) {
 // locked in at whatever was earned so far (no replays).
 function loadToday() {
   const s = store.get("dg-" + todayKey());
+  // An unfinished run started on different content for this day (old build / fallback) restarts on today's
+  // real game. Finished runs are never touched; runs saved before signatures existed resume as before.
+  if (s && s.sig && Array.isArray(s.scores) && s.scores.length < 5 && s.sig !== daySig(s.key)) {
+    try { localStorage.removeItem("dg-" + s.key); } catch (e) {}
+    return null;
+  }
   if (s && s.inProgress != null) {
     if (s.inProgress === s.scores.length && s.scores.length < 5) { s.scores.push(Math.round(Math.max(0, Math.min(1000, s.partialCat === s.inProgress ? s.partial || 0 : 0)))); s.details.push("left mid-category");
       const c = catsFor(s.key)[s.scores.length - 1]; toast(tr("{0} was locked in at {1} pts — you left mid-round, so it can't be replayed.", c ? c.name : tr("That category"), fmt(s.scores[s.scores.length - 1]))); }
@@ -336,7 +399,19 @@ function esLocalize(set) {
     if (i >= 0 && Array.isArray(E[name]) && E[name][i] != null) set[name] = esMerge(en, E[name][i]); }
   return set;
 }
-function getDailySet(dayKey) {
+function getDailySet(dayKey) { return esLocalize(baseDailySet(dayKey)); }
+// Identity of a day's game (list index per category, word format, slot 5). Language-independent, and an
+// in-place typo fix keeps it. A saved in-progress run whose identity differs was started on other content.
+function daySig(dayKey) {
+  const s = baseDailySet(dayKey), parts = [];
+  for (const k of ["worldRush", "history", "sports", "wordFlip", "wordBridge", "connections", "oddOneOut", "anagram", "thinkFast"]) {
+    const list = k === "anagram" ? window.ANAGRAM_SETS : C[k];
+    parts.push(k + ":" + (Array.isArray(list) ? list.indexOf(s[k]) : -1));
+  }
+  parts.push("wg:" + (s.wordGame && s.wordGame.id), "t5:" + thinkCatName(dayKey));
+  return keysSig({ s: parts.join("|") });
+}
+function baseDailySet(dayKey) {
   const d = dayOfKey(dayKey), w = Math.floor(d / WORD_GAMES.length);
   const set = { day: d, worldRush: sched("worldRush", C.worldRush, d), history: sched("history", C.history, d), sports: sched("sports", C.sports, d),
     // Word formats rotate daily (period 5); each format's list advances once per 5-day cycle: w = floor(day / 5).
@@ -353,7 +428,7 @@ function getDailySet(dayKey) {
       if (Array.isArray(list) && Number.isInteger(idx) && idx >= 0 && idx < list.length) set[key] = list[idx];
     }
   }
-  return esLocalize(set);
+  return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
 // or a future day. Before there are past days it falls back to a pre-launch day.
@@ -366,7 +441,7 @@ function newSession(practice) {
   let s;
   if (!practice) s = loadToday();
   if (s) s.practice = false;
-  else s = { key: practice ? practiceKey() : todayKey(), practice, scores: [], details: [] };
+  else { s = { key: practice ? practiceKey() : todayKey(), practice, scores: [], details: [] }; if (!practice) s.sig = daySig(s.key); }
   s.day = dayOfKey(s.key);
   Object.defineProperty(s, "set", { value: getDailySet(s.key), enumerable: false, writable: true }); // not saved
   return s;
@@ -557,6 +632,10 @@ function answerAmount(formatted, unit) {
 // column above the Next button (never fixed over the score or the action bar).
 // spec: { ok, answer, skipped, timedOut, reveal, extra, quiet, pts, clue }
 function answerBanner(parent, spec) {
+  // Dec 5: drop the keyboard as soon as the answer is in. Disabling a focused input does not fire blur, so iOS kept
+  // the keyboard up and the explanation, category score and Next sat under it (MVP Q3 at 375). The fit pass re-runs
+  // when the keyboard has gone.
+  dropKeyboard(parent);
   if (!parent) return null;
   spec = spec || {};
   parent.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove());
@@ -595,12 +674,18 @@ function afterBanner(parent, node) {
 // One-shot button: ignores double-clicks and key-repeat.
 // Once an answer is locked, the Next/Continue button appears: freeze every running timer on the
 // screen and remove Skip (applies to every mode, since they all advance through nextBtn/catDone).
+function dropKeyboard(scope) {
+  const ae = document.activeElement;
+  if (!ae || !/^(INPUT|TEXTAREA)$/.test(ae.tagName) || !(scope && scope.contains ? scope.contains(ae) : true)) return;
+  try { ae.blur(); } catch (e) {}
+  scheduleFit(); setTimeout(scheduleFit, 400); setTimeout(scheduleFit, 900);
+}
 function answerLocked() {
   timers.forEach(t => t.stop());
   document.querySelectorAll("#app .timer").forEach(t => t.classList.add("stopped"));
   document.querySelectorAll("#app .skip-btn").forEach(b => b.remove());
 }
-function nextBtn(parent, label, fn, armMs) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) answerLocked(); let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < (armMs || 300)) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
+function nextBtn(parent, label, fn, armMs) { if (document.body.classList.contains("in-game") && session && parent.closest && parent.closest(".game-body")) { answerLocked(); dropKeyboard(parent.closest(".game-body")); } let used = false; const born = performance.now(); const b = h("button", { class: "btn primary big", onclick: () => { if (used || performance.now() - born < (armMs || 300)) return; used = true; b.disabled = true; b.blur(); fn(); } }, label); parent.append(b); if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.focus({ preventScroll: true }); return b; }
 // Sticky bottom bar for the main action on game screens (always reachable on phones).
 const actionBar = body => { const bar = h("div", { class: "action-bar" }); body.append(bar); return bar; };
 // Visible Skip control for every play screen — lives in the action bar so it stays above the browser chrome.
@@ -654,6 +739,7 @@ function scoreGraph(scores, day) {
 function home() {
   // Opening home after midnight must not paint the new day with yesterday's scripts.
   if (claimDayReload()) return;
+  if (moveToFreshBuild()) return;
   document.body.classList.remove("in-game");
   $(".result-modal")?.remove();
   session = null; onKey = null; clearScreenTimers();
@@ -690,7 +776,11 @@ function home() {
           if (btn && btn.dataset.starting === "1") return;
           if (btn) btn.dataset.starting = "1";
           const release = () => { if (btn) delete btn.dataset.starting; };
-          const go = () => { session = newSession(false); runNext(); };
+          const go = () => afterServerCheck(() => {
+            if (moveToFreshBuild()) return;
+            if (document.querySelector(".cta .btn.primary") !== btn) return; // home was redrawn for the corrected day
+            session = newSession(false); runNext();
+          });
           if (!window.DailyBoard) return go();
           const gate = window.DailyBoard.beforeStart({ started: !!(s && s.scores.length) });
           if (gate && typeof gate.then === "function") { gate.then(ok => { if (ok !== false) go(); else release(); }); return; }
@@ -709,6 +799,8 @@ function home() {
     window.DailyBoard ? window.DailyBoard.section() : null,
     statBoxes(),
     h("p", { class: "fine" }, tr("Beta prototype · scores saved on this device only. An optional nickname can appear on today's leaderboard. "), h("a", { href: "credits.html" }, tr("Credits & licenses"))));
+  // A finished day whose end step was never answered (tab closed on it) asks again here, so the score is not left unposted.
+  if (done && window.DailyBoard) { try { const fin = newSession(false); if (fin && !fin.practice) { session = fin; if (!gateEnd(home)) { fieldCatchUp(); DailyBoard.retryFinish(fin); } } } catch (e) {} }
   if (!done && window.DailyBoard) window.DailyBoard.decorate($(".cta"), { started: !!(s && s.scores.length), refresh: home });
   const cd = () => {
     const el = $("#countdown"); if (!el) return;
@@ -719,6 +811,16 @@ function home() {
   cd(); cdInterval = setInterval(cd, 1000);
 }
 
+// The one end-of-game step (Dec 4): a new player's birth year and name are asked together, right before the
+// results. Returns true when it took over (the modal is up); next() runs once the player answers, skips or closes.
+function gateEnd(next) {
+  const board = window.DailyBoard;
+  if (!board || !session || session.practice || !board.needsEnd(session)) return false;
+  const mine = session;
+  const go = () => { if (session === mine) { fieldCatchUp(); next(); } };
+  board.finishStep(mine, { save: () => { if (session === mine) save(); } }).then(go, go);
+  return true;
+}
 // Saves a category score immediately (before the score screen is shown). One-shot per category.
 function commitCat(score, detail) {
   if (session.inProgress == null) return;
@@ -726,7 +828,7 @@ function commitCat(score, detail) {
   session.details.push(detail || "");
   delete session.inProgress; delete session.partial; delete session.partialCat;
   save(); session.lastCat = session.scores[session.scores.length - 1]; liveTotal(); session.lastCat = null;
-  if (session.scores.length >= 5) fieldNoteFinish();
+  if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
 const WG_SECS = { flip: 60, bridge: 60, conn: 90, odd: 60, anag: 60 };
@@ -867,8 +969,8 @@ function introText(id) {
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
       ? tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
-        tr("Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
-        tr("Watch the cup with the ball."), tr("Tap it when the cups stop."),
+        tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
+        tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[0]), tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[1]),
         tr("Track the Dot"), EagleEye.roundPoints(session.key)[3] + EagleEye.roundPoints(session.key)[4],
         tr("Follow the orange dots."), tr("Tap them when they stop."))
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
@@ -899,7 +1001,7 @@ function catDone(body, score, detail) {
   countUp(b, committed, 0, () => { quip.style.visibility = ""; quip.classList.add("quip-in"); });
   // The last category's own rain/confetti used to sit on the completion modal. The modal uses the day total.
   // Deflate stays on the score card. A transform on the whole game body would trap a fixed Next button.
-  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5) resultsPopup(); }, 500); }
+  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5 && !gateEnd(resultsPopup)) resultsPopup(); }, 500); }
   else categoryFx(committed, doneCap, card);
   nextBtn(body, session.scores.length >= 5 ? tr("See final results") : tr("Next: {0} →", catsFor(session.key)[session.scores.length].name), runNext);
   setTimeout(scheduleFit, 500);
@@ -974,8 +1076,11 @@ function globeMap(el, onPick) {
     // nov3e: 0.45°/px horiz, 0.3°/px vert on mouse; touch was a third of that, no inertia, and felt stiff.
     // nov29: modestly more rotation per pixel, plus a short coast after a flick. Touch is about half of
     // mouse (was a third). Latitude still clamped to ±70°. Coast is capped so a flick cannot flip a pole.
+    // dec5: mouse was 0.55°/px, about 3× a true "grab" on desktop, so a short drag overshot by countries.
+    // Mouse now never turns faster than the point under the cursor moves (57.3/base °/px). Touch unchanged.
     const touch = pointer === "touch" || pointer === "pen";
-    const hx = touch ? 0.24 : 0.55, hy = touch ? 0.16 : 0.36;
+    const gx = Math.min(0.55, 57.3 / Math.max(1, base));
+    const hx = touch ? 0.24 : gx, hy = touch ? 0.16 : gx * 0.65;
     const r = proj.rotate(), ddx = dx * hx / k, ddy = dy * hy / k;
     proj.rotate([r[0] + ddx, Math.max(-70, Math.min(70, r[1] - ddy)), 0]); req();
     return [ddx, -ddy]; // degrees actually applied (lat sign matches the tilt)
@@ -987,11 +1092,12 @@ function globeMap(el, onPick) {
       proj.rotate([r[0] + (((b[0] - a[0]) + 540) % 360 - 180), Math.max(-89, Math.min(89, r[1] + b[1] - a[1])), 0]); }
     if (gl) gl.zoom(k); req(); }
   // Pointer handling: one pointer spins (tap = drop pin), two pointers pinch.
-  const pts = new Map(); let start = null, last = null, pinch0 = 0, k0 = 1, moved = false, lastT = 0;
+  const pts = new Map(); let start = null, last = null, pinch0 = 0, k0 = 1, moved = false, lastT = 0, wasSpinning = false;
   const TAP_PX = 7;
   cv.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) wasSpinning = !!anim && !locked; // a tap on a still-coasting globe just stops it (no stray pin)
     stopAnim(); vel = [0, 0];
     if (pts.size === 1) { start = last = [e.clientX, e.clientY]; moved = false; lastT = performance.now(); }
     else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k; moved = true; }
@@ -1013,34 +1119,47 @@ function globeMap(el, onPick) {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
     if (pts.size === 1) { const p = [...pts.values()][0]; start = last = p; pinch0 = 0; moved = true; vel = [0, 0]; return; } // finishing a pinch never drops a pin
     if (pts.size) return;
-    if (e.type === "pointerup" && !moved && start) tapAt(e.clientX, e.clientY);
-    else if (e.type === "pointerup" && moved) coast(e.pointerType);
+    if (e.type === "pointerup" && !moved && start) { if (!wasSpinning) tapAt(e.clientX, e.clientY); }
+    else if (e.type === "pointerup" && moved) {
+      // dec5: the velocity is only "live" if the finger/mouse was still moving when it lifted. Dragging the
+      // place under the ✛, holding still, then letting go used to replay the old flick (up to ~19° on desktop).
+      if (performance.now() - lastT > 80) vel = [0, 0];
+      coast(e.pointerType);
+    }
+    wasSpinning = false;
     start = null;
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; }
+  function stopSpin() { if (!locked) stopAnim(); vel = [0, 0]; } // Lock in / pin: freeze exactly what the player sees
   // Light momentum after a drag. High friction, short glide, hard cap on residual degrees
   // so the globe is not floaty and cannot flip over a pole.
   function coast(pointer) {
     const speed = Math.hypot(vel[0], vel[1]);
-    if (speed < 0.04) { vel = [0, 0]; return; } // px/ms: a slow lift should just stop
-    const maxPx = 1.1; // cap a wild flick
+    // dec5: tamer glide (was 0.04 floor, 1.1 px/ms cap, 0.88 friction, 36° cap → flings of 2,000+ km).
+    if (speed < 0.15) { vel = [0, 0]; return; } // px/ms: a slow or careful lift should just stop
+    const maxPx = 0.6; // cap a wild flick
     if (speed > maxPx) { vel[0] *= maxPx / speed; vel[1] *= maxPx / speed; }
     stopAnim();
-    let leftover = 36; // max residual degrees
+    let leftover = 8 / k; // max residual degrees (less when zoomed in)
     let tPrev = performance.now();
     const step = now => {
       const dt = Math.min(32, Math.max(8, now - tPrev)); tPrev = now;
-      vel[0] *= Math.pow(0.88, dt / 16.67);
-      vel[1] *= Math.pow(0.88, dt / 16.67);
-      if (Math.hypot(vel[0], vel[1]) < 0.02 || leftover <= 0.4) { vel = [0, 0]; anim = null; return; }
+      vel[0] *= Math.pow(0.78, dt / 16.67);
+      vel[1] *= Math.pow(0.78, dt / 16.67);
+      if (locked || Math.hypot(vel[0], vel[1]) < 0.03 || leftover <= 0.1) { vel = [0, 0]; anim = null; return; }
       const applied = rotateBy(vel[0] * dt, vel[1] * dt, pointer) || [0, 0];
       leftover -= Math.hypot(applied[0], applied[1]);
       anim = requestAnimationFrame(step);
     };
     anim = requestAnimationFrame(step);
   }
-  cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect(); zoomBy(Math.exp(-e.deltaY * 0.0015), e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
+  // dec5: wheel deltas normalised (line/page modes, e.g. Firefox mice) and capped per event so one notch or a
+  // trackpad burst cannot jump the zoom; trackpad pinch (ctrlKey) gets its own gentler-per-pixel rate.
+  cv.addEventListener("wheel", e => { e.preventDefault(); const rc = cv.getBoundingClientRect();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? (H || 400) : 1);
+    const f = Math.max(0.8, Math.min(1.25, Math.exp(-dy * (e.ctrlKey ? 0.008 : 0.0015))));
+    zoomBy(f, e.clientX - rc.left, e.clientY - rc.top); }, { passive: false });
   function pickAt(x, y) { // canvas-local px → exact lat/lng; ignores clicks off the disc
     const [cx, cy] = proj.translate(); if (Math.hypot(x - cx, y - cy) > proj.scale()) return;
     const ll = proj.invert([x, y]); if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return;
@@ -1055,7 +1174,7 @@ function globeMap(el, onPick) {
     if (m) { e.preventDefault(); rotateBy(m[0] * proj.scale() / 90 * 0.25, m[1] * proj.scale() / 90 * 0.25); }
     else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.25); }
     else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(0.8); }
-    else if ((e.key === "Enter" || e.key === " ") && !locked) { e.preventDefault(); pickAt(W / 2, H / 2); }
+    else if ((e.key === "Enter" || e.key === " ") && !locked) { e.preventDefault(); stopSpin(); pickAt(W / 2, H / 2); }
   });
   cv.addEventListener("focus", () => { focusX = cv.matches(":focus-visible"); req(); });
   cv.addEventListener("blur", () => { focusX = false; req(); });
@@ -1077,7 +1196,7 @@ function globeMap(el, onPick) {
       kk = Math.max(K_MIN, Math.min(4, 0.7 / Math.max(Math.sin(Math.min(half, Math.PI / 2 - 0.05)), 0.12))); if (half > 1.2) kk = K_MIN; }
     flyTo([-c[0], -c[1]], kk);
   },
-    aim() { if (!locked && !guess) pickAt(W / 2, H / 2); return guess; }, touched: () => touched,
+    aim() { stopSpin(); if (!locked && !guess) pickAt(W / 2, H / 2); return guess; }, touched: () => touched, stop: stopSpin,
     // test hooks
     _proj: proj, _draw: draw, _gl: () => !!(gl && gl.ready), _state: () => ({ k, rotate: proj.rotate(), guess, target }) };
   el._globe = api;
@@ -1230,9 +1349,12 @@ function worldRush() {
     const onPick = p => { if (locked) return; guess = p; btn.disabled = false; hideHint(); };
     api = window.d3 && window.d3.geoOrthographic && window.topojson && window.WORLD_ATLAS_110M ? globeMap(mapEl, onPick) : svgMap(mapEl, onPick);
     if (api.aim) btn.disabled = false; // globe: Lock in with no pin drops it at the aim crosshair
+    // dec5: freeze any glide the moment Lock in is pressed, so the pin lands under the ✛ the player saw.
+    btn.addEventListener("pointerdown", () => { if (api.stop) api.stop(); });
     const timer = Timer(TBD.pin, () => submit(true), body.parentNode.querySelector(".game-head"));
     function submit(timedOut) {
       if (locked) return;
+      if (api.stop) api.stop();
       // Aim fallback: player spun the globe (or pressed Lock in) without tapping → pin at the crosshair.
       if (!guess && api.aim && (!timedOut || api.touched())) api.aim();
       locked = true; timer.stop(); btn.remove();
@@ -1938,20 +2060,22 @@ function revealAnswerOpts(q) {
 function revealQuestion(body, q, value, seconds, done) {
   const clues = Array.isArray(q.clues) ? q.clues.slice() : [];
   const opts = revealAnswerOpts(q);
-  let shown = 1, over = false;
+  let shown = 1, drawn = 0, over = false;
   const banked = bankedPartial();
   const revealDiff = typeDiff(q); if (revealDiff) body.append(revealDiff);
-  body.classList.add("reveal-play");
+  body.classList.add("reveal-play", "rv-live");
   const scroll = h("div", { class: "reveal-scroll" });
   scroll.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
   const list = h("div", { class: "reveal-clues" });
   scroll.append(list);
   body.append(scroll);
-  const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": tr("Type your answer") });
+  const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go", "aria-label": tr("Type your answer") });
   const form = h("form", { class: "answer", onsubmit: e => { e.preventDefault(); submit(); } }, input, h("button", { class: "btn primary", type: "submit" }, tr("Lock in")));
   body.append(form);
   const next = h("button", { type: "button", class: "btn clue-btn", "aria-label": tr("Next clue") }, tr("Next clue"));
   next.onclick = () => advance();
+  // Keep the input focused (and the keyboard up) while Next clue is tapped, so the screen does not jump.
+  next.addEventListener("mousedown", e => e.preventDefault());
   const head = typeHead(body);
   const timer = seconds ? Timer(seconds, () => end(0, true), head) : null;
   if (head) {
@@ -1964,28 +2088,73 @@ function revealQuestion(body, q, value, seconds, done) {
   } else {
     body.append(next);
   }
-  const liftForKeyboard = () => {
-    if (!body.isConnected) return;
-    const vv = window.visualViewport;
-    const kb = vv ? Math.max(0, Math.round(innerHeight - (vv.height + vv.offsetTop))) : 0;
-    body.style.paddingBottom = kb ? kb + "px" : "";
-  };
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", liftForKeyboard);
-    window.visualViewport.addEventListener("scroll", liftForKeyboard);
+  // Pin the page to the visible area. With the keyboard up (iOS and current Android Chrome shrink only the visual
+  // viewport) the page is fixed to that area, so the header, timer, clues, Next clue and Lock in always stay on screen,
+  // and short areas switch to compact chips and a one-row answer bar.
+  const root = document.documentElement;
+  const COMPACT_BELOW = 600;
+  const tiers = ["", "rv-t1", "rv-t2", "rv-t3", "rv-t4"];
+  function fitClues() {
+    if (over || !scroll.isConnected) return;
+    for (const t of tiers) {
+      scroll.className = "reveal-scroll" + (t ? " " + t : "");
+      if (scroll.scrollHeight <= scroll.clientHeight + 1) break;
+    }
   }
-  addEventListener("resize", liftForKeyboard);
-  function draw() {
-    list.replaceChildren();
-    clues.slice(0, shown).forEach((c, n) => list.append(h("p", { class: "reveal-clue" }, h("b", {}, tr("Clue {0} of {1}", n + 1, clues.length)), " ", showText(c))));
-    next.hidden = shown >= clues.length;
+  function syncView() {
+    if (over) return;
+    if (!body.isConnected) { release(); return; }
+    const v = window.visualViewport;
+    const vh = Math.round(v ? v.height : innerHeight), top = Math.round(v ? v.offsetTop : 0);
+    root.classList.add("rv-pin");
+    root.style.setProperty("--app-h", vh + "px");
+    root.style.setProperty("--rv-tf", top > 0 ? "translateY(" + top + "px)" : "none");
+    document.body.classList.toggle("rv-compact", vh < COMPACT_BELOW);
+    if (scrollX || scrollY) scrollTo(0, 0);
+    fitClues();
+  }
+  function release() {
+    if (rvRelease === release) rvRelease = null;
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", syncView);
+      window.visualViewport.removeEventListener("scroll", syncView);
+    }
+    removeEventListener("resize", syncView);
+    removeEventListener("orientationchange", syncView);
+    root.classList.remove("rv-pin");
+    root.style.removeProperty("--app-h");
+    root.style.removeProperty("--rv-tf");
+    document.body.classList.remove("rv-compact");
+  }
+  rvRelease = release;
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncView);
+    window.visualViewport.addEventListener("scroll", syncView);
+  }
+  addEventListener("resize", syncView);
+  addEventListener("orientationchange", syncView);
+  // Each new clue is appended (never rebuilt) and pops in (scale + fade, 200 ms; fade only under Reduce Motion).
+  // Everything else stays where it is: the answer bar is pinned to the bottom and Next clue keeps its space.
+  function draw(animate) {
+    while (drawn < shown) {
+      const n = drawn++;
+      const el = h("p", { class: "reveal-clue" + (animate !== false ? " rv-new" : "") }, h("b", {}, tr("Clue {0} of {1}", n + 1, clues.length)), " ", showText(clues[n]));
+      el.addEventListener("animationend", () => el.classList.remove("rv-new"), { once: true });
+      list.append(el);
+    }
+    const last = shown >= clues.length;
+    next.disabled = last;
+    next.classList.toggle("rv-off", last);
+    next.setAttribute("aria-hidden", last ? "true" : "false");
+    fitClues();
+    if (scroll.scrollHeight > scroll.clientHeight + 1) scroll.scrollTop = scroll.scrollHeight;
   }
   function advance() {
     if (over || shown >= clues.length) return;
     shown++;
     input.value = "";
     draw();
-    input.focus();
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
   }
   function submit() {
     if (over) return;
@@ -1999,12 +2168,13 @@ function revealQuestion(body, q, value, seconds, done) {
     if (over) return;
     over = true;
     timer && timer.stop();
-    if (window.visualViewport) {
-      window.visualViewport.removeEventListener("resize", liftForKeyboard);
-      window.visualViewport.removeEventListener("scroll", liftForKeyboard);
-    }
-    removeEventListener("resize", liftForKeyboard);
-    body.style.paddingBottom = "";
+    release();
+    body.classList.remove("rv-live");
+    // Dec 5: after the answer the clue area stops filling the screen (it shrinks and scrolls inside itself when
+    // space is short), so the banner, explanation, category score and Next always fit on screen at 360-430 wide.
+    body.classList.add("rv-over");
+    scroll.className = "reveal-scroll";
+    dropKeyboard(body); // before disabling: a disabled input never fires blur, so iOS kept the keyboard up
     input.disabled = true;
     form.querySelector("button")?.remove();
     next.remove();
@@ -2018,9 +2188,11 @@ function revealQuestion(body, q, value, seconds, done) {
     done(pts);
   }
   draw();
+  syncView();
   setTimeout(() => {
+    if (over) return;
     try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (err) {} }
-    liftForKeyboard();
+    syncView();
   }, 50);
 }
 window.BCReveal = Object.freeze({ opts: revealAnswerOpts });
@@ -2671,7 +2843,8 @@ function thinkFastPerception() {
   }
 }
 function thinkFastCityStreet() {
-  CityStreet.run({
+  try {
+  const run = CityStreet.run({
     seed: "citystreet|" + session.key,
     day: session.key,
     tr: tr,
@@ -2683,10 +2856,17 @@ function thinkFastCityStreet() {
     onRound: track,
     onDone: (total, detail, body) => catDone(body, total, detail)
   });
+  if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
+  } catch (e) {
+    showSlot5Fallback();
+  }
 }
 function thinkFastReaction() {
   const seed = "reaction|" + session.key;
-  ReactionTap.run({
+  let failed = false;
+  const fail = () => { if (failed) return; failed = true; showSlot5Fallback(); };
+  try {
+  const run = ReactionTap.run({
     seed: seed,
     day: session.key,
     tr: tr,
@@ -2696,8 +2876,13 @@ function thinkFastReaction() {
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
     onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail)
+    onDone: (total, detail, body) => catDone(body, total, detail),
+    onError: fail
   });
+  if (run && typeof run.then === "function") run.catch(fail);
+  } catch (e) {
+    fail();
+  }
 }
 function thinkFastMemory() {
   try {
@@ -2725,10 +2910,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=rm1a",
-  EagleEye: "eagle-eye.js?v=int3a",
-  CityStreet: "city-street.js?v=int3a",
-  ReactionTap: "reaction-tap.js?v=int3a"
+  MemoryMatch: "memory-match.js?v=s5f2a",
+  EagleEye: "eagle-eye.js?v=int3b",
+  CityStreet: "city-street.js?v=int3b",
+  ReactionTap: "reaction-tap.js?v=int3b"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -2819,7 +3004,11 @@ function thinkFastPuzzles() {
 // ---------- results graphs ----------
 // Graph 1 calls the field only when FIELD_COMPARE_ENABLED is true.
 function fieldOn() { try { return window.FIELD_COMPARE_ENABLED === true; } catch (e) { return false; } }
-function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onPlay(session); } catch (e) {} }
+// A new player's birth year is asked after the game (Dec 4), so the field start/finish wait for that answer.
+// Under 13 sends nothing, same as before. Skipping the year behaves as it did when the old Start prompt was closed.
+function agePending() { try { return !!(window.DailyBoard && session && !session.practice && !session.endDone && DailyBoard.readFlag() === ""); } catch (e) { return false; } }
+function fieldNotePlay() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) window.FieldCompare.onPlay(session); } catch (e) {} }
+function fieldCatchUp() { try { if (fieldOn() && window.FieldCompare && session && !agePending()) { window.FieldCompare.onPlay(Object.assign({}, session, { scores: [] })); if (session.scores.length >= 5) { window.FieldCompare.onFinish(session); if (window.FieldCompare.warm) window.FieldCompare.warm(session, session.key); } } } catch (e) {} }
 function fieldNoteFinish() { try { if (fieldOn() && window.FieldCompare && session) window.FieldCompare.onFinish(session); } catch (e) {} }
 function clockDayKey() { return keyOf(zoneDay(now())); }
 function fmtDayKey(key, style) {
@@ -2951,6 +3140,17 @@ function g1Percent(above, others) {
   if (above == null || !Number.isFinite(Number(above)) || !Number.isFinite(Number(others)) || Number(others) <= 0) return null;
   return Math.round(100 * Number(above) / Number(others));
 }
+// Dec 5: rank 1 showed "Top 0%" and last of 4 showed "Top 100%". The label now comes from FieldCompare.standing:
+// "#2 of 2" for small fields and last place, otherwise "Top X%" held to 1-99.
+function g1Standing(above, others, you, avg, maxScore) {
+  // One function (FieldCompare.standing + standingLabel) for Total Score and By Category, so a
+  // below-average category score cannot read "Top 82%" while Total Score says "Below average".
+  const s = window.FieldCompare && FieldCompare.standing ? FieldCompare.standing(above, others, you, avg, maxScore) : null;
+  const lab = s && window.FieldCompare.standingLabel ? FieldCompare.standingLabel(s) : null;
+  if (!lab) return { label: "—", pct: null };
+  if (lab.kind === "top") return { label: tr(lab.key, lab.pct), pct: lab.pct, rank: lab.rank, n: lab.n };
+  return { label: tr(lab.key), pct: null, rank: lab.rank, n: lab.n, kind: lab.kind || "vs" };
+}
 function g1OnSection() {
   const practice = !!(session && session.practice);
   const preview = /[?&]preview=\d{4}-\d{2}-\d{2}\b/.test(location.search);
@@ -2998,10 +3198,16 @@ function g1OnSection() {
     status.textContent = "";
     note.textContent = "";
     if (!ready) {
-      if (!skipped && saved) { status.textContent = tr("Saved"); retryBtn.hidden = false; }
-      else {
-        retryBtn.hidden = true;
-        if (!skipped) status.textContent = snap ? tr("No other results yet") : (window.FieldCompare && session ? tr("Loading…") : tr("No other results yet"));
+      retryBtn.hidden = true;
+      if (!skipped) {
+        const reason = snap && snap.reason;
+        const waiting = !snap || (view.retry && (retryTimer || retryN < 4));
+        // Dec 5: show Loading while automatic retries are still queued. "Saved" + Retry used to appear
+        // for ~25s even though a reread was already scheduled. Retry only after those retries are done.
+        if (waiting) status.textContent = window.FieldCompare && session ? tr("Loading…") : tr("No other results yet");
+        else if (reason === "below_threshold") status.textContent = snap.restFinishes > 0 ? tr("Not enough players yet today") : tr("No other results yet");
+        else if (view.retry) { status.textContent = saved ? tr("Saved") : tr("Comparison unavailable"); retryBtn.hidden = false; }
+        else status.textContent = tr("No other results yet");
       }
       return;
     }
@@ -3011,9 +3217,14 @@ function g1OnSection() {
     const avg = mode === "total" ? snap.restAverage : snap.restCategoryAverage[cat];
     // The server bins count other finished games only. Add this game to the
     // player's own bin so the orange bar has a height when nobody else is there.
-    let bins = (mode === "total" ? snap.scoreBins : snap.categoryBins[cat]).slice();
-    const above = mode === "total" ? snap.othersAtOrAbove : snap.categoryAtOrAbove[cat];
+    // Dec 5: when this player's finish has not landed, categoryAtOrAbove is null (ownMissing). Don't throw.
+    const rawBins = mode === "total" ? snap.scoreBins : (snap.categoryBins && snap.categoryBins[cat]);
+    let bins = Array.isArray(rawBins) ? rawBins.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const at = mode === "total" ? snap.othersAtOrAbove : (Array.isArray(snap.categoryAtOrAbove) ? snap.categoryAtOrAbove[cat] : null);
+    const givenStrict = mode === "total" ? snap.othersAbove : (Array.isArray(snap.categoryAbove) ? snap.categoryAbove[cat] : null);
     const catCap = mode === "category" ? catCapFor(session && session.key, cat) : 1000;
+    const maxScore = mode === "total" ? dayCap(session && session.key) : catCap;
+    const above = window.FieldCompare && FieldCompare.strictAbove ? FieldCompare.strictAbove(at, you, maxScore, givenStrict) : at;
     let ownBin = mode === "total" ? g1Bin(total, 500) : g1Bin(youScores[cat], 100);
     if (mode === "category" && catCap !== 1000) {
       const n = Math.max(1, Math.round(catCap / 100));
@@ -3023,17 +3234,19 @@ function g1OnSection() {
       else if (ownBin >= 0) folded[ownBin] += 1;
       bins = folded;
     } else if (ownBin >= 0 && ownBin < bins.length) bins[ownBin] += 1;
-    const pct = g1Percent(above, snap.restFinishes);
+    const stand = g1Standing(above, snap.restFinishes, you, avg, maxScore);
+    const pct = stand.pct;
     const delta = Math.round(you - avg);
     section.setAttribute("data-you", String(Math.round(you)));
     section.setAttribute("data-rest", String(Math.round(avg)));
     section.setAttribute("data-percentile", pct == null ? "" : String(pct));
+    section.setAttribute("data-standing", stand.label);
     section.setAttribute("data-delta", String(delta));
     section.setAttribute("data-bin", String(ownBin));
     strip.append(
       h("div", {}, h("span", {}, tr("Your score")), h("b", {}, fmt(you))),
       h("div", {}, h("span", {}, tr("Player average")), h("b", {}, fmt(avg))),
-      h("div", {}, h("span", {}, tr("Percentile")), h("b", {}, pct == null ? "—" : tr("Top {0}%", pct)))
+      h("div", {}, h("span", {}, tr("Percentile")), h("b", {}, stand.label))
     );
     const xTicks = mode === "total" ? [0, 1000, 2000, 3000, 4000, 5000] : (catCap === 1000 ? [0, 200, 400, 600, 800, 1000] : [0, 100, 200, 300, 400]);
     const xMax = mode === "total" ? 5000 : catCap;
@@ -3064,33 +3277,40 @@ function g1OnSection() {
     let stop = null;
     const scheduleQuietRetry = () => {
       if (retryTimer || retryN >= 4 || !section.isConnected) return;
-      const wait = [1500, 4000, 9000, 15000][retryN] || 15000;
+      const wait = [400, 1200, 3000, 6000][retryN] || 6000;
       retryN += 1;
-      retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) readDay(); }, wait);
+      retryTimer = setTimeout(() => { retryTimer = null; if (section.isConnected) load(false); }, wait);
     };
     const apply = result => {
       if (!section.isConnected) { if (stop) stop(); if (retryTimer) clearTimeout(retryTimer); return; }
-      snap = result && result.state === "ready" ? result : { state: "quiet", reason: (result && result.reason) || "network" };
+      snap = result && (result.state === "ready" || result.state === "quiet") ? result : { state: "quiet", reason: (result && result.reason) || "network" };
       paint();
       const view = FieldCompare.saveView ? FieldCompare.saveView(lastSave, snap) : { saved: false, retry: false };
-      if (view.saved && view.retry) scheduleQuietRetry();
+      // Dec 5: any retryable answer re-runs the whole load (post the finish if it has not landed, then read),
+      // not just the read, and not only after a successful save.
+      if (view.retry) scheduleQuietRetry();
       else if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      paint();
     };
     const readDay = () => window.FieldCompare.dayFor(session).then(result => apply(result)).catch(() => apply(null));
     const load = fromWatch => {
       if (fromWatch && !section.isConnected) { if (stop) stop(); return; }
+      // Start the finish post and the day read together (and reuse any in-flight work from warm()
+      // on the completion overlay) so the card can fill without waiting for one then the other.
       const job = window.FieldCompare.backfillToday ? window.FieldCompare.backfillToday(session, clock) : Promise.resolve(null);
       Promise.resolve(job).then(saved => {
         if (!section.isConnected) { if (stop) stop(); return null; }
-        if (saved && saved.ok) { lastSave = saved; retryN = 0; paint(); }
+        if (saved && saved.ok) { if (!saved.skipped && !(lastSave && lastSave.ok)) retryN = 0; lastSave = saved; paint(); }
         else if (!lastSave) lastSave = saved;
-        return readDay();
+        if (saved && saved.ok && snap && (snap.ownMissing || snap.state !== "ready")) return readDay();
       }).catch(() => apply(null));
+      readDay();
     };
     retryBtn.addEventListener("click", () => {
       retryN = 0;
       if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
-      readDay();
+      status.textContent = tr("Loading…"); retryBtn.hidden = true;
+      load(false);
     });
     if (window.FieldCompare.watch) stop = window.FieldCompare.watch(() => load(true));
     load(false);
@@ -3254,11 +3474,6 @@ function myStats(nodes) {
   });
   return details;
 }
-function resultsNickFoot() {
-  const board = window.DailyBoard;
-  if (!board || board.readFlag() !== "yes" || board.readName()) return null;
-  return h("p", { class: "fine", "data-results-nick": "1" }, tr("Add a nickname to appear on today's leaderboard."));
-}
 function bcGraphs() {
   try {
     const wrap = h("div", { class: "bc-graphs" });
@@ -3301,8 +3516,8 @@ let topPctNow = null, topPctKey = null; // "Top X% today" for the share text; se
 function topPercentOf(got) {
   if (!got || got.realRank == null || got.realTotal == null) return null;
   const rank = Number(got.realRank), total = Number(got.realTotal);
-  if (!(total >= 10) || !(rank >= 1) || rank > total) return null;
-  return Math.max(1, Math.min(100, Math.ceil(rank / total * 100)));
+  if (!(total >= 10) || !(rank >= 1) || rank >= total) return null; // Dec 5: last place never brags "Top 100%"
+  return Math.max(1, Math.min(99, Math.ceil(rank / total * 100)));
 }
 function loadTopPercent(done) {
   if (session && session.practice) return;
@@ -3377,6 +3592,7 @@ async function doShare(btn) {
 }
 // ---- results moment: count-up, roast, tiered FX (Batch 2) ----
 const COUNT_MS = 1200, BEAT_MS = 300, LINE_MS = 250;
+let dgFx = null;
 const FX_STORM_MAX = 1499, FX_RAIN_MAX = 2100, FX_BREEZE_MIN = 2101, FX_BREEZE_MAX = 3000;
 const FX_SPARKLE_MIN = 3001, FX_SPARKLE_MAX = 3950, FX_CONFETTI_MIN = 3951, FX_CONFETTI_MAX = 4499, FX_FINALE_MIN = 4500;
 // Rain/storm only at <= 2100, never with confetti. Storm (lightning) is 0-1499; steady rain 1500-2100.
@@ -3780,11 +3996,11 @@ function breezeFx(spec, host, card) {
   });
 }
 
-function startFx(kind, scaled, host, card) {
+function startFx(kind, scaled, host, card, specOverride) {
   const node = card || host;
   if (node && node.setAttribute) { node.setAttribute("data-fx", kind); node.setAttribute("data-fx-tier", scoreBandFromScaled(scaled)); }
   if (kind === "none") return;
-  const spec = fxSpecFromScaled(kind, scaled);
+  const spec = specOverride || fxSpecFromScaled(kind, scaled);
   if (kind === "rain") stormFx(spec, host, card);
   else if (kind === "breeze") breezeFx(spec, host, card);
   else confettiFx(kind, spec, host, card);
@@ -3796,12 +4012,30 @@ function endFx(tot, host, card) {
   const s = scaledDayScore(tot);
   startFx(fxKindFromScaled(s), s, host, card);
 }
+// Per-section feedback (after categories 1-4; the 5th hands off to the final results moment).
+// Only the two ends of the range get an effect: a terrible section gets a light rain, a good one
+// gets small gold sparkles, and anything in between gets nothing. Tumbleweeds, storm, confetti and
+// the finale belong to the final results screen only. Both thresholds are fractions of the
+// section's own max points, so they scale with the 250/375/1,000-style slot caps.
+const SECTION_FX_RAIN_BELOW = 0.30;   // score < 30% of the section max -> light rain
+const SECTION_FX_SPARKLE_AT = 0.80;   // score >= 80% of the section max -> small gold sparkles
 function categoryFxKind(score, cap) {
-  return fxKindFromScaled(scaledThousand(score, cap) / 1000 * 5000);
+  const frac = scaledThousand(score, cap) / 1000;
+  if (frac < SECTION_FX_RAIN_BELOW) return "rain";
+  if (frac >= SECTION_FX_SPARKLE_AT) return "sparkle";
+  return "none";
+}
+function categoryFxSpec(kind) {
+  const mobile = (typeof innerWidth === "number" ? innerWidth : 390) < 900;
+  // Light rain: no lightning, no card deflate, soft tint. Sparkle: one small gold pop.
+  if (kind === "rain") return { drops: mobile ? 55 : 90, len: [20, 38], w: [1.6, 2.2], fall: [1000, 1700], ms: 3200, cloud: true, tint: 0.10, lightning: 0, deflate: false };
+  if (kind === "sparkle") return { pieces: mobile ? 36 : 54, ms: 1400, bursts: 1, palette: "gold" };
+  return null;
 }
 function categoryFx(score, cap, card) {
+  const kind = categoryFxKind(score, cap);
   const s = scaledThousand(score, cap) / 1000 * 5000;
-  startFx(categoryFxKind(score, cap), s, card || document.body, card);
+  startFx(kind, s, card || document.body, card, categoryFxSpec(kind));
 }
 
 // Top 5 finishes: days the player placed 1–5 on the overall daily leaderboard.
@@ -4159,8 +4393,10 @@ function weatherWord(kind) {
   return null;
 }
 function playResultsMoment(scoreEl, quipEl, tot, host, card) {
-  const kind = runFxKind(tot);
+  const kind = (dgFx && dgFx.kind) || runFxKind(tot);
   const band = scoreBand(tot);
+  const instantFx = !!(dgFx && dgFx.immediate);
+  dgFx = null;
   if (card && card.setAttribute) { card.setAttribute("data-fx", kind); card.setAttribute("data-fx-tier", band); }
   if (host && host !== card && host.setAttribute) host.setAttribute("data-fx", kind);
   if (kind === "finale" && scoreEl && scoreEl.classList) scoreEl.classList.add("fx-gold-score");
@@ -4184,7 +4420,7 @@ function playResultsMoment(scoreEl, quipEl, tot, host, card) {
     }
   };
   const goFx = () => endFx(tot, host, card);
-  if (window.BC_NO_BOOT) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
+  if (instantFx || window.BC_NO_BOOT) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
   if (prefersReduce()) { if (scoreEl) countUp(scoreEl, tot, 0); reveal(); goFx(); return; }
   if (quipEl) { quipEl.style.opacity = "0"; if (quipEl.setAttribute) quipEl.setAttribute("aria-hidden", "true"); }
   countUp(scoreEl, tot, COUNT_MS, () => { fxTimeout(reveal, BEAT_MS); fxTimeout(goFx, BEAT_MS + LINE_MS); });
@@ -4227,6 +4463,8 @@ function resultsPopup() {
   playResultsMoment(num, m.querySelector(".result-modal__quip"), tot, m, m.querySelector(".result-modal__card"));
 }
 function results() {
+  if (gateEnd(results)) return;
+  try { if (window.DailyBoard && !session.practice) { fieldCatchUp(); DailyBoard.retryFinish(session); } } catch (e) {}
   const tot = session.scores.reduce((a, b) => a + b, 0);
   clearScreenTimers(); onKey = null;
   $(".result-modal")?.remove();
@@ -4236,7 +4474,6 @@ function results() {
   app.innerHTML = ""; window.scrollTo(0, 0);
   loadTopPercent(refreshShareUi);
   const share = shareParts();
-  const foot = resultsNickFoot();
   const canShareSheet = typeof navigator.share === "function";
   app.append(
     h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice ? tr("Practice run complete") : tr("Today's Clash complete"))),
@@ -4251,7 +4488,6 @@ function results() {
     h("div", { class: "row center" },
       h("button", { class: "btn", onclick: home }, tr("Home"))));
   app.append(statBoxes());
-  if (foot) app.append(foot);
   watchTop5();
   syncTop5();
   clearRunFx();
@@ -4275,6 +4511,9 @@ function scheduleFit() { if (!fitQueued) { fitQueued = true; requestAnimationFra
 function fitScreen() {
   const body = $(".game-body");
   if (!body || !document.body.classList.contains("in-game") || document.body.classList.contains("is-dragging")) return;
+  // MVP clue screen manages its own layout (compact clue chips + visual viewport). The generic zoom / scrollIntoView pass
+  // is what zoomed the clues and scrolled the header and timer away when the keyboard opened or a clue was added.
+  if (body.classList.contains("rv-live")) { body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; }); return; }
   // 375x667 order results only. Time Warp ordering keeps the fit pass, same as main, so all five cards stay tappable.
   if (innerWidth === 375 && innerHeight === 667 && body.querySelector(":scope > .order-reveal")) {
     body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });
@@ -4372,6 +4611,9 @@ else if (FORMAT_PREVIEW) {
   document.title = "Type demo — Daily Dose"; runTypeDemo();
 } else if (PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))) {
   session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY);
+  // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
+  // Still a practice run; save() and the board never write. Inert without ?preview=YYYY-MM-DD.
+  if (/[?&]only=slot5\b/.test(location.search)) session.scores = [0, 0, 0, 0];
   document.title = "Preview " + PREVIEW_KEY + " — Daily Dose"; window.BCPreview = Object.freeze({ key: PREVIEW_KEY, cat: () => session.scores.length }); runNext();
 } else home();
 // Dev/test only (inert unless the URL has ?dgtest): jump straight to a category / word-game format for layout tests.
@@ -4393,6 +4635,8 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   scoreBand(total, key) { return scoreBand(total, key); },
   roastLine(total) { return snarkLine(total); },
   roastBank: ROAST_BANK,
+  sectionFx(score, cap) { return categoryFxKind(score, cap); },
+  sectionFxThresholds: { rainBelow: SECTION_FX_RAIN_BELOW, sparkleAt: SECTION_FX_SPARKLE_AT },
 
   categoryCard(score, detail) {
     session = { key: "2026-11-26", practice: true, counted: true, scores: [700, 1000], details: ["304/396", "1000"], day: dayOfKey("2026-11-26") };
@@ -4411,7 +4655,7 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
       cap: cap,
       quip: s >= 900 ? "top" : s >= 650 ? "good" : s >= 350 ? "mid" : s > 0 ? "low" : "zero",
       block: s >= 900 ? "🟩" : s >= 600 ? "🟨" : s >= 300 ? "🟧" : "🟥",
-      fx: fxKindFromScaled(day)
+      fx: categoryFxKind(score, cap)
     };
   },
   sports(i) { session = newSession(true); session.set = { ...session.set, sports: C.sports[i] }; session.scores = [0, 0]; runNext(); },
@@ -4422,9 +4666,12 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
   _view(key, scores, opts) {
     opts = opts || {};
     const k = typeof key === "string" ? key : DGTest._key(key);
-    session = { key: k, practice: opts.practice === true, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
+    // Preview and explicit practice never post. counted is set first so countStats does not write.
+    const practice = opts.practice === true || (opts.practice !== false && !!PREVIEW_KEY);
+    session = { key: k, practice: practice, counted: true, scores: Array.isArray(scores) ? scores.slice() : [], details: Array.isArray(opts.details) ? opts.details.slice() : [] };
     topPctNow = opts.topPct == null ? null : opts.topPct; topPctKey = k;
     session.day = dayOfKey(k); session.set = getDailySet(k);
+    dgFx = opts.fx ? { kind: String(opts.fx), immediate: opts.immediate !== false } : null;
   },
   openResults(key, scores, opts) { DGTest._view(key, scores, opts); results(); },
   completionPopup(key, scores, opts) { DGTest._view(key, scores, opts); resultsPopup(); },

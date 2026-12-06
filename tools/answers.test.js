@@ -106,6 +106,54 @@ function tysonOpts(q) { return { aliases: q.aliases, wrong: q.wrong, q: q.q }; }
   ["mike", "Muhammad Ali", "ali", "Tyson Gay", "neil tyson"].forEach(s => t("dec4 tyson " + lang + " rejects " + s, A.checkAnswer(s, q.answers, tysonOpts(q)), false));
 });
 
+
+// 2026-12-05 Eminem + Robin Williams
+const eminemQ = loadContent("content.js", "CONTENT").sports[70][1];
+const robinQ = loadContent("content.js", "CONTENT").sports[70][2];
+const robinES = loadContent("content.es.js", "CONTENT_ES").sports[70][2];
+function personOpts(q) {
+  const acc = A.splitAccept ? A.splitAccept(q.accept || q.aliases || []) : { aliases: q.aliases || q.accept || [], given: [] };
+  return { aliases: (q.aliases || acc.aliases || []).concat(acc.aliases || []), wrong: q.wrong, exactOnly: q.exactOnly, given: acc.given || q.given, q: q.q || q.prompt };
+}
+const eOpts = { aliases: eminemQ.aliases, wrong: eminemQ.wrong, exactOnly: eminemQ.exactOnly, q: eminemQ.q };
+t("dec5 eminem", A.checkAnswer("Eminem", eminemQ.answers, eOpts), true);
+t("dec5 marshall mathers", A.checkAnswer("Marshall Mathers", eminemQ.answers, eOpts), true);
+t("dec5 slim shady", A.checkAnswer("Slim Shady", eminemQ.answers, eOpts), true);
+const rParts = A.splitAccept(robinQ.accept);
+const rOpts = { aliases: rParts.aliases, given: rParts.given, wrong: robinQ.wrong, q: robinQ.prompt };
+const rPartsES = A.splitAccept(robinES.accept);
+const rOptsES = { aliases: rPartsES.aliases, given: rPartsES.given, wrong: robinES.wrong, q: robinES.prompt };
+[["en", rOpts], ["es", rOptsES]].forEach(([lang, opts]) => {
+  t("dec5 " + lang + " robin williams", A.checkAnswer("Robin Williams", ["Robin Williams"], opts), true);
+  t("dec5 " + lang + " williams", A.checkAnswer("Williams", ["Robin Williams"], opts), true);
+  t("dec5 " + lang + " rejects bare robin", A.checkAnswer("robin", ["Robin Williams"], opts), false);
+});
+
+// 2026-12-06 Reynolds / Ortiz / Stevie Wonder
+const dec6en = loadContent("content.js", "CONTENT").sports[71];
+const dec6es = loadContent("content.es.js", "CONTENT_ES").sports[71];
+t("dec6 reynolds en is MC option 0", dec6en[0].type === "mc" && dec6en[0].a === 0 && dec6en[0].options[0] === "Ryan Reynolds", true);
+t("dec6 reynolds es is MC option 0", dec6es[0].type === "mc" && dec6es[0].a === 0 && dec6es[0].options[0] === "Ryan Reynolds", true);
+const ortizEN = dec6en[1], ortizES = dec6es[1];
+function ortizOpts(q) { return { aliases: q.aliases, wrong: q.wrong, q: q.q }; }
+[["en", ortizEN], ["es", ortizES]].forEach(([lang, q]) => {
+  ["David Ortiz", "Ortiz", "Big Papi"].forEach(s => t("dec6 " + lang + " accepts " + s, A.checkAnswer(s, q.answers, ortizOpts(q)), true));
+  ["david", "papi", "Manny Ramirez", "jeter"].forEach(s => t("dec6 " + lang + " rejects " + s, A.checkAnswer(s, q.answers, ortizOpts(q)), false));
+});
+const wonderEN = dec6en[2], wonderES = dec6es[2];
+function wonderOpts(q) {
+  const acc = A.splitAccept ? A.splitAccept(q.accept || []) : { aliases: q.accept || [], given: [] };
+  return { aliases: acc.aliases || q.accept || [], given: acc.given || [], wrong: q.wrong, q: q.prompt };
+}
+[["en", wonderEN], ["es", wonderES]].forEach(([lang, q]) => {
+  const opts = wonderOpts(q);
+  t("dec6 " + lang + " stevie wonder", A.checkAnswer("Stevie Wonder", [q.answer], opts), true);
+  t("dec6 " + lang + " stevland morris", A.checkAnswer("Stevland Morris", [q.answer], opts), true);
+  t("dec6 " + lang + " rejects bare wonder", A.checkAnswer("wonder", [q.answer], opts), false);
+  t("dec6 " + lang + " rejects bare stevie", A.checkAnswer("stevie", [q.answer], opts), false);
+  t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
+});
+
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
 
 

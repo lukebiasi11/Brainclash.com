@@ -3,6 +3,10 @@
    2026-11-27: Cup Shuffle tier 2 with 3 cups (16 moves, 260 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 240 px/s, then 2 dots at 230 px/s.
    2026-11-28: Cup Shuffle tier 2 with 3 cups (18 moves, 240 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 255 px/s for 5.5 s, then 2 dots at 245 px/s for 6.0 s.
    2026-12-02: Cup Shuffle tier 2 with 3 cups (20 moves, 220 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 270 px/s for 5.5 s, then 2 dots at 260 px/s for 6.0 s.
+   2026-12-06 on: Path Recall replaces Cup Shuffle (Luke, Dec 5). A path lights up on a 4x4 grid one
+   square at a time; the player retraces it. Rounds of 8 then 10 steps (Luke, Dec 5: shorter rounds were too easy), 150 + 225 pts, per correct step in
+   order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
+   2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -17,6 +21,11 @@
   const CUPS_HOW_ES = ["Mira el vaso con la pelota.", "Tócalo cuando los vasos se detengan."];
   const DOT_HOW = ["Follow the orange dots.", "Tap them when they stop."];
   const DOT_HOW_ES = ["Sigue los puntos naranjas.", "Tócalos cuando se detengan."];
+  const PATH_HOW = ["Watch the path light up one square at a time.", "Then tap the squares in the same order."];
+  const PATH_HOW_ES = ["Mira cómo se ilumina el camino, una casilla a la vez.", "Luego toca las casillas en el mismo orden."];
+  // First day Cup Shuffle is retired. From this ET day key on, puzzle 1 is always Path Recall.
+  const PATH_FROM = "2026-12-06";
+  const PATH_DEFAULT = { grid: 4, steps: [8, 10], pts: [150, 225] };
   const TIERS = {
     1: { n: 3, moves: 10, ms: 450, gap: 60, rot: 0, far: 0, feints: 0, pts: POINTS[0] },
     2: { n: 4, moves: 14, ms: 330, gap: 40, rot: 0.2, far: 0.14, feints: 0, pts: POINTS[1] },
@@ -60,16 +69,44 @@
         { dots: 7, targets: 1, speed: 270, secs: 5.5 },
         { dots: 8, targets: 2, speed: 260, secs: 6.0 }
       ]
+    },
+    // 12/06: Path Recall (375 = 150 for 8 steps + 225 for 10 steps) replaces Cup Shuffle.
+    // Luke (Dec 5): the early short rounds were too easy, so Path Recall is 8 then 10. Track the
+    // Dot was still too easy after a first harden, so both rounds are much harder from 12/06 only.
+    // 12/02 was: r1 7 dots / 1 target / 270 px/s / 5.5 s; r2 8 / 2 / 260 / 6.0.
+    // Mid difficulty, then slowed a hair more (Luke, Dec 5: "slow down track the dot a hair more and lock it in").
+    // Now: r1 11 dots / 2 targets / 340 px/s / 6.0 s, turns every 1.4 s;
+    //      r2 13 dots / 2 targets / 370 px/s / 6.5 s, turns every 1.1 s (about half as often as the hard pass).
+    // Scoring stays all-or-nothing (every orange dot, or 0). Dot and tap sizes are unchanged (340x300, r=15).
+    "2026-12-06": {
+      first: "path", path: 375, track: [250, 375], scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { grid: 4, steps: [8, 10], pts: [150, 225] },
+      trackPlay: [
+        { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
+        { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
+      ]
     }
   };
+  // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
+  function firstKind(key, spec) {
+    if (String(key) >= PATH_FROM) return "path";
+    return spec && spec.first === "path" ? "path" : "cups";
+  }
   function dayPlan(key) {
     const spec = DAY_SCORE[key];
     if (!spec) return null;
     const scale = spec.scale == null ? 1 : spec.scale;
-    const cups = Math.round(spec.cups * scale);
+    const first = firstKind(key, spec);
+    const firstRaw = first === "path" ? (spec.path != null ? spec.path : spec.cups) : spec.cups;
+    const firstPts = Math.round(firstRaw * scale);
+    const cups = first === "cups" ? firstPts : 0;
+    const pathPts = first === "path" ? firstPts : 0;
     const track = spec.track.map(n => Math.round(n * scale));
+    const pp = spec.pathPlay || PATH_DEFAULT;
     return {
-      cups: cups, track: track, cap: cups + track.reduce((a, b) => a + b, 0), scale: scale,
+      first: first, firstPts: firstPts, path: pathPts,
+      pathPlay: first === "path" ? { grid: pp.grid || PATH_DEFAULT.grid, steps: (pp.steps || PATH_DEFAULT.steps).slice(), pts: (pp.pts || PATH_DEFAULT.pts).slice() } : null,
+      cups: cups, track: track, cap: firstPts + track.reduce((a, b) => a + b, 0), scale: scale,
       dayTotal: spec.dayTotal || null, tier: spec.tier == null ? 2 : spec.tier,
       n: spec.n == null ? null : spec.n,
       moves: spec.moves == null ? null : spec.moves, ms: spec.ms == null ? null : spec.ms,
@@ -97,10 +134,31 @@
         targets: over.targets != null ? over.targets : b.targets,
         speed: over.speed != null ? over.speed : b.speed,
         secs: over.secs != null ? over.secs : b.secs,
+        turnSecs: over.turnSecs != null ? over.turnSecs : (b.turnSecs || 0),
+        weave: over.weave != null ? over.weave : !!b.weave,
         pts: plan.track[i]
       };
     });
-    return { key: key, tier: tier, cups: cups, track: track, cap: plan.cap, dayTotal: plan.dayTotal };
+    const path = plan.first === "path" ? pathSpec(plan.pathPlay, plan.path) : null;
+    return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal };
+  }
+  // Path Recall points. Round caps are explicit (150 for 8 steps, 225 for 10) and must add up to
+  // the Path Recall total (375). Step values are whole numbers that add up exactly: the first
+  // remainder steps get one extra point (8 steps: 6 x 19 + 2 x 18; 10 steps: 5 x 23 + 5 x 22).
+  function pathSpec(pp, total) {
+    const steps = pp.steps.slice();
+    const pts = (pp.pts || []).slice();
+    if (pts.length !== steps.length || pts.reduce((a, b) => a + b, 0) !== total) {
+      throw new Error("Path Recall round points must add up to " + total);
+    }
+    const vals = steps.map((k, i) => {
+      const base = Math.floor(pts[i] / k);
+      const rem = pts[i] - base * k;
+      const v = [];
+      for (let j = 0; j < k; j++) v.push(j < rem ? base + 1 : base);
+      return v;
+    });
+    return { grid: pp.grid, steps: steps, pts: pts, vals: vals, total: total };
   }
   const played = dayPlan(DAY);
   TIERS[2].pts = played.cups;
@@ -132,7 +190,7 @@
     const pts = POINTS.slice();
     const plan = dayPlan(key || DAY);
     if (!plan) return pts;
-    pts[0] = plan.cups;
+    pts[0] = plan.firstPts;
     pts[3] = plan.track[0];
     pts[4] = plan.track[1];
     return pts;
@@ -147,6 +205,64 @@
     return base + "|" + key;
   }
   function activePlay(env) { return playFor(env && env.day) || playFor(DAY); }
+  function firstName(key) { const p = dayPlan(key); return p && p.first === "path" ? "Path Recall" : "Cup Shuffle"; }
+  function firstHow(key, es) {
+    const p = dayPlan(key);
+    if (p && p.first === "path") return es ? PATH_HOW_ES : PATH_HOW;
+    return es ? CUPS_HOW_ES : CUPS_HOW;
+  }
+
+  // ---------- Path Recall ----------
+  // A self-avoiding walk on the grid through side-by-side squares (no diagonals, no square twice).
+  // Each round draws from its own named stream, so the same day always gives the same three paths.
+  function neighbors(cell, g) {
+    const r = Math.floor(cell / g), c = cell % g, out = [];
+    if (r > 0) out.push(cell - g);
+    if (r < g - 1) out.push(cell + g);
+    if (c > 0) out.push(cell - 1);
+    if (c < g - 1) out.push(cell + 1);
+    return out;
+  }
+  function walk(r, g, len, avoidStart) {
+    const starts = shuffle(r, Array.from({ length: g * g }, (_, i) => i)).filter(i => i !== avoidStart);
+    for (const start of starts) {
+      const path = [start];
+      const grow = () => {
+        if (path.length >= len) return true;
+        const opts = shuffle(r, neighbors(path[path.length - 1], g).filter(n => path.indexOf(n) < 0));
+        for (const n of opts) {
+          path.push(n);
+          if (grow()) return true;
+          path.pop();
+        }
+        return false;
+      };
+      if (grow()) return path;
+    }
+    return null;
+  }
+  function planPath(seed, grid, steps) {
+    const g = grid || PATH_DEFAULT.grid;
+    const out = [];
+    (steps || PATH_DEFAULT.steps).forEach((len, i) => {
+      const r = rngFor(seed, "path-r" + i);
+      // A new round never starts on the square the last round started on.
+      const prev = out[i - 1];
+      out.push(walk(r, g, len, prev ? prev[0] : -1));
+    });
+    return out;
+  }
+  // Partial credit: each square tapped in the right order scores; the first wrong tap ends the round.
+  // vals is the per-step value list for the round (a plain number means every step is worth that).
+  function scorePath(path, taps, vals) {
+    let ok = 0, pts = 0;
+    for (let i = 0; i < path.length && i < taps.length; i++) {
+      if (taps[i] !== path[i]) break;
+      ok++;
+      pts += Array.isArray(vals) ? vals[i] : vals;
+    }
+    return { correct: ok, pts: pts, perfect: ok === path.length };
+  }
 
   function applyMove(ball, m) {
     if (m.t === "swap") { if (ball === m.a) return m.b; if (ball === m.b) return m.a; return ball; }
@@ -221,8 +337,10 @@
     }
     return at.indexOf(ballCup);
   }
-  function scoreTrack(hits, round) {
-    const R = TRACK[round];
+  // Track the Dot is all-or-nothing on every day, including 12/06's 2-target and 3-target rounds:
+  // every orange dot, or 0. `play` is optional; tests and older days use the default TRACK table.
+  function scoreTrack(hits, round, play) {
+    const R = (play && play.track && play.track[round]) || TRACK[round];
     return hits === R.targets ? R.pts : 0;
   }
   // A second tap inside this window on the same spot is the rest of a double tap, not a new dot.
@@ -275,7 +393,49 @@
 </svg>`;
   }
 
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Play clock: performance.now() that stands still while the page is hidden (app switch, lock
+  // screen, another tab) and skips any long freeze where the browser suspended the page without
+  // an event. Cups and dots never move, and the "remember" highlight never runs out, while the
+  // player cannot see them.
+  const FREEZE_MS = 1000;
+  function rawNow() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+  function pageHidden() { return typeof document !== "undefined" && document.visibilityState === "hidden"; }
+  function makeClock() {
+    let off = 0, hidAt = null, last = rawNow();
+    if (pageHidden()) hidAt = last;
+    function sync() {
+      const t = rawNow();
+      if (pageHidden()) { if (hidAt == null) hidAt = t; }
+      else if (hidAt != null) { off += t - hidAt; hidAt = null; }
+      last = t;
+    }
+    if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", sync);
+    return {
+      now() {
+        const t = rawNow();
+        if (hidAt != null) { if (pageHidden()) return hidAt - off; sync(); return t - off; }
+        if (pageHidden()) { sync(); return t - off; }
+        if (t - last > FREEZE_MS) off += t - last - 50;
+        last = t;
+        return t - off;
+      },
+      paused() { return hidAt != null || pageHidden(); },
+      stop() { if (typeof document !== "undefined" && document.removeEventListener) document.removeEventListener("visibilitychange", sync); }
+    };
+  }
+  let clock = makeClock();
+  // A wait that only counts time the page is visible.
+  const sleep = ms => {
+    const end = clock.now() + ms;
+    return new Promise(res => {
+      const check = () => {
+        const left = end - clock.now();
+        if (left <= 0) { res(); return; }
+        setTimeout(check, Math.min(100, Math.max(16, left)));
+      };
+      setTimeout(check, Math.min(100, Math.max(16, ms)));
+    });
+  };
   const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
   // If requestAnimationFrame never fires (backgrounded WebViews, some in-app browsers),
@@ -290,21 +450,28 @@
       } catch (e) { clearTimeout(t); finish(); }
     });
   }
+  // Progress follows the play clock, so a swap that was mid-way when the player switched apps
+  // carries on from the same spot instead of snapping to the end. Frames draw it; a 100 ms timer
+  // keeps it going if the browser stops delivering frames, so a tween can never hang.
   function tween(ms, fn) {
     return new Promise(res => {
-      const t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
-      let done = false;
-      const finish = () => { if (done) return; done = true; res(); };
-      function f(now) {
-        let t = Math.min(1, (now - t0) / ms);
+      const t0 = clock.now();
+      let done = false, raf = 0, timer = 0;
+      function f() {
+        if (done) return;
+        clearTimeout(timer);
+        try { cancelAnimationFrame(raf); } catch (e) {}
+        if (clock.paused()) { schedule(); return; }
+        const t = ms > 0 ? Math.min(1, (clock.now() - t0) / ms) : 1;
         fn(t);
-        if (t < 1) {
-          try { requestAnimationFrame(f); } catch (e) { setTimeout(() => f((typeof performance !== "undefined" ? performance.now() : Date.now())), 16); }
-        } else finish();
+        if (t >= 1) { done = true; res(); return; }
+        schedule();
       }
-      const hang = setTimeout(() => { fn(1); finish(); }, Math.max(250, (ms || 0) + 1000));
-      const wrap = now => { if (done) return; clearTimeout(hang); f(now); };
-      try { requestAnimationFrame(wrap); } catch (e) { setTimeout(() => wrap(t0), 16); }
+      function schedule() {
+        timer = setTimeout(f, 100);
+        try { raf = requestAnimationFrame(f); } catch (e) {}
+      }
+      schedule();
     });
   }
   function setPhase(p) {
@@ -360,16 +527,22 @@
   }
   async function howto(env, kind) {
     if (env && env.skipHowto) return; // first-time intro card (or an already-seen one) covers the rules
-    setPhase(kind === "cups" ? "howto-cups" : "howto-dot");
-    const lines = kind === "cups" ? CUPS_HOW : DOT_HOW;
-    const slot = kind === "cups" ? 1 : 2;
-    const name = kind === "cups" ? "Cup Shuffle" : "Track the Dot";
+    setPhase(kind === "cups" ? "howto-cups" : kind === "path" ? "howto-path" : "howto-dot");
+    const lines = kind === "cups" ? CUPS_HOW : kind === "path" ? PATH_HOW : DOT_HOW;
+    const slot = kind === "dot" ? 2 : 1;
+    const name = kind === "cups" ? "Cup Shuffle" : kind === "path" ? "Path Recall" : "Track the Dot";
     const play = activePlay(env);
-    const max = kind === "cups" ? play.cups.pts : play.track[0].pts + play.track[1].pts;
+    const max = kind === "cups" ? play.cups.pts : kind === "path" ? play.path.total : play.track[0].pts + play.track[1].pts;
     const body = openScreen(env, slot, name, max);
     const p = node("p", "prompt");
     p.textContent = lines.map(line => env.tr(line)).join(" ");
     body.append(p);
+    if (kind === "path") {
+      const more = node("p", "ee-sub pr-howto");
+      more.textContent = env.tr("{0} rounds: {1} steps ({2} pts). Every square in the right order scores. A wrong tap ends the round.",
+        String(play.path.steps.length), play.path.steps.join(" / "), play.path.pts.join(" / "));
+      body.append(more);
+    }
     if (env.scheduleFit) env.scheduleFit();
     await waitBtn(env, body, env.tr("Start"));
   }
@@ -395,6 +568,7 @@
     await waitFrame(1000);
     await waitFrame(1000);
     const n = R.n;
+    let needLayout = false;
     let G = {};
     let animating = false;
     function geom() {
@@ -472,7 +646,9 @@
       mark.style.transform = "translate(" + (G.X[picked.slot] - d / 2) + "px," + (G.base - d * 0.15) + "px)";
     }
     function relayout() {
-      if (animating) return;
+      // A resize during a swap (rotating the phone) is applied as soon as the swap ends.
+      if (animating) { needLayout = true; return; }
+      needLayout = false;
       geom();
       cups.forEach(c => { c.x = G.X[c.slot]; });
       renderAll();
@@ -539,6 +715,7 @@
         reset([a, b]); a.x = xa; b.x = xb; a.lift = 0; b.lift = 0; render(a); render(b);
       }
       animating = false;
+      if (needLayout) relayout();
       if (gap) await sleep(gap);
     }
     dbg.domFinalSlot = ballCup.slot;
@@ -608,6 +785,142 @@
     return { pts: correct ? R.pts : 0, body: body };
   }
 
+  async function pathRound(env, idx) {
+    const play = activePlay(env);
+    const P = play.path;
+    if (!env._paths) env._paths = planPath(playSeed(env), P.grid, P.steps);
+    const path = env._paths[idx];
+    const g = P.grid, len = path.length, cap = P.pts[idx];
+    const dbg = { path: path.slice(), taps: [], correct: 0, pts: 0 };
+    root.PERC.debug.path.push(dbg);
+    setPhase("path-" + idx + "-show");
+    const body = openScreen(env, 1, "Path Recall", P.total);
+    const head = node("div", "ee-sub pr-round");
+    head.textContent = env.tr("Round {0} of {1}", String(idx + 1), String(P.steps.length)) + " · " + env.tr("{0} steps", String(len)) + " · " + env.tr("{0} pts", String(cap));
+    const grid = node("div", "pr-grid");
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", env.tr("Path grid"));
+    grid.style.gridTemplateColumns = "repeat(" + g + ", 1fr)";
+    const cells = [];
+    for (let i = 0; i < g * g; i++) {
+      const b = node("button", "pr-cell");
+      b.type = "button";
+      b.dataset.cell = String(i);
+      b.setAttribute("aria-label", env.tr("Row {0}, column {1}", String(Math.floor(i / g) + 1), String(i % g + 1)));
+      b.disabled = true;
+      cells.push(b);
+      grid.append(b);
+    }
+    const st = node("div", "ee-status");
+    st.setAttribute("aria-live", "polite");
+    st.textContent = env.tr("Watch the path…");
+    const sub = node("div", "ee-sub");
+    body.append(head, grid, st, sub);
+    if (env.scheduleFit) env.scheduleFit();
+    await sleep(700);
+    const ON = 400, GAP = 120;
+    for (let k = 0; k < len; k++) {
+      const c = cells[path[k]];
+      c.classList.add("lit");
+      await sleep(ON);
+      c.classList.remove("lit");
+      await sleep(GAP);
+    }
+    setPhase("path-" + idx + "-pick");
+    st.textContent = env.tr("Your turn: tap the path");
+    sub.textContent = env.tr("{0} more", String(len));
+    const taps = [];
+    await new Promise(res => {
+      let over = false;
+      const end = () => { if (over) return; over = true; cells.forEach(c => { c.disabled = true; }); res(); };
+      cells.forEach((c, i) => {
+        c.disabled = false;
+        c.addEventListener("click", () => {
+          if (over || c.classList.contains("ok")) return;
+          const want = path[taps.length];
+          taps.push(i);
+          if (i === want) {
+            c.classList.add("ok");
+            c.textContent = String(taps.length);
+            const left = len - taps.length;
+            if (left <= 0) end();
+            else sub.textContent = left === 1 ? env.tr("One more") : env.tr("{0} more", String(left));
+          } else {
+            c.classList.add("bad");
+            end();
+          }
+        });
+      });
+    });
+    const score = scorePath(path, taps, P.vals[idx]);
+    const pts = Math.min(cap, score.pts);
+    dbg.taps = taps.slice(); dbg.correct = score.correct; dbg.pts = pts;
+    // Reveal the whole path with step numbers; squares the player missed get an outline.
+    path.forEach((cell, k) => {
+      const c = cells[cell];
+      if (!c.classList.contains("ok")) { c.classList.add("miss"); c.textContent = String(k + 1); }
+    });
+    setPhase("path-" + idx + "-reveal");
+    const roundNo = String(idx + 1);
+    st.textContent = score.perfect
+      ? env.tr("Round {0} · Perfect path! +{1}", roundNo, String(pts))
+      : env.tr("Round {0} · {1} of {2} steps · +{3}", roundNo, String(score.correct), String(len), String(pts));
+    st.classList.toggle("ok", score.perfect);
+    st.classList.toggle("no", !score.perfect);
+    sub.textContent = env.tr("The numbers show the path.");
+    return { pts: pts, body: body };
+  }
+
+  // Start positions and headings for the dots. The draw order is the same as it always was, so
+  // earlier days' rounds are unchanged.
+  function placeDots(rng, count, AW, AH, RAD) {
+    const dots = [];
+    let guard = 0;
+    while (dots.length < count && guard++ < 5000) {
+      const x = RAD + 6 + rng() * (AW - 2 * RAD - 12), y = RAD + 6 + rng() * (AH - 2 * RAD - 12);
+      if (dots.every(d => Math.hypot(d.x - x, d.y - y) > RAD * 2 + 14)) { const a = rng() * Math.PI * 2; dots.push({ x: x, y: y, a: a }); }
+    }
+    return dots;
+  }
+
+  // Mid-run heading changes, only when a day sets turnSecs. A separate named stream keeps
+  // this off the placement RNG, so past days that do not opt in are bit-for-bit unchanged.
+  function planTrackSteer(seed, idx, nDots, targets, steps, DT, R) {
+    const plan = [];
+    const every = R && R.turnSecs > 0 ? Math.max(1, Math.round(R.turnSecs / DT)) : 0;
+    if (!every) return plan;
+    const r = rngFor(seed, "track-steer-" + idx);
+    for (let s = every; s < steps; s += every) {
+      const angles = [];
+      for (let i = 0; i < nDots; i++) angles.push((r() * 2 - 1) * Math.PI * 0.75);
+      const weaveTo = R.weave && targets.length ? targets[Math.floor(r() * targets.length)] : -1;
+      let weaver = -1;
+      if (R.weave) {
+        const decoys = [];
+        for (let i = 0; i < nDots; i++) if (targets.indexOf(i) < 0) decoys.push(i);
+        if (decoys.length) weaver = decoys[Math.floor(r() * decoys.length)];
+      }
+      plan[s] = { angles: angles, weaveTo: weaveTo, weaver: weaver };
+    }
+    return plan;
+  }
+  function applyTrackSteer(dots, targets, turn, speed) {
+    if (!turn) return;
+    dots.forEach((d, i) => {
+      const a = Math.atan2(d.vy, d.vx) + turn.angles[i];
+      d.vx = Math.cos(a) * speed;
+      d.vy = Math.sin(a) * speed;
+    });
+    if (turn.weaver >= 0 && turn.weaveTo >= 0) {
+      const d = dots[turn.weaver], t = dots[turn.weaveTo];
+      if (d && t) {
+        const a = Math.atan2(t.y - d.y, t.x - d.x);
+        d.vx = Math.cos(a) * speed;
+        d.vy = Math.sin(a) * speed;
+      }
+    }
+  }
+
   async function trackRound(env, idx) {
     const play = activePlay(env);
     const R = (play && play.track && play.track[idx]) || TRACK[idx];
@@ -615,12 +928,7 @@
     if (!env._trackRng) env._trackRng = rngFor(playSeed(env), "track");
     const rng = env._trackRng;
     const AW = 340, AH = 300, RAD = 15;
-    const dots = [];
-    let guard = 0;
-    while (dots.length < R.dots && guard++ < 5000) {
-      const x = RAD + 6 + rng() * (AW - 2 * RAD - 12), y = RAD + 6 + rng() * (AH - 2 * RAD - 12);
-      if (dots.every(d => Math.hypot(d.x - x, d.y - y) > RAD * 2 + 14)) { const a = rng() * Math.PI * 2; dots.push({ x: x, y: y, a: a }); }
-    }
+    const dots = placeDots(rng, R.dots, AW, AH, RAD);
     const targets = shuffle(rng, dots.map((_, i) => i)).slice(0, R.targets);
     const speed = R.speed;
     dots.forEach(d => { d.vx = Math.cos(d.a) * speed; d.vy = Math.sin(d.a) * speed; });
@@ -671,8 +979,10 @@
     setPhase("track-" + idx + "-move");
     st.textContent = trackCue(env, R.targets, "follow");
     const DT = 1 / 120, steps = Math.round(R.secs / DT);
+    const turnPlan = planTrackSteer(playSeed(env), idx, dots.length, targets, steps, DT, R);
     let done = 0;
     function step() {
+      applyTrackSteer(dots, targets, turnPlan[done], speed);
       for (const d of dots) {
         d.x += d.vx * DT; d.y += d.vy * DT;
         if (d.x < RAD) { d.x = RAD; d.vx = Math.abs(d.vx); }
@@ -694,13 +1004,14 @@
     // The motion is the game, so it runs the same with or without prefers-reduced-motion.
     // Frames draw the dots. If frames stop (some in-app browsers and WebViews), a timer keeps the
     // same clock going, and a watchdog finishes the move so the round can never hang.
+    // The clock pauses while the page is hidden, so the dots wait for the player to come back.
     await new Promise(res => {
-      const t0 = performance.now();
-      let over = false, raf = 0, lastFrame = t0, poll = 0, dog = 0;
+      const t0 = clock.now();
+      let over = false, raf = 0, lastFrame = rawNow(), poll = 0;
       function finish() {
         if (over) return;
         over = true;
-        clearInterval(poll); clearTimeout(dog);
+        clearInterval(poll);
         try { cancelAnimationFrame(raf); } catch (e) {}
         while (done < steps) { step(); done++; }
         draw();
@@ -708,19 +1019,20 @@
       }
       function advance() {
         if (over) return;
-        const want = Math.min(steps, Math.floor((performance.now() - t0) / 1000 / DT));
+        if (clock.paused()) return;
+        const el = clock.now() - t0;
+        const want = Math.min(steps, Math.floor(el / 1000 / DT));
         while (done < want) { step(); done++; }
         draw();
-        if (done >= steps) finish();
+        if (done >= steps || el > R.secs * 1000 + 1500) finish();
       }
       function f() {
-        lastFrame = performance.now();
+        lastFrame = rawNow();
         advance();
         if (!over) { try { raf = requestAnimationFrame(f); } catch (e) {} }
       }
       try { raf = requestAnimationFrame(f); } catch (e) {}
-      poll = setInterval(() => { if (performance.now() - lastFrame > 120) advance(); }, 50);
-      dog = setTimeout(finish, R.secs * 1000 + 1500);
+      poll = setInterval(() => { if (rawNow() - lastFrame > 120) advance(); }, 50);
     });
     dbg.final = dots.map(d => [+d.x.toFixed(2), +d.y.toFixed(2)]);
     setPhase("track-" + idx + "-pick");
@@ -808,13 +1120,33 @@
 
   async function run(env) {
     try {
-    root.PERC = { state: { seed: env.seed }, debug: { cups: [], track: [] }, phase: "ee-start", applyMove: applyMove, makeMoves: makeMoves, planCup: planCup };
+    clock.stop();
+    clock = makeClock();
+    root.PERC = { state: { seed: env.seed }, debug: { cups: [], path: [], track: [] }, phase: "ee-start", applyMove: applyMove, makeMoves: makeMoves, planCup: planCup, planPath: planPath };
     env._trackRng = null;
+    env._paths = null;
     let total = 0;
     const log = [];
     const play = activePlay(env);
-    await howto(env, "cups");
-    {
+    if (play.first === "path") {
+      await howto(env, "path");
+      let got = 0;
+      const n = play.path.steps.length;
+      for (let i = 0; i < n; i++) {
+        const res = await pathRound(env, i);
+        got += res.pts;
+        total += res.pts;
+        if (env.onRound) env.onRound(total);
+        if (i < n - 1) await waitBtn(env, res.body, env.tr("Next round →"));
+        else {
+          log.push(got);
+          const subLine = res.body.querySelector(".pr-round");
+          if (subLine) subLine.textContent = env.tr("Path Recall · +{0}", String(got));
+          await waitBtn(env, res.body, env.tr("Final puzzle →"));
+        }
+      }
+    } else {
+      await howto(env, "cups");
       const res = await cupRound(env, play.tier, 0);
       total += res.pts;
       log.push(res.pts);
@@ -846,7 +1178,8 @@
 
   const api = {
     DAY: DAY, THINK_PARTS: THINK_PARTS, THINK_MAX: THINK_MAX, WEIGHTS: WEIGHTS,
-    CUPS_HOW: CUPS_HOW, CUPS_HOW_ES: CUPS_HOW_ES,
+    CUPS_HOW: CUPS_HOW, CUPS_HOW_ES: CUPS_HOW_ES, PATH_HOW: PATH_HOW, PATH_HOW_ES: PATH_HOW_ES, PATH_FROM: PATH_FROM,
+    planPath: planPath, placeDots: placeDots, planTrackSteer: planTrackSteer, scorePath: scorePath, pathSpec: pathSpec, firstName: firstName, firstHow: firstHow,
     DOT_HOW: DOT_HOW, DOT_HOW_ES: DOT_HOW_ES,
     TIERS: TIERS, TRACK: TRACK, POINTS: POINTS,
     on: on, onEpoch: onEpoch, roundPoints: roundPoints,

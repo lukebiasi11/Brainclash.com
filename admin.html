@@ -12,7 +12,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <title>Brain Clash — Admin preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=int3a">
+<link rel="stylesheet" href="style.css?v=int3b">
 <style>
 :root{--o:#E8582A;--y:#F2C230;--c:#FFF6E8;--n:#1F2C7A}
 *{box-sizing:border-box}
@@ -82,18 +82,18 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec2e"></script>
-<script src="content.js?v=dec4c"></script>
+<script src="content.js?v=dec6b"></script>
 <script src="drafts.js?v=dec2d"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec2e"></script>
-<script src="i18n.js?v=int3a"></script>
+<script src="i18n.js?v=int3b"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sb2119c"></script>
-<script src="memory-match.js?v=rm1a"></script>
-<script src="eagle-eye.js?v=int3a"></script>
-<script src="reaction-tap.js?v=int3a"></script>
-<script src="city-street.js?v=int3a"></script>
-<script src="app.js?v=int3a"></script>
+<script src="memory-match.js?v=s5f2a"></script>
+<script src="eagle-eye.js?v=int3b"></script>
+<script src="reaction-tap.js?v=int3b"></script>
+<script src="city-street.js?v=int3b"></script>
+<script src="app.js?v=int3b"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -267,8 +267,20 @@ function eagleParts(k) {
   const EE = window.EagleEye;
   const pts = EE.roundPoints(k);
   const play = EE.playFor ? EE.playFor(k) : null;
-  const cups = (es ? EE.CUPS_HOW_ES : EE.CUPS_HOW).join(" ");
   const dots = (es ? EE.DOT_HOW_ES : EE.DOT_HOW).join(" ");
+  if (play && play.first === "path") {
+    const P = play.path;
+    const pathHow = (es ? EE.PATH_HOW_ES : EE.PATH_HOW).join(" ");
+    const pathName = es ? "Recuerda el camino" : "Path Recall";
+    const dotName2 = es ? "Sigue el punto" : "Track the Dot";
+    const items = `<li><span class="tag">path</span>${esc(pathName)}: ${esc(pathHow)} · ${P.total} pts (${P.pts.join(" + ")})</li>`
+      + `<li><span class="tag">dots</span>${esc(dotName2)}: ${esc(dots)} · ${pts[3] + pts[4]} pts (${pts[3]} + ${pts[4]})</li>`;
+    const answers = es
+      ? k + ". Rompecocos. Recuerda el camino: cuadrícula de " + P.grid + "x" + P.grid + ", rondas de " + P.steps.join("/") + " pasos (" + P.pts.join("/") + " pts), cada paso correcto en orden suma, un toque equivocado termina la ronda (" + P.total + "). Sigue el punto (" + (pts[3] + pts[4]) + "). Total 1,000. El camino es el mismo para todos ese día."
+      : k + ". Brain Teaser. Path Recall: " + P.grid + "x" + P.grid + " grid, rounds of " + P.steps.join("/") + " steps (" + P.pts.join("/") + " pts), each correct step in order scores, a wrong tap ends the round (" + P.total + "). Track the Dot (" + (pts[3] + pts[4]) + "). Total 1,000. Every player gets the same path that day.";
+    return { items, answers: esc(answers) };
+  }
+  const cups = (es ? EE.CUPS_HOW_ES : EE.CUPS_HOW).join(" ");
   const cupName = es ? "Vasos" : "Cup Shuffle";
   const dotName = es ? "Sigue el punto" : "Track the Dot";
   const nov27 = k === "2026-11-27";
@@ -383,7 +395,6 @@ const SLOT5_PLAN = {
   "2026-12-03": { name: "Reaction Tap", summary: "The same interactive Reaction Tap format as Nov 29.", file: 'Add "2026-12-03" to reaction-tap.js DAY / DAY_TIMING when approved.' },
   "2026-12-04": { name: "City Street", summary: "A NEW City Street scene: 8 subtle but findable differences (not a 10:10 vs 10:12 clock, and not the Nov 30 street).", file: "New scene data plus 2026-12-04 in city-street.js DAYS when approved." },
   "2026-12-05": { name: "Memory Match", summary: "The same Memory Match module as Dec 1 (4×4, 8 pairs).", file: 'Schedule "2026-12-05" on the Memory Match module when approved.' },
-  "2026-12-06": { name: "Brain Teaser", summary: "Cup Shuffle and Track the Dot (interactive, not a Think Fast text puzzle).", file: 'Add "2026-12-06" to eagle-eye.js DAY_SCORE when approved.' },
   "2026-12-07": { name: "Reaction Tap", summary: "The same interactive Reaction Tap format as Nov 29.", file: 'Add "2026-12-07" to reaction-tap.js DAY / DAY_TIMING when approved.' }
 };
 

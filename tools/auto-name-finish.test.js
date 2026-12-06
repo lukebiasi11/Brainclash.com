@@ -127,7 +127,9 @@ const Board = require(path.join(root, "leaderboard.js"));
 const i18n = require(path.join(root, "i18n.js"));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FIVE = [800, 700, 600, 500, 400];
-const base = () => ({ key: day, practice: false, scores: FIVE.slice() });
+// endDone: the end-of-game step (Dec 4) has been answered or closed, so the finish may post. Without it a
+// signed-off player with no name and no skip is still owed the step and the finish waits.
+const base = () => ({ key: day, practice: false, scores: FIVE.slice(), endDone: true });
 let dayN = 3;
 function reset() { Object.keys(bag).forEach(k => delete bag[k]); posts.length = 0; delay = 0; global.location.search = ""; dayN += 1; day = "2026-12-" + String(dayN).padStart(2, "0"); }
 const flagYes = () => { bag[Board.flagKey] = "yes"; };
@@ -144,6 +146,10 @@ const flagYes = () => { bag[Board.flagKey] = "yes"; };
   reset(); flagYes(); delay = 120;
   Board.noteFinish(base()); Board.noteFinish(base()); await sleep(300);
   t("two calls while the first is in flight make one post", posts.length === 1, posts.length);
+
+  reset(); flagYes();
+  await Board.noteFinish({ key: day, practice: false, scores: FIVE.slice() }); await sleep(50);
+  t("the step still owed (no name, no skip, not answered): the finish waits and does not post", posts.length === 0);
 
   reset(); flagYes();
   global.location.search = "?preview=2026-12-06";

@@ -236,8 +236,18 @@ const outside = Board.ownPlacement({ rows: dupRows, me: { found: true, rank: 140
 t("a rank outside the top 100 highlights nothing", outside.highlight === "" && outside.below && outside.below.rank === 140 && outside.below.name === "Luna" && outside.below.score === 1339);
 t("own line is separated by an ellipsis", lb.includes('class: "board-more"') && lb.includes('"aria-label": tr("More players")') && lb.includes("⋯") && lb.includes('"aria-hidden": "true"'));
 const ranked = [{ token: "a", name: "Luna", rank: 2, score: 100 }, { token: "b", name: "Luna", rank: 3, score: 100 }];
-t("rank follows the entry token through a tie", JSON.stringify(Board.rankFromRows(ranked, "b")) === JSON.stringify({ rank: 3, total: 2 }) && Board.rankFromRows(ranked, "missing") == null);
-t("rank below 100 uses the server total", JSON.stringify(Board.rankFromRows([{ token: "z", rank: 140 }], "z", 180)) === JSON.stringify({ rank: 140, total: 180 }));
+t("rank follows the entry token through a tie", JSON.stringify(Board.rankFromRows(ranked, "b")) === JSON.stringify({ rank: 1, total: 2, tied: true }) && Board.rankFromRows(ranked, "missing") == null);
+t("rank below 100 uses the server total", JSON.stringify(Board.rankFromRows([{ token: "z", rank: 140 }], "z", 180)) === JSON.stringify({ rank: 140, total: 180, tied: false }));
+const noraBoard = [4840, 4536, 4308, 3939, 3541, 3470, 3268, 2572, 2322, 2301].map((score, i) => ({ token: "p" + i, name: "P" + i, rank: i + 1, score })).concat([
+  { token: "marcus", name: "Marcus T", rank: 11, score: 2300 },
+  { token: "nora", name: "Nora L", rank: 12, score: 2300 },
+  { token: "zach", name: "Zach H", rank: 13, score: 1534 },
+  { token: "phil", name: "Phil", rank: 14, score: 1231 }
+]);
+t("Nora L tied at 2,300 is #11 of 14 (tied), not #12", JSON.stringify(Board.rankFromRows(noraBoard, "nora", 14)) === JSON.stringify({ rank: 11, total: 14, tied: true }));
+t("Marcus T shares #11 of 14 (tied)", JSON.stringify(Board.rankFromRows(noraBoard, "marcus", 14)) === JSON.stringify({ rank: 11, total: 14, tied: true }));
+t("the next unique score stays #13 of 14", JSON.stringify(Board.rankFromRows(noraBoard, "zach", 14)) === JSON.stringify({ rank: 13, total: 14, tied: false }));
+t("sharedPlace is the one ranking function", typeof Board.sharedPlace === "function" && Board.sharedPlace(noraBoard, 2300).rank === 11 && Board.sharedPlace(noraBoard, 2300).tied === true);
 t("Nov 21 fifth tab is Think Fast", Board.fifthName("2026-11-21") === "Think Fast");
 t("Nov 22 fifth tab is still Think Fast", Board.fifthName("2026-11-22") === "Think Fast");
 t("Nov 23 fifth tab stays Think Fast", Board.fifthName("2026-11-23") === "Think Fast");
@@ -370,7 +380,7 @@ t("rendered tabs have no Eagle Eye", !/Eagle Eye|Ojo de Águila/.test(enTabs + e
   body.append(firstBoard, secondBoard);
   await new Promise(r => setTimeout(r, 40));
   t("a closed board is requested once", boardGets === 1 && firstBoard.getAttribute("data-board-off") === "1" && secondBoard.getAttribute("data-board-off") === "1");
-  Board.beforeStart({}).catch(() => {});
+  Board.finishStep({ key: "2026-12-05", practice: false, scores: [1, 1, 1, 1, 1] }, {}).catch(() => {});
   const year = global.document.activeElement;
   t("year field is focused after the pop-up is appended", !!year && year.attrs && year.attrs.id === "board-year" && year.connectedOnFocus === true);
   console.log(bad ? bad + " failures" : "name-filter.test.js: all pass");

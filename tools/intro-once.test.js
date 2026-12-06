@@ -78,7 +78,7 @@ t("slot-5 envs pass skipHowto (4 games)", (app.match(/skipHowto: introNoHowto/g)
 t("memory-match has no second rules screen to skip", !/skipHowto/.test(read("memory-match.js")));
 t("Reduce Motion: opacity-only fade for the card", /@media \(prefers-reduced-motion:reduce\)\{\.intro1__ic,\.intro1__name,\.intro1__tag,\.intro1__rule,\.intro1__chips\{animation:intro1-fade \.25s ease-out both!important\}\}/.test(css));
 t("tap shield covers the screen and ignores touches", /\.tap-shield\{position:fixed;inset:0;z-index:5000/.test(css) && /function tapShield/.test(app));
-t("cache key is int3a on the page and the changed modules", ["app.js", "i18n.js"].every(f => index.includes(f + "?v=int3a") && admin.includes(f + "?v=int3a")) && index.includes("style.css?v=int3a") && ["eagle-eye.js", "reaction-tap.js", "city-street.js"].every(f => index.includes(f + "?v=int3a") && admin.includes(f + "?v=int3a")) && index.includes("memory-match.js?v=rm1a"));
-t("old keys are gone", !/fx2c/.test(index) && !/fx2c/.test(admin) && !/eagle-eye\.js\?v=rm1a/.test(index));
+t("cache key is int3b on the page and the changed modules", ["app.js", "i18n.js"].every(f => index.includes(f + "?v=int3b") && admin.includes(f + "?v=int3b")) && index.includes("style.css?v=int3b") && ["eagle-eye.js", "reaction-tap.js", "city-street.js"].every(f => index.includes(f + "?v=int3b") && admin.includes(f + "?v=int3b")) && index.includes("memory-match.js?v=s5f2a") && index.includes("content.js?v=dec6b"));
+t("old keys are gone", !/v=int3a/.test(index) && !/v=int3a/.test(admin) && !/style\.css\?v=d6pr6/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=rm1a/.test(index));
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all passed");
