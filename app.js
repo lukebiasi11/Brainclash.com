@@ -1664,12 +1664,12 @@ function orderQuestion(body, q, value, seconds, done) {
   const move = (from, to) => {
     if (locked || to < 0 || to >= n || from === to) return;
     const o = order.slice(); const [x] = o.splice(from, 1); o.splice(to, 0, x); order = o; sel = to; render();
-    announce(nameAt(to) + " moved to position " + (to + 1) + " of " + n);
+    announce(tr("{0} moved to position {1} of {2}", nameAt(to), to + 1, n));
   };
   const swap = (a, b) => {
     if (locked || a === b) return;
     const o = order.slice(); [o[a], o[b]] = [o[b], o[a]]; order = o; sel = b; render();
-    announce("Swapped " + nameAt(a) + " and " + nameAt(b));
+    announce(tr("Swapped {0} and {1}", nameAt(a), nameAt(b)));
   };
   function enableDrag(chip) {
     chip.addEventListener("pointerdown", e => {
@@ -1706,10 +1706,10 @@ function orderQuestion(body, q, value, seconds, done) {
         if (!moved) {
           // tap-to-swap: first tap selects, second tap swaps
           const i = +chip.dataset.pos;
-          if (sel == null) { sel = i; chip.classList.add("order-sel"); announce(nameAt(i) + " selected. Tap another " + face.swapNoun + " to swap."); }
-          else if (sel === i) { sel = null; chip.classList.remove("order-sel"); announce("Selection cleared."); }
+          if (sel == null) { sel = i; chip.classList.add("order-sel"); announce(tr(face.swapNoun === "name" ? "{0} selected. Tap another name to swap." : "{0} selected. Tap another team to swap.", nameAt(i))); }
+          else if (sel === i) { sel = null; chip.classList.remove("order-sel"); announce(tr("Selection cleared.")); }
           else { const a = sel; sel = null; swap(a, i); }
-        } else { sel = +chip.dataset.pos; announce(nameAt(sel) + " moved to position " + (sel + 1) + " of " + n); render(); }
+        } else { sel = +chip.dataset.pos; announce(tr("{0} moved to position {1} of {2}", nameAt(sel), sel + 1, n)); render(); }
       };
       window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     });
@@ -1732,8 +1732,8 @@ function orderQuestion(body, q, value, seconds, done) {
           else if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); move(pos, pos + 1); }
           else if (e.key === " " || e.key === "Enter") {
             e.preventDefault();
-            if (sel == null) { sel = pos; render(); announce(label + " selected. Choose another " + face.swapNoun + " to swap."); }
-            else if (sel === pos) { sel = null; render(); announce("Selection cleared."); }
+            if (sel == null) { sel = pos; render(); announce(tr(face.swapNoun === "name" ? "{0} selected. Choose another name to swap." : "{0} selected. Choose another team to swap.", label)); }
+            else if (sel === pos) { sel = null; render(); announce(tr("Selection cleared.")); }
             else { const a = sel; sel = null; swap(a, pos); }
           }
         });
@@ -1789,7 +1789,7 @@ function bracketQuestion(body, q, value, seconds, done) {
   const order = seededOrder(teams.length, session.key + "|bracket|" + qText(q.q));
   order.forEach((i, pos) => { const name = showText(teams[i]);
     const b = h("button", { class: "bracket-chip", type: "button", "aria-pressed": "false",
-      onclick: () => { if (over || b.dataset.dragged) return; picked = i; [...opts.children].forEach((c, j) => { c.classList.toggle("bracket-sel", j === pos); c.setAttribute("aria-pressed", j === pos ? "true" : "false"); }); live.textContent = name + " selected"; lockBtn.disabled = false; } }, name);
+      onclick: () => { if (over || b.dataset.dragged) return; picked = i; [...opts.children].forEach((c, j) => { c.classList.toggle("bracket-sel", j === pos); c.setAttribute("aria-pressed", j === pos ? "true" : "false"); }); live.textContent = tr("{0} selected", name); lockBtn.disabled = false; } }, name);
     // Drag-to-slot (Nov 1): dragging a chip onto the bracket/cup (drop slot) picks it exactly like a tap.
     let dd = null;
     b.addEventListener("pointerdown", e => { if (over || (e.pointerType === "mouse" && e.button !== 0)) return; dd = { x: e.clientX, y: e.clientY, g: null, id: e.pointerId }; });
@@ -1889,21 +1889,21 @@ function matchQuestion(body, q, value, seconds, done) {
     if (locked) return;
     if (link[i] != null) { // unpair
       const ri = link[i]; link[i] = null; selLeft = null;
-      announce("Unpaired " + showText(left[i]) + " from " + showText(right[ri])); render(); return;
+      announce(tr("Unpaired {0} from {1}", showText(left[i]), showText(right[ri]))); render(); return;
     }
-    if (selLeft === i) { selLeft = null; announce("Selection cleared."); render(); return; }
-    selLeft = i; announce(showText(left[i]) + (face.celeb ? " selected. Tap a clue to pair." : " selected. Tap a record to pair.")); render();
+    if (selLeft === i) { selLeft = null; announce(tr("Selection cleared.")); render(); return; }
+    selLeft = i; announce(tr(face.celeb ? "{0} selected. Tap a clue to pair." : "{0} selected. Tap a record to pair.", showText(left[i]))); render();
   };
   const onRight = ri => {
     if (locked) return;
     const owner = link.findIndex(x => x === ri);
     if (selLeft == null) {
-      if (owner >= 0) { link[owner] = null; announce("Unpaired " + showText(left[owner])); render(); }
+      if (owner >= 0) { link[owner] = null; announce(tr("Unpaired {0}", showText(left[owner]))); render(); }
       return;
     }
     clearPairForRight(ri);
     link[selLeft] = ri;
-    announce("Paired " + showText(left[selLeft]) + " with " + showText(right[ri]));
+    announce(tr("Paired {0} with {1}", showText(left[selLeft]), showText(right[ri])));
     selLeft = null; render();
   };
   function enableDragLeft(chip, i) {
@@ -2762,7 +2762,7 @@ function anagramRush() {
     const missed = set.common.filter(w => !found.includes(w));
     body.append(h("p", { class: "muted" }, tr("Missed words: ") + (missed.length ? missed.map(w => w.toUpperCase()).join(", ") : tr("none — wow!"))));
     // ONE number everywhere: the converted /1,000 score is what the header shows, what is banked and what the total sums.
-    body.append(h("p", { class: "muted" }, `${found.length} word${found.length === 1 ? "" : "s"} · ${fmt(raw)} raw points`));
+    body.append(h("p", { class: "muted" }, tr(found.length === 1 ? "{0} word · {1} raw points" : "{0} words · {1} raw points", found.length, fmt(raw))));
     catDone(body, shown(raw), "anag raw " + raw);
   };
   onKey = e => {
