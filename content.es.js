@@ -784,6 +784,18 @@ window.CONTENT_ES = {
           "name": "Valle de los Monumentos, Arizona, EE. UU."
         }
       ]
+    },
+
+    // 2026-12-08.
+    {
+      "pins": [
+        {
+          "name": "Hallstatt, Austria"
+        },
+        {
+          "name": "Nashville, Tennessee, EE. UU."
+        }
+      ]
     }
 
   ], "history": [
@@ -2561,6 +2573,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Back to the Future se estrenó en EE. UU. el 3 de julio de 1985 (sitio oficial; catálogo AFI; Box Office Mojo). Forrest Gump se estrenó en EE. UU. el 6 de julio de 1994 (catálogo AFI; The Numbers). La versión estadounidense de The Office tuvo un avance en NBC el 24 de marzo de 2005 y el estreno regular el 29 de marzo de 2005 (NBC / TheFutonCritic; TVWeek). The Avengers se estrenó en EE. UU. el 4 de mayo de 2012 (Marvel.com; Box Office Mojo). Oppenheimer se estrenó en EE. UU. el 21 de julio de 2023 (Universal / Box Office Mojo; The Numbers)."
+    },
+
+    // 2026-12-08.
+    {
+      "theme": "De una heroína guerrera al gran salto de un plomero",
+      "events": [
+        [
+          null,
+          "Mulán de Disney llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Chicas pesadas (Mean Girls) llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Se estrena Shark Tank (Negociando con tiburones) en ABC",
+          null
+        ],
+        [
+          null,
+          "Locamente millonarios (Crazy Rich Asians) llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Super Mario Bros.: La película llega a los cines",
+          null
+        ]
+      ],
+      "explain": "Mulán se estrenó en EE. UU. el 19 de junio de 1998 (Box Office Mojo). Chicas pesadas (Mean Girls) se estrenó en EE. UU. el 30 de abril de 2004 (Paramount; The Numbers). Shark Tank (Negociando con tiburones) se estrenó en ABC el 9 de agosto de 2009 (ABC / TheFutonCritic). Locamente millonarios (Crazy Rich Asians) se estrenó en EE. UU. el 15 de agosto de 2018 (Warner Bros.). Super Mario Bros.: La película se estrenó en EE. UU. el 5 de abril de 2023 (Universal; The Numbers)."
     }
 
   ], "sports": [
@@ -4332,6 +4377,83 @@ window.CONTENT_ES = {
         ],
         "explain": "Chloe Kim ganó el oro olímpico de halfpipe en PyeongChang 2018 a los 17 años y lo repitió en Beijing 2022, convirtiéndose en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe. Ganó la plata en Milán-Cortina 2026, en Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
+    ],
+
+    // 2026-12-08.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué estrella del tenis venció a Bobby Riggs 6-4, 6-3, 6-3 en la \"Batalla de los sexos\" de 1973, en el Astrodome de Houston?",
+        "options": [
+          "Billie Jean King",
+          "Margaret Court",
+          "Chris Evert",
+          "Evonne Goolagong"
+        ],
+        "a": 0,
+        "explain": "Billie Jean King venció a Bobby Riggs 6-4, 6-3, 6-3 el 20 de septiembre de 1973 en el Astrodome de Houston, ante unos 90 millones de televidentes en todo el mundo. Riggs había vencido a Margaret Court ese mismo año (billiejeanking.com; AP; The New York Times)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué cantante protagonizó Hannah Montana en Disney Channel y ganó sus primeros Grammy en 2024 con el himno de ruptura \"Flowers\"?",
+        "answers": [
+          "miley cyrus"
+        ],
+        "aliases": [
+          "destiny hope cyrus",
+          "miley ray cyrus",
+          "mylie cyrus",
+          "miley cirus",
+          "miley syrus",
+          "mily cyrus"
+        ],
+        "wrong": [
+          "miley",
+          "cyrus",
+          "hannah montana",
+          "billy ray cyrus",
+          "noah cyrus",
+          "selena gomez",
+          "demi lovato",
+          "flowers"
+        ],
+        "explain": "Miley Cyrus interpretó a la protagonista de Hannah Montana en Disney Channel. \"Flowers\" ganó Grabación del Año y Mejor Interpretación Pop Solista en los Grammy del 4 de febrero de 2024, sus primeros Grammy (Recording Academy; Billboard)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a esta actriz.",
+        "clues": [
+          "Es una actriz y productora australiana que empezó en la telenovela Neighbours.",
+          "Saltó a la fama en 2013 como la esposa de Leonardo DiCaprio en El lobo de Wall Street, y después interpretó a Harley Quinn en Escuadrón suicida.",
+          "Protagonizó y produjo Barbie, la película más taquillera de 2023 en todo el mundo."
+        ],
+        "answer": "Margot Robbie",
+        "accept": [
+          "Margot Robbie",
+          "Margo Robbie",
+          "Margot Robie",
+          "Margot Roby",
+          "Margot Robbi",
+          "Margot Elise Robbie",
+          "Margot Ackerley"
+        ],
+        "wrong": [
+          "margot",
+          "robbie",
+          "barbie",
+          "harley quinn",
+          "naomi",
+          "ryan gosling",
+          "greta gerwig",
+          "emma stone",
+          "scarlett johansson",
+          "nicole kidman",
+          "cate blanchett",
+          "naomi watts",
+          "leonardo dicaprio"
+        ],
+        "explain": "Margot Robbie interpretó a Donna Freedman en Neighbours desde 2008, saltó a la fama como Naomi en El lobo de Wall Street (2013), interpretó a Harley Quinn en Escuadrón suicida (2016) y protagonizó y produjo Barbie (2023), la película más taquillera del año en todo el mundo (Variety; Biography.com; Box Office Mojo)."
+      }
     ]
 
   ], "thinkFast": [
@@ -5374,6 +5496,38 @@ window.CONTENT_ES = {
     "AMISTAD",
     "synonym",
     "Camaradería, compañerismo."
+   ]
+  ],
+  [
+   [
+    "TRINEO",
+    "riddle",
+    "Ocho renos me jalan por el cielo en Nochebuena."
+   ],
+   [
+    "PRUDENTE",
+    "antonym",
+    "Lo contrario de temerario."
+   ],
+   [
+    "SERENO",
+    "synonym",
+    "Tranquilo, calmado, sosegado."
+   ],
+   [
+    "ECLIPSE",
+    "definition",
+    "Lo que ocurre cuando la Luna pasa entre el Sol y la Tierra y tapa la luz del Sol."
+   ],
+   [
+    "AVALANCHA",
+    "riddle",
+    "El equipo de la NHL de Colorado lleva el nombre de este peligro de montaña."
+   ],
+   [
+    "ESCARCHA",
+    "definition",
+    "Capa fina de hielo que cubre el pasto y los vidrios en las mañanas muy frías."
    ]
   ]
  ],
