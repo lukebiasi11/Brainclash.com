@@ -11,6 +11,9 @@ const LAUNCH_DATE = "2026-10-23";
 const I18N = window.BC_I18N || { LANG: "en", t: s => s, toggleVisible: () => false }, tr = I18N.t, LANG = I18N.LANG;
 const privacyLink = document.querySelector("a[data-privacy]");
 if (privacyLink) privacyLink.textContent = tr("Privacy");
+if (LANG === "es") { // static footer text is English in index.html; Spanish mode swaps it (English mode untouched)
+  document.querySelectorAll(".site-footer > span").forEach(n => { if (!n.querySelector("a")) n.textContent = tr(n.textContent.trim()); });
+}
 if (LANG === "es") document.documentElement.lang = "es";
 if (window.Answers && Answers.setLang) Answers.setLang(LANG); // nov3f: es dot-thousands in typed numbers
 const C = window.CONTENT;
@@ -763,7 +766,7 @@ function home() {
       return h("li", { class: "step " + state },
         h("span", { class: "num" }, sc != null ? "✓" : i + 1),
         h("span", { class: "ic" }, ic(c.icon, c.img)),
-        h("span", { class: "nm" }, h("b", {}, c.name), h("small", {}, c.id === "word" ? c.sub + tr(" · Today: ") + wg.name : c.sub)),
+        h("span", { class: "nm" }, h("b", {}, c.name), h("small", c.id === "word" ? { class: "sub-wrap" } : {}, c.id === "word" ? c.sub + tr(" · Today: ") + wg.name : c.sub)),
         h("span", { class: "pts" }, sc != null ? fmt(sc) : state === "locked" ? "🔒" : (catCapFor(todayKey(), i) === 1000 ? "1,000" : fmt(catCapFor(todayKey(), i)))));
     })),
     done
@@ -1040,10 +1043,10 @@ function globeMap(el, onPick) {
   const borders = window.topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
   const grat = d3.geoGraticule10(), sphere = { type: "Sphere" };
   const cv = h("canvas", { class: "globe", tabindex: "0", role: "application",
-    "aria-label": "Globe. Drag or use arrow keys to spin, plus and minus to zoom, Enter to drop a pin at the centre crosshair." });
+    "aria-label": tr("Globe. Drag or use arrow keys to spin, plus and minus to zoom, Enter to drop a pin at the centre crosshair.") });
   el.append(cv, h("div", { class: "zbtns" },
-    h("button", { type: "button", "aria-label": "Zoom in", onclick: () => zoomBy(1.4) }, "+"),
-    h("button", { type: "button", "aria-label": "Zoom out", onclick: () => zoomBy(1 / 1.4) }, "−")));
+    h("button", { type: "button", "aria-label": tr("Zoom in"), onclick: () => zoomBy(1.4) }, "+"),
+    h("button", { type: "button", "aria-label": tr("Zoom out"), onclick: () => zoomBy(1 / 1.4) }, "−")));
   const ctx = cv.getContext("2d");
   const gl = window.BCGlobeGL ? window.BCGlobeGL(el, cv, () => req()) : null; // realistic WebGL layer (globe-gl.js); null → flat fallback
   const proj = d3.geoOrthographic().clipAngle(90).precision(0.6).rotate(globeHomeRotate());
@@ -1360,7 +1363,7 @@ function worldRush() {
     const mapEl = h("div", { class: "lmap" });
     const zhint = h("div", { class: "map-hint", "aria-hidden": "true" }, tr("Spin to put the ✛ on your guess, then Lock in"));
     const wrap = h("div", { class: "map-wrap" }, mapEl, zhint,
-      h("a", { class: "map-credit", href: "credits.html", target: "_blank", rel: "noopener" }, "Map data: Natural Earth · Imagery: NASA Blue Marble"));
+      h("a", { class: "map-credit", href: "credits.html", target: "_blank", rel: "noopener" }, tr("Map data: Natural Earth · Imagery: NASA Blue Marble")));
     body.append(wrap);
     const hideHint = () => zhint.classList.add("gone");
     ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => wrap.addEventListener(ev, hideHint, { once: true, passive: true }));
@@ -1383,8 +1386,8 @@ function worldRush() {
       let pts = 0, msg;
       if (guess) {
         const d = haversine(guess, target); pts = pinPointsFor(d, plan.each);
-        msg = `${fmt(d)} km away → +${pts}`;
-      } else msg = "Time's up — no pin placed → +0";
+        msg = tr("{0} km away → +{1}", fmt(d), pts);
+      } else msg = tr("Time's up — no pin placed → +0");
       api.reveal(target, guess);
       total += pts; log.push(pts); track(total);
       feedback(bar, pts > 300 ? true : pts > 0 ? null : false, msg);
@@ -2196,6 +2199,22 @@ function revealQuestion(body, q, value, seconds, done) {
     // space is short), so the banner, explanation, category score and Next always fit on screen at 360-430 wide.
     body.classList.add("rv-over");
     scroll.className = "reveal-scroll";
+    // dec7 QA: once the banner, explanation, score and Next are in, switch to tighter clue chips (up to rv-t3) so the clue
+    // list fits without scrolling inside itself. Only when a tier fits; otherwise the clue area keeps scrolling as before.
+    const fitOver = () => {
+      if (!scroll.isConnected) return;
+      for (const t of tiers.slice(0, 4)) {
+        scroll.className = "reveal-scroll" + (t ? " " + t : "");
+        if (scroll.scrollHeight <= scroll.clientHeight + 1) return;
+      }
+      scroll.className = "reveal-scroll";
+    };
+    try {
+      const mo = new MutationObserver(() => fitOver());
+      mo.observe(body, { childList: true });
+      setTimeout(() => mo.disconnect(), 8000);
+      requestAnimationFrame(fitOver);
+    } catch (e) {}
     dropKeyboard(body); // before disabling: a disabled input never fires blur, so iOS kept the keyboard up
     input.disabled = true;
     form.querySelector("button")?.remove();
@@ -2208,6 +2227,7 @@ function revealQuestion(body, q, value, seconds, done) {
     answerBanner(body, { ok, answer: ans, timedOut, reveal: !ok, pts, clue: ok ? stage : 0 });
     if (q.explain) afterBanner(body, h("p", { class: "muted tf-explain" }, showText(q.explain)));
     done(pts);
+    fitOver();
   }
   draw();
   syncView();
@@ -2557,7 +2577,7 @@ function bridgeHit(puzzle, raw) {
 }
 function wordBridge() {
   const list = session.set.wordBridge;
-  const body = screen("📝 Word Bridge", "6 puzzles · 60 seconds");
+  const body = screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 60 seconds"));
   let i = 0, total = 0, over = false, busy = false; const res = [];
   const val = k => k < 4 ? 150 : 200;
   const prog = h("div", { class: "prog" }), puzzle = h("div", { class: "bridge" });
@@ -3552,7 +3572,7 @@ function loadTopPercent(done) {
 function shareParts() {
   const tot = session.scores.reduce((a, b) => a + b, 0);
   let head = "Daily Dose";
-  if (session.practice) head += " (practice)";
+  if (session.practice) head += " (" + tr("practice") + ")";
   else {
     head += " #" + gameNumber(dayOfKey(session.key));
     const st = store.get("dg-stats", { streak: 0 });
@@ -4569,7 +4589,7 @@ function resultsPopup() {
   const esc = e => { if (e.key === "Escape") close(); };
   const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => doShare(shareBtn) }, tr("📤 Share result"));
   const streak = streakBlock("popup");
-  const m = h("div", { class: "result-modal", role: "dialog", "aria-modal": "true", "aria-label": "Clash complete" },
+  const m = h("div", { class: "result-modal", role: "dialog", "aria-modal": "true", "aria-label": tr("Clash complete") },
     h("div", { class: "result-modal__card" },
       h("small", { class: "result-modal__kicker" }, session.practice && !(streakEvent && streakEvent.preview) ? tr("Practice complete") : tr("Clash complete!")),
       num, h("small", { class: "result-modal__of" }, "/ " + dayTotalLabel(session.key)),
@@ -4608,7 +4628,7 @@ function results() {
       h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
       canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
     h("pre", { class: "share" }, share.full),
-    (!session.practice && window.DailyBoard && DailyBoard.nameBar) ? DailyBoard.nameBar({ placement: "results", refresh: results, session: session }) : null,
+    (!session.practice && window.DailyBoard && DailyBoard.nameBar) ? DailyBoard.nameBar({ placement: "results", refresh: results, session: session }) : "", // "" not null: append(null) renders the text "null" (practice runs)
     bcGraphs(),
     h("div", { class: "row center" },
       h("button", { class: "btn", onclick: home }, tr("Home"))));
