@@ -1601,3 +1601,10 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
 .pr-cell.miss{background:#FFF6E8;border-style:dashed;border-color:#E85A2B;color:#E85A2B}
 .pr-cell:focus-visible{outline:3px solid #F2C230;outline-offset:2px}
 .pr-howto{margin-top:8px}
+
+/* dec7 QA: the Word Nerd row carries "category · Today: game", which is longer in Spanish; wrap it instead of cutting it with an ellipsis */
+.path .step .nm small.sub-wrap{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* dec7 QA: the Reaction Tap round toast sat on top of the bottom "See final results" button (about 1 s after round 3). Lift it above that button. */
+.rt-toast{bottom:calc(132px + env(safe-area-inset-bottom));pointer-events:none}
+/* dec7 QA: let Time Warp card captions shrink and wrap inside the 1fr grid column at 375 px and below, so a long caption is never cut off */
+.timeline .card .cap{min-width:0;overflow-wrap:anywhere;word-break:normal}

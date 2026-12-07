@@ -534,6 +534,22 @@
     "+{0} vs yesterday": "+{0} vs ayer",
     "{0} vs yesterday": "{0} vs ayer",
     "Same as yesterday": "Igual que ayer",
+    // Dec 7 QA fixes (ES UI strings still English)
+    "{0} km away → +{1}": "A {0} km → +{1}",
+    "Globe. Drag or use arrow keys to spin, plus and minus to zoom, Enter to drop a pin at the centre crosshair.": "Globo. Arrastra o usa las flechas para girarlo, más y menos para acercar o alejar, y Enter para soltar un pin en la mira central.",
+    "Zoom in": "Acercar", "Zoom out": "Alejar",
+    "Map data: Natural Earth · Imagery: NASA Blue Marble": "Datos del mapa: Natural Earth · Imágenes: NASA Blue Marble",
+    "Map data: Natural Earth. Imagery: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).": "Datos del mapa: Natural Earth. Imágenes: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).",
+    "Not affiliated with or endorsed by any league, team, or player. Team names are trademarks of their owners.": "Sin afiliación ni respaldo de ninguna liga, equipo o jugador. Los nombres de los equipos son marcas registradas de sus dueños.",
+    "6 puzzles · 60 seconds": "6 acertijos · 60 segundos",
+    "practice": "práctica",
+    "Globe showing the answer: {0}": "Globo con la respuesta: {0}",
+    "Move {0} up": "Subir {0}", "Move {0} down": "Bajar {0}",
+    " — drag to reorder, or use arrow keys": " — arrastra para reordenar, o usa las flechas",
+    "Photo credit": "Crédito de la foto",
+    "Still saving…": "Todavía guardando…",
+    "This is taking longer than usual. Hang on a moment.": "Está tardando más de lo normal. Espera un momento.",
+    "Couldn't save just now. Check your connection and tap Save again.": "No se pudo guardar ahora. Revisa tu conexión y toca Guardar de nuevo.",
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };

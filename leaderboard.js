@@ -671,6 +671,8 @@
       const submit = async () => {
         if (busy || settled) return;
         busy = true; go.disabled = true; go.textContent = tr("Saving…");
+        // dec7 QA: if the name check is slow (a Supabase timeout), say so instead of sitting on "Saving…". Display only: no extra requests.
+        const slowTimer = setTimeout(() => { if (busy && !settled) { go.textContent = tr("Still saving…"); fields.err.hidden = false; fields.err.textContent = tr("This is taking longer than usual. Hang on a moment."); } }, 1500);
         let relock = false;
         try {
           if (askAge) {
@@ -707,7 +709,10 @@
           writeSkip(false);
           writeStayOff(false);
           done("answered");
-        } catch (e) { reset(); }
+        } catch (e) {
+          reset();
+          try { fields.err.hidden = false; fields.err.textContent = tr("Couldn't save just now. Check your connection and tap Save again."); } catch (e2) {}
+        } finally { clearTimeout(slowTimer); }
       };
       go.addEventListener("click", submit);
       skip.addEventListener("click", () => {
