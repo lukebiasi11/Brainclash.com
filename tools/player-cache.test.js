@@ -8,9 +8,9 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "nm1a";
-const CONTENT_V = "dec6b";
-const ES_CONTENT_V = "dec6b";
+const APP_V = "dec7a";
+const CONTENT_V = "dec7a";
+const ES_CONTENT_V = "dec7a";
 const ANSWERS_V = "dec2e";
 const V = CONTENT_V;
 let bad = 0;
@@ -34,10 +34,10 @@ const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
   if (has(list, s)) fail(n + " still present", s); else pass(n + " gone");
 });
 if (adminSrc.some(s => s.includes("content.es.js"))) fail("admin loads Spanish content"); else pass("admin has no Spanish content loader");
-if (!has(adminSrc, "drafts.js?v=dec2d") || has(adminSrc, "drafts.js?v=dec2c") || has(adminSrc, "drafts.js?v=dec2b") || has(adminSrc, "drafts.js?v=nov30a")) fail("admin drafts key"); else pass("admin drafts key");
+if (!has(adminSrc, "drafts.js?v=dec7a") || has(adminSrc, "drafts.js?v=dec2d") || has(adminSrc, "drafts.js?v=dec2c") || has(adminSrc, "drafts.js?v=dec2b") || has(adminSrc, "drafts.js?v=nov30a")) fail("admin drafts key"); else pass("admin drafts key");
 if (/content\.es\.js|import\(/.test(appSrc)) fail("app.js loads Spanish content dynamically"); else pass("Spanish content is only the index.html script");
 if (/q\.clues\.slice\(\s*0\s*,\s*3\s*\)/.test(appSrc)) fail("reveal still caps clues at 3"); else pass("reveal plays the full clue list");
-[["style", "style.css?v=nm1a"], ["i18n", "i18n.js?v=nm1a"], ["memory", "memory-match.js?v=s5f2a"], ["eagle", "eagle-eye.js?v=int3c"], ["tap", "reaction-tap.js?v=int3c"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=d5pt5"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=nm1a"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
+[["style", "style.css?v=nm1a"], ["i18n", "i18n.js?v=nm1a"], ["memory", "memory-match.js?v=s5f2a"], ["eagle", "eagle-eye.js?v=int3c"], ["tap", "reaction-tap.js?v=dec7a"], ["graph", "graph-history.js?v=g2local1"], ["map", "map.js?v=nov3k"], ["field", "field-compare.js?v=d5pt5"], ["field-config", "field-config.js?v=dec1a"], ["names", "name-filter.js?v=lb13"], ["board", "leaderboard.js?v=nm1a"], ["demo", "demo-types.js?v=fmt25e"]].forEach(([n, s]) => {
   if (!has(indexSrc, s)) fail("kept " + n, s); else pass("kept " + n);
 });
 [["index icons", indexSrc, "assets/icons.js?v=nov22w"], ["admin icons", adminSrc, "assets/icons.js?v=nov22w"]].forEach(([n, list, s]) => {
@@ -45,7 +45,7 @@ if (/q\.clues\.slice\(\s*0\s*,\s*3\s*\)/.test(appSrc)) fail("reveal still caps c
 });
 // feedback.js is tf26g. eagle-eye.js is tf28a. demo-types stays fmt25e. app.js is nov27a. leaderboard.js is nov26f. i18n.js is nov26f.
 if (!has(indexSrc, "feedback.js?v=mm1b") || has(indexSrc, "feedback.js?v=tf26g") || has(indexSrc, "feedback.js?v=tf26f") || has(indexSrc, "feedback.js?v=nov18e") || has(indexSrc, "feedback.js?v=fmt25e") || has(indexSrc, "feedback.js?v=tf26c") || has(indexSrc, "app.js?v=nov26i") || has(indexSrc, "app.js?v=nov26h") || has(indexSrc, "app.js?v=nov26g") || has(indexSrc, "app.js?v=nov26f") || has(indexSrc, "app.js?v=nov26e") || has(indexSrc, "app.js?v=nov26d") || has(indexSrc, "app.js?v=tf26d") || has(indexSrc, "app.js?v=cs30b") || has(indexSrc, "app.js?v=tf26c") || has(indexSrc, "i18n.js?v=nov26e") || has(indexSrc, "i18n.js?v=nov26d") || has(indexSrc, "i18n.js?v=nov26c") || has(indexSrc, "i18n.js?v=nov26b") || has(indexSrc, "eagle-eye.js?v=tf28a") || has(indexSrc, "eagle-eye.js?v=tf27c") || has(indexSrc, "eagle-eye.js?v=tf27b") || has(indexSrc, "eagle-eye.js?v=tf27a") || has(indexSrc, "eagle-eye.js?v=tf26i") || has(indexSrc, "leaderboard.js?v=nov26e") || has(indexSrc, "leaderboard.js?v=nov26d") || has(indexSrc, "style.css?v=tf26m") || has(indexSrc, "style.css?v=tf26l") || has(indexSrc, "style.css?v=tf26k") || has(indexSrc, "style.css?v=tf26j")) fail("index feedback key"); else pass("index feedback key");
-if (!has(adminSrc, "feedback.js?v=mm1b") || !has(adminSrc, "memory-match.js?v=s5f2a") || has(adminSrc, "feedback.js?v=tf26g") || has(adminSrc, "feedback.js?v=tf26f") || !has(adminSrc, "eagle-eye.js?v=int3c") || !has(adminSrc, "reaction-tap.js?v=int3c") || has(adminSrc, "eagle-eye.js?v=tf28a") || has(adminSrc, "eagle-eye.js?v=tf27c") || has(adminSrc, "eagle-eye.js?v=tf27b") || has(adminSrc, "eagle-eye.js?v=tf27a") || has(adminSrc, "eagle-eye.js?v=tf26i") || !has(adminSrc, "name-filter.js?v=lb13") || !has(adminSrc, "map.js?v=nov3k") || has(adminSrc, "feedback.js?v=nov18e") || has(adminSrc, "app.js?v=fmt25e") || has(adminSrc, "app.js?v=nov26i") || has(adminSrc, "app.js?v=nov26h") || has(adminSrc, "app.js?v=nov26g") || has(adminSrc, "app.js?v=nov26f") || has(adminSrc, "app.js?v=nov26e") || has(adminSrc, "app.js?v=nov26d") || has(adminSrc, "i18n.js?v=nov26e") || has(adminSrc, "style.css?v=tf26m") || has(indexSrc, "leaderboard.js?v=nm25b")) fail("admin kept unrelated keys"); else pass("admin kept unrelated keys");
+if (!has(adminSrc, "feedback.js?v=mm1b") || !has(adminSrc, "memory-match.js?v=s5f2a") || has(adminSrc, "feedback.js?v=tf26g") || has(adminSrc, "feedback.js?v=tf26f") || !has(adminSrc, "eagle-eye.js?v=int3c") || !has(adminSrc, "reaction-tap.js?v=dec7a") || has(adminSrc, "eagle-eye.js?v=tf28a") || has(adminSrc, "eagle-eye.js?v=tf27c") || has(adminSrc, "eagle-eye.js?v=tf27b") || has(adminSrc, "eagle-eye.js?v=tf27a") || has(adminSrc, "eagle-eye.js?v=tf26i") || !has(adminSrc, "name-filter.js?v=lb13") || !has(adminSrc, "map.js?v=nov3k") || has(adminSrc, "feedback.js?v=nov18e") || has(adminSrc, "app.js?v=fmt25e") || has(adminSrc, "app.js?v=nov26i") || has(adminSrc, "app.js?v=nov26h") || has(adminSrc, "app.js?v=nov26g") || has(adminSrc, "app.js?v=nov26f") || has(adminSrc, "app.js?v=nov26e") || has(adminSrc, "app.js?v=nov26d") || has(adminSrc, "i18n.js?v=nov26e") || has(adminSrc, "style.css?v=tf26m") || has(indexSrc, "leaderboard.js?v=nm25b")) fail("admin kept unrelated keys"); else pass("admin kept unrelated keys");
 if (indexSrc.some(s => s.indexOf("vendor/supabase.js") === 0 || s.indexOf("vendor/supabase.js?") === 0)) fail("index loads supabase up front"); else pass("index does not load supabase up front");
 
 const OLD = {};

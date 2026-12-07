@@ -1006,7 +1006,7 @@ function introText(id) {
 }
 function runNext() {
   const i = session.scores.length;
-  if (i >= 5) return results();
+  if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   catIntro(i, go);
@@ -1021,9 +1021,11 @@ function catDone(body, score, detail) {
   countUp(b, committed, 0, () => { quip.style.visibility = ""; quip.classList.add("quip-in"); });
   // The last category's own rain/confetti used to sit on the completion modal. The modal uses the day total.
   // Deflate stays on the score card. A transform on the whole game body would trap a fixed Next button.
-  if (session.scores.length >= 5) { setTimeout(() => { if (body.isConnected && session && session.scores.length >= 5 && !gateEnd(resultsPopup)) resultsPopup(); }, 500); }
+  const previewDone = session.previewOnly && session.scores.length >= session.previewOnly;
+  const runFinished = session.scores.length >= 5 || previewDone;
+  if (runFinished) { setTimeout(() => { if (body.isConnected && session && (session.scores.length >= 5 || (session.previewOnly && session.scores.length >= session.previewOnly)) && !gateEnd(resultsPopup)) resultsPopup(); }, 500); }
   else categoryFx(committed, doneCap, card);
-  nextBtn(body, session.scores.length >= 5 ? tr("See final results") : tr("Next: {0} →", catsFor(session.key)[session.scores.length].name), runNext);
+  nextBtn(body, runFinished ? tr("See final results") : tr("Next: {0} →", catsFor(session.key)[session.scores.length].name), runNext);
   setTimeout(scheduleFit, 500);
 }
 
@@ -2933,7 +2935,7 @@ const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=s5f2a",
   EagleEye: "eagle-eye.js?v=int3c",
   CityStreet: "city-street.js?v=int3c",
-  ReactionTap: "reaction-tap.js?v=int3c"
+  ReactionTap: "reaction-tap.js?v=dec7a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -4736,13 +4738,17 @@ else if (FORMAT_PREVIEW) {
 } else if (PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))) {
   session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY);
   // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
-  // Still a practice run; save() and the board never write. Inert without ?preview=YYYY-MM-DD.
+  // ?only=slot3 opens MVP only; ?only=slot4 opens Word Nerd only. Still a practice run; save() and the
+  // board never write. Inert without ?preview=YYYY-MM-DD.
+  const onlySlot = (location.search.match(/[?&]only=slot([1-5])\b/) || [])[1];
   if (/[?&]only=slot5\b/.test(location.search)) session.scores = [0, 0, 0, 0];
+  else if (onlySlot) session.scores = Array.from({ length: Number(onlySlot) - 1 }, () => 0);
+  if (onlySlot) session.previewOnly = Number(onlySlot);
   document.title = "Preview " + PREVIEW_KEY + " — Daily Dose"; window.BCPreview = Object.freeze({ key: PREVIEW_KEY, cat: () => session.scores.length });
   // Preview-only: ?streak=N paints the flame, a milestone when N is one, and the Next Clash countdown
   // on the results page. Inert without ?preview=YYYY-MM-DD. Does not read or write dg-stats or dg-streak-ms.
   const streakPreview = (location.search.match(/[?&]streak=(\d{1,3})\b/) || [])[1];
-  if (streakPreview && !/[?&]only=slot5\b/.test(location.search)) {
+  if (streakPreview && !onlySlot) {
     const n = Math.max(1, Math.min(999, parseInt(streakPreview, 10) || 0));
     session.scores = [800, 720, 640, 700, 680];
     session.counted = true;

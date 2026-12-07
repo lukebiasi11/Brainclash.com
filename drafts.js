@@ -992,28 +992,43 @@ window.ADMIN_DRAFTS = {
         "type": "reveal",
         "prompt": "Name this baseball star.",
         "clues": [
-          "He is a Japanese-born outfielder who starred for the Seattle Mariners after a legendary career in Japan.",
-          "In 2001, his first MLB season, he won both American League MVP and Rookie of the Year.",
-          "He later reached 3,000 MLB hits, and his first name is Ichiro."
+          "He was a Hall of Fame center fielder who starred for the New York and San Francisco Giants.",
+          "In Game 1 of the 1954 World Series, he made a famous over-the-shoulder catch at the Polo Grounds, and he was the National League MVP that season.",
+          "He was nicknamed the “Say Hey Kid,” hit 660 career home runs, and his first name is Willie."
         ],
-        "answer": "Ichiro Suzuki",
+        "answer": "Willie Mays",
         "accept": [
-          "Ichiro Suzuki",
-          "Ichiro",
-          "Ichiro Suzuki",
-          "Suzuki Ichiro",
-          "Ichiro Suzuki"
+          "Willie Mays",
+          "Willie Howard Mays",
+          "Willie Howard Mays Jr",
+          "Willie Howard Mays Jr.",
+          "Willie Howard Mays, Jr.",
+          "Willi Mays",
+          "Willy Mays",
+          "Willie Mayes",
+          "Mays",
+          "Say Hey Kid",
+          "The Say Hey Kid",
+          "Say-Hey Kid"
         ],
         "wrong": [
-          "suzuki",
-          "hideki matsui",
-          "matsui",
-          "shohei ohtani",
-          "ohtani",
-          "mariners",
-          "seattle"
+          "willie",
+          "barry bonds",
+          "bonds",
+          "hank aaron",
+          "aaron",
+          "mickey mantle",
+          "mantle",
+          "babe ruth",
+          "ruth",
+          "willie mccovey",
+          "mccovey",
+          "willie stargell",
+          "stargell",
+          "giants",
+          "san francisco"
         ],
-        "explain": "Ichiro Suzuki won both the AL MVP and Rookie of the Year awards in 2001 and reached 3,000 MLB hits on Aug 7, 2016. He finished with 3,089 MLB hits (MLB.com; National Baseball Hall of Fame)."
+        "explain": "Willie Mays, the “Say Hey Kid,” was a 24-time All-Star and the National League MVP in 1954 and 1965. In Game 1 of the 1954 World Series at the Polo Grounds, he made the over-the-shoulder play known as “The Catch.” He finished with 660 home runs and was elected to the National Baseball Hall of Fame in 1979 (National Baseball Hall of Fame; Baseball-Reference; MLB.com)."
       }
     ],
     "anagram": {
@@ -1909,26 +1924,43 @@ window.ADMIN_DRAFTS_ES = {
         "type": "reveal",
         "prompt": "Identifica a esta estrella del béisbol.",
         "clues": [
-          "Es un jardinero nacido en Japón que brilló con los Seattle Mariners después de una carrera legendaria en Japón.",
-          "En 2001, su primera temporada en las Grandes Ligas, ganó el MVP de la Liga Americana y el premio al Novato del Año.",
-          "Más tarde llegó a 3,000 hits en las Grandes Ligas, y su nombre de pila es Ichiro."
+          "Fue un jardinero central del Salón de la Fama que brilló con los Giants de Nueva York y de San Francisco.",
+          "En el Juego 1 de la Serie Mundial de 1954, hizo una famosa atrapada por encima del hombro en el Polo Grounds, y fue el MVP de la Liga Nacional esa temporada.",
+          "Lo apodaban el “Say Hey Kid,” bateó 660 jonrones en su carrera, y su nombre de pila es Willie."
         ],
-        "answer": "Ichiro Suzuki",
+        "answer": "Willie Mays",
         "accept": [
-          "Ichiro Suzuki",
-          "Ichiro",
-          "Suzuki Ichiro"
+          "Willie Mays",
+          "Willie Howard Mays",
+          "Willie Howard Mays Jr",
+          "Willie Howard Mays Jr.",
+          "Willie Howard Mays, Jr.",
+          "Willi Mays",
+          "Willy Mays",
+          "Willie Mayes",
+          "Mays",
+          "Say Hey Kid",
+          "The Say Hey Kid",
+          "Say-Hey Kid"
         ],
         "wrong": [
-          "suzuki",
-          "hideki matsui",
-          "matsui",
-          "shohei ohtani",
-          "ohtani",
-          "mariners",
-          "seattle"
+          "willie",
+          "barry bonds",
+          "bonds",
+          "hank aaron",
+          "aaron",
+          "mickey mantle",
+          "mantle",
+          "babe ruth",
+          "ruth",
+          "willie mccovey",
+          "mccovey",
+          "willie stargell",
+          "stargell",
+          "giants",
+          "san francisco"
         ],
-        "explain": "Ichiro Suzuki ganó el MVP de la Liga Americana y el premio al Novato del Año en 2001, y llegó a 3,000 hits en las Grandes Ligas el 7 de agosto de 2016. Terminó con 3,089 hits en MLB (MLB.com; Salón de la Fama)."
+        "explain": "Willie Mays, el “Say Hey Kid,” fue 24 veces All-Star y el MVP de la Liga Nacional en 1954 y 1965. En el Juego 1 de la Serie Mundial de 1954, en el Polo Grounds, hizo la atrapada por encima del hombro conocida como “The Catch.” Terminó con 660 jonrones y fue elegido para el Salón de la Fama del Béisbol en 1979 (Salón de la Fama; Baseball-Reference; MLB.com)."
       }
     ]
   }
@@ -1949,15 +1981,6 @@ window.ADMIN_REVIEW_FLAGS = {
         "about": "Connor McDavid",
         "note": "Possibly not a household name for a casual player.",
         "swap": "Suggested swap: Mike Tyson — former undisputed heavyweight champion, a widely known sports figure. Not used in any live answer, event, or pin."
-      }
-    }
-  },
-  "2026-12-07": {
-    "sports": {
-      "2": {
-        "about": "Ichiro Suzuki",
-        "note": "Possibly not a household name for a casual player.",
-        "swap": "Suggested swap: Willie Mays — the “Say Hey Kid,” 24-time All-Star, famous for “The Catch.” Not used in any live answer, event, or pin."
       }
     }
   }

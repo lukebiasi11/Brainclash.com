@@ -1393,6 +1393,22 @@ window.CONTENT = {
           "lon": -68.226
         }
       ]
+    },
+
+    // 2026-12-07: 2 pins only (Bruges, Monument Valley).
+    {
+      "pins": [
+        {
+          "name": "Bruges, Belgium",
+          "lat": 51.209,
+          "lon": 3.224
+        },
+        {
+          "name": "Monument Valley, Arizona, USA",
+          "lat": 36.989,
+          "lon": -110.084
+        }
+      ]
     }
 
   ],
@@ -2796,6 +2812,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Jurassic Park opened in the US on June 11, 1993 (AFI Catalog; Box Office Mojo). Titanic opened in the US on Dec 19, 1997 (AFI Catalog; Box Office Mojo; The Numbers). The Lord of the Rings: The Fellowship of the Ring opened in the US on Dec 19, 2001 (Warner Bros.; AFI Catalog; Box Office Mojo). Finding Nemo opened in the US on May 30, 2003 (AFI Catalog; Box Office Mojo). The Dark Knight opened in the US on July 18, 2008 (Warner Bros.; AFI Catalog)."
+    },
+
+    // 2026-12-07: one 5-event timeline (Back to the Future, Forrest Gump, The Office, The Avengers, Oppenheimer).
+    {
+      "type": "timeline",
+      "theme": "From a time-traveling DeLorean to a Hollywood biopic",
+      "events": [
+        [
+          "⏰",
+          "Back to the Future hits theaters",
+          1985
+        ],
+        [
+          "🍫",
+          "Forrest Gump hits theaters",
+          1994
+        ],
+        [
+          "📎",
+          "The Office premieres on NBC",
+          2005
+        ],
+        [
+          "🛡️",
+          "The Avengers hits theaters",
+          2012
+        ],
+        [
+          "☢️",
+          "Oppenheimer hits theaters",
+          2023
+        ]
+      ],
+      "explain": "Back to the Future opened in the US on July 3, 1985 (official site; AFI Catalog; Box Office Mojo). Forrest Gump opened in the US on July 6, 1994 (AFI Catalog; The Numbers). The US version of The Office aired a preview on NBC on March 24, 2005, with the regular-series premiere on March 29, 2005 (NBC / TheFutonCritic; TVWeek). The Avengers opened in the US on May 4, 2012 (Marvel.com; Box Office Mojo). Oppenheimer opened in the US on July 21, 2023 (Universal / Box Office Mojo; The Numbers)."
     }
 
   ],
@@ -5073,6 +5123,90 @@ window.CONTENT = {
         ],
         "explain": "Stevie Wonder, the Motown star behind \"Superstition\" and \"Isn't She Lovely,\" has been blind since infancy (Motown biographies; Kennedy Center)."
       }
+    ],
+
+    // 2026-12-07: MVP (The Weeknd, Jennifer Lawrence, Willie Mays clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which pop star, born Abel Tesfaye, released the smash hit \"Blinding Lights\" and headlined the Super Bowl LV halftime show?",
+        "options": [
+          "The Weeknd",
+          "Drake",
+          "Post Malone",
+          "Travis Scott"
+        ],
+        "a": 0,
+        "explain": "The Weeknd, born Abel Tesfaye, released \"Blinding Lights\" and performed the Super Bowl LV halftime show on Feb 7, 2021 (NFL; Billboard)."
+      },
+      {
+        "type": "text",
+        "q": "Which American actress played Katniss in The Hunger Games and won a Best Actress Oscar for Silver Linings Playbook?",
+        "answers": [
+          "jennifer lawrence"
+        ],
+        "aliases": [
+          "jennifer shrader lawrence",
+          "jen lawrence",
+          "jlaw",
+          "j-law",
+          "j law",
+          "jennifer laurence"
+        ],
+        "wrong": [
+          "jennifer",
+          "lawrence",
+          "katniss",
+          "hunger games",
+          "jennifer aniston",
+          "jennifer lopez",
+          "j lo",
+          "silver linings playbook"
+        ],
+        "explain": "Jennifer Lawrence played Katniss Everdeen in The Hunger Games and won the Academy Award for Best Actress for Silver Linings Playbook at the 85th Academy Awards in 2013 (Academy of Motion Picture Arts and Sciences)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this baseball star.",
+        "clues": [
+          "He was a Hall of Fame center fielder who starred for the New York and San Francisco Giants.",
+          "In Game 1 of the 1954 World Series, he made a famous over-the-shoulder catch at the Polo Grounds, and he was the National League MVP that season.",
+          "He was nicknamed the “Say Hey Kid,” hit 660 career home runs, and his first name is Willie."
+        ],
+        "answer": "Willie Mays",
+        "accept": [
+          "Willie Mays",
+          "Willie Howard Mays",
+          "Willie Howard Mays Jr",
+          "Willie Howard Mays Jr.",
+          "Willie Howard Mays, Jr.",
+          "Willi Mays",
+          "Willy Mays",
+          "Willie Mayes",
+          "Mays",
+          "Say Hey Kid",
+          "The Say Hey Kid",
+          "Say-Hey Kid"
+        ],
+        "wrong": [
+          "willie",
+          "barry bonds",
+          "bonds",
+          "hank aaron",
+          "aaron",
+          "mickey mantle",
+          "mantle",
+          "babe ruth",
+          "ruth",
+          "willie mccovey",
+          "mccovey",
+          "willie stargell",
+          "stargell",
+          "giants",
+          "san francisco"
+        ],
+        "explain": "Willie Mays, the “Say Hey Kid,” was a 24-time All-Star and the National League MVP in 1954 and 1965. In Game 1 of the 1954 World Series at the Polo Grounds, he made the over-the-shoulder play known as “The Catch.” He finished with 660 home runs and was elected to the National Baseball Hall of Fame in 1979 (National Baseball Hall of Fame; Baseball-Reference; MLB.com)."
+      }
     ]
 
   ],
@@ -6753,5 +6887,7 @@ window.DAY_OVERRIDES["2026-12-04"] = {"worldRush":70,"history":71,"sports":69,"w
 window.DAY_OVERRIDES["2026-12-05"] = {"worldRush":71,"history":72,"sports":70,"connections":15};
 // 2026-12-06 approved: World (Porto, Acadia), Time Warp, MVP, and Imposter. Slot 5 Path Recall is a separate PR (not pinned here).
 window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"oddOneOut":14};
+// 2026-12-07: World (Bruges, Monument Valley), Time Warp, MVP, and Anagram Rush. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

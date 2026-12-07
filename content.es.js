@@ -772,6 +772,18 @@ window.CONTENT_ES = {
           "name": "Parque Nacional Acadia, Maine, EE. UU."
         }
       ]
+    },
+
+    // 2026-12-07.
+    {
+      "pins": [
+        {
+          "name": "Brujas, Bélgica"
+        },
+        {
+          "name": "Valle de los Monumentos, Arizona, EE. UU."
+        }
+      ]
     }
 
   ], "history": [
@@ -2516,6 +2528,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Jurassic Park se estrenó en EE. UU. el 11 de junio de 1993 (catálogo AFI; Box Office Mojo). Titanic se estrenó en EE. UU. el 19 de diciembre de 1997 (catálogo AFI; Box Office Mojo; The Numbers). El Señor de los Anillos: La comunidad del anillo se estrenó en EE. UU. el 19 de diciembre de 2001 (Warner Bros.; catálogo AFI; Box Office Mojo). Buscando a Nemo se estrenó en EE. UU. el 30 de mayo de 2003 (catálogo AFI; Box Office Mojo). Batman: El caballero de la noche se estrenó en EE. UU. el 18 de julio de 2008 (Warner Bros.; catálogo AFI)."
+    },
+
+    // 2026-12-07.
+    {
+      "theme": "De un DeLorean que viaja en el tiempo a un biopic de Hollywood",
+      "events": [
+        [
+          null,
+          "Back to the Future llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Forrest Gump llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Se estrena The Office en NBC",
+          null
+        ],
+        [
+          null,
+          "The Avengers llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Oppenheimer llega a los cines",
+          null
+        ]
+      ],
+      "explain": "Back to the Future se estrenó en EE. UU. el 3 de julio de 1985 (sitio oficial; catálogo AFI; Box Office Mojo). Forrest Gump se estrenó en EE. UU. el 6 de julio de 1994 (catálogo AFI; The Numbers). La versión estadounidense de The Office tuvo un avance en NBC el 24 de marzo de 2005 y el estreno regular el 29 de marzo de 2005 (NBC / TheFutonCritic; TVWeek). The Avengers se estrenó en EE. UU. el 4 de mayo de 2012 (Marvel.com; Box Office Mojo). Oppenheimer se estrenó en EE. UU. el 21 de julio de 2023 (Universal / Box Office Mojo; The Numbers)."
     }
 
   ], "sports": [
@@ -4212,6 +4257,88 @@ window.CONTENT_ES = {
           "superstition"
         ],
         "explain": "Stevie Wonder, la estrella de Motown de \"Superstition\" e \"Isn't She Lovely\", es ciego desde la infancia (biografías de Motown; Kennedy Center)."
+      }
+    ],
+
+    // 2026-12-07.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué estrella del pop, nacida como Abel Tesfaye, lanzó el éxito \"Blinding Lights\" y fue la atracción principal del show de medio tiempo del Super Bowl LV?",
+        "options": [
+          "The Weeknd",
+          "Drake",
+          "Post Malone",
+          "Travis Scott"
+        ],
+        "a": 0,
+        "explain": "The Weeknd, nacido Abel Tesfaye, lanzó \"Blinding Lights\" y protagonizó el show de medio tiempo del Super Bowl LV el 7 de febrero de 2021 (NFL; Billboard)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué actriz estadounidense interpretó a Katniss en The Hunger Games y ganó el Óscar a mejor actriz por Silver Linings Playbook?",
+        "answers": [
+          "jennifer lawrence"
+        ],
+        "aliases": [
+          "jennifer shrader lawrence",
+          "jen lawrence",
+          "jlaw",
+          "j-law",
+          "j law",
+          "jennifer laurence"
+        ],
+        "wrong": [
+          "jennifer",
+          "lawrence",
+          "katniss",
+          "hunger games",
+          "jennifer aniston",
+          "jennifer lopez"
+        ],
+        "explain": "Jennifer Lawrence interpretó a Katniss Everdeen en The Hunger Games y ganó el Óscar a mejor actriz por Silver Linings Playbook en la 85.ª ceremonia de los Óscar, en 2013 (Academia)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a esta estrella del béisbol.",
+        "clues": [
+          "Fue un jardinero central del Salón de la Fama que brilló con los Giants de Nueva York y de San Francisco.",
+          "En el Juego 1 de la Serie Mundial de 1954, hizo una famosa atrapada por encima del hombro en el Polo Grounds, y fue el MVP de la Liga Nacional esa temporada.",
+          "Lo apodaban el “Say Hey Kid,” bateó 660 jonrones en su carrera, y su nombre de pila es Willie."
+        ],
+        "answer": "Willie Mays",
+        "accept": [
+          "Willie Mays",
+          "Willie Howard Mays",
+          "Willie Howard Mays Jr",
+          "Willie Howard Mays Jr.",
+          "Willie Howard Mays, Jr.",
+          "Willi Mays",
+          "Willy Mays",
+          "Willie Mayes",
+          "Mays",
+          "Say Hey Kid",
+          "The Say Hey Kid",
+          "Say-Hey Kid"
+        ],
+        "wrong": [
+          "willie",
+          "barry bonds",
+          "bonds",
+          "hank aaron",
+          "aaron",
+          "mickey mantle",
+          "mantle",
+          "babe ruth",
+          "ruth",
+          "willie mccovey",
+          "mccovey",
+          "willie stargell",
+          "stargell",
+          "giants",
+          "san francisco"
+        ],
+        "explain": "Willie Mays, el “Say Hey Kid,” fue 24 veces All-Star y el MVP de la Liga Nacional en 1954 y 1965. En el Juego 1 de la Serie Mundial de 1954, en el Polo Grounds, hizo la atrapada por encima del hombro conocida como “The Catch.” Terminó con 660 jonrones y fue elegido para el Salón de la Fama del Béisbol en 1979 (Salón de la Fama; Baseball-Reference; MLB.com)."
       }
     ]
 
