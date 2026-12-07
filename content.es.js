@@ -772,6 +772,18 @@ window.CONTENT_ES = {
           "name": "Parque Nacional Acadia, Maine, EE. UU."
         }
       ]
+    },
+
+    // 2026-12-07.
+    {
+      "pins": [
+        {
+          "name": "Brujas, Bélgica"
+        },
+        {
+          "name": "Valle de los Monumentos, Arizona, EE. UU."
+        }
+      ]
     }
 
   ], "history": [
@@ -2516,6 +2528,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Jurassic Park se estrenó en EE. UU. el 11 de junio de 1993 (catálogo AFI; Box Office Mojo). Titanic se estrenó en EE. UU. el 19 de diciembre de 1997 (catálogo AFI; Box Office Mojo; The Numbers). El Señor de los Anillos: La comunidad del anillo se estrenó en EE. UU. el 19 de diciembre de 2001 (Warner Bros.; catálogo AFI; Box Office Mojo). Buscando a Nemo se estrenó en EE. UU. el 30 de mayo de 2003 (catálogo AFI; Box Office Mojo). Batman: El caballero de la noche se estrenó en EE. UU. el 18 de julio de 2008 (Warner Bros.; catálogo AFI)."
+    },
+
+    // 2026-12-07.
+    {
+      "theme": "De un DeLorean que viaja en el tiempo a un biopic de Hollywood",
+      "events": [
+        [
+          null,
+          "Back to the Future llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Forrest Gump llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Se estrena The Office en NBC",
+          null
+        ],
+        [
+          null,
+          "The Avengers llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Oppenheimer llega a los cines",
+          null
+        ]
+      ],
+      "explain": "Back to the Future se estrenó en EE. UU. el 3 de julio de 1985 (sitio oficial; catálogo AFI; Box Office Mojo). Forrest Gump se estrenó en EE. UU. el 6 de julio de 1994 (catálogo AFI; The Numbers). La versión estadounidense de The Office tuvo un avance en NBC el 24 de marzo de 2005 y el estreno regular el 29 de marzo de 2005 (NBC / TheFutonCritic; TVWeek). The Avengers se estrenó en EE. UU. el 4 de mayo de 2012 (Marvel.com; Box Office Mojo). Oppenheimer se estrenó en EE. UU. el 21 de julio de 2023 (Universal / Box Office Mojo; The Numbers)."
     }
 
   ], "sports": [
@@ -4212,6 +4257,80 @@ window.CONTENT_ES = {
           "superstition"
         ],
         "explain": "Stevie Wonder, la estrella de Motown de \"Superstition\" e \"Isn't She Lovely\", es ciego desde la infancia (biografías de Motown; Kennedy Center)."
+      }
+    ],
+
+    // 2026-12-07.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué artista lanzó en 2016 el álbum Starboy, que debutó en el puesto número 1 del Billboard 200 e incluyó un éxito homónimo con Daft Punk?",
+        "options": [
+          "The Weeknd",
+          "Drake",
+          "Frank Ocean",
+          "Childish Gambino"
+        ],
+        "a": 0,
+        "explain": "El álbum Starboy de The Weeknd salió el 25 de noviembre de 2016 y debutó en el puesto número 1 del Billboard 200 con fecha del 17 de diciembre de 2016. El tema homónimo, con Daft Punk, llegó al número 1 del Billboard Hot 100 con fecha del 7 de enero de 2017 (Billboard)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué actriz estadounidense interpretó a Katniss en The Hunger Games y ganó el Óscar a mejor actriz por Silver Linings Playbook?",
+        "answers": [
+          "jennifer lawrence"
+        ],
+        "aliases": [
+          "jennifer shrader lawrence",
+          "jen lawrence",
+          "jlaw",
+          "j-law",
+          "j law",
+          "jennifer laurence"
+        ],
+        "wrong": [
+          "jennifer",
+          "lawrence",
+          "katniss",
+          "hunger games",
+          "jennifer aniston",
+          "jennifer lopez"
+        ],
+        "explain": "Jennifer Lawrence interpretó a Katniss Everdeen en The Hunger Games y ganó el Óscar a mejor actriz por Silver Linings Playbook en la 85.ª ceremonia de los Óscar, en 2013 (Academia)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a esta snowboarder olímpica.",
+        "clues": [
+          "Es una snowboarder estadounidense especializada en el halfpipe.",
+          "En los Juegos Olímpicos de PyeongChang 2018 ganó el oro a los 17 años, y en 2022 se convirtió en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe.",
+          "Ganó la plata en halfpipe en los Juegos de Milán-Cortina 2026, y su nombre de pila es Chloe."
+        ],
+        "answer": "Chloe Kim",
+        "accept": [
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
+        ],
+        "wrong": [
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
+        ],
+        "explain": "Chloe Kim ganó el oro olímpico de halfpipe en PyeongChang 2018 a los 17 años y lo repitió en Beijing 2022, convirtiéndose en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe. Ganó la plata en Milán-Cortina 2026, en Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
     ]
 

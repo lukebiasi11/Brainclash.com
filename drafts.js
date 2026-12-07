@@ -952,15 +952,15 @@ window.ADMIN_DRAFTS = {
     "sports": [
       {
         "type": "mc",
-        "q": "Which pop star, born Abel Tesfaye, released the smash hit \"Blinding Lights\" and headlined the Super Bowl LV halftime show?",
+        "q": "Which artist's 2016 album Starboy debuted at No. 1 on the Billboard 200 and included a title-track hit with Daft Punk?",
         "options": [
           "The Weeknd",
           "Drake",
-          "Post Malone",
-          "Travis Scott"
+          "Frank Ocean",
+          "Childish Gambino"
         ],
         "a": 0,
-        "explain": "The Weeknd, born Abel Tesfaye, released \"Blinding Lights\" and performed the Super Bowl LV halftime show on Feb 7, 2021 (NFL; Billboard)."
+        "explain": "The Weeknd's album Starboy was released on Nov 25, 2016, and debuted at No. 1 on the Billboard 200 dated Dec 17, 2016. The title track, featuring Daft Punk, reached No. 1 on the Billboard Hot 100 dated Jan 7, 2017 (Billboard)."
       },
       {
         "type": "text",
@@ -990,30 +990,37 @@ window.ADMIN_DRAFTS = {
       },
       {
         "type": "reveal",
-        "prompt": "Name this baseball star.",
+        "prompt": "Name this Olympic snowboarder.",
         "clues": [
-          "He is a Japanese-born outfielder who starred for the Seattle Mariners after a legendary career in Japan.",
-          "In 2001, his first MLB season, he won both American League MVP and Rookie of the Year.",
-          "He later reached 3,000 MLB hits, and his first name is Ichiro."
+          "She is an American snowboarder who specializes in the halfpipe.",
+          "At the 2018 PyeongChang Olympics she won gold at age 17, and in 2022 she became the first woman to win back-to-back Olympic halfpipe titles.",
+          "She won halfpipe silver at the 2026 Milan-Cortina Games, and her first name is Chloe."
         ],
-        "answer": "Ichiro Suzuki",
+        "answer": "Chloe Kim",
         "accept": [
-          "Ichiro Suzuki",
-          "Ichiro",
-          "Ichiro Suzuki",
-          "Suzuki Ichiro",
-          "Ichiro Suzuki"
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
         ],
         "wrong": [
-          "suzuki",
-          "hideki matsui",
-          "matsui",
-          "shohei ohtani",
-          "ohtani",
-          "mariners",
-          "seattle"
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
         ],
-        "explain": "Ichiro Suzuki won both the AL MVP and Rookie of the Year awards in 2001 and reached 3,000 MLB hits on Aug 7, 2016. He finished with 3,089 MLB hits (MLB.com; National Baseball Hall of Fame)."
+        "explain": "Chloe Kim won Olympic snowboard halfpipe gold at PyeongChang 2018 at age 17, then repeated at Beijing 2022, becoming the first woman to win consecutive Olympic halfpipe titles. She won silver at Milan-Cortina 2026 in Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
     ],
     "anagram": {
@@ -1871,15 +1878,15 @@ window.ADMIN_DRAFTS_ES = {
     "sports": [
       {
         "type": "mc",
-        "q": "¿Qué estrella del pop, nacida como Abel Tesfaye, lanzó el éxito \"Blinding Lights\" y fue la atracción principal del show de medio tiempo del Super Bowl LV?",
+        "q": "¿Qué artista lanzó en 2016 el álbum Starboy, que debutó en el puesto número 1 del Billboard 200 e incluyó un éxito homónimo con Daft Punk?",
         "options": [
           "The Weeknd",
           "Drake",
-          "Post Malone",
-          "Travis Scott"
+          "Frank Ocean",
+          "Childish Gambino"
         ],
         "a": 0,
-        "explain": "The Weeknd, nacido Abel Tesfaye, lanzó \"Blinding Lights\" y protagonizó el show de medio tiempo del Super Bowl LV el 7 de febrero de 2021 (NFL; Billboard)."
+        "explain": "El álbum Starboy de The Weeknd salió el 25 de noviembre de 2016 y debutó en el puesto número 1 del Billboard 200 con fecha del 17 de diciembre de 2016. El tema homónimo, con Daft Punk, llegó al número 1 del Billboard Hot 100 con fecha del 7 de enero de 2017 (Billboard)."
       },
       {
         "type": "text",
@@ -1907,28 +1914,37 @@ window.ADMIN_DRAFTS_ES = {
       },
       {
         "type": "reveal",
-        "prompt": "Identifica a esta estrella del béisbol.",
+        "prompt": "Identifica a esta snowboarder olímpica.",
         "clues": [
-          "Es un jardinero nacido en Japón que brilló con los Seattle Mariners después de una carrera legendaria en Japón.",
-          "En 2001, su primera temporada en las Grandes Ligas, ganó el MVP de la Liga Americana y el premio al Novato del Año.",
-          "Más tarde llegó a 3,000 hits en las Grandes Ligas, y su nombre de pila es Ichiro."
+          "Es una snowboarder estadounidense especializada en el halfpipe.",
+          "En los Juegos Olímpicos de PyeongChang 2018 ganó el oro a los 17 años, y en 2022 se convirtió en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe.",
+          "Ganó la plata en halfpipe en los Juegos de Milán-Cortina 2026, y su nombre de pila es Chloe."
         ],
-        "answer": "Ichiro Suzuki",
+        "answer": "Chloe Kim",
         "accept": [
-          "Ichiro Suzuki",
-          "Ichiro",
-          "Suzuki Ichiro"
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
         ],
         "wrong": [
-          "suzuki",
-          "hideki matsui",
-          "matsui",
-          "shohei ohtani",
-          "ohtani",
-          "mariners",
-          "seattle"
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
         ],
-        "explain": "Ichiro Suzuki ganó el MVP de la Liga Americana y el premio al Novato del Año en 2001, y llegó a 3,000 hits en las Grandes Ligas el 7 de agosto de 2016. Terminó con 3,089 hits en MLB (MLB.com; Salón de la Fama)."
+        "explain": "Chloe Kim ganó el oro olímpico de halfpipe en PyeongChang 2018 a los 17 años y lo repitió en Beijing 2022, convirtiéndose en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe. Ganó la plata en Milán-Cortina 2026, en Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
     ]
   }
@@ -1949,15 +1965,6 @@ window.ADMIN_REVIEW_FLAGS = {
         "about": "Connor McDavid",
         "note": "Possibly not a household name for a casual player.",
         "swap": "Suggested swap: Mike Tyson — former undisputed heavyweight champion, a widely known sports figure. Not used in any live answer, event, or pin."
-      }
-    }
-  },
-  "2026-12-07": {
-    "sports": {
-      "2": {
-        "about": "Ichiro Suzuki",
-        "note": "Possibly not a household name for a casual player.",
-        "swap": "Suggested swap: Willie Mays — the “Say Hey Kid,” 24-time All-Star, famous for “The Catch.” Not used in any live answer, event, or pin."
       }
     }
   }

@@ -45,7 +45,8 @@
   };
   const DAY_TIMING = {
     "2026-11-29": "standard",
-    "2026-12-03": "relaxed"
+    "2026-12-03": "relaxed",
+    "2026-12-07": "standard"
     // Example for a later date: "2026-12-06": "gentle"
   };
   const DAYS = Object.keys(DAY_TIMING);

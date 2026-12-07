@@ -1393,6 +1393,22 @@ window.CONTENT = {
           "lon": -68.226
         }
       ]
+    },
+
+    // 2026-12-07: 2 pins only (Bruges, Monument Valley).
+    {
+      "pins": [
+        {
+          "name": "Bruges, Belgium",
+          "lat": 51.209,
+          "lon": 3.224
+        },
+        {
+          "name": "Monument Valley, Arizona, USA",
+          "lat": 36.989,
+          "lon": -110.084
+        }
+      ]
     }
 
   ],
@@ -2796,6 +2812,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Jurassic Park opened in the US on June 11, 1993 (AFI Catalog; Box Office Mojo). Titanic opened in the US on Dec 19, 1997 (AFI Catalog; Box Office Mojo; The Numbers). The Lord of the Rings: The Fellowship of the Ring opened in the US on Dec 19, 2001 (Warner Bros.; AFI Catalog; Box Office Mojo). Finding Nemo opened in the US on May 30, 2003 (AFI Catalog; Box Office Mojo). The Dark Knight opened in the US on July 18, 2008 (Warner Bros.; AFI Catalog)."
+    },
+
+    // 2026-12-07: one 5-event timeline (Back to the Future, Forrest Gump, The Office, The Avengers, Oppenheimer).
+    {
+      "type": "timeline",
+      "theme": "From a time-traveling DeLorean to a Hollywood biopic",
+      "events": [
+        [
+          "⏰",
+          "Back to the Future hits theaters",
+          1985
+        ],
+        [
+          "🍫",
+          "Forrest Gump hits theaters",
+          1994
+        ],
+        [
+          "📎",
+          "The Office premieres on NBC",
+          2005
+        ],
+        [
+          "🛡️",
+          "The Avengers hits theaters",
+          2012
+        ],
+        [
+          "☢️",
+          "Oppenheimer hits theaters",
+          2023
+        ]
+      ],
+      "explain": "Back to the Future opened in the US on July 3, 1985 (official site; AFI Catalog; Box Office Mojo). Forrest Gump opened in the US on July 6, 1994 (AFI Catalog; The Numbers). The US version of The Office aired a preview on NBC on March 24, 2005, with the regular-series premiere on March 29, 2005 (NBC / TheFutonCritic; TVWeek). The Avengers opened in the US on May 4, 2012 (Marvel.com; Box Office Mojo). Oppenheimer opened in the US on July 21, 2023 (Universal / Box Office Mojo; The Numbers)."
     }
 
   ],
@@ -5073,6 +5123,82 @@ window.CONTENT = {
         ],
         "explain": "Stevie Wonder, the Motown star behind \"Superstition\" and \"Isn't She Lovely,\" has been blind since infancy (Motown biographies; Kennedy Center)."
       }
+    ],
+
+    // 2026-12-07: MVP (The Weeknd, Jennifer Lawrence, Chloe Kim clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which artist's 2016 album Starboy debuted at No. 1 on the Billboard 200 and included a title-track hit with Daft Punk?",
+        "options": [
+          "The Weeknd",
+          "Drake",
+          "Frank Ocean",
+          "Childish Gambino"
+        ],
+        "a": 0,
+        "explain": "The Weeknd's album Starboy was released on Nov 25, 2016, and debuted at No. 1 on the Billboard 200 dated Dec 17, 2016. The title track, featuring Daft Punk, reached No. 1 on the Billboard Hot 100 dated Jan 7, 2017 (Billboard)."
+      },
+      {
+        "type": "text",
+        "q": "Which American actress played Katniss in The Hunger Games and won a Best Actress Oscar for Silver Linings Playbook?",
+        "answers": [
+          "jennifer lawrence"
+        ],
+        "aliases": [
+          "jennifer shrader lawrence",
+          "jen lawrence",
+          "jlaw",
+          "j-law",
+          "j law",
+          "jennifer laurence"
+        ],
+        "wrong": [
+          "jennifer",
+          "lawrence",
+          "katniss",
+          "hunger games",
+          "jennifer aniston",
+          "jennifer lopez",
+          "j lo",
+          "silver linings playbook"
+        ],
+        "explain": "Jennifer Lawrence played Katniss Everdeen in The Hunger Games and won the Academy Award for Best Actress for Silver Linings Playbook at the 85th Academy Awards in 2013 (Academy of Motion Picture Arts and Sciences)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this Olympic snowboarder.",
+        "clues": [
+          "She is an American snowboarder who specializes in the halfpipe.",
+          "At the 2018 PyeongChang Olympics she won gold at age 17, and in 2022 she became the first woman to win back-to-back Olympic halfpipe titles.",
+          "She won halfpipe silver at the 2026 Milan-Cortina Games, and her first name is Chloe."
+        ],
+        "answer": "Chloe Kim",
+        "accept": [
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
+        ],
+        "wrong": [
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
+        ],
+        "explain": "Chloe Kim won Olympic snowboard halfpipe gold at PyeongChang 2018 at age 17, then repeated at Beijing 2022, becoming the first woman to win consecutive Olympic halfpipe titles. She won silver at Milan-Cortina 2026 in Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
+      }
     ]
 
   ],
@@ -6753,5 +6879,7 @@ window.DAY_OVERRIDES["2026-12-04"] = {"worldRush":70,"history":71,"sports":69,"w
 window.DAY_OVERRIDES["2026-12-05"] = {"worldRush":71,"history":72,"sports":70,"connections":15};
 // 2026-12-06 approved: World (Porto, Acadia), Time Warp, MVP, and Imposter. Slot 5 Path Recall is a separate PR (not pinned here).
 window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"oddOneOut":14};
+// 2026-12-07: World (Bruges, Monument Valley), Time Warp, MVP, and Anagram Rush. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
