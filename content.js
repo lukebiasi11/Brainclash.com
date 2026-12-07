@@ -1409,6 +1409,22 @@ window.CONTENT = {
           "lon": -110.084
         }
       ]
+    },
+
+    // 2026-12-08: 2 pins only (Hallstatt medium-hard, Nashville easy).
+    {
+      "pins": [
+        {
+          "name": "Hallstatt, Austria",
+          "lat": 47.562,
+          "lon": 13.649
+        },
+        {
+          "name": "Nashville, Tennessee, USA",
+          "lat": 36.166,
+          "lon": -86.784
+        }
+      ]
     }
 
   ],
@@ -2846,6 +2862,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Back to the Future opened in the US on July 3, 1985 (official site; AFI Catalog; Box Office Mojo). Forrest Gump opened in the US on July 6, 1994 (AFI Catalog; The Numbers). The US version of The Office aired a preview on NBC on March 24, 2005, with the regular-series premiere on March 29, 2005 (NBC / TheFutonCritic; TVWeek). The Avengers opened in the US on May 4, 2012 (Marvel.com; Box Office Mojo). Oppenheimer opened in the US on July 21, 2023 (Universal / Box Office Mojo; The Numbers)."
+    },
+
+    // 2026-12-08: one 5-event timeline (Mulan, Mean Girls, Shark Tank, Crazy Rich Asians, The Super Mario Bros. Movie). Mean Girls, Shark Tank and Crazy Rich Asians are from Question Writer.
+    {
+      "type": "timeline",
+      "theme": "From a warrior heroine to a plumber's big-screen jump",
+      "events": [
+        [
+          "⚔️",
+          "Disney's Mulan hits theaters",
+          1998
+        ],
+        [
+          "📒",
+          "Mean Girls hits theaters",
+          2004
+        ],
+        [
+          "💼",
+          "Shark Tank premieres on ABC",
+          2009
+        ],
+        [
+          "🥂",
+          "Crazy Rich Asians hits theaters",
+          2018
+        ],
+        [
+          "🍄",
+          "The Super Mario Bros. Movie hits theaters",
+          2023
+        ]
+      ],
+      "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
     }
 
   ],
@@ -5199,6 +5249,83 @@ window.CONTENT = {
         ],
         "explain": "Chloe Kim won Olympic snowboard halfpipe gold at PyeongChang 2018 at age 17, then repeated at Beijing 2022, becoming the first woman to win consecutive Olympic halfpipe titles. She won silver at Milan-Cortina 2026 in Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
+    ],
+
+    // 2026-12-08: MVP (Carli Lloyd MC, Miley Cyrus fill-in, Margot Robbie clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which U.S. midfielder scored a hat-trick, including a shot from midfield, in the first 16 minutes of the 2015 Women's World Cup final against Japan?",
+        "options": [
+          "Carli Lloyd",
+          "Abby Wambach",
+          "Megan Rapinoe",
+          "Alex Morgan"
+        ],
+        "a": 0,
+        "explain": "Carli Lloyd scored a hat-trick in the first 16 minutes of the 2015 Women's World Cup final, including a shot from midfield, as the United States beat Japan 5-2 on July 5, 2015, in Vancouver. FIFA still lists her as the only player to score a Women's World Cup final hat-trick (FIFA; CONCACAF)."
+      },
+      {
+        "type": "text",
+        "q": "Which singer starred as Disney Channel's Hannah Montana and won her first Grammys in 2024 for the breakup anthem \"Flowers\"?",
+        "answers": [
+          "miley cyrus"
+        ],
+        "aliases": [
+          "destiny hope cyrus",
+          "miley ray cyrus",
+          "mylie cyrus",
+          "miley cirus",
+          "miley syrus",
+          "mily cyrus"
+        ],
+        "wrong": [
+          "miley",
+          "cyrus",
+          "hannah montana",
+          "billy ray cyrus",
+          "noah cyrus",
+          "selena gomez",
+          "demi lovato",
+          "flowers"
+        ],
+        "explain": "Miley Cyrus played the title role in Disney Channel's Hannah Montana. \"Flowers\" won Record of the Year and Best Pop Solo Performance at the Grammys on Feb 4, 2024, her first Grammy wins (Recording Academy; Billboard)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this actress.",
+        "clues": [
+          "She is an Australian actress and producer who got her start on the TV soap opera Neighbours.",
+          "Her breakout came in 2013 as Leonardo DiCaprio's on-screen wife in The Wolf of Wall Street, and she later played Harley Quinn in Suicide Squad.",
+          "She starred in and produced Barbie, the highest-grossing film of 2023 worldwide."
+        ],
+        "answer": "Margot Robbie",
+        "accept": [
+          "Margot Robbie",
+          "Margo Robbie",
+          "Margot Robie",
+          "Margot Roby",
+          "Margot Robbi",
+          "Margot Elise Robbie",
+          "Margot Ackerley"
+        ],
+        "wrong": [
+          "margot",
+          "robbie",
+          "barbie",
+          "harley quinn",
+          "naomi",
+          "ryan gosling",
+          "greta gerwig",
+          "emma stone",
+          "scarlett johansson",
+          "nicole kidman",
+          "cate blanchett",
+          "naomi watts",
+          "leonardo dicaprio"
+        ],
+        "explain": "Margot Robbie played Donna Freedman on Neighbours from 2008, broke out as Naomi in The Wolf of Wall Street (2013), played Harley Quinn in Suicide Squad (2016), and starred in and produced Barbie (2023), the year's top-grossing film worldwide (Variety; Biography.com; Box Office Mojo)."
+      }
     ]
 
   ],
@@ -5315,6 +5442,40 @@ window.CONTENT = {
         "LIGHTHOUSE",
         "definition",
         "The Pharos of Alexandria, one of the Seven Wonders, was the most famous one."
+      ]
+    ],
+
+    // 2026-12-08 draft: Unscramble (winter set).
+    [
+      [
+        "SLEIGH",
+        "riddle",
+        "Eight reindeer pull me across the sky on Christmas Eve."
+      ],
+      [
+        "CAUTIOUS",
+        "antonym",
+        "Opposite of reckless."
+      ],
+      [
+        "TRANQUIL",
+        "synonym",
+        "Calm, peaceful, serene."
+      ],
+      [
+        "ECLIPSE",
+        "definition",
+        "What happens when the Moon passes between the Sun and Earth and blocks the Sun's light."
+      ],
+      [
+        "AVALANCHE",
+        "riddle",
+        "Colorado's NHL team is named for this mountain hazard."
+      ],
+      [
+        "FROSTBITE",
+        "definition",
+        "Injury to skin, often on fingers and toes, caused by freezing cold."
       ]
     ]
   ],
@@ -6881,5 +7042,7 @@ window.DAY_OVERRIDES["2026-12-05"] = {"worldRush":71,"history":72,"sports":70,"c
 window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"oddOneOut":14};
 // 2026-12-07: World (Bruges, Monument Valley), Time Warp, MVP, and Anagram Rush. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
+// 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

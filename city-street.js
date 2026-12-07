@@ -9,10 +9,11 @@
    SLOT-5 SCHEDULE. Swap or add dates in DAYS to play City Street on another
    day. Leave a date in the list after it has been played so stored results
    keep the City Street name. Each date names its scene in SCENES: 2026-11-30
-   is the cafe street, 2026-12-04 is Bakery Row. */
+   is the cafe street, 2026-12-04 is Bakery Row, 2026-12-08 is Winter Square
+   (DRAFT until Luke approves it). */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-11-30", "2026-12-04"];
+  const DAYS = ["2026-11-30", "2026-12-04", "2026-12-08"];
   const NAME = "City Street";
   const TIME_MS = 45000;
   const FIND_PTS = 100;
@@ -78,6 +79,30 @@
   const INTRO_1204 = "Eight subtle differences on Bakery Row, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for a flag, a cat, an awning stripe, a bike basket, a plant, a street lamp, a bus sign and the crosswalk. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
   const INTRO_ES_1204 = "Ocho diferencias sutiles en la Calle de las Panaderías, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en una bandera, un gato, una franja del toldo, la canasta de una bicicleta, una planta, una farola, un letrero de autobús y el cruce peatonal. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
 
+  // 2026-12-08 scene: Winter Square. No clock, no flag, no crosswalk, no bus sign and no cat (none of the earlier streets).
+  const DIFFS_1208 = [
+    { id: "smoke", label: "Chimney smoke missing", x: 76, y: 12, r: 14 },
+    { id: "wreath", label: "Wreath on the toy shop door missing", x: 37, y: 136, r: 14 },
+    { id: "star", label: "Tree-top star missing", x: 160, y: 52, r: 14 },
+    { id: "ornament", label: "One tree ornament red vs blue", x: 180, y: 120, r: 12 },
+    { id: "bulb", label: "One string light lit vs dark", x: 274, y: 104, r: 12 },
+    { id: "price", label: "Cocoa sign $3 vs $4", x: 292, y: 176, r: 14 },
+    { id: "nose", label: "Snowman's carrot nose missing", x: 104, y: 156, r: 12 },
+    { id: "sled", label: "Sled red vs green", x: 212, y: 180, r: 15 }
+  ];
+  const DIFF_ES_1208 = {
+    smoke: "Falta el humo de la chimenea",
+    wreath: "Falta la corona en la puerta de la juguetería",
+    star: "Falta la estrella en la punta del árbol",
+    ornament: "Un adorno del árbol rojo vs azul",
+    bulb: "Una luz de la guirnalda encendida vs apagada",
+    price: "Letrero del chocolate $3 vs $4",
+    nose: "Falta la nariz de zanahoria del muñeco de nieve",
+    sled: "Trineo rojo vs verde"
+  };
+  const INTRO_1208 = "Eight subtle differences on Winter Square, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for chimney smoke, a wreath, the tree-top star, an ornament, a string light, a price sign, a snowman and a sled. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
+  const INTRO_ES_1208 = "Ocho diferencias sutiles en la Plaza de Invierno, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en el humo de una chimenea, una corona, la estrella del árbol, un adorno, una luz de la guirnalda, un letrero de precio, un muñeco de nieve y un trineo. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
+
   const HOW = [
     "Both pictures fit on the screen, one above the other (or side by side on a wider screen).",
     "Double-tap a difference to mark it. Single taps and swipes don't count.",
@@ -96,7 +121,8 @@
   // SCENES maps a scheduled date to its picture, its 8 differences and its copy. draw is set below.
   const SCENES = {
     "2026-11-30": { id: "street", diffs: DIFFS, diffEs: DIFF_ES, intro: INTRO, introEs: INTRO_ES, draw: null },
-    "2026-12-04": { id: "bakery", diffs: DIFFS_1204, diffEs: DIFF_ES_1204, intro: INTRO_1204, introEs: INTRO_ES_1204, draw: null }
+    "2026-12-04": { id: "bakery", diffs: DIFFS_1204, diffEs: DIFF_ES_1204, intro: INTRO_1204, introEs: INTRO_ES_1204, draw: null },
+    "2026-12-08": { id: "winter", diffs: DIFFS_1208, diffEs: DIFF_ES_1208, intro: INTRO_1208, introEs: INTRO_ES_1208, draw: null }
   };
   function sceneFor(key) { return on(key) && SCENES[key] ? SCENES[key] : null; }
   function dayPlan(key) {
@@ -433,8 +459,79 @@
     return s;
   }
 
+
+  // Winter Square (2026-12-08). Variant "a" is the original; "b" has the 8 differences in DIFFS_1208.
+  function winterMarkup(variant) {
+    const a = variant === "a";
+    const font = "Bricolage Grotesque,system-ui,sans-serif";
+    let s = "";
+    s += '<rect width="' + VW + '" height="' + VH + '" fill="#7E858F"/>';
+    s += '<rect width="' + VW + '" height="132" fill="#C9DCEB"/>';
+    [[18, 30], [44, 12], [96, 34], [128, 14], [206, 18], [236, 30], [300, 12], [312, 40], [12, 70], [220, 60]].forEach(p => {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6" fill="#FFFFFF"/>';
+    });
+    // left: toy shop with a chimney
+    s += '<rect x="64" y="20" width="12" height="22" fill="#7A3B2E"/><rect x="62" y="18" width="16" height="4" fill="#FFFFFF"/>';
+    if (a) s += '<circle cx="72" cy="12" r="4" fill="#E4E8EE" opacity="0.9"/><circle cx="78" cy="7" r="5" fill="#E4E8EE" opacity="0.85"/><circle cx="86" cy="3" r="5.5" fill="#E4E8EE" opacity="0.8"/>';
+    s += '<rect x="0" y="40" width="100" height="128" fill="#B8503C"/><rect x="0" y="36" width="100" height="8" rx="3" fill="#FFFFFF"/>';
+    s += '<rect x="14" y="54" width="22" height="26" fill="#FCE7A0" stroke="#6E2E22" stroke-width="1.5"/><rect x="62" y="54" width="22" height="26" fill="#FCE7A0" stroke="#6E2E22" stroke-width="1.5"/>';
+    s += '<rect x="10" y="86" width="80" height="17" rx="2" fill="#1F5E43"/>';
+    s += '<text x="50" y="99" text-anchor="middle" font-size="11" font-weight="700" font-family="' + font + '" fill="#FBE8C8">TOYS</text>';
+    s += '<rect x="22" y="116" width="30" height="52" fill="#5E3424"/><circle cx="47" cy="146" r="1.8" fill="#E8C86A"/>';
+    if (a) {
+      s += '<circle cx="37" cy="134" r="7.5" fill="none" stroke="#2E7D32" stroke-width="4"/>';
+      s += '<path d="M33 141 l4 -3 l4 3 l-4 -1 z" fill="#D7263D"/><circle cx="31" cy="130" r="1.3" fill="#D7263D"/><circle cx="43" cy="132" r="1.3" fill="#D7263D"/>';
+    }
+    s += '<rect x="58" y="120" width="34" height="34" fill="#FCE7A0" stroke="#6E2E22" stroke-width="1.5"/>';
+    s += '<circle cx="75" cy="140" r="7" fill="#A86B3C"/><circle cx="75" cy="130" r="5" fill="#A86B3C"/><circle cx="71" cy="126" r="2" fill="#A86B3C"/><circle cx="79" cy="126" r="2" fill="#A86B3C"/>';
+    // middle: town hall behind the square's tree
+    s += '<rect x="100" y="40" width="112" height="128" fill="#E6DCC8"/><polygon points="100,40 156,18 212,40" fill="#D2C4A8"/><polygon points="104,40 156,22 208,40" fill="#FFFFFF" opacity="0.7"/>';
+    [108, 194].forEach(x => { s += '<rect x="' + x + '" y="48" width="10" height="120" fill="#D8CCB2"/>'; });
+    s += '<polygon points="160,58 130,100 190,100" fill="#2F7A46"/><polygon points="160,78 122,130 198,130" fill="#2B7040"/><polygon points="160,100 114,160 206,160" fill="#26663A"/>';
+    s += '<rect x="154" y="160" width="12" height="10" fill="#6B4226"/>';
+    if (a) s += '<polygon points="160,44 162.8,49.5 169,50.2 164.4,54.3 165.8,60.4 160,57.3 154.2,60.4 155.6,54.3 151,50.2 157.2,49.5" fill="#FFD23F" stroke="#C99A0B" stroke-width="0.8"/>';
+    [[146, 92, "#D7263D"], [170, 94, "#F2C230"], [140, 120, "#1E88E5"], [180, 120, a ? "#D7263D" : "#1E88E5"], [160, 112, "#FFFFFF"], [130, 148, "#F2C230"], [188, 148, "#D7263D"], [152, 140, "#D7263D"], [170, 136, "#F2C230"]].forEach(o => {
+      s += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="3.6" fill="' + o[2] + '" stroke="#1D3B2A" stroke-width="0.6"/>';
+    });
+    // right: cocoa cafe with string lights
+    s += '<rect x="212" y="36" width="108" height="132" fill="#4F6D8F"/><rect x="212" y="32" width="108" height="8" rx="3" fill="#FFFFFF"/>';
+    s += '<rect x="226" y="50" width="20" height="24" fill="#FCE7A0" stroke="#33405F" stroke-width="1.5"/><rect x="286" y="50" width="20" height="24" fill="#FCE7A0" stroke="#33405F" stroke-width="1.5"/>';
+    s += '<path d="M220 94 Q266 106 312 94" fill="none" stroke="#2A2A2E" stroke-width="1.2"/>';
+    const bulbs = ["#D7263D", "#2E8B57", "#1E88E5", "#F2C230", "#D7263D", "#2E8B57", "#1E88E5", "#F2C230"];
+    for (let i = 0; i < 8; i++) {
+      const x = 226 + i * 12;
+      const y = 95 + 6 * (1 - Math.pow((x - 266) / 46, 2)) + 3;
+      const lit = a || i !== 4;
+      if (lit && i === 4) s += '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="5" fill="#FFE98A" opacity="0.45"/>';
+      s += '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="2.6" fill="' + (lit ? bulbs[i] : "#6A6A72") + '"/>';
+    }
+    s += '<rect x="226" y="112" width="80" height="13" fill="#3B2A22"/>';
+    s += '<text x="266" y="122" text-anchor="middle" font-size="9" font-weight="700" font-family="' + font + '" fill="#F4E6C8">COCOA</text>';
+    s += '<rect x="226" y="128" width="80" height="40" fill="#3A4A64"/><rect x="232" y="134" width="30" height="28" fill="#FCE7A0" opacity="0.8"/><rect x="270" y="134" width="30" height="28" fill="#FCE7A0" opacity="0.8"/>';
+    // snowy sidewalk and road
+    s += '<rect y="168" width="' + VW + '" height="22" fill="#F4F7FA"/><rect y="188" width="' + VW + '" height="3" fill="#D6DEE6"/>';
+    s += '<path d="M0 226 H320" stroke="#D4C45A" stroke-width="3" stroke-dasharray="12 10" opacity="0.7"/>';
+    s += '<ellipse cx="60" cy="200" rx="22" ry="3" fill="#C2C8D0" opacity="0.7"/><ellipse cx="270" cy="236" rx="26" ry="3" fill="#C2C8D0" opacity="0.7"/>';
+    // snowman
+    s += '<circle cx="100" cy="180" r="10" fill="#FFFFFF" stroke="#C9D3DD" stroke-width="1"/><circle cx="100" cy="166" r="7" fill="#FFFFFF" stroke="#C9D3DD" stroke-width="1"/><circle cx="100" cy="155" r="5.5" fill="#FFFFFF" stroke="#C9D3DD" stroke-width="1"/>';
+    s += '<rect x="95" y="147" width="10" height="3" fill="#1E1E24"/><rect x="97" y="140" width="6" height="8" fill="#1E1E24"/>';
+    s += '<circle cx="98" cy="154" r="0.9" fill="#1E1E24"/><circle cx="102" cy="154" r="0.9" fill="#1E1E24"/>';
+    s += '<path d="M94 160 H106" stroke="#D7263D" stroke-width="2.4"/>';
+    if (a) s += '<polygon points="100.5,155.4 109,156.6 100.5,157.8" fill="#F28C28"/>';
+    // sled, cocoa sign, bench
+    s += '<rect x="199" y="175" width="28" height="8" rx="2" fill="' + (a ? "#D7263D" : "#2E8B57") + '"/>';
+    s += '<path d="M197 186 H229 q4 0 4 -4" fill="none" stroke="#4A4A50" stroke-width="1.6"/><path d="M203 183 V186 M223 183 V186" stroke="#4A4A50" stroke-width="1.4"/>';
+    s += '<polygon points="282,188 286,164 298,164 302,188" fill="#2A2A2E"/><rect x="284" y="166" width="16" height="18" fill="#2F3A33"/>';
+    s += '<text x="292" y="179.5" text-anchor="middle" font-size="9" font-weight="700" font-family="' + font + '" fill="#FFFFFF">' + (a ? "$3" : "$4") + '</text>';
+    s += '<rect x="20" y="178" width="34" height="4" rx="1" fill="#8A5A3A"/><rect x="22" y="182" width="3" height="7" fill="#4A4A50"/><rect x="49" y="182" width="3" height="7" fill="#4A4A50"/>';
+    s += '<rect x="246" y="204" width="64" height="18" rx="4" fill="#2E6FD0"/><rect x="258" y="196" width="34" height="10" rx="3" fill="#2E6FD0"/><rect x="262" y="198" width="26" height="7" fill="#BFD7EA"/><rect x="258" y="195" width="34" height="3" rx="1.5" fill="#FFFFFF"/>';
+    s += '<circle cx="260" cy="224" r="6" fill="#2A2A2E"/><circle cx="296" cy="224" r="6" fill="#2A2A2E"/>';
+    return s;
+  }
+
   SCENES["2026-11-30"].draw = streetMarkup;
   SCENES["2026-12-04"].draw = bakeryMarkup;
+  SCENES["2026-12-08"].draw = winterMarkup;
 
   function makeScene(variant, onTap, scene) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -771,6 +868,7 @@
     fitScene: fitScene, tapDebounced: tapDebounced,
     isIgnoredTarget: isIgnoredTarget, hands: hands, run: run,
     SCENES: SCENES, sceneFor: sceneFor, DIFFS_1204: DIFFS_1204, DIFF_ES_1204: DIFF_ES_1204, INTRO_1204: INTRO_1204, INTRO_ES_1204: INTRO_ES_1204,
+    DIFFS_1208: DIFFS_1208, DIFF_ES_1208: DIFF_ES_1208, INTRO_1208: INTRO_1208, INTRO_ES_1208: INTRO_ES_1208,
     introFor: function (key) { const s = sceneFor(key); return s ? s.intro : INTRO; },
     drawScene: function (key, variant) { const s = sceneFor(key); return s && s.draw ? s.draw(variant) : ""; }
   };
