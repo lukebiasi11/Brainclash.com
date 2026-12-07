@@ -5125,19 +5125,19 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-07: MVP (The Weeknd, Jennifer Lawrence, Willie Mays clue reveal).
+    // 2026-12-07: MVP (The Weeknd, Jennifer Lawrence, Chloe Kim clue reveal).
     [
       {
         "type": "mc",
-        "q": "Which pop star, born Abel Tesfaye, released the smash hit \"Blinding Lights\" and headlined the Super Bowl LV halftime show?",
+        "q": "Which artist's 2016 album Starboy debuted at No. 1 on the Billboard 200 and included a title-track hit with Daft Punk?",
         "options": [
           "The Weeknd",
           "Drake",
-          "Post Malone",
-          "Travis Scott"
+          "Frank Ocean",
+          "Childish Gambino"
         ],
         "a": 0,
-        "explain": "The Weeknd, born Abel Tesfaye, released \"Blinding Lights\" and performed the Super Bowl LV halftime show on Feb 7, 2021 (NFL; Billboard)."
+        "explain": "The Weeknd's album Starboy was released on Nov 25, 2016, and debuted at No. 1 on the Billboard 200 dated Dec 17, 2016. The title track, featuring Daft Punk, reached No. 1 on the Billboard Hot 100 dated Jan 7, 2017 (Billboard)."
       },
       {
         "type": "text",
@@ -5167,45 +5167,37 @@ window.CONTENT = {
       },
       {
         "type": "reveal",
-        "prompt": "Name this baseball star.",
+        "prompt": "Name this Olympic snowboarder.",
         "clues": [
-          "He was a Hall of Fame center fielder who starred for the New York and San Francisco Giants.",
-          "In Game 1 of the 1954 World Series, he made a famous over-the-shoulder catch at the Polo Grounds, and he was the National League MVP that season.",
-          "He was nicknamed the “Say Hey Kid,” hit 660 career home runs, and his first name is Willie."
+          "She is an American snowboarder who specializes in the halfpipe.",
+          "At the 2018 PyeongChang Olympics she won gold at age 17, and in 2022 she became the first woman to win back-to-back Olympic halfpipe titles.",
+          "She won halfpipe silver at the 2026 Milan-Cortina Games, and her first name is Chloe."
         ],
-        "answer": "Willie Mays",
+        "answer": "Chloe Kim",
         "accept": [
-          "Willie Mays",
-          "Willie Howard Mays",
-          "Willie Howard Mays Jr",
-          "Willie Howard Mays Jr.",
-          "Willie Howard Mays, Jr.",
-          "Willi Mays",
-          "Willy Mays",
-          "Willie Mayes",
-          "Mays",
-          "Say Hey Kid",
-          "The Say Hey Kid",
-          "Say-Hey Kid"
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
         ],
         "wrong": [
-          "willie",
-          "barry bonds",
-          "bonds",
-          "hank aaron",
-          "aaron",
-          "mickey mantle",
-          "mantle",
-          "babe ruth",
-          "ruth",
-          "willie mccovey",
-          "mccovey",
-          "willie stargell",
-          "stargell",
-          "giants",
-          "san francisco"
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
         ],
-        "explain": "Willie Mays, the “Say Hey Kid,” was a 24-time All-Star and the National League MVP in 1954 and 1965. In Game 1 of the 1954 World Series at the Polo Grounds, he made the over-the-shoulder play known as “The Catch.” He finished with 660 home runs and was elected to the National Baseball Hall of Fame in 1979 (National Baseball Hall of Fame; Baseball-Reference; MLB.com)."
+        "explain": "Chloe Kim won Olympic snowboard halfpipe gold at PyeongChang 2018 at age 17, then repeated at Beijing 2022, becoming the first woman to win consecutive Olympic halfpipe titles. She won silver at Milan-Cortina 2026 in Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
     ]
 

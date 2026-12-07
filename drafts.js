@@ -952,15 +952,15 @@ window.ADMIN_DRAFTS = {
     "sports": [
       {
         "type": "mc",
-        "q": "Which pop star, born Abel Tesfaye, released the smash hit \"Blinding Lights\" and headlined the Super Bowl LV halftime show?",
+        "q": "Which artist's 2016 album Starboy debuted at No. 1 on the Billboard 200 and included a title-track hit with Daft Punk?",
         "options": [
           "The Weeknd",
           "Drake",
-          "Post Malone",
-          "Travis Scott"
+          "Frank Ocean",
+          "Childish Gambino"
         ],
         "a": 0,
-        "explain": "The Weeknd, born Abel Tesfaye, released \"Blinding Lights\" and performed the Super Bowl LV halftime show on Feb 7, 2021 (NFL; Billboard)."
+        "explain": "The Weeknd's album Starboy was released on Nov 25, 2016, and debuted at No. 1 on the Billboard 200 dated Dec 17, 2016. The title track, featuring Daft Punk, reached No. 1 on the Billboard Hot 100 dated Jan 7, 2017 (Billboard)."
       },
       {
         "type": "text",
@@ -990,45 +990,37 @@ window.ADMIN_DRAFTS = {
       },
       {
         "type": "reveal",
-        "prompt": "Name this baseball star.",
+        "prompt": "Name this Olympic snowboarder.",
         "clues": [
-          "He was a Hall of Fame center fielder who starred for the New York and San Francisco Giants.",
-          "In Game 1 of the 1954 World Series, he made a famous over-the-shoulder catch at the Polo Grounds, and he was the National League MVP that season.",
-          "He was nicknamed the “Say Hey Kid,” hit 660 career home runs, and his first name is Willie."
+          "She is an American snowboarder who specializes in the halfpipe.",
+          "At the 2018 PyeongChang Olympics she won gold at age 17, and in 2022 she became the first woman to win back-to-back Olympic halfpipe titles.",
+          "She won halfpipe silver at the 2026 Milan-Cortina Games, and her first name is Chloe."
         ],
-        "answer": "Willie Mays",
+        "answer": "Chloe Kim",
         "accept": [
-          "Willie Mays",
-          "Willie Howard Mays",
-          "Willie Howard Mays Jr",
-          "Willie Howard Mays Jr.",
-          "Willie Howard Mays, Jr.",
-          "Willi Mays",
-          "Willy Mays",
-          "Willie Mayes",
-          "Mays",
-          "Say Hey Kid",
-          "The Say Hey Kid",
-          "Say-Hey Kid"
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
         ],
         "wrong": [
-          "willie",
-          "barry bonds",
-          "bonds",
-          "hank aaron",
-          "aaron",
-          "mickey mantle",
-          "mantle",
-          "babe ruth",
-          "ruth",
-          "willie mccovey",
-          "mccovey",
-          "willie stargell",
-          "stargell",
-          "giants",
-          "san francisco"
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
         ],
-        "explain": "Willie Mays, the “Say Hey Kid,” was a 24-time All-Star and the National League MVP in 1954 and 1965. In Game 1 of the 1954 World Series at the Polo Grounds, he made the over-the-shoulder play known as “The Catch.” He finished with 660 home runs and was elected to the National Baseball Hall of Fame in 1979 (National Baseball Hall of Fame; Baseball-Reference; MLB.com)."
+        "explain": "Chloe Kim won Olympic snowboard halfpipe gold at PyeongChang 2018 at age 17, then repeated at Beijing 2022, becoming the first woman to win consecutive Olympic halfpipe titles. She won silver at Milan-Cortina 2026 in Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
     ],
     "anagram": {
@@ -1886,15 +1878,15 @@ window.ADMIN_DRAFTS_ES = {
     "sports": [
       {
         "type": "mc",
-        "q": "¿Qué estrella del pop, nacida como Abel Tesfaye, lanzó el éxito \"Blinding Lights\" y fue la atracción principal del show de medio tiempo del Super Bowl LV?",
+        "q": "¿Qué artista lanzó en 2016 el álbum Starboy, que debutó en el puesto número 1 del Billboard 200 e incluyó un éxito homónimo con Daft Punk?",
         "options": [
           "The Weeknd",
           "Drake",
-          "Post Malone",
-          "Travis Scott"
+          "Frank Ocean",
+          "Childish Gambino"
         ],
         "a": 0,
-        "explain": "The Weeknd, nacido Abel Tesfaye, lanzó \"Blinding Lights\" y protagonizó el show de medio tiempo del Super Bowl LV el 7 de febrero de 2021 (NFL; Billboard)."
+        "explain": "El álbum Starboy de The Weeknd salió el 25 de noviembre de 2016 y debutó en el puesto número 1 del Billboard 200 con fecha del 17 de diciembre de 2016. El tema homónimo, con Daft Punk, llegó al número 1 del Billboard Hot 100 con fecha del 7 de enero de 2017 (Billboard)."
       },
       {
         "type": "text",
@@ -1922,45 +1914,37 @@ window.ADMIN_DRAFTS_ES = {
       },
       {
         "type": "reveal",
-        "prompt": "Identifica a esta estrella del béisbol.",
+        "prompt": "Identifica a esta snowboarder olímpica.",
         "clues": [
-          "Fue un jardinero central del Salón de la Fama que brilló con los Giants de Nueva York y de San Francisco.",
-          "En el Juego 1 de la Serie Mundial de 1954, hizo una famosa atrapada por encima del hombro en el Polo Grounds, y fue el MVP de la Liga Nacional esa temporada.",
-          "Lo apodaban el “Say Hey Kid,” bateó 660 jonrones en su carrera, y su nombre de pila es Willie."
+          "Es una snowboarder estadounidense especializada en el halfpipe.",
+          "En los Juegos Olímpicos de PyeongChang 2018 ganó el oro a los 17 años, y en 2022 se convirtió en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe.",
+          "Ganó la plata en halfpipe en los Juegos de Milán-Cortina 2026, y su nombre de pila es Chloe."
         ],
-        "answer": "Willie Mays",
+        "answer": "Chloe Kim",
         "accept": [
-          "Willie Mays",
-          "Willie Howard Mays",
-          "Willie Howard Mays Jr",
-          "Willie Howard Mays Jr.",
-          "Willie Howard Mays, Jr.",
-          "Willi Mays",
-          "Willy Mays",
-          "Willie Mayes",
-          "Mays",
-          "Say Hey Kid",
-          "The Say Hey Kid",
-          "Say-Hey Kid"
+          "Chloe Kim",
+          "Cloe Kim",
+          "Chloe Kym",
+          "Chloe Kimm",
+          "Chloé Kim",
+          "Chloe Kimn"
         ],
         "wrong": [
-          "willie",
-          "barry bonds",
-          "bonds",
-          "hank aaron",
-          "aaron",
-          "mickey mantle",
-          "mantle",
-          "babe ruth",
-          "ruth",
-          "willie mccovey",
-          "mccovey",
-          "willie stargell",
-          "stargell",
-          "giants",
-          "san francisco"
+          "chloe",
+          "kim",
+          "shaun white",
+          "white",
+          "kelly clark",
+          "torah bright",
+          "kaitlyn farrington",
+          "gaon choi",
+          "choi gaon",
+          "halfpipe",
+          "snowboard",
+          "pyeongchang",
+          "pyongchang"
         ],
-        "explain": "Willie Mays, el “Say Hey Kid,” fue 24 veces All-Star y el MVP de la Liga Nacional en 1954 y 1965. En el Juego 1 de la Serie Mundial de 1954, en el Polo Grounds, hizo la atrapada por encima del hombro conocida como “The Catch.” Terminó con 660 jonrones y fue elegido para el Salón de la Fama del Béisbol en 1979 (Salón de la Fama; Baseball-Reference; MLB.com)."
+        "explain": "Chloe Kim ganó el oro olímpico de halfpipe en PyeongChang 2018 a los 17 años y lo repitió en Beijing 2022, convirtiéndose en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe. Ganó la plata en Milán-Cortina 2026, en Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
       }
     ]
   }
