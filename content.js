@@ -5251,19 +5251,19 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-08: MVP (Billie Jean King MC, Miley Cyrus fill-in, Margot Robbie clue reveal).
+    // 2026-12-08: MVP (Carli Lloyd MC, Miley Cyrus fill-in, Margot Robbie clue reveal).
     [
       {
         "type": "mc",
-        "q": "Which tennis star beat Bobby Riggs 6-4, 6-3, 6-3 in the 1973 \"Battle of the Sexes\" at the Houston Astrodome?",
+        "q": "Which U.S. midfielder scored a hat-trick, including a shot from midfield, in the first 16 minutes of the 2015 Women's World Cup final against Japan?",
         "options": [
-          "Billie Jean King",
-          "Margaret Court",
-          "Chris Evert",
-          "Evonne Goolagong"
+          "Carli Lloyd",
+          "Abby Wambach",
+          "Megan Rapinoe",
+          "Alex Morgan"
         ],
         "a": 0,
-        "explain": "Billie Jean King beat Bobby Riggs 6-4, 6-3, 6-3 on Sept 20, 1973, at the Houston Astrodome, before about 90 million TV viewers worldwide. Riggs had beaten Margaret Court earlier that year (billiejeanking.com; AP; The New York Times)."
+        "explain": "Carli Lloyd scored a hat-trick in the first 16 minutes of the 2015 Women's World Cup final, including a shot from midfield, as the United States beat Japan 5-2 on July 5, 2015, in Vancouver. FIFA still lists her as the only player to score a Women's World Cup final hat-trick (FIFA; CONCACAF)."
       },
       {
         "type": "text",
@@ -7042,7 +7042,7 @@ window.DAY_OVERRIDES["2026-12-05"] = {"worldRush":71,"history":72,"sports":70,"c
 window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"oddOneOut":14};
 // 2026-12-07: World (Bruges, Monument Valley), Time Warp, MVP, and Anagram Rush. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
-// 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Billie Jean King, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
+// 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

@@ -4383,15 +4383,15 @@ window.CONTENT_ES = {
     [
       {
         "type": "mc",
-        "q": "¿Qué estrella del tenis venció a Bobby Riggs 6-4, 6-3, 6-3 en la \"Batalla de los sexos\" de 1973, en el Astrodome de Houston?",
+        "q": "¿Qué mediocampista de EE. UU. anotó un triplete, incluido un gol desde mitad de cancha, en los primeros 16 minutos de la final del Mundial Femenino 2015 contra Japón?",
         "options": [
-          "Billie Jean King",
-          "Margaret Court",
-          "Chris Evert",
-          "Evonne Goolagong"
+          "Carli Lloyd",
+          "Abby Wambach",
+          "Megan Rapinoe",
+          "Alex Morgan"
         ],
         "a": 0,
-        "explain": "Billie Jean King venció a Bobby Riggs 6-4, 6-3, 6-3 el 20 de septiembre de 1973 en el Astrodome de Houston, ante unos 90 millones de televidentes en todo el mundo. Riggs había vencido a Margaret Court ese mismo año (billiejeanking.com; AP; The New York Times)."
+        "explain": "Carli Lloyd marcó un hat-trick en los primeros 16 minutos de la final del Mundial femenino de 2015, incluido un gol desde medio campo, en la victoria 5-2 de Estados Unidos sobre Japón el 5 de julio de 2015, en Vancouver. La FIFA la sigue citando como la única jugadora en marcar un hat-trick en una final del Mundial femenino (FIFA; CONCACAF)."
       },
       {
         "type": "text",
