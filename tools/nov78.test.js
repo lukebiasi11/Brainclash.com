@@ -165,6 +165,6 @@ t(JSON.stringify(E.wordFlip[10].map(w => [w[0], w[2]])) === JSON.stringify([
 eq(E.sports[38][1].answers[0], "oilers", "Spanish Oilers answer still present");
 eq(E.sports[39][1].answers[0], "brett favre", "Spanish Favre answer still present");
 eq(E.worldRush[38].pins[0].name, "Tirana, Albania", "Spanish Tirana pin still present");
-t(E.sports[40] == null && E.thinkFast[20] == null, "Nov 9+ Spanish slots stay empty");
+t(E.sports[40] != null && E.thinkFast[20] != null, "Nov 9+ Spanish slots were filled in the Dec 7 QA content pass (PR B)");
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

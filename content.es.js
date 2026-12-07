@@ -5803,3 +5803,1832 @@ window.CONTENT_ES = {
     ]
  ]
 };
+
+// ===== Dec 7 QA (PR B): Spanish for items that played Oct 23 – Dec 7 and were still English in Spanish mode. =====
+// Only the translatable fields are listed: app.js esMerge() fills everything else (coordinates, answer keys, years, images) from content.js.
+// null inside an array keeps the English entry at that position. Typed-answer lists keep the English answers and append Spanish ones.
+(function (E) {
+  const add = (k, items) => { Object.keys(items).forEach(i => { if (E[k][i] == null) E[k][i] = items[i]; }); };
+  add("worldRush", {
+   "0": {
+    "pins": [
+     {
+      "name": "Tiflis, Georgia"
+     },
+     {
+      "name": "Asunción, Paraguay"
+     }
+    ],
+    "mc": {
+     "q": "¿En qué país está la ciudad histórica de Tombuctú?",
+     "options": [
+      "Níger",
+      "Malí",
+      "Mauritania",
+      "Chad"
+     ]
+    }
+   },
+   "1": {
+    "pins": [
+     {
+      "name": "Taskent, Uzbekistán"
+     },
+     {
+      "name": "Lusaka, Zambia"
+     }
+    ],
+    "mc": {
+     "q": "¿Por qué ciudad pasa el estrecho del Bósforo?",
+     "options": [
+      "Atenas",
+      "Estambul",
+      "El Cairo",
+      "Odesa"
+     ]
+    }
+   },
+   "2": {
+    "pins": [
+     {
+      "name": "La Valeta, Malta"
+     },
+     {
+      "name": "Kampala, Uganda"
+     }
+    ],
+    "mc": {
+     "q": "¿En qué país está el complejo de templos de Angkor Wat?",
+     "options": [
+      "Tailandia",
+      "Laos",
+      "Camboya",
+      "Vietnam"
+     ]
+    }
+   },
+   "3": {
+    "pins": [
+     {
+      "name": "Windhoek, Namibia"
+     },
+     {
+      "name": "Riga, Letonia"
+     }
+    ],
+    "mc": {
+     "q": "¿Qué cordillera forma gran parte de la frontera entre Francia y España?",
+     "options": [
+      "Alpes",
+      "Apeninos",
+      "Pirineos",
+      "Cárpatos"
+     ]
+    }
+   },
+   "13": {
+    "pins": [
+     {
+      "name": "Dubái, EAU"
+     },
+     {
+      "name": "Río de Janeiro, Brasil"
+     }
+    ],
+    "mc": {
+     "q": "¿Cuál es la capital de Nueva Zelanda?",
+     "options": [
+      "Auckland",
+      "Queenstown",
+      "Christchurch",
+      "Wellington"
+     ]
+    }
+   },
+   "14": {
+    "pins": [
+     {
+      "name": "Atenas, Grecia"
+     },
+     {
+      "name": "Singapur"
+     }
+    ],
+    "mc": {
+     "q": "¿En qué país se encuentra casi todo el desierto de Atacama?",
+     "options": [
+      "Chile",
+      "Perú",
+      "Argentina",
+      "Bolivia"
+     ]
+    }
+   },
+   "15": {
+    "pins": [
+     {
+      "name": "Estocolmo, Suecia"
+     },
+     {
+      "name": "Bogotá, Colombia"
+     }
+    ],
+    "mc": {
+     "q": "El Salto Ángel, la caída de agua ininterrumpida más alta del mundo, está en ¿qué país?",
+     "options": [
+      "Brasil",
+      "Colombia",
+      "Guyana",
+      "Venezuela"
+     ]
+    }
+   },
+   "16": {
+    "pins": [
+     {
+      "name": "Adís Abeba, Etiopía"
+     },
+     {
+      "name": "Chicago, EE. UU."
+     }
+    ],
+    "mc": {
+     "q": "¿Cuál es la sede del gobierno federal de Suiza?",
+     "options": [
+      "Berna",
+      "Ginebra",
+      "Zúrich",
+      "Basilea"
+     ]
+    }
+   },
+   "17": {
+    "pins": [
+     {
+      "name": "Pekín, China"
+     },
+     {
+      "name": "Dublín, Irlanda"
+     }
+    ],
+    "mc": {
+     "q": "El lago Titicaca está en la frontera entre Perú y ¿qué otro país?",
+     "options": [
+      "Chile",
+      "Ecuador",
+      "Bolivia",
+      "Brasil"
+     ]
+    }
+   },
+   "32": {
+    "pins": [
+     {
+      "name": "Vilna, Lituania"
+     },
+     {
+      "name": "Quito, Ecuador"
+     }
+    ],
+    "mc": {
+     "q": "La antigua ciudad excavada en la roca, Petra, está en ¿qué país?",
+     "options": [
+      "Jordania",
+      "Egipto",
+      "Siria",
+      "Líbano"
+     ]
+    }
+   },
+   "40": {
+    "pins": [
+     {
+      "name": "Lisboa, Portugal"
+     },
+     {
+      "name": "Hong Kong"
+     }
+    ],
+    "mc": {
+     "q": "El círculo de piedras prehistórico de Stonehenge está en ¿qué país?",
+     "options": [
+      "Irlanda",
+      "Inglaterra",
+      "Francia",
+      "Escocia"
+     ]
+    }
+   },
+   "41": {
+    "pins": [
+     {
+      "name": "Nueva York, EE. UU."
+     },
+     {
+      "name": "Kuala Lumpur, Malasia"
+     }
+    ],
+    "mc": {
+     "q": "¿Cuál es el país más grande de Sudamérica por superficie?",
+     "options": [
+      "Argentina",
+      "Perú",
+      "Colombia",
+      "Brasil"
+     ]
+    }
+   },
+   "42": {
+    "pins": [
+     {
+      "name": "Budapest, Hungría"
+     },
+     {
+      "name": "Shanghái, China"
+     }
+    ],
+    "mc": {
+     "q": "¿Qué país tiene más habitantes en el mundo?",
+     "options": [
+      "China",
+      "Estados Unidos",
+      "India",
+      "Indonesia"
+     ]
+    }
+   },
+   "44": {
+    "pins": [
+     {
+      "name": "Venecia, Italia"
+     },
+     {
+      "name": "Kioto, Japón"
+     }
+    ],
+    "mc": {
+     "q": "El Mont Blanc, la cima más alta de los Alpes, está en la frontera entre Italia y ¿qué otro país?",
+     "options": [
+      "Suiza",
+      "Francia",
+      "Austria",
+      "Alemania"
+     ]
+    }
+   },
+   "50": {
+    "pins": [
+     {
+      "name": "Lago del Cráter, Oregón, EE. UU."
+     },
+     {
+      "name": "Castillo de Neuschwanstein, Alemania"
+     }
+    ],
+    "mc": {
+     "q": "Este es solo un fragmento de la bandera de un país. ¿De qué país es?",
+     "options": [
+      "India",
+      "Níger",
+      "Bangladés",
+      "Sri Lanka"
+     ],
+     "explain": "La rueda azul de 24 radios (Chakra de Ashoka) está en el centro de la franja blanca de la bandera de la India."
+    }
+   },
+   "53": {
+    "pins": [
+     {
+      "name": "Torres del Paine, Chile"
+     },
+     {
+      "name": "Parque Nacional Redwood, California, EE. UU."
+     }
+    ],
+    "mc": {
+     "q": "¿De qué país es esta bandera?",
+     "options": [
+      "Grecia",
+      "Finlandia",
+      "Israel",
+      "Uruguay"
+     ],
+     "explain": "La bandera de Grecia tiene nueve franjas azules y blancas y una cruz blanca sobre un cantón azul."
+    }
+   },
+   "57": {
+    "pins": [
+     {
+      "name": "Plymouth Rock, Massachusetts, EE. UU."
+     },
+     {
+      "name": "Nápoles, Italia"
+     }
+    ],
+    "mc": {
+     "q": "¿Cuál de estos alimentos de la mesa de Acción de Gracias es originario de Norteamérica?",
+     "options": [
+      "Trigo",
+      "Arándanos rojos",
+      "Arvejas",
+      "Zanahorias"
+     ],
+     "explain": "Los arándanos rojos son originarios del este de Norteamérica. El trigo viene del suroeste de Asia, las arvejas de la región mediterránea y el suroeste de Asia, y las zanahorias de Europa y el suroeste de Asia."
+    }
+   }
+  });
+  add("history", {
+   "0": {
+    "r1": {
+     "theme": "Inventos modernos",
+     "events": [
+      [
+       null,
+       "Se patenta el teléfono"
+      ],
+      [
+       null,
+       "La bombilla de Edison"
+      ],
+      [
+       null,
+       "Primer vuelo de los hermanos Wright"
+      ],
+      [
+       null,
+       "Primera demostración de televisión"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Historia universal",
+     "events": [
+      [
+       null,
+       "La peste negra llega a Europa"
+      ],
+      [
+       null,
+       "Colón llega a América"
+      ],
+      [
+       null,
+       "Declaración de Independencia"
+      ],
+      [
+       null,
+       "Se completa la Torre Eiffel"
+      ],
+      [
+       null,
+       "Alunizaje del Apolo 11"
+      ]
+     ]
+    }
+   },
+   "1": {
+    "r1": {
+     "theme": "Marcas",
+     "events": [
+      [
+       null,
+       "Se inventa la Coca-Cola"
+      ],
+      [
+       null,
+       "Los hermanos McDonald abren su primer restaurante"
+      ],
+      [
+       null,
+       "Se funda Apple"
+      ],
+      [
+       null,
+       "Se funda Google"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Guerras y revoluciones",
+     "events": [
+      [
+       null,
+       "Batalla de Hastings"
+      ],
+      [
+       null,
+       "Se firma la Carta Magna"
+      ],
+      [
+       null,
+       "Comienza la Revolución estadounidense"
+      ],
+      [
+       null,
+       "Toma de la Bastilla"
+      ],
+      [
+       null,
+       "Comienza la Primera Guerra Mundial"
+      ]
+     ]
+    }
+   },
+   "2": {
+    "r1": {
+     "theme": "Tecnología",
+     "events": [
+      [
+       null,
+       "Imprenta de Gutenberg"
+      ],
+      [
+       null,
+       "Primera locomotora de vapor"
+      ],
+      [
+       null,
+       "Primeras transmisiones inalámbricas de Marconi"
+      ],
+      [
+       null,
+       "Se inventa la World Wide Web"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Grandes descubrimientos",
+     "events": [
+      [
+       null,
+       "El telescopio de Galileo"
+      ],
+      [
+       null,
+       "Los Principia de Newton"
+      ],
+      [
+       null,
+       "El origen de las especies de Darwin"
+      ],
+      [
+       null,
+       "Curie descubre el radio"
+      ],
+      [
+       null,
+       "Se descubre la penicilina"
+      ]
+     ]
+    }
+   },
+   "3": {
+    "r1": {
+     "theme": "Historia del deporte",
+     "events": [
+      [
+       null,
+       "Primeros Juegos Olímpicos modernos"
+      ],
+      [
+       null,
+       "Primera Copa Mundial de la FIFA"
+      ],
+      [
+       null,
+       "Primer Super Bowl"
+      ],
+      [
+       null,
+       "Primer título de Michael Jordan"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Antigüedad y Edad Media",
+     "events": [
+      [
+       null,
+       "Se construye la Gran Pirámide de Guiza"
+      ],
+      [
+       null,
+       "Fundación de Roma (según la leyenda)"
+      ],
+      [
+       null,
+       "Asesinato de Julio César"
+      ],
+      [
+       null,
+       "Cae el Imperio romano de Occidente"
+      ],
+      [
+       null,
+       "Marco Polo llega a China"
+      ]
+     ]
+    }
+   },
+   "13": {
+    "r1": {
+     "theme": "Empresas",
+     "events": [
+      [
+       null,
+       "Se funda Ford Motor Company"
+      ],
+      [
+       null,
+       "Se funda Disney"
+      ],
+      [
+       null,
+       "Se funda Microsoft"
+      ],
+      [
+       null,
+       "Se funda Netflix"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Revoluciones",
+     "events": [
+      [
+       null,
+       "Comienza la guerra civil inglesa"
+      ],
+      [
+       null,
+       "Revolución Gloriosa"
+      ],
+      [
+       null,
+       "Comienza la Revolución haitiana"
+      ],
+      [
+       null,
+       "Comienza la guerra de Independencia de México"
+      ],
+      [
+       null,
+       "Comienzan las revoluciones de 1848"
+      ]
+     ]
+    }
+   },
+   "14": {
+    "r1": {
+     "theme": "Desastres",
+     "events": [
+      [
+       null,
+       "Gran Incendio de Londres"
+      ],
+      [
+       null,
+       "Erupción del Krakatoa"
+      ],
+      [
+       null,
+       "Terremoto de San Francisco"
+      ],
+      [
+       null,
+       "Desastre del Hindenburg"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Historia de las mujeres",
+     "events": [
+      [
+       null,
+       "Convención de Seneca Falls"
+      ],
+      [
+       null,
+       "Nueva Zelanda concede el voto a las mujeres"
+      ],
+      [
+       null,
+       "Amelia Earhart cruza el Atlántico en solitario"
+      ],
+      [
+       null,
+       "Valentina Tereshkova viaja al espacio"
+      ],
+      [
+       null,
+       "Margaret Thatcher se convierte en primera ministra del Reino Unido"
+      ]
+     ]
+    }
+   },
+   "15": {
+    "r1": {
+     "theme": "Comunicación",
+     "events": [
+      [
+       null,
+       "Morse envía «What hath God wrought»"
+      ],
+      [
+       null,
+       "Primer cable telegráfico transatlántico"
+      ],
+      [
+       null,
+       "Señal de radio transatlántica de Marconi"
+      ],
+      [
+       null,
+       "Primera llamada con un teléfono móvil de mano"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Edad Media",
+     "events": [
+      [
+       null,
+       "Incursión vikinga en Lindisfarne"
+      ],
+      [
+       null,
+       "Comienza la Primera Cruzada"
+      ],
+      [
+       null,
+       "Comienza la guerra de los Cien Años"
+      ],
+      [
+       null,
+       "Ejecutan a Juana de Arco"
+      ],
+      [
+       null,
+       "Tratado de Tordesillas"
+      ]
+     ]
+    }
+   },
+   "16": {
+    "r1": {
+     "theme": "Momentos deportivos",
+     "events": [
+      [
+       null,
+       "Babe Ruth conecta 60 jonrones"
+      ],
+      [
+       null,
+       "Jesse Owens gana 4 oros en Berlín"
+      ],
+      [
+       null,
+       "Debut de Jackie Robinson en las Grandes Ligas"
+      ],
+      [
+       null,
+       "Bannister corre la milla en menos de cuatro minutos"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Guerra Fría",
+     "events": [
+      [
+       null,
+       "Se funda la OTAN"
+      ],
+      [
+       null,
+       "Comienza la guerra de Corea"
+      ],
+      [
+       null,
+       "Invasión de Bahía de Cochinos"
+      ],
+      [
+       null,
+       "Nixon visita China"
+      ],
+      [
+       null,
+       "Se disuelve la Unión Soviética"
+      ]
+     ]
+    }
+   },
+   "17": {
+    "r1": {
+     "theme": "Videojuegos",
+     "events": [
+      [
+       null,
+       "Sale Pong"
+      ],
+      [
+       null,
+       "Sale Pac-Man"
+      ],
+      [
+       null,
+       "Sale la Game Boy"
+      ],
+      [
+       null,
+       "Sale la PlayStation (Japón)"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Renacimiento y Reforma",
+     "events": [
+      [
+       null,
+       "Se termina el techo de la Capilla Sixtina"
+      ],
+      [
+       null,
+       "Las 95 tesis de Lutero"
+      ],
+      [
+       null,
+       "Nace Shakespeare"
+      ],
+      [
+       null,
+       "Se publica la Biblia del rey Jacobo"
+      ],
+      [
+       null,
+       "El Mayflower llega a América"
+      ]
+     ]
+    }
+   },
+   "32": {
+    "r1": {
+     "theme": "Novelas clásicas",
+     "events": [
+      [
+       null,
+       "Se publica Frankenstein"
+      ],
+      [
+       null,
+       "Se publica Alicia en el país de las maravillas"
+      ],
+      [
+       null,
+       "Se publica Drácula"
+      ],
+      [
+       null,
+       "Se publica El gran Gatsby"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Del Renacimiento a los piratas",
+     "events": [
+      [
+       null,
+       "Se termina el David de Miguel Ángel"
+      ],
+      [
+       null,
+       "Decapitan a Ana Bolena"
+      ],
+      [
+       null,
+       "Se inaugura el Teatro del Globo de Shakespeare"
+      ],
+      [
+       null,
+       "Comienzan los juicios de brujas de Salem"
+      ],
+      [
+       null,
+       "Muere Barbanegra en combate"
+      ]
+     ]
+    }
+   },
+   "40": {
+    "r1": {
+     "theme": "Exploradores y descubrimientos",
+     "events": [
+      [
+       null,
+       "Marco Polo sale de la Venecia medieval en su viaje a Asia"
+      ],
+      [
+       null,
+       "La expedición iniciada por Magallanes completa la primera vuelta al mundo"
+      ],
+      [
+       null,
+       "Charles Darwin zarpa en el HMS Beagle, antes de publicar su teoría de la evolución"
+      ],
+      [
+       null,
+       "Sojourner, el primer róver de la NASA en Marte, explora el planeta rojo"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Batallas famosas",
+     "events": [
+      [
+       null,
+       "Bunker Hill: milicianos coloniales se enfrentan a tropas británicas cerca de Boston al inicio de la Revolución estadounidense"
+      ],
+      [
+       null,
+       "Yorktown: rendición británica en la guerra de Independencia de EE. UU."
+      ],
+      [
+       null,
+       "Gettysburg: los ejércitos de la Unión y la Confederación chocan en la guerra civil de EE. UU."
+      ],
+      [
+       null,
+       "El Somme: una gran batalla de la Primera Guerra Mundial"
+      ],
+      [
+       null,
+       "Midway: una gran batalla naval entre EE. UU. y Japón en la Segunda Guerra Mundial"
+      ]
+     ]
+    }
+   },
+   "41": {
+    "r1": {
+     "theme": "Grandes éxitos de taquilla",
+     "events": [
+      [
+       null,
+       "Se estrena King Kong"
+      ],
+      [
+       null,
+       "Se estrena E.T."
+      ],
+      [
+       null,
+       "Se estrena El rey león"
+      ],
+      [
+       null,
+       "Se estrena Avatar"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Mujeres que hicieron historia",
+     "events": [
+      [
+       null,
+       "Florence Nightingale abre su escuela de enfermería"
+      ],
+      [
+       null,
+       "La Madre Teresa funda las Misioneras de la Caridad"
+      ],
+      [
+       null,
+       "Indira Gandhi se convierte en primera ministra de la India"
+      ],
+      [
+       null,
+       "Sally Ride se convierte en la primera estadounidense en el espacio"
+      ],
+      [
+       null,
+       "Kamala Harris se convierte en vicepresidenta de EE. UU."
+      ]
+     ]
+    }
+   },
+   "42": {
+    "r1": {
+     "theme": "Debuts de la cultura pop",
+     "events": [
+      [
+       null,
+       "Superman debuta en Action Comics n.º 1"
+      ],
+      [
+       null,
+       "Debuta la tira cómica Peanuts"
+      ],
+      [
+       null,
+       "Salen los primeros juegos de Pokémon"
+      ],
+      [
+       null,
+       "Sale Fortnite"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Hitos del cine animado",
+     "events": [
+      [
+       null,
+       "Se estrena el Pinocho original animado de Disney"
+      ],
+      [
+       null,
+       "Se estrena La sirenita original animada de Disney"
+      ],
+      [
+       null,
+       "Se estrena Buscando a Nemo"
+      ],
+      [
+       null,
+       "Se estrena la primera película de Mi villano favorito"
+      ],
+      [
+       null,
+       "Se estrena Encanto"
+      ]
+     ]
+    }
+   },
+   "44": {
+    "r1": {
+     "theme": "Descubrimientos del cielo",
+     "events": [
+      [
+       null,
+       "Se descubre Urano"
+      ],
+      [
+       null,
+       "Se descubre Neptuno"
+      ],
+      [
+       null,
+       "Se descubre Plutón"
+      ],
+      [
+       null,
+       "Plutón es reclasificado como planeta enano"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Libros que cambiaron mentes",
+     "events": [
+      [
+       null,
+       "La riqueza de las naciones de Adam Smith"
+      ],
+      [
+       null,
+       "El Manifiesto comunista"
+      ],
+      [
+       null,
+       "Se publica El diario de Ana Frank"
+      ],
+      [
+       null,
+       "Primavera silenciosa de Rachel Carson"
+      ],
+      [
+       null,
+       "Breve historia del tiempo de Hawking"
+      ]
+     ]
+    }
+   }
+  });
+  add("sports", {
+   "0": [
+    {
+     "q": "¿Qué equipo ganó el Super Bowl LVIII (febrero de 2024)?",
+     "options": [
+      "San Francisco 49ers",
+      "Kansas City Chiefs",
+      "Philadelphia Eagles",
+      "Buffalo Bills"
+     ]
+    },
+    {
+     "q": "Pista de silueta: alero de la NBA, de 2.06 m (6'9\"), elegido número 1 del draft de 2003 directo desde la preparatoria en Akron, Ohio. ¿Quién es?"
+    },
+    {
+     "q": "¿Quién tiene el récord de jonrones de por vida de las Grandes Ligas (762)?"
+    }
+   ],
+   "1": [
+    {
+     "q": "¿Qué país ganó la Copa Mundial de la FIFA 2022?",
+     "options": [
+      "Francia",
+      "Brasil",
+      "Argentina",
+      "Croacia"
+     ]
+    },
+    {
+     "q": "Pista de logotipo: equipo de la NFL, con una estrella en el casco, juega en Arlington, Texas.",
+     "answers": [
+      null,
+      null,
+      "vaqueros de dallas",
+      "vaqueros"
+     ]
+    },
+    {
+     "q": "¿Qué hombre ha ganado más títulos individuales de Grand Slam (24)?"
+    }
+   ],
+   "2": [
+    {
+     "q": "¿Cuántos jugadores tiene en el hielo cada equipo de la NHL (incluido el portero) en igualdad numérica?"
+    },
+    {
+     "q": "Pista de silueta: golfista famoso por su camiseta roja de los domingos, 15 majors."
+    },
+    {
+     "q": "Completa: Wilt Chamberlain anotó ___ puntos en un solo juego de la NBA en 1962.",
+     "answers": [
+      null,
+      null,
+      "cien"
+     ]
+    }
+   ],
+   "3": [
+    {
+     "q": "¿Qué franquicia tiene los seis títulos de la NBA de Michael Jordan?"
+    },
+    {
+     "q": "Pista de logotipo: equipo de las Grandes Ligas con un «NY» entrelazado y 27 títulos de Serie Mundial.",
+     "answers": [
+      null,
+      null,
+      "yankees de nueva york",
+      "nueva york"
+     ]
+    },
+    {
+     "q": "¿Qué mariscal de campo tiene más victorias de Super Bowl (7)?"
+    }
+   ],
+   "13": [
+    {
+     "q": "¿Cuántos aros tiene la bandera olímpica?"
+    },
+    {
+     "q": "Pista de logotipo: equipo de la NFL con tres formas de estrella de cuatro puntas (hipocicloides) a un lado del casco, juega en Pittsburgh.",
+     "answers": [
+      null,
+      null,
+      "acereros de pittsburgh"
+     ]
+    },
+    {
+     "q": "El famoso salto de longitud de Bob Beamon en los Juegos Olímpicos de 1968 fue en ¿qué ciudad?",
+     "aliases": [
+      null,
+      null,
+      "ciudad de méxico"
+     ]
+    }
+   ],
+   "14": [
+    {
+     "q": "En la NBA, un tiro encestado desde detrás del arco vale ¿cuántos puntos?"
+    },
+    {
+     "q": "Pista de silueta: centro de los Lakers y los Bucks famoso por el «skyhook» (gancho), nacido como Lew Alcindor."
+    },
+    {
+     "q": "¿Qué país ganó la primera Copa Mundial Femenina de la FIFA en 1991?",
+     "answers": [
+      null,
+      null,
+      null,
+      null,
+      "estados unidos",
+      "eeuu",
+      "estados unidos de america"
+     ]
+    }
+   ],
+   "15": [
+    {
+     "q": "¿En qué deporte se entrega la Copa Stanley?",
+     "options": [
+      "Hockey sobre hielo",
+      "Baloncesto",
+      "Béisbol",
+      "Fútbol americano"
+     ]
+    },
+    {
+     "q": "Completa: el apodo de Lou Gehrig era «El ___ de Hierro» (The Iron Horse).",
+     "answers": [
+      null,
+      "caballo"
+     ],
+     "wrong": [
+      null,
+      "casa"
+     ]
+    },
+    {
+     "q": "¿Qué jugadora ganó el «Golden Slam» (los cuatro Grand Slams más el oro olímpico) en 1988?"
+    }
+   ],
+   "16": [
+    {
+     "q": "¿Cuánto mide un maratón?",
+     "options": [
+      "13.1 millas",
+      "26.2 millas",
+      "30 millas",
+      "42.2 millas"
+     ]
+    },
+    {
+     "q": "Pista de logotipo: equipo de las Grandes Ligas con un par de calcetas en su logotipo, juega en el Fenway Park.",
+     "answers": [
+      null,
+      null,
+      "medias rojas de boston",
+      "medias rojas"
+     ]
+    },
+    {
+     "q": "¿Quién ganó el primer premio al Jugador Más Valioso de la NBA (temporada 1955-56)?"
+    }
+   ],
+   "17": [
+    {
+     "q": "El sumo se originó en ¿qué país?",
+     "options": [
+      "China",
+      "Corea",
+      "Mongolia",
+      "Japón"
+     ]
+    },
+    {
+     "q": "¿Qué equipo ganó el Super Bowl I?",
+     "answers": [
+      null,
+      null,
+      "empacadores de green bay"
+     ]
+    },
+    {
+     "q": "¿En qué año ganó Roger Federer su primer título individual de Wimbledon?"
+    }
+   ],
+   "32": [
+    {
+     "q": "El trofeo de campeonato de la NFL, que recibe el ganador del Super Bowl, lleva el nombre de ¿qué entrenador?",
+     "explain": "El trofeo Vince Lombardi."
+    },
+    {
+     "q": "Esta barra muestra el récord histórico de yardas por tierra de la NFL: 18,355 yardas, de un corredor de los Dallas Cowboys que superó el récord de Walter Payton. ¿Quién es?",
+     "explain": "Emmitt Smith corrió 18,355 yardas y superó el récord de Walter Payton."
+    },
+    {
+     "q": "Los Jets de Joe Namath eran no favoritos por 18 puntos. ¿Quién ganó el Super Bowl III?",
+     "explain": "Los New York Jets vencieron a los Baltimore Colts 16–7 en una de las mayores sorpresas del deporte.",
+     "round": "Super Bowl III (enero de 1969)"
+    }
+   ],
+   "40": [
+    {
+     "q": "¿Qué jugador venció a Dominique Wilkins en el Concurso de Clavadas de la NBA de 1988 y selló la victoria con una clavada desde la línea de tiros libres?",
+     "explain": "Michael Jordan ganó el concurso de 1988 en Chicago."
+    },
+    {
+     "q": "La leyenda de los Houston Rockets Hakeem ___ era apodado «The Dream» y desconcertaba a los defensores con su «Dream Shake». Completa su apellido.",
+     "explain": "Hakeem Olajuwon."
+    },
+    {
+     "q": "¿Qué estrella de dos deportes jugó béisbol con los Kansas City Royals y fútbol americano con los Los Angeles Raiders?",
+     "explain": "Bo Jackson jugó con ambos equipos."
+    }
+   ],
+   "41": [
+    {
+     "q": "¿En qué año ganaron los Boston Red Sox la Serie Mundial y terminaron con la «Maldición del Bambino»?",
+     "explain": "2004: el primer título de Serie Mundial de Boston desde 1918."
+    },
+    {
+     "q": "En 1999, Brandi ___ anotó el penal ganador de EE. UU. en la Copa Mundial Femenina contra China. Completa su apellido.",
+     "explain": "Brandi Chastain anotó el penal decisivo de la tanda."
+    },
+    {
+     "q": "Después de los Knicks y los Seattle SuperSonics, Patrick Ewing terminó su carrera en la NBA con ¿qué equipo de Orlando?",
+     "explain": "Orlando Magic, en la temporada 2001–02."
+    }
+   ],
+   "42": [
+    {
+     "q": "Exactamente una afirmación es falsa. ¿Cuál?",
+     "options": [
+      "David Beckham comenzó su carrera profesional en el Manchester United",
+      "David Beckham jugó toda su carrera en el Manchester United"
+     ],
+     "explain": "Beckham comenzó en el Manchester United, pero también jugó en España, EE. UU. y Francia."
+    },
+    {
+     "q": "Azul y blanco: un equipo de los Seis Originales de la NHL, de Toronto. Nombra al equipo.",
+     "explain": "Los Toronto Maple Leafs."
+    },
+    {
+     "q": "¿Qué leyenda de la NBA, apodada «The Mailman» (el cartero), terminó con más puntos de carrera en temporada regular que Dirk Nowitzki?",
+     "explain": "Karl Malone: 36,928 puntos; Dirk Nowitzki: 31,560."
+    }
+   ],
+   "44": [
+    {
+     "q": "Un «hoyo en uno» ocurre en ¿qué deporte?",
+     "explain": "Un hoyo en uno es un tiro de golf que entra directo al hoyo desde la salida."
+    },
+    {
+     "q": "Esta barra muestra 755 jonrones de carrera, el récord de las Grandes Ligas durante 33 años, logrado por el slugger de los Braves que superó a Babe Ruth. ¿Quién es?",
+     "explain": "Los 755 de Hank Aaron fueron el récord hasta 2007."
+    },
+    {
+     "q": "Relaciona a cada olímpico con su hazaña.",
+     "explain": "Flo-Jo corrió en 10.49 (1988); Johnson ganó el doblete de 200 y 400 en Atlanta 1996; Joyner-Kersee ganó el oro en heptatlón y salto de longitud en 1988; Louganis se golpeó la cabeza en Seúl y aun así ganó.",
+     "right": [
+      "Se golpeó la cabeza en el trampolín y aun así ganó el oro (1988)",
+      "Ganó los 200 m y los 400 m en unos mismos Juegos Olímpicos",
+      "Oros en heptatlón y salto de longitud en Seúl 1988",
+      "100 m en 10.49 segundos"
+     ]
+    }
+   ]
+  });
+  add("thinkFast", {
+   "0": [
+    {
+     "q": "Se tardan 6 minutos en aserrar un tronco en 3 trozos. Al mismo ritmo, ¿cuántos minutos se tardan en aserrarlo en 6 trozos?",
+     "explain": "3 trozos = 2 cortes, así que son 3 min por corte. 6 trozos = 5 cortes = 15 min",
+     "answers": [
+      null,
+      null,
+      "quince",
+      "quince minutos"
+     ]
+    },
+    {
+     "q": "Estimación: ¿cuántos huesos tiene el esqueleto de un adulto típico?",
+     "unit": "huesos",
+     "explain": "Un adulto típico tiene 206 huesos; los bebés nacen con unos 270 que se van fusionando (Britannica: britannica.com/science/human-skeleton)"
+    }
+   ],
+   "1": [
+    {
+     "q": "¿Qué número sigue? 1, 2, 5, 14, 41, ___",
+     "explain": "Cada término es el triple del anterior menos 1: 41 × 3 − 1 = 122"
+    },
+    {
+     "q": "¿Qué línea horizontal es más larga?",
+     "options": [
+      "La línea de arriba",
+      "La línea de abajo",
+      "Las dos miden exactamente lo mismo"
+     ],
+     "explain": "Las dos líneas miden exactamente lo mismo. Las puntas de flecha engañan al ojo (ilusión de Müller-Lyer)"
+    }
+   ],
+   "2": [
+    {
+     "q": "Tres cajas tienen las etiquetas MANZANAS, NARANJAS y MEZCLA, y todas las etiquetas están mal. Puedes sacar UNA fruta de UNA caja, sin mirar adentro, y después debes poner bien las tres etiquetas. ¿De qué caja debes sacar la fruta?",
+     "explain": "La caja MEZCLA solo puede tener un tipo de fruta. La fruta que saques lo dice, y las otras dos etiquetas se deducen",
+     "answers": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "mezcla",
+      "la caja de mezcla",
+      "la caja mezcla",
+      "la que dice mezcla",
+      "la etiquetada mezcla",
+      "la mixta",
+      "mixta",
+      "la caja mixta"
+     ],
+     "wrong": [
+      null,
+      null,
+      "manzanas",
+      "naranjas"
+     ]
+    },
+    {
+     "q": "Tengo un pulgar y cuatro dedos, pero no estoy vivo. ¿Qué soy?",
+     "explain": "Un guante",
+     "answers": [
+      null,
+      null,
+      null,
+      "guante",
+      "un guante",
+      "guantes"
+     ],
+     "aliases": [
+      null,
+      null,
+      null,
+      null,
+      "un par de guantes"
+     ]
+    }
+   ],
+   "3": [
+    {
+     "q": "Compras una bicicleta por $60, la vendes por $70, la recompras por $80 y la vuelves a vender por $90. ¿Cuánta ganancia obtuviste en total, en dólares?",
+     "explain": "−60 + 70 − 80 + 90 = +20",
+     "answers": [
+      null,
+      null,
+      null,
+      "veinte",
+      "20 dólares"
+     ]
+    },
+    {
+     "q": "Estimación: ¿cuántos minutos hay en un año (no bisiesto)?",
+     "unit": "minutos",
+     "explain": "365 × 24 × 60 = 525,600 (sí, como la canción de Rent)"
+    }
+   ],
+   "4": [
+    {
+     "q": "En inglés: ¿qué letra sigue? O, T, T, F, F, S, S, E, ___",
+     "explain": "Las primeras letras de One, Two, Three … Eight (los números en inglés), y luego Nine",
+     "answers": [
+      null,
+      "nueve"
+     ]
+    },
+    {
+     "q": "¿Qué círculo naranja del centro es más grande?",
+     "options": [
+      "El de la izquierda",
+      "El de la derecha",
+      "Los dos tienen exactamente el mismo tamaño"
+     ],
+     "explain": "Los dos círculos naranjas son idénticos. Los círculos que los rodean hacen que uno parezca más grande (ilusión de Ebbinghaus)"
+    }
+   ],
+   "5": [
+    {
+     "q": "Alex es hermano de Blair. Blair es hermana de Casey. Casey es el padre de Drew. ¿Qué parentesco tiene Alex con Drew?",
+     "explain": "Alex, Blair y Casey son hermanos, y Casey es el padre de Drew, así que Alex (un hermano) es el tío de Drew",
+     "answers": [
+      null,
+      null,
+      null,
+      null,
+      "tío",
+      "tio",
+      "su tío",
+      "su tio",
+      "es su tío",
+      "es su tio",
+      "un tío",
+      "un tio"
+     ],
+     "wrong": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "padre",
+      "hermano",
+      "primo",
+      "abuelo",
+      "tía",
+      "tia"
+     ]
+    },
+    {
+     "q": "¿Qué sube pero nunca baja?",
+     "explain": "Tu edad",
+     "answers": [
+      null,
+      null,
+      null,
+      "edad",
+      "la edad",
+      "tu edad",
+      "mi edad"
+     ],
+     "aliases": [
+      null,
+      null,
+      null,
+      null,
+      "envejecer",
+      "los años",
+      "años"
+     ]
+    }
+   ],
+   "6": [
+    {
+     "q": "Divide 30 entre un medio y luego suma 10. ¿Cuánto obtienes?",
+     "explain": "30 ÷ ½ = 60 (no 15), y 60 + 10 = 70",
+     "answers": [
+      null,
+      null,
+      "setenta"
+     ]
+    },
+    {
+     "q": "Estimación: ¿cuántas teclas (blancas y negras) tiene un piano moderno estándar?",
+     "unit": "teclas",
+     "explain": "52 blancas + 36 negras = 88 (Steinway: steinway.com)"
+    }
+   ],
+   "7": [
+    {
+     "q": "¿Qué número sigue? 2, 6, 12, 20, 30, ___",
+     "explain": "Las diferencias son +4, +6, +8, +10, +12"
+    },
+    {
+     "q": "Un bate y una pelota cuestan $1.10 en total. El bate cuesta $1.00 más que la pelota. ¿Cuántos centavos cuesta la pelota?",
+     "explain": "La pelota cuesta 5¢ y el bate $1.05",
+     "answers": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "5 centavos",
+      "cinco",
+      "cinco centavos"
+     ]
+    }
+   ],
+   "8": [
+    {
+     "q": "¿Qué número sigue? 2, 6, 7, 21, 22, 66, ___",
+     "explain": "Los pasos se alternan: ×3, luego +1. 66 + 1 = 67",
+     "answers": [
+      null,
+      "sesenta y siete"
+     ]
+    },
+    {
+     "q": "¿Qué línea es más larga, A o B?",
+     "options": [
+      "La línea A",
+      "La línea B",
+      "Las dos miden exactamente lo mismo"
+     ],
+     "explain": "Las dos líneas miden exactamente lo mismo. Las líneas verticales parecen más largas que las horizontales (ilusión vertical-horizontal)"
+    }
+   ],
+   "20": [
+    {
+     "q": "Cortas UNA esquina de una tarjeta cuadrada con un corte recto que une los dos lados junto a esa esquina, sin tocar ninguna otra esquina. ¿Cuántas esquinas tiene la pieza más grande que queda?",
+     "explain": "Quedan tres esquinas originales y el corte crea dos nuevas: cinco.",
+     "answers": [
+      null,
+      null,
+      "cinco",
+      "5 esquinas",
+      "cinco esquinas"
+     ]
+    },
+    {
+     "q": "En inglés: ¿qué palabra de cinco letras significa una fila de personas que esperan y suena igual cuando le quitas las últimas cuatro letras?",
+     "explain": "QUEUE se pronuncia como la letra Q; si quitas UEUE queda Q."
+    }
+   ],
+   "21": [
+    {
+     "q": "Un boleto de concierto tiene un número de asiento de dos dígitos. Sus dígitos suman 9 y el dígito de las decenas es uno más que el de las unidades. ¿Cuál es el número de asiento?",
+     "explain": "5 + 4 = 9, y 5 es uno más que 4. Las decenas van primero: 54.",
+     "answers": [
+      null,
+      null,
+      "cincuenta y cuatro",
+      "asiento 54"
+     ]
+    },
+    {
+     "q": "¿De cuántas formas distintas se pueden ordenar 5 libros diferentes uno al lado del otro en un estante? Pista: elige un libro para el primer lugar, luego para el segundo, y así sucesivamente. Tienes 5 opciones, luego 4, luego 3… Multiplica las opciones.",
+     "explain": "5 × 4 × 3 × 2 × 1 = 120. Cada libro se usa una vez; importa el orden de izquierda a derecha.",
+     "answers": [
+      null,
+      null,
+      null,
+      "ciento veinte",
+      "120 formas",
+      "120 maneras"
+     ]
+    }
+   ],
+   "22": [
+    {
+     "q": "En inglés: ¿qué enfermedad común tiene un nombre que también es lo contrario de «hot» (caliente)?",
+     "explain": "«Cold» es el nombre de una enfermedad común (el resfriado) y también lo contrario de «hot»."
+    },
+    {
+     "q": "Anteayer fue jueves. ¿Qué día será pasado mañana?",
+     "explain": "Hoy es sábado",
+     "answers": [
+      null,
+      "lunes"
+     ]
+    }
+   ],
+   "24": [
+    {
+     "q": "Una camisa cuesta $40 después de un descuento del 20 %. ¿Cuál era el precio original, en dólares?",
+     "explain": "El 80 % de $50 = $40",
+     "answers": [
+      null,
+      null,
+      null,
+      "cincuenta",
+      "50 dólares"
+     ]
+    },
+    {
+     "q": "Cinco personas se dan la mano una vez cada una con todas las demás. ¿Cuántos apretones de manos hay?",
+     "explain": "5 × 4 ÷ 2",
+     "answers": [
+      null,
+      null,
+      "diez"
+     ]
+    }
+   ],
+   "26": [
+    {
+     "q": "¿Cuál es la suma de los ángulos interiores de un hexágono, en grados?",
+     "explain": "(6 − 2) × 180",
+     "answers": [
+      null,
+      null,
+      "720 grados",
+      "setecientos veinte"
+     ]
+    },
+    {
+     "q": "Un médico te da 3 pastillas y te dice que tomes una cada media hora, empezando ahora. ¿Cuántos minutos pasan hasta tomarlas todas?",
+     "explain": "Pastillas a los 0, 30 y 60 minutos",
+     "answers": [
+      null,
+      null,
+      null,
+      "60 minutos",
+      "sesenta",
+      "sesenta minutos"
+     ]
+    }
+   ],
+   "27": [
+    {
+     "q": "¿Qué letra sigue? Z, X, V, T, R, ___",
+     "explain": "Una letra sí y otra no, hacia atrás"
+    },
+    {
+     "q": "¿Cuánto es el 15 % del 15 % de 400?",
+     "explain": "El 15 % de 400 = 60; el 15 % de 60 = 9",
+     "answers": [
+      null,
+      null,
+      "nueve"
+     ]
+    }
+   ],
+   "28": [
+    {
+     "q": "¿Qué número sigue? 1, 3, 7, 15, 31, ___",
+     "explain": "Se duplica y se suma 1"
+    },
+    {
+     "q": "Adam tiene el doble de la edad que tenía Beth cuando Adam tenía la edad actual de Beth. Adam tiene 24 años. ¿Cuántos años tiene Beth?",
+     "explain": "Hace 6 años Adam tenía 18 y Beth tenía 12; 24 = 2 × 12",
+     "answers": [
+      null,
+      null,
+      "dieciocho"
+     ]
+    }
+   ],
+   "30": [
+    {
+     "q": "El perímetro de un rectángulo es 30 y su largo es el doble de su ancho. ¿Cuál es su área?",
+     "explain": "Ancho 5, largo 10"
+    },
+    {
+     "q": "¿Qué número sigue? 2, 4, 8, 14, 22, ___",
+     "explain": "Las diferencias son +2, +4, +6, +8, +10"
+    }
+   ],
+   "31": [
+    {
+     "q": "¿Cuántos segundos hay en un día?",
+     "explain": "24 × 60 × 60"
+    },
+    {
+     "q": "En inglés: soy un número impar. Si me quitas una letra, me vuelvo par. ¿Qué número soy?",
+     "explain": "SEVEN − S = EVEN (en inglés, «even» significa «par»)",
+     "answers": [
+      null,
+      null,
+      "siete"
+     ]
+    }
+   ],
+   "32": [
+    {
+     "q": "Ann, Ben y Cal se reparten una cuenta de $70. Ann paga el doble de lo que paga Ben, y Ben paga el doble de lo que paga Cal. ¿Cuántos dólares paga Cal?",
+     "explain": "c + 2c + 4c = 70",
+     "answers": [
+      null,
+      null,
+      null,
+      "diez"
+     ]
+    },
+    {
+     "q": "¿Qué número sigue? 100, 99, 97, 94, 90, ___",
+     "explain": "Se resta 1, 2, 3, 4, 5"
+    }
+   ],
+   "33": [
+    {
+     "q": "¿Cuál es el siguiente número primo después del 89?",
+     "explain": "Del 90 al 96 todos son compuestos"
+    },
+    {
+     "q": "Cuanto más tomas, más dejas atrás. ¿Qué son?",
+     "explain": "Los pasos",
+     "answers": [
+      null,
+      null,
+      null,
+      null,
+      "pasos",
+      "huellas",
+      "pisadas"
+     ]
+    }
+   ],
+   "34": [
+    {
+     "q": "Un auto recorre 60 millas a 30 mph y luego 60 millas a 60 mph. ¿Cuál es su velocidad promedio en todo el viaje, en mph?",
+     "explain": "120 millas en 3 horas"
+    },
+    {
+     "q": "¿Qué número sigue? 3, 6, 18, 72, 360, ___",
+     "explain": "Se multiplica por 2, 3, 4, 5, 6"
+    }
+   ],
+   "35": [
+    {
+     "q": "¿Cuántas aristas tiene un cubo?",
+     "explain": "4 de arriba + 4 de abajo + 4 verticales",
+     "answers": [
+      null,
+      null,
+      "doce"
+     ]
+    },
+    {
+     "q": "Si hoy es miércoles, ¿qué día de la semana será dentro de 100 días?",
+     "explain": "100 = 14 semanas + 2 días",
+     "answers": [
+      null,
+      "viernes"
+     ]
+    }
+   ],
+   "36": [
+    {
+     "q": "¿Qué número sigue? 1, 5, 14, 30, 55, ___",
+     "explain": "Se suman cuadrados consecutivos: +36"
+    },
+    {
+     "q": "Un ladrillo pesa 1 kg más medio ladrillo. ¿Cuántos kg pesa un ladrillo entero?",
+     "explain": "Medio ladrillo = 1 kg",
+     "answers": [
+      null,
+      null,
+      null,
+      "dos",
+      "2 kilos",
+      "dos kilos"
+     ]
+    }
+   ],
+   "37": [
+    {
+     "q": "¿Cuántas diagonales tiene un hexágono?",
+     "explain": "6 × 3 ÷ 2",
+     "answers": [
+      null,
+      null,
+      "nueve"
+     ]
+    },
+    {
+     "q": "En inglés: ¿qué palabra está mal escrita en todos los diccionarios?",
+     "explain": "La palabra «incorrectly» (que en inglés significa «incorrectamente»)"
+    }
+   ],
+   "38": [
+    {
+     "q": "La llave A llena un tanque en 6 horas; la llave B lo llena en 3 horas. ¿Cuántas horas tardan juntas?",
+     "explain": "1/6 + 1/3 = 1/2 tanque por hora",
+     "answers": [
+      null,
+      null,
+      null,
+      "dos",
+      "2 horas",
+      "dos horas"
+     ]
+    },
+    {
+     "q": "¿Qué número sigue? 4, 6, 9, 13.5, ___",
+     "explain": "Se multiplica por 1.5"
+    }
+   ],
+   "41": [
+    {
+     "q": "Estás mirando al norte. Giras a la derecha, luego a la derecha otra vez y luego a la izquierda. ¿Hacia dónde miras ahora?",
+     "explain": "Derecha: este. Derecha otra vez: sur. Izquierda: de vuelta al este",
+     "answers": [
+      null,
+      null,
+      "este",
+      "al este",
+      "hacia el este",
+      "mirando al este"
+     ],
+     "wrong": [
+      null,
+      null,
+      null,
+      "norte",
+      "sur",
+      "oeste"
+     ]
+    },
+    {
+     "q": "¿Qué banda naranja curva es más grande?",
+     "options": [
+      "La banda de arriba",
+      "La banda de abajo",
+      "Las dos tienen exactamente el mismo tamaño"
+     ],
+     "explain": "La banda de arriba sí es más grande (alrededor de un 8 % más ancha). Su borde interior corto está junto al borde exterior largo de la otra banda, por eso parece más pequeña (ilusión de Jastrow)"
+    }
+   ],
+   "54": [
+    {
+     "q": "Cuatro amigos se sientan uno al lado del otro en una fila de cuatro asientos. Pia no se sienta en ninguno de los extremos. Rex se sienta justo a la izquierda de Sue. Sue se sienta en algún lugar a la izquierda de Pia. El cuarto amigo es Tim. ¿Quién se sienta en el asiento de más a la izquierda?",
+     "explain": "Rex se sienta justo a la izquierda de Sue, y Sue está a la izquierda de Pia, así que el orden Rex, Sue, Pia debe aparecer de izquierda a derecha. Pia no está en un extremo, así que Tim debe estar en el extremo, después de ella: Rex, Sue, Pia, Tim.",
+     "answers": [
+      null,
+      "rex está en el asiento de más a la izquierda",
+      "rex está a la izquierda",
+      "es rex"
+     ]
+    },
+    {
+     "prompt": "Estimación: ¿cuántas cuentas hay en el frasco?",
+     "unit": "cuentas",
+     "explain": "Hay exactamente 347 cuentas en el frasco."
+    }
+   ]
+  });
+})(window.CONTENT_ES);

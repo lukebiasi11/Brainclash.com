@@ -137,10 +137,10 @@ check(d8.sports[2], "your opponent", true);
 check(d8.sports[2], "you", false);
 
 const E = win.CONTENT_ES;
-t(E.sports[40] == null && E.sports[41] == null && E.sports[42] == null, "no new Spanish sports for Nov 9–11");
-t(E.history[40] == null && E.history[42] == null, "no new Spanish history for the revised days");
-t(E.thinkFast[20] == null && E.thinkFast[21] == null && E.thinkFast[22] == null, "no new Spanish brain teasers for Nov 9–11");
-t(!fs.readFileSync(path.join(root, "content.es.js"), "utf8").includes("Olajuwon"), "Spanish file was not given the new Olajuwon wording");
+t(E.sports[40] != null && E.sports[41] != null && E.sports[42] != null, "Spanish sports for Nov 9–11 added in the Dec 7 QA content pass (PR B)");
+t(E.history[40] != null && E.history[42] != null, "Spanish history for the revised days added in the Dec 7 QA content pass (PR B)");
+t(E.thinkFast[20] != null && E.thinkFast[21] != null && E.thinkFast[22] != null, "Spanish brain teasers for Nov 9–11 added in the Dec 7 QA content pass (PR B)");
+t(fs.readFileSync(path.join(root, "content.es.js"), "utf8").includes("Olajuwon"), "Spanish file carries the Olajuwon question (Dec 7 QA, PR B)");
 eq(d9.wordBridge[1].slice(0, 3), ["RAIN", "BOX", "CHECK"], "Nov 9 bridge round 2 clues stay RAIN / BOX");
 eq(d9.wordBridge[1][3], "DROP", "Nov 9 bridge round 2 also accepts DROP");
 eq(d11.oddOneOut[3].words, ["MADE", "PAID", "SAID", "LAID"], "Nov 11 sound round words unchanged");
