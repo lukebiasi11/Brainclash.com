@@ -1214,7 +1214,7 @@ function globeMap(el, onPick) {
     anim = requestAnimationFrame(step);
   }
   const api = { reveal(t, g) {
-    locked = true; target = t; cv.setAttribute("aria-label", "Globe showing the answer: " + t.name);
+    locked = true; target = t; cv.setAttribute("aria-label", tr("Globe showing the answer: {0}", t.name));
     let c = [t.lon, t.lat], kk = Math.max(k, 1.6);
     if (g) { c = d3.geoInterpolate([g.lon, g.lat], [t.lon, t.lat])(0.5);
       const half = d3.geoDistance([g.lon, g.lat], [t.lon, t.lat]) / 2; // both points within ~70% of the radius
@@ -1472,8 +1472,8 @@ function history() {
       line.innerHTML = "";
       order.forEach((ev, pos) => {
         const e = rd.events[ev];
-        const card = h("div", { class: "card", "data-ev": ev, tabindex: locked ? -1 : 0, "aria-label": showText(e[1]) + (locked ? "" : " — drag to reorder, or use arrow keys") },
-          h("div", { class: "pic" }, ic(e[0], e[3]), locked && window.histCredit && window.histCredit(e[3]) ? h("a", { class: "pcr", href: window.histCredit(e[3]), target: "_blank", rel: "noopener", "aria-label": "Photo credit", title: "Photo credit" }, "i") : null), h("div", { class: "cap" }, showText(e[1])),
+        const card = h("div", { class: "card", "data-ev": ev, tabindex: locked ? -1 : 0, "aria-label": showText(e[1]) + (locked ? "" : tr(" — drag to reorder, or use arrow keys")) },
+          h("div", { class: "pic" }, ic(e[0], e[3]), locked && window.histCredit && window.histCredit(e[3]) ? h("a", { class: "pcr", href: window.histCredit(e[3]), target: "_blank", rel: "noopener", "aria-label": tr("Photo credit"), title: tr("Photo credit") }, "i") : null), h("div", { class: "cap" }, showText(e[1])),
           locked ? h("div", { class: "yr" }, yearLabel(e[2])) : h("div", { class: "grip", "aria-hidden": "true" }, "⠿"));
         if (!locked) enableDrag(card);
         line.append(card);
@@ -1718,8 +1718,8 @@ function orderQuestion(body, q, value, seconds, done) {
     list.innerHTML = "";
     order.forEach((idx, pos) => {
       const label = showText(items[idx]);
-      const up = h("button", { class: "order-move", type: "button", "aria-label": "Move " + label + " up", disabled: locked || pos === 0, onclick: e => { e.stopPropagation(); move(pos, pos - 1); } }, "▲");
-      const dn = h("button", { class: "order-move", type: "button", "aria-label": "Move " + label + " down", disabled: locked || pos === n - 1, onclick: e => { e.stopPropagation(); move(pos, pos + 1); } }, "▼");
+      const up = h("button", { class: "order-move", type: "button", "aria-label": tr("Move {0} up", label), disabled: locked || pos === 0, onclick: e => { e.stopPropagation(); move(pos, pos - 1); } }, "▲");
+      const dn = h("button", { class: "order-move", type: "button", "aria-label": tr("Move {0} down", label), disabled: locked || pos === n - 1, onclick: e => { e.stopPropagation(); move(pos, pos + 1); } }, "▼");
       const chip = h("div", { class: "order-chip" + (sel === pos ? " order-sel" : ""), role: "listitem", tabindex: locked ? -1 : 0,
         "data-idx": idx, "data-pos": pos, "aria-label": label + ", position " + (pos + 1) + " of " + n },
         h("div", { class: "order-moves" }, up, dn),
