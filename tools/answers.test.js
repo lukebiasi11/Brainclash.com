@@ -154,7 +154,7 @@ function wonderOpts(q) {
   t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
 });
 
-// 2026-12-09 Spotlight: Spider-Man four-name match, Alex Rodriguez Career Path reveal, Drake album order (EN + ES)
+// 2026-12-09 Spotlight: Jack Ryan four-actor match, Alex Rodriguez clue reveal, Drake album order (EN + ES)
 const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadContent("content.es.js", "CONTENT_ES").sports[74];
 [["en", dec9En], ["es", dec9Es]].forEach(([lang, day]) => {
   const rq = day[1];
@@ -165,12 +165,18 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
   ["a rod", "arod", "AROD", "a-rod"].forEach(x => t("dec9 " + lang + " arod accepts spaced/glued " + x, A.checkAnswer(x, [rq.answer], rO), true));
   ["rod", "Rod", "ROD"].forEach(x => t("dec9 " + lang + " arod rejects bare " + x, A.checkAnswer(x, [rq.answer], rO), false));
   t("dec9 " + lang + " accept list no longer has spaced \"A Rod\"", rq.accept.includes("A Rod"), false);
-  t("dec9 " + lang + " reveal has exactly 3 career-stop clues", rq.clues.length, 3);
+  t("dec9 " + lang + " reveal has exactly 3 clues", rq.clues.length, 3);
+  // dec9f: clue 1 is Luke's off-field dating hint (admin note #204); clue 2 has no team names
+  t("dec9 " + lang + " clue 1 hints at the dating history", /Jennifer Lopez/.test(rq.clues[0]) && /Cameron Diaz/.test(rq.clues[0]) && /Kate Hudson/.test(rq.clues[0]) && !/baseball|béisbol|Mariners/i.test(rq.clues[0]), true);
+  t("dec9 " + lang + " clue 2 has no team names", !/Mariners|Rangers|Yankees/i.test(rq.clues[1]), true);
+  t("dec9 " + lang + " clue 3 is the clear baseball stop", /Yankees/.test(rq.clues[2]) && /2009/.test(rq.clues[2]), true);
   t("dec9 " + lang + " reveal clues never name the answer", /rodr[ií]guez|a-rod/i.test(rq.clues.join(" ")), false);
   const m = day[0];
   t("dec9 " + lang + " match is four names to four clues", [m.type, m.left.length, m.right.length, m.pairs.length].join(), "match,4,4,4");
   t("dec9 " + lang + " match pairs are a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
-  t("dec9 " + lang + " match maps each actor to the right role", [m.right[m.pairs[0]].includes("2002"), m.right[m.pairs[1]].includes("2012"), m.right[m.pairs[2]].includes("2016"), m.right[m.pairs[3]].includes("2018")].join(), "true,true,true,true");
+  // dec9f: Q1 is now the Jack Ryan match (Ford 1992/1994, Affleck 2002, Baldwin 1990, Pine 2014)
+  t("dec9 " + lang + " match maps each actor to the right Jack Ryan film", [m.left.join("|"), m.right[m.pairs[0]].includes("1992"), m.right[m.pairs[1]].includes("2002"), m.right[m.pairs[2]].includes("1990"), m.right[m.pairs[3]].includes("2014")].join(), "Harrison Ford|Ben Affleck|Alec Baldwin|Chris Pine,true,true,true,true");
+  t("dec9 " + lang + " match no longer uses Spider-Man", /spider/i.test(JSON.stringify(m)), false);
   const o = day[2];
   t("dec9 " + lang + " order lists Drake albums earliest first", o.items.join(" | "), "Thank Me Later | Take Care | Nothing Was the Same | Views | Scorpion");
   t("dec9 " + lang + " order prompt names Drake, not Springsteen", /drake/i.test(o.q) && !/springsteen/i.test(o.q + o.explain), true);
@@ -195,6 +201,17 @@ t("dec9c a rod without hyphen-token answer is not glued", A.checkAnswer("a rod",
   t("dec9 slot1 pin 2 Moscow", en.pins[1].name, "Moscow, Russia"); t("dec9 slot1 no Zanzibar", JSON.stringify([en, es]).toLowerCase().includes("zanz"), false);
   t("dec9 slot1 pin 2 coords (Red Square)", en.pins[1].lat + "," + en.pins[1].lon, "55.7539,37.6208");
   t("dec9 slot1 ES pins", es.pins.map(p => p.name).join(" | "), "Bombay (Mumbai), India | Moscú, Rusia");
+}
+
+// 2026-12-09 Time Warp (slot 2) dec9f: Napster 1999, EU adds 10 countries 2004, first Android phone 2008, Disney+ 2019, Threads 2023
+{
+  const en = loadContent("content.js", "CONTENT").history[76], es = loadContent("content.es.js", "CONTENT_ES").history[76];
+  t("dec9 slot2 EN events+years", en.events.map(e => e[1] + " " + e[2]).join(" | "), "Napster launches 1999 | 10 new countries join the European Union 2004 | First Android phone goes on sale 2008 | Disney+ launches in the US 2019 | Threads launches 2023");
+  t("dec9 slot2 ES event names", es.events.map(e => e[1]).join(" | "), "Se lanza Napster | 10 nuevos países ingresan en la Unión Europea | Sale a la venta el primer teléfono Android | Se lanza Disney+ en EE. UU. | Se lanza Threads");
+  t("dec9 slot2 themes", en.theme + " | " + es.theme, "From a music-sharing shock to a new social app | De una sacudida a la música por internet a una nueva app social");
+  t("dec9 slot2 no movies/shows left", /lost|twilight|crepúsculo|inside out|intensa/i.test(JSON.stringify([en, es])), false);
+  const wb = loadContent("content.js", "CONTENT").wordBridge[15];
+  t("dec9 word bridge puzzles 3-4 replaced", wb.map(p => p.join(" ")).join(" | "), "BUMBLE HIVE BEE | CHAIN MILL SAW | WORLD SPREAD WIDE | GIRL SHIPS FRIEND | CROSS SHIELD WIND | GINGER WINNER BREAD");
 }
 
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);

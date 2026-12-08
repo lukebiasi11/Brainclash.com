@@ -2622,7 +2622,7 @@ window.CONTENT_ES = {
 
     // 2026-12-09.
     {
-      "theme": "De una sacudida a la música por internet a una secuela llena de emociones",
+      "theme": "De una sacudida a la música por internet a una nueva app social",
       "events": [
         [
           null,
@@ -2631,12 +2631,12 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Lost se estrena en ABC",
+          "10 nuevos países ingresan en la Unión Europea",
           null
         ],
         [
           null,
-          "Crepúsculo (Twilight) llega a los cines",
+          "Sale a la venta el primer teléfono Android",
           null
         ],
         [
@@ -2646,11 +2646,11 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Intensa-Mente 2 (Inside Out 2) llega a los cines",
+          "Se lanza Threads",
           null
         ]
       ],
-      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Lost se estrenó en ABC el 22 de septiembre de 2004 (D23; TheFutonCritic). Crepúsculo (Twilight) se estrenó en EE. UU. el 21 de noviembre de 2008 (Box Office Mojo; IMDb). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Intensa-Mente 2 (Inside Out 2) se estrenó en EE. UU. el 14 de junio de 2024 (Disney; Box Office Mojo)."
+      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). El 1 de mayo de 2004, 10 nuevos países ingresaron en la Unión Europea, su mayor ampliación hasta la fecha (Comisión Europea; Consejo de la UE). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
     }
 
   ], "sports": [
@@ -4506,18 +4506,18 @@ window.CONTENT_ES = {
       {
         "type": "match",
         "kind": "actor",
-        "q": "Relaciona a cada actor con su papel de Spider-Man.",
+        "q": "Relaciona a cada actor con la película en la que interpretó a Jack Ryan.",
         "left": [
-          "Tobey Maguire",
-          "Andrew Garfield",
-          "Tom Holland",
-          "Shameik Moore"
+          "Harrison Ford",
+          "Ben Affleck",
+          "Alec Baldwin",
+          "Chris Pine"
         ],
         "right": [
-          "Interpretó a Spider-Man por primera vez en Capitán América: Civil War (2016)",
-          "Fue la voz de Miles Morales en Spider-Man: Un nuevo universo (2018)",
-          "Protagonizó la trilogía de Spider-Man (El Hombre Araña) de Sam Raimi, que empezó en 2002",
-          "Protagonizó El sorprendente Hombre Araña (The Amazing Spider-Man, 2012)"
+          "La caza al Octubre Rojo (The Hunt for Red October, 1990)",
+          "Código sombra: Jack Ryan (Jack Ryan: Shadow Recruit, 2014)",
+          "Juegos de patriotas (1992) y Peligro inminente (1994)",
+          "La suma de todos los miedos (The Sum of All Fears, 2002)"
         ],
         "pairs": [
           2,
@@ -4525,15 +4525,15 @@ window.CONTENT_ES = {
           0,
           1
         ],
-        "explain": "Maguire protagonizó las películas de Spider-Man de Sam Raimi (2002, 2004 y 2007). Garfield protagonizó El sorprendente Hombre Araña (2012) y su secuela de 2014. Holland interpretó al personaje por primera vez en Capitán América: Civil War (2016) y luego encabezó Spider-Man: De regreso a casa (2017). Moore fue la voz de Miles Morales en Spider-Man: Un nuevo universo (dic. de 2018) (Wikipedia: lista de actores que han interpretado a Spider-Man; Sony Pictures; Marvel)."
+        "explain": "Varios actores han interpretado en la pantalla a Jack Ryan, el héroe de la CIA creado por Tom Clancy. Baldwin fue el primero, en La caza al Octubre Rojo (1990). Ford lo interpretó en Juegos de patriotas (1992) y Peligro inminente (1994). Affleck tomó el relevo en La suma de todos los miedos (2002), y Pine protagonizó Código sombra: Jack Ryan (2014). Después, John Krasinski interpretó a Ryan en la serie de Amazon (2018–2023) (Wikipedia: Jack Ryan (character); IMDb)."
       },
       {
         "type": "reveal",
         "kind": "celebrity",
-        "prompt": "Identifica a este pelotero por las etapas de su carrera, en orden.",
+        "prompt": "Identifica a este pelotero por estas pistas, en orden.",
         "clues": [
-          "Fue la primera selección global del draft de MLB de 1993 y comenzó su carrera como campocorto con los Seattle Mariners.",
-          "Dejó Seattle como agente libre por un contrato récord de 10 años y 252 millones de dólares con los Texas Rangers, entonces el contrato más alto en la historia del deporte.",
+          "Tiene un historial de citas de estrellas, con nombres como Jennifer Lopez, Cameron Diaz y Kate Hudson.",
+          "Tras retirarse como jugador, se convirtió en comentarista de béisbol en televisión y acordó comprar un equipo de la NBA junto a un socio.",
           "Fue cambiado a los New York Yankees en 2004 y ganó ahí su única Serie Mundial, en 2009."
         ],
         "answer": "Alex Rodriguez",
@@ -4562,7 +4562,7 @@ window.CONTENT_ES = {
           "francisco rodriguez",
           "julio rodriguez"
         ],
-        "explain": "Alex Rodriguez fue la primera selección global del draft de 1993 por los Seattle Mariners, firmó un contrato de 10 años y 252 millones de dólares con los Texas Rangers tras la temporada 2000 (entonces el contrato más alto en la historia del deporte) y fue cambiado a los New York Yankees en febrero de 2004. Ganó su única Serie Mundial con los Yankees en 2009 (Baseball-Reference; Wikipedia; USA Today; Star Tribune)."
+        "explain": "Alex Rodriguez fue la primera selección global del draft de 1993 por los Seattle Mariners, firmó un contrato de 10 años y 252 millones de dólares con los Texas Rangers tras la temporada 2000 (entonces el contrato más alto en la historia del deporte) y fue cambiado a los New York Yankees en febrero de 2004. Ganó su única Serie Mundial con los Yankees en 2009. Fuera del campo, salió con la actriz Kate Hudson en 2009 y con la actriz Cameron Diaz en 2010 y 2011, y salió con la cantante y actriz Jennifer Lopez desde 2017; se comprometieron en 2019 y terminaron en 2021. Tras retirarse en 2016, trabajó como comentarista de béisbol en televisión para Fox y ESPN, y en 2021 acordó con su socio Marc Lore comprar a los Minnesota Timberwolves de la NBA (Baseball-Reference; Wikipedia; People; Page Six; ESPN Press Room; NBA.com)."
       },
       {
         "type": "order",

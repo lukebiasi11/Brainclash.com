@@ -2914,10 +2914,10 @@ window.CONTENT = {
       "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
     },
 
-    // 2026-12-09: one 5-event timeline (Napster, Lost, Twilight, Disney+, Inside Out 2).
+    // 2026-12-09: one 5-event timeline (Napster, EU enlargement, first Android phone, Disney+, Threads). No movies or TV shows.
     {
       "type": "timeline",
-      "theme": "From a music-sharing shock to a sequel full of feelings",
+      "theme": "From a music-sharing shock to a new social app",
       "events": [
         [
           "🎵",
@@ -2925,13 +2925,13 @@ window.CONTENT = {
           1999
         ],
         [
-          "🏝️",
-          "Lost premieres on ABC",
+          "🇪🇺",
+          "10 new countries join the European Union",
           2004
         ],
         [
-          "🧛",
-          "Twilight hits theaters",
+          "📱",
+          "First Android phone goes on sale",
           2008
         ],
         [
@@ -2940,12 +2940,12 @@ window.CONTENT = {
           2019
         ],
         [
-          "🧠",
-          "Inside Out 2 hits theaters",
-          2024
+          "💬",
+          "Threads launches",
+          2023
         ]
       ],
-      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Lost premiered on ABC on Sept 22, 2004 (D23; TheFutonCritic). Twilight opened in the US on Nov 21, 2008 (Box Office Mojo; IMDb). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Inside Out 2 opened in the US on June 14, 2024 (Disney; Box Office Mojo)."
+      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). On May 1, 2004, 10 new countries joined the European Union, its biggest enlargement ever (European Commission; Council of the EU). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     }
 
   ],
@@ -5378,23 +5378,23 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-09: Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Drake album order).
+    // 2026-12-09: Spotlight/MVP (Jack Ryan four-actor match, Alex Rodriguez clue reveal, Drake album order).
     [
       {
         "type": "match",
         "kind": "actor",
-        "q": "Match each actor to his Spider-Man role.",
+        "q": "Match each actor to the film in which he played Jack Ryan.",
         "left": [
-          "Tobey Maguire",
-          "Andrew Garfield",
-          "Tom Holland",
-          "Shameik Moore"
+          "Harrison Ford",
+          "Ben Affleck",
+          "Alec Baldwin",
+          "Chris Pine"
         ],
         "right": [
-          "First played Spider-Man in Captain America: Civil War (2016)",
-          "Voiced Miles Morales in Spider-Man: Into the Spider-Verse (2018)",
-          "Starred in Sam Raimi's Spider-Man trilogy, beginning in 2002",
-          "Starred in The Amazing Spider-Man (2012)"
+          "The Hunt for Red October (1990)",
+          "Jack Ryan: Shadow Recruit (2014)",
+          "Patriot Games (1992) and Clear and Present Danger (1994)",
+          "The Sum of All Fears (2002)"
         ],
         "pairs": [
           2,
@@ -5402,15 +5402,15 @@ window.CONTENT = {
           0,
           1
         ],
-        "explain": "Maguire starred in Sam Raimi's Spider-Man films (2002, 2004, 2007). Garfield starred in The Amazing Spider-Man (2012) and its 2014 sequel. Holland first played the character in Captain America: Civil War (2016) and then led Spider-Man: Homecoming (2017). Moore voiced Miles Morales in Spider-Man: Into the Spider-Verse (Dec 2018) (Wikipedia: List of actors who have played Spider-Man; Sony Pictures; Marvel)."
+        "explain": "Tom Clancy's CIA hero Jack Ryan has been played on screen by several actors. Baldwin was the first, in The Hunt for Red October (1990). Ford played him in Patriot Games (1992) and Clear and Present Danger (1994). Affleck took over for The Sum of All Fears (2002), and Pine starred in Jack Ryan: Shadow Recruit (2014). John Krasinski later played Ryan in the Amazon series (2018–2023) (Wikipedia: Jack Ryan (character); IMDb)."
       },
       {
         "type": "reveal",
         "kind": "celebrity",
-        "prompt": "Name this baseball star from his career stops, in order.",
+        "prompt": "Name this baseball star from these clues, in order.",
         "clues": [
-          "He was the first overall pick in the 1993 MLB draft and began his career as a shortstop with the Seattle Mariners.",
-          "He left Seattle in free agency for a record 10-year, $252 million contract with the Texas Rangers, then the richest deal in sports history.",
+          "He has an all-star dating history, with the likes of Jennifer Lopez, Cameron Diaz and Kate Hudson.",
+          "After retiring as a player, he became a TV baseball analyst and agreed to buy an NBA team with a business partner.",
           "He was traded to the New York Yankees in 2004 and won his only World Series there in 2009."
         ],
         "answer": "Alex Rodriguez",
@@ -5439,7 +5439,7 @@ window.CONTENT = {
           "francisco rodriguez",
           "julio rodriguez"
         ],
-        "explain": "Alex Rodriguez was the No. 1 pick of the 1993 draft by the Seattle Mariners, signed a 10-year, $252 million deal with the Texas Rangers after the 2000 season (the richest contract in sports at the time), and was traded to the New York Yankees in February 2004. He won his only World Series with the Yankees in 2009 (Baseball-Reference; Wikipedia; USA Today; Star Tribune)."
+        "explain": "Alex Rodriguez was the No. 1 pick of the 1993 draft by the Seattle Mariners, signed a 10-year, $252 million deal with the Texas Rangers after the 2000 season (the richest contract in sports at the time), and was traded to the New York Yankees in February 2004. He won his only World Series with the Yankees in 2009. Off the field, he dated actress Kate Hudson in 2009 and actress Cameron Diaz in 2010–2011, and he dated singer and actress Jennifer Lopez from 2017; they were engaged in 2019 and split in 2021. After retiring in 2016, he worked as a TV baseball analyst for Fox and ESPN, and in 2021 he and business partner Marc Lore agreed to buy the NBA's Minnesota Timberwolves (Baseball-Reference; Wikipedia; People; Page Six; ESPN Press Room; NBA.com)."
       },
       {
         "type": "order",
@@ -5737,8 +5737,8 @@ window.CONTENT = {
     [
       ["BUMBLE", "HIVE", "BEE"],
       ["CHAIN", "MILL", "SAW"],
-      ["PIGGY", "PACK", "BACK"],
-      ["DRUG", "FRONT", "STORE"],
+      ["WORLD", "SPREAD", "WIDE"],
+      ["GIRL", "SHIPS", "FRIEND"],
       ["CROSS", "SHIELD", "WIND"],
       ["GINGER", "WINNER", "BREAD"]
     ]
@@ -7187,7 +7187,7 @@ window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"o
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 // 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
-// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Inside Out 2), Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Jack Ryan four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
