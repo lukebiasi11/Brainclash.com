@@ -7189,5 +7189,18 @@ window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"a
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 // 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
+// THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
+// `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
+// change the split for that day. A day with no entry here keeps its game-only 1,000-point slot 5.
+// 2026-12-09 DRAFT (not approved): classic folk riddle, no known author; digging removes earth so the hole grows.
+window.THINK_RIDDLES = window.THINK_RIDDLES || {};
+window.THINK_RIDDLES["2026-12-09"] = {
+  pts: 250,
+  q: "What gets bigger the more you take away from it?",
+  answers: ["a hole", "hole", "holes", "the hole"],
+  aliases: ["a big hole", "a deep hole", "hole in the ground", "a hole in the ground", "a pit", "pit"],
+  wrong: ["home", "hale", "hose", "hope", "holy", "hold", "hoe"],  // one-letter slips of "hole" that are other words
+  explain: "A hole. Every scoop of dirt you take out makes it bigger."
+};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

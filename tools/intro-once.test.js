@@ -23,7 +23,7 @@ function sandbox(opts) {
     get(k, def) { if (opts.blocked) return def; try { return JSON.parse(mem[k]) ?? def; } catch (e) { return def; } },
     set(k, v) { if (opts.blocked) return; mem[k] = JSON.stringify(v); }
   };
-  const ctx = vm.createContext({ store, location: { search: opts.search || "" }, window: Object.assign({}, opts.win || {}), session: opts.session || { key: "2026-12-04", day: 100, practice: true }, wordGameFor: () => ({ id: opts.wg || "flip" }), slot5Wanted: () => opts.slot5 === undefined ? null : opts.slot5 });
+  const ctx = vm.createContext({ store, location: { search: opts.search || "" }, window: Object.assign({}, opts.win || {}), session: opts.session || { key: "2026-12-04", day: 100, practice: true }, wordGameFor: () => ({ id: opts.wg || "flip" }), slot5Wanted: () => opts.slot5 === undefined ? null : opts.slot5, riddleDay: () => !!opts.riddle });
   const api = vm.runInContext(app.slice(start, end) + "\n;({ introSeen, introMarkSeen, introMode, introTypeFor, introSeenMap })", ctx);
   return { api, mem };
 }
@@ -53,6 +53,7 @@ function sandbox(opts) {
 {
   const ty = (i, o) => sandbox(Object.assign({ }, o)).api.introTypeFor(i);
   t("fixed categories", ty(0) === "world" && ty(1) === "history" && ty(2) === "sports");
+  t("a riddle day has its own Think Fast intro type; plain Memory Match keeps think:memory", ty(4, { slot5: "memory", riddle: true }) === "think:riddle-memory" && ty(4, { slot5: "memory" }) === "think:memory");
   t("each Word Nerd game is its own type", ["flip", "bridge", "conn", "odd", "anag"].every(id => ty(3, { wg: id }) === "word:" + id));
   t("each slot-5 game is its own type", ["memory", "city", "tap", "eagle"].every(k => ty(4, { slot5: k }) === "think:" + k) && ty(4, { slot5: null }) === "think:puzzles");
   t("Path Recall days use think:path", ty(4, { slot5: "eagle", session: { key: "2026-12-06", day: 100 } }) === "think:path");
@@ -83,7 +84,7 @@ t("slot-5 envs pass skipHowto (4 games)", (app.match(/skipHowto: introNoHowto/g)
 t("memory-match has no second rules screen to skip", !/skipHowto/.test(read("memory-match.js")));
 t("Reduce Motion: opacity-only fade for the card", /@media \(prefers-reduced-motion:reduce\)\{\.intro1__ic,\.intro1__name,\.intro1__tag,\.intro1__rule,\.intro1__chips\{animation:intro1-fade \.25s ease-out both!important\}\}/.test(css));
 t("tap shield covers the screen and ignores touches", /\.tap-shield\{position:fixed;inset:0;z-index:5000/.test(css) && /function tapShield/.test(app));
-t("cache key is dec8b on app, content, i18n, city-street and style; reaction-tap stays dec7a; eagle-eye stays int3c", index.includes("app.js?v=dec9e") && admin.includes("app.js?v=dec9e") && ["i18n.js"].every(f => index.includes(f + "?v=dec8b") && admin.includes(f + "?v=dec8b")) && index.includes("style.css?v=dec8b") && index.includes("reaction-tap.js?v=dec7a") && admin.includes("reaction-tap.js?v=dec7a") && ["eagle-eye.js"].every(f => index.includes(f + "?v=int3c") && admin.includes(f + "?v=int3c")) && index.includes("city-street.js?v=dec8b") && index.includes("memory-match.js?v=dec9d") && index.includes("content.js?v=dec9j"));
+t("cache key is dec8b on app, content, i18n, city-street and style; reaction-tap stays dec7a; eagle-eye stays int3c", index.includes("app.js?v=dec9e") && admin.includes("app.js?v=dec9e") && ["i18n.js"].every(f => index.includes(f + "?v=dec9e") && admin.includes(f + "?v=dec9e")) && index.includes("style.css?v=dec8b") && index.includes("reaction-tap.js?v=dec7a") && admin.includes("reaction-tap.js?v=dec7a") && ["eagle-eye.js"].every(f => index.includes(f + "?v=int3c") && admin.includes(f + "?v=int3c")) && index.includes("city-street.js?v=dec8b") && index.includes("memory-match.js?v=dec9e") && index.includes("content.js?v=dec9j"));
 t("old keys are gone", !/v=int3a/.test(index) && !/v=int3a/.test(admin) && !/v=int3b/.test(index) && !/v=int3b/.test(admin) && !/v=stk3b/.test(index) && !/v=stk3b/.test(admin) && !/style\.css\?v=int3c/.test(index) && !/app\.js\?v=int3c/.test(index) && !/i18n\.js\?v=int3c/.test(index) && !/style\.css\?v=d6cl1/.test(index) && !/app\.js\?v=d6cl1/.test(index) && !/i18n\.js\?v=d6cl1/.test(index) && !/style\.css\?v=d6pr6/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6cl1/.test(index) && !/eagle-eye\.js\?v=rm1a/.test(index));
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all passed");

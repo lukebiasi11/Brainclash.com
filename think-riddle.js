@@ -1,0 +1,71 @@
+/* Think Fast riddle days (slot 5 = ONE riddle, then ONE interactive game).
+
+   The slot stays worth 1,000 points and the day stays 5,000. A riddle day is switched on by one entry in
+   window.THINK_RIDDLES (content.js), keyed by the day:
+
+     window.THINK_RIDDLES["2026-12-09"] = { pts: 250, q, answers: [...], aliases: [...], explain };
+
+   `pts` is the riddle's share of the slot. The interactive game gets the rest (1,000 - pts), so the default
+   split is riddle 250 + game 750. Change the split for a day by changing `pts` in that one entry; nothing
+   else needs to move. Spanish text lives in window.THINK_RIDDLES_ES (content.es.js), same key, and any field
+   it leaves out falls back to English.
+
+   A day with no entry is untouched: its slot 5 is the game alone, worth 1,000 (old days stay as they were).
+   Saved results are never rescored: a stored slot-5 score is just the number that was saved.
+
+   The slot score is the plain sum (riddle + game), an integer 0-1,000, so the five-score payload the
+   leaderboard and field compare already accept (0-1,000 each) needs no change. */
+(function (root) {
+  "use strict";
+  const CAP = 1000;           // the slot, riddle + game
+  const DEFAULT_PTS = 250;    // riddle share when an entry does not name one
+  const MIN_PTS = 50;         // a riddle is never worth less than this ...
+  const MAX_PTS = 500;        // ... or more than this, so the interactive game stays the main event
+  const SECS = 45;            // same clock as every other Think Fast text question (THINK_SECS in app.js)
+
+  function table() { return (root && root.THINK_RIDDLES) || {}; }
+  function tableEs() { return (root && root.THINK_RIDDLES_ES) || {}; }
+  function entry(key) {
+    const e = key ? table()[key] : null;
+    return e && typeof e === "object" && typeof e.q === "string" && Array.isArray(e.answers) && e.answers.length ? e : null;
+  }
+  function on(key) { return !!entry(key); }
+  function riddlePts(key) {
+    const e = entry(key);
+    if (!e) return 0;
+    const n = Math.round(Number(e.pts));
+    return Number.isFinite(n) && n > 0 ? Math.max(MIN_PTS, Math.min(MAX_PTS, n)) : DEFAULT_PTS;
+  }
+  // Points the interactive game is worth that day: the slot minus the riddle. 1,000 on a normal day.
+  function gamePts(key) { return on(key) ? CAP - riddlePts(key) : CAP; }
+  // The riddle for the day in `lang` ("en" | "es"). Spanish fields fall back to English one by one.
+  function riddleFor(key, lang) {
+    const e = entry(key);
+    if (!e) return null;
+    const es = lang === "es" ? (tableEs()[key] || {}) : {};
+    const pick = f => (es[f] != null && (!Array.isArray(es[f]) || es[f].length) && es[f] !== "") ? es[f] : e[f];
+    return { q: pick("q"), answers: pick("answers").slice(), aliases: (pick("aliases") || []).slice(), wrong: (pick("wrong") || []).slice(), explain: pick("explain") || "" };
+  }
+  function plan(key, lang) {
+    if (!on(key)) return null;
+    return { key: key, riddlePts: riddlePts(key), gamePts: gamePts(key), cap: CAP, secs: SECS, riddle: riddleFor(key, lang) };
+  }
+  const clampInt = (n, max) => Math.max(0, Math.min(max, Math.round(Number(n) || 0)));
+  // Riddle is all-or-nothing: it earns its points or 0.
+  function riddleScore(key, correct) { return correct ? riddlePts(key) : 0; }
+  // Slot score = riddle + game, each held inside its own share, never above 1,000.
+  function combine(key, riddleEarned, gameEarned) {
+    if (!on(key)) return clampInt(gameEarned, CAP);
+    return Math.min(CAP, clampInt(riddleEarned, riddlePts(key)) + clampInt(gameEarned, gamePts(key)));
+  }
+  // The saved per-part detail, "250/412". tileRow() in app.js reads this to draw one tile per part.
+  function detail(key, riddleEarned, gameEarned) {
+    return clampInt(riddleEarned, riddlePts(key)) + "/" + clampInt(gameEarned, gamePts(key));
+  }
+
+  const api = { CAP: CAP, DEFAULT_PTS: DEFAULT_PTS, MIN_PTS: MIN_PTS, MAX_PTS: MAX_PTS, SECS: SECS,
+    on: on, riddlePts: riddlePts, gamePts: gamePts, riddleFor: riddleFor, plan: plan,
+    riddleScore: riddleScore, combine: combine, detail: detail };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.ThinkRiddle = api;
+})(typeof window !== "undefined" ? window : globalThis);

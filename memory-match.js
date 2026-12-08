@@ -14,6 +14,9 @@
      misses     = 15 x max(0, mismatched turns - 4)       (first 4 are free)
      score      = clamp(pairs + timeBonus - misses, 0, 1000)
    A perfect fast game (8 pairs, 4 or fewer misses, done in 15 s) is 1,000.
+   HARD SCORING from 2026-12-09 (see HARD_FROM below): 2 free misses, then -100 each, no time bonus.
+   RIDDLE DAYS (think-riddle.js): when env.gamePts is below 1,000 (default 750 after a 250-point riddle), the
+   per-pair, bonus and miss units scale with it (pair 75, bonus 150, miss 11) and the score is capped at gamePts.
    The score can never go below 0.
 
    SLOT-5 SCHEDULE. Add dates to DAYS to play Memory Match on another day.
@@ -127,16 +130,55 @@
   }
   function iconOf(id) { return ICONS.find(x => x.id === id) || null; }
 
-  function clampScore(n) { return Math.max(0, Math.min(CAP, Math.round(Number(n) || 0))); }
-  function timeBonus(leftMs, allFound) {
-    if (!allFound) return 0;
-    const left = Math.max(0, Math.min(TIME_MS, Number(leftMs) || 0));
-    return Math.round(Math.min(1, left / (TIME_MS - FULL_BONUS_MS)) * TIME_BONUS);
+  function clampScore(n, cap) { return Math.max(0, Math.min(capOf(cap), Math.round(Number(n) || 0))); }
+  // Riddle days (think-riddle.js): Memory Match is worth less than the full slot (default 750 of 1,000).
+  // Every unit scales with it, rounded to whole points, so the on-screen breakdown always adds up:
+  //   cap 1,000 -> pair 100, bonus 200, miss 15   (unchanged)   cap 750 -> pair 75, bonus 150, miss 11
+  function capOf(cap) { const n = Math.round(Number(cap)); return Number.isFinite(n) && n > 0 && n < CAP ? n : CAP; }
+  function unitsFor(cap) {
+    const c = capOf(cap);
+    if (c === CAP) return { cap: CAP, pair: PAIR_PTS, bonus: TIME_BONUS, miss: MISS_COST };
+    const k = c / CAP;
+    return { cap: c, pair: Math.round(PAIR_PTS * k), bonus: Math.round(TIME_BONUS * k), miss: Math.max(1, Math.round(MISS_COST * k)) };
   }
-  function missPenalty(misses) { return Math.max(0, (Number(misses) || 0) - FREE_MISSES) * MISS_COST; }
-  function scoreOf(pairs, misses, leftMs, allFound) {
+  // HARD SCORING (Luke, Dec 8): from 2026-12-09 on, a miss is a flipped pair that does not match. The first 2 misses
+  // are free; each one after that takes 100 points off the game's max (floor 0). There is no time bonus: a perfect
+  // board is worth the whole game max (750 on a riddle day, 1,000 otherwise) however fast it is cleared; the 60 s clock
+  // is only the limit. Pairs found are worth an equal share of the max, so a board left unfinished still earns for
+  // the pairs it has. Days before HARD_FROM (12-01, 12-05) keep the original scoring and every saved result as saved.
+  const HARD_FROM = "2026-12-09";
+  const HARD_FREE = 2;
+  const HARD_COST = 100;
+  function hardOn(day) { return typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && day >= HARD_FROM; }
+  function freeFor(day) { return hardOn(day) ? HARD_FREE : FREE_MISSES; }
+  function costFor(day, cap) { return hardOn(day) ? HARD_COST : unitsFor(cap).miss; }
+  function pairsPts(pairs, cap, day) {
     const p = Math.max(0, Math.min(PAIRS, Number(pairs) || 0));
-    return clampScore(p * PAIR_PTS + timeBonus(leftMs, !!allFound && p >= PAIRS) - missPenalty(misses));
+    return hardOn(day) ? Math.round(capOf(cap) * p / PAIRS) : p * unitsFor(cap).pair;
+  }
+  function timeBonus(leftMs, allFound, cap, day) {
+    if (!allFound || hardOn(day)) return 0;
+    const left = Math.max(0, Math.min(TIME_MS, Number(leftMs) || 0));
+    return Math.round(Math.min(1, left / (TIME_MS - FULL_BONUS_MS)) * unitsFor(cap).bonus);
+  }
+  function missPenalty(misses, cap, day) { return Math.max(0, (Number(misses) || 0) - freeFor(day)) * costFor(day, cap); }
+  // `day` (optional) picks the rules by date. Omit it for the original scoring.
+  function scoreOf(pairs, misses, leftMs, allFound, cap, day) {
+    const p = Math.max(0, Math.min(PAIRS, Number(pairs) || 0));
+    return clampScore(pairsPts(p, cap, day) + timeBonus(leftMs, !!allFound && p >= PAIRS, cap, day) - missPenalty(misses, cap, day), cap);
+  }
+  // Rules text for the intro card. cap 1,000 gives the long-standing INTRO / INTRO_ES wording.
+  function introFor(cap, es, day) {
+    const U = unitsFor(cap);
+    if (hardOn(day)) {
+      return es
+        ? "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale una octava parte de los " + U.cap + " puntos. Un fallo es un par que no coincide: los primeros " + HARD_FREE + " son gratis; después, cada fallo resta " + HARD_COST + " puntos (mínimo 0). No hay bonus de tiempo. Hasta " + U.cap + " puntos."
+        : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is an eighth of the " + U.cap + " points. A miss is two cards that don't match: your first " + HARD_FREE + " misses are free; after that each miss costs " + HARD_COST + " points (never below 0). No time bonus. Up to " + U.cap + " points.";
+    }
+    if (U.cap === CAP) return es ? INTRO_ES : INTRO;
+    return es
+      ? "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale " + U.pair + " puntos. Si limpias el tablero, ganas hasta " + U.bonus + " más por el tiempo que te sobre. Tus primeros 4 fallos son gratis; después, cada fallo resta " + U.miss + ". Hasta " + U.cap + " puntos."
+      : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is " + U.pair + " points. Clear the board to earn up to " + U.bonus + " more for time left. Your first 4 misses are free; after that each miss costs " + U.miss + ". Up to " + U.cap + " points.";
   }
 
   // Pure turn logic, shared by the UI and the tests.
@@ -206,6 +248,8 @@
   function play(env) {
     return new Promise(resolve => {
       const tr = env.tr || (s => s);
+      const U = unitsFor(env.gamePts);
+      const hard = hardOn(env.day); // dated rule set, see HARD_FROM // 1,000 normally; less on a riddle day (the riddle takes the rest of the slot)
       const body = env.screen(tr(NAME), tr("Find 8 pairs · 60 seconds"));
       const box = node("div", "mm-play");
       const hud = node("div", "mm-hud");
@@ -277,12 +321,16 @@
           b.setAttribute("aria-disabled", state.ended ? "true" : "false"); // not .disabled: Chrome greys disabled buttons out
         });
       }
-      function liveScore() { return scoreOf(state.matched.length / 2, state.misses, state.left, false); }
-      function finalScore() { return scoreOf(state.matched.length / 2, state.misses, state.left, state.matched.length >= cards.length); }
+      function liveScore() { return scoreOf(state.matched.length / 2, state.misses, state.left, false, U.cap, env.day); }
+      function finalScore() { return scoreOf(state.matched.length / 2, state.misses, state.left, state.matched.length >= cards.length, U.cap, env.day); }
       function paintHud() {
         const pairs = state.matched.length / 2;
         pairsEl.textContent = tr("Pairs {0} of {1}", String(pairs), String(PAIRS));
-        movesEl.textContent = tr("Moves {0}", String(state.moves));
+        if (hard) { // Misses and what they cost, always on screen (no Moves chip on these days)
+          const free = freeFor(env.day), pen = missPenalty(state.misses, U.cap, env.day);
+          movesEl.textContent = pen ? tr("Misses {0} · −{1}", String(state.misses), String(pen)) : tr("Misses {0} · {1} free", String(state.misses), String(free));
+          movesEl.classList.toggle("mm-costly", pen > 0);
+        } else movesEl.textContent = tr("Moves {0}", String(state.moves));
         const secs = Math.max(0, Math.ceil(state.left / 1000));
         timeEl.textContent = secs + "s";
         // The only urgency effect: a gentle timer glow in the final 10 seconds.
@@ -319,7 +367,7 @@
         if (res.kind === "ignored") return;
         paint();
         if (res.kind === "match") {
-          msgEl.textContent = "+" + PAIR_PTS;
+          msgEl.textContent = hard ? tr("Pair found!") : "+" + U.pair;
           msgEl.className = "mm-msg good";
           state.busy = true;
           window.setTimeout(() => { settle(state); if (res.done) finish(); else paint(); }, MATCH_MS);
@@ -327,8 +375,8 @@
           return;
         }
         if (res.kind === "miss") {
-          const over = state.misses > FREE_MISSES;
-          msgEl.textContent = over ? tr("Miss −{0}", String(MISS_COST)) : tr("Miss · {0} free left", String(Math.max(0, FREE_MISSES - state.misses)));
+          const free = freeFor(env.day), over = state.misses > free;
+          msgEl.textContent = over ? tr("Miss −{0}", String(costFor(env.day, U.cap))) : tr("Miss · {0} free left", String(Math.max(0, free - state.misses)));
           msgEl.className = "mm-msg bad";
           missTimer = window.setTimeout(() => { missTimer = 0; if (state.ended) return; settle(state); paint(); }, MISS_MS);
         }
@@ -345,8 +393,8 @@
         box.classList.add("mm-ended");
         const pairs = state.matched.length / 2;
         const all = pairs >= PAIRS;
-        const bonus = timeBonus(state.left, all);
-        const pen = missPenalty(state.misses);
+        const bonus = timeBonus(state.left, all, U.cap, env.day);
+        const pen = missPenalty(state.misses, U.cap, env.day);
         const total = finalScore();
         msgEl.textContent = all ? tr("Board cleared!") : tr("Time! Here's the board.");
         msgEl.className = "mm-msg " + (all ? "good" : "bad");
@@ -354,10 +402,11 @@
         timeEl.classList.remove("low"); box.classList.remove("mm-urgent");
         const summary = node("div", "mm-summary");
         const rows = [
-          [tr("Pairs"), "+" + (pairs * PAIR_PTS) + " (" + pairs + "/" + PAIRS + ")"],
+          [tr("Pairs"), "+" + pairsPts(pairs, U.cap, env.day) + " (" + pairs + "/" + PAIRS + ")"],
           [tr("Time bonus"), "+" + bonus],
-          [tr("Misses"), (pen ? "−" + pen : "0") + " (" + state.misses + ", " + tr("{0} free", String(FREE_MISSES)) + ")"]
+          [tr("Misses"), (pen ? "−" + pen : "0") + " (" + state.misses + ", " + tr("{0} free", String(freeFor(env.day))) + ")"]
         ];
+        if (hard) rows.splice(1, 1); // no time bonus on these days
         rows.forEach(r => { const row = node("div", "mm-stat"); const a = node("span"); a.textContent = r[0]; const b = node("b"); b.textContent = r[1]; row.append(a, b); summary.append(row); });
         summary.hidden = true;
         box.append(summary);
@@ -418,7 +467,7 @@
     URGENT_S: URGENT_S, FREE_MISSES: FREE_MISSES, MISS_COST: MISS_COST, CAP: CAP, REVEAL_MS: REVEAL_MS,
     ICONS: ICONS, PEEK_HEAD: PEEK_HEAD, PEEK_HEAD_ES: PEEK_HEAD_ES, PEEK_LINE: PEEK_LINE, PEEK_LINE_ES: PEEK_LINE_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, deal: deal, seedFor: seedFor, rngFor: rngFor,
-    clampScore: clampScore, timeBonus: timeBonus, missPenalty: missPenalty, scoreOf: scoreOf,
+    clampScore: clampScore, timeBonus: timeBonus, missPenalty: missPenalty, scoreOf: scoreOf, unitsFor: unitsFor, introFor: introFor, hardOn: hardOn, pairsPts: pairsPts, HARD_FROM: HARD_FROM, HARD_FREE: HARD_FREE, HARD_COST: HARD_COST,
     newState: newState, hasNeighbourPair: hasNeighbourPair, canFlip: canFlip, flip: flip, settle: settle, iconOf: iconOf, run: run
   };
   // Always attach to the global, even under CommonJS (the eagle-eye UMD bug in #143 skipped this).
