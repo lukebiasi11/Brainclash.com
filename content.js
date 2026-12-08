@@ -2914,7 +2914,7 @@ window.CONTENT = {
       "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
     },
 
-    // 2026-12-09: one 5-event timeline (Napster, Athens Olympics, first Android phone, Disney+, Threads). No movies or TV shows.
+    // 2026-12-09: one 5-event timeline (Napster, iTunes Music Store, first Android phone, Disney+, Threads). No movies or TV shows.
     {
       "type": "timeline",
       "theme": "From a music-sharing shock to a new social app",
@@ -2925,9 +2925,9 @@ window.CONTENT = {
           1999
         ],
         [
-          "🏅",
-          "Athens hosts the Summer Olympics",
-          2004
+          "🎶",
+          "Apple opens the iTunes Music Store",
+          2003
         ],
         [
           "📱",
@@ -2945,7 +2945,7 @@ window.CONTENT = {
           2023
         ]
       ],
-      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). The Athens 2004 Summer Olympics opened on Aug 13, 2004, bringing the Games back to Greece, where the ancient Olympics began (Olympics.com; Wikipedia). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
+      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     }
 
   ],

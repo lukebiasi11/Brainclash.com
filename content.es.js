@@ -2631,7 +2631,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Atenas es sede de los Juegos Olímpicos de Verano",
+          "Apple abre la iTunes Music Store",
           null
         ],
         [
@@ -2650,7 +2650,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Los Juegos Olímpicos de Verano de Atenas 2004 se inauguraron el 13 de agosto de 2004 y devolvieron los Juegos a Grecia, donde nacieron los Juegos Olímpicos antiguos (Olympics.com; Wikipedia). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
+      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Apple abrió la iTunes Music Store el 28 de abril de 2003, con canciones a 99 centavos de dólar cada una (Apple Newsroom; MacRumors). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
     }
 
   ], "sports": [

@@ -210,8 +210,8 @@ t("dec9c a rod without hyphen-token answer is not glued", A.checkAnswer("a rod",
 // 2026-12-09 Time Warp (slot 2) dec9f: Napster 1999, EU adds 10 countries 2004, first Android phone 2008, Disney+ 2019, Threads 2023
 {
   const en = loadContent("content.js", "CONTENT").history[76], es = loadContent("content.es.js", "CONTENT_ES").history[76];
-  t("dec9 slot2 EN events+years", en.events.map(e => e[1] + " " + e[2]).join(" | "), "Napster launches 1999 | Athens hosts the Summer Olympics 2004 | First Android phone goes on sale 2008 | Disney+ launches in the US 2019 | Threads launches 2023");
-  t("dec9 slot2 ES event names", es.events.map(e => e[1]).join(" | "), "Se lanza Napster | Atenas es sede de los Juegos Olímpicos de Verano | Sale a la venta el primer teléfono Android | Se lanza Disney+ en EE. UU. | Se lanza Threads");
+  t("dec9 slot2 EN events+years", en.events.map(e => e[1] + " " + e[2]).join(" | "), "Napster launches 1999 | Apple opens the iTunes Music Store 2003 | First Android phone goes on sale 2008 | Disney+ launches in the US 2019 | Threads launches 2023");
+  t("dec9 slot2 ES event names", es.events.map(e => e[1]).join(" | "), "Se lanza Napster | Apple abre la iTunes Music Store | Sale a la venta el primer teléfono Android | Se lanza Disney+ en EE. UU. | Se lanza Threads");
   t("dec9 slot2 themes", en.theme + " | " + es.theme, "From a music-sharing shock to a new social app | De una sacudida a la música por internet a una nueva app social");
   t("dec9 slot2 no movies/shows left", /lost|twilight|crepúsculo|inside out|intensa/i.test(JSON.stringify([en, es])), false);
   const wb = loadContent("content.js", "CONTENT").wordBridge[15];
