@@ -181,6 +181,11 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
   t("dec9 " + lang + " order lists Drake albums earliest first", o.items.join(" | "), "Thank Me Later | Take Care | Nothing Was the Same | Views | Scorpion");
   t("dec9 " + lang + " order prompt names Drake, not Springsteen", /drake/i.test(o.q) && !/springsteen/i.test(o.q + o.explain), true);
 });
+// dec9g FC fixes: ES "Juego de patriotas" (singular); A-Rod prompt drops "in order"; ES clue 1 avoids "citas"
+t("dec9g ES match uses 'Juego de patriotas' twice (option + explain)", (JSON.stringify(dec9Es[0]).match(/Juego de patriotas/g) || []).length, 2);
+t("dec9g ES match no longer uses 'Juegos de patriotas'", /Juegos de patriotas/.test(JSON.stringify(dec9Es)), false);
+t("dec9g A-Rod prompts drop 'in order'", [dec9En[1].prompt, dec9Es[1].prompt].join(" | "), "Name this baseball star from these clues. | Identifica a este pelotero por estas pistas.");
+t("dec9g ES clue 1 uses 'romances', not 'citas'", /romances/.test(dec9Es[1].clues[0]) && !/citas/.test(dec9Es[1].clues[0]), true);
 t("dec9 slot 3 uses match, reveal and order", dec9En.map(q => q.type).join(), "match,reveal,order");
 t("dec9 slot 3 prompts of the match/reveal do not name the answer", /rodr[ií]guez/i.test(dec9En[1].prompt + dec9En[0].q), false);
 

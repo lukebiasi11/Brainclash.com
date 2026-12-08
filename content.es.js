@@ -4516,7 +4516,7 @@ window.CONTENT_ES = {
         "right": [
           "La caza al Octubre Rojo (The Hunt for Red October, 1990)",
           "Código sombra: Jack Ryan (Jack Ryan: Shadow Recruit, 2014)",
-          "Juegos de patriotas (1992) y Peligro inminente (1994)",
+          "Juego de patriotas (1992) y Peligro inminente (1994)",
           "La suma de todos los miedos (The Sum of All Fears, 2002)"
         ],
         "pairs": [
@@ -4525,14 +4525,14 @@ window.CONTENT_ES = {
           0,
           1
         ],
-        "explain": "Varios actores han interpretado en la pantalla a Jack Ryan, el héroe de la CIA creado por Tom Clancy. Baldwin fue el primero, en La caza al Octubre Rojo (1990). Ford lo interpretó en Juegos de patriotas (1992) y Peligro inminente (1994). Affleck tomó el relevo en La suma de todos los miedos (2002), y Pine protagonizó Código sombra: Jack Ryan (2014). Después, John Krasinski interpretó a Ryan en la serie de Amazon (2018–2023) (Wikipedia: Jack Ryan (character); IMDb)."
+        "explain": "Varios actores han interpretado en la pantalla a Jack Ryan, el héroe de la CIA creado por Tom Clancy. Baldwin fue el primero, en La caza al Octubre Rojo (1990). Ford lo interpretó en Juego de patriotas (1992) y Peligro inminente (1994). Affleck tomó el relevo en La suma de todos los miedos (2002), y Pine protagonizó Código sombra: Jack Ryan (2014). Después, John Krasinski interpretó a Ryan en la serie de Amazon (2018–2023) (Wikipedia: Jack Ryan (character); IMDb)."
       },
       {
         "type": "reveal",
         "kind": "celebrity",
-        "prompt": "Identifica a este pelotero por estas pistas, en orden.",
+        "prompt": "Identifica a este pelotero por estas pistas.",
         "clues": [
-          "Tiene un historial de citas de estrellas, con nombres como Jennifer Lopez, Cameron Diaz y Kate Hudson.",
+          "Ha tenido romances de estrella con nombres como Jennifer Lopez, Cameron Diaz y Kate Hudson.",
           "Tras retirarse como jugador, se convirtió en comentarista de béisbol en televisión y acordó comprar un equipo de la NBA junto a un socio.",
           "Fue cambiado a los New York Yankees en 2004 y ganó ahí su única Serie Mundial, en 2009."
         ],

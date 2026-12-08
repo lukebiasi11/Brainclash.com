@@ -5407,7 +5407,7 @@ window.CONTENT = {
       {
         "type": "reveal",
         "kind": "celebrity",
-        "prompt": "Name this baseball star from these clues, in order.",
+        "prompt": "Name this baseball star from these clues.",
         "clues": [
           "He has an all-star dating history, with the likes of Jennifer Lopez, Cameron Diaz and Kate Hudson.",
           "After retiring as a player, he became a TV baseball analyst and agreed to buy an NBA team with a business partner.",
