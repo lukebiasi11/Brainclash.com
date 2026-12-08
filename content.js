@@ -5741,7 +5741,7 @@ window.CONTENT = {
     // 2026-12-09 Word Bridge (EN). Puzzles 5 and 6 are the 200-point ones.
     [
       ["BUMBLE", "HIVE", "BEE"],
-      ["CHAIN", "MAN", "MAIL"],
+      ["CHAIN", "MILL", "SAW"],
       ["PIGGY", "PACK", "BACK"],
       ["DRUG", "FRONT", "STORE"],
       ["CROSS", "SHIELD", "WIND"],

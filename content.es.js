@@ -2622,7 +2622,7 @@ window.CONTENT_ES = {
 
     // 2026-12-09.
     {
-      "theme": "De un golpe a la música compartida a una secuela llena de emociones",
+      "theme": "De una sacudida a la música por internet a una secuela llena de emociones",
       "events": [
         [
           null,
@@ -2646,11 +2646,11 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Intensamente 2 (Inside Out 2) llega a los cines",
+          "Intensa-Mente 2 (Inside Out 2) llega a los cines",
           null
         ]
       ],
-      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Lost se estrenó en ABC el 22 de septiembre de 2004 (D23; TheFutonCritic). Crepúsculo (Twilight) se estrenó en EE. UU. el 21 de noviembre de 2008 (Box Office Mojo; IMDb). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Intensamente 2 (Inside Out 2) se estrenó en EE. UU. el 14 de junio de 2024 (Disney; Box Office Mojo)."
+      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Lost se estrenó en ABC el 22 de septiembre de 2004 (D23; TheFutonCritic). Crepúsculo (Twilight) se estrenó en EE. UU. el 21 de noviembre de 2008 (Box Office Mojo; IMDb). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Intensa-Mente 2 (Inside Out 2) se estrenó en EE. UU. el 14 de junio de 2024 (Disney; Box Office Mojo)."
     }
 
   ], "sports": [
