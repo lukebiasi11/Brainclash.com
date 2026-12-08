@@ -154,7 +154,7 @@ function wonderOpts(q) {
   t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
 });
 
-// 2026-12-09 Spotlight: Jack Ryan four-actor match, Alex Rodriguez clue reveal, Drake album order (EN + ES)
+// 2026-12-09 Spotlight: Batman four-actor match, Alex Rodriguez clue reveal, Drake album order (EN + ES)
 const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadContent("content.es.js", "CONTENT_ES").sports[74];
 [["en", dec9En], ["es", dec9Es]].forEach(([lang, day]) => {
   const rq = day[1];
@@ -174,16 +174,15 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
   const m = day[0];
   t("dec9 " + lang + " match is four names to four clues", [m.type, m.left.length, m.right.length, m.pairs.length].join(), "match,4,4,4");
   t("dec9 " + lang + " match pairs are a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
-  // dec9f: Q1 is now the Jack Ryan match (Ford 1992/1994, Affleck 2002, Baldwin 1990, Pine 2014)
-  t("dec9 " + lang + " match maps each actor to the right Jack Ryan film", [m.left.join("|"), m.right[m.pairs[0]].includes("1992"), m.right[m.pairs[1]].includes("2002"), m.right[m.pairs[2]].includes("1990"), m.right[m.pairs[3]].includes("2014")].join(), "Harrison Ford|Ben Affleck|Alec Baldwin|Chris Pine,true,true,true,true");
+  // dec9h: Q1 is now the Batman match (Bale Batman Begins 2005, Pattinson The Batman 2022, Keaton Batman 1989, Affleck Batman v Superman 2016)
+  t("dec9 " + lang + " match maps each actor to the right Batman film", [m.left.join("|"), m.right[m.pairs[0]].includes("Begins") || m.right[m.pairs[0]].includes("inicia"), /^The Batman [(]2022[)]$/.test(m.right[m.pairs[1]]), /^Batman [(]1989[)]$/.test(m.right[m.pairs[2]]), /Superman/.test(m.right[m.pairs[3]])].join(), "Christian Bale|Robert Pattinson|Michael Keaton|Ben Affleck,true,true,true,true");
+  t("dec9 " + lang + " match no longer uses Jack Ryan", /jack ryan/i.test(JSON.stringify(m)), false);
   t("dec9 " + lang + " match no longer uses Spider-Man", /spider/i.test(JSON.stringify(m)), false);
   const o = day[2];
   t("dec9 " + lang + " order lists Drake albums earliest first", o.items.join(" | "), "Thank Me Later | Take Care | Nothing Was the Same | Views | Scorpion");
   t("dec9 " + lang + " order prompt names Drake, not Springsteen", /drake/i.test(o.q) && !/springsteen/i.test(o.q + o.explain), true);
 });
 // dec9g FC fixes: ES "Juego de patriotas" (singular); A-Rod prompt drops "in order"; ES clue 1 avoids "citas"
-t("dec9g ES match uses 'Juego de patriotas' twice (option + explain)", (JSON.stringify(dec9Es[0]).match(/Juego de patriotas/g) || []).length, 2);
-t("dec9g ES match no longer uses 'Juegos de patriotas'", /Juegos de patriotas/.test(JSON.stringify(dec9Es)), false);
 t("dec9g A-Rod prompts drop 'in order'", [dec9En[1].prompt, dec9Es[1].prompt].join(" | "), "Name this baseball star from these clues. | Identifica a este pelotero por estas pistas.");
 t("dec9g ES clue 1 uses 'romances', not 'citas'", /romances/.test(dec9Es[1].clues[0]) && !/citas/.test(dec9Es[1].clues[0]), true);
 t("dec9 slot 3 uses match, reveal and order", dec9En.map(q => q.type).join(), "match,reveal,order");
@@ -211,8 +210,8 @@ t("dec9c a rod without hyphen-token answer is not glued", A.checkAnswer("a rod",
 // 2026-12-09 Time Warp (slot 2) dec9f: Napster 1999, EU adds 10 countries 2004, first Android phone 2008, Disney+ 2019, Threads 2023
 {
   const en = loadContent("content.js", "CONTENT").history[76], es = loadContent("content.es.js", "CONTENT_ES").history[76];
-  t("dec9 slot2 EN events+years", en.events.map(e => e[1] + " " + e[2]).join(" | "), "Napster launches 1999 | 10 new countries join the European Union 2004 | First Android phone goes on sale 2008 | Disney+ launches in the US 2019 | Threads launches 2023");
-  t("dec9 slot2 ES event names", es.events.map(e => e[1]).join(" | "), "Se lanza Napster | 10 nuevos países ingresan en la Unión Europea | Sale a la venta el primer teléfono Android | Se lanza Disney+ en EE. UU. | Se lanza Threads");
+  t("dec9 slot2 EN events+years", en.events.map(e => e[1] + " " + e[2]).join(" | "), "Napster launches 1999 | Athens hosts the Summer Olympics 2004 | First Android phone goes on sale 2008 | Disney+ launches in the US 2019 | Threads launches 2023");
+  t("dec9 slot2 ES event names", es.events.map(e => e[1]).join(" | "), "Se lanza Napster | Atenas es sede de los Juegos Olímpicos de Verano | Sale a la venta el primer teléfono Android | Se lanza Disney+ en EE. UU. | Se lanza Threads");
   t("dec9 slot2 themes", en.theme + " | " + es.theme, "From a music-sharing shock to a new social app | De una sacudida a la música por internet a una nueva app social");
   t("dec9 slot2 no movies/shows left", /lost|twilight|crepúsculo|inside out|intensa/i.test(JSON.stringify([en, es])), false);
   const wb = loadContent("content.js", "CONTENT").wordBridge[15];

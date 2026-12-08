@@ -2631,7 +2631,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "10 nuevos países ingresan en la Unión Europea",
+          "Atenas es sede de los Juegos Olímpicos de Verano",
           null
         ],
         [
@@ -2650,7 +2650,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). El 1 de mayo de 2004, 10 nuevos países ingresaron en la Unión Europea, su mayor ampliación hasta la fecha (Comisión Europea; Consejo de la UE). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
+      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Los Juegos Olímpicos de Verano de Atenas 2004 se inauguraron el 13 de agosto de 2004 y devolvieron los Juegos a Grecia, donde nacieron los Juegos Olímpicos antiguos (Olympics.com; Wikipedia). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
     }
 
   ], "sports": [
@@ -4506,26 +4506,26 @@ window.CONTENT_ES = {
       {
         "type": "match",
         "kind": "actor",
-        "q": "Relaciona a cada actor con la película en la que interpretó a Jack Ryan.",
+        "q": "Relaciona a cada actor con la película en la que interpretó a Batman.",
         "left": [
-          "Harrison Ford",
-          "Ben Affleck",
-          "Alec Baldwin",
-          "Chris Pine"
+          "Christian Bale",
+          "Robert Pattinson",
+          "Michael Keaton",
+          "Ben Affleck"
         ],
         "right": [
-          "La caza al Octubre Rojo (The Hunt for Red October, 1990)",
-          "Código sombra: Jack Ryan (Jack Ryan: Shadow Recruit, 2014)",
-          "Juego de patriotas (1992) y Peligro inminente (1994)",
-          "La suma de todos los miedos (The Sum of All Fears, 2002)"
+          "Batman (1989)",
+          "Batman vs Superman: El origen de la justicia (Batman v Superman: Dawn of Justice, 2016)",
+          "The Batman (2022)",
+          "Batman inicia (Batman Begins, 2005)"
         ],
         "pairs": [
-          2,
           3,
+          2,
           0,
           1
         ],
-        "explain": "Varios actores han interpretado en la pantalla a Jack Ryan, el héroe de la CIA creado por Tom Clancy. Baldwin fue el primero, en La caza al Octubre Rojo (1990). Ford lo interpretó en Juego de patriotas (1992) y Peligro inminente (1994). Affleck tomó el relevo en La suma de todos los miedos (2002), y Pine protagonizó Código sombra: Jack Ryan (2014). Después, John Krasinski interpretó a Ryan en la serie de Amazon (2018–2023) (Wikipedia: Jack Ryan (character); IMDb)."
+        "explain": "Muchos actores han interpretado a Batman en el cine. Keaton protagonizó Batman (1989), de Tim Burton, y Batman Returns (Batman vuelve) (1992). Bale lo interpretó en la trilogía de Christopher Nolan, que empezó con Batman inicia (2005). Affleck asumió el papel en Batman v Superman: El origen de la justicia (2016), y Pattinson protagonizó The Batman (2022) (Wikipedia: lista de actores que han interpretado a Batman; IMDb)."
       },
       {
         "type": "reveal",

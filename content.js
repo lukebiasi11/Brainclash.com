@@ -2914,7 +2914,7 @@ window.CONTENT = {
       "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
     },
 
-    // 2026-12-09: one 5-event timeline (Napster, EU enlargement, first Android phone, Disney+, Threads). No movies or TV shows.
+    // 2026-12-09: one 5-event timeline (Napster, Athens Olympics, first Android phone, Disney+, Threads). No movies or TV shows.
     {
       "type": "timeline",
       "theme": "From a music-sharing shock to a new social app",
@@ -2925,8 +2925,8 @@ window.CONTENT = {
           1999
         ],
         [
-          "🇪🇺",
-          "10 new countries join the European Union",
+          "🏅",
+          "Athens hosts the Summer Olympics",
           2004
         ],
         [
@@ -2945,7 +2945,7 @@ window.CONTENT = {
           2023
         ]
       ],
-      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). On May 1, 2004, 10 new countries joined the European Union, its biggest enlargement ever (European Commission; Council of the EU). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
+      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). The Athens 2004 Summer Olympics opened on Aug 13, 2004, bringing the Games back to Greece, where the ancient Olympics began (Olympics.com; Wikipedia). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     }
 
   ],
@@ -5378,31 +5378,31 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-09: Spotlight/MVP (Jack Ryan four-actor match, Alex Rodriguez clue reveal, Drake album order).
+    // 2026-12-09: Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order).
     [
       {
         "type": "match",
         "kind": "actor",
-        "q": "Match each actor to the film in which he played Jack Ryan.",
+        "q": "Match each actor to the film in which he played Batman.",
         "left": [
-          "Harrison Ford",
-          "Ben Affleck",
-          "Alec Baldwin",
-          "Chris Pine"
+          "Christian Bale",
+          "Robert Pattinson",
+          "Michael Keaton",
+          "Ben Affleck"
         ],
         "right": [
-          "The Hunt for Red October (1990)",
-          "Jack Ryan: Shadow Recruit (2014)",
-          "Patriot Games (1992) and Clear and Present Danger (1994)",
-          "The Sum of All Fears (2002)"
+          "Batman (1989)",
+          "Batman v Superman: Dawn of Justice (2016)",
+          "The Batman (2022)",
+          "Batman Begins (2005)"
         ],
         "pairs": [
-          2,
           3,
+          2,
           0,
           1
         ],
-        "explain": "Tom Clancy's CIA hero Jack Ryan has been played on screen by several actors. Baldwin was the first, in The Hunt for Red October (1990). Ford played him in Patriot Games (1992) and Clear and Present Danger (1994). Affleck took over for The Sum of All Fears (2002), and Pine starred in Jack Ryan: Shadow Recruit (2014). John Krasinski later played Ryan in the Amazon series (2018–2023) (Wikipedia: Jack Ryan (character); IMDb)."
+        "explain": "Many actors have played Batman on the big screen. Keaton starred in Tim Burton's Batman (1989) and Batman Returns (1992). Bale played him in Christopher Nolan's trilogy, starting with Batman Begins (2005). Affleck took on the role in Batman v Superman: Dawn of Justice (2016), and Pattinson starred in The Batman (2022) (Wikipedia: List of actors who have played Batman; IMDb)."
       },
       {
         "type": "reveal",
@@ -7187,7 +7187,7 @@ window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"o
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 // 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
-// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Jack Ryan four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
