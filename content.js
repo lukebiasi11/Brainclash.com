@@ -5444,19 +5444,20 @@ window.CONTENT = {
       {
         "type": "order",
         "kind": "singer",
+        "pairScoring": true,
         "q": "Put these Drake albums in order of release, earliest first.",
         "items": [
           "Thank Me Later",
+          "Take Care",
           "Nothing Was the Same",
           "Views",
-          "Certified Lover Boy",
-          "For All the Dogs",
+          "Scorpion",
         ],
         "hint": {
           "en": "Drag the albums into order, earliest release at the top.",
           "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
         },
-        "explain": "Thank Me Later (June 15, 2010), Nothing Was the Same (Sept 24, 2013), Views (April 29, 2016), Certified Lover Boy (Sept 3, 2021), For All the Dogs (Oct 6, 2023) (Drake albums discography, Wikipedia; Billboard)."
+        "explain": "Thank Me Later (June 15, 2010), Take Care (Nov 15, 2011), Nothing Was the Same (Sept 24, 2013), Views (April 29, 2016), Scorpion (June 29, 2018) (Drake albums discography, Wikipedia; Billboard)."
       }
     ]
 

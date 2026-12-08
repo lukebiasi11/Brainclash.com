@@ -1750,11 +1750,16 @@ function orderQuestion(body, q, value, seconds, done) {
     if (locked) return; locked = true; timer && timer.stop(); btn.remove(); bar.querySelector(".skip-btn")?.remove(); if (!bar.children.length) bar.remove(); // empty bar left a big gap above the reveal
     body.querySelector(".drag-hint")?.remove();
     sel = null;
-    let good = 0; const pairs = n;
+    let good = 0; let pairs = n;
     for (let i = 0; i < n; i++) if (order[i] === i) good++;
     const exact = order.every((v, i) => v === i);
+    // dec9e: per-item flag "pairScoring": true grades like Time Warp (timelineScore): one point share per PAIR of items
+    // that is in the right relative order, out of n·(n−1)/2 pairs. Only items that carry the flag use it.
+    const pairMode = !!(q && q.pairScoring === true);
+    let pairPts = null;
+    if (pairMode) { const sc = timelineScore(items.map((_, k) => [null, null, k]), order, value); good = sc.good; pairs = sc.pairs; pairPts = sc.pts; }
     let pts = 0;
-    if (!skipped && !timedOut) pts = PARTIAL_ORDER && pairs ? Math.round(value * good / pairs) : (exact ? value : 0);
+    if (!skipped && !timedOut) pts = pairMode ? pairPts : PARTIAL_ORDER && pairs ? Math.round(value * good / pairs) : (exact ? value : 0);
     // Reveal: mark chips, show correct order + explain
     [...list.children].forEach((chip, pos) => {
       chip.classList.remove("order-sel");
@@ -1764,7 +1769,7 @@ function orderQuestion(body, q, value, seconds, done) {
     });
     body.append(h("p", { class: "muted order-reveal" }, tr("Correct order: ") + items.map(showText).join(" → ")));
     if (q.explain) body.append(h("p", { class: "muted tf-explain" }, q.explain));
-    const msg = skipped ? "Skipped. +0" : timedOut ? "Time's up. +0" : exact ? tr("Correct! +{0}", pts) : PARTIAL_ORDER ? tr("{0}/{1} in the right spot → +{2}", good, pairs, pts) : tr("Not quite. +0");
+    const msg = skipped ? "Skipped. +0" : timedOut ? "Time's up. +0" : exact ? tr("Correct! +{0}", pts) : pairMode ? tr("{0}/{1} pairs in order → {2} pts", good, pairs, pts) : PARTIAL_ORDER ? tr("{0}/{1} in the right spot → +{2}", good, pairs, pts) : tr("Not quite. +0");
     feedback(body, exact && !skipped && !timedOut ? true : pts > 0 ? null : false, msg);
     done(pts);
   }

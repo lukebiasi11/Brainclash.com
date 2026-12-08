@@ -31,7 +31,7 @@ t("order/match announce strings go through tr", app.includes('tr("{0} moved to p
 t("cache tags: app, i18n and style are dec8b", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
-  return index.includes("app.js?v=dec9d") && admin.includes("app.js?v=dec9d") && index.includes("i18n.js?v=dec8b") && admin.includes("i18n.js?v=dec8b") && index.includes("style.css?v=dec8b") && !index.includes("app.js?v=dec7e") && !index.includes("i18n.js?v=dec7e") && !index.includes("style.css?v=dec7c");
+  return index.includes("app.js?v=dec9e") && admin.includes("app.js?v=dec9e") && index.includes("i18n.js?v=dec8b") && admin.includes("i18n.js?v=dec8b") && index.includes("style.css?v=dec8b") && !index.includes("app.js?v=dec7e") && !index.includes("i18n.js?v=dec7e") && !index.includes("style.css?v=dec7c");
 })());
 console.log(fail ? "FAILED " + fail : "all " + pass + " passed");
 process.exit(fail ? 1 : 0);

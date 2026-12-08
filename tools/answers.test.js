@@ -172,7 +172,7 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
   t("dec9 " + lang + " match pairs are a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
   t("dec9 " + lang + " match maps each actor to the right role", [m.right[m.pairs[0]].includes("2002"), m.right[m.pairs[1]].includes("2012"), m.right[m.pairs[2]].includes("2016"), m.right[m.pairs[3]].includes("2018")].join(), "true,true,true,true");
   const o = day[2];
-  t("dec9 " + lang + " order lists Drake albums earliest first", o.items.join(" | "), "Thank Me Later | Nothing Was the Same | Views | Certified Lover Boy | For All the Dogs");
+  t("dec9 " + lang + " order lists Drake albums earliest first", o.items.join(" | "), "Thank Me Later | Take Care | Nothing Was the Same | Views | Scorpion");
   t("dec9 " + lang + " order prompt names Drake, not Springsteen", /drake/i.test(o.q) && !/springsteen/i.test(o.q + o.explain), true);
 });
 t("dec9 slot 3 uses match, reveal and order", dec9En.map(q => q.type).join(), "match,reveal,order");
