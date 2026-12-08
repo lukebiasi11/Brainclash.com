@@ -4504,88 +4504,83 @@ window.CONTENT_ES = {
     // 2026-12-09.
     [
       {
-        "type": "mc",
-        "q": "¿Qué golfista completó el Grand Slam de su carrera al vencer a Justin Rose en un desempate a muerte súbita en el Masters de 2025?",
-        "options": [
-          "Rory McIlroy",
-          "Scottie Scheffler",
-          "Jon Rahm",
-          "Jordan Spieth"
+        "type": "match",
+        "kind": "actor",
+        "q": "Relaciona a cada actor con su papel de Spider-Man.",
+        "left": [
+          "Tobey Maguire",
+          "Andrew Garfield",
+          "Tom Holland",
+          "Shameik Moore"
         ],
-        "a": 0,
-        "explain": "Rory McIlroy ganó el Masters de 2025 el 13 de abril de 2025, al vencer a Justin Rose en el primer hoyo de un desempate a muerte súbita en Augusta National. Se convirtió en el sexto golfista en completar el Grand Slam de su carrera, junto a Gene Sarazen, Ben Hogan, Gary Player, Jack Nicklaus y Tiger Woods (Masters.com; Reuters; AP; BBC Sport)."
-      },
-      {
-        "type": "text",
-        "q": "¿Qué actor británico ha interpretado a Spider-Man en el Universo Cinematográfico de Marvel desde Capitán América: Guerra civil (Civil War), en 2016?",
-        "answers": [
-          "tom holland"
+        "right": [
+          "Interpretó a Spider-Man por primera vez en Capitán América: Guerra civil (2016)",
+          "Fue la voz de Miles Morales en Spider-Man: Un nuevo universo (2018)",
+          "Protagonizó la trilogía de Spider-Man (El Hombre Araña) de Sam Raimi, que empezó en 2002",
+          "Protagonizó El sorprendente Hombre Araña (The Amazing Spider-Man, 2012)"
         ],
-        "aliases": [
-          "thomas stanley holland",
-          "thomas holland",
-          "tom holand",
-          "tom hollan",
-          "holland"
+        "pairs": [
+          2,
+          3,
+          0,
+          1
         ],
-        "wrong": [
-          "tom",
-          "thomas",
-          "spider-man",
-          "spiderman",
-          "peter parker",
-          "tobey maguire",
-          "andrew garfield",
-          "zendaya",
-          "tom hardy",
-          "tom hiddleston",
-          "tom hanks",
-          "tom cruise",
-          "chris evans",
-          "robert downey jr"
-        ],
-        "explain": "Tom Holland, actor inglés nacido en Londres, interpretó por primera vez a Spider-Man en Capitán América: Guerra civil (Civil War, 2016) y ha protagonizado desde entonces las películas de Spider-Man del Universo Cinematográfico de Marvel (Britannica; Wikipedia; The Guardian)."
+        "explain": "Maguire protagonizó las películas de Spider-Man de Sam Raimi (2002, 2004 y 2007). Garfield protagonizó El sorprendente Hombre Araña (2012) y su secuela de 2014. Holland interpretó al personaje por primera vez en Capitán América: Guerra civil (2016) y luego encabezó Spider-Man: De regreso a casa (2017). Moore fue la voz de Miles Morales en Spider-Man: Un nuevo universo (dic. de 2018) (Wikipedia: lista de actores que han interpretado a Spider-Man; Sony Pictures; Marvel)."
       },
       {
         "type": "reveal",
-        "prompt": "Identifica a este músico.",
+        "kind": "celebrity",
+        "prompt": "Identifica a este pelotero por las paradas de su carrera, en orden.",
         "clues": [
-          "Es un cantautor de rock estadounidense que creció en Freehold, Nueva Jersey.",
-          "Su álbum de 1984, Born in the U.S.A., produjo siete sencillos en el Top 10, entre ellos \"Dancing in the Dark\", y sus fans lo llaman \"The Boss\" (el Jefe).",
-          "Dirige la E Street Band y su nombre de pila es Bruce."
+          "Fue la primera selección global del draft de MLB de 1993 y comenzó su carrera como campocorto con los Seattle Mariners.",
+          "Dejó Seattle como agente libre por un contrato récord de 10 años y 252 millones de dólares con los Texas Rangers, entonces el más grande en la historia del deporte.",
+          "Fue cambiado a los New York Yankees en 2004 y ganó ahí su única Serie Mundial, en 2009."
         ],
-        "answer": "Bruce Springsteen",
+        "answer": "Alex Rodriguez",
         "accept": [
-          "Bruce Springsteen",
-          "Springsteen",
-          "Bruce Springstein",
-          "Bruce Springsten",
-          "Bruce Springstean",
-          "Bruce Frederick Joseph Springsteen",
-          "Bruce Springsteene"
+          "Alex Rodriguez",
+          "A-Rod",
+          "A Rod",
+          "Alexander Rodriguez",
+          "Alex Rodrigues",
+          "Alex Rodriquez",
+          "Alex Rodrigez",
+          "Alex Rodriguez Jr"
         ],
         "wrong": [
-          "bruce",
-          "boss",
-          "the boss",
-          "e street band",
-          "born in the usa",
-          "born in the u s a",
-          "bruce willis",
-          "bruce lee",
-          "bruce wayne",
-          "bruce hornsby",
-          "billy joel",
-          "bob dylan",
-          "bob seger",
-          "tom petty",
-          "neil young",
-          "john mellencamp",
-          "jon bon jovi",
-          "bon jovi",
-          "bruce dickinson"
+          "alex",
+          "rodriguez",
+          "rodrigues",
+          "ivan rodriguez",
+          "pudge rodriguez",
+          "derek jeter",
+          "jeter",
+          "ken griffey jr",
+          "barry bonds",
+          "manny ramirez",
+          "mark mcgwire",
+          "david ortiz",
+          "francisco rodriguez",
+          "julio rodriguez"
         ],
-        "explain": "Bruce Springsteen creció en Freehold, Nueva Jersey, y dirige la E Street Band. Su álbum de 1984, Born in the U.S.A., produjo siete sencillos en el Top 10, entre ellos \"Dancing in the Dark\", y se le apoda \"The Boss\" (el Jefe) (Biography.com; Rock & Roll Hall of Fame; Billboard)."
+        "explain": "Alex Rodriguez fue la primera selección global del draft de 1993 por los Seattle Mariners, firmó un contrato de 10 años y 252 millones de dólares con los Texas Rangers tras la temporada 2000 (el más grande del deporte en ese momento) y fue cambiado a los New York Yankees en febrero de 2004. Ganó su única Serie Mundial con los Yankees en 2009 (Baseball-Reference; Wikipedia; USA Today; Star Tribune)."
+      },
+      {
+        "type": "order",
+        "kind": "singer",
+        "q": "Ordena estos álbumes de Bruce Springsteen por fecha de lanzamiento, del más antiguo al más reciente.",
+        "items": [
+          "Born to Run",
+          "The River",
+          "Born in the U.S.A.",
+          "Tunnel of Love",
+          "The Rising"
+        ],
+        "hint": {
+          "en": "Drag the albums into order, earliest release at the top.",
+          "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
+        },
+        "explain": "Born to Run (25 de agosto de 1975), The River (17 de octubre de 1980), Born in the U.S.A. (4 de junio de 1984), Tunnel of Love (9 de octubre de 1987), The Rising (30 de julio de 2002) (discografía de Bruce Springsteen; Columbia Records)."
       }
     ]
 

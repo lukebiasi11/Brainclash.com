@@ -5378,91 +5378,86 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-09: MVP (Rory McIlroy MC, Tom Holland fill-in, Bruce Springsteen clue reveal).
+    // 2026-12-09: Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Springsteen album order).
     [
       {
-        "type": "mc",
-        "q": "Which golfer completed the career Grand Slam by beating Justin Rose in a sudden-death playoff at the 2025 Masters?",
-        "options": [
-          "Rory McIlroy",
-          "Scottie Scheffler",
-          "Jon Rahm",
-          "Jordan Spieth"
+        "type": "match",
+        "kind": "actor",
+        "q": "Match each actor to his Spider-Man role.",
+        "left": [
+          "Tobey Maguire",
+          "Andrew Garfield",
+          "Tom Holland",
+          "Shameik Moore"
         ],
-        "a": 0,
-        "explain": "Rory McIlroy won the 2025 Masters on April 13, 2025, beating Justin Rose on the first hole of a sudden-death playoff at Augusta National. He became the sixth golfer to complete the career Grand Slam, joining Gene Sarazen, Ben Hogan, Gary Player, Jack Nicklaus and Tiger Woods (Masters.com; Reuters; AP; BBC Sport)."
-      },
-      {
-        "type": "text",
-        "q": "Which British actor has played Spider-Man in the Marvel Cinematic Universe since Captain America: Civil War in 2016?",
-        "answers": [
-          "tom holland"
+        "right": [
+          "First played Spider-Man in Captain America: Civil War (2016)",
+          "Voiced Miles Morales in Spider-Man: Into the Spider-Verse (2018)",
+          "Starred in Sam Raimi's Spider-Man trilogy, beginning in 2002",
+          "Starred in The Amazing Spider-Man (2012)"
         ],
-        "aliases": [
-          "thomas stanley holland",
-          "thomas holland",
-          "tom holand",
-          "tom hollan",
-          "holland"
+        "pairs": [
+          2,
+          3,
+          0,
+          1
         ],
-        "wrong": [
-          "tom",
-          "thomas",
-          "spider-man",
-          "spiderman",
-          "peter parker",
-          "tobey maguire",
-          "andrew garfield",
-          "zendaya",
-          "tom hardy",
-          "tom hiddleston",
-          "tom hanks",
-          "tom cruise",
-          "chris evans",
-          "robert downey jr"
-        ],
-        "explain": "Tom Holland, an English actor born in London, first played Spider-Man in Captain America: Civil War (2016) and has starred in the Marvel Cinematic Universe's Spider-Man films since (Britannica; Wikipedia; The Guardian)."
+        "explain": "Maguire starred in Sam Raimi's Spider-Man films (2002, 2004, 2007). Garfield starred in The Amazing Spider-Man (2012) and its 2014 sequel. Holland first played the character in Captain America: Civil War (2016) and then led Spider-Man: Homecoming (2017). Moore voiced Miles Morales in Spider-Man: Into the Spider-Verse (Dec 2018) (Wikipedia: List of actors who have played Spider-Man; Sony Pictures; Marvel)."
       },
       {
         "type": "reveal",
-        "prompt": "Name this musician.",
+        "kind": "celebrity",
+        "prompt": "Name this baseball star from his career stops, in order.",
         "clues": [
-          "He is an American rock singer-songwriter who grew up in Freehold, New Jersey.",
-          "His 1984 album Born in the U.S.A. produced seven Top 10 singles, including \"Dancing in the Dark,\" and fans call him \"The Boss.\"",
-          "He leads the E Street Band, and his first name is Bruce."
+          "He was the first overall pick in the 1993 MLB draft and began his career as a shortstop with the Seattle Mariners.",
+          "He left Seattle in free agency for a record 10-year, $252 million contract with the Texas Rangers, then the richest deal in sports history.",
+          "He was traded to the New York Yankees in 2004 and won his only World Series there in 2009."
         ],
-        "answer": "Bruce Springsteen",
+        "answer": "Alex Rodriguez",
         "accept": [
-          "Bruce Springsteen",
-          "Springsteen",
-          "Bruce Springstein",
-          "Bruce Springsten",
-          "Bruce Springstean",
-          "Bruce Frederick Joseph Springsteen",
-          "Bruce Springsteene"
+          "Alex Rodriguez",
+          "A-Rod",
+          "A Rod",
+          "Alexander Rodriguez",
+          "Alex Rodrigues",
+          "Alex Rodriquez",
+          "Alex Rodrigez",
+          "Alex Rodriguez Jr"
         ],
         "wrong": [
-          "bruce",
-          "boss",
-          "the boss",
-          "e street band",
-          "born in the usa",
-          "born in the u s a",
-          "bruce willis",
-          "bruce lee",
-          "bruce wayne",
-          "bruce hornsby",
-          "billy joel",
-          "bob dylan",
-          "bob seger",
-          "tom petty",
-          "neil young",
-          "john mellencamp",
-          "jon bon jovi",
-          "bon jovi",
-          "bruce dickinson"
+          "alex",
+          "rodriguez",
+          "rodrigues",
+          "ivan rodriguez",
+          "pudge rodriguez",
+          "derek jeter",
+          "jeter",
+          "ken griffey jr",
+          "barry bonds",
+          "manny ramirez",
+          "mark mcgwire",
+          "david ortiz",
+          "francisco rodriguez",
+          "julio rodriguez"
         ],
-        "explain": "Bruce Springsteen grew up in Freehold, New Jersey, and leads the E Street Band. His 1984 album Born in the U.S.A. produced seven Top 10 singles, including \"Dancing in the Dark,\" and he is nicknamed \"The Boss\" (Biography.com; Rock & Roll Hall of Fame; Billboard)."
+        "explain": "Alex Rodriguez was the No. 1 pick of the 1993 draft by the Seattle Mariners, signed a 10-year, $252 million deal with the Texas Rangers after the 2000 season (the richest contract in sports at the time), and was traded to the New York Yankees in February 2004. He won his only World Series with the Yankees in 2009 (Baseball-Reference; Wikipedia; USA Today; Star Tribune)."
+      },
+      {
+        "type": "order",
+        "kind": "singer",
+        "q": "Put these Bruce Springsteen albums in order of release, earliest first.",
+        "items": [
+          "Born to Run",
+          "The River",
+          "Born in the U.S.A.",
+          "Tunnel of Love",
+          "The Rising"
+        ],
+        "hint": {
+          "en": "Drag the albums into order, earliest release at the top.",
+          "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
+        },
+        "explain": "Born to Run (Aug 25, 1975), The River (Oct 17, 1980), Born in the U.S.A. (June 4, 1984), Tunnel of Love (Oct 9, 1987), The Rising (July 30, 2002) (Bruce Springsteen discography; Columbia Records)."
       }
     ]
 

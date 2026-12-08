@@ -154,18 +154,24 @@ function wonderOpts(q) {
   t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
 });
 
-// 2026-12-09 Tom Holland (fill-in) + Bruce Springsteen (clue reveal): bare first names rejected, unambiguous surnames accepted, EN + ES
+// 2026-12-09 Spotlight: Spider-Man four-name match, Alex Rodriguez Career Path reveal, Springsteen album order (EN + ES)
 const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadContent("content.es.js", "CONTENT_ES").sports[74];
 [["en", dec9En], ["es", dec9Es]].forEach(([lang, day]) => {
-  const hq = day[1], rq = day[2];
-  const hOpts = { aliases: hq.aliases, wrong: hq.wrong, exactOnly: hq.exactOnly, q: hq.q };
-  ["Tom Holland", "tom holland", "Thomas Holland", "Thomas Stanley Holland", "Tom Holand", "Holland"].forEach(x => t("dec9 " + lang + " holland accepts " + x, A.checkAnswer(x, hq.answers, hOpts), true));
-  ["Tom", "Thomas", "Tobey Maguire", "Andrew Garfield", "Zendaya", "Tom Hardy", "Peter Parker", "Spider-Man", "Tom Hanks"].forEach(x => t("dec9 " + lang + " holland rejects " + x, A.checkAnswer(x, hq.answers, hOpts), false));
+  const rq = day[1];
   const rp = A.splitAccept(rq.accept), rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: rq.person, wrong: rq.wrong };
-  ["Bruce Springsteen", "bruce springsteen", "Springsteen", "Bruce Springstein", "Bruce Springsten"].forEach(x => t("dec9 " + lang + " springsteen accepts " + x, A.checkAnswer(x, [rq.answer], rO), true));
-  ["Bruce", "The Boss", "Boss", "Bruce Willis", "Bruce Lee", "Billy Joel", "Bob Dylan", "Jon Bon Jovi"].forEach(x => t("dec9 " + lang + " springsteen rejects " + x, A.checkAnswer(x, [rq.answer], rO), false));
+  ["Alex Rodriguez", "alex rodriguez", "A-Rod", "A Rod", "Alexander Rodriguez", "Alex Rodrigues", "Alex Rodriquez"].forEach(x => t("dec9 " + lang + " arod accepts " + x, A.checkAnswer(x, [rq.answer], rO), true));
+  ["Alex", "Rodriguez", "Ivan Rodriguez", "Pudge Rodriguez", "Derek Jeter", "Barry Bonds", "Manny Ramirez", "Julio Rodriguez"].forEach(x => t("dec9 " + lang + " arod rejects " + x, A.checkAnswer(x, [rq.answer], rO), false));
+  t("dec9 " + lang + " reveal has exactly 3 career-stop clues", rq.clues.length, 3);
+  t("dec9 " + lang + " reveal clues never name the answer", /rodr[ií]guez|a-rod/i.test(rq.clues.join(" ")), false);
+  const m = day[0];
+  t("dec9 " + lang + " match is four names to four clues", [m.type, m.left.length, m.right.length, m.pairs.length].join(), "match,4,4,4");
+  t("dec9 " + lang + " match pairs are a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
+  t("dec9 " + lang + " match maps each actor to the right role", [m.right[m.pairs[0]].includes("2002"), m.right[m.pairs[1]].includes("2012"), m.right[m.pairs[2]].includes("2016"), m.right[m.pairs[3]].includes("2018")].join(), "true,true,true,true");
+  const o = day[2];
+  t("dec9 " + lang + " order lists Springsteen albums earliest first", o.items.join(" | "), "Born to Run | The River | Born in the U.S.A. | Tunnel of Love | The Rising");
 });
-const dec9Mc = dec9En[0]; t("dec9 mc does not name the answer in the question", new RegExp(dec9Mc.options[dec9Mc.a].split(" ").join("|"), "i").test(dec9Mc.q), false);
+t("dec9 slot 3 uses match, reveal and order", dec9En.map(q => q.type).join(), "match,reveal,order");
+t("dec9 slot 3 prompts of the match/reveal do not name the answer", /rodr[ií]guez/i.test(dec9En[1].prompt + dec9En[0].q), false);
 
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
 
