@@ -154,7 +154,7 @@ function wonderOpts(q) {
   t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
 });
 
-// 2026-12-09 Spotlight: Spider-Man four-name match, Alex Rodriguez Career Path reveal, Springsteen album order (EN + ES)
+// 2026-12-09 Spotlight: Spider-Man four-name match, Alex Rodriguez Career Path reveal, Drake album order (EN + ES)
 const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadContent("content.es.js", "CONTENT_ES").sports[74];
 [["en", dec9En], ["es", dec9Es]].forEach(([lang, day]) => {
   const rq = day[1];
@@ -172,7 +172,8 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
   t("dec9 " + lang + " match pairs are a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
   t("dec9 " + lang + " match maps each actor to the right role", [m.right[m.pairs[0]].includes("2002"), m.right[m.pairs[1]].includes("2012"), m.right[m.pairs[2]].includes("2016"), m.right[m.pairs[3]].includes("2018")].join(), "true,true,true,true");
   const o = day[2];
-  t("dec9 " + lang + " order lists Springsteen albums earliest first", o.items.join(" | "), "Born to Run | The River | Born in the U.S.A. | Tunnel of Love | The Rising");
+  t("dec9 " + lang + " order lists Drake albums earliest first", o.items.join(" | "), "Thank Me Later | Nothing Was the Same | Views | Certified Lover Boy | For All the Dogs");
+  t("dec9 " + lang + " order prompt names Drake, not Springsteen", /drake/i.test(o.q) && !/springsteen/i.test(o.q + o.explain), true);
 });
 t("dec9 slot 3 uses match, reveal and order", dec9En.map(q => q.type).join(), "match,reveal,order");
 t("dec9 slot 3 prompts of the match/reveal do not name the answer", /rodr[ií]guez/i.test(dec9En[1].prompt + dec9En[0].q), false);
@@ -185,6 +186,18 @@ t("dec9c a river vs river", A.checkAnswer("a river", ["river"], {}), true);
 t("dec9c river vs a river", A.checkAnswer("river", ["a river"], {}), true);
 t("dec9c a rod without hyphen-token answer is not glued", A.checkAnswer("a rod", ["arod"], {}), false);
 
+// 2026-12-09 World Rush (slot 1): Mumbai (easy) + Moscow, Russia (medium-hard) at Red Square; Zanzibar removed
+{
+  const load = (f, g) => { const vm = require("vm"), fs = require("fs"), path = require("path"); const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, "..", f), "utf8"), c); return c.window[g]; };
+  const en = load("content.js", "CONTENT").worldRush[75], es = load("content.es.js", "CONTENT_ES").worldRush[75];
+  t("dec9 slot1 has 2 pins", en.pins.length, 2);
+  t("dec9 slot1 pin 1 Mumbai", en.pins[0].name, "Mumbai, India");
+  t("dec9 slot1 pin 2 Moscow", en.pins[1].name, "Moscow, Russia"); t("dec9 slot1 no Zanzibar", JSON.stringify([en, es]).toLowerCase().includes("zanz"), false);
+  t("dec9 slot1 pin 2 coords (Red Square)", en.pins[1].lat + "," + en.pins[1].lon, "55.7539,37.6208");
+  t("dec9 slot1 ES pins", es.pins.map(p => p.name).join(" | "), "Bombay (Mumbai), India | Moscú, Rusia");
+}
+
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
+
 
 

@@ -1427,7 +1427,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-09: 2 pins only (Mumbai easy, Zanzibar medium-hard).
+    // 2026-12-09: 2 pins only (Mumbai easy, Moscow medium-hard).
     {
       "pins": [
         {
@@ -1436,9 +1436,9 @@ window.CONTENT = {
           "lon": 72.878
         },
         {
-          "name": "Zanzibar, Tanzania",
-          "lat": -6.162,
-          "lon": 39.191
+          "name": "Moscow, Russia",
+          "lat": 55.7539,
+          "lon": 37.6208
         }
       ]
     }
@@ -5378,7 +5378,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-09: Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Springsteen album order).
+    // 2026-12-09: Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Drake album order).
     [
       {
         "type": "match",
@@ -5444,19 +5444,19 @@ window.CONTENT = {
       {
         "type": "order",
         "kind": "singer",
-        "q": "Put these Bruce Springsteen albums in order of release, earliest first.",
+        "q": "Put these Drake albums in order of release, earliest first.",
         "items": [
-          "Born to Run",
-          "The River",
-          "Born in the U.S.A.",
-          "Tunnel of Love",
-          "The Rising"
+          "Thank Me Later",
+          "Nothing Was the Same",
+          "Views",
+          "Certified Lover Boy",
+          "For All the Dogs",
         ],
         "hint": {
           "en": "Drag the albums into order, earliest release at the top.",
           "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
         },
-        "explain": "Born to Run (Aug 25, 1975), The River (Oct 17, 1980), Born in the U.S.A. (June 4, 1984), Tunnel of Love (Oct 9, 1987), The Rising (July 30, 2002) (Bruce Springsteen discography; Columbia Records)."
+        "explain": "Thank Me Later (June 15, 2010), Nothing Was the Same (Sept 24, 2013), Views (April 29, 2016), Certified Lover Boy (Sept 3, 2021), For All the Dogs (Oct 6, 2023) (Drake albums discography, Wikipedia; Billboard)."
       }
     ]
 
@@ -7186,7 +7186,7 @@ window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"o
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 // 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
-// 2026-12-09 DRAFT (not approved): World (Mumbai, Zanzibar), Time Warp (Napster to Inside Out 2), Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Springsteen album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Inside Out 2), Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

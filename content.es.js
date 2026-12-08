@@ -805,7 +805,7 @@ window.CONTENT_ES = {
           "name": "Bombay (Mumbai), India"
         },
         {
-          "name": "Zanzíbar, Tanzania"
+          "name": "Moscú, Rusia"
         }
       ]
     }
@@ -4567,19 +4567,19 @@ window.CONTENT_ES = {
       {
         "type": "order",
         "kind": "singer",
-        "q": "Ordena estos álbumes de Bruce Springsteen por fecha de lanzamiento, del más antiguo al más reciente.",
+        "q": "Ordena estos álbumes de Drake por fecha de lanzamiento, del más antiguo al más reciente.",
         "items": [
-          "Born to Run",
-          "The River",
-          "Born in the U.S.A.",
-          "Tunnel of Love",
-          "The Rising"
+          "Thank Me Later",
+          "Nothing Was the Same",
+          "Views",
+          "Certified Lover Boy",
+          "For All the Dogs",
         ],
         "hint": {
           "en": "Drag the albums into order, earliest release at the top.",
           "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
         },
-        "explain": "Born to Run (25 de agosto de 1975), The River (17 de octubre de 1980), Born in the U.S.A. (4 de junio de 1984), Tunnel of Love (9 de octubre de 1987), The Rising (30 de julio de 2002) (discografía de Bruce Springsteen; Columbia Records)."
+        "explain": "Thank Me Later (15 de junio de 2010), Nothing Was the Same (24 de septiembre de 2013), Views (29 de abril de 2016), Certified Lover Boy (3 de septiembre de 2021), For All the Dogs (6 de octubre de 2023) (discografía de álbumes de Drake, Wikipedia; Billboard)."
       }
     ]
 
