@@ -1425,6 +1425,22 @@ window.CONTENT = {
           "lon": -86.784
         }
       ]
+    },
+
+    // 2026-12-09: 2 pins only (Mumbai easy, Zanzibar medium-hard).
+    {
+      "pins": [
+        {
+          "name": "Mumbai, India",
+          "lat": 19.076,
+          "lon": 72.878
+        },
+        {
+          "name": "Zanzibar, Tanzania",
+          "lat": -6.162,
+          "lon": 39.191
+        }
+      ]
     }
 
   ],
@@ -2896,6 +2912,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
+    },
+
+    // 2026-12-09: one 5-event timeline (Napster, Lost, Twilight, Disney+, Inside Out 2).
+    {
+      "type": "timeline",
+      "theme": "From a music-sharing shock to a sequel full of feelings",
+      "events": [
+        [
+          "🎵",
+          "Napster launches",
+          1999
+        ],
+        [
+          "🏝️",
+          "Lost premieres on ABC",
+          2004
+        ],
+        [
+          "🧛",
+          "Twilight hits theaters",
+          2008
+        ],
+        [
+          "🏰",
+          "Disney+ launches in the US",
+          2019
+        ],
+        [
+          "🧠",
+          "Inside Out 2 hits theaters",
+          2024
+        ]
+      ],
+      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Lost premiered on ABC on Sept 22, 2004 (D23; TheFutonCritic). Twilight opened in the US on Nov 21, 2008 (Box Office Mojo; IMDb). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Inside Out 2 opened in the US on June 14, 2024 (Disney; Box Office Mojo)."
     }
 
   ],
@@ -5326,6 +5376,94 @@ window.CONTENT = {
         ],
         "explain": "Margot Robbie played Donna Freedman on Neighbours from 2008, broke out as Naomi in The Wolf of Wall Street (2013), played Harley Quinn in Suicide Squad (2016), and starred in and produced Barbie (2023), the year's top-grossing film worldwide (Variety; Biography.com; Box Office Mojo)."
       }
+    ],
+
+    // 2026-12-09: MVP (Rory McIlroy MC, Tom Holland fill-in, Bruce Springsteen clue reveal).
+    [
+      {
+        "type": "mc",
+        "q": "Which golfer completed the career Grand Slam by beating Justin Rose in a sudden-death playoff at the 2025 Masters?",
+        "options": [
+          "Rory McIlroy",
+          "Scottie Scheffler",
+          "Jon Rahm",
+          "Jordan Spieth"
+        ],
+        "a": 0,
+        "explain": "Rory McIlroy won the 2025 Masters on April 13, 2025, beating Justin Rose on the first hole of a sudden-death playoff at Augusta National. He became the sixth golfer to complete the career Grand Slam, joining Gene Sarazen, Ben Hogan, Gary Player, Jack Nicklaus and Tiger Woods (Masters.com; Reuters; AP; BBC Sport)."
+      },
+      {
+        "type": "text",
+        "q": "Which British actor has played Spider-Man in the Marvel Cinematic Universe since Captain America: Civil War in 2016?",
+        "answers": [
+          "tom holland"
+        ],
+        "aliases": [
+          "thomas stanley holland",
+          "thomas holland",
+          "tom holand",
+          "tom hollan",
+          "holland"
+        ],
+        "wrong": [
+          "tom",
+          "thomas",
+          "spider-man",
+          "spiderman",
+          "peter parker",
+          "tobey maguire",
+          "andrew garfield",
+          "zendaya",
+          "tom hardy",
+          "tom hiddleston",
+          "tom hanks",
+          "tom cruise",
+          "chris evans",
+          "robert downey jr"
+        ],
+        "explain": "Tom Holland, an English actor born in London, first played Spider-Man in Captain America: Civil War (2016) and has starred in the Marvel Cinematic Universe's Spider-Man films since (Britannica; Wikipedia; The Guardian)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Name this musician.",
+        "clues": [
+          "He is an American rock singer-songwriter who grew up in Freehold, New Jersey.",
+          "His 1984 album Born in the U.S.A. produced seven Top 10 singles, including \"Dancing in the Dark,\" and fans call him \"The Boss.\"",
+          "He leads the E Street Band, and his first name is Bruce."
+        ],
+        "answer": "Bruce Springsteen",
+        "accept": [
+          "Bruce Springsteen",
+          "Springsteen",
+          "Bruce Springstein",
+          "Bruce Springsten",
+          "Bruce Springstean",
+          "Bruce Frederick Joseph Springsteen",
+          "Bruce Springsteene"
+        ],
+        "wrong": [
+          "bruce",
+          "boss",
+          "the boss",
+          "e street band",
+          "born in the usa",
+          "born in the u s a",
+          "bruce willis",
+          "bruce lee",
+          "bruce wayne",
+          "bruce hornsby",
+          "billy joel",
+          "bob dylan",
+          "bob seger",
+          "tom petty",
+          "neil young",
+          "john mellencamp",
+          "jon bon jovi",
+          "bon jovi",
+          "bruce dickinson"
+        ],
+        "explain": "Bruce Springsteen grew up in Freehold, New Jersey, and leads the E Street Band. His 1984 album Born in the U.S.A. produced seven Top 10 singles, including \"Dancing in the Dark,\" and he is nicknamed \"The Boss\" (Biography.com; Rock & Roll Hall of Fame; Billboard)."
+      }
     ]
 
   ],
@@ -5598,6 +5736,16 @@ window.CONTENT = {
       ["SOY", "BAG", "BEAN"],
       ["BLOOD", "GUN", "SHOT"],
       ["DRIFT", "PECKER", "WOOD"]
+    ],
+
+    // 2026-12-09 Word Bridge (EN). Puzzles 5 and 6 are the 200-point ones.
+    [
+      ["BUMBLE", "HIVE", "BEE"],
+      ["CHAIN", "MAN", "MAIL"],
+      ["PIGGY", "PACK", "BACK"],
+      ["DRUG", "FRONT", "STORE"],
+      ["CROSS", "SHIELD", "WIND"],
+      ["GINGER", "WINNER", "BREAD"]
     ]
   ],
   connections: [
@@ -7044,5 +7192,7 @@ window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"o
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 // 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
+// 2026-12-09 DRAFT (not approved): World (Mumbai, Zanzibar), Time Warp (Napster to Inside Out 2), MVP (Rory McIlroy, Tom Holland, Bruce Springsteen), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

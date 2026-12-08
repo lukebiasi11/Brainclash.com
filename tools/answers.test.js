@@ -154,6 +154,19 @@ function wonderOpts(q) {
   t("dec6 " + lang + " rejects stevie nicks", A.checkAnswer("stevie nicks", [q.answer], opts), false);
 });
 
+// 2026-12-09 Tom Holland (fill-in) + Bruce Springsteen (clue reveal): bare first names rejected, unambiguous surnames accepted, EN + ES
+const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadContent("content.es.js", "CONTENT_ES").sports[74];
+[["en", dec9En], ["es", dec9Es]].forEach(([lang, day]) => {
+  const hq = day[1], rq = day[2];
+  const hOpts = { aliases: hq.aliases, wrong: hq.wrong, exactOnly: hq.exactOnly, q: hq.q };
+  ["Tom Holland", "tom holland", "Thomas Holland", "Thomas Stanley Holland", "Tom Holand", "Holland"].forEach(x => t("dec9 " + lang + " holland accepts " + x, A.checkAnswer(x, hq.answers, hOpts), true));
+  ["Tom", "Thomas", "Tobey Maguire", "Andrew Garfield", "Zendaya", "Tom Hardy", "Peter Parker", "Spider-Man", "Tom Hanks"].forEach(x => t("dec9 " + lang + " holland rejects " + x, A.checkAnswer(x, hq.answers, hOpts), false));
+  const rp = A.splitAccept(rq.accept), rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: rq.person, wrong: rq.wrong };
+  ["Bruce Springsteen", "bruce springsteen", "Springsteen", "Bruce Springstein", "Bruce Springsten"].forEach(x => t("dec9 " + lang + " springsteen accepts " + x, A.checkAnswer(x, [rq.answer], rO), true));
+  ["Bruce", "The Boss", "Boss", "Bruce Willis", "Bruce Lee", "Billy Joel", "Bob Dylan", "Jon Bon Jovi"].forEach(x => t("dec9 " + lang + " springsteen rejects " + x, A.checkAnswer(x, [rq.answer], rO), false));
+});
+const dec9Mc = dec9En[0]; t("dec9 mc does not name the answer in the question", new RegExp(dec9Mc.options[dec9Mc.a].split(" ").join("|"), "i").test(dec9Mc.q), false);
+
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
 
 

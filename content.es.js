@@ -796,6 +796,18 @@ window.CONTENT_ES = {
           "name": "Nashville, Tennessee, EE. UU."
         }
       ]
+    },
+
+    // 2026-12-09.
+    {
+      "pins": [
+        {
+          "name": "Bombay (Mumbai), India"
+        },
+        {
+          "name": "Zanzíbar, Tanzania"
+        }
+      ]
     }
 
   ], "history": [
@@ -2606,6 +2618,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Mulán se estrenó en EE. UU. el 19 de junio de 1998 (Box Office Mojo). Chicas pesadas (Mean Girls) se estrenó en EE. UU. el 30 de abril de 2004 (Paramount; The Numbers). Shark Tank (Negociando con tiburones) se estrenó en ABC el 9 de agosto de 2009 (ABC / TheFutonCritic). Locamente millonarios (Crazy Rich Asians) se estrenó en EE. UU. el 15 de agosto de 2018 (Warner Bros.). Super Mario Bros.: La película se estrenó en EE. UU. el 5 de abril de 2023 (Universal; The Numbers)."
+    },
+
+    // 2026-12-09.
+    {
+      "theme": "De un golpe a la música compartida a una secuela llena de emociones",
+      "events": [
+        [
+          null,
+          "Se lanza Napster",
+          null
+        ],
+        [
+          null,
+          "Lost se estrena en ABC",
+          null
+        ],
+        [
+          null,
+          "Crepúsculo (Twilight) llega a los cines",
+          null
+        ],
+        [
+          null,
+          "Se lanza Disney+ en EE. UU.",
+          null
+        ],
+        [
+          null,
+          "Intensamente 2 (Inside Out 2) llega a los cines",
+          null
+        ]
+      ],
+      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Lost se estrenó en ABC el 22 de septiembre de 2004 (D23; TheFutonCritic). Crepúsculo (Twilight) se estrenó en EE. UU. el 21 de noviembre de 2008 (Box Office Mojo; IMDb). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Intensamente 2 (Inside Out 2) se estrenó en EE. UU. el 14 de junio de 2024 (Disney; Box Office Mojo)."
     }
 
   ], "sports": [
@@ -4453,6 +4498,94 @@ window.CONTENT_ES = {
           "leonardo dicaprio"
         ],
         "explain": "Margot Robbie interpretó a Donna Freedman en Neighbours desde 2008, saltó a la fama como Naomi en El lobo de Wall Street (2013), interpretó a Harley Quinn en Escuadrón suicida (2016) y protagonizó y produjo Barbie (2023), la película más taquillera del año en todo el mundo (Variety; Biography.com; Box Office Mojo)."
+      }
+    ],
+
+    // 2026-12-09.
+    [
+      {
+        "type": "mc",
+        "q": "¿Qué golfista completó el Grand Slam de su carrera al vencer a Justin Rose en un desempate a muerte súbita en el Masters de 2025?",
+        "options": [
+          "Rory McIlroy",
+          "Scottie Scheffler",
+          "Jon Rahm",
+          "Jordan Spieth"
+        ],
+        "a": 0,
+        "explain": "Rory McIlroy ganó el Masters de 2025 el 13 de abril de 2025, al vencer a Justin Rose en el primer hoyo de un desempate a muerte súbita en Augusta National. Se convirtió en el sexto golfista en completar el Grand Slam de su carrera, junto a Gene Sarazen, Ben Hogan, Gary Player, Jack Nicklaus y Tiger Woods (Masters.com; Reuters; AP; BBC Sport)."
+      },
+      {
+        "type": "text",
+        "q": "¿Qué actor británico ha interpretado a Spider-Man en el Universo Cinematográfico de Marvel desde Capitán América: Guerra civil (Civil War), en 2016?",
+        "answers": [
+          "tom holland"
+        ],
+        "aliases": [
+          "thomas stanley holland",
+          "thomas holland",
+          "tom holand",
+          "tom hollan",
+          "holland"
+        ],
+        "wrong": [
+          "tom",
+          "thomas",
+          "spider-man",
+          "spiderman",
+          "peter parker",
+          "tobey maguire",
+          "andrew garfield",
+          "zendaya",
+          "tom hardy",
+          "tom hiddleston",
+          "tom hanks",
+          "tom cruise",
+          "chris evans",
+          "robert downey jr"
+        ],
+        "explain": "Tom Holland, actor inglés nacido en Londres, interpretó por primera vez a Spider-Man en Capitán América: Guerra civil (Civil War, 2016) y ha protagonizado desde entonces las películas de Spider-Man del Universo Cinematográfico de Marvel (Britannica; Wikipedia; The Guardian)."
+      },
+      {
+        "type": "reveal",
+        "prompt": "Identifica a este músico.",
+        "clues": [
+          "Es un cantautor de rock estadounidense que creció en Freehold, Nueva Jersey.",
+          "Su álbum de 1984, Born in the U.S.A., produjo siete sencillos en el Top 10, entre ellos \"Dancing in the Dark\", y sus fans lo llaman \"The Boss\" (el Jefe).",
+          "Dirige la E Street Band y su nombre de pila es Bruce."
+        ],
+        "answer": "Bruce Springsteen",
+        "accept": [
+          "Bruce Springsteen",
+          "Springsteen",
+          "Bruce Springstein",
+          "Bruce Springsten",
+          "Bruce Springstean",
+          "Bruce Frederick Joseph Springsteen",
+          "Bruce Springsteene"
+        ],
+        "wrong": [
+          "bruce",
+          "boss",
+          "the boss",
+          "e street band",
+          "born in the usa",
+          "born in the u s a",
+          "bruce willis",
+          "bruce lee",
+          "bruce wayne",
+          "bruce hornsby",
+          "billy joel",
+          "bob dylan",
+          "bob seger",
+          "tom petty",
+          "neil young",
+          "john mellencamp",
+          "jon bon jovi",
+          "bon jovi",
+          "bruce dickinson"
+        ],
+        "explain": "Bruce Springsteen creció en Freehold, Nueva Jersey, y dirige la E Street Band. Su álbum de 1984, Born in the U.S.A., produjo siete sencillos en el Top 10, entre ellos \"Dancing in the Dark\", y se le apoda \"The Boss\" (el Jefe) (Biography.com; Rock & Roll Hall of Fame; Billboard)."
       }
     ]
 
