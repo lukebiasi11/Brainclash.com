@@ -4525,7 +4525,7 @@ window.CONTENT_ES = {
           0,
           1
         ],
-        "explain": "Muchos actores han interpretado a Batman en el cine. Keaton protagonizó Batman (1989), de Tim Burton, y Batman Returns (Batman vuelve) (1992). Bale lo interpretó en la trilogía de Christopher Nolan, que empezó con Batman inicia (2005). Affleck asumió el papel en Batman v Superman: El origen de la justicia (2016), y Pattinson protagonizó The Batman (2022) (Wikipedia: lista de actores que han interpretado a Batman; IMDb)."
+        "explain": "Muchos actores han interpretado a Batman en el cine. Keaton protagonizó Batman (1989), de Tim Burton, y Batman Returns (Batman regresa) (1992). Bale lo interpretó en la trilogía de Christopher Nolan, que empezó con Batman inicia (2005). Affleck asumió el papel en Batman vs Superman: El origen de la justicia (2016), y Pattinson protagonizó The Batman (2022) (Wikipedia: lista de actores que han interpretado a Batman; IMDb)."
       },
       {
         "type": "reveal",
