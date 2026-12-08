@@ -5417,7 +5417,6 @@ window.CONTENT = {
         "accept": [
           "Alex Rodriguez",
           "A-Rod",
-          "A Rod",
           "Alexander Rodriguez",
           "Alex Rodrigues",
           "Alex Rodriquez",
@@ -7187,7 +7186,7 @@ window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"o
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 // 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
-// 2026-12-09 DRAFT (not approved): World (Mumbai, Zanzibar), Time Warp (Napster to Inside Out 2), MVP (Rory McIlroy, Tom Holland, Bruce Springsteen), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+// 2026-12-09 DRAFT (not approved): World (Mumbai, Zanzibar), Time Warp (Napster to Inside Out 2), Spotlight/MVP (Spider-Man four-name match, Alex Rodriguez Career Path reveal, Springsteen album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

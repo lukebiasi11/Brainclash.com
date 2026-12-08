@@ -161,6 +161,10 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
   const rp = A.splitAccept(rq.accept), rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: rq.person, wrong: rq.wrong };
   ["Alex Rodriguez", "alex rodriguez", "A-Rod", "A Rod", "Alexander Rodriguez", "Alex Rodrigues", "Alex Rodriquez"].forEach(x => t("dec9 " + lang + " arod accepts " + x, A.checkAnswer(x, [rq.answer], rO), true));
   ["Alex", "Rodriguez", "Ivan Rodriguez", "Pudge Rodriguez", "Derek Jeter", "Barry Bonds", "Manny Ramirez", "Julio Rodriguez"].forEach(x => t("dec9 " + lang + " arod rejects " + x, A.checkAnswer(x, [rq.answer], rO), false));
+  // dec9c: bare "rod" must be rejected (normalizer used to strip the leading "a" of "A-Rod"); "a rod"/"arod" still match A-Rod
+  ["a rod", "arod", "AROD", "a-rod"].forEach(x => t("dec9 " + lang + " arod accepts spaced/glued " + x, A.checkAnswer(x, [rq.answer], rO), true));
+  ["rod", "Rod", "ROD"].forEach(x => t("dec9 " + lang + " arod rejects bare " + x, A.checkAnswer(x, [rq.answer], rO), false));
+  t("dec9 " + lang + " accept list no longer has spaced \"A Rod\"", rq.accept.includes("A Rod"), false);
   t("dec9 " + lang + " reveal has exactly 3 career-stop clues", rq.clues.length, 3);
   t("dec9 " + lang + " reveal clues never name the answer", /rodr[ií]guez|a-rod/i.test(rq.clues.join(" ")), false);
   const m = day[0];
@@ -172,6 +176,14 @@ const dec9En = loadContent("content.js", "CONTENT").sports[74], dec9Es = loadCon
 });
 t("dec9 slot 3 uses match, reveal and order", dec9En.map(q => q.type).join(), "match,reveal,order");
 t("dec9 slot 3 prompts of the match/reveal do not name the answer", /rodr[ií]guez/i.test(dec9En[1].prompt + dec9En[0].q), false);
+
+// dec9c normalizer: leading hyphenated "a-"/"an-" is glued, everything else unchanged
+[["A-Rod", "arod"], ["a-rod", "arod"], ["A\u2013Rod", "arod"], ["a rod", "rod"], ["rod", "rod"], ["a-team", "ateam"], ["the a-team", "a team"],
+ ["j-law", "j law"], ["a river", "river"], ["the Beatles", "beatles"], ["jean-luc", "jean luc"], ["-20", "-20"]].forEach(([i2, e]) => t("dec9c norm " + i2, A.norm(i2), e));
+// dec9c: items whose answers are ordinary "a X" phrases are unaffected
+t("dec9c a river vs river", A.checkAnswer("a river", ["river"], {}), true);
+t("dec9c river vs a river", A.checkAnswer("river", ["a river"], {}), true);
+t("dec9c a rod without hyphen-token answer is not glued", A.checkAnswer("a rod", ["arod"], {}), false);
 
 console.log(bad ? bad + " failures" : "answers.test.js: all pass"); process.exit(bad ? 1 : 0);
 

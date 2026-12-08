@@ -2952,7 +2952,7 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec9b",
+  MemoryMatch: "memory-match.js?v=dec9c",
   EagleEye: "eagle-eye.js?v=int3c",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec7a"

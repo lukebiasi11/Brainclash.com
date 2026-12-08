@@ -4514,7 +4514,7 @@ window.CONTENT_ES = {
           "Shameik Moore"
         ],
         "right": [
-          "Interpretó a Spider-Man por primera vez en Capitán América: Guerra civil (2016)",
+          "Interpretó a Spider-Man por primera vez en Capitán América: Civil War (2016)",
           "Fue la voz de Miles Morales en Spider-Man: Un nuevo universo (2018)",
           "Protagonizó la trilogía de Spider-Man (El Hombre Araña) de Sam Raimi, que empezó en 2002",
           "Protagonizó El sorprendente Hombre Araña (The Amazing Spider-Man, 2012)"
@@ -4525,22 +4525,21 @@ window.CONTENT_ES = {
           0,
           1
         ],
-        "explain": "Maguire protagonizó las películas de Spider-Man de Sam Raimi (2002, 2004 y 2007). Garfield protagonizó El sorprendente Hombre Araña (2012) y su secuela de 2014. Holland interpretó al personaje por primera vez en Capitán América: Guerra civil (2016) y luego encabezó Spider-Man: De regreso a casa (2017). Moore fue la voz de Miles Morales en Spider-Man: Un nuevo universo (dic. de 2018) (Wikipedia: lista de actores que han interpretado a Spider-Man; Sony Pictures; Marvel)."
+        "explain": "Maguire protagonizó las películas de Spider-Man de Sam Raimi (2002, 2004 y 2007). Garfield protagonizó El sorprendente Hombre Araña (2012) y su secuela de 2014. Holland interpretó al personaje por primera vez en Capitán América: Civil War (2016) y luego encabezó Spider-Man: De regreso a casa (2017). Moore fue la voz de Miles Morales en Spider-Man: Un nuevo universo (dic. de 2018) (Wikipedia: lista de actores que han interpretado a Spider-Man; Sony Pictures; Marvel)."
       },
       {
         "type": "reveal",
         "kind": "celebrity",
-        "prompt": "Identifica a este pelotero por las paradas de su carrera, en orden.",
+        "prompt": "Identifica a este pelotero por las etapas de su carrera, en orden.",
         "clues": [
           "Fue la primera selección global del draft de MLB de 1993 y comenzó su carrera como campocorto con los Seattle Mariners.",
-          "Dejó Seattle como agente libre por un contrato récord de 10 años y 252 millones de dólares con los Texas Rangers, entonces el más grande en la historia del deporte.",
+          "Dejó Seattle como agente libre por un contrato récord de 10 años y 252 millones de dólares con los Texas Rangers, entonces el contrato más alto en la historia del deporte.",
           "Fue cambiado a los New York Yankees en 2004 y ganó ahí su única Serie Mundial, en 2009."
         ],
         "answer": "Alex Rodriguez",
         "accept": [
           "Alex Rodriguez",
           "A-Rod",
-          "A Rod",
           "Alexander Rodriguez",
           "Alex Rodrigues",
           "Alex Rodriquez",
@@ -4563,7 +4562,7 @@ window.CONTENT_ES = {
           "francisco rodriguez",
           "julio rodriguez"
         ],
-        "explain": "Alex Rodriguez fue la primera selección global del draft de 1993 por los Seattle Mariners, firmó un contrato de 10 años y 252 millones de dólares con los Texas Rangers tras la temporada 2000 (el más grande del deporte en ese momento) y fue cambiado a los New York Yankees en febrero de 2004. Ganó su única Serie Mundial con los Yankees en 2009 (Baseball-Reference; Wikipedia; USA Today; Star Tribune)."
+        "explain": "Alex Rodriguez fue la primera selección global del draft de 1993 por los Seattle Mariners, firmó un contrato de 10 años y 252 millones de dólares con los Texas Rangers tras la temporada 2000 (entonces el contrato más alto en la historia del deporte) y fue cambiado a los New York Yankees en febrero de 2004. Ganó su única Serie Mundial con los Yankees en 2009 (Baseball-Reference; Wikipedia; USA Today; Star Tribune)."
       },
       {
         "type": "order",
