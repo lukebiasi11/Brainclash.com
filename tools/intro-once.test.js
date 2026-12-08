@@ -78,7 +78,7 @@ t("catIntro routes legacy runs to the old screen", /function catIntro\(i, start\
 t("a seen type skips straight to the game behind a tap shield", /if \(mode === "once" && introSeen\(type\)\) \{ tapShield\(500\); return go\(\); \}/.test(app));
 t("Start and Skip are armed after 700 ms (double-tap NEXT cannot skip the card)", /nextBtn\(bar, tr\("Start \{0\}", name\), finish, 700\)/.test(app) && /performance\.now\(\) - born < 700/.test(app) && /armMs \|\| 300/.test(app));
 t("the seen flag is written only when the card is dismissed in once mode", /const finish = \(\) => \{ if \(done\) return; done = true; if \(mode === "once"\) introMarkSeen\(type\); go\(\); \}/.test(app));
-t("slot-5 envs pass skipHowto (4 games)", (app.match(/skipHowto: introNoHowto/g) || []).length === 4);
+t("slot-5 envs pass skipHowto (4 games + the ?proto= prototypes)", (app.match(/skipHowto: introNoHowto/g) || []).length === 5);
 ["eagle-eye.js", "reaction-tap.js", "city-street.js"].forEach(f => t(f + " skips its own rules screen when told", /env && env\.skipHowto/.test(read(f))));
 t("memory-match has no second rules screen to skip", !/skipHowto/.test(read("memory-match.js")));
 t("Reduce Motion: opacity-only fade for the card", /@media \(prefers-reduced-motion:reduce\)\{\.intro1__ic,\.intro1__name,\.intro1__tag,\.intro1__rule,\.intro1__chips\{animation:intro1-fade \.25s ease-out both!important\}\}/.test(css));
