@@ -6085,3 +6085,13 @@ window.CONTENT_ES = {
     ]
  ]
 };
+
+// Think Fast riddle days (think-riddle.js). Same key as THINK_RIDDLES in content.js; missing fields fall back to English.
+window.THINK_RIDDLES_ES = window.THINK_RIDDLES_ES || {};
+window.THINK_RIDDLES_ES["2026-12-09"] = {
+  q: "¿Qué cosa se hace más grande cuanto más le quitas?",
+  answers: ["un agujero", "agujero", "agujeros", "el agujero"],
+  aliases: ["un hoyo", "hoyo", "hoyos", "un hueco", "hueco", "huecos", "un hoyo grande", "un agujero grande"],
+  wrong: ["hoy", "hoya", "hoja", "hueso", "huevo", "hielo"],  // one-letter slips that are other words
+  explain: "Un agujero. Cada palada de tierra que sacas lo hace más grande."
+};

@@ -567,6 +567,19 @@
     "Still saving…": "Todavía guardando…",
     "This is taking longer than usual. Hang on a moment.": "Está tardando más de lo normal. Espera un momento.",
     "Couldn't save just now. Check your connection and tap Save again.": "No se pudo guardar ahora. Revisa tu conexión y toca Guardar de nuevo.",
+    // Dec 9: Think Fast riddle day (riddle, then Memory Match)
+    "Riddle + Memory Match": "Adivinanza + Memoria",
+    "Riddle · {0} pts · one submission": "Adivinanza · {0} pts · un intento",
+    "One riddle, then a game.": "Una adivinanza y luego un juego.",
+    "Type your answer to the riddle ({0} points, {1} seconds). Then play Memory Match for up to {2} points.": "Escribe tu respuesta a la adivinanza ({0} puntos, {1} segundos). Luego juega Memoria por hasta {2} puntos.",
+    "Riddle · {0} pts": "Adivinanza · {0} pts",
+    "Memory Match · {0} pts": "Memoria · {0} pts",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Memory Match, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Memoria, de hasta {2} puntos.",
+    "Riddle {0} + Memory Match {1}": "Adivinanza {0} + Memoria {1}",
+    // Dec 9: Memory Match harder scoring (2 free misses, then -100 each, no time bonus)
+    "Pair found!": "¡Pareja!",
+    "Misses {0} · −{1}": "Fallos {0} · −{1}",
+    "Misses {0} · {1} free": "Fallos {0} · {1} gratis",
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };
