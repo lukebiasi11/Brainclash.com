@@ -35,7 +35,15 @@ function memoryMatchDay(key) {
   if (key && window.MemoryMatch && typeof MemoryMatch.on === "function") return !!MemoryMatch.on(key);
   return key === "2026-12-01";
 }
+// PROTOTYPE slot-5 games (?proto=<id>, e.g. balance or shadow). Practice-only preview, never tied to a date.
+// A module adds itself to window.BC_PROTO_GAMES; the boot branch below sets session.protoGame.
+const PROTO_ID = (location.search.match(/[?&]proto=([a-z]+)\b/) || [])[1] || null;
+function protoGame(key) {
+  const g = PROTO_ID && window.BC_PROTO_GAMES && window.BC_PROTO_GAMES[PROTO_ID];
+  return g && session && session.practice && session.protoGame === PROTO_ID && session.key === key ? g : null;
+}
 function thinkCatName(key) {
+  if (protoGame(key)) return protoGame(key).NAME;
   if (memoryMatchDay(key)) return "Memory Match";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -46,7 +54,8 @@ function catsFor(key) {
   if (list[4]) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
-    if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
+    if (protoGame(key)) list[4].desc = tr(protoGame(key).DESC);
+    else if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
     else if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
     else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
   }
@@ -485,6 +494,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
+  if (index === 4 && protoGame(key)) return protoGame(key).CAP;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -984,7 +994,9 @@ function introText(id) {
         : window.Answers && Answers.anagramStrict(session.key)
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points. No penalty for wrong guesses.")
         : tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 25, 5 = 50, 6 = 100. No penalty for wrong guesses.")) },
-    think: memoryMatchDay(session.key)
+    think: protoGame(session.key)
+      ? tr(protoGame(session.key).INTRO)
+      : memoryMatchDay(session.key)
       ? tr(window.MemoryMatch ? MemoryMatch.INTRO : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is 100 points. Clear the board to earn up to 200 more for time left. Your first 4 misses are free; after that each miss costs 15. Up to 1,000 points.")
       : (window.CityStreet && CityStreet.on(session.key))
       ? tr(CityStreet.introFor ? CityStreet.introFor(session.key) : CityStreet.INTRO)
@@ -2926,6 +2938,30 @@ function thinkFastReaction() {
     fail();
   }
 }
+function thinkFastProto() {
+  const g = protoGame(session.key);
+  let failed = false;
+  const fail = () => { if (failed) return; failed = true; showSlot5Fallback(); };
+  if (!g) return fail();
+  try {
+    const run = g.run({
+      seed: "proto|" + g.ID,
+      day: session.key,
+      tr: tr,
+      skipHowto: introNoHowto,
+      screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
+      actionBar: actionBar,
+      nextBtn: nextBtn,
+      scheduleFit: scheduleFit,
+      onRound: track,
+      onDone: (total, detail, body) => catDone(body, total, detail),
+      onError: fail
+    });
+    if (run && typeof run.then === "function") run.catch(fail);
+  } catch (e) {
+    fail();
+  }
+}
 function thinkFastMemory() {
   try {
     const run = MemoryMatch.run({
@@ -2976,6 +3012,7 @@ function ensureSlot5Modules() {
   }), Promise.resolve());
 }
 function slot5Wanted(key) {
+  if (protoGame(key)) return "proto-" + PROTO_ID;
   if (memoryMatchDay(key)) return "memory";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "city";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "tap";
@@ -3002,6 +3039,7 @@ function runSlot5(kind) {
 function thinkFast() {
   const key = session && session.key;
   const ready = slot5Wanted(key);
+  if (protoGame(key)) return thinkFastProto();
   if (ready === "memory" && window.MemoryMatch) return thinkFastMemory();
   if (ready === "city" && window.CityStreet) return thinkFastCityStreet();
   if (ready === "tap" && window.ReactionTap) return thinkFastReaction();
@@ -4755,6 +4793,14 @@ else if (FORMAT_PREVIEW) {
 } else if (DEMO_PREVIEW) {
   session = newSession(true); session.key = "demo"; session.day = dayOfKey(LAUNCH_DATE); session.scores = [];
   document.title = "Type demo — Daily Dose"; runTypeDemo();
+} else if (PROTO_ID && window.BC_PROTO_GAMES && window.BC_PROTO_GAMES[PROTO_ID]) {
+  // Prototype preview: a practice run (nothing saved, nothing posted) that opens straight on slot 5.
+  const g = window.BC_PROTO_GAMES[PROTO_ID];
+  session = newSession(true); session.protoGame = PROTO_ID; session.scores = [0, 0, 0, 0]; session.previewOnly = 5;
+  if (g.CARD) INTRO_CARDS["think:proto-" + PROTO_ID] = g.CARD;
+  if (g.ES && I18N.ES) Object.keys(g.ES).forEach(k => { if (!Object.prototype.hasOwnProperty.call(I18N.ES, k)) I18N.ES[k] = g.ES[k]; });
+  document.title = "Prototype " + g.NAME + " — Daily Dose";
+  runNext();
 } else if (PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))) {
   session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY);
   // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
