@@ -1425,6 +1425,22 @@ window.CONTENT = {
           "lon": -86.784
         }
       ]
+    },
+
+    // 2026-12-09: 2 pins only (Mumbai easy, Moscow medium-hard).
+    {
+      "pins": [
+        {
+          "name": "Mumbai, India",
+          "lat": 19.076,
+          "lon": 72.878
+        },
+        {
+          "name": "Moscow, Russia",
+          "lat": 55.7539,
+          "lon": 37.6208
+        }
+      ]
     }
 
   ],
@@ -2896,6 +2912,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
+    },
+
+    // 2026-12-09: one 5-event timeline (Napster, iTunes Music Store, first Android phone, Disney+, Threads). No movies or TV shows.
+    {
+      "type": "timeline",
+      "theme": "From a music-sharing shock to a new social app",
+      "events": [
+        [
+          "🎵",
+          "Napster launches",
+          1999
+        ],
+        [
+          "🎶",
+          "Apple opens the iTunes Music Store",
+          2003
+        ],
+        [
+          "📱",
+          "First Android phone goes on sale",
+          2008
+        ],
+        [
+          "🏰",
+          "Disney+ launches in the US",
+          2019
+        ],
+        [
+          "💬",
+          "Threads launches",
+          2023
+        ]
+      ],
+      "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     }
 
   ],
@@ -5326,6 +5376,89 @@ window.CONTENT = {
         ],
         "explain": "Margot Robbie played Donna Freedman on Neighbours from 2008, broke out as Naomi in The Wolf of Wall Street (2013), played Harley Quinn in Suicide Squad (2016), and starred in and produced Barbie (2023), the year's top-grossing film worldwide (Variety; Biography.com; Box Office Mojo)."
       }
+    ],
+
+    // 2026-12-09: Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order).
+    [
+      {
+        "type": "match",
+        "kind": "actor",
+        "q": "Match each actor to the film in which he played Batman.",
+        "left": [
+          "Christian Bale",
+          "Robert Pattinson",
+          "Michael Keaton",
+          "Ben Affleck"
+        ],
+        "right": [
+          "Batman (1989)",
+          "Batman v Superman: Dawn of Justice (2016)",
+          "The Batman (2022)",
+          "Batman Begins (2005)"
+        ],
+        "pairs": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "explain": "Many actors have played Batman on the big screen. Keaton starred in Tim Burton's Batman (1989) and Batman Returns (1992). Bale played him in Christopher Nolan's trilogy, starting with Batman Begins (2005). Affleck took on the role in Batman v Superman: Dawn of Justice (2016), and Pattinson starred in The Batman (2022) (Wikipedia: List of actors who have played Batman; IMDb)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "prompt": "Name this baseball star from these clues.",
+        "clues": [
+          "He has an all-star dating history, with the likes of Jennifer Lopez, Cameron Diaz and Kate Hudson.",
+          "After retiring as a player, he became a TV baseball analyst and agreed to buy an NBA team with a business partner.",
+          "He was traded to the New York Yankees in 2004 and won his only World Series there in 2009."
+        ],
+        "answer": "Alex Rodriguez",
+        "accept": [
+          "Alex Rodriguez",
+          "A-Rod",
+          "Alexander Rodriguez",
+          "Alex Rodrigues",
+          "Alex Rodriquez",
+          "Alex Rodrigez",
+          "Alex Rodriguez Jr"
+        ],
+        "wrong": [
+          "alex",
+          "rodriguez",
+          "rodrigues",
+          "ivan rodriguez",
+          "pudge rodriguez",
+          "derek jeter",
+          "jeter",
+          "ken griffey jr",
+          "barry bonds",
+          "manny ramirez",
+          "mark mcgwire",
+          "david ortiz",
+          "francisco rodriguez",
+          "julio rodriguez"
+        ],
+        "explain": "Alex Rodriguez was the No. 1 pick of the 1993 draft by the Seattle Mariners, signed a 10-year, $252 million deal with the Texas Rangers after the 2000 season (the richest contract in sports at the time), and was traded to the New York Yankees in February 2004. He won his only World Series with the Yankees in 2009. Off the field, he dated actress Kate Hudson in 2009 and actress Cameron Diaz in 2010–2011, and he dated singer and actress Jennifer Lopez from 2017; they were engaged in 2019 and split in 2021. After retiring in 2016, he worked as a TV baseball analyst for Fox and ESPN, and in 2021 he and business partner Marc Lore agreed to buy the NBA's Minnesota Timberwolves (Baseball-Reference; Wikipedia; People; Page Six; ESPN Press Room; NBA.com)."
+      },
+      {
+        "type": "order",
+        "kind": "singer",
+        "pairScoring": true,
+        "q": "Put these Drake albums in order of release, earliest first.",
+        "items": [
+          "Thank Me Later",
+          "Take Care",
+          "Nothing Was the Same",
+          "Views",
+          "Scorpion",
+        ],
+        "hint": {
+          "en": "Drag the albums into order, earliest release at the top.",
+          "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
+        },
+        "explain": "Thank Me Later (June 15, 2010), Take Care (Nov 15, 2011), Nothing Was the Same (Sept 24, 2013), Views (April 29, 2016), Scorpion (June 29, 2018) (Drake albums discography, Wikipedia; Billboard)."
+      }
     ]
 
   ],
@@ -5598,6 +5731,16 @@ window.CONTENT = {
       ["SOY", "BAG", "BEAN"],
       ["BLOOD", "GUN", "SHOT"],
       ["DRIFT", "PECKER", "WOOD"]
+    ],
+
+    // 2026-12-09 Word Bridge (EN). Puzzles 5 and 6 are the 200-point ones.
+    [
+      ["BUMBLE", "HIVE", "BEE"],
+      ["CHAIN", "MILL", "SAW"],
+      ["WORLD", "SPREAD", "WIDE"],
+      ["GIRL", "SHIPS", "FRIEND"],
+      ["CROSS", "SHIELD", "WIND"],
+      ["GINGER", "WINNER", "BREAD"]
     ]
   ],
   connections: [
@@ -7044,5 +7187,7 @@ window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"o
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
 // 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
+// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

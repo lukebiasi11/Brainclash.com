@@ -25,14 +25,28 @@
   // Unicode vulgar fractions -> " a/b" so "7½" = "7 1/2" = "7.5".
   const VULGAR = { "½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8", "⅕": "1/5" };
   function norm(s) {
-    return String(s == null ? "" : s).replace(/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/g, c => " " + VULGAR[c] + " ").replace(/\u2044/g, "/").replace(/¢/g, " cents").replace(/(\d),(?=\d{3}\b)/g, "$1").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    s = String(s == null ? "" : s).replace(/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/g, c => " " + VULGAR[c] + " ").replace(/\u2044/g, "/").replace(/¢/g, " cents").replace(/(\d),(?=\d{3}\b)/g, "$1").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/&/g, " and ").replace(/['’`]/g, "")
       // Keep a leading minus sign on numbers ("-20", "−20", "-$20", "minus 20", "negative 20") as \u0001 through the
       // punctuation strip, then restore it as "-". Dashes inside words/ranges ("1990-95", "jean-luc") still become spaces.
       .replace(/(^|[\s($])(?:[-−–]|(?:minus|negative) )\s?(?=\$?\s?\.?\d|(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|half|dozen)\b)/gi, "$1\u0001")
-      .replace(/[^a-z0-9$.%/ \u0001]+/g, " ")           // keep $ . % / for numbers and fractions
+      // dec9c: remember a leading "a-"/"an-" hyphen (e.g. "A-Rod") as \u0002 before punctuation becomes spaces.
+      .replace(/^(a|an)[-\u2010-\u2015\u2212](?=[a-z])/, "$1\u0002")
+      .replace(/[^a-z0-9$.%/ \u0001\u0002]+/g, " ")     // keep $ . % / for numbers and fractions; \u0002 = glued leading a- hyphen
       .replace(/(^|\s)\.(?!\d)|\.(?=\s|$)/g, " ")   // drop sentence dots, keep ".05"
-      .replace(/\s+/g, " ").trim().replace(ARTICLE, "").replace(/\u0001\s?/g, "-").replace(/\$-/g, "-$");
+      .replace(/\s+/g, " ").trim();
+    // dec9c: a leading "a"/"an" joined by a hyphen to a letter-word ("A-Rod") is part of that token, not the article
+    // "a", so glue the hyphen away ("arod") instead of dropping the leading "a". Only the very first token counts, so
+    // "the a-team" -> "a team" is unchanged. Spaced "a rod" still drops the article (handled by articleVariants below).
+    const hyp = s.replace(/^(a|an)\u0002(?=[a-z])/, "$1");
+    return (hyp !== s ? hyp : s.replace(ARTICLE, "")).replace(/\u0001\s?/g, "-").replace(/\$-/g, "-$");
+  }
+  const isLeadHyphenToken = x => /^(a|an)[-\u2010-\u2015\u2212](?=[a-z])/i.test(String(x == null ? "" : x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim());
+  // dec9c: glued form of a string that is "a"/"an" + space/hyphen + ONE word ("a rod" -> "arod", "A-Rod" -> "arod").
+  function articleVariants(raw) {
+    const t = String(raw == null ? "" : raw).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/\s+/g, " ").trim();
+    const m = t.match(/^(a|an)[\s\-\u2010-\u2015\u2212]([a-z0-9]+)$/);
+    return m ? [m[1] + m[2]] : [];
   }
   // Unit-aware quantity: { n, money, unit } where unit is "usd" ($ / dollar(s) / bucks / usd), "cents", or null (bare).
   // nov3f: Spanish only — "5.050" / "1.234.567" are thousands groups (dots), so 5.050 = 5050. English unchanged.
@@ -180,6 +194,12 @@
     const goodN = good.map(norm);
     // Anything content lists explicitly (answer or alias) is always accepted, ambiguous surnames included.
     if (goodN.includes(v)) return true;
+    // dec9c: if an answer is a hyphenated "a-"/"an-" token ("A-Rod" -> "arod"), a typed spaced "a rod" (which norm()
+    // reduces to "rod") also counts. Only runs when some answer/alias is such a token, so other items are untouched.
+    if (good.some(isLeadHyphenToken)) {
+      const glued = articleVariants(input);
+      if (glued.length && glued.some(g => goodN.includes(g))) return true;
+    }
     // Known wrong answers are checked BEFORE numbers, nicknames and typos ("mick schumacher" stays wrong).
     const wrongN = [].concat(opts.wrong || []).map(norm).filter(w => w && !goodN.includes(w));
     if (wrongN.includes(v)) return false;

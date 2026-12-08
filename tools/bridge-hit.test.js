@@ -18,5 +18,16 @@ function check(puzzle, input, exp) {
 ["paper", "sand", "box", "rain box", "rain", "checkdrop", "hotdog"].forEach(s => check(rain, s, false));
 ["dog", "DOG", " dog "].forEach(s => check(single, s, true));
 ["hotdog", "doghouse", "hot dog", "house"].forEach(s => check(single, s, false));
+
+// 2026-12-09 Word Bridge: puzzle 2 is CHAIN ? MILL -> SAW (chainsaw, sawmill), position 2 of 6 = 150 pts.
+(() => {
+  const fs2 = require("fs"), vm2 = require("vm");
+  const w = {}; vm2.runInNewContext(fs2.readFileSync(path.join(__dirname, "..", "content.js"), "utf8"), { window: w });
+  const day = w.CONTENT.wordBridge[15];
+  t(JSON.stringify(day[1]) === JSON.stringify(["CHAIN", "MILL", "SAW"]), "dec9 word bridge puzzle 2 is CHAIN / MILL / SAW");
+  t(JSON.stringify(day[0]) === JSON.stringify(["BUMBLE", "HIVE", "BEE"]), "dec9 word bridge puzzle 1 unchanged");
+  ["saw", "SAW", " saw "].forEach(x => t(ctx.bridgeHit(day[1], x) === true, "dec9 chainsaw/sawmill accepts " + x));
+  ["mill", "chain", "mail", "man"].forEach(x => t(ctx.bridgeHit(day[1], x) === false, "dec9 chainsaw/sawmill rejects " + x));
+})();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -1,4 +1,4 @@
-/* Memory Match is the fifth category on 2026-12-01 and 2026-12-05.
+/* Memory Match is the fifth category on 2026-12-01, 2026-12-05 and 2026-12-09.
    4x4 board (8 pairs), seeded by date, 1.5 s peek, 60 s clock.
    Score = 100 x pairs + (all 8 ? 200 x min(1, left / 45 s) : 0) - 15 x max(0, misses - 4),
    clamped 0-1,000. The category cap is 1,000. The day total stays 5,000. */
@@ -12,10 +12,10 @@ let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
 // Schedule
-t(MM.DAYS.join(",") === "2026-12-01,2026-12-05" && MM.on("2026-12-01") && MM.on("2026-12-05") && !MM.on("2026-11-30") && !MM.on("2026-12-02") && !MM.on("2026-12-04") && !MM.on("2026-12-06"), "only 2026-12-01 and 2026-12-05 run Memory Match");
+t(MM.DAYS.join(",") === "2026-12-01,2026-12-05,2026-12-09" && MM.on("2026-12-01") && MM.on("2026-12-05") && MM.on("2026-12-09") && !MM.on("2026-11-30") && !MM.on("2026-12-02") && !MM.on("2026-12-04") && !MM.on("2026-12-06") && !MM.on("2026-12-08") && !MM.on("2026-12-10"), "only 2026-12-01, 2026-12-05 and 2026-12-09 run Memory Match");
 t(MM.onEpoch(Date.UTC(2026, 11, 1) / 864e5) && !MM.onEpoch(Date.UTC(2026, 10, 30) / 864e5), "onEpoch matches the date");
 t(CS.on("2026-11-30") && !CS.on("2026-12-01"), "11/30 stays City Street");
-t(MM.dayPlan("2026-12-01").cap === 1000 && MM.dayPlan("2026-12-01").dayTotal === null && MM.dayPlan("2026-12-05").cap === 1000 && MM.dayPlan("2026-12-02") === null && MM.dayPlan("2026-12-06") === null, "cap 1,000, no day-total override");
+t(MM.dayPlan("2026-12-01").cap === 1000 && MM.dayPlan("2026-12-01").dayTotal === null && MM.dayPlan("2026-12-05").cap === 1000 && MM.dayPlan("2026-12-09").cap === 1000 && MM.dayPlan("2026-12-02") === null && MM.dayPlan("2026-12-06") === null, "cap 1,000, no day-total override");
 
 // Deal
 const a = MM.playFor("2026-12-01").cards, b = MM.playFor("2026-12-01").cards;
@@ -79,8 +79,8 @@ const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const i18n = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
-t(index.includes('memory-match.js?v=s5f2a') && admin.includes('memory-match.js?v=s5f2a') && index.indexOf("memory-match.js") < index.indexOf("app.js?v="), "index and admin load memory-match.js at mm1b before app.js");
-t(/MemoryMatch: "memory-match\.js\?v=s5f2a"/.test(app), "the slot-5 loader knows memory-match.js");
+t(index.includes('memory-match.js?v=dec9d') && admin.includes('memory-match.js?v=dec9d') && index.indexOf("memory-match.js") < index.indexOf("app.js?v="), "index and admin load memory-match.js at mm1b before app.js");
+t(/MemoryMatch: "memory-match\.js\?v=dec9d"/.test(app), "the slot-5 loader knows memory-match.js");
 t(/if \(ready === "memory" && window\.MemoryMatch\) return thinkFastMemory\(\);/.test(app) && /if \(again === "memory" && window\.MemoryMatch\) return thinkFastMemory\(\);/.test(app), "slot 5 runs Memory Match when it is scheduled");
 t(/"Memory Match": "Memoria"/.test(i18n), "ES label is Memoria");
 for (const line of MM.HOW.concat([MM.INTRO])) t(i18n.includes(JSON.stringify(line) + ":"), "ES string for: " + line.slice(0, 40));

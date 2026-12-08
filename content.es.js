@@ -796,6 +796,18 @@ window.CONTENT_ES = {
           "name": "Nashville, Tennessee, EE. UU."
         }
       ]
+    },
+
+    // 2026-12-09.
+    {
+      "pins": [
+        {
+          "name": "Bombay (Mumbai), India"
+        },
+        {
+          "name": "Moscú, Rusia"
+        }
+      ]
     }
 
   ], "history": [
@@ -2606,6 +2618,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Mulán se estrenó en EE. UU. el 19 de junio de 1998 (Box Office Mojo). Chicas pesadas (Mean Girls) se estrenó en EE. UU. el 30 de abril de 2004 (Paramount; The Numbers). Shark Tank (Negociando con tiburones) se estrenó en ABC el 9 de agosto de 2009 (ABC / TheFutonCritic). Locamente millonarios (Crazy Rich Asians) se estrenó en EE. UU. el 15 de agosto de 2018 (Warner Bros.). Super Mario Bros.: La película se estrenó en EE. UU. el 5 de abril de 2023 (Universal; The Numbers)."
+    },
+
+    // 2026-12-09.
+    {
+      "theme": "De una sacudida a la música por internet a una nueva app social",
+      "events": [
+        [
+          null,
+          "Se lanza Napster",
+          null
+        ],
+        [
+          null,
+          "Apple abre la iTunes Music Store",
+          null
+        ],
+        [
+          null,
+          "Sale a la venta el primer teléfono Android",
+          null
+        ],
+        [
+          null,
+          "Se lanza Disney+ en EE. UU.",
+          null
+        ],
+        [
+          null,
+          "Se lanza Threads",
+          null
+        ]
+      ],
+      "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Apple abrió la iTunes Music Store el 28 de abril de 2003, con canciones a 99 centavos de dólar cada una (Apple Newsroom; MacRumors). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
     }
 
   ], "sports": [
@@ -4453,6 +4498,89 @@ window.CONTENT_ES = {
           "leonardo dicaprio"
         ],
         "explain": "Margot Robbie interpretó a Donna Freedman en Neighbours desde 2008, saltó a la fama como Naomi en El lobo de Wall Street (2013), interpretó a Harley Quinn en Escuadrón suicida (2016) y protagonizó y produjo Barbie (2023), la película más taquillera del año en todo el mundo (Variety; Biography.com; Box Office Mojo)."
+      }
+    ],
+
+    // 2026-12-09.
+    [
+      {
+        "type": "match",
+        "kind": "actor",
+        "q": "Relaciona a cada actor con la película en la que interpretó a Batman.",
+        "left": [
+          "Christian Bale",
+          "Robert Pattinson",
+          "Michael Keaton",
+          "Ben Affleck"
+        ],
+        "right": [
+          "Batman (1989)",
+          "Batman vs Superman: El origen de la justicia (Batman v Superman: Dawn of Justice, 2016)",
+          "The Batman (2022)",
+          "Batman inicia (Batman Begins, 2005)"
+        ],
+        "pairs": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "explain": "Muchos actores han interpretado a Batman en el cine. Keaton protagonizó Batman (1989), de Tim Burton, y Batman Returns (Batman regresa) (1992). Bale lo interpretó en la trilogía de Christopher Nolan, que empezó con Batman inicia (2005). Affleck asumió el papel en Batman vs Superman: El origen de la justicia (2016), y Pattinson protagonizó The Batman (2022) (Wikipedia: lista de actores que han interpretado a Batman; IMDb)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "prompt": "Identifica a este pelotero por estas pistas.",
+        "clues": [
+          "Ha tenido romances de estrella con nombres como Jennifer Lopez, Cameron Diaz y Kate Hudson.",
+          "Tras retirarse como jugador, se convirtió en comentarista de béisbol en televisión y acordó comprar un equipo de la NBA junto a un socio.",
+          "Fue cambiado a los New York Yankees en 2004 y ganó ahí su única Serie Mundial, en 2009."
+        ],
+        "answer": "Alex Rodriguez",
+        "accept": [
+          "Alex Rodriguez",
+          "A-Rod",
+          "Alexander Rodriguez",
+          "Alex Rodrigues",
+          "Alex Rodriquez",
+          "Alex Rodrigez",
+          "Alex Rodriguez Jr"
+        ],
+        "wrong": [
+          "alex",
+          "rodriguez",
+          "rodrigues",
+          "ivan rodriguez",
+          "pudge rodriguez",
+          "derek jeter",
+          "jeter",
+          "ken griffey jr",
+          "barry bonds",
+          "manny ramirez",
+          "mark mcgwire",
+          "david ortiz",
+          "francisco rodriguez",
+          "julio rodriguez"
+        ],
+        "explain": "Alex Rodriguez fue la primera selección global del draft de 1993 por los Seattle Mariners, firmó un contrato de 10 años y 252 millones de dólares con los Texas Rangers tras la temporada 2000 (entonces el contrato más alto en la historia del deporte) y fue cambiado a los New York Yankees en febrero de 2004. Ganó su única Serie Mundial con los Yankees en 2009. Fuera del campo, salió con la actriz Kate Hudson en 2009 y con la actriz Cameron Diaz en 2010 y 2011, y salió con la cantante y actriz Jennifer Lopez desde 2017; se comprometieron en 2019 y terminaron en 2021. Tras retirarse en 2016, trabajó como comentarista de béisbol en televisión para Fox y ESPN, y en 2021 acordó con su socio Marc Lore comprar a los Minnesota Timberwolves de la NBA (Baseball-Reference; Wikipedia; People; Page Six; ESPN Press Room; NBA.com)."
+      },
+      {
+        "type": "order",
+        "kind": "singer",
+        "pairScoring": true,
+        "q": "Ordena estos álbumes de Drake por fecha de lanzamiento, del más antiguo al más reciente.",
+        "items": [
+          "Thank Me Later",
+          "Take Care",
+          "Nothing Was the Same",
+          "Views",
+          "Scorpion",
+        ],
+        "hint": {
+          "en": "Drag the albums into order, earliest release at the top.",
+          "es": "Arrastra los álbumes en orden, el lanzamiento más antiguo arriba."
+        },
+        "explain": "Thank Me Later (15 de junio de 2010), Take Care (15 de noviembre de 2011), Nothing Was the Same (24 de septiembre de 2013), Views (29 de abril de 2016), Scorpion (29 de junio de 2018) (discografía de álbumes de Drake, Wikipedia; Billboard)."
       }
     ]
 
