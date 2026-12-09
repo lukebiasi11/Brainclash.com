@@ -808,6 +808,18 @@ window.CONTENT_ES = {
           "name": "Moscú, Rusia"
         }
       ]
+    },
+
+    // 2026-12-10.
+    {
+      "pins": [
+        {
+          "name": "Múnich, Alemania"
+        },
+        {
+          "name": "Salar de Uyuni (centro del salar), Bolivia"
+        }
+      ]
     }
 
   ], "history": [
@@ -2651,6 +2663,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Apple abrió la iTunes Music Store el 28 de abril de 2003, con canciones a 99 centavos de dólar cada una (Apple Newsroom; MacRumors). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
+    },
+
+    // 2026-12-10.
+    {
+      "theme": "Hazañas audaces y rescates dramáticos",
+      "events": [
+        [
+          null,
+          "John Glenn vuelve al espacio a los 77 años",
+          null
+        ],
+        [
+          null,
+          "El piloto «Sully» hace amerizar un avión en el río Hudson",
+          null
+        ],
+        [
+          null,
+          "Felix Baumgartner salta en paracaídas desde el borde del espacio",
+          null
+        ],
+        [
+          null,
+          "Rescatan a 12 niños y su entrenador de una cueva inundada en Tailandia",
+          null
+        ],
+        [
+          null,
+          "William Shatner viaja al espacio a los 90 años",
+          null
+        ]
+      ],
+      "explain": "John Glenn, de 77 años, despegó en el transbordador Discovery (STS-95) el 29 de octubre de 1998 y se convirtió en la persona de más edad en ir al espacio (NASA). El capitán Chesley «Sully» Sullenberger hizo amerizar el vuelo 1549 de US Airways en el río Hudson el 15 de enero de 2009, y las 155 personas a bordo sobrevivieron (NTSB). Felix Baumgartner saltó desde unos 39 km de altura sobre Nuevo México el 14 de octubre de 2012 y rompió la barrera del sonido en caída libre (FAI; BBC). Los últimos de los 12 jugadores del equipo de fútbol Jabalíes Salvajes y su entrenador salieron de la cueva Tham Luang, en Tailandia, el 10 de julio de 2018 (BBC; Reuters). William Shatner, de 90 años, viajó al espacio en la nave New Shepard de Blue Origin el 13 de octubre de 2021 y se convirtió en la persona de más edad en ir al espacio (Guinness World Records; AP)."
     }
 
   ], "sports": [
@@ -4582,6 +4627,91 @@ window.CONTENT_ES = {
         },
         "explain": "Thank Me Later (15 de junio de 2010), Take Care (15 de noviembre de 2011), Nothing Was the Same (24 de septiembre de 2013), Views (29 de abril de 2016), Scorpion (29 de junio de 2018) (discografía de álbumes de Drake, Wikipedia; Billboard)."
       }
+    ],
+
+    // 2026-12-10.
+    [
+      {
+        "type": "match",
+        "kind": "singer",
+        "visual": "🎄",
+        "q": "Éxitos navideños: relaciona a cada cantante con la canción de Navidad por la que es famoso.",
+        "left": [
+          "José Feliciano",
+          "Bing Crosby",
+          "Brenda Lee",
+          "Kelly Clarkson"
+        ],
+        "right": [
+          "\"Rockin' Around the Christmas Tree\"",
+          "\"Underneath the Tree\"",
+          "\"Feliz Navidad\"",
+          "\"White Christmas\""
+        ],
+        "pairs": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "hint": {
+          "en": "Tap a singer, then their Christmas song, to pair them.",
+          "es": "Toca a un cantante y luego su canción navideña para emparejarlos."
+        },
+        "explain": "José Feliciano escribió y grabó \"Feliz Navidad\" en 1970. \"White Christmas\" (1942), de Bing Crosby, figura en Guinness World Records como el sencillo físico más vendido de todos los tiempos, con unas 50 millones de copias vendidas. Brenda Lee grabó \"Rockin' Around the Christmas Tree\" en 1958, a los 13 años, y por fin llegó al n.º 1 del Billboard Hot 100 en diciembre de 2023. Kelly Clarkson lanzó \"Underneath the Tree\" en 2013, en su álbum Wrapped in Red."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
+        "clues": [
+          "Comenzó su carrera en la NFL en 2014 como selección de primera ronda en la posición de receptor abierto.",
+          "Tras cinco temporadas con los New York Giants, fue cambiado a los Cleveland Browns en 2019.",
+          "Se unió a Los Angeles Rams en 2021 y ganó un Super Bowl esa misma temporada."
+        ],
+        "answer": "Odell Beckham Jr.",
+        "accept": [
+          "Odell Beckham Jr.",
+          "Odell Beckham",
+          "Odell Beckham Junior",
+          "OBJ",
+          "Odell Beckam",
+          "Odell Beckum",
+          "Odel Beckham",
+          "Odell Beckhem",
+          "o.b.j.",
+          "beckham jr",
+          "beckham jr."
+        ],
+        "wrong": [
+          "beckham",
+          "david beckham",
+          "odell",
+          "victor cruz",
+          "eli manning"
+        ],
+        "explain": "Odell Beckham Jr. fue la selección número 12 del draft de la NFL de 2014 por los New York Giants, saliendo de LSU, fue cambiado a los Cleveland Browns en marzo de 2019 y se unió a Los Angeles Rams en noviembre de 2021, con quienes ganó el Super Bowl LVI esa temporada (NFL.com; Pro Football Reference)."
+      },
+      {
+        "type": "order",
+        "kind": "actor",
+        "visual": "🎬",
+        "pairScoring": true,
+        "q": "Ordena estas películas de Dwayne Johnson por fecha de estreno, de la más antigua a la más reciente.",
+        "items": [
+          "El rey escorpión (The Scorpion King)",
+          "Rápidos y furiosos: 5in control (Fast Five)",
+          "Terremoto: La falla de San Andrés (San Andreas)",
+          "Jumanji: En la selva (Jumanji: Welcome to the Jungle)",
+          "Black Adam"
+        ],
+        "hint": {
+          "en": "Drag the movies into release order, earliest at the top.",
+          "es": "Arrastra las películas en orden de estreno, la más antigua arriba."
+        },
+        "explain": "El rey escorpión (The Scorpion King, 2002) fue su primer papel protagónico. Rápidos y furiosos: 5in control (Fast Five, 2011) fue su primera película de Rápidos y furiosos, como Luke Hobbs. Después llegaron Terremoto: La falla de San Andrés (San Andreas, 2015), Jumanji: En la selva (Jumanji: Welcome to the Jungle, 2017) y Black Adam (2022) (Wikipedia: filmografía de Dwayne Johnson; Box Office Mojo)."
+      }
     ]
 
   ], "thinkFast": [
@@ -5815,6 +5945,38 @@ window.CONTENT_ES = {
         "pts": 400
       }
     ]
+  },
+  // 2026-12-10.
+  {
+    "groups": [
+      {
+        "name": "Adornos navideños",
+        "words": [
+          "CORONA",
+          "GUIRNALDA",
+          "ESFERA"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Ropa de invierno",
+        "words": [
+          "MITONES",
+          "OREJERAS",
+          "PARKA"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Cosas que se derriten",
+        "words": [
+          "CARÁMBANO",
+          "MUÑECO DE NIEVE",
+          "PALETA HELADA"
+        ],
+        "pts": 400
+      }
+    ]
   }
  ],
  "oddOneOut": [
@@ -6094,4 +6256,11 @@ window.THINK_RIDDLES_ES["2026-12-09"] = {
   aliases: ["un hoyo", "hoyo", "hoyos", "un hueco", "hueco", "huecos", "un hoyo grande", "un agujero grande"],
   wrong: ["hoy", "hoya", "hoja", "hueso", "huevo", "hielo"],  // one-letter slips that are other words
   explain: "Un agujero. Cada palada de tierra que sacas lo hace más grande."
+};
+window.THINK_RIDDLES_ES["2026-12-10"] = {
+  q: "¿Qué rodea todo el jardín, pero nunca se mueve?",
+  answers: ["una cerca", "cerca", "cercas", "la cerca", "una valla", "valla", "la valla", "un cerco", "cerco"],
+  aliases: ["una reja", "reja", "una cerca de madera", "una valla de madera", "un barandal"],
+  wrong: ["cerdo", "cesta", "celda"],  // near-spellings that are other words
+  explain: "Una cerca. Rodea todo el jardín, pero nunca da un paso."
 };

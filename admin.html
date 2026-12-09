@@ -82,19 +82,19 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec7a"></script>
-<script src="content.js?v=dec9j"></script>
+<script src="content.js?v=dec10a"></script>
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec9c"></script>
-<script src="i18n.js?v=dec9e"></script>
+<script src="i18n.js?v=dec10a"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sb2119c"></script>
 <script src="think-riddle.js?v=dec9e"></script>
 <script src="memory-match.js?v=dec9e"></script>
 <script src="eagle-eye.js?v=int3c"></script>
-<script src="reaction-tap.js?v=dec7a"></script>
+<script src="reaction-tap.js?v=dec10a"></script>
 <script src="city-street.js?v=dec8b"></script>
-<script src="app.js?v=dec9e"></script>
+<script src="app.js?v=dec10a"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -256,11 +256,17 @@ function reactionParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
   const RT = window.ReactionTap;
   const how = (es ? RT.HOW_ES : RT.HOW).join(" ");
-  const items = RT.ROUNDS.map((r, i) => `<li><span class="tag">r${i + 1}</span>${es ? "Ronda" : "Round"} ${i + 1}: ${r.targets} · ${r.life} ms · ${r.every} ms · ${r.size} px · ${r.pts} pts${r.decoys ? " · " + r.decoys + (es ? " rojos" : " red") : ""}</li>`).join("")
+  // Riddle days (Dec 10): Reaction Tap is worth the slot minus the riddle, and each round scales the same way.
+  const TRd = window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k);
+  const env = TRd ? { gamePts: ThinkRiddle.gamePts(k) } : {};
+  const pts = i => RT.roundPts ? Math.round(RT.roundPts(env, i)) : RT.ROUNDS[i].pts;
+  const cap = TRd ? ThinkRiddle.gamePts(k) : 1000;
+  const items = RT.ROUNDS.map((r, i) => `<li><span class="tag">r${i + 1}</span>${es ? "Ronda" : "Round"} ${i + 1}: ${r.targets} · ${r.life} ms · ${r.every} ms · ${r.size} px · ${pts(i)} pts${r.decoys ? " · " + r.decoys + (es ? " rojos" : " red") : ""}</li>`).join("")
     + `<li><span class="tag">how</span>${esc(how)}</li>`;
+  const split = RT.ROUNDS.map((r, i) => pts(i)).join(" + ");
   const answers = es
-    ? "Domingo 29 de noviembre de 2026. Reflejos. Tres rondas (250 + 375 + 375), hasta 1,000 puntos. El día sigue siendo de 5,000. Los círculos rojos restan el 10% de la ronda."
-    : "Sunday, Nov 29, 2026. Reaction Tap. Three rounds (250 + 375 + 375), up to 1,000 points. The day total stays 5,000. Each red tap costs 10% of that round.";
+    ? `${nice(k)}. Reflejos. Tres rondas (${split}), hasta ${cap.toLocaleString("en-US")} puntos. El día sigue siendo de 5,000. Los círculos rojos restan el 10% de la ronda.`
+    : `${nice(k)}. Reaction Tap. Three rounds (${split}), up to ${cap.toLocaleString("en-US")} points. The day total stays 5,000. Each red tap costs 10% of that round.`;
   return { items, answers: esc(answers) };
 }
 function eagleParts(k) {
@@ -432,7 +438,14 @@ function card(k, dup, isToday) {
   const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports);
   const sportFlags = reviewFlagHtml(k, "sports");
   const tf = slotPlan ? plannedSlot5Parts(slotPlan) : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
-  const tfName = slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
+  let tfName = slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
+  // Think Fast riddle day: show the riddle (all-or-nothing) above the game, with its answers, aliases and blocked near-misses.
+  const rid = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt) ? ThinkRiddle.riddleFor(k, /[?&]lang=es\b/.test(location.search) ? "es" : "en") : null;
+  if (rid) {
+    tfName = "Riddle (" + ThinkRiddle.riddlePts(k) + ") + " + tfName + " (" + ThinkRiddle.gamePts(k) + ")";
+    tf.items = `<li><span class="tag">riddle</span>${esc(rid.q)}</li>` + tf.items;
+    tf.answers = `<b>Riddle:</b> ${esc(rid.answers.join(" / "))}; aliases: ${esc(rid.aliases.join(", "))}; rejected: ${esc(rid.wrong.join(", "))}. ${esc(rid.explain)}<br>` + tf.answers;
+  }
   const playAct = isDraft
     ? `<span class="tag" style="background:#fff;color:#c0262d;border:2px solid #c0262d;padding:5px 9px;font-size:12px">Unpublished draft</span>`
     : `<a class="btn" href="index.html?preview=${esc(k)}" target="_blank" rel="noopener">▶ Play this day</a>`;

@@ -576,6 +576,13 @@
     "Memory Match · {0} pts": "Memoria · {0} pts",
     "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Memory Match, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Memoria, de hasta {2} puntos.",
     "Riddle {0} + Memory Match {1}": "Adivinanza {0} + Memoria {1}",
+    // Dec 10: Think Fast riddle day (riddle, then Reaction Tap)
+    "Riddle + Reaction Tap": "Adivinanza + Reflejos",
+    "Type your answer to the riddle ({0} points, {1} seconds). Then play Reaction Tap for up to {2} points.": "Escribe tu respuesta a la adivinanza ({0} puntos, {1} segundos). Luego juega Reflejos por hasta {2} puntos.",
+    "Reaction Tap · {0} pts": "Reflejos · {0} pts",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Reaction Tap, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Reflejos, por hasta {2} puntos.",
+    "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points.": "Tres rondas. Aparecen círculos que se encogen hasta desaparecer. Toca cada círculo azul antes de que se esfume. Algunos círculos rojos son señuelos: si tocas uno, pierdes puntos.",
+    "Riddle {0} + Reaction Tap {1}": "Adivinanza {0} + Reflejos {1}",
     // Dec 9: Memory Match harder scoring (2 free misses, then -100 each, no time bonus)
     "Pair found!": "¡Pareja!",
     "Misses {0} · −{1}": "Fallos {0} · −{1}",

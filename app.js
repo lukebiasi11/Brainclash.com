@@ -37,9 +37,15 @@ function memoryMatchDay(key) {
 }
 // Think Fast riddle days (think-riddle.js): slot 5 is one riddle, then the day's interactive game (Memory Match for now).
 // The slot stays 1,000: the riddle's share comes from window.THINK_RIDDLES[day].pts (default 250), the game gets the rest.
-function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && memoryMatchDay(key));
+function reactionTapDay(key) {
+  return !!(key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key));
 }
+// Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
+function riddleDay(key) {
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key)));
+}
+// English name of the game that follows the riddle (pass through tr() to show it).
+function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : "Reaction Tap"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
@@ -52,7 +58,7 @@ function catsFor(key) {
   if (list[4]) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
-    if (riddleDay(key)) list[4].desc = tr("Riddle + Memory Match");
+    if (riddleDay(key)) list[4].desc = tr("Riddle + " + riddleGameName(key));
     else if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
     else if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
     else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
@@ -887,6 +893,7 @@ function introTypeFor(i) {
   if (i === 3) return "word:" + wordGameFor(session.day).id;
   const slot = slot5Wanted(session.key) || "puzzles";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
+  if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
   return "think:" + slot;
 }
@@ -908,14 +915,16 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if (type !== "think:riddle-memory" || !riddleDay(session && session.key)) return null;
-  const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap") || !riddleDay(session && session.key)) return null;
+  const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
   return { tag: "One riddle, then a game.",
-    rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play Memory Match for up to {2} points.", r, THINK_SECS, g),
-    chips: [tr("Riddle · {0} pts", r), tr("Memory Match · {0} pts", g)] };
+    rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
+    chips: [tr("Riddle · {0} pts", r), tr(game + " · {0} pts", g)] };
 }
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (!memoryMatchDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Reaction Tap, worth up to {2} points.", r, THINK_SECS, g) + " " +
+    tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points.");
   return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Memory Match, worth up to {2} points.", r, THINK_SECS, g) + " " +
     (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "");
 }
@@ -2935,21 +2944,36 @@ function thinkFastCityStreet() {
   }
 }
 function thinkFastReaction() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  if (plan) return thinkFastRiddle(plan, earned => runReactionGame(plan, earned));
+  return runReactionGame(null, 0);
+}
+// Reaction Tap alone (1,000), or after the riddle on a riddle day (gamePts, e.g. 750; the riddle's points are banked first).
+function runReactionGame(plan, riddleEarned) {
   const seed = "reaction|" + session.key;
+  const base = plan ? riddleEarned : 0;
+  slotBank = base;
   let failed = false;
   const fail = () => { if (failed) return; failed = true; showSlot5Fallback(); };
   try {
   const run = ReactionTap.run({
     seed: seed,
     day: session.key,
+    gamePts: plan ? plan.gamePts : undefined,
     tr: tr,
     skipHowto: introNoHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
-    onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail),
+    onRound: plan ? (pts => track(base + pts)) : track,
+    onDone: (total, detail, body) => {
+      if (!plan) return catDone(body, total, detail);
+      // Slot score = riddle + game; the saved detail is "250/612" (one tile per part), same as the Memory Match riddle day.
+      catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+      const card = body.querySelector(".cat-score");
+      if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
+    },
     onError: fail
   });
   if (run && typeof run.then === "function") run.catch(fail);
@@ -2969,10 +2993,10 @@ function thinkFastRiddle(plan, then) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Riddle · {0} pts · one submission", plan.riddlePts));
   textQuestion(body, r.q, r.answers, plan.riddlePts, TBD.think, pts => {
     track(pts);
-    nextBtn(actionBar(body), tr("Next: {0} →", tr("Memory Match")), () => then(pts));
+    nextBtn(actionBar(body), tr("Next: {0} →", tr(riddleGameName(session && session.key))), () => then(pts));
   }, null, r.answers[0], r.explain, { aliases: r.aliases, wrong: r.wrong, q: r.q, textOnly: true, person: false });
 }
-function riddleSplitText(riddle, game) { return tr("Riddle {0} + Memory Match {1}", riddle, game); }
+function riddleSplitText(riddle, game) { return tr("Riddle {0} + " + riddleGameName(session && session.key) + " {1}", riddle, game); }
 function runMemoryGame(plan, riddleEarned) {
   const base = plan ? riddleEarned : 0;
   slotBank = base;

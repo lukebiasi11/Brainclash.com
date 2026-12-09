@@ -1441,6 +1441,22 @@ window.CONTENT = {
           "lon": 37.6208
         }
       ]
+    },
+
+    // 2026-12-10: 2 pins (Munich easy; Salar de Uyuni medium-hard, Luke's landmark/natural-feature pin, scored from the center of the salt flat).
+    {
+      "pins": [
+        {
+          "name": "Munich, Germany",
+          "lat": 48.1374,
+          "lon": 11.5755
+        },
+        {
+          "name": "Salar de Uyuni salt flat (center), Bolivia",
+          "lat": -20.1338,
+          "lon": -67.4891
+        }
+      ]
     }
 
   ],
@@ -2946,6 +2962,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
+    },
+
+    // 2026-12-10: one 5-event timeline, daring feats and rescues (Glenn 1998, Hudson 2009, Baumgartner 2012, Thai cave 2018, Shatner 2021). No movies or TV shows.
+    {
+      "type": "timeline",
+      "theme": "Daring feats and dramatic rescues",
+      "events": [
+        [
+          "🚀",
+          "John Glenn returns to space at age 77",
+          1998
+        ],
+        [
+          "✈️",
+          "Pilot \"Sully\" lands a jet on the Hudson River",
+          2009
+        ],
+        [
+          "🪂",
+          "Felix Baumgartner skydives from the edge of space",
+          2012
+        ],
+        [
+          "🔦",
+          "12 boys and their coach are rescued from a flooded Thai cave",
+          2018
+        ],
+        [
+          "🖖",
+          "William Shatner, 90, flies to space",
+          2021
+        ]
+      ],
+      "explain": "John Glenn, 77, launched on space shuttle Discovery (STS-95) on Oct 29, 1998, then the oldest person in space (NASA). Capt. Chesley \"Sully\" Sullenberger ditched US Airways Flight 1549 on the Hudson River on Jan 15, 2009, and all 155 people aboard survived (NTSB). Felix Baumgartner jumped from about 39 km (128,000 ft) above New Mexico on Oct 14, 2012, breaking the sound barrier in free fall (FAI; BBC). The last of 12 Wild Boars soccer players and their coach were brought out of Thailand's Tham Luang cave on July 10, 2018 (BBC; Reuters). William Shatner, 90, flew to space on Blue Origin's New Shepard on Oct 13, 2021, becoming the oldest person in space (Guinness World Records; AP)."
     }
 
   ],
@@ -5459,6 +5509,91 @@ window.CONTENT = {
         },
         "explain": "Thank Me Later (June 15, 2010), Take Care (Nov 15, 2011), Nothing Was the Same (Sept 24, 2013), Views (April 29, 2016), Scorpion (June 29, 2018) (Drake albums discography, Wikipedia; Billboard)."
       }
+    ],
+
+    // 2026-12-10: Spotlight/MVP (holiday-hits singer/song match, Odell Beckham Jr. career-path reveal, Dwayne Johnson movie order with pairScoring).
+    [
+      {
+        "type": "match",
+        "kind": "singer",
+        "visual": "🎄",
+        "q": "Holiday hits: match each singer to the Christmas song they're famous for.",
+        "left": [
+          "José Feliciano",
+          "Bing Crosby",
+          "Brenda Lee",
+          "Kelly Clarkson"
+        ],
+        "right": [
+          "\"Rockin' Around the Christmas Tree\"",
+          "\"Underneath the Tree\"",
+          "\"Feliz Navidad\"",
+          "\"White Christmas\""
+        ],
+        "pairs": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "hint": {
+          "en": "Tap a singer, then their Christmas song, to pair them.",
+          "es": "Toca a un cantante y luego su canción navideña para emparejarlos."
+        },
+        "explain": "José Feliciano wrote and recorded \"Feliz Navidad\" in 1970. Bing Crosby's \"White Christmas\" (1942) is listed by Guinness World Records as the best-selling physical single of all time, with an estimated 50 million copies sold. Brenda Lee recorded \"Rockin' Around the Christmas Tree\" in 1958 at 13, and it finally hit No. 1 on the Billboard Hot 100 in December 2023. Kelly Clarkson released \"Underneath the Tree\" in 2013 on her album Wrapped in Red."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Name this NFL star from his career stops, in order.",
+        "clues": [
+          "He began his NFL career in 2014 as a first-round pick at wide receiver.",
+          "After five seasons with the New York Giants, he was traded to the Cleveland Browns in 2019.",
+          "He joined the Los Angeles Rams in 2021 and won a Super Bowl that season."
+        ],
+        "answer": "Odell Beckham Jr.",
+        "accept": [
+          "Odell Beckham Jr.",
+          "Odell Beckham",
+          "Odell Beckham Junior",
+          "OBJ",
+          "Odell Beckam",
+          "Odell Beckum",
+          "Odel Beckham",
+          "Odell Beckhem",
+          "o.b.j.",
+          "beckham jr",
+          "beckham jr."
+        ],
+        "wrong": [
+          "beckham",
+          "david beckham",
+          "odell",
+          "victor cruz",
+          "eli manning"
+        ],
+        "explain": "Odell Beckham Jr. went No. 12 overall to the New York Giants in the 2014 NFL draft out of LSU, was traded to the Cleveland Browns in March 2019, and joined the Los Angeles Rams in November 2021, winning Super Bowl LVI that season (NFL.com; Pro Football Reference)."
+      },
+      {
+        "type": "order",
+        "kind": "actor",
+        "visual": "🎬",
+        "pairScoring": true,
+        "q": "Put these Dwayne Johnson movies in order of release, earliest first.",
+        "items": [
+          "The Scorpion King",
+          "Fast Five",
+          "San Andreas",
+          "Jumanji: Welcome to the Jungle",
+          "Black Adam"
+        ],
+        "hint": {
+          "en": "Drag the movies into release order, earliest at the top.",
+          "es": "Arrastra las películas en orden de estreno, la más antigua arriba."
+        },
+        "explain": "The Scorpion King (2002) was his first leading role. Fast Five (2011) was his first Fast & Furious film, as Luke Hobbs. Then came San Andreas (2015), Jumanji: Welcome to the Jungle (2017) and Black Adam (2022) (Wikipedia: Dwayne Johnson filmography; Box Office Mojo)."
+      }
     ]
 
   ],
@@ -5898,6 +6033,39 @@ window.CONTENT = {
             "MUSTANG",
             "BRONCO",
             "EXPLORER"
+          ],
+          "pts": 400
+        }
+      ]
+    },
+
+    // 2026-12-10 Clusters (winter set: decorations, winter wear, things that melt).
+    {
+      "groups": [
+        {
+          "name": "Christmas decorations",
+          "words": [
+            "WREATH",
+            "GARLAND",
+            "ORNAMENT"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "Winter wear",
+          "words": [
+            "MITTENS",
+            "EARMUFFS",
+            "PARKA"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "Things that melt",
+          "words": [
+            "ICICLE",
+            "SNOWMAN",
+            "POPSICLE"
           ],
           "pts": 400
         }
@@ -7189,6 +7357,8 @@ window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"a
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 // 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
+// 2026-12-10 DRAFT (not approved): World (Munich, Salar de Uyuni), Time Warp (daring feats and rescues, Glenn to Shatner), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
 // change the split for that day. A day with no entry here keeps its game-only 1,000-point slot 5.
@@ -7201,6 +7371,15 @@ window.THINK_RIDDLES["2026-12-09"] = {
   aliases: ["a big hole", "a deep hole", "hole in the ground", "a hole in the ground", "a pit", "pit"],
   wrong: ["home", "hale", "hose", "hope", "holy", "hold", "hoe"],  // one-letter slips of "hole" that are other words
   explain: "A hole. Every scoop of dirt you take out makes it bigger."
+};
+// 2026-12-10 DRAFT (not approved): classic riddle, no known author; a fence goes all the way around a yard but stays put.
+window.THINK_RIDDLES["2026-12-10"] = {
+  pts: 250,
+  q: "What runs all the way around a yard but never moves?",
+  answers: ["a fence", "fence", "fences", "the fence"],
+  aliases: ["a picket fence", "picket fence", "a wooden fence", "a backyard fence", "fencing"],
+  wrong: ["hence", "pence", "fennel", "fend", "france"],  // near-spellings that are other words
+  explain: "A fence. It goes all the way around the yard, but it never takes a step."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

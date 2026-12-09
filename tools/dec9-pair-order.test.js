@@ -20,7 +20,7 @@ t("ES Q3 albums", es.items.join(" | "), "Thank Me Later | Take Care | Nothing Wa
 let flagged = 0;
 const scan = o => { if (Array.isArray(o)) o.forEach(scan); else if (o && typeof o === "object") { if (o.pairScoring) flagged++; Object.values(o).forEach(scan); } };
 scan(sandbox.CONTENT); scan(sandbox.CONTENT_ES);
-t("pairScoring flag appears only on Dec 9 Q3 (EN + ES)", flagged, 2);
+t("pairScoring flag appears only on Dec 9 Q3 and Dec 10 Q3 (EN + ES)", flagged, 4);
 const ev = n => Array.from({ length: n }, (_, k) => [null, null, k]);
 const score = perm => ts(ev(5), perm, 400).pts;
 t("full credit 10/10 pairs", score([0, 1, 2, 3, 4]), 400);
