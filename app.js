@@ -4626,8 +4626,9 @@ function snarkLine(tot) {
   const band = scoreBand(tot);
   const lines = (ROAST_BANK[band] || ROAST_BANK.mid);
   const ctx = roastContext(tot);
-  const pool = lines.map((text, i) => ({ id: band + ":" + i, en: text }));
-  if (band !== "zero" && band !== "perfect") {
+  const xm = window.BCXmas && BCXmas.on && BCXmas.pool ? BCXmas.pool(band, ctx, !!(session && session.practice)) : null; // holiday theme lines, already localized
+  const pool = xm || lines.map((text, i) => ({ id: band + ":" + i, en: text }));
+  if (!xm && band !== "zero" && band !== "perfect") {
     ROAST_TEMPLATES.forEach((text, i) => { if (templateReady(text, ctx)) pool.push({ id: "tpl:" + i, en: text, tpl: true }); });
   }
   let recent = [];
@@ -4704,6 +4705,7 @@ function catQuip(score, cat) {
   const s = scaledThousand(score, catCapFor(session && session.key, cat));
   const band = s >= 900 ? "top" : s >= 650 ? "good" : s >= 350 ? "mid" : s > 0 ? "low" : "zero";
   const l = CAT_QUIP[band], k = (session ? session.day : 0) * 7 + (cat || 0);
+  if (window.BCXmas && BCXmas.on && BCXmas.catQuip) return BCXmas.catQuip(band, k); // holiday theme (xmas.js): Christmas lines, only while the theme is on
   return tr(l[((k % l.length) + l.length) % l.length]);
 }
 function resultsPopup() {

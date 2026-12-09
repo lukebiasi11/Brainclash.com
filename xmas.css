@@ -1,0 +1,125 @@
+/* Brain Clash holiday theme. Every rule is scoped to html.xmas, which xmas.js sets only from the merge date through Dec 28 ET
+   (or with ?theme=xmas). Remove the class and the site is exactly as before. Art: assets/xmas/*.svg (original, see tools-art/gen-xmas-art.js).
+   Cold, icy page + Christmas red and pine green. Text stays ink-on-light (WCAG AA); decorations are behind content or pointer-events:none. */
+html.xmas{
+  --orange:#D41F36; --navy:#0B5233; --cream:#F7FBFF; --panel2:#E3F1FA; --ok-bg:#D7F5E1;
+  --xm-red:#D41F36; --xm-pine:#0B5233; --xm-ice:#B7D8EE; --xm-frost:rgba(183,221,246,.9);
+  --xm-glow:rgba(190,230,255,.9);
+}
+html.xmas,html.xmas body{background:linear-gradient(180deg,#B3D6EE 0,#C6E2F4 40%,#DCEEF9 100%) no-repeat fixed #C6E2F4}
+html.xmas body{background:transparent}
+html.xmas .bg-wrap{box-shadow:inset 0 0 90px rgba(255,255,255,.85),inset 0 -60px 80px rgba(255,255,255,.55)}
+html.xmas .bg-wrap::before{background:radial-gradient(#fff 1.5px,transparent 2px) 0 0/16px 16px;opacity:.5}
+html.xmas .bg-wrap::after{background:repeating-linear-gradient(115deg,#ffffff22 0 2px,transparent 2px 14px),radial-gradient(#ffffff66 1.6px,transparent 2.2px) 0 0/14px 14px,var(--xm-red)}
+html.xmas .brand b{color:#fff}
+html.xmas .beta{background:var(--xm-pine);border-color:var(--xm-pine);color:#fff}
+/* hero + santa hat perched on the D */
+html.xmas .logo span{color:#fff}
+html.xmas .xm-hat{position:absolute;left:-.08em;top:-.1em;width:.5em;height:.42em;background:url(assets/xmas/hat.svg) center/contain no-repeat;transform:rotate(-14deg);pointer-events:none;animation:xm-hat 4.2s ease-in-out infinite;transform-origin:20% 90%}
+html.xmas .hero.small .xm-hat{width:.54em}
+html.xmas .hero .tag b,html.xmas .hero .tag .n{background:var(--xm-pine);color:#FFE27A}
+html.xmas .date{background:var(--xm-red);color:#fff}
+/* category strips: candy-cane "next", mint "done", frosty "locked" */
+html.xmas .step{background:#F7FBFF}
+html.xmas .step.next{background:repeating-linear-gradient(-45deg,#fff 0 11px,#FFD3D9 11px 22px);box-shadow:inset 0 0 0 3px var(--ink-bc)}
+html.xmas .step.locked{background:#E4F1FA}
+html.xmas .step.locked .nm b{color:#3B3F5C}
+html.xmas .step.done{background:#9DE6B9}
+/* buttons */
+html.xmas .btn:not(.ghost):not(.primary){background:#fff}
+html.xmas .btn:hover:not(:disabled){border-color:var(--xm-pine)}
+html.xmas .btn.primary{background:var(--xm-pine);color:#fff;box-shadow:5px 5px 0 var(--ink-bc)}
+html.xmas .btn.primary:active:not(:disabled){box-shadow:2px 2px 0 var(--ink-bc)}
+html.xmas .cta .btn.primary.big,html.xmas .btn.primary.result-modal__share{background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px),#C21A2F!important;color:#fff!important;border:3px solid var(--ink-bc);
+  box-shadow:5px 5px 0 var(--xm-pine)!important;text-shadow:2px 2px 0 var(--ink-bc)}
+html.xmas .cta .btn.primary.big{border:3px solid var(--ink-bc)!important;animation:xm-glow 2.8s ease-in-out infinite,bc-r11-bounce 2.8s ease-in-out infinite!important}
+html.xmas .cta .btn.primary.big:active:not(:disabled){animation:none!important;box-shadow:2px 2px 0 var(--xm-pine)!important}
+html.xmas .cta .btn.primary.big::before{filter:drop-shadow(1px 1px 0 var(--ink-bc))}
+html.xmas .btn.ghost,html.xmas .fine,html.xmas .fine a,html.xmas .site-footer{color:var(--ink-bc)}
+@keyframes xm-glow{0%,100%{box-shadow:5px 5px 0 var(--xm-pine),0 0 12px 0 rgba(190,230,255,.5)}50%{box-shadow:5px 5px 0 var(--xm-pine),0 0 28px 8px rgba(190,230,255,.95)}}
+/* frosted cards: icy top edge + pale glow inside, over the card colour */
+html.xmas :is(.visual,.intro,.hint,.wg-intro,.rules,.share,.reveal-clue){background-image:linear-gradient(180deg,rgba(168,213,242,.7),rgba(168,213,242,0) 26px),linear-gradient(0deg,rgba(168,213,242,.45),rgba(168,213,242,0) 16px);box-shadow:5px 5px 0 var(--ink-bc),inset 0 0 0 3px rgba(255,255,255,.95),inset 0 0 16px 2px rgba(120,185,230,.6)}
+html.xmas .day-board{position:relative;background-image:url(assets/xmas/pines.svg),url(assets/xmas/board-hill.svg),linear-gradient(180deg,rgba(168,213,242,.7),rgba(168,213,242,0) 26px);background-repeat:no-repeat;background-size:56px 47px,100% 60px,auto;background-position:right 14px bottom 6px,bottom,top;padding-bottom:62px;
+  box-shadow:5px 5px 0 var(--xm-pine),inset 0 0 0 3px rgba(255,255,255,.95),inset 0 0 16px 2px rgba(120,185,230,.6)}
+html.xmas .day-board::before{content:"";position:absolute;left:-4px;right:-4px;top:-13px;height:18px;background:url(assets/xmas/drift.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+html.xmas .board-tab.on{background:var(--xm-pine);color:#fff}
+html.xmas .board-row.you{background:rgba(212,31,54,.12);outline-color:var(--xm-red)}
+html.xmas .stats div{background:var(--xm-pine)}
+/* game screens */
+html.xmas .game-head{background:linear-gradient(#B3D6EE 75%,#B3D6EE00)}
+html.xmas .timer{background:rgba(18,11,46,.18)}
+html.xmas .timer-fill{background:repeating-linear-gradient(45deg,#0E7A3E 0 12px,#0B5233 12px 24px)}
+html.xmas .timer.low .timer-fill{background:repeating-linear-gradient(45deg,#D41F36 0 12px,#A5132A 12px 24px)}
+html.xmas .timer-text{color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+html.xmas .opt{background:#F7FBFF;border:2px solid var(--ink-bc);color:var(--ink-bc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 10px rgba(120,185,230,.55)}
+@media (hover:hover) and (pointer:fine){html.xmas .opt:hover:not(:disabled){background:var(--xm-pine);color:#fff;border-color:var(--ink-bc)}}
+html.xmas .opt.right{background:var(--ok-bg);color:#0B4D27;border:2px solid #0E7A3E}
+html.xmas .opt.wrong{background:var(--bad-bg);color:var(--bad-txt)}
+html.xmas .cat-score,html.xmas .final,html.xmas .result-modal__card{position:relative;background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 45%);box-shadow:6px 6px 0 var(--ink-bc),inset 0 0 0 3px rgba(255,255,255,.55)}
+html.xmas .cat-score b,html.xmas .final b,html.xmas .result-modal__score{color:#FFE27A}
+html.xmas .cat-score::after{content:"";position:absolute;left:6px;right:6px;top:100%;height:20px;background:url(assets/xmas/icicles.svg) 0 0/120px 20px repeat-x;pointer-events:none}
+html.xmas .final::before{content:"";position:absolute;left:-4px;right:-4px;top:-13px;height:18px;background:url(assets/xmas/drift.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+html.xmas .quip{color:#fff}
+html.xmas .hl{color:#B3122E}
+html.xmas .sg-total b{color:var(--xm-red)}
+/* intro cards: a string of twinkling lights draped over the top edge */
+html.xmas .intro,html.xmas .wg-intro{position:relative;padding-top:34px}
+html.xmas .intro::before,html.xmas .intro::after,html.xmas .wg-intro::before,html.xmas .wg-intro::after{content:"";position:absolute;left:0;right:0;top:-6px;height:40px;background:url(assets/xmas/lights-a.svg) 0 0/80px 40px repeat-x;pointer-events:none}
+html.xmas .intro::after,html.xmas .wg-intro::after{background-image:url(assets/xmas/lights-b.svg);background-position:40px 0;opacity:0;animation:xm-twinkle 1.8s steps(1) infinite}
+html.xmas .intro::before,html.xmas .wg-intro::before{animation:xm-twinkle-b 1.8s steps(1) infinite}
+@keyframes xm-twinkle{0%{opacity:1}50%{opacity:0}}
+@keyframes xm-twinkle-b{0%{opacity:1}50%{opacity:.35}}
+/* decoration layer: behind the page, never catches the pointer */
+.xm-deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.xm-deco>*{display:none;position:absolute;pointer-events:none}
+html[data-xm-scene="home"] .xm-deco>.xm-s-home,html[data-xm-scene="intro"] .xm-deco>.xm-s-intro,html[data-xm-scene="game"] .xm-deco>.xm-s-game,html[data-xm-scene="results"] .xm-deco>.xm-s-results,html[data-xm-scene="other"] .xm-deco>.xm-s-other{display:block}
+.xm-ground{left:0;right:0;bottom:0;height:64px;background:url(assets/xmas/hill.svg) 0 0/100% 100% no-repeat}
+.xm-orn-layer{position:absolute;top:0;left:0;right:0;height:0;z-index:-1;pointer-events:none;overflow-x:clip}
+.xm-orn-wrap{display:none;position:absolute;top:0;width:0;height:0;transform-origin:50% 0;animation:xm-swing 3.6s ease-in-out var(--dly) infinite alternate}
+.xm-orn-str{position:absolute;left:-1px;top:0;width:2px;height:var(--len);background:var(--ink-bc,#120B2E)}
+.xm-orn-ball{position:absolute;left:-21px;top:calc(var(--len) - 24px);width:42px;height:70px;background-size:contain;background-repeat:no-repeat}
+.xm-red{background-image:url(assets/xmas/ornament-red.svg)}.xm-gold{background-image:url(assets/xmas/ornament-gold.svg)}.xm-green{background-image:url(assets/xmas/ornament-green.svg)}
+@keyframes xm-swing{from{transform:rotate(calc(var(--sw) * -1))}to{transform:rotate(var(--sw))}}
+html[data-xm-scene="home"] .xm-orn-layer .xm-orn-wrap{display:block}
+@media (max-width:899px){html .xm-orn-layer .xm-wide{display:none!important}}
+.xm-sleigh{top:5px;left:0;width:210px;height:72px;background:url(assets/xmas/sleigh.svg) center/contain no-repeat;transform:translateX(-260px);animation:xm-fly 18s linear 2.5s infinite;transition:opacity .4s}
+html.xm-scrolled .xm-sleigh{opacity:0}
+@keyframes xm-fly{0%{transform:translate(-260px,6px) rotate(3deg)}10%{transform:translate(-260px,6px) rotate(3deg)}50%{transform:translate(50vw,-4px) rotate(-2deg)}85%,100%{transform:translate(calc(100vw + 40px),8px) rotate(2deg)}}
+@media (min-width:900px){.xm-sleigh{width:300px;height:102px;top:14px}}
+.xm-tree{right:5%;bottom:84px;width:86px;height:118px;background:url(assets/xmas/tree.svg) bottom/contain no-repeat;transform-origin:50% 100%;animation:xm-sway 5s ease-in-out infinite alternate}
+.xm-gifts{left:4%;bottom:78px;width:126px;height:74px;background:url(assets/xmas/gifts.svg) bottom/contain no-repeat}
+.xm-frost{width:130px;height:130px;background:url(assets/xmas/frost-corner.svg) 0 0/100% 100% no-repeat}
+.xm-f-tl{top:0;left:0}.xm-f-tr{top:0;right:0;transform:scaleX(-1)}.xm-f-bl{bottom:0;left:0;transform:scaleY(-1)}.xm-f-br{bottom:0;right:0;transform:scale(-1,-1)}
+.xm-icicles{top:0;left:0;right:0;height:22px;background:url(assets/xmas/icicles.svg) 0 0/120px 22px repeat-x}
+#xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+html[data-xm-scene="game"] #xm-snow,html[data-xm-scene="intro"] #xm-snow{z-index:-1}
+/* injected, absolutely positioned (no layout shift) */
+@media (max-width:480px),(max-height:520px){#app:has(> .cta) > .xm-peek{order:7}}
+.xm-peek{position:relative;height:50px;margin-top:6px;pointer-events:none}
+.xm-peek-deer{position:absolute;right:22px;bottom:-22px;width:92px;height:76px;background:url(assets/xmas/reindeer-peek.svg) bottom/contain no-repeat;animation:xm-peek 6s ease-in-out infinite}
+@keyframes xm-peek{0%,45%{transform:translateY(14px)}55%,85%{transform:translateY(0)}95%,100%{transform:translateY(14px)}}
+html.xmas .hero{position:relative}
+.xm-santa{position:absolute;right:6px;top:2px;width:70px;height:76px;background:url(assets/xmas/santa.svg) center/contain no-repeat;transform-origin:50% 100%;animation:xm-wave 2.6s ease-in-out infinite;pointer-events:none}
+.xm-santa-modal{top:8px;right:8px;width:54px;height:60px}
+.xm-deer{position:absolute;right:12px;top:-60px;width:78px;height:68px;background:url(assets/xmas/reindeer.svg) bottom/contain no-repeat;transform-origin:50% 100%;animation:xm-idle 3.4s ease-in-out infinite;pointer-events:none;z-index:1}
+html.xmas .cat-score{padding-bottom:50px}
+.xm-mini{position:absolute;left:50%;margin-left:-22px;bottom:4px;width:44px;height:42px;background-position:bottom;background-repeat:no-repeat;background-size:contain;transform-origin:50% 100%;pointer-events:none}
+.xm-mini-deer{background-image:url(assets/xmas/reindeer.svg)}.xm-mini-santa{background-image:url(assets/xmas/santa.svg);animation:xm-wave 2.6s ease-in-out infinite}
+.xm-mini.xm-hop{animation:xm-hop-sm .9s cubic-bezier(.3,.7,.4,1) 1.2s 3,xm-idle 3.4s ease-in-out 4s infinite}
+@keyframes xm-hop-sm{0%,100%{transform:translateY(0) scale(1.06,.9)}50%{transform:translateY(-12px) rotate(-5deg)}}
+.xm-hop{animation:xm-hop .9s cubic-bezier(.3,.7,.4,1) 1.5s 4,xm-idle 3.4s ease-in-out 5.2s infinite}
+@keyframes xm-hop{0%,100%{transform:translateY(0) scale(1.06,.9)}18%{transform:translateY(0) scale(.95,1.06)}50%{transform:translateY(-26px) rotate(-5deg)}80%{transform:translateY(0) scale(1.06,.9)}}
+@keyframes xm-idle{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes xm-wave{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes xm-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes xm-hat{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg)}}
+/* reduced motion: no snow canvas (JS), and every holiday animation stops */
+@media (prefers-reduced-motion:reduce){
+  html.xmas .xm-deco *,html.xmas .xm-orn-layer *,html.xmas [class*="xm-"],html.xmas .intro::before,html.xmas .intro::after,html.xmas .wg-intro::before,html.xmas .wg-intro::after,html.xmas .cta .btn.primary.big{animation:none!important}
+  html.xmas .xm-sleigh,html.xmas #xm-snow{display:none!important}
+  html.xmas .intro::after,html.xmas .wg-intro::after{display:none}
+  html.xmas .xm-peek-deer{transform:none}
+}
+html.xmas-still .xm-deco *,html.xmas-still .xm-orn-layer *,html.xmas-still [class*="xm-"],html.xmas-still .intro::before,html.xmas-still .intro::after,html.xmas-still .wg-intro::before,html.xmas-still .wg-intro::after{animation:none!important}
+html.xmas-still .xm-sleigh,html.xmas-still #xm-snow{display:none!important}
+html.xmas-still .xm-peek-deer{transform:none}
