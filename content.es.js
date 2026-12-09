@@ -817,7 +817,7 @@ window.CONTENT_ES = {
           "name": "Múnich, Alemania"
         },
         {
-          "name": "Salar de Uyuni (centro del salar), Bolivia"
+          "name": "Palacio de Buckingham, Londres, Reino Unido"
         }
       ]
     }
@@ -2667,35 +2667,35 @@ window.CONTENT_ES = {
 
     // 2026-12-10.
     {
-      "theme": "Hazañas audaces y rescates dramáticos",
+      "theme": "Titulares que el mundo entero recuerda",
       "events": [
         [
           null,
-          "John Glenn vuelve al espacio a los 77 años",
+          "Francia gana el Mundial en casa y vence 3-0 a Brasil en la final",
           null
         ],
         [
           null,
-          "El piloto «Sully» hace amerizar un avión en el río Hudson",
+          "El mundo celebra el inicio del nuevo milenio",
           null
         ],
         [
           null,
-          "Felix Baumgartner salta en paracaídas desde el borde del espacio",
+          "Quiebra Lehman Brothers y se agrava la crisis financiera mundial",
           null
         ],
         [
           null,
-          "Rescatan a 12 niños y su entrenador de una cueva inundada en Tailandia",
+          "Fuerzas de EE. UU. matan a Osama bin Laden en Pakistán",
           null
         ],
         [
           null,
-          "William Shatner viaja al espacio a los 90 años",
+          "La OMS declara que la COVID-19 es una pandemia",
           null
         ]
       ],
-      "explain": "John Glenn, de 77 años, despegó en el transbordador Discovery (STS-95) el 29 de octubre de 1998 y se convirtió en la persona de más edad en ir al espacio (NASA). El capitán Chesley «Sully» Sullenberger hizo amerizar el vuelo 1549 de US Airways en el río Hudson el 15 de enero de 2009, y las 155 personas a bordo sobrevivieron (NTSB). Felix Baumgartner saltó desde unos 39 km de altura sobre Nuevo México el 14 de octubre de 2012 y rompió la barrera del sonido en caída libre (FAI; BBC). Los últimos de los 12 jugadores del equipo de fútbol Jabalíes Salvajes y su entrenador salieron de la cueva Tham Luang, en Tailandia, el 10 de julio de 2018 (BBC; Reuters). William Shatner, de 90 años, viajó al espacio en la nave New Shepard de Blue Origin el 13 de octubre de 2021 y se convirtió en la persona de más edad en ir al espacio (Guinness World Records; AP)."
+      "explain": "Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). Lehman Brothers se declaró en quiebra el 15 de septiembre de 2008, la mayor quiebra de la historia de EE. UU., lo que agravó la crisis financiera mundial (Reuters; Bloomberg). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
     }
 
   ], "sports": [
@@ -4682,12 +4682,14 @@ window.CONTENT_ES = {
           "Odell Beckhem",
           "o.b.j.",
           "beckham jr",
-          "beckham jr."
+          "beckham jr.",
+          "odell",
+          "odel",
+          "odelle"
         ],
         "wrong": [
           "beckham",
           "david beckham",
-          "odell",
           "victor cruz",
           "eli manning"
         ],
@@ -5959,19 +5961,19 @@ window.CONTENT_ES = {
         "pts": 300
       },
       {
-        "name": "Ropa de invierno",
+        "name": "___ DE NIEVE",
         "words": [
-          "MITONES",
-          "OREJERAS",
-          "PARKA"
+          "COPO",
+          "CONO",
+          "ÁNGEL"
         ],
         "pts": 300
       },
       {
         "name": "Cosas que se derriten",
         "words": [
-          "CARÁMBANO",
-          "MUÑECO DE NIEVE",
+          "CUBITO DE HIELO",
+          "NIEVE",
           "PALETA HELADA"
         ],
         "pts": 400
@@ -6258,9 +6260,8 @@ window.THINK_RIDDLES_ES["2026-12-09"] = {
   explain: "Un agujero. Cada palada de tierra que sacas lo hace más grande."
 };
 window.THINK_RIDDLES_ES["2026-12-10"] = {
-  q: "¿Qué rodea todo el jardín, pero nunca se mueve?",
-  answers: ["una cerca", "cerca", "cercas", "la cerca", "una valla", "valla", "la valla", "un cerco", "cerco"],
-  aliases: ["una reja", "reja", "una cerca de madera", "una valla de madera", "un barandal"],
-  wrong: ["cerdo", "cesta", "celda"],  // near-spellings that are other words
-  explain: "Una cerca. Rodea todo el jardín, pero nunca da un paso."
+  q: "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?",
+  unit: "pies",
+  source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
+  explain: "La nariz de George Washington en el Monte Rushmore mide 21 pies (6,4 m), y su cabeza entera mide 60 pies de alto (Servicio de Parques Nacionales de EE. UU.)."
 };

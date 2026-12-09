@@ -1443,7 +1443,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-10: 2 pins (Munich easy; Salar de Uyuni medium-hard, Luke's landmark/natural-feature pin, scored from the center of the salt flat).
+    // 2026-12-10: 2 pins (Munich easy; Buckingham Palace medium-hard, Luke's landmark pin: admin feedback #207 asked for a known landmark people enjoy).
     {
       "pins": [
         {
@@ -1452,9 +1452,9 @@ window.CONTENT = {
           "lon": 11.5755
         },
         {
-          "name": "Salar de Uyuni salt flat (center), Bolivia",
-          "lat": -20.1338,
-          "lon": -67.4891
+          "name": "Buckingham Palace, London, UK",
+          "lat": 51.5009,
+          "lon": -0.1429
         }
       ]
     }
@@ -2964,38 +2964,39 @@ window.CONTENT = {
       "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     },
 
-    // 2026-12-10: one 5-event timeline, daring feats and rescues (Glenn 1998, Hudson 2009, Baumgartner 2012, Thai cave 2018, Shatner 2021). No movies or TV shows.
+    // 2026-12-10: one 5-event timeline, world headlines everyone remembers (France World Cup 1998, millennium 2000, Lehman 2008, bin Laden 2011, COVID-19 pandemic 2020).
+    // Luke admin feedback #208: the daring-feats set was "Too niche. Not familiar."
     {
       "type": "timeline",
-      "theme": "Daring feats and dramatic rescues",
+      "theme": "Headlines the whole world remembers",
       "events": [
         [
-          "🚀",
-          "John Glenn returns to space at age 77",
+          "⚽",
+          "France wins the World Cup on home soil, beating Brazil 3-0 in the final",
           1998
         ],
         [
-          "✈️",
-          "Pilot \"Sully\" lands a jet on the Hudson River",
-          2009
+          "🎆",
+          "The world celebrates the start of the new millennium",
+          2000
         ],
         [
-          "🪂",
-          "Felix Baumgartner skydives from the edge of space",
-          2012
+          "📉",
+          "Lehman Brothers collapses, deepening the global financial crisis",
+          2008
         ],
         [
-          "🔦",
-          "12 boys and their coach are rescued from a flooded Thai cave",
-          2018
+          "🎯",
+          "U.S. forces kill Osama bin Laden in Pakistan",
+          2011
         ],
         [
-          "🖖",
-          "William Shatner, 90, flies to space",
-          2021
+          "🦠",
+          "The WHO declares COVID-19 a pandemic",
+          2020
         ]
       ],
-      "explain": "John Glenn, 77, launched on space shuttle Discovery (STS-95) on Oct 29, 1998, then the oldest person in space (NASA). Capt. Chesley \"Sully\" Sullenberger ditched US Airways Flight 1549 on the Hudson River on Jan 15, 2009, and all 155 people aboard survived (NTSB). Felix Baumgartner jumped from about 39 km (128,000 ft) above New Mexico on Oct 14, 2012, breaking the sound barrier in free fall (FAI; BBC). The last of 12 Wild Boars soccer players and their coach were brought out of Thailand's Tham Luang cave on July 10, 2018 (BBC; Reuters). William Shatner, 90, flew to space on Blue Origin's New Shepard on Oct 13, 2021, becoming the oldest person in space (Guinness World Records; AP)."
+      "explain": "France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). Lehman Brothers filed for bankruptcy on Sept 15, 2008, the largest bankruptcy in U.S. history, deepening the global financial crisis (Reuters; Bloomberg). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
     }
 
   ],
@@ -5564,12 +5565,14 @@ window.CONTENT = {
           "Odell Beckhem",
           "o.b.j.",
           "beckham jr",
-          "beckham jr."
+          "beckham jr.",
+          "odell",
+          "odel",
+          "odelle"
         ],
         "wrong": [
           "beckham",
           "david beckham",
-          "odell",
           "victor cruz",
           "eli manning"
         ],
@@ -6052,19 +6055,19 @@ window.CONTENT = {
           "pts": 300
         },
         {
-          "name": "Winter wear",
+          "name": "SNOW ___",
           "words": [
-            "MITTENS",
-            "EARMUFFS",
-            "PARKA"
+            "FLAKE",
+            "CONE",
+            "ANGEL"
           ],
           "pts": 300
         },
         {
           "name": "Things that melt",
           "words": [
-            "ICICLE",
-            "SNOWMAN",
+            "ICE CUBE",
+            "SNOW",
             "POPSICLE"
           ],
           "pts": 400
@@ -7372,14 +7375,23 @@ window.THINK_RIDDLES["2026-12-09"] = {
   wrong: ["home", "hale", "hose", "hope", "holy", "hold", "hoe"],  // one-letter slips of "hole" that are other words
   explain: "A hole. Every scoop of dirt you take out makes it bigger."
 };
-// 2026-12-10 DRAFT (not approved): classic riddle, no known author; a fence goes all the way around a yard but stays put.
+// 2026-12-10 DRAFT (not approved): Think Fast part 1 is a GUESSTIMATE (Luke, Dec 9: drop the fence riddle; "What's in the Box?" style).
+// George Washington's nose on Mount Rushmore is 21 ft (6.4 m) (National Park Service, "How Big Are The Heads?").
+// Scoring (closeness, partial credit, max 250): full points within ±5% of 21 ft; then straight down to 0 at ±50% or more.
 window.THINK_RIDDLES["2026-12-10"] = {
+  part: "guesstimate",
   pts: 250,
-  q: "What runs all the way around a yard but never moves?",
-  answers: ["a fence", "fence", "fences", "the fence"],
-  aliases: ["a picket fence", "picket fence", "a wooden fence", "a backyard fence", "fencing"],
-  wrong: ["hence", "pence", "fennel", "fend", "france"],  // near-spellings that are other words
-  explain: "A fence. It goes all the way around the yard, but it never takes a step."
+  q: "Guesstimate: How long is George Washington's nose on Mount Rushmore?",
+  answer: 21,
+  unit: "feet",
+  min: 0,
+  max: 60,
+  step: 1,
+  typed: true,
+  fullWithinPct: 5,
+  zeroAtPct: 50,
+  source: "National Park Service",
+  explain: "George Washington's nose on Mount Rushmore is 21 feet (6.4 m) long, and his whole head is 60 feet tall (National Park Service)."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

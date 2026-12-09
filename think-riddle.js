@@ -25,9 +25,46 @@
 
   function table() { return (root && root.THINK_RIDDLES) || {}; }
   function tableEs() { return (root && root.THINK_RIDDLES_ES) || {}; }
+  // Part-1 types a Think Fast day can open with (later days can rotate these):
+  //   "riddle" (typed answer, all-or-nothing), "sequence", "illusion", "guesstimate" (number, closeness scoring).
+  const PART_TYPES = ["riddle", "sequence", "illusion", "guesstimate"];
+  function partTypeOf(e) {
+    const p = e && typeof e.part === "string" ? e.part : "riddle";
+    return PART_TYPES.indexOf(p) >= 0 ? p : "riddle";
+  }
   function entry(key) {
     const e = key ? table()[key] : null;
-    return e && typeof e === "object" && typeof e.q === "string" && Array.isArray(e.answers) && e.answers.length ? e : null;
+    if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
+    if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;
+    return Array.isArray(e.answers) && e.answers.length ? e : null;
+  }
+  function partType(key) { const e = entry(key); return e ? partTypeOf(e) : null; }
+  // Guesstimate for the day in `lang`. Spanish fields (q, unit, source, explain) fall back to English one by one.
+  function guessFor(key, lang) {
+    const e = entry(key);
+    if (!e || partTypeOf(e) !== "guesstimate") return null;
+    const es = lang === "es" ? (tableEs()[key] || {}) : {};
+    const pick = f => (es[f] != null && es[f] !== "") ? es[f] : e[f];
+    const full = Number(e.fullWithinPct), zero = Number(e.zeroAtPct);
+    return { q: pick("q"), answer: Number(e.answer), unit: pick("unit") || "", min: Number(e.min), max: Number(e.max),
+      step: Number(e.step) > 0 ? Number(e.step) : 1, typed: e.typed !== false,
+      fullWithinPct: Number.isFinite(full) && full >= 0 ? full : 5, zeroAtPct: Number.isFinite(zero) && zero > 0 ? zero : 50,
+      source: pick("source") || "", explain: pick("explain") || "" };
+  }
+  // Closeness curve, by percent error p = |guess - answer| / |answer| * 100:
+  //   p <= full (5%)            -> all of maxPts
+  //   full < p < zero (50%)     -> maxPts * (zero - p) / (zero - full), rounded
+  //   p >= zero                 -> 0
+  // No guess (timeout / skip)    -> 0
+  function guessScore(guess, g, maxPts) {
+    if (typeof guess !== "number" || !isFinite(guess) || !g || !isFinite(g.answer) || g.answer === 0) return 0;
+    const v = Number(maxPts);
+    if (!isFinite(v) || v <= 0) return 0;
+    const full = g.fullWithinPct, zero = g.zeroAtPct > full ? g.zeroAtPct : full + 1;
+    const p = Math.abs(guess - g.answer) / Math.abs(g.answer) * 100;
+    if (p <= full + 1e-9) return Math.round(v);
+    if (p >= zero - 1e-9) return 0;
+    return Math.max(0, Math.min(Math.round(v), Math.round(v * (zero - p) / (zero - full))));
   }
   function on(key) { return !!entry(key); }
   function riddlePts(key) {
@@ -41,14 +78,16 @@
   // The riddle for the day in `lang` ("en" | "es"). Spanish fields fall back to English one by one.
   function riddleFor(key, lang) {
     const e = entry(key);
-    if (!e) return null;
+    if (!e || partTypeOf(e) !== "riddle") return null;
     const es = lang === "es" ? (tableEs()[key] || {}) : {};
     const pick = f => (es[f] != null && (!Array.isArray(es[f]) || es[f].length) && es[f] !== "") ? es[f] : e[f];
     return { q: pick("q"), answers: pick("answers").slice(), aliases: (pick("aliases") || []).slice(), wrong: (pick("wrong") || []).slice(), explain: pick("explain") || "" };
   }
   function plan(key, lang) {
     if (!on(key)) return null;
-    return { key: key, riddlePts: riddlePts(key), gamePts: gamePts(key), cap: CAP, secs: SECS, riddle: riddleFor(key, lang) };
+    const part = partType(key);
+    return { key: key, part: part, riddlePts: riddlePts(key), gamePts: gamePts(key), cap: CAP, secs: SECS,
+      riddle: part === "riddle" ? riddleFor(key, lang) : null, guess: part === "guesstimate" ? guessFor(key, lang) : null };
   }
   const clampInt = (n, max) => Math.max(0, Math.min(max, Math.round(Number(n) || 0)));
   // Riddle is all-or-nothing: it earns its points or 0.
@@ -63,8 +102,8 @@
     return clampInt(riddleEarned, riddlePts(key)) + "/" + clampInt(gameEarned, gamePts(key));
   }
 
-  const api = { CAP: CAP, DEFAULT_PTS: DEFAULT_PTS, MIN_PTS: MIN_PTS, MAX_PTS: MAX_PTS, SECS: SECS,
-    on: on, riddlePts: riddlePts, gamePts: gamePts, riddleFor: riddleFor, plan: plan,
+  const api = { CAP: CAP, DEFAULT_PTS: DEFAULT_PTS, MIN_PTS: MIN_PTS, MAX_PTS: MAX_PTS, SECS: SECS, PART_TYPES: PART_TYPES,
+    on: on, partType: partType, guessFor: guessFor, guessScore: guessScore, riddlePts: riddlePts, gamePts: gamePts, riddleFor: riddleFor, plan: plan,
     riddleScore: riddleScore, combine: combine, detail: detail };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ThinkRiddle = api;
