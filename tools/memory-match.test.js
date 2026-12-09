@@ -142,7 +142,7 @@ lbSandbox.window = lbSandbox;
 lbSandbox.BCDaily = { todayKey: () => "2026-12-01" };
 vm.createContext(lbSandbox);
 vm.runInContext(lbSrc, lbSandbox, { filename: "leaderboard.js" });
-t(lbSandbox.DailyBoard.fifthName("2026-12-01") === "Memory Match" && lbSandbox.DailyBoard.fifthName("2026-11-30") === "City Street", "board tab is Memory Match on 12/1 and City Street on 11/30");
+t(lbSandbox.DailyBoard.fifthName("2026-12-01") === "Think Fast" && lbSandbox.DailyBoard.fifthName("2026-11-30") === "Think Fast" && lbSandbox.DailyBoard.fifthName("2026-12-09") === "Think Fast", "board tab is Think Fast on 12/1, 11/30 and 12/9");
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

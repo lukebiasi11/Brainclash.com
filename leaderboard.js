@@ -35,12 +35,8 @@
   // Fifth tab label. The slot id stays think. Regular days are Think Fast.
   // 2026-11-26, 2026-11-27, and 2026-11-28 (and any later day scheduled the same way) use Brain Teaser.
   function fifthName(key) {
-    const day = key || todayKey();
-    if (root.MemoryMatch && typeof root.MemoryMatch.on === "function" && root.MemoryMatch.on(day)) return "Memory Match";
-    if (root.CityStreet && typeof root.CityStreet.on === "function" && root.CityStreet.on(day)) return "City Street";
-    if (root.ReactionTap && typeof root.ReactionTap.on === "function" && root.ReactionTap.on(day)) return "Reaction Tap";
-    if (root.EagleEye && typeof root.EagleEye.on === "function" && root.EagleEye.on(day)) return "Brain Teaser";
-    if (day === "2026-11-26" || day === "2026-11-27" || day === "2026-11-28") return "Brain Teaser";
+    // Dec 9 (steering): slot 5 is "Think Fast" every day; the game inside it rotates
+    // (Memory Match Dec 9, Reaction Tap Dec 10), so the board tab no longer takes one game's name.
     return "Think Fast";
   }
   const MAIL = "mailto:thedailydosetrivia@gmail.com";

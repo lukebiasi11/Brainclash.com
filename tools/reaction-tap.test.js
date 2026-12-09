@@ -195,9 +195,9 @@ lbSandbox.BCDaily = { todayKey: () => "2026-11-29" };
 vm.createContext(lbSandbox);
 vm.runInContext(lbSrc, lbSandbox, { filename: "leaderboard.js" });
 const lb = lbSandbox.DailyBoard;
-t(lb.fifthName("2026-11-29") === "Reaction Tap", "11/29 board tab is Reaction Tap");
-t(lb.fifthName("2026-11-30") === "City Street", "11/30 board tab is City Street");
-t(lb.fifthName("2026-11-28") === "Brain Teaser" && lb.fifthName("2026-11-22") === "Think Fast", "board tabs keep the earlier slot-5 names");
+t(lb.fifthName("2026-11-29") === "Think Fast", "11/29 board tab is Think Fast");
+t(lb.fifthName("2026-11-30") === "Think Fast", "11/30 board tab is Think Fast");
+t(lb.fifthName("2026-11-28") === "Think Fast" && lb.fifthName("2026-11-22") === "Think Fast", "board tabs use Think Fast for slot 5");
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

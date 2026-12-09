@@ -379,9 +379,9 @@ vm.runInContext(lbSrc, lbSandbox, { filename: "leaderboard.js" });
 const lb = lbSandbox.DailyBoard;
 t(lb.fifthName("2026-11-25") === "Think Fast", "11/25 board tab is Think Fast");
 t(lb.fifthName("2026-11-22") === "Think Fast", "11/22 board tab is Think Fast");
-t(lb.fifthName("2026-11-26") === "Brain Teaser", "11/26 board tab is Brain Teaser");
-t(lb.fifthName("2026-11-27") === "Brain Teaser", "11/27 board tab is Brain Teaser");
-t(lb.fifthName("2026-11-28") === "Brain Teaser", "11/28 board tab is Brain Teaser");
+t(lb.fifthName("2026-11-26") === "Think Fast", "11/26 board tab is Think Fast");
+t(lb.fifthName("2026-11-27") === "Think Fast", "11/27 board tab is Think Fast");
+t(lb.fifthName("2026-11-28") === "Think Fast", "11/28 board tab is Think Fast");
 t(["2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28"].every(d => lb.fifthName(d) !== "Eagle Eye"), "no day uses an Eagle Eye board tab");
 
 console.log(pass + " passed, " + fail + " failed");
