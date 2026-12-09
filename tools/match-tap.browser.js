@@ -236,7 +236,7 @@ const orderState = `(() => ({
       if (!ready) throw new Error("dgtest not ready");
       await ev(cdp, `(() => { const day = CONTENT.sports.find(d => (d || []).some(q => (q.left || []).includes("Maria Sharapova"))); const q = day.find(item => (item.left || []).includes("Maria Sharapova")); DGTest.sportsSet([q, day[0], day[1]]); })()`);
       await sleep(450);
-      await ev(cdp, `(() => { const b = [...document.querySelectorAll("button")].find(el => /start mvp/i.test(el.textContent || "")); b.click(); })()`);
+      await ev(cdp, `(() => { const b = [...document.querySelectorAll("button")].find(el => /start (mvp|spotlight)/i.test(el.textContent || "")); b.click(); })()`);
       await sleep(400);
       const name = await box(".match-left .match-chip");
       if (!/Maria Sharapova/.test(name.t)) throw new Error("expected Maria, got " + name.t);

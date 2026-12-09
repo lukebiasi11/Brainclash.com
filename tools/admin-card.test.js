@@ -165,7 +165,7 @@ const review = sandbox.BCFeedback.items({
 });
 const warp = review.filter(it => it.cat === "Time Warp");
 const world = review.filter(it => it.cat === "World Rush");
-const mvp = review.filter(it => it.cat === "MVP");
+const mvp = review.filter(it => it.cat === "Spotlight");
 t(warp.length === 1 && warp[0].prompt.includes("Debut 1") && warp[0].prompt.includes("Debut 5") && warp[0].answer.includes("1895") && !/unrecognized|undefined/.test(warp[0].prompt + warp[0].answer), "review has one 5-event timeline");
 t(world.length === 2 && world.every(it => it.prompt.startsWith("Pin:")) && !world.some(it => it.prompt === "unrecognized item"), "review has two pins and no third question");
 t(mvp.length === 1 && mvp[0].answer.includes("alejandro marin castillo") && !/undefined|Sports|team/.test(mvp[0].prompt + mvp[0].answer), "review celebrity round has no sports label");

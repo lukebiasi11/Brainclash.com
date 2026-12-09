@@ -297,8 +297,8 @@ function boardTabs(lang) {
   return tabs.join("|");
 }
 const enTabs = boardTabs("en"), esTabs = boardTabs("es");
-t("en board tabs", enTabs === "Overall|World Rush|Time Warp|MVP|Word Nerd|Think Fast", enTabs);
-t("es board tabs", esTabs === "General|Vuelta al Mundo|Máquina del Tiempo|MVP|Palabrólogo|Pensar Rápido", esTabs);
+t("en board tabs", enTabs === "Overall|World Rush|Time Warp|Spotlight|Word Nerd|Think Fast", enTabs);
+t("es board tabs", esTabs === "General|Vuelta al Mundo|Máquina del Tiempo|En la mira|Palabrólogo|Pensar Rápido", esTabs);
 t("rendered tabs have no Eagle Eye", !/Eagle Eye|Ojo de Águila/.test(enTabs + esTabs));
 
 (async () => {

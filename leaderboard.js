@@ -28,7 +28,7 @@
     ["overall", "Overall"],
     ["world", "World Rush"],
     ["history", "Time Warp"],
-    ["sports", "MVP"],
+    ["sports", "Spotlight"],
     ["word", "Word Nerd"],
     ["think", "Think Fast"]
   ];
