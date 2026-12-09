@@ -11,7 +11,7 @@
   const ES = {
     // categories / word games
     "World Rush": "Vuelta al Mundo", "Time Warp": "Máquina del Tiempo", "Spotlight": "En la mira", "Word Nerd": "Palabrólogo", "Think Fast": "Pensar Rápido", "Brain Teaser": "Rompecocos", "Reaction Tap": "Reflejos", "City Street": "Calle de la Ciudad",
-    "Geography": "Geografía", "History": "Historia", "Sports": "Deportes", "Celebs and legends": "Celebridades y leyendas", "Word games": "Palabras", "Logic": "Lógica",
+    "Geography": "Geografía", "History": "Historia", "Sports": "Deportes", "Famous faces": "Caras famosas", "Word games": "Palabras", "Logic": "Lógica",
     "2 map pins + 1 geography question": "2 pines en el mapa + 1 pregunta de geografía", "2 map pins": "2 pines en el mapa",
     "2 timelines · drag cards into order": "2 líneas de tiempo · arrastra las tarjetas en orden", "One 5-event timeline": "Una línea de tiempo de 5 eventos",
     "3 questions · easy → hard": "3 preguntas · de fácil a difícil",
