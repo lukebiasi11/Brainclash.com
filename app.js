@@ -22,7 +22,7 @@ const app = $("#app");
 const CATS = [
   { id: "world", img: "cat-world", name: "World Rush", icon: "🌎", sub: "Geography", desc: "2 map pins + 1 geography question" },
   { id: "history", img: "cat-history", name: "Time Warp", icon: "📜", sub: "History", desc: "2 timelines · drag cards into order" },
-  { id: "sports", img: "cat-sports", name: "Spotlight", icon: "🏆", sub: "Stars of sports, screen and music", desc: "3 questions · easy → hard" },
+  { id: "sports", img: "cat-sports", name: "Spotlight", icon: "🏆", sub: "Celebs and legends", desc: "3 questions · easy → hard" },
   { id: "word", img: "cat-word", name: "Word Nerd", icon: "📝", sub: "Word games", desc: "" },
   { id: "think", img: "cat-brain", name: "Brain Teaser", icon: "🧠", sub: "Logic", desc: "2 brain-benders · one shot each" }
 ];
