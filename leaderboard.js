@@ -995,6 +995,78 @@
     return host;
   }
 
+  // Owner-only "bot / real" tags (draft). The server (leaderboard/seed-view) decides who may see
+  // them from the device's anonymous sign-in, checked against private.board_seed_viewer.
+  // Everyone else gets {"allowed": false} and no tags. The public board response is unchanged.
+  const seedViewCache = {};
+  function storedBoardJwt() {
+    // Read the existing board sign-in only. Never create a new anonymous account just for this.
+    try {
+      const raw = storage() && storage().getItem("sb-board-auth");
+      if (!raw) return "";
+      const o = JSON.parse(raw);
+      const t = o && (o.access_token || (o.currentSession && o.currentSession.access_token));
+      return typeof t === "string" ? t : "";
+    } catch (e) { return ""; }
+  }
+  function seedTag(kind) {
+    return el("span", {
+      class: "board-seed-tag board-seed-" + kind,
+      "data-seed-tag": kind,
+      text: kind === "bot" ? tr("bot") : tr("real")
+    });
+  }
+  function applySeedTags(host) {
+    const view = host && host._seedView;
+    const list = host && host.querySelector(".board-rows");
+    if (!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll("[data-seed-tag]"), n => n.remove());
+    const legend = host.querySelector("[data-seed-legend]");
+    if (!view || view.allowed !== true) { if (legend) legend.remove(); host && host.removeAttribute("data-seed-view"); return; }
+    const seeded = new Set(Array.isArray(view.seeded) ? view.seeded : []);
+    Array.prototype.forEach.call(list.querySelectorAll(".board-row[data-board-token]"), item => {
+      const name = item.querySelector(".board-name");
+      if (!name) return;
+      const tag = seedTag(seeded.has(item.getAttribute("data-board-token")) ? "bot" : "real");
+      name.insertAdjacentElement("afterend", tag);
+    });
+    host.setAttribute("data-seed-view", "1");
+    if (!legend) {
+      const note = el("p", { class: "board-seed-legend", "data-seed-legend": "1" });
+      note.append(seedTag("bot"), el("span", { text: " " + tr("= filler name") + "   " }), seedTag("real"), el("span", { text: " " + tr("= real player") }));
+      const rowsEl = host.querySelector(".board-rows");
+      rowsEl.parentNode.insertBefore(note, rowsEl);
+    }
+  }
+  function loadSeedView(host, sectionId, seq, stale) {
+    if (!host || shot()) return Promise.resolve(null);
+    const jwt = storedBoardJwt();
+    if (!jwt) return Promise.resolve(null);
+    const c = cfg();
+    const day = todayKey();
+    if (!c.url || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return Promise.resolve(null);
+    const key = day + "|" + sectionId;
+    if (seedViewCache.denied) return Promise.resolve(null);
+    if (!seedViewCache[key]) {
+      const url = String(c.url).replace(/\/$/, "") + "/functions/v1/leaderboard/seed-view?day=" + encodeURIComponent(day) + "&section=" + encodeURIComponent(sectionId);
+      seedViewCache[key] = root.fetch(url, {
+        method: "GET",
+        headers: { apikey: c.publishableKey, Authorization: "Bearer " + c.publishableKey, "x-board-viewer": jwt }
+      }).then(res => res.ok ? res.json() : null).then(body => {
+        // Not allowed (or route not deployed yet): stop asking for the rest of this page view.
+        if (!body || body.allowed !== true) { seedViewCache.denied = true; return null; }
+        return body;
+      }).catch(() => null);
+    }
+    return seedViewCache[key].then(view => {
+      // The player switched tabs while this was in flight: that tab's own load paints its tags.
+      if (typeof stale === "function" && stale()) return view;
+      host._seedView = view;
+      applySeedTags(host);
+      return view;
+    });
+  }
+
   function paint(host, model) {
     const list = host.querySelector(".board-rows");
     const empty = host.querySelector(".board-empty");
@@ -1034,6 +1106,7 @@
         el("span", { class: "board-name" + (isAutoRow(row) ? " board-auto" : ""), text: publicName(row), title: isAutoRow(row) ? tr("Automatic name") : false }),
         el("span", { class: "board-score", text: Number.isFinite(score) ? score.toLocaleString() : "" }));
       if (mine) item.append(el("span", { class: "sr-only", text: tr("(you)") }));
+      if (typeof row.token === "string" && row.token) item.setAttribute("data-board-token", row.token);
       return item;
     };
     rows.forEach(row => {
@@ -1047,6 +1120,7 @@
       item.setAttribute("data-own-below", "1");
       list.append(item);
     }
+    applySeedTags(host);
   }
 
   function fixture(section) {
@@ -1086,6 +1160,7 @@
       host.hidden = false;
       host.removeAttribute("data-board-off");
       paint(host, { served: body.served !== false, rows: Array.isArray(body.rows) ? body.rows : [], total: body.total, me: body.me || null });
+      loadSeedView(host, sectionId, seq, stale);
     } catch (e) {
       if (stale()) return;
       host.hidden = false;

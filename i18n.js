@@ -237,7 +237,7 @@
     "Remove": "Quitar",
     "Saved.": "Guardado.",
     "Removed.": "Quitado.",
-    "Filler": "Relleno", "Filler · appears {0} ET": "Relleno · aparece {0} ET",
+    "Filler": "Relleno", "bot": "bot", "real": "real", "= filler name": "= nombre de relleno", "= real player": "= jugador real", "Filler · appears {0} ET": "Relleno · aparece {0} ET",
     "New York": "Nueva York", "{0} · New York": "{0} · Nueva York",
     "Practice run · not part of the daily field": "Partida de práctica · no entra en el campo del día",
     "See results": "Ver resultados",
