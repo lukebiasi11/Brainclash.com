@@ -2312,21 +2312,46 @@ function sliderArt(q) {
     });
     return svg;
   }
-  if (typeof q.image === "string" && q.image.trim()) return h("img", { class: "slider-photo", src: q.image, alt: "" });
+  if (typeof q.image === "string" && q.image.trim()) return h("img", { class: "slider-photo", src: q.image, alt: typeof q.imageAlt === "string" ? q.imageAlt : "", decoding: "async" });
   return null;
+}
+// Full-screen view of a reference photo. Closes on tap, the × button, or Escape.
+function openPhotoZoom(src, alt) {
+  if (document.querySelector(".photo-zoom")) return;
+  const close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  const x = h("button", { type: "button", class: "photo-zoom-close", "aria-label": tr("Close") }, "×");
+  const ov = h("div", { class: "photo-zoom", role: "dialog", "aria-modal": "true", "aria-label": alt || tr("Photo") },
+    h("img", { src: src, alt: alt }), x);
+  ov.addEventListener("click", close);
+  document.addEventListener("keydown", esc);
+  document.body.append(ov);
+  try { x.focus({ preventScroll: true }); } catch (e) {}
 }
 function sliderQuestion(body, q, value, seconds, done) {
   const min = q.min, max = q.max, step = q.step > 0 ? q.step : 1;
   const tol = q.tolerance == null ? 0 : q.tolerance;
   const percent = q.scale === "percent";
   const perPct = q.per_pct == null ? 20 : q.per_pct;
-  let valueNow = window.Answers.sliderStart(min, max, step);
+  let valueNow = q.start != null && Number.isFinite(Number(q.start)) ? sliderSnap(Number(q.start), min, max, step) : window.Answers.sliderStart(min, max, step);
   let over = false;
   const banked = bankedPartial();
   const art = sliderArt(q);
   const sliderDiff = typeDiff(q); if (sliderDiff) body.append(sliderDiff);
   body.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
-  if (art) body.append(h("div", { class: "slider-art" }, art));
+  if (art) {
+    const artBox = h("div", { class: "slider-art" }, art);
+    // Reference photo: on short phones the photo is a thin cropped strip, so tapping it opens the full photo in an overlay.
+    if (q.image && art.classList && art.classList.contains("slider-photo")) {
+      artBox.classList.add("slider-art-zoom");
+      artBox.setAttribute("role", "button"); artBox.setAttribute("tabindex", "0");
+      artBox.setAttribute("aria-label", tr("Tap the photo to see it larger"));
+      const open = () => openPhotoZoom(q.image, art.alt || "");
+      artBox.addEventListener("click", open);
+      artBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    }
+    body.append(artBox);
+  }
   const unit = q.unit ? h("span", { class: "slider-unit" }, tr(q.unit)) : null;
   const val = h("b", { class: "slider-val" }, String(valueNow));
   const range = h("input", { class: "slider-range", type: "range", min: String(min), max: String(max), step: String(step), value: String(valueNow), "data-answer": String(q.answer), "aria-label": showText(q.prompt) || tr("Your answer") });
@@ -3025,6 +3050,7 @@ function thinkFastGuesstimate(plan, then) {
   slotBank = 0;
   sliderQuestion(body, { type: "slider", kind: "guesstimate", prompt: g.q, min: g.min, max: g.max, step: g.step, answer: g.answer,
     unit: g.unit, typed: g.typed, explain: g.explain, source: g.source,
+    image: g.image || undefined, imageAlt: g.imageAlt || "", start: g.start,
     bandScore: { answer: g.answer, fullWithinPct: g.fullWithinPct, zeroAtPct: g.zeroAtPct } }, plan.riddlePts, TBD.think, pts => {
     track(pts);
     nextBtn(actionBar(body), tr("Next: {0} →", tr(riddleGameName(session && session.key))), () => then(pts));
