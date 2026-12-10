@@ -2340,11 +2340,6 @@ function sliderQuestion(body, q, value, seconds, done) {
   };
   range.oninput = () => show(+range.value);
   if (typed) typed.oninput = () => { if (typed.value === "" || typed.value === "-") return; show(+typed.value); };
-  const nudges = h("div", { class: "nudge-row" }, [-10, -1, 1, 10].map(d => {
-    const b = h("button", { type: "button", class: "btn nudge", "aria-label": (d > 0 ? "+" : "") + d }, (d > 0 ? "+" : "") + d);
-    b.onclick = () => { if (!over) show(valueNow + d); };
-    return b;
-  }));
   // Think Fast guesstimate (think-riddle.js closeness curve): full points within ±fullWithinPct, down to 0 at ±zeroAtPct.
   const band = q.bandScore && window.ThinkRiddle && typeof ThinkRiddle.guessScore === "function" ? q.bandScore : null;
   const hint = band
@@ -2352,7 +2347,8 @@ function sliderQuestion(body, q, value, seconds, done) {
     : percent
     ? tr("Each 1% off costs {0} points.", perPct) + (tol > 0 ? " " + tr("Full points within {0}.", tol) : "")
     : tr("Each 1 off costs {0} points.", q.per_unit) + (tol > 0 ? " " + tr("Full points within {0}.", tol) : "");
-  body.append(h("p", { class: "slider-readout" }, val, unit), range, nudges);
+  // Luke, Dec 10: no -10/-1/+1/+10 step buttons; players drag the bar (arrow keys still work on the native range).
+  body.append(h("p", { class: "slider-readout" }, val, unit), range);
   if (typed) body.append(h("label", { class: "slider-type-row" }, tr("Or type a number"), typed));
   body.append(h("p", { class: "muted slider-hint" }, hint));
   const bar = actionBar(body);
@@ -2366,7 +2362,6 @@ function sliderQuestion(body, q, value, seconds, done) {
     timer && timer.stop();
     range.disabled = true;
     if (typed) typed.disabled = true;
-    nudges.querySelectorAll("button").forEach(b => { b.disabled = true; });
     lock.remove();
     const guess = timedOut ? null : valueNow;
     const scoreOpts = { scale: q.scale, per_unit: q.per_unit, per_pct: q.per_pct, tolerance: q.tolerance };
@@ -4813,7 +4808,7 @@ function fitScreen() {
   }
   body.querySelectorAll("[data-kbfit]").forEach(a => { a.style.maxHeight = a.style.height = ""; delete a.dataset.kbfit; });
   const twDone = body.classList.contains("tw-done");
-  const kids = [...body.children].filter(k => !k.classList.contains("lmap") && !k.classList.contains("rt-arena") && !k.classList.contains("cs-play") && !k.classList.contains("tf-svg") && !k.classList.contains("action-bar") && !k.classList.contains("order-wrap") && !k.classList.contains("match-board") && !k.classList.contains("bracket-opts") && !k.classList.contains("review") && !k.classList.contains("pair-cards") && !k.classList.contains("nudge-row") && !k.classList.contains("slider-range") && !k.classList.contains("slider-type-row") && !k.classList.contains("reveal-clues") && !k.matches(".btn.big") && !k.matches("form.answer") && !k.querySelector(".lmap") && !(twDone && k.classList.contains("cat-score")));
+  const kids = [...body.children].filter(k => !k.classList.contains("lmap") && !k.classList.contains("rt-arena") && !k.classList.contains("cs-play") && !k.classList.contains("tf-svg") && !k.classList.contains("action-bar") && !k.classList.contains("order-wrap") && !k.classList.contains("match-board") && !k.classList.contains("bracket-opts") && !k.classList.contains("review") && !k.classList.contains("pair-cards") && !k.classList.contains("slider-range") && !k.classList.contains("slider-type-row") && !k.classList.contains("reveal-clues") && !k.matches(".btn.big") && !k.matches("form.answer") && !k.querySelector(".lmap") && !(twDone && k.classList.contains("cat-score")));
   kids.forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });
   body.classList.toggle("fit-scroll", innerWidth >= 1000); // wide desktop: scroll the card rather than zoom text to unreadable
   // nov2a: prompt text must stay >= 16px after zoom; if that still overflows, the card scrolls (fit-scroll) instead.
