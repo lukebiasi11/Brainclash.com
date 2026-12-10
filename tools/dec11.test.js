@@ -72,7 +72,7 @@ const sEn = C.sports[o.sports], sEs = E.sports[o.sports];
   t("dec11 " + lang + " Q1 has 4 options, answer Arnold", s[0].options.length + "|" + s[0].options[s[0].a], "4|Arnold Schwarzenegger");
   const m = s[1];
   t("dec11 " + lang + " four-names match pairs", m.left.map((l, i) => l + "=" + m.right[m.pairs[i]].slice(0, 24)).join("|"),
-    lang === "en" ? "Jimmie Johnson=Won five NASCAR Cup Seri|Dwight Howard=Was the No. 1 pick in th|Albert Pujols=Became the fourth player|Ben Roethlisberger=Became the youngest quar"
+    lang === "en" ? "Jimmie Johnson=Won five NASCAR Cup Seri|Dwight Howard=Was the No. 1 pick in th|Albert Pujols=Became the fourth player|Ben Roethlisberger=Became the youngest star"
                   : "Jimmie Johnson=Ganó cinco campeonatos s|Dwight Howard=Fue la primera selección|Albert Pujols=Se convirtió en el cuart|Ben Roethlisberger=Se convirtió en el maris");
   t("dec11 " + lang + " match is a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
   const rq = s[2], rp = A.splitAccept(rq.accept);
@@ -149,8 +149,8 @@ t("sequence input opens the number pad", app.includes('input.setAttribute("input
 ["Sequence + Brain Teaser", "Sequence · {0} pts · one submission", "Sequence · {0} pts", "Brain Teaser · {0} pts", "One number sequence, then a game.", "Sequence {0} + Brain Teaser {1}",
   "Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play Brain Teaser for up to {2} points.",
   "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Brain Teaser, worth up to {2} points."].forEach(k => t("ES string: " + k.slice(0, 50), i18n.includes('"' + k.replace(/"/g, '\\"') + '": "'), true));
-t("cache tags bumped to dec11a on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11a")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11a")), true);
-t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11a"'), true);
+t("cache tags bumped to dec11b on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11b")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11b")), true);
+t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11b"'), true);
 t("admin shows the number sequence", admin.includes("Number sequence (") && admin.includes("ThinkRiddle.seqFor"), true);
 console.log(fail ? `dec11.test.js: ${fail} failed, ${pass} passed` : `dec11.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;

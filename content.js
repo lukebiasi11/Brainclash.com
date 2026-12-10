@@ -5678,7 +5678,7 @@ window.CONTENT = {
         "right": [
           "Became the fourth player in MLB history to hit 700 home runs",
           "Won five NASCAR Cup Series championships in a row",
-          "Became the youngest quarterback to win a Super Bowl",
+          "Became the youngest starting quarterback to win a Super Bowl",
           "Was the No. 1 pick in the 2004 NBA draft, straight out of high school"
         ],
         "pairs": [
@@ -6582,7 +6582,7 @@ window.CONTENT = {
         "words": ["Sweet", "Umami", "Spicy", "Bitter"],
         "odd": 2,
         "prompt": "Which is NOT one of the basic tastes?",
-        "why": "Spicy heat is felt as pain, not taste; sweet, umami and bitter are basic tastes"
+        "why": "Spicy heat is felt as pain, not taste; the five basic tastes are sweet, sour, salty, bitter and umami"
       },
       {
         "words": ["Banana", "Grape", "Blueberry", "Strawberry"],

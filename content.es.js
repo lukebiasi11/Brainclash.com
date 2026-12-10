@@ -2726,7 +2726,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Michael Phelps gana un récord de ocho medallas de oro en unos mismos Juegos Olímpicos",
+          "Michael Phelps gana un récord de ocho medallas de oro en una misma edición de los Juegos Olímpicos",
           null
         ],
         [
@@ -4790,7 +4790,7 @@ window.CONTENT_ES = {
         "right": [
           "Se convirtió en el cuarto jugador de la historia de las Grandes Ligas en conectar 700 jonrones",
           "Ganó cinco campeonatos seguidos de la Cup Series de NASCAR",
-          "Se convirtió en el mariscal de campo más joven en ganar un Super Bowl",
+          "Se convirtió en el mariscal de campo titular más joven en ganar un Super Bowl",
           "Fue la primera selección del draft de la NBA de 2004, directo de la preparatoria"
         ],
         "pairs": [
@@ -6409,7 +6409,7 @@ window.CONTENT_ES = {
         "words": ["Dulce", "Umami", "Picante", "Amargo"],
         "odd": 2,
         "prompt": "¿Cuál NO es uno de los sabores básicos?",
-        "why": "El picante se siente como dolor, no como sabor; dulce, umami y amargo son sabores básicos"
+        "why": "El picante se siente como dolor, no como sabor; los cinco sabores básicos son dulce, ácido, salado, amargo y umami"
       },
       {
         "words": ["Plátano", "Uva", "Arándano", "Fresa"],
