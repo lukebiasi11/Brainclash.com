@@ -6260,6 +6260,7 @@ window.THINK_RIDDLES_ES["2026-12-09"] = {
   explain: "Un agujero. Cada palada de tierra que sacas lo hace más grande."
 };
 window.THINK_RIDDLES_ES["2026-12-10"] = {
+  imageAlt: "Monte Rushmore: los rostros tallados de cuatro presidentes de EE. UU. en una montaña de granito bajo un cielo azul",
   q: "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?",
   unit: "pies (ft)",
   source: "Servicio de Parques Nacionales de EE. UU. (NPS)",

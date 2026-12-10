@@ -7387,6 +7387,9 @@ window.THINK_RIDDLES["2026-12-10"] = {
   min: 0,
   max: 60,
   step: 1,
+  start: 0,  // Luke, Dec 9: the bar starts at 0
+  image: "assets/photo/tf-rushmore-ref.webp",  // slight reference photo, public domain (Dean Franklin, Wikimedia Commons)
+  imageAlt: "Mount Rushmore: the carved faces of four U.S. presidents on a granite mountain under a blue sky",
   typed: true,
   fullWithinPct: 5,
   zeroAtPct: 50,
