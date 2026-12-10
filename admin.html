@@ -12,7 +12,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <title>Brain Clash — Admin preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=lay9b">
+<link rel="stylesheet" href="style.css?v=dec11a">
 <style>
 :root{--o:#E8582A;--y:#F2C230;--c:#FFF6E8;--n:#1F2C7A}
 *{box-sizing:border-box}
@@ -82,19 +82,19 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec7a"></script>
-<script src="content.js?v=dec10d"></script>
+<script src="content.js?v=dec11a"></script>
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec9c"></script>
-<script src="i18n.js?v=dec10c"></script>
+<script src="i18n.js?v=dec11a"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sb2119c"></script>
-<script src="think-riddle.js?v=dec10c"></script>
+<script src="think-riddle.js?v=dec11a"></script>
 <script src="memory-match.js?v=dec9e"></script>
-<script src="eagle-eye.js?v=int3c"></script>
+<script src="eagle-eye.js?v=dec11a"></script>
 <script src="reaction-tap.js?v=dec10a"></script>
 <script src="city-street.js?v=dec8b"></script>
-<script src="app.js?v=lay9a"></script>
+<script src="app.js?v=dec11a"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -283,8 +283,8 @@ function eagleParts(k) {
     const items = `<li><span class="tag">path</span>${esc(pathName)}: ${esc(pathHow)} · ${P.total} pts (${P.pts.join(" + ")})</li>`
       + `<li><span class="tag">dots</span>${esc(dotName2)}: ${esc(dots)} · ${pts[3] + pts[4]} pts (${pts[3]} + ${pts[4]})</li>`;
     const answers = es
-      ? k + ". Rompecocos. Recuerda el camino: cuadrícula de " + P.grid + "x" + P.grid + ", rondas de " + P.steps.join("/") + " pasos (" + P.pts.join("/") + " pts), cada paso correcto en orden suma, un toque equivocado termina la ronda (" + P.total + "). Sigue el punto (" + (pts[3] + pts[4]) + "). Total 1,000. El camino es el mismo para todos ese día."
-      : k + ". Brain Teaser. Path Recall: " + P.grid + "x" + P.grid + " grid, rounds of " + P.steps.join("/") + " steps (" + P.pts.join("/") + " pts), each correct step in order scores, a wrong tap ends the round (" + P.total + "). Track the Dot (" + (pts[3] + pts[4]) + "). Total 1,000. Every player gets the same path that day.";
+      ? k + ". Rompecocos. Recuerda el camino: cuadrícula de " + P.grid + "x" + P.grid + ", rondas de " + P.steps.join("/") + " pasos (" + P.pts.join("/") + " pts), cada paso correcto en orden suma, un toque equivocado termina la ronda (" + P.total + "). Sigue el punto (" + (pts[3] + pts[4]) + "). Total " + (play.cap || 1000).toLocaleString("en-US") + ". El camino es el mismo para todos ese día."
+      : k + ". Brain Teaser. Path Recall: " + P.grid + "x" + P.grid + " grid, rounds of " + P.steps.join("/") + " steps (" + P.pts.join("/") + " pts), each correct step in order scores, a wrong tap ends the round (" + P.total + "). Track the Dot (" + (pts[3] + pts[4]) + "). Total " + (play.cap || 1000).toLocaleString("en-US") + ". Every player gets the same path that day.";
     return { items, answers: esc(answers) };
   }
   const cups = (es ? EE.CUPS_HOW_ES : EE.CUPS_HOW).join(" ");
@@ -440,15 +440,20 @@ function card(k, dup, isToday) {
   const tf = slotPlan ? plannedSlot5Parts(slotPlan) : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
   let tfName = slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
   // Think Fast riddle day: show the riddle (all-or-nothing) above the game, with its answers, aliases and blocked near-misses.
-  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt);
+  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee);
   const adminLang = /[?&]lang=es\b/.test(location.search) ? "es" : "en";
   const p1 = twoPart && ThinkRiddle.partType ? ThinkRiddle.partType(k) : "riddle";
-  const rid = twoPart && p1 !== "guesstimate" ? ThinkRiddle.riddleFor(k, adminLang) : null;
+  const rid = twoPart && p1 === "riddle" ? ThinkRiddle.riddleFor(k, adminLang) : null;
+  const sq = twoPart && p1 === "sequence" && ThinkRiddle.seqFor ? ThinkRiddle.seqFor(k, adminLang) : null;
   const gq = twoPart && p1 === "guesstimate" && ThinkRiddle.guessFor ? ThinkRiddle.guessFor(k, adminLang) : null;
   if (gq) {
     tfName = "Guesstimate (" + ThinkRiddle.riddlePts(k) + ") + " + tfName + " (" + ThinkRiddle.gamePts(k) + ")";
     tf.items = `<li><span class="tag">guesstimate</span>${esc(gq.q)}</li>` + tf.items;
     tf.answers = `<b>Guesstimate:</b> ${esc(String(gq.answer))} ${esc(gq.unit)}. Source: ${esc(gq.source)}. Slider ${esc(String(gq.min))}–${esc(String(gq.max))}, step ${esc(String(gq.step))}${gq.typed ? ", or type a number" : ""}. Scoring: full points within ±${esc(String(gq.fullWithinPct))}%, straight down to 0 at ±${esc(String(gq.zeroAtPct))}% or more. ${esc(gq.explain)}<br>` + tf.answers;
+  } else if (sq) {
+    tfName = "Number sequence (" + ThinkRiddle.riddlePts(k) + ") + " + tfName + " (" + ThinkRiddle.gamePts(k) + ")";
+    tf.items = `<li><span class="tag">sequence</span>${esc(sq.q)} ${esc(sq.seq.join(", "))}, ?</li>` + tf.items;
+    tf.answers = `<b>Number sequence:</b> next number ${esc(sq.answers.join(" / "))}; also accepted: ${esc(sq.aliases.join(", "))}. Exact match only, ${ThinkRiddle.riddlePts(k)} or 0. ${esc(sq.explain)}<br>` + tf.answers;
   } else if (rid) {
     tfName = "Riddle (" + ThinkRiddle.riddlePts(k) + ") + " + tfName + " (" + ThinkRiddle.gamePts(k) + ")";
     tf.items = `<li><span class="tag">riddle</span>${esc(rid.q)}</li>` + tf.items;

@@ -1457,6 +1457,22 @@ window.CONTENT = {
           "lon": 2.1743
         }
       ]
+    },
+
+    // 2026-12-11: 2 pins (Buenos Aires easy; Mount Fuji medium-hard, a natural landmark people love).
+    {
+      "pins": [
+        {
+          "name": "Buenos Aires, Argentina",
+          "lat": -34.6037,
+          "lon": -58.3816
+        },
+        {
+          "name": "Mount Fuji, Japan",
+          "lat": 35.3606,
+          "lon": 138.7274
+        }
+      ]
     }
 
   ],
@@ -2997,6 +3013,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Born July 5, 1996, at Scotland's Roslin Institute, Dolly was the first mammal cloned from an adult cell, and her birth was announced in February 1997. France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
+    },
+
+    // 2026-12-11: one 5-event timeline, unforgettable sports moments (Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019).
+    {
+      "type": "timeline",
+      "theme": "Unforgettable sports moments",
+      "events": [
+        [
+          "🏀",
+          "The U.S. \"Dream Team\" of NBA stars wins Olympic basketball gold in Barcelona",
+          1992
+        ],
+        [
+          "⚽",
+          "The U.S. women win the World Cup on penalty kicks, sealed by Brandi Chastain's famous shot",
+          1999
+        ],
+        [
+          "🏊",
+          "Michael Phelps wins a record eight gold medals at one Olympics",
+          2008
+        ],
+        [
+          "⚾",
+          "The Chicago Cubs win the World Series, ending a 108-year drought",
+          2016
+        ],
+        [
+          "⛳",
+          "Tiger Woods wins the Masters, his first major title in 11 years",
+          2019
+        ]
+      ],
+      "explain": "The U.S. \"Dream Team,\" the first Olympic team to feature NBA stars, beat Croatia 117-85 for gold in Barcelona on Aug 8, 1992 (Olympics.com; Basketball Hall of Fame). The U.S. women's team beat China 5-4 on penalty kicks in the 1999 World Cup final at the Rose Bowl on July 10, 1999, and Brandi Chastain scored the winning kick (FIFA). Michael Phelps won eight gold medals at the 2008 Beijing Olympics, passing Mark Spitz's record of seven from 1972 (Olympics.com). The Chicago Cubs beat the Cleveland Indians 8-7 in 10 innings in Game 7 on Nov 2, 2016, their first championship since 1908 (MLB.com). Tiger Woods won the Masters on April 14, 2019, his 15th major and his first since the 2008 U.S. Open (Masters.com; PGA Tour)."
     }
 
   ],
@@ -5597,6 +5647,80 @@ window.CONTENT = {
         },
         "explain": "The Scorpion King (2002) was his first leading role. Fast Five (2011) was his first Fast & Furious film, as Luke Hobbs. Then came San Andreas (2015), Jumanji: Welcome to the Jungle (2017) and Black Adam (2022) (Wikipedia: Dwayne Johnson filmography; Box Office Mojo)."
       }
+    ],
+
+    // 2026-12-11: Spotlight/MVP ("I'll be back" who-said-it, sports four-names match, Justin Timberlake career-path reveal).
+    [
+      {
+        "type": "mc",
+        "visual": "🎬",
+        "q": "Who said it? \"I'll be back.\" Which action star made this line famous?",
+        "options": [
+          "Arnold Schwarzenegger",
+          "Sylvester Stallone",
+          "Harrison Ford",
+          "Clint Eastwood"
+        ],
+        "a": 0,
+        "explain": "Arnold Schwarzenegger delivered \"I'll be back\" as the cyborg in The Terminator (1984) and repeated the line in later films."
+      },
+      {
+        "type": "match",
+        "kind": "match-records",
+        "visual": "🏆",
+        "q": "Match each athlete to the feat they're known for.",
+        "left": [
+          "Jimmie Johnson",
+          "Dwight Howard",
+          "Albert Pujols",
+          "Ben Roethlisberger"
+        ],
+        "right": [
+          "Became the fourth player in MLB history to hit 700 home runs",
+          "Won five NASCAR Cup Series championships in a row",
+          "Became the youngest quarterback to win a Super Bowl",
+          "Was the No. 1 pick in the 2004 NBA draft, straight out of high school"
+        ],
+        "pairs": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "hint": {
+          "en": "Tap an athlete, then their feat, to pair them.",
+          "es": "Toca a un deportista y luego su hazaña para emparejarlos."
+        },
+        "explain": "Johnson won NASCAR Cup Series titles from 2006 through 2010. Howard went first overall in the 2004 NBA draft out of Southwest Atlanta Christian Academy. Pujols hit his 700th career home run on Sept. 23, 2022. Roethlisberger won Super Bowl XL at 23, the youngest starting quarterback ever to win one (NASCAR; NBA.com; MLB.com; Pro Football Reference)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🎤",
+        "prompt": "Name this performer from his career stops, in order.",
+        "clues": [
+          "He got his start as a child performer on a Disney Channel variety show in the early 1990s.",
+          "In the late 1990s he became a boy-band star as a member of *NSYNC.",
+          "He went solo with the hit \"Cry Me a River\" and later played Sean Parker in The Social Network."
+        ],
+        "answer": "Justin Timberlake",
+        "accept": [
+          "Justin Timberlake",
+          "Timberlake",
+          "Justin Timberlak",
+          "Justin Timberlace",
+          "Justin Timerlake",
+          "Justin Timberlaik"
+        ],
+        "wrong": [
+          "justin",
+          "jc chasez",
+          "chasez",
+          "nsync",
+          "timber"
+        ],
+        "explain": "Justin Timberlake started on Disney Channel's The Mickey Mouse Club (1993-94), rose to fame with *NSYNC in the late 1990s, went solo with Justified (2002), whose hit singles included \"Cry Me a River,\" and played Sean Parker in The Social Network (2010) (Wikipedia; Rolling Stone)."
+      }
     ]
 
   ],
@@ -6413,6 +6537,58 @@ window.CONTENT = {
         "words": ["Wheat", "Peanut", "Rice", "Oats"],
         "odd": 1,
         "why": "A peanut is a legume, not a grain"
+      }
+    ],
+
+    // 2026-12-11 Imposter (tricky "Which is NOT...?" sets; first 4 medium, last 4 hard).
+    [
+      {
+        "words": ["Penne", "Orzo", "Risotto", "Fusilli"],
+        "odd": 2,
+        "prompt": "Which is NOT a type of pasta?",
+        "why": "Risotto is a rice dish; the others are pasta (orzo is the rice-shaped kind)"
+      },
+      {
+        "words": ["Inception", "Interstellar", "Oppenheimer", "Gravity"],
+        "odd": 3,
+        "prompt": "Which was NOT directed by Christopher Nolan?",
+        "why": "Gravity was directed by Alfonso Cuarón; the others are Christopher Nolan films"
+      },
+      {
+        "words": ["Texas", "Georgia", "Louisiana", "Alabama"],
+        "odd": 1,
+        "prompt": "Which state does NOT border the Gulf of Mexico?",
+        "why": "Georgia's coast is on the Atlantic; Texas, Louisiana and Alabama all border the Gulf of Mexico"
+      },
+      {
+        "words": ["Renaissance", "Folklore", "Evermore", "Midnights"],
+        "odd": 0,
+        "prompt": "Which is NOT a Taylor Swift album?",
+        "why": "Renaissance is a Beyoncé album; the others are Taylor Swift albums"
+      },
+      {
+        "words": ["Triceratops", "Stegosaurus", "Pterodactyl", "Velociraptor"],
+        "odd": 2,
+        "prompt": "Which is NOT a dinosaur?",
+        "why": "A pterodactyl was a flying reptile (a pterosaur), not a dinosaur"
+      },
+      {
+        "words": ["Oliver Twist", "Jane Eyre", "Great Expectations", "A Christmas Carol"],
+        "odd": 1,
+        "prompt": "Which was NOT written by Charles Dickens?",
+        "why": "Jane Eyre was written by Charlotte Brontë; the others are by Charles Dickens"
+      },
+      {
+        "words": ["Sweet", "Umami", "Spicy", "Bitter"],
+        "odd": 2,
+        "prompt": "Which is NOT one of the basic tastes?",
+        "why": "Spicy heat is felt as pain, not taste; sweet, umami and bitter are basic tastes"
+      },
+      {
+        "words": ["Banana", "Grape", "Blueberry", "Strawberry"],
+        "odd": 3,
+        "prompt": "Botanically speaking, which is NOT a berry?",
+        "why": "Botanically, bananas, grapes and blueberries are true berries; a strawberry is not"
       }
     ]
 
@@ -7356,16 +7532,18 @@ window.DAY_OVERRIDES["2026-12-05"] = {"worldRush":71,"history":72,"sports":70,"c
 window.DAY_OVERRIDES["2026-12-06"] = {"worldRush":72,"history":73,"sports":71,"oddOneOut":14};
 // 2026-12-07: World (Bruges, Monument Valley), Time Warp, MVP, and Anagram Rush. Slot 5 is Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"anagram":16};
-// 2026-12-08 DRAFT (not approved): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
+// 2026-12-08 approved (live): World (Hallstatt, Nashville), Time Warp (Mulan to Mario), MVP (Carli Lloyd, Miley Cyrus, Margot Robbie), and Unscramble. Slot 5 is City Street, Winter Square (scheduled in city-street.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
-// 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
+// 2026-12-09 approved (live): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
-// 2026-12-10 DRAFT (not approved): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Dolly the sheep 1996, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
+// 2026-12-10 approved (live): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Dolly the sheep 1996, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
+// 2026-12-11 DRAFT (not approved): World (Buenos Aires, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match, Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-11"] = {"worldRush":77,"history":78,"sports":76,"oddOneOut":15};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
 // change the split for that day. A day with no entry here keeps its game-only 1,000-point slot 5.
-// 2026-12-09 DRAFT (not approved): classic folk riddle, no known author; digging removes earth so the hole grows.
+// 2026-12-09 approved (live): classic folk riddle, no known author; digging removes earth so the hole grows.
 window.THINK_RIDDLES = window.THINK_RIDDLES || {};
 window.THINK_RIDDLES["2026-12-09"] = {
   pts: 250,
@@ -7375,7 +7553,7 @@ window.THINK_RIDDLES["2026-12-09"] = {
   wrong: ["home", "hale", "hose", "hope", "holy", "hold", "hoe"],  // one-letter slips of "hole" that are other words
   explain: "A hole. Every scoop of dirt you take out makes it bigger."
 };
-// 2026-12-10 DRAFT (not approved): Think Fast part 1 is a GUESSTIMATE (Luke, Dec 9: drop the fence riddle; "What's in the Box?" style).
+// 2026-12-10 approved (live): Think Fast part 1 is a GUESSTIMATE (Luke, Dec 9: drop the fence riddle; "What's in the Box?" style).
 // George Washington's nose on Mount Rushmore is 21 ft (6.4 m) (National Park Service, "How Big Are The Heads?").
 // Scoring (closeness, partial credit, max 250): full points within ±5% of 21 ft; then straight down to 0 at ±50% or more.
 window.THINK_RIDDLES["2026-12-10"] = {
@@ -7392,6 +7570,18 @@ window.THINK_RIDDLES["2026-12-10"] = {
   zeroAtPct: 50,
   source: "National Park Service",
   explain: "George Washington's nose on Mount Rushmore is 21 feet (6.4 m) long, and his whole head is 60 feet tall (National Park Service)."
+};
+// 2026-12-11 DRAFT (not approved): Think Fast part 1 is a NUMBER SEQUENCE (Luke: part 1 rotates riddle / sequence / illusion / guesstimate; Dec 10 was a guesstimate).
+// 1, 2, 6, 15, 31, ? : the gaps are the square numbers (+1, +4, +9, +16), so the next gap is +25 and the answer is 56.
+// Scoring: exact number only, all or nothing (250 or 0). The player types the next number.
+window.THINK_RIDDLES["2026-12-11"] = {
+  part: "sequence",
+  pts: 250,
+  q: "What number comes next in this sequence?",
+  seq: [1, 2, 6, 15, 31],
+  answers: ["56"],
+  aliases: ["fifty six", "fifty-six"],
+  explain: "56. The gaps between the numbers are the square numbers: +1, +4, +9, +16, so the next gap is +25 and 31 + 25 = 56."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

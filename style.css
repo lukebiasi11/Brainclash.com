@@ -1645,3 +1645,10 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
   body.in-game .match-col{display:grid;grid-template-rows:repeat(4,minmax(64px,auto));align-content:start}
   body.in-game .match-chip{flex:none}
 }
+
+/* Think Fast part 1 = number sequence (Dec 11): the numbers in a row of tiles, a "?" tile last. Wraps at 375px. */
+.seq-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 4px;padding:14px 10px;background:var(--cream);border:0;border-radius:0;box-shadow:5px 5px 0 var(--ink-bc)}
+.seq-n{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:52px;padding:0 8px;font-family:var(--display);font-size:28px;line-height:1;color:var(--ink-bc);background:#fff;border:2px solid var(--ink-bc);border-radius:10px}
+.seq-n.seq-q{background:#D9501F;color:var(--cream);border-color:var(--ink-bc)}
+body.in-game .game-body>.seq-strip{margin-bottom:12px}
+@media (max-width:420px){.seq-n{min-width:42px;height:46px;font-size:24px}.seq-strip{gap:6px}}

@@ -51,8 +51,12 @@ for (const k in LISTS) {
     const idx = spec && (spec[name] != null ? spec[name] : (name === "anagram" ? spec.anagrams : undefined));
     if (Number.isInteger(idx)) reserved.add(idx);
   }
+  // Dec 11: once the newest pinned day passes, the next dates are in the pool wrap (the unpinned fresh queue is
+  // already used up behind the pins), so only the dates up to the last DAY_OVERRIDES date are compared.
+  const lastPin = Object.keys(R.win.DAY_OVERRIDES || {}).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).sort().pop();
   const seen = new Set(); let moved = 0, checked = 0;
   for (const day in before) {
+    if (day > lastPin) break;
     const i = before[day][k];
     if (seen.has(i)) break;
     seen.add(i); checked++;

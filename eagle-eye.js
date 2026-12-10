@@ -85,6 +85,17 @@
         { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
         { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
       ]
+    },
+    // 12/11: riddle-style two-part Think Fast day. Part 1 is a number sequence (250, think-riddle.js), and this
+    // Brain Teaser (Path Recall, then Track the Dot) is the 750-point game. Same puzzles as 12/06 with every
+    // share scaled by 0.75 (rounded so the parts add up exactly): Path Recall 281 = 112 + 169, Track the Dot 188 + 281.
+    "2026-12-11": {
+      first: "path", path: 281, track: [188, 281], scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { grid: 4, steps: [8, 10], pts: [112, 169] },
+      trackPlay: [
+        { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
+        { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
+      ]
     }
   };
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.

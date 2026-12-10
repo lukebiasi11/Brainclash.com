@@ -72,7 +72,7 @@ t(/SLOT-5 SCHEDULE/.test(src) && /const DAYS = \["2026-11-30", "2026-12-04", "20
 t(/pointerdown/.test(src) && /pointerup/.test(src) && /click/.test(src) && /dblclick/.test(src) && /isCleanTap/.test(src) && /isDoubleTap/.test(src), "scenes take a double tap or double click, not a single pointerdown");
 t(/cs-play/.test(src) && /cs-play/.test(css) && /!k\.classList\.contains\("cs-play"\)/.test(app), "the play area is excluded from fit-screen zoom");
 t(/STACK_AT = 500/.test(src) && /\.cs-scenes\{/.test(css) && /flex-direction:column/.test(css) && /\.cs-scenes\.cs-row\{flex-direction:row/.test(css) && /overflow:hidden/.test(css) && /touch-action:none/.test(css) && /overscroll-behavior:none/.test(css) && !/body\.in-game \.game-body>\.cs-play\{[^}]*overflow-y:auto/.test(css) && !/\.cs-hud\{[^}]*position:sticky/.test(css), "scenes stack on a 390px phone, sit side by side from 500px, and do not scroll the page");
-t(index.includes("city-street.js?v=dec8b") && admin.includes("city-street.js?v=dec8b") && index.includes("app.js?v=lay9a") && admin.includes("app.js?v=lay9a") && index.includes("style.css?v=lay9b") && index.includes("i18n.js?v=dec10c"), "the page loads city-street, app, style and i18n at dec8b");
+t(index.includes("city-street.js?v=dec8b") && admin.includes("city-street.js?v=dec8b") && index.includes("app.js?v=dec11a") && admin.includes("app.js?v=dec11a") && index.includes("style.css?v=dec11a") && index.includes("i18n.js?v=dec11a"), "the page loads city-street, app, style and i18n at dec8b");
 t(/GLOBE_HOME = \{ lat: 39, lon: -98 \}/.test(app) && /rotate\(globeHomeRotate\(\)\)/.test(app) && /toXY\(GLOBE_HOME\)/.test(app), "the globe and flat map start on the continental USA");
 t(!/rotate\(\[-20, -20, 0\]\)/.test(app), "the Africa-centred opening rotate is gone");
 t(/haversine/.test(app) && /pinPointsFor/.test(app), "pin scoring and distance math stay in place");
@@ -129,7 +129,7 @@ t(sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap", "11/29 slot 5 stay
 t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street", "11/30 slot 5 is City Street");
 t(sandbox.DGScore.slot5Name("2026-12-01") === "Memory Match", "12/1 is Memory Match");
 t(sandbox.DGScore.slot5Name("2026-12-02") === "Brain Teaser", "12/2 slot 5 is Brain Teaser");
-t(sandbox.DGScore.slot5Name("2026-12-11") === "Think Fast", "a later unscheduled day stays Think Fast");
+t(sandbox.DGScore.slot5Name("2026-12-20") === "Think Fast", "a later unscheduled day stays Think Fast");
 t(sandbox.DGTest.cap("2026-11-30", 4) === 1000 && sandbox.DGTest.cap("2026-11-30", 0) === 1000, "11/30 category caps stay 1,000");
 t(sandbox.DGTest.cap("2026-11-29", 4) === 1000, "11/29 Reaction Tap cap is unchanged");
 t(/return 5000/.test(app), "the day total function still returns 5,000");
