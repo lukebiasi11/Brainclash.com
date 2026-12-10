@@ -37,9 +37,15 @@ function memoryMatchDay(key) {
 }
 // Think Fast riddle days (think-riddle.js): slot 5 is one riddle, then the day's interactive game (Memory Match for now).
 // The slot stays 1,000: the riddle's share comes from window.THINK_RIDDLES[day].pts (default 250), the game gets the rest.
-function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && memoryMatchDay(key));
+function reactionTapDay(key) {
+  return !!(key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key));
 }
+// Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
+function riddleDay(key) {
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key)));
+}
+// English name of the game that follows the riddle (pass through tr() to show it).
+function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : "Reaction Tap"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
@@ -52,7 +58,7 @@ function catsFor(key) {
   if (list[4]) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
-    if (riddleDay(key)) list[4].desc = tr("Riddle + Memory Match");
+    if (riddleDay(key)) list[4].desc = tr(part1Name(key) + " + " + riddleGameName(key));
     else if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
     else if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
     else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
@@ -887,6 +893,7 @@ function introTypeFor(i) {
   if (i === 3) return "word:" + wordGameFor(session.day).id;
   const slot = slot5Wanted(session.key) || "puzzles";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
+  if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
   return "think:" + slot;
 }
@@ -908,14 +915,22 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if (type !== "think:riddle-memory" || !riddleDay(session && session.key)) return null;
-  const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap") || !riddleDay(session && session.key)) return null;
+  const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
+  if (part1Type(session.key) === "guesstimate") return { tag: "One guesstimate, then a game.",
+    rule: tr("Guess the number ({0} points, {1} seconds). The closer you are, the more points you get. Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
+    chips: [tr("Guesstimate · {0} pts", r), tr(game + " · {0} pts", g)] };
   return { tag: "One riddle, then a game.",
-    rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play Memory Match for up to {2} points.", r, THINK_SECS, g),
-    chips: [tr("Riddle · {0} pts", r), tr("Memory Match · {0} pts", g)] };
+    rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
+    chips: [tr("Riddle · {0} pts", r), tr(game + " · {0} pts", g)] };
 }
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (part1Type(session.key) === "guesstimate") return tr("First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
+    (memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
+    tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
+  if (!memoryMatchDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Reaction Tap, worth up to {2} points.", r, THINK_SECS, g) + " " +
+    tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points.");
   return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Memory Match, worth up to {2} points.", r, THINK_SECS, g) + " " +
     (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "");
 }
@@ -2330,7 +2345,11 @@ function sliderQuestion(body, q, value, seconds, done) {
     b.onclick = () => { if (!over) show(valueNow + d); };
     return b;
   }));
-  const hint = percent
+  // Think Fast guesstimate (think-riddle.js closeness curve): full points within ±fullWithinPct, down to 0 at ±zeroAtPct.
+  const band = q.bandScore && window.ThinkRiddle && typeof ThinkRiddle.guessScore === "function" ? q.bandScore : null;
+  const hint = band
+    ? tr("Full points within {0}% of the answer. The farther off you are, the fewer points, down to 0 at {1}% off.", band.fullWithinPct, band.zeroAtPct)
+    : percent
     ? tr("Each 1% off costs {0} points.", perPct) + (tol > 0 ? " " + tr("Full points within {0}.", tol) : "")
     : tr("Each 1 off costs {0} points.", q.per_unit) + (tol > 0 ? " " + tr("Full points within {0}.", tol) : "");
   body.append(h("p", { class: "slider-readout" }, val, unit), range, nudges);
@@ -2351,7 +2370,7 @@ function sliderQuestion(body, q, value, seconds, done) {
     lock.remove();
     const guess = timedOut ? null : valueNow;
     const scoreOpts = { scale: q.scale, per_unit: q.per_unit, per_pct: q.per_pct, tolerance: q.tolerance };
-    const pts = guess == null ? 0 : window.Answers.sliderScore(guess, q.answer, value, scoreOpts);
+    const pts = guess == null ? 0 : band ? ThinkRiddle.guessScore(guess, band, value) : window.Answers.sliderScore(guess, q.answer, value, scoreOpts);
     if (session) { session.inProgress = session.inProgress == null ? 0 : session.inProgress; track(banked + pts); }
     const off = guess == null ? null : Math.abs(guess - q.answer);
     const shown = answerAmount(String(q.answer), q.unit);
@@ -2362,10 +2381,12 @@ function sliderQuestion(body, q, value, seconds, done) {
     else if (off === 0) msg = tr("Exact. Answer: {0}. +{1}", shown, pts);
     else if (!percent && tol > 0 && off <= tol) msg = tr("Within range. Answer: {0}. +{1}", shown, pts);
     else if (percent && tol > 0 && pct <= tol) msg = tr("Within range. Answer: {0}. +{1}", shown, pts);
+    else if (band) msg = tr("Off by {0}%. Answer: {1}. +{2}", numText(pct), shown, pts);
     else if (percent) msg = tr("Off by {0}%. +{1}", numText(pct), pts);
     else msg = tr("Off by {0}. Answer: {1}. +{2}", numText(off), shown, pts);
     feedback(body, pts === value ? true : pts > 0 ? null : false, msg);
     typeExplain(body, q);
+    if (q.source) body.append(h("p", { class: "muted tf-source" }, tr("Source: {0}", q.source)));
     liftGuesstimateTail(body);
     done(pts);
   }
@@ -2935,21 +2956,36 @@ function thinkFastCityStreet() {
   }
 }
 function thinkFastReaction() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  if (plan) return thinkFastPart1(plan, earned => runReactionGame(plan, earned));
+  return runReactionGame(null, 0);
+}
+// Reaction Tap alone (1,000), or after the riddle on a riddle day (gamePts, e.g. 750; the riddle's points are banked first).
+function runReactionGame(plan, riddleEarned) {
   const seed = "reaction|" + session.key;
+  const base = plan ? riddleEarned : 0;
+  slotBank = base;
   let failed = false;
   const fail = () => { if (failed) return; failed = true; showSlot5Fallback(); };
   try {
   const run = ReactionTap.run({
     seed: seed,
     day: session.key,
+    gamePts: plan ? plan.gamePts : undefined,
     tr: tr,
     skipHowto: introNoHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
-    onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail),
+    onRound: plan ? (pts => track(base + pts)) : track,
+    onDone: (total, detail, body) => {
+      if (!plan) return catDone(body, total, detail);
+      // Slot score = riddle + game; the saved detail is "250/612" (one tile per part), same as the Memory Match riddle day.
+      catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+      const card = body.querySelector(".cat-score");
+      if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
+    },
     onError: fail
   });
   if (run && typeof run.then === "function") run.catch(fail);
@@ -2959,7 +2995,7 @@ function thinkFastReaction() {
 }
 function thinkFastMemory() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
-  if (plan) return thinkFastRiddle(plan, earned => runMemoryGame(plan, earned));
+  if (plan) return thinkFastPart1(plan, earned => runMemoryGame(plan, earned));
   return runMemoryGame(null, 0);
 }
 // Riddle half of a riddle day: one typed answer, same 45 s clock and Skip as the other Think Fast text questions.
@@ -2969,10 +3005,32 @@ function thinkFastRiddle(plan, then) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Riddle · {0} pts · one submission", plan.riddlePts));
   textQuestion(body, r.q, r.answers, plan.riddlePts, TBD.think, pts => {
     track(pts);
-    nextBtn(actionBar(body), tr("Next: {0} →", tr("Memory Match")), () => then(pts));
+    nextBtn(actionBar(body), tr("Next: {0} →", tr(riddleGameName(session && session.key))), () => then(pts));
   }, null, r.answers[0], r.explain, { aliases: r.aliases, wrong: r.wrong, q: r.q, textOnly: true, person: false });
 }
-function riddleSplitText(riddle, game) { return tr("Riddle {0} + Memory Match {1}", riddle, game); }
+// Part 1 of a Think Fast two-part day. Types: "riddle" (default) or "guesstimate" (Dec 10); "sequence" and "illusion" are reserved for later days.
+function part1Type(key) {
+  try { return (window.ThinkRiddle && typeof ThinkRiddle.partType === "function" && ThinkRiddle.partType(key)) || "riddle"; } catch (e) { return "riddle"; }
+}
+function part1Name(key) { return part1Type(key) === "guesstimate" ? "Guesstimate" : "Riddle"; }
+function thinkFastPart1(plan, then) {
+  if (plan && plan.part === "guesstimate" && plan.guess) return thinkFastGuesstimate(plan, then);
+  return thinkFastRiddle(plan, then);
+}
+// Guesstimate half: slider + typed number, scored by closeness (partial credit), up to plan.riddlePts.
+// The result shows the true number, the explanation and the source. Points are banked before the game starts.
+function thinkFastGuesstimate(plan, then) {
+  const g = plan.guess;
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Guesstimate · {0} pts · one submission", plan.riddlePts));
+  slotBank = 0;
+  sliderQuestion(body, { type: "slider", kind: "guesstimate", prompt: g.q, min: g.min, max: g.max, step: g.step, answer: g.answer,
+    unit: g.unit, typed: g.typed, explain: g.explain, source: g.source,
+    bandScore: { answer: g.answer, fullWithinPct: g.fullWithinPct, zeroAtPct: g.zeroAtPct } }, plan.riddlePts, TBD.think, pts => {
+    track(pts);
+    nextBtn(actionBar(body), tr("Next: {0} →", tr(riddleGameName(session && session.key))), () => then(pts));
+  });
+}
+function riddleSplitText(riddle, game) { return tr(part1Name(session && session.key) + " {0} + " + riddleGameName(session && session.key) + " {1}", riddle, game); }
 function runMemoryGame(plan, riddleEarned) {
   const base = plan ? riddleEarned : 0;
   slotBank = base;

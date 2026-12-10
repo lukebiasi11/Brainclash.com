@@ -11,7 +11,7 @@ const root = path.join(__dirname, "..");
 let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
-t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03,2026-12-07" && RT.on("2026-11-29") && RT.on("2026-12-03") && RT.on("2026-12-07") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02") && !RT.on("2026-12-06"), "2026-11-29, 2026-12-03, and 2026-12-07 run Reaction Tap");
+t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03,2026-12-07,2026-12-10" && RT.on("2026-11-29") && RT.on("2026-12-03") && RT.on("2026-12-07") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02") && !RT.on("2026-12-06"), "2026-11-29, 2026-12-03, and 2026-12-07 run Reaction Tap");
 t(EE.on("2026-11-26") && EE.on("2026-11-27") && EE.on("2026-11-28") && !EE.on("2026-11-29"), "11/26-11/28 stay on Eagle Eye and 11/29 does not");
 ["2026-11-26", "2026-11-27", "2026-11-28"].forEach(d => t(!RT.on(d) && EE.playFor(d) && EE.playFor(d).cap === 1000, d + " Brain Teaser is unchanged"));
 const plan = RT.dayPlan("2026-11-29");
@@ -108,10 +108,10 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 t(/nextFrame\(step\)/.test(src) && /requestAnimationFrame\(go\)/.test(src) && /pointerdown/.test(src) && /click/.test(src), "the arena shrinks on a frame loop and takes touch and mouse");
 t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
 t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
-t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=dec7a") && admin.includes("reaction-tap.js?v=dec7a"), "the page loads reaction-tap.js at dec7a");
+t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=dec10a") && admin.includes("reaction-tap.js?v=dec10a"), "the page loads reaction-tap.js at dec7a");
 t(/function slot5Wanted\(key\) \{[\s\S]*CityStreet[\s\S]*ReactionTap[\s\S]*EagleEye/.test(app) && app.indexOf("thinkFastCityStreet") < app.indexOf("thinkFastReaction") && /if \(ready === "city" && window\.CityStreet\) return thinkFastCityStreet\(\);\n  if \(ready === "tap" && window\.ReactionTap\) return thinkFastReaction\(\);\n  if \(ready === "eagle" && window\.EagleEye\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
-t(/Sunday, Nov 29, 2026\. Reaction Tap/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap");
+t(/\$\{nice\(k\)\}\. Reaction Tap\. Three rounds/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap (dated per day; riddle days show the 750 split)");
 
 const i18n = require("../i18n.js");
 RT.HOW.forEach((en, i) => t(i18n.ES[en] === RT.HOW_ES[i], "Spanish instruction " + (i + 1)));

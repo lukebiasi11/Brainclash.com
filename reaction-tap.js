@@ -46,7 +46,8 @@
   const DAY_TIMING = {
     "2026-11-29": "standard",
     "2026-12-03": "relaxed",
-    "2026-12-07": "standard"
+    "2026-12-07": "standard",
+    "2026-12-10": "standard" // riddle day: Reaction Tap is worth the slot minus the riddle (750), see env.gamePts
     // Example for a later date: "2026-12-06": "gentle"
   };
   const DAYS = Object.keys(DAY_TIMING);
@@ -61,6 +62,11 @@
   const INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points. Up to 1,000 points.";
 
   function on(key) { return DAYS.indexOf(key) >= 0; }
+  // Riddle days pass env.gamePts (for example 750): every round's points scale by gamePts / 1,000 (250/375/375 -> 187.5/281.25/281.25).
+  // Any other day has no gamePts and keeps the full 1,000.
+  const FULL = 1000;
+  function scaleOf(env) { const g = Number(env && env.gamePts); return g > 0 && g < FULL ? g / FULL : 1; }
+  function roundPts(env, index) { return ROUNDS[index].pts * scaleOf(env); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function dayPlan(key) {
     if (!on(key)) return null;
@@ -258,7 +264,7 @@
 
   async function howto(env) {
     if (env && env.skipHowto) return null; // first-time intro card (or an already-seen one) covers the rules
-    const body = env.screen(env.tr("Reaction Tap"), env.tr("Up to {0} points", "1,000"));
+    const body = env.screen(env.tr("Reaction Tap"), env.tr("Up to {0} points", Math.round(FULL * scaleOf(env)).toLocaleString("en-US")));
     const p = node("p", "prompt");
     p.textContent = HOW.map(line => env.tr(line)).join(" ");
     body.append(p);
@@ -280,7 +286,7 @@
   }
 
   function openPlay(env) {
-    const body = env.screen(env.tr("Reaction Tap"), env.tr("Round {0} of 3 · {1} pts", "1", String(ROUNDS[0].pts)));
+    const body = env.screen(env.tr("Reaction Tap"), env.tr("Round {0} of 3 · {1} pts", "1", String(Math.round(roundPts(env, 0)))));
     const arena = node("div", "rt-arena");
     arena.setAttribute("role", "application");
     arena.setAttribute("aria-label", env.tr("Reaction Tap"));
@@ -294,7 +300,7 @@
   function setRoundHead(env, index) {
     const sub = document.querySelector(".game-head .muted");
     const spec = ROUNDS[index];
-    if (sub) sub.textContent = env.tr("Round {0} of 3 · {1} pts", String(index + 1), String(spec.pts));
+    if (sub) sub.textContent = env.tr("Round {0} of 3 · {1} pts", String(index + 1), String(Math.round(roundPts(env, index))));
   }
 
   async function playRound(env, ui, index, seed, clockIn) {
@@ -328,7 +334,7 @@
     function report() {
       if (!env.onRound) return;
       const soFar = env._rtParts ? env._rtParts.slice() : [];
-      soFar[index] = scoreRound(hits, spec.targets, reds, spec.pts);
+      soFar[index] = scoreRound(hits, spec.targets, reds, roundPts(env, index));
       let sum = 0;
       for (let i = 0; i < soFar.length; i++) sum += Number(soFar[i]) || 0;
       env.onRound(sum);
@@ -413,7 +419,7 @@
     if (!clockIn) clock.stop();
     live.forEach(dot => { if (dot.off) dot.off(); });
     arena.querySelectorAll(".rt-dot").forEach(el => el.remove());
-    const raw = scoreRound(hits, spec.targets, reds, spec.pts);
+    const raw = scoreRound(hits, spec.targets, reds, roundPts(env, index));
     return { hits: hits, reds: reds, raw: raw, targets: spec.targets };
   }
 
@@ -470,7 +476,7 @@
     LEAD_MS: LEAD_MS, VIS_MIN: VIS_MIN, VIS_FLOOR: VIS_FLOOR,
     TIMING: TIMING, DAY_TIMING: DAY_TIMING,
     HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
-    on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
+    on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, scaleOf: scaleOf, roundPts: roundPts,
     timingFor: timingFor, lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize,
     scoreRound: scoreRound, scoreTotal: scoreTotal,
     rngFor: rngFor, planRound: planRound, makeClock: makeClock, run: run

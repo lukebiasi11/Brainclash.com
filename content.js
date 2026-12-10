@@ -1441,6 +1441,22 @@ window.CONTENT = {
           "lon": 37.6208
         }
       ]
+    },
+
+    // 2026-12-10: 2 pins (Munich easy; Sagrada Família medium-hard, Luke's landmark pin: admin feedback #207 asked for a known landmark people enjoy; replaced Buckingham Palace).
+    {
+      "pins": [
+        {
+          "name": "Munich, Germany",
+          "lat": 48.1374,
+          "lon": 11.5755
+        },
+        {
+          "name": "Sagrada Família, Barcelona, Spain",
+          "lat": 41.4037,
+          "lon": 2.1743
+        }
+      ]
     }
 
   ],
@@ -2946,6 +2962,41 @@ window.CONTENT = {
         ]
       ],
       "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
+    },
+
+    // 2026-12-10: one 5-event timeline, world headlines everyone remembers (Berlin Wall falls 1989, France World Cup 1998, millennium 2000, bin Laden 2011, COVID-19 pandemic 2020).
+    // Luke admin feedback #208: the daring-feats set was "Too niche. Not familiar."
+    {
+      "type": "timeline",
+      "theme": "Headlines the whole world remembers",
+      "events": [
+        [
+          "🧱",
+          "The Berlin Wall falls",
+          1989
+        ],
+        [
+          "⚽",
+          "France wins the World Cup on home soil, beating Brazil 3-0 in the final",
+          1998
+        ],
+        [
+          "🎆",
+          "The world celebrates the start of the new millennium",
+          2000
+        ],
+        [
+          "🎯",
+          "U.S. forces kill Osama bin Laden in Pakistan",
+          2011
+        ],
+        [
+          "🦠",
+          "The WHO declares COVID-19 a pandemic",
+          2020
+        ]
+      ],
+      "explain": "On Nov 9, 1989, the crossings opened and crowds began tearing down the Wall that had split Berlin since 1961. France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
     }
 
   ],
@@ -5459,6 +5510,93 @@ window.CONTENT = {
         },
         "explain": "Thank Me Later (June 15, 2010), Take Care (Nov 15, 2011), Nothing Was the Same (Sept 24, 2013), Views (April 29, 2016), Scorpion (June 29, 2018) (Drake albums discography, Wikipedia; Billboard)."
       }
+    ],
+
+    // 2026-12-10: Spotlight/MVP (holiday-hits singer/song match, Odell Beckham Jr. career-path reveal, Dwayne Johnson movie order with pairScoring).
+    [
+      {
+        "type": "match",
+        "kind": "singer",
+        "visual": "🎄",
+        "q": "Holiday hits: match each singer to the Christmas song they're famous for.",
+        "left": [
+          "José Feliciano",
+          "Bing Crosby",
+          "Brenda Lee",
+          "Kelly Clarkson"
+        ],
+        "right": [
+          "\"Rockin' Around the Christmas Tree\"",
+          "\"Underneath the Tree\"",
+          "\"Feliz Navidad\"",
+          "\"White Christmas\""
+        ],
+        "pairs": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "hint": {
+          "en": "Tap a singer, then their Christmas song, to pair them.",
+          "es": "Toca a un cantante y luego su canción navideña para emparejarlos."
+        },
+        "explain": "José Feliciano wrote and recorded \"Feliz Navidad\" in 1970. Bing Crosby's \"White Christmas\" (1942) is listed by Guinness World Records as the best-selling physical single of all time, with an estimated 50 million copies sold. Brenda Lee recorded \"Rockin' Around the Christmas Tree\" in 1958 at 13, and it finally hit No. 1 on the Billboard Hot 100 in December 2023. Kelly Clarkson released \"Underneath the Tree\" in 2013 on her album Wrapped in Red."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Name this NFL star from his career stops, in order.",
+        "clues": [
+          "He began his NFL career in 2014 as a first-round pick at wide receiver.",
+          "After five seasons with the New York Giants, he was traded to the Cleveland Browns in 2019.",
+          "He joined the Los Angeles Rams in 2021 and won a Super Bowl that season."
+        ],
+        "answer": "Odell Beckham Jr.",
+        "accept": [
+          "Odell Beckham Jr.",
+          "Odell Beckham",
+          "Odell Beckham Junior",
+          "OBJ",
+          "Odell Beckam",
+          "Odell Beckum",
+          "Odel Beckham",
+          "Odell Beckhem",
+          "o.b.j.",
+          "beckham jr",
+          "beckham jr.",
+          "odell",
+          "odel",
+          "odelle"
+        ],
+        "wrong": [
+          "beckham",
+          "david beckham",
+          "victor cruz",
+          "eli manning"
+        ],
+        "explain": "Odell Beckham Jr. went No. 12 overall to the New York Giants in the 2014 NFL draft out of LSU, was traded to the Cleveland Browns in March 2019, and joined the Los Angeles Rams in November 2021, winning Super Bowl LVI that season (NFL.com; Pro Football Reference)."
+      },
+      {
+        "type": "order",
+        "kind": "actor",
+        "visual": "🎬",
+        "pairScoring": true,
+        "q": "Put these Dwayne Johnson movies in order of release, earliest first.",
+        "items": [
+          "The Scorpion King",
+          "Fast Five",
+          "San Andreas",
+          "Jumanji: Welcome to the Jungle",
+          "Black Adam"
+        ],
+        "hint": {
+          "en": "Drag the movies into release order, earliest at the top.",
+          "es": "Arrastra las películas en orden de estreno, la más antigua arriba."
+        },
+        "explain": "The Scorpion King (2002) was his first leading role. Fast Five (2011) was his first Fast & Furious film, as Luke Hobbs. Then came San Andreas (2015), Jumanji: Welcome to the Jungle (2017) and Black Adam (2022) (Wikipedia: Dwayne Johnson filmography; Box Office Mojo)."
+      }
     ]
 
   ],
@@ -5898,6 +6036,39 @@ window.CONTENT = {
             "MUSTANG",
             "BRONCO",
             "EXPLORER"
+          ],
+          "pts": 400
+        }
+      ]
+    },
+
+    // 2026-12-10 Clusters (winter set: decorations, winter wear, things that melt).
+    {
+      "groups": [
+        {
+          "name": "Christmas decorations",
+          "words": [
+            "WREATH",
+            "GARLAND",
+            "ORNAMENT"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "SNOW ___",
+          "words": [
+            "FLAKE",
+            "CONE",
+            "ANGEL"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "Things that melt",
+          "words": [
+            "ICE CUBE",
+            "SNOW",
+            "POPSICLE"
           ],
           "pts": 400
         }
@@ -7189,6 +7360,8 @@ window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"a
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 // 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
+// 2026-12-10 DRAFT (not approved): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Berlin Wall falls 1989, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
 // change the split for that day. A day with no entry here keeps its game-only 1,000-point slot 5.
@@ -7201,6 +7374,24 @@ window.THINK_RIDDLES["2026-12-09"] = {
   aliases: ["a big hole", "a deep hole", "hole in the ground", "a hole in the ground", "a pit", "pit"],
   wrong: ["home", "hale", "hose", "hope", "holy", "hold", "hoe"],  // one-letter slips of "hole" that are other words
   explain: "A hole. Every scoop of dirt you take out makes it bigger."
+};
+// 2026-12-10 DRAFT (not approved): Think Fast part 1 is a GUESSTIMATE (Luke, Dec 9: drop the fence riddle; "What's in the Box?" style).
+// George Washington's nose on Mount Rushmore is 21 ft (6.4 m) (National Park Service, "How Big Are The Heads?").
+// Scoring (closeness, partial credit, max 250): full points within ±5% of 21 ft; then straight down to 0 at ±50% or more.
+window.THINK_RIDDLES["2026-12-10"] = {
+  part: "guesstimate",
+  pts: 250,
+  q: "Guesstimate: How long is George Washington's nose on Mount Rushmore?",
+  answer: 21,
+  unit: "feet",
+  min: 0,
+  max: 60,
+  step: 1,
+  typed: true,
+  fullWithinPct: 5,
+  zeroAtPct: 50,
+  source: "National Park Service",
+  explain: "George Washington's nose on Mount Rushmore is 21 feet (6.4 m) long, and his whole head is 60 feet tall (National Park Service)."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

@@ -808,6 +808,18 @@ window.CONTENT_ES = {
           "name": "Moscú, Rusia"
         }
       ]
+    },
+
+    // 2026-12-10.
+    {
+      "pins": [
+        {
+          "name": "Múnich, Alemania"
+        },
+        {
+          "name": "Sagrada Família, Barcelona, España"
+        }
+      ]
     }
 
   ], "history": [
@@ -2651,6 +2663,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Napster se lanzó el 1 de junio de 1999 (Computing History; BBC; Los Angeles Times). Apple abrió la iTunes Music Store el 28 de abril de 2003, con canciones a 99 centavos de dólar cada una (Apple Newsroom; MacRumors). El T-Mobile G1, el primer teléfono Android, salió a la venta en EE. UU. el 22 de octubre de 2008 (T-Mobile Newsroom; TechCrunch). Disney+ se lanzó en EE. UU. el 12 de noviembre de 2019 (The Walt Disney Company). Threads, la app de texto de Meta creada por Instagram, se lanzó el 5 de julio de 2023 (Instagram; Reuters)."
+    },
+
+    // 2026-12-10.
+    {
+      "theme": "Titulares que el mundo entero recuerda",
+      "events": [
+        [
+          null,
+          "Cae el Muro de Berlín",
+          null
+        ],
+        [
+          null,
+          "Francia gana el Mundial en casa y vence 3-0 a Brasil en la final",
+          null
+        ],
+        [
+          null,
+          "El mundo celebra el inicio del nuevo milenio",
+          null
+        ],
+        [
+          null,
+          "Fuerzas de EE. UU. matan a Osama bin Laden en Pakistán",
+          null
+        ],
+        [
+          null,
+          "La OMS declara que la COVID-19 es una pandemia",
+          null
+        ]
+      ],
+      "explain": "El 9 de noviembre de 1989, se abrieron los pasos fronterizos y la multitud empezó a derribar el Muro que había dividido Berlín desde 1961. Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
     }
 
   ], "sports": [
@@ -4582,6 +4627,93 @@ window.CONTENT_ES = {
         },
         "explain": "Thank Me Later (15 de junio de 2010), Take Care (15 de noviembre de 2011), Nothing Was the Same (24 de septiembre de 2013), Views (29 de abril de 2016), Scorpion (29 de junio de 2018) (discografía de álbumes de Drake, Wikipedia; Billboard)."
       }
+    ],
+
+    // 2026-12-10.
+    [
+      {
+        "type": "match",
+        "kind": "singer",
+        "visual": "🎄",
+        "q": "Éxitos navideños: relaciona a cada cantante con la canción de Navidad por la que es famoso.",
+        "left": [
+          "José Feliciano",
+          "Bing Crosby",
+          "Brenda Lee",
+          "Kelly Clarkson"
+        ],
+        "right": [
+          "\"Rockin' Around the Christmas Tree\"",
+          "\"Underneath the Tree\"",
+          "\"Feliz Navidad\"",
+          "\"White Christmas\""
+        ],
+        "pairs": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "hint": {
+          "en": "Tap a singer, then their Christmas song, to pair them.",
+          "es": "Toca a un cantante y luego su canción navideña para emparejarlos."
+        },
+        "explain": "José Feliciano escribió y grabó \"Feliz Navidad\" en 1970. \"White Christmas\" (1942), de Bing Crosby, figura en Guinness World Records como el sencillo físico más vendido de todos los tiempos, con unas 50 millones de copias vendidas. Brenda Lee grabó \"Rockin' Around the Christmas Tree\" en 1958, a los 13 años, y por fin llegó al n.º 1 del Billboard Hot 100 en diciembre de 2023. Kelly Clarkson lanzó \"Underneath the Tree\" en 2013, en su álbum Wrapped in Red."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
+        "clues": [
+          "Comenzó su carrera en la NFL en 2014 como selección de primera ronda en la posición de receptor abierto.",
+          "Tras cinco temporadas con los New York Giants, fue cambiado a los Cleveland Browns en 2019.",
+          "Se unió a Los Angeles Rams en 2021 y ganó un Super Bowl esa misma temporada."
+        ],
+        "answer": "Odell Beckham Jr.",
+        "accept": [
+          "Odell Beckham Jr.",
+          "Odell Beckham",
+          "Odell Beckham Junior",
+          "OBJ",
+          "Odell Beckam",
+          "Odell Beckum",
+          "Odel Beckham",
+          "Odell Beckhem",
+          "o.b.j.",
+          "beckham jr",
+          "beckham jr.",
+          "odell",
+          "odel",
+          "odelle"
+        ],
+        "wrong": [
+          "beckham",
+          "david beckham",
+          "victor cruz",
+          "eli manning"
+        ],
+        "explain": "Odell Beckham Jr. fue la selección número 12 del draft de la NFL de 2014 por los New York Giants, saliendo de LSU, fue cambiado a los Cleveland Browns en marzo de 2019 y se unió a Los Angeles Rams en noviembre de 2021, con quienes ganó el Super Bowl LVI esa temporada (NFL.com; Pro Football Reference)."
+      },
+      {
+        "type": "order",
+        "kind": "actor",
+        "visual": "🎬",
+        "pairScoring": true,
+        "q": "Ordena estas películas de Dwayne Johnson por fecha de estreno, de la más antigua a la más reciente.",
+        "items": [
+          "El rey escorpión (The Scorpion King)",
+          "Rápidos y furiosos: 5in control (Fast Five)",
+          "Terremoto: La falla de San Andrés (San Andreas)",
+          "Jumanji: En la selva (Jumanji: Welcome to the Jungle)",
+          "Black Adam"
+        ],
+        "hint": {
+          "en": "Drag the movies into release order, earliest at the top.",
+          "es": "Arrastra las películas en orden de estreno, la más antigua arriba."
+        },
+        "explain": "El rey escorpión (The Scorpion King, 2002) fue su primer papel protagónico. Rápidos y furiosos: 5in control (Fast Five, 2011) fue su primera película de Rápidos y furiosos, como Luke Hobbs. Después llegaron Terremoto: La falla de San Andrés (San Andreas, 2015), Jumanji: En la selva (Jumanji: Welcome to the Jungle, 2017) y Black Adam (2022) (Wikipedia: filmografía de Dwayne Johnson; Box Office Mojo)."
+      }
     ]
 
   ], "thinkFast": [
@@ -5815,6 +5947,38 @@ window.CONTENT_ES = {
         "pts": 400
       }
     ]
+  },
+  // 2026-12-10.
+  {
+    "groups": [
+      {
+        "name": "Adornos navideños",
+        "words": [
+          "CORONA",
+          "GUIRNALDA",
+          "ESFERA"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "___ DE NIEVE",
+        "words": [
+          "COPO",
+          "TORMENTA",
+          "ÁNGEL"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Cosas que se derriten",
+        "words": [
+          "CUBITO DE HIELO",
+          "NIEVE",
+          "PALETA HELADA"
+        ],
+        "pts": 400
+      }
+    ]
   }
  ],
  "oddOneOut": [
@@ -6094,4 +6258,10 @@ window.THINK_RIDDLES_ES["2026-12-09"] = {
   aliases: ["un hoyo", "hoyo", "hoyos", "un hueco", "hueco", "huecos", "un hoyo grande", "un agujero grande"],
   wrong: ["hoy", "hoya", "hoja", "hueso", "huevo", "hielo"],  // one-letter slips that are other words
   explain: "Un agujero. Cada palada de tierra que sacas lo hace más grande."
+};
+window.THINK_RIDDLES_ES["2026-12-10"] = {
+  q: "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?",
+  unit: "pies (ft)",
+  source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
+  explain: "La nariz de George Washington en el Monte Rushmore mide 21 pies (6,4 m), y su cabeza entera mide 60 pies de alto (Servicio de Parques Nacionales de EE. UU.)."
 };
