@@ -1443,7 +1443,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-10: 2 pins (Munich easy; Buckingham Palace medium-hard, Luke's landmark pin: admin feedback #207 asked for a known landmark people enjoy).
+    // 2026-12-10: 2 pins (Munich easy; Sagrada Família medium-hard, Luke's landmark pin: admin feedback #207 asked for a known landmark people enjoy; replaced Buckingham Palace).
     {
       "pins": [
         {
@@ -1452,9 +1452,9 @@ window.CONTENT = {
           "lon": 11.5755
         },
         {
-          "name": "Buckingham Palace, London, UK",
-          "lat": 51.5008,
-          "lon": -0.1419
+          "name": "Sagrada Família, Barcelona, Spain",
+          "lat": 41.4037,
+          "lon": 2.1743
         }
       ]
     }
@@ -2964,12 +2964,17 @@ window.CONTENT = {
       "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     },
 
-    // 2026-12-10: one 5-event timeline, world headlines everyone remembers (France World Cup 1998, millennium 2000, Lehman 2008, bin Laden 2011, COVID-19 pandemic 2020).
+    // 2026-12-10: one 5-event timeline, world headlines everyone remembers (Chernobyl 1986, France World Cup 1998, millennium 2000, bin Laden 2011, COVID-19 pandemic 2020).
     // Luke admin feedback #208: the daring-feats set was "Too niche. Not familiar."
     {
       "type": "timeline",
       "theme": "Headlines the whole world remembers",
       "events": [
+        [
+          "☢️",
+          "The Chernobyl nuclear disaster strikes the Soviet Union",
+          1986
+        ],
         [
           "⚽",
           "France wins the World Cup on home soil, beating Brazil 3-0 in the final",
@@ -2979,11 +2984,6 @@ window.CONTENT = {
           "🎆",
           "The world celebrates the start of the new millennium",
           2000
-        ],
-        [
-          "📉",
-          "Lehman Brothers collapses, deepening the global financial crisis",
-          2008
         ],
         [
           "🎯",
@@ -2996,7 +2996,7 @@ window.CONTENT = {
           2020
         ]
       ],
-      "explain": "France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). Lehman Brothers filed for bankruptcy on Sept 15, 2008, the largest bankruptcy in U.S. history, deepening the global financial crisis (Reuters; Bloomberg). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
+      "explain": "On April 26, 1986, reactor 4 at the Chernobyl nuclear power plant exploded near Pripyat, Ukraine, then part of the Soviet Union (IAEA). France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
     }
 
   ],
@@ -7360,7 +7360,7 @@ window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"a
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 // 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
-// 2026-12-10 DRAFT (not approved): World (Munich, Buckingham Palace), Time Warp (daring feats and rescues, Glenn to Shatner), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
+// 2026-12-10 DRAFT (not approved): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Chernobyl 1986, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to

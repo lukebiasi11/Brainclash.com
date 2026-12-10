@@ -38,14 +38,23 @@ t("dec9 word game is still Word Bridge", B.getDailySet("2026-12-09").wordGame.id
 t("dec8 word game is still Unscramble", B.getDailySet("2026-12-08").wordGame.id, "flip");
 // World Rush
 const w = C.worldRush[o.worldRush];
-t("dec10 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Munich, Germany@48.1374,11.5755|Buckingham Palace, London, UK@51.5008,-0.1419");
-t("dec10 world ES", E.worldRush[o.worldRush].pins.map(p => p.name).join("|"), "Múnich, Alemania|Palacio de Buckingham, Londres, Reino Unido");
+t("dec10 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Munich, Germany@48.1374,11.5755|Sagrada Família, Barcelona, Spain@41.4037,2.1743");
+t("dec10 world ES", E.worldRush[o.worldRush].pins.map(p => p.name).join("|"), "Múnich, Alemania|Sagrada Família, Barcelona, España");
 // Time Warp
 const h = C.history[o.history];
-t("dec10 timeline years spread and ordered", h.events.map(e => e[2]).join(), "1998,2000,2008,2011,2020");
+t("dec10 timeline years spread and ordered", h.events.map(e => e[2]).join(), "1986,1998,2000,2011,2020");
 t("dec10 timeline theme", h.theme, "Headlines the whole world remembers");
 t("dec10 ES timeline theme", E.history[o.history].theme, "Titulares que el mundo entero recuerda");
-t("dec10 timeline EN events", h.events.map(e => e[1]).join(" | "), "France wins the World Cup on home soil, beating Brazil 3-0 in the final | The world celebrates the start of the new millennium | Lehman Brothers collapses, deepening the global financial crisis | U.S. forces kill Osama bin Laden in Pakistan | The WHO declares COVID-19 a pandemic");
+t("dec10 timeline EN events", h.events.map(e => e[1]).join(" | "), "The Chernobyl nuclear disaster strikes the Soviet Union | France wins the World Cup on home soil, beating Brazil 3-0 in the final | The world celebrates the start of the new millennium | U.S. forces kill Osama bin Laden in Pakistan | The WHO declares COVID-19 a pandemic");
+const hEs = E.history[o.history];
+t("dec10 ES timeline events (Luke swap: Chernobyl replaces Lehman)", hEs.events.map(e => e[1]).join(" | "), "Ocurre el desastre nuclear de Chernóbil en la Unión Soviética | Francia gana el Mundial en casa y vence 3-0 a Brasil en la final | El mundo celebra el inicio del nuevo milenio | Fuerzas de EE. UU. matan a Osama bin Laden en Pakistán | La OMS declara que la COVID-19 es una pandemia");
+t("dec10 no Lehman left", /lehman/i.test(JSON.stringify([h, hEs])), false);
+t("dec10 EN explain opens with Chernobyl 1986", h.explain.startsWith("On April 26, 1986, reactor 4 at the Chernobyl nuclear power plant exploded near Pripyat, Ukraine, then part of the Soviet Union (IAEA)."), true);
+t("dec10 ES explain opens with Chernobyl 1986", hEs.explain.startsWith("El 26 de abril de 1986, el reactor 4 de la central nuclear de Chernóbil explotó cerca de Prípiat, Ucrania, entonces parte de la Unión Soviética (OIEA)."), true);
+t("dec10 timeline 5 distinct years, strictly increasing", h.events.length === 5 && h.events.every((e, i) => i === 0 || h.events[i - 1][2] < e[2]), true);
+t("dec10 stored order is the correct order (1986 first)", h.events.map((e, i) => i).sort((a, b) => h.events[a][2] - h.events[b][2]).join(), "0,1,2,3,4");
+t("dec10 stored order scores full", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
+t("dec10 Chernobyl moved to the end scores less", sandbox.DGScore.timelineScore(h.events, [1, 2, 3, 4, 0], 1000).pts < 1000, true);
 t("dec10 ES timeline has 5 names and no years", E.history[o.history].events.every(e => e[0] === null && e[2] === null && typeof e[1] === "string" && e[1].length > 5), true);
 // Spotlight
 const sEn = C.sports[o.sports], sEs = E.sports[o.sports];

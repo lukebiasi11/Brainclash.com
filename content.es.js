@@ -817,7 +817,7 @@ window.CONTENT_ES = {
           "name": "Múnich, Alemania"
         },
         {
-          "name": "Palacio de Buckingham, Londres, Reino Unido"
+          "name": "Sagrada Família, Barcelona, España"
         }
       ]
     }
@@ -2671,17 +2671,17 @@ window.CONTENT_ES = {
       "events": [
         [
           null,
+          "Ocurre el desastre nuclear de Chernóbil en la Unión Soviética",
+          null
+        ],
+        [
+          null,
           "Francia gana el Mundial en casa y vence 3-0 a Brasil en la final",
           null
         ],
         [
           null,
           "El mundo celebra el inicio del nuevo milenio",
-          null
-        ],
-        [
-          null,
-          "Quiebra Lehman Brothers y se agrava la crisis financiera mundial",
           null
         ],
         [
@@ -2695,7 +2695,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). Lehman Brothers se declaró en quiebra el 15 de septiembre de 2008, la mayor quiebra de la historia de EE. UU., lo que agravó la crisis financiera mundial (Reuters; Bloomberg). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
+      "explain": "El 26 de abril de 1986, el reactor 4 de la central nuclear de Chernóbil explotó cerca de Prípiat, Ucrania, entonces parte de la Unión Soviética (OIEA). Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
     }
 
   ], "sports": [
