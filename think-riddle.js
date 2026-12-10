@@ -45,7 +45,7 @@
     if (!e || partTypeOf(e) !== "guesstimate") return null;
     const es = lang === "es" ? (tableEs()[key] || {}) : {};
     const pick = f => (es[f] != null && es[f] !== "") ? es[f] : e[f];
-    const full = Number(e.fullWithinPct), zero = Number(e.zeroAtPct);
+    const full = Number(e.fullWithinPct), zero = Number(e.zeroAt != null ? e.zeroAt : e.zeroAtPct);  // optional `zeroAt` (alias of zeroAtPct), default 50
     return { q: pick("q"), answer: Number(e.answer), unit: pick("unit") || "", min: Number(e.min), max: Number(e.max),
       step: Number(e.step) > 0 ? Number(e.step) : 1, typed: e.typed !== false,
       fullWithinPct: Number.isFinite(full) && full >= 0 ? full : 5, zeroAtPct: Number.isFinite(zero) && zero > 0 ? zero : 50,

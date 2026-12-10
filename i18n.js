@@ -212,6 +212,8 @@
     "Add a name": "Agregar un nombre",
     "Join the leaderboard": "Unirme a la clasificación",
     "Close": "Cerrar",
+    "Tap the photo to see it larger": "Toca la foto para verla más grande",
+    "Photo": "Foto",
     "Player {0}": "Jugador {0}",
     "Automatic name": "Nombre automático",
     "Couldn't load": "No se pudo cargar",
