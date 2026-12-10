@@ -1628,12 +1628,13 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
   body.in-game .game-body.reveal-play.rv-over .reveal-scroll{flex:0 1 auto;min-height:min-content;overflow:visible}
   body.in-game .game-body.reveal-play.rv-over .reveal-clues{display:none}
 }
-/* 4. Match result on phones: a long film title ("Batman v Superman: Dawn of Justice (2016)") wrapped to 3 lines and
-   spilled ~2px out of the top and bottom of its 44px chip. Make the result chips compact on phones <= 600 wide
-   (10.5px text, tighter padding, smaller number badge) so that title fits on 2 lines inside the chip. The board keeps
-   main's sizing on purpose: giving it its full natural height made the fit-to-screen pass shrink the prompt and
-   explanation to ~68% at 360x740. */
+/* 4. Match result on phones (<= 600 wide): the board is a flex item that shrinks, so on Dec 10 it was squeezed to ~30px
+   at 360x740 and the chips (44px each) were all cut off. Give the board and the text blocks their natural height, keep
+   them at full size (the fit pass would otherwise zoom the text to ~68%), and let the card scroll; the sticky Next bar
+   keeps Next reachable. Result chips are compact on phones so a long title stays inside its chip. */
 @media (max-width:600px){
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal){overflow-y:auto;overflow-x:hidden}
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal) > *{zoom:1 !important;flex-shrink:0}
   body.in-game .game-body:has(> .match-board):has(> .order-reveal) .match-chip{font-size:10.5px;padding:3px 6px;gap:4px}
   body.in-game .game-body:has(> .match-board):has(> .order-reveal) .match-chip .match-label{line-height:1.15}
   body.in-game .game-body:has(> .match-board):has(> .order-reveal) .match-num{width:18px;height:18px;font-size:10px}
