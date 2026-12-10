@@ -2671,7 +2671,7 @@ window.CONTENT_ES = {
       "events": [
         [
           null,
-          "Ocurre el desastre nuclear de Chernóbil en la Unión Soviética",
+          "Cae el Muro de Berlín",
           null
         ],
         [
@@ -2695,7 +2695,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "El 26 de abril de 1986, el reactor 4 de la central nuclear de Chernóbil explotó cerca de Prípiat, Ucrania, entonces parte de la Unión Soviética (OIEA). Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
+      "explain": "El 9 de noviembre de 1989, se abrieron los pasos fronterizos y la multitud empezó a derribar el Muro que había dividido Berlín desde 1961. Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
     }
 
   ], "sports": [
