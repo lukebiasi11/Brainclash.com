@@ -1643,3 +1643,10 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
   body.in-game .match-col{display:grid;grid-template-rows:repeat(4,minmax(64px,auto));align-content:start}
   body.in-game .match-chip{flex:none}
 }
+
+/* Owner-only "bot / real" tags on the daily leaderboard (draft; only shown when the server allows the viewer). */
+.day-board[data-seed-view="1"] .board-row{grid-template-columns:2.4rem minmax(0,1fr) auto auto}
+.board-seed-tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800;letter-spacing:.02em;line-height:1.5;white-space:nowrap}
+.board-seed-bot{background:#f3d6d2;color:#8a2a1f;border:1px dashed #8a2a1f}
+.board-seed-real{background:#d9efdc;color:#1f6b32;border:1px solid #1f6b32}
+.board-seed-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 6px;font-size:.8rem;opacity:.85}
