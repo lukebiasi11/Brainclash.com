@@ -129,3 +129,13 @@ t("plan carries guess", TR.plan(D, "en").guess.answer, 21);
 t("detail guesstimate/game", TR.detail(D, 119, 612), "119/612");
 console.log(fail ? `dec10.test.js: ${fail} failed, ${pass} passed` : `dec10.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;
+
+// Luke, Dec 10: guesstimate slider has no -10/-1/+1/+10 step buttons and no scale labels under the bar; drag the bar (arrow keys on the native range still work).
+{
+  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(__dirname, "..", "style.css"), "utf8");
+  const sq = app.slice(app.indexOf("function sliderQuestion("), app.indexOf("function liftGuesstimateTail("));
+  t("slider: no step-button (nudge) row", !/nudge-row/.test(sq) && !/class: "btn nudge"/.test(sq), true);
+  t("slider: nudge CSS removed", !/\.nudge/.test(css), true);
+  t("slider: big selected-value readout and native range kept", /slider-readout/.test(sq) && /class: "slider-range", type: "range"/.test(sq), true);
+}
