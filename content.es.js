@@ -5964,7 +5964,7 @@ window.CONTENT_ES = {
         "name": "___ DE NIEVE",
         "words": [
           "COPO",
-          "CONO",
+          "TORMENTA",
           "ÁNGEL"
         ],
         "pts": 300
@@ -6261,7 +6261,7 @@ window.THINK_RIDDLES_ES["2026-12-09"] = {
 };
 window.THINK_RIDDLES_ES["2026-12-10"] = {
   q: "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?",
-  unit: "pies",
+  unit: "pies (ft)",
   source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
   explain: "La nariz de George Washington en el Monte Rushmore mide 21 pies (6,4 m), y su cabeza entera mide 60 pies de alto (Servicio de Parques Nacionales de EE. UU.)."
 };

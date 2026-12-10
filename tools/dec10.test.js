@@ -38,7 +38,7 @@ t("dec9 word game is still Word Bridge", B.getDailySet("2026-12-09").wordGame.id
 t("dec8 word game is still Unscramble", B.getDailySet("2026-12-08").wordGame.id, "flip");
 // World Rush
 const w = C.worldRush[o.worldRush];
-t("dec10 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Munich, Germany@48.1374,11.5755|Buckingham Palace, London, UK@51.5009,-0.1429");
+t("dec10 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Munich, Germany@48.1374,11.5755|Buckingham Palace, London, UK@51.5008,-0.1419");
 t("dec10 world ES", E.worldRush[o.worldRush].pins.map(p => p.name).join("|"), "Múnich, Alemania|Palacio de Buckingham, Londres, Reino Unido");
 // Time Warp
 const h = C.history[o.history];
@@ -73,7 +73,7 @@ const cl = C.connections[o.connections], clEs = E.connections[o.connections];
   const all = c.groups.flatMap(g => g.words); t("dec10 clusters " + i + " 9 unique words", new Set(all).size, 9);
 });
 t("dec10 clusters EN groups (FC fix: ICE CUBE, SNOW)", JSON.stringify(cl.groups.map(g => [g.name].concat(g.words))), JSON.stringify([["Christmas decorations","WREATH","GARLAND","ORNAMENT"],["SNOW ___","FLAKE","CONE","ANGEL"],["Things that melt","ICE CUBE","SNOW","POPSICLE"]]));
-t("dec10 clusters ES groups (FC fix: MANOPLAS, CUBITO DE HIELO, NIEVE)", JSON.stringify(clEs.groups.map(g => [g.name].concat(g.words))), JSON.stringify([["Adornos navideños","CORONA","GUIRNALDA","ESFERA"],["___ DE NIEVE","COPO","CONO","ÁNGEL"],["Cosas que se derriten","CUBITO DE HIELO","NIEVE","PALETA HELADA"]]));
+t("dec10 clusters ES groups (FC fix: MANOPLAS, CUBITO DE HIELO, NIEVE)", JSON.stringify(clEs.groups.map(g => [g.name].concat(g.words))), JSON.stringify([["Adornos navideños","CORONA","GUIRNALDA","ESFERA"],["___ DE NIEVE","COPO","TORMENTA","ÁNGEL"],["Cosas que se derriten","CUBITO DE HIELO","NIEVE","PALETA HELADA"]]));
 // Slot 5: riddle (250) + Reaction Tap (750)
 const TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap;
 t("dec10 is a riddle day", TR.on(D), true);
@@ -96,7 +96,7 @@ t("dec10 has no riddle text", TR.riddleFor(D, "en"), null);
 const gEn = TR.guessFor(D, "en"), gEs = TR.guessFor(D, "es");
 t("guesstimate EN q", gEn.q, "Guesstimate: How long is George Washington's nose on Mount Rushmore?");
 t("guesstimate ES q", gEs.q, "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?");
-t("guesstimate answer 21 feet (NPS 21 ft)", [gEn.answer, gEn.unit, gEs.unit].join("|"), "21|feet|pies");
+t("guesstimate answer 21 feet (NPS 21 ft)", [gEn.answer, gEn.unit, gEs.unit].join("|"), "21|feet|pies (ft)");
 t("guesstimate source", [gEn.source, gEs.source].join("|"), "National Park Service|Servicio de Parques Nacionales de EE. UU. (NPS)");
 t("guesstimate slider 0-60 step 1, typed", [gEn.min, gEn.max, gEn.step, gEn.typed].join("|"), "0|60|1|true");
 t("guesstimate band 5% / 50%", [gEn.fullWithinPct, gEn.zeroAtPct].join("|"), "5|50");
