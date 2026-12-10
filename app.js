@@ -2320,7 +2320,7 @@ function sliderQuestion(body, q, value, seconds, done) {
   const tol = q.tolerance == null ? 0 : q.tolerance;
   const percent = q.scale === "percent";
   const perPct = q.per_pct == null ? 20 : q.per_pct;
-  let valueNow = window.Answers.sliderStart(min, max, step);
+  let valueNow = q.start != null && Number.isFinite(Number(q.start)) ? sliderSnap(Number(q.start), min, max, step) : window.Answers.sliderStart(min, max, step);
   let over = false;
   const banked = bankedPartial();
   const art = sliderArt(q);
@@ -3025,6 +3025,7 @@ function thinkFastGuesstimate(plan, then) {
   slotBank = 0;
   sliderQuestion(body, { type: "slider", kind: "guesstimate", prompt: g.q, min: g.min, max: g.max, step: g.step, answer: g.answer,
     unit: g.unit, typed: g.typed, explain: g.explain, source: g.source,
+    start: g.start,
     bandScore: { answer: g.answer, fullWithinPct: g.fullWithinPct, zeroAtPct: g.zeroAtPct } }, plan.riddlePts, TBD.think, pts => {
     track(pts);
     nextBtn(actionBar(body), tr("Next: {0} →", tr(riddleGameName(session && session.key))), () => then(pts));
