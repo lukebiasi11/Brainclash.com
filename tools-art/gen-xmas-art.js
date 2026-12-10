@@ -22,12 +22,15 @@ ornament("ornament-red.svg", C.red, "#fff", `<path d="M6 60 Q30 74 54 60" fill="
 ornament("ornament-gold.svg", C.gold, "#fff", `<path d="M12 48 L30 90 L48 48" fill="none" stroke="${C.red}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><circle cx="30" cy="62" r="5" fill="${C.red}"/>`);
 ornament("ornament-green.svg", C.lgreen, "#fff", `<path d="M10 52 L50 52 M8 62 L52 62 M10 72 L50 72" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>`);
 
-// ---- snow hat for the logo ----
-write("hat.svg", svg("0 0 120 100", `
-  <path d="M14 82 C16 40 46 8 92 14 C84 24 86 38 96 50 C106 62 110 74 110 82 Z" fill="${C.red}" ${o(3.5)}/>
-  <path d="M40 24 C58 18 76 20 90 26" fill="none" stroke="${C.dred}" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-  <rect x="6" y="72" width="108" height="24" rx="12" fill="#fff" ${o(3.5)}/>
-  <circle cx="98" cy="14" r="12" fill="#fff" ${o(3.5)}/>`));
+// ---- Santa hat for the D in DAILY. The red body leans 10deg; the white brim stays level so it rests flat on the D.
+// viewBox 128x102. Key points (viewBox units): brim bottom edge y = 94, from x 20 to x 114; brim centre x = 67. ----
+write("hat.svg", svg("0 0 128 102", `
+  <g transform="rotate(10 63 80)">
+  <path d="M20 82 C20 42 42 14 76 12 C86 11 94 16 92 26 C90 34 88 42 94 54 C99 64 102 74 102 82 Z" fill="${C.red}" ${o(3.2)}/>
+  <path d="M40 32 C52 22 66 18 80 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+  <circle cx="86" cy="14" r="10" fill="#fff" ${o(3.2)}/>
+  </g>
+  <path d="M12 78 Q12 72 20 72 L106 72 Q114 72 114 78 L114 88 Q114 94 106 94 L20 94 Q12 94 12 88 Z" fill="#fff" ${o(3.2)}/>`));
 
 // ---- reindeer (side view, happy). Plain dark nose, scarf and bells. Original design. ----
 function reindeerBody(scale = 1) {

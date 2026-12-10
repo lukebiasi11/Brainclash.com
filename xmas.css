@@ -15,8 +15,7 @@ html.xmas .brand b{color:#fff}
 html.xmas .beta{background:var(--xm-pine);border-color:var(--xm-pine);color:#fff}
 /* hero + santa hat perched on the D */
 html.xmas .logo span{color:#fff}
-html.xmas .xm-hat{position:absolute;left:-.08em;top:-.1em;width:.5em;height:.42em;background:url(assets/xmas/hat.svg) center/contain no-repeat;transform:rotate(-14deg);pointer-events:none;animation:xm-hat 4.2s ease-in-out infinite;transform-origin:20% 90%}
-html.xmas .hero.small .xm-hat{width:.54em}
+html.xmas .xm-hat{position:absolute;left:0;top:0;width:0;height:0;background:url(assets/xmas/hat.svg) 0 0/100% 100% no-repeat;pointer-events:none}
 html.xmas .hero .tag b,html.xmas .hero .tag .n{background:var(--xm-pine);color:#FFE27A}
 html.xmas .date{background:var(--xm-red);color:#fff}
 /* category strips: candy-cane "next", mint "done", frosty "locked" */
@@ -82,10 +81,10 @@ html[data-xm-scene="home"] .xm-deco>.xm-s-home,html[data-xm-scene="intro"] .xm-d
 @keyframes xm-swing{from{transform:rotate(calc(var(--sw) * -1))}to{transform:rotate(var(--sw))}}
 html[data-xm-scene="home"] .xm-orn-layer .xm-orn-wrap{display:block}
 @media (max-width:899px){html .xm-orn-layer .xm-wide{display:none!important}}
-.xm-sleigh{top:5px;left:0;width:210px;height:72px;background:url(assets/xmas/sleigh.svg) center/contain no-repeat;transform:translateX(-260px);animation:xm-fly 18s linear 2.5s infinite;transition:opacity .4s}
+.xm-sleigh{top:0;left:0;width:210px;height:72px;background:url(assets/xmas/sleigh.svg) 0 0/100% 100% no-repeat;animation:xm-bob 4.6s ease-in-out infinite;transition:opacity .4s}
+.xm-sleigh.xm-hide{display:none!important}
+@keyframes xm-bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-5px) rotate(1.2deg)}}
 html.xm-scrolled .xm-sleigh{opacity:0}
-@keyframes xm-fly{0%{transform:translate(-260px,6px) rotate(3deg)}10%{transform:translate(-260px,6px) rotate(3deg)}50%{transform:translate(50vw,-4px) rotate(-2deg)}85%,100%{transform:translate(calc(100vw + 40px),8px) rotate(2deg)}}
-@media (min-width:900px){.xm-sleigh{width:300px;height:102px;top:14px}}
 .xm-tree{right:5%;bottom:84px;width:86px;height:118px;background:url(assets/xmas/tree.svg) bottom/contain no-repeat;transform-origin:50% 100%;animation:xm-sway 5s ease-in-out infinite alternate}
 .xm-gifts{left:4%;bottom:78px;width:126px;height:74px;background:url(assets/xmas/gifts.svg) bottom/contain no-repeat}
 .xm-frost{width:130px;height:130px;background:url(assets/xmas/frost-corner.svg) 0 0/100% 100% no-repeat}
@@ -112,7 +111,6 @@ html.xmas .cat-score{padding-bottom:50px}
 @keyframes xm-idle{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 @keyframes xm-wave{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
 @keyframes xm-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
-@keyframes xm-hat{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg)}}
 /* reduced motion: no snow canvas (JS), and every holiday animation stops */
 @media (prefers-reduced-motion:reduce){
   html.xmas .xm-deco *,html.xmas .xm-orn-layer *,html.xmas [class*="xm-"],html.xmas .intro::before,html.xmas .intro::after,html.xmas .wg-intro::before,html.xmas .wg-intro::after,html.xmas .cta .btn.primary.big{animation:none!important}

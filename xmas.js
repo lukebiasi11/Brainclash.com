@@ -22,7 +22,44 @@
   // Snow (and every moving decoration) is only ever allowed when the theme is on AND motion is not reduced.
   function motionOn(on, reduced) { return !!on && !reduced; }
   function reducedNow() { try { return !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
-  var api = { START: START, END: END, etKey: etKey, param: param, isOn: isOn, motionOn: motionOn, on: false, forced: false };
+  // Anton glyph metrics in em (font units / 1000), measured from the font file: ink box of the capital D,
+  // and the x position of the top corners of the D's flat top edge.
+  var D_GLYPH = { left: 0.0381, right: 0.4609, top: 0.8594, width: 0.4229, topLeft: 0.0381, topRight: 0.2744 };
+  // hat.svg canvas 128x102. The white brim is level; the red body leans. Outer edge of the brim's bottom (incl. stroke) y = 95.7,
+  // outer brim spans x 10.3..115.7 (centre 63).
+  var HAT = { aspect: 102 / 128, brimFrac: 95.7 / 102, brimCx: 63 / 128, brimW: 105.4 / 128 };
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  // Place the Santa hat so the bottom edge of its brim rests on the flat top of the D, tilted slightly.
+  // Everything is in em of the logo's own font, so it scales with the letter at every width.
+  function placeHat(logo, hat) {
+    var doc = logo.ownerDocument, win = doc.defaultView, cs = win.getComputedStyle(logo), fs = num(cs.fontSize);
+    if (!fs) return false;
+    if (win.getComputedStyle(logo).position === "static") logo.style.position = "relative";
+    var ctx = placeHat._ctx || (placeHat._ctx = doc.createElement("canvas").getContext("2d"));
+    ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    var probe = ctx.measureText("x"), asc = probe.fontBoundingBoxAscent, desc = probe.fontBoundingBoxDescent;
+    var node = logo.firstChild; if (!node || node.nodeType !== 3) return false;
+    var rg = doc.createRange(); rg.setStart(node, 0); rg.setEnd(node, 1);
+    var r = rg.getBoundingClientRect(), lr = logo.getBoundingClientRect();
+    if (!r.width) return false;
+    var baseline = r.top - lr.top + asc - num(cs.borderTopWidth) - num(cs.paddingTop);
+    var inkLeft = r.left - lr.left + ctx.measureText("D").actualBoundingBoxLeft - num(cs.borderLeftWidth) - num(cs.paddingLeft);
+    var glyphTop = baseline - D_GLYPH.top * fs;
+    var cx = (D_GLYPH.left + D_GLYPH.right) / 2 * fs;                 // centre of the D's ink, from its ink left edge
+    var hw = D_GLYPH.width * 1.12 / HAT.brimW * fs;                  // hat canvas width: the brim is a little wider than the letter
+    var hh = hw * HAT.aspect;
+    hat.style.width = hw.toFixed(2) + "px";
+    hat.style.height = hh.toFixed(2) + "px";
+    hat.style.left = (inkLeft + cx - HAT.brimCx * hw).toFixed(2) + "px";
+    // the brim's bottom edge rests on the D's top edge, sunk a hair so it reads as resting on it
+    hat.style.top = (glyphTop - HAT.brimFrac * hh + 0.012 * hh).toFixed(2) + "px";
+    // room the hat needs above the letter
+    var ext = HAT.brimFrac * hh + 0.02 * hh;
+    logo.style.setProperty("--xm-hat-ext", Math.ceil(ext) + "px");
+    logo.style.setProperty("--xm-dtop", Math.round(glyphTop) + "px");
+    return { ext: ext, glyphTop: glyphTop };
+  }
+  var api = { D_GLYPH: D_GLYPH, placeHat: placeHat, START: START, END: END, etKey: etKey, param: param, isOn: isOn, motionOn: motionOn, on: false, forced: false };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   var search = root.location ? root.location.search : "";
   api.forced = !!param(search);

@@ -131,10 +131,88 @@
       if (caps.length) { var m = /([\d,]+)\s*$/.exec(caps[caps.length - 1].textContent || ""); if (m) cap = Number(m[1].replace(/,/g, "")) || 5000; }
       return cap ? tot / cap * 5000 : 0;
     }
+    // Top area: keep the hat, the ornaments and the sleigh off every word.
+    function rect(el) { var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; }
+    function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+    function glyphBox(logo, from, to) {
+      var t = logo.firstChild; if (!t || t.nodeType !== 3) return null;
+      var rg = doc.createRange(); rg.setStart(t, from); rg.setEnd(t, to); return rg.getBoundingClientRect();
+    }
+    function heroInfo(logo) {
+      var lr = rect(logo);
+      var dtop = parseFloat(logo.style.getPropertyValue("--xm-dtop")) || 0, ext = parseFloat(logo.style.getPropertyValue("--xm-hat-ext")) || 0;
+      return { letterTop: lr.t + dtop, hatTop: lr.t + dtop - ext, daily: glyphBox(logo, 0, 5) };
+    }
+    // Phones: the EN/ES toggle sits in the top-left corner, right where the hat goes. Push the hero down just enough for the hat.
+    function headroom(logo) {
+      var hero = logo.closest(".hero");
+      if (!hero || hero.classList.contains("small")) return;
+      hero.style.marginTop = "";
+      var toggle = app.querySelector(":scope > .lang-toggle");
+      if (!toggle || getComputedStyle(toggle).position !== "absolute" || !toggle.getBoundingClientRect().height) return;
+      var info = heroInfo(logo), tb = rect(toggle).b;
+      var shift = Math.ceil(tb + 8 - info.hatTop);
+      if (shift > 0) hero.style.marginTop = shift + "px";
+    }
+    function layoutTop(logo) {
+      var hero = logo.closest(".hero");
+      if (!hero || hero.classList.contains("small")) return; // home hero only
+      if (getComputedStyle(logo).position === "static") logo.style.position = "relative";
+      headroom(logo);
+      var sleigh = deco.querySelector(".xm-sleigh");
+      if (!sleigh) return;
+      var info = heroInfo(logo), daily = info.daily; if (!daily) return;
+      var vw = doc.documentElement.clientWidth, ratio = 500 / 170;
+      var fa = root.getComputedStyle(hero, "::after"), fightersTop = null;
+      if (fa && fa.content && fa.content !== "none") { var hr = rect(hero); fightersTop = hr.b - num(fa.marginBottom) - num(fa.height); }
+      var date = hero.querySelector(".date");
+      var spot = null;
+      if (vw >= 900) {
+        // open sky to the left of DAILY, under the left ornaments, above the fighters
+        var left = 8, right = daily.left - 14, top = 6, bottom = fightersTop != null ? fightersTop - 10 : daily.b;
+        orn.querySelectorAll(".xm-orn-ball").forEach(function (b) { var r = b.getBoundingClientRect(); if (r.width && r.right < daily.left && r.left < vw * 0.4) top = Math.max(top, r.bottom + 10); });
+        var wpx = Math.min(right - left, (bottom - top) * ratio, 250);
+        if (wpx >= 110) spot = { l: left + (right - left - wpx) / 2, t: top + (bottom - top - wpx / ratio) / 2, w: wpx };
+      } else {
+        // phones/tablets: the open red panel to the right of DOSE, below the hanging ornaments
+        var dose = glyphBox(logo, 5, 5) , span = logo.querySelector("span");
+        if (span) { var rr = doc.createRange(); rr.selectNodeContents(span); dose = rr.getBoundingClientRect(); }
+        if (dose) {
+          var left3 = dose.right + 12, right3 = vw - 8;
+          var top3 = 6;
+          orn.querySelectorAll(".xm-orn-ball").forEach(function (b) { var r = b.getBoundingClientRect(); if (r.width && r.right > left3 - 20) top3 = Math.max(top3, r.bottom + 10); });
+          var bottom3 = dose.bottom - 6;
+          var wpx3 = Math.min(right3 - left3, (bottom3 - top3) * ratio);
+          if (wpx3 >= 70) spot = { l: left3 + (right3 - left3 - wpx3) / 2, t: top3 + (bottom3 - top3 - wpx3 / ratio) / 2, w: wpx3 };
+        }
+      }
+      if (spot && vw < 900) {
+        // safety: hide if the spot would touch the DOSE word or the tagline (the jagged red panel edge cuts in)
+        var span2 = logo.querySelector("span"), boxes = [];
+        if (span2) { var r2 = doc.createRange(); r2.selectNodeContents(span2); boxes.push(r2.getBoundingClientRect()); }
+        var tg = hero.querySelector(".tag"); if (tg) boxes.push(tg.getBoundingClientRect());
+        var sb = { l: spot.l, t: spot.t, r: spot.l + spot.w, b: spot.t + spot.w / ratio };
+        boxes.forEach(function (bx) { if (!(sb.r + 6 <= bx.left || bx.right + 6 <= sb.l || sb.b + 6 <= bx.top || bx.bottom + 6 <= sb.t)) spot = null; });
+      }
+      if (!spot) { sleigh.classList.add("xm-hide"); return; }
+      sleigh.classList.remove("xm-hide");
+      sleigh.style.width = Math.round(spot.w) + "px";
+      sleigh.style.height = Math.round(spot.w / ratio) + "px";
+      sleigh.style.top = Math.round(spot.t) + "px";
+      sleigh.style.left = Math.round(spot.l) + "px";
+    }
+    var relayout = function () { app.querySelectorAll(".hero .logo").forEach(function (lg) { var i = lg.querySelector(".xm-hat"); if (i && X.placeHat) X.placeHat(lg, i); layoutTop(lg); }); };
+    root.addEventListener("resize", relayout);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(relayout);
     function update() {
       var s = scene();
       if (s !== last) { last = s; de.setAttribute("data-xm-scene", s); if (X.snowScene) X.snowScene(s); }
-      app.querySelectorAll(".hero .logo").forEach(function (lg) { if (!lg.querySelector(".xm-hat")) { var i = doc.createElement("i"); i.className = "xm-hat"; i.setAttribute("aria-hidden", "true"); lg.append(i); } });
+      app.querySelectorAll(".hero .logo").forEach(function (lg) {
+        var i = lg.querySelector(".xm-hat");
+        if (!i) { i = doc.createElement("i"); i.className = "xm-hat"; i.setAttribute("aria-hidden", "true"); lg.append(i); }
+        if (X.placeHat) X.placeHat(lg, i);
+        layoutTop(lg);
+      });
       var board = app.querySelector(".day-board");
       if (s === "home" && board && !(board.previousElementSibling && board.previousElementSibling.classList.contains("xm-peek"))) {
         var pk = div("xm-peek"); pk.setAttribute("aria-hidden", "true"); pk.append(div("xm-peek-deer")); board.parentNode.insertBefore(pk, board);
