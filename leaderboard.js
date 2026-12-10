@@ -999,15 +999,42 @@
   // them from the device's anonymous sign-in, checked against private.board_seed_viewer.
   // Everyone else gets {"allowed": false} and no tags. The public board response is unchanged.
   const seedViewCache = {};
-  function storedBoardJwt() {
-    // Read the existing board sign-in only. Never create a new anonymous account just for this.
+  let seedViewLastAllowed = null;
+  let seedViewFreshP = null;
+  function readStoredBoardSession() {
     try {
       const raw = storage() && storage().getItem("sb-board-auth");
-      if (!raw) return "";
+      if (!raw) return null;
       const o = JSON.parse(raw);
-      const t = o && (o.access_token || (o.currentSession && o.currentSession.access_token));
-      return typeof t === "string" ? t : "";
-    } catch (e) { return ""; }
+      const sess = o && (o.access_token ? o : o.currentSession);
+      if (!sess || typeof sess.access_token !== "string") return null;
+      return sess;
+    } catch (e) { return null; }
+  }
+  function jwtExpiresSoon(jwt) {
+    try {
+      const part = String(jwt).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const p = JSON.parse(atob(part));
+      return !(Number(p.exp) * 1000 - Date.now() > 60000);
+    } catch (e) { return true; }
+  }
+
+  // Fresh board sign-in for the tag check. The stored access token only lasts an hour and nothing
+  // refreshes it while the player just looks at the board, so an expired one is refreshed through the
+  // existing board client (refresh token). Never creates a new anonymous account.
+  function freshBoardJwt() {
+    const sess = readStoredBoardSession();
+    if (!sess) return Promise.resolve("");
+    if (!jwtExpiresSoon(sess.access_token)) return Promise.resolve(sess.access_token);
+    // Expired and nothing to refresh with: skip the check rather than send a token the server will reject.
+    if (!sess.refresh_token) return Promise.resolve("");
+    if (seedViewFreshP) return seedViewFreshP;
+    seedViewFreshP = clientFor().then(supabase => supabase.auth.getSession()).then(got => {
+      const t = got && got.data && got.data.session && got.data.session.access_token;
+      seedViewFreshP = null;
+      return typeof t === "string" && t ? t : "";
+    }).catch(() => { seedViewFreshP = null; return ""; });
+    return seedViewFreshP;
   }
   function seedTag(kind) {
     return el("span", {
@@ -1038,32 +1065,50 @@
       rowsEl.parentNode.insertBefore(note, rowsEl);
     }
   }
+  function requestSeedView(day, sectionId, jwt) {
+    const c = cfg();
+    const url = String(c.url).replace(/\/$/, "") + "/functions/v1/leaderboard/seed-view?day=" + encodeURIComponent(day) + "&section=" + encodeURIComponent(sectionId);
+    return root.fetch(url, {
+      method: "GET",
+      headers: { apikey: c.publishableKey, Authorization: "Bearer " + c.publishableKey, "x-board-viewer": jwt }
+    }).then(res => res.ok ? res.json() : null, () => null);
+  }
   function loadSeedView(host, sectionId, seq, stale) {
     if (!host || shot()) return Promise.resolve(null);
-    const jwt = storedBoardJwt();
-    if (!jwt) return Promise.resolve(null);
     const c = cfg();
     const day = todayKey();
     if (!c.url || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return Promise.resolve(null);
     const key = day + "|" + sectionId;
-    if (seedViewCache.denied) return Promise.resolve(null);
     if (!seedViewCache[key]) {
-      const url = String(c.url).replace(/\/$/, "") + "/functions/v1/leaderboard/seed-view?day=" + encodeURIComponent(day) + "&section=" + encodeURIComponent(sectionId);
-      seedViewCache[key] = root.fetch(url, {
-        method: "GET",
-        headers: { apikey: c.publishableKey, Authorization: "Bearer " + c.publishableKey, "x-board-viewer": jwt }
-      }).then(res => res.ok ? res.json() : null).then(body => {
-        // Not allowed (or route not deployed yet): stop asking for the rest of this page view.
-        if (!body || body.allowed !== true) { seedViewCache.denied = true; return null; }
-        return body;
-      }).catch(() => null);
+      seedViewCache[key] = freshBoardJwt().then(jwt => {
+        if (!jwt) return { kind: "nosession" };
+        return requestSeedView(day, sectionId, jwt).then(body => {
+          if (body && body.allowed === true) {
+            return { kind: "allowed", view: body };
+          }
+          if (body && body.allowed === false) return { kind: "denied" };
+          return { kind: "error" };
+        });
+      }).then(got => {
+        // Only an "allowed" answer is kept for the page view. A "not allowed" answer is asked again on the
+        // next board load: it can also mean the saved sign-in was stale, and the check is cheap.
+        if (got.kind !== "allowed") delete seedViewCache[key];
+        return got;
+      }, () => { delete seedViewCache[key]; return { kind: "error" }; });
     }
-    return seedViewCache[key].then(view => {
-      // The player switched tabs while this was in flight: that tab's own load paints its tags.
-      if (typeof stale === "function" && stale()) return view;
-      host._seedView = view;
+    return seedViewCache[key].then(got => {
+      if (typeof stale === "function" && stale()) return got;
+      if (got.kind === "allowed") {
+        host._seedView = got.view;
+        seedViewLastAllowed = { day: day, view: got.view };
+      } else if (got.kind === "denied") {
+        // The server checked this device and said no.
+        host._seedView = null;
+        if (seedViewLastAllowed && seedViewLastAllowed.day === day) seedViewLastAllowed = null;
+      }
+      // Could not check (offline or error): leave whatever tags this board already has.
       applySeedTags(host);
-      return view;
+      return got;
     });
   }
 
@@ -1119,6 +1164,10 @@
       const item = rowEl(place.below, true);
       item.setAttribute("data-own-below", "1");
       list.append(item);
+    }
+    // A board that was rebuilt (home again, results page) gets the tags this page view already confirmed.
+    if (!(host._seedView && host._seedView.allowed === true) && seedViewLastAllowed && seedViewLastAllowed.day === todayKey()) {
+      host._seedView = seedViewLastAllowed.view;
     }
     applySeedTags(host);
   }
