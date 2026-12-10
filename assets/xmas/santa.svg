@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" >
+  <g stroke-linejoin="round" stroke-linecap="round">
+   <path d="M18 130 C18 98 36 88 60 88 C84 88 102 98 102 130 Z" fill="#D41F36" stroke="#120B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M54 92 h12 v38 h-12z" fill="#fff" stroke="#120B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="14" y="116" width="92" height="9" fill="#120B2E" opacity="0"/>
+   <path d="M20 110 L34 130 M100 110 L86 130" stroke="#120B2E" stroke-width="0"/>
+   <circle cx="60" cy="112" r="0" />
+   <g class="xm-arm"><path d="M96 104 Q112 92 108 66" fill="none" stroke="#120B2E" stroke-width="16"/><path d="M96 104 Q112 92 108 66" fill="none" stroke="#D41F36" stroke-width="10"/>
+    <circle cx="108" cy="60" r="10" fill="#fff" stroke="#120B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+   <ellipse cx="60" cy="58" rx="30" ry="29" fill="#F7C8A0" stroke="#120B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="45" cy="64" rx="6" ry="4.4" fill="#FF9DB0" opacity=".8"/><ellipse cx="75" cy="64" rx="6" ry="4.4" fill="#FF9DB0" opacity=".8"/>
+   <path d="M28 62 C26 90 44 102 60 102 C76 102 94 90 92 62 C84 72 74 74 60 74 C46 74 36 72 28 62 Z" fill="#fff" stroke="#120B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M44 72 Q60 62 76 72 Q68 80 60 76 Q52 80 44 72 Z" fill="#fff" stroke="#120B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="60" cy="62" rx="6.5" ry="5" fill="#F29A9A" stroke="#120B2E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M44 50 q5 -5 10 0 M66 50 q5 -5 10 0" fill="none" stroke="#120B2E" stroke-width="3.2"/>
+   <path d="M52 86 q8 7 16 0" fill="#A5132A" stroke="#120B2E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M26 44 C26 14 52 4 82 10 C76 20 78 28 88 36 L92 46 C80 40 40 40 26 44 Z" fill="#D41F36" stroke="#120B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="22" y="38" width="76" height="16" rx="8" fill="#fff" stroke="#120B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="88" cy="12" r="9" fill="#fff" stroke="#120B2E" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g></svg>
