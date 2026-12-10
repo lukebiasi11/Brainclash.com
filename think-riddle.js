@@ -45,11 +45,13 @@
     if (!e || partTypeOf(e) !== "guesstimate") return null;
     const es = lang === "es" ? (tableEs()[key] || {}) : {};
     const pick = f => (es[f] != null && es[f] !== "") ? es[f] : e[f];
-    const full = Number(e.fullWithinPct), zero = Number(e.zeroAtPct);
+    const full = Number(e.fullWithinPct), zero = Number(e.zeroAt != null ? e.zeroAt : e.zeroAtPct);  // optional `zeroAt` (alias of zeroAtPct), default 50
     return { q: pick("q"), answer: Number(e.answer), unit: pick("unit") || "", min: Number(e.min), max: Number(e.max),
       step: Number(e.step) > 0 ? Number(e.step) : 1, typed: e.typed !== false,
       fullWithinPct: Number.isFinite(full) && full >= 0 ? full : 5, zeroAtPct: Number.isFinite(zero) && zero > 0 ? zero : 50,
-      source: pick("source") || "", explain: pick("explain") || "" };
+      source: pick("source") || "", explain: pick("explain") || "",
+      // Optional starting value for the slider / typed box (e.g. 0). null = the usual midpoint start.
+      start: e.start != null && Number.isFinite(Number(e.start)) ? Number(e.start) : null };
   }
   // Closeness curve, by percent error p = |guess - answer| / |answer| * 100:
   //   p <= full (5%)            -> all of maxPts
