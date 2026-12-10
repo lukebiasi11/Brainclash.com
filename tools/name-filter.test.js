@@ -252,9 +252,9 @@ t("Nov 21 fifth tab is Think Fast", Board.fifthName("2026-11-21") === "Think Fas
 t("Nov 22 fifth tab is still Think Fast", Board.fifthName("2026-11-22") === "Think Fast");
 t("Nov 23 fifth tab stays Think Fast", Board.fifthName("2026-11-23") === "Think Fast");
 t("Nov 25 fifth tab stays Think Fast", Board.fifthName("2026-11-25") === "Think Fast");
-t("Nov 26 fifth tab stays Brain Teaser", Board.fifthName("2026-11-26") === "Brain Teaser");
-t("Nov 27 fifth tab stays Brain Teaser", Board.fifthName("2026-11-27") === "Brain Teaser");
-t("Nov 28 fifth tab stays Brain Teaser", Board.fifthName("2026-11-28") === "Brain Teaser");
+t("Nov 26 fifth tab is Think Fast", Board.fifthName("2026-11-26") === "Think Fast");
+t("Nov 27 fifth tab is Think Fast", Board.fifthName("2026-11-27") === "Think Fast");
+t("Nov 28 fifth tab is Think Fast", Board.fifthName("2026-11-28") === "Think Fast");
 const esMap = require(path.join(root, "i18n.js")).ES;
 t("es Nov 22 label", esMap["Brain Teaser"] === "Rompecocos");
 t("es has no Eagle Eye label", esMap["Eagle Eye"] == null && esMap["Brain Teaser"] === "Rompecocos");
@@ -265,7 +265,7 @@ t("player tag label", esMap["Player {0}"] === "Jugador {0}" && esMap["Play witho
 t("quick check title", esMap["Quick check"] === "Verificación rápida");
 t("plain Player is not a tag", Filter.checkName("Player").ok === true && Filter.checkName("player 482").ok === true && Filter.checkName("player48210").ok === true);
 global.EagleEye = { on: () => true };
-t("fifth tab ignores EagleEye.on", Board.fifthName("2026-11-25") === "Brain Teaser" && Board.fifthName("2026-11-26") === "Brain Teaser");
+t("fifth tab is Think Fast even when EagleEye.on", Board.fifthName("2026-11-25") === "Think Fast" && Board.fifthName("2026-11-26") === "Think Fast");
 delete global.EagleEye;
 t("leaderboard source has no Eagle Eye label", !/Eagle Eye|Ojo de Águila/.test(fs.readFileSync(path.join(root, "leaderboard.js"), "utf8")));
 
@@ -297,8 +297,8 @@ function boardTabs(lang) {
   return tabs.join("|");
 }
 const enTabs = boardTabs("en"), esTabs = boardTabs("es");
-t("en board tabs", enTabs === "Overall|World Rush|Time Warp|MVP|Word Nerd|Think Fast", enTabs);
-t("es board tabs", esTabs === "General|Vuelta al Mundo|Máquina del Tiempo|MVP|Palabrólogo|Pensar Rápido", esTabs);
+t("en board tabs", enTabs === "Overall|World Rush|Time Warp|Spotlight|Word Nerd|Think Fast", enTabs);
+t("es board tabs", esTabs === "General|Vuelta al Mundo|Máquina del Tiempo|En la mira|Palabrólogo|Pensar Rápido", esTabs);
 t("rendered tabs have no Eagle Eye", !/Eagle Eye|Ojo de Águila/.test(enTabs + esTabs));
 
 (async () => {

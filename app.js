@@ -22,7 +22,7 @@ const app = $("#app");
 const CATS = [
   { id: "world", img: "cat-world", name: "World Rush", icon: "🌎", sub: "Geography", desc: "2 map pins + 1 geography question" },
   { id: "history", img: "cat-history", name: "Time Warp", icon: "📜", sub: "History", desc: "2 timelines · drag cards into order" },
-  { id: "sports", img: "cat-sports", name: "MVP", icon: "🏆", sub: "Sports", desc: "3 questions · easy → hard" },
+  { id: "sports", img: "cat-sports", name: "Spotlight", icon: "🏆", sub: "Famous faces", desc: "3 questions · easy → hard" },
   { id: "word", img: "cat-word", name: "Word Nerd", icon: "📝", sub: "Word games", desc: "" },
   { id: "think", img: "cat-brain", name: "Brain Teaser", icon: "🧠", sub: "Logic", desc: "2 brain-benders · one shot each" }
 ];
@@ -801,7 +801,7 @@ function home() {
     h("details", { class: "rules" }, h("summary", {}, tr("How it works")),
       h("ul", {},
         h("li", {}, tr("Same challenge for everyone, new every day at midnight US Eastern (New York) time.")),
-        h("li", {}, tr("Fixed order: World Rush → Time Warp → MVP → Word Nerd → {0}.", tr(thinkCatName(todayKey())))),
+        h("li", {}, tr("Fixed order: World Rush → Time Warp → Spotlight → Word Nerd → {0}.", tr(thinkCatName(todayKey())))),
         h("li", {}, tr("Each category is worth up to 1,000 points. No speed bonuses — accuracy wins.")),
         h("li", {}, tr("Finish a category to unlock the next. No skipping or replays.")),
         h("li", {}, tr("Word Nerd rotates daily between Unscramble, Word Bridge, Clusters, Imposter and Anagram Rush.")))),
@@ -2449,7 +2449,7 @@ function sports() {
   const qs = session.set.sports, vals = [250, 350, 400], labels = ["Easy", tr("Medium"), "Hard"];
   let total = 0, i = 0; const log = [];
   const ask = () => {
-    const q = qs[i] || {}, body = screen("🏆 " + tr("MVP"), tr("Question {0} of 3 · {1} · {2} pts", i + 1, tr(labels[i]), vals[i]));
+    const q = qs[i] || {}, body = screen("🏆 " + tr("Spotlight"), tr("Question {0} of 3 · {1} · {2} pts", i + 1, tr(labels[i]), vals[i]));
     const face = mvpFace(q);
     const after = pts => { total += pts; track(total); log.push(pts); i++; if (i < 3) nextBtn(actionBar(body), tr("Next question →"), ask); else { // Nov 1: hold on the right/wrong feedback before the score + results popup take over (phone one-tap MC)
         const fb = body.querySelector(".fb"); if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -4873,7 +4873,7 @@ if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.fr
     session.set = getDailySet(session.key);
     session.inProgress = 2;
     session.partial = 0;
-    const body = screen("🏆 " + tr("MVP"), tr("Question 3 of 3"));
+    const body = screen("🏆 " + tr("Spotlight"), tr("Question 3 of 3"));
     catDone(body, score, detail || "250/350/400");
     return session.scores[session.scores.length - 1];
   },

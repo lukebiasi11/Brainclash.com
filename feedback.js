@@ -28,7 +28,7 @@ function pairAns(q) {
 // Flatten a day's set into reviewable items: {id, cat, prompt, answer}.
 // A missing or odd piece becomes one "unrecognized item" instead of throwing.
 function items(set) {
-  const out = [], add = (cat, n, prompt, answer) => out.push({ id: cat.toLowerCase().replace(/[^a-z]+/g, "-") + "-" + n, cat, prompt: String(prompt ?? ""), answer: String(answer ?? "") });
+  const out = [], add = (cat, n, prompt, answer) => out.push({ id: (cat === "Spotlight" ? "mvp" : cat.toLowerCase().replace(/[^a-z]+/g, "-")) + "-" + n, cat, prompt: String(prompt ?? ""), answer: String(answer ?? "") });
   const odd = (cat, n) => add(cat, n, "unrecognized item", "");
   const w = set && set.worldRush;
   if (!w || typeof w !== "object" || !Array.isArray(w.pins)) odd("World Rush", 1);
@@ -51,15 +51,15 @@ function items(set) {
       add("Time Warp", i + 1, "Order: " + theme + " — " + rd.events.map(cap).join(" · "), rd.events.slice().sort((a, b) => a[2] - b[2]).map(e => cap(e) + " (" + e[2] + ")").join(" → "));
     } catch (e) { odd("Time Warp", i + 1); }
   });
-  if (!set || !Array.isArray(set.sports)) odd("MVP", 1);
+  if (!set || !Array.isArray(set.sports)) odd("Spotlight", 1);
   else set.sports.forEach((q, i) => {
     try {
-      if (!q || typeof q !== "object") return odd("MVP", i + 1);
+      if (!q || typeof q !== "object") return odd("Spotlight", i + 1);
       const prompt = textOf(q.q != null ? q.q : q.prompt);
-      if (!prompt) return odd("MVP", i + 1);
+      if (!prompt) return odd("Spotlight", i + 1);
       const ans = q.type === "pair" ? pairAns(q) : q.type === "reveal" ? textOf(q.answer) : (ansOf(q) || (q.pairs ? JSON.stringify(q.pairs) : q.order ? q.order.join(" → ") : ""));
-      add("MVP", i + 1, prompt, ans);
-    } catch (e) { odd("MVP", i + 1); }
+      add("Spotlight", i + 1, prompt, ans);
+    } catch (e) { odd("Spotlight", i + 1); }
   });
   try {
     const g = set && set.wordGame;
@@ -118,12 +118,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.head.append(st);
   const btn = document.createElement("button"); btn.id = "bc-flag"; btn.type = "button"; btn.textContent = "👎 Disapprove"; document.body.append(btn);
   const current = () => {
-    const ci = Math.min(P.cat(), 4), names = ["World Rush", "Time Warp", "MVP", "Word Nerd", (window.MemoryMatch && MemoryMatch.on(P.key) ? "Memory Match" : window.CityStreet && CityStreet.on(P.key) ? "City Street" : window.ReactionTap && ReactionTap.on(P.key) ? "Reaction Tap" : "Brain Teaser")];
+    const ci = Math.min(P.cat(), 4), names = ["World Rush", "Time Warp", "Spotlight", "Word Nerd", (window.MemoryMatch && MemoryMatch.on(P.key) ? "Memory Match" : window.CityStreet && CityStreet.on(P.key) ? "City Street" : window.ReactionTap && ReactionTap.on(P.key) ? "Reaction Tap" : "Brain Teaser")];
     const list = items(window.BCDaily.getDailySet(P.key)).filter(x => x.cat.startsWith(names[ci]));
     const screen = [...document.querySelectorAll("#app .prompt, #app h2")].map(e => e.textContent.trim()).filter(Boolean).join(" | ");
     const core = x => x.prompt.replace(/^(Pin|Order): /, "").split(" — ")[0].slice(0, 40);
     const hit = screen && list.find(x => screen.includes(core(x)));
-    return hit ? { ...hit, prompt: hit.prompt } : { id: names[ci].toLowerCase().replace(/ /g, "-") + "-screen", cat: names[ci], prompt: screen || "(category screen)", answer: list.map(x => x.answer).join(" | ") };
+    return hit ? { ...hit, prompt: hit.prompt } : { id: (names[ci] === "Spotlight" ? "mvp" : names[ci].toLowerCase().replace(/ /g, "-")) + "-screen", cat: names[ci], prompt: screen || "(category screen)", answer: list.map(x => x.answer).join(" | ") };
   };
   btn.onclick = () => {
     let bx = document.getElementById("bc-flagbox"); if (bx) { bx.remove(); return; }
