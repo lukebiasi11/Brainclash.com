@@ -4757,7 +4757,7 @@ function results() {
       h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
       canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
     h("pre", { class: "share" }, share.full),
-    (!session.practice && window.DailyBoard && DailyBoard.nameBar) ? DailyBoard.nameBar({ placement: "results", refresh: results, session: session }) : "", // "" not null: append(null) renders the text "null" (practice runs)
+    ((!session.practice && window.DailyBoard && DailyBoard.nameBar) ? DailyBoard.nameBar({ placement: "results", refresh: results, session: session }) : "") || "", // "" not null: append(null) renders the text "null" (practice runs, and nameBar itself returns null when there is no name bar to show)
     bcGraphs(),
     h("div", { class: "row center" },
       h("button", { class: "btn", onclick: home }, tr("Home"))));

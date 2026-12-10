@@ -355,6 +355,11 @@ body.in-game .runtotal{position:absolute;right:0;top:0;margin:0;padding:1px 8px}
   body.in-game .runtotal{position:static;grid-column:2;grid-row:1;justify-self:end;margin:0;white-space:nowrap}
   body.in-game .game-head h2,body.in-game .game-head .muted,body.in-game .game-head .timer{grid-column:1 / -1}
 }
+/* Dec 9 layout: the clue screen wraps the timer in .timer-row, which was auto-placed in column 1 only, so the
+   Next clue button squeezed the timer bar to ~96px on phones <= 430 wide. Span both columns like the bare timer. */
+@media (max-width:430px){
+  body.in-game .game-head .timer-row{grid-column:1 / -1}
+}
 body.in-game .brand{min-height:32px}
 body.in-game .game-body>[data-fitz]{transform-origin:top center}
 /* Connections: secondary controls as small outline pills, clearly unlike the word tiles */
@@ -1608,3 +1613,34 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
 .rt-toast{bottom:calc(132px + env(safe-area-inset-bottom));pointer-events:none}
 /* dec7 QA: let Time Warp card captions shrink and wrap inside the 1fr grid column at 375 px and below, so a long caption is never cut off */
 .timeline .card .cap{min-width:0;overflow-wrap:anywhere;word-break:normal}
+
+/* ===== Dec 9 layout fixes (MVP/Spotlight, 360x740 playtest) ===== */
+/* 2. Clue screen: the Lock in shadow (5px 5px) ran past the right edge of .game-body (overflow hidden), so the right
+   side of the shadow was cut off. Inset the answer form by 6px on the right and bottom so the whole shadow shows. */
+body.in-game .game-body.reveal-play.rv-live > form.answer{padding:0 6px 6px 0}
+/* 3. Answered clue question on phones: the clue scroll (prompt + clues) shrank to a sliver and the answer box covered
+   the question heading. On phones up to 400px wide the heading gets its full height and the clue cards, which were
+   already hidden or cut there, are dropped. Wider screens keep the clues. Only when the visible area is at least
+   600px tall: shorter areas (e.g. 375x548 with the keyboard up) keep the old shrink so Next stays on screen. */
+@media (max-width:400px) and (min-height:600px){
+  body.in-game .game-body.reveal-play.rv-over .reveal-scroll{flex:0 1 auto;min-height:min-content;overflow:visible}
+  body.in-game .game-body.reveal-play.rv-over .reveal-clues{display:none}
+}
+/* 4. Match result on phones: the board shrank to ~95px, clipping rows 3-4 and squeezing chips to 44px, so a 3-line
+   title spilled out of its chip. Give the board its natural height (chips never shorter than their text) and let the
+   result scroll inside the card when it is taller than the screen. Both columns share the 4 row tracks (subgrid) so the
+   rows stay lined up when one card needs more lines. */
+@media (max-width:600px){
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal){overflow-y:auto;overflow-x:hidden}
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal) > *{flex-shrink:0}
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal) > .match-board{flex:0 0 auto;overflow:visible}
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal) > .match-board{grid-template-rows:repeat(4,auto)}
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal) .match-col{display:grid;grid-template-rows:subgrid;grid-row:1 / -1;overflow:visible}
+  body.in-game .game-body:has(> .match-board):has(> .order-reveal) .match-chip{flex:none}
+}
+/* 5. Desktop: matching cards stretched to fill the board (90px+ tall, lots of empty space). Size them to their text
+   (min 64px); both columns use the same 4 row tracks so left and right cards stay lined up. */
+@media (min-width:900px){
+  body.in-game .match-col{display:grid;grid-template-rows:repeat(4,minmax(64px,auto));align-content:start}
+  body.in-game .match-chip{flex:none}
+}
