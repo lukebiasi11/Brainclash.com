@@ -42,19 +42,20 @@ t("dec10 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("
 t("dec10 world ES", E.worldRush[o.worldRush].pins.map(p => p.name).join("|"), "Múnich, Alemania|Sagrada Família, Barcelona, España");
 // Time Warp
 const h = C.history[o.history];
-t("dec10 timeline years spread and ordered", h.events.map(e => e[2]).join(), "1989,1998,2000,2011,2020");
+t("dec10 timeline years spread and ordered", h.events.map(e => e[2]).join(), "1996,1998,2000,2011,2020");
 t("dec10 timeline theme", h.theme, "Headlines the whole world remembers");
 t("dec10 ES timeline theme", E.history[o.history].theme, "Titulares que el mundo entero recuerda");
-t("dec10 timeline EN events", h.events.map(e => e[1]).join(" | "), "The Berlin Wall falls | France wins the World Cup on home soil, beating Brazil 3-0 in the final | The world celebrates the start of the new millennium | U.S. forces kill Osama bin Laden in Pakistan | The WHO declares COVID-19 a pandemic");
+t("dec10 timeline EN events", h.events.map(e => e[1]).join(" | "), "Dolly the sheep is born, the first mammal cloned from an adult cell | France wins the World Cup on home soil, beating Brazil 3-0 in the final | The world celebrates the start of the new millennium | U.S. forces kill Osama bin Laden in Pakistan | The WHO declares COVID-19 a pandemic");
 const hEs = E.history[o.history];
-t("dec10 ES timeline events (Luke swap: Berlin Wall replaces Lehman)", hEs.events.map(e => e[1]).join(" | "), "Cae el Muro de Berlín | Francia gana el Mundial en casa y vence 3-0 a Brasil en la final | El mundo celebra el inicio del nuevo milenio | Fuerzas de EE. UU. matan a Osama bin Laden en Pakistán | La OMS declara que la COVID-19 es una pandemia");
-t("dec10 EN first event emoji/year", JSON.stringify([h.events[0][0], h.events[0][2]]), JSON.stringify(["🧱", 1989]));
+t("dec10 ES timeline events (Luke swap: Dolly the sheep replaces Berlin Wall)", hEs.events.map(e => e[1]).join(" | "), "Nace la oveja Dolly, el primer mamífero clonado a partir de una célula adulta | Francia gana el Mundial en casa y vence 3-0 a Brasil en la final | El mundo celebra el inicio del nuevo milenio | Fuerzas de EE. UU. matan a Osama bin Laden en Pakistán | La OMS declara que la COVID-19 es una pandemia");
+t("dec10 EN first event emoji/year", JSON.stringify([h.events[0][0], h.events[0][2]]), JSON.stringify(["🐑", 1996]));
 t("dec10 no Chernobyl left in Dec 10 timeline (EN/ES)", /chernobyl|chernóbil/i.test(JSON.stringify([h, hEs])), false);
 t("dec10 no Lehman left", /lehman/i.test(JSON.stringify([h, hEs])), false);
-t("dec10 EN explain opens with Berlin Wall 1989", h.explain.startsWith("On Nov 9, 1989, the crossings opened and crowds began tearing down the Wall that had split Berlin since 1961."), true);
-t("dec10 ES explain opens with Berlin Wall 1989", hEs.explain.startsWith("El 9 de noviembre de 1989, se abrieron los pasos fronterizos y la multitud empezó a derribar el Muro que había dividido Berlín desde 1961."), true);
+t("dec10 EN explain opens with Dolly 1996", h.explain.startsWith("Born July 5, 1996, at Scotland's Roslin Institute, Dolly was the first mammal cloned from an adult cell, and her birth was announced in February 1997."), true);
+t("dec10 ES explain opens with Dolly 1996", hEs.explain.startsWith("Nacida el 5 de julio de 1996 en el Instituto Roslin de Escocia, Dolly fue el primer mamífero clonado a partir de una célula adulta, y su nacimiento fue anunciado en febrero de 1997."), true);
+t("dec10 no Berlin Wall left in Dec 10 timeline (EN/ES)", /berlin wall|muro de berl/i.test(JSON.stringify([h, hEs])), false);
 t("dec10 timeline 5 distinct years, strictly increasing", h.events.length === 5 && h.events.every((e, i) => i === 0 || h.events[i - 1][2] < e[2]), true);
-t("dec10 stored order is the correct order (1989 first)", h.events.map((e, i) => i).sort((a, b) => h.events[a][2] - h.events[b][2]).join(), "0,1,2,3,4");
+t("dec10 stored order is the correct order (1996 first)", h.events.map((e, i) => i).sort((a, b) => h.events[a][2] - h.events[b][2]).join(), "0,1,2,3,4");
 t("dec10 stored order scores full", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("dec10 first item moved to the end scores less", sandbox.DGScore.timelineScore(h.events, [1, 2, 3, 4, 0], 1000).pts < 1000, true);
 t("dec10 ES timeline has 5 names and no years", E.history[o.history].events.every(e => e[0] === null && e[2] === null && typeof e[1] === "string" && e[1].length > 5), true);

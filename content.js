@@ -2964,16 +2964,16 @@ window.CONTENT = {
       "explain": "Napster launched on June 1, 1999 (Computing History; BBC; Los Angeles Times). Apple opened the iTunes Music Store on April 28, 2003, selling songs for 99 cents each (Apple Newsroom; MacRumors). The T-Mobile G1, the first Android phone, went on sale in the US on Oct 22, 2008 (T-Mobile Newsroom; TechCrunch). Disney+ launched in the US on Nov 12, 2019 (The Walt Disney Company). Threads, Meta's text app built by Instagram, launched on July 5, 2023 (Instagram; Reuters)."
     },
 
-    // 2026-12-10: one 5-event timeline, world headlines everyone remembers (Berlin Wall falls 1989, France World Cup 1998, millennium 2000, bin Laden 2011, COVID-19 pandemic 2020).
+    // 2026-12-10: one 5-event timeline, world headlines everyone remembers (Dolly the sheep 1996, France World Cup 1998, millennium 2000, bin Laden 2011, COVID-19 pandemic 2020).
     // Luke admin feedback #208: the daring-feats set was "Too niche. Not familiar."
     {
       "type": "timeline",
       "theme": "Headlines the whole world remembers",
       "events": [
         [
-          "🧱",
-          "The Berlin Wall falls",
-          1989
+          "🐑",
+          "Dolly the sheep is born, the first mammal cloned from an adult cell",
+          1996
         ],
         [
           "⚽",
@@ -2996,7 +2996,7 @@ window.CONTENT = {
           2020
         ]
       ],
-      "explain": "On Nov 9, 1989, the crossings opened and crowds began tearing down the Wall that had split Berlin since 1961. France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
+      "explain": "Born July 5, 1996, at Scotland's Roslin Institute, Dolly was the first mammal cloned from an adult cell, and her birth was announced in February 1997. France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
     }
 
   ],
@@ -7360,7 +7360,7 @@ window.DAY_OVERRIDES["2026-12-07"] = {"worldRush":73,"history":74,"sports":72,"a
 window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"wordFlip":14};
 // 2026-12-09 DRAFT (not approved): World (Mumbai, Moscow), Time Warp (Napster to Threads), Spotlight/MVP (Batman four-actor match, Alex Rodriguez clue reveal, Drake album order), and Word Bridge. Slot 5 is Memory Match (scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
-// 2026-12-10 DRAFT (not approved): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Berlin Wall falls 1989, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
+// 2026-12-10 DRAFT (not approved): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Dolly the sheep 1996, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to

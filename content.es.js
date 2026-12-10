@@ -2671,7 +2671,7 @@ window.CONTENT_ES = {
       "events": [
         [
           null,
-          "Cae el Muro de Berlín",
+          "Nace la oveja Dolly, el primer mamífero clonado a partir de una célula adulta",
           null
         ],
         [
@@ -2695,7 +2695,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "El 9 de noviembre de 1989, se abrieron los pasos fronterizos y la multitud empezó a derribar el Muro que había dividido Berlín desde 1961. Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
+      "explain": "Nacida el 5 de julio de 1996 en el Instituto Roslin de Escocia, Dolly fue el primer mamífero clonado a partir de una célula adulta, y su nacimiento fue anunciado en febrero de 1997. Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
     }
 
   ], "sports": [
