@@ -1,12 +1,12 @@
-/* Simon-style Path Recall (2026-12-11): 3x4 grid, 20-step path with free repeats, rounds start at 4 steps (17 rounds),
+/* Simon-style Path Recall (2026-12-11): 3x4 grid, 20-step path with free repeats, rounds start at 1 step (20 rounds),
    lenient score table by the longest path cleared, and no Track the Dot.  node tools/path-simon.test.js */
 const EE = require("../eagle-eye.js");
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log("FAIL", name, extra === undefined ? "" : JSON.stringify(extra)); } };
 const D = "2026-12-11";
 const play = EE.playFor(D), P = play.path;
-t("12/11 Path Recall is Simon mode, 3x4 grid, 20 steps, starts at 4, 17 rounds, 750 pts, table scoring",
-  P.mode === "simon" && P.grid === 3 && P.rows === 4 && P.len === 20 && P.start === 4 && P.rounds === 17 && P.total === 750 && P.score === "table", P);
+t("12/11 Path Recall is Simon mode, 3x4 grid, 20 steps, starts at 1, 20 rounds, 750 pts, table scoring",
+  P.mode === "simon" && P.grid === 3 && P.rows === 4 && P.len === 20 && P.start === 1 && P.rounds === 20 && P.total === 750 && P.score === "table", P);
 t("12/11 has no Track the Dot (Path Recall alone is 750, the cap)", play.noTrack === true && play.cap === 750 && EE.soloPath(D) === true);
 t("other days still have Track the Dot", !EE.playFor("2026-12-06").noTrack && EE.soloPath("2026-12-06") === false && EE.playFor("2026-12-06").cap === 1000);
 t("earlier days keep the normal rounds (12/06 is not Simon)", !EE.playFor("2026-12-06").path.mode && EE.playFor("2026-12-06").path.steps.join() === "8,10");
@@ -31,34 +31,34 @@ for (let n = 0; n < 2000; n++) {
 t("2000 other seeds: 20 steps, all 12 squares used, never twice in a row", bad === 0, { bad });
 t("repeats are free: some seeds use a square more than twice (the old at-most-twice cap is gone)", moreThanTwice > 0, { moreThanTwice, maxSeen });
 // Round growth: round k shows the first (k + 3) steps, i.e. 4, 5, ... 20
-for (let k = 1; k <= 17; k++) {
+for (let k = 1; k <= 20; k++) {
   const shown = EE.simonShow(path, k, P.start);
-  t("round " + k + " shows the first " + (k + 3) + " steps", shown.length === k + 3 && shown.every((c, i) => c === path[i]));
+  t("round " + k + " shows the first " + k + " steps", shown.length === k && shown.every((c, i) => c === path[i]));
 }
-t("the last round (17) shows all 20", EE.simonShow(path, 17, P.start).length === 20);
+t("the last round (20) shows all 20", EE.simonShow(path, 20, P.start).length === 20);
 // Judging taps
 const j = (round, taps) => EE.simonJudge(path, round, taps, P.start);
-t("round 1 needs 4 steps: 3 right taps = more", j(1, path.slice(0, 3)).state === "more");
-t("round 1 done after 4 right taps", j(1, path.slice(0, 4)).state === "done");
-t("round 2 done after 5 right taps", j(2, path.slice(0, 5)).state === "done" && j(2, path.slice(0, 4)).state === "more");
-t("round 17 done after all 20 right taps", j(17, path.slice()).state === "done");
+t("round 1 needs 1 step: no taps yet = more", j(1, []).state === "more");
+t("round 1 done after 1 right tap", j(1, path.slice(0, 1)).state === "done");
+t("round 2 done after 2 right taps", j(2, path.slice(0, 2)).state === "done" && j(2, path.slice(0, 1)).state === "more");
+t("round 20 done after all 20 right taps", j(20, path.slice()).state === "done");
 const other = Array.from({ length: 16 }, (_, i) => i).find(c => c !== path[2]);
 t("a wrong tap ends it on the spot", j(1, [path[0], path[1], other]).state === "wrong");
 // Score table (Luke, Dec 11)
-const TABLE = { 4: 150, 5: 250, 6: 340, 7: 420, 8: 490, 9: 550, 10: 600, 11: 640, 12: 675, 13: 700, 14: 715, 15: 725, 16: 732, 17: 738, 18: 743, 19: 747, 20: 750 };
-t("failing round 1 (nothing cleared) = 0", EE.simonTableScore(0) === 0 && EE.simonTableScore(3) === 0);
+const TABLE = { 1: 25, 2: 60, 3: 100, 4: 150, 5: 250, 6: 340, 7: 420, 8: 490, 9: 550, 10: 600, 11: 640, 12: 675, 13: 700, 14: 715, 15: 725, 16: 732, 17: 738, 18: 743, 19: 747, 20: 750 };
+t("failing round 1 (nothing cleared) = 0", EE.simonTableScore(0) === 0);
 Object.keys(TABLE).forEach(k => t("cleared " + k + " = " + TABLE[k], EE.simonTableScore(Number(k)) === TABLE[k], EE.simonTableScore(Number(k))));
 let prev = -1, mono = true;
-for (let n = 4; n <= 20; n++) { if (EE.simonTableScore(n) <= prev) mono = false; prev = EE.simonTableScore(n); }
+for (let n = 1; n <= 20; n++) { if (EE.simonTableScore(n) <= prev) mono = false; prev = EE.simonTableScore(n); }
 t("the table always goes up with each extra square cleared", mono);
 t("never above 750", EE.simonTableScore(25) === 750);
-// Points by rounds finished: round r clears r + 3 steps
+// Points by rounds finished: round r clears r steps
 const byRounds = n => n > 0 ? EE.simonTableScore(P.start + n - 1) : 0;
-t("1 round done = 150, 7 rounds = 600, 17 rounds = 750", byRounds(1) === 150 && byRounds(7) === 600 && byRounds(17) === 750, [byRounds(1), byRounds(7), byRounds(17)]);
+t("1 round done = 25, 10 rounds = 600, 20 rounds = 750", byRounds(1) === 25 && byRounds(10) === 600 && byRounds(20) === 750, [byRounds(1), byRounds(10), byRounds(20)]);
 // Simulated play: a player who repeats the first `knows` steps correctly, then taps a wrong square
 function played(knows) {
   let done = 0;
-  for (let round = 1; round <= 17; round++) {
+  for (let round = 1; round <= 20; round++) {
     const want = P.start + round - 1;
     const taps = [];
     for (let i = 0; i < want; i++) taps.push(i < knows ? path[i] : (path[i] + 1) % CELLS);
@@ -69,7 +69,8 @@ function played(knows) {
   }
   return done > 0 ? EE.simonTableScore(P.start + done - 1) : 0;
 }
-t("a player who knows only 3 steps scores 0", played(3) === 0);
+t("a player who misses on the very first tap scores 0", played(0) === 0);
+t("a player who knows 1 step scores 25", played(1) === 25);
 t("a player who knows 4 steps scores 150", played(4) === 150);
 t("a player who knows 10 steps scores 600", played(10) === 600);
 t("a player who knows all 20 steps scores 750", played(20) === 750);

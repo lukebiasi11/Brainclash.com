@@ -8,10 +8,10 @@
    order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
    2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
    2026-12-11: Path Recall is Simon-style (Luke, Dec 10-11) and is the ONLY interactive game, worth the full 750 (Luke, Dec 11:
-   Track the Dot is removed for 12/11). ONE fixed 20-step sequence on a 3-column x 4-row grid (16 squares): squares need not connect; a square
+   Track the Dot is removed for 12/11). ONE fixed 20-step sequence on a 3-column x 4-row grid (12 squares): squares need not connect; a square
    may reappear (20 steps on 16 squares need repeats) but never twice in a row (repeats are free, Luke, Dec 11).
-   Round 1 shows the first 4 steps, round 2 the first 5, ... round 17 all 20 (17 rounds); each round the player taps the whole
-   path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 4 = 150, 5 = 250,
+   Round 1 shows the first step, round 2 the first 2, ... round 20 all 20 (20 rounds; Luke, Dec 11 night: start back at 1); each round the player taps the whole
+   path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 1 = 25, 2 = 60, 3 = 100, 4 = 150, 5 = 250,
    6 = 340, 7 = 420, 8 = 490, 9 = 550, 10 = 600, 11 = 640, 12 = 675, 13 = 700, 14 = 715, 15 = 725, 16 = 732, 17 = 738,
    18 = 743, 19 = 747, 20 = 750; failing round 1 = 0.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
@@ -31,10 +31,10 @@
   const PATH_HOW = ["Watch the path light up one square at a time.", "Then tap the squares in the same order."];
   const PATH_HOW_ES = ["Mira cómo se ilumina el camino, una casilla a la vez.", "Luego toca las casillas en el mismo orden."];
   // Simon-style Path Recall (12/11): the path grows by one square each round.
-  const PATH_HOW_SIMON = ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 4 squares, and each round adds one, up to 20. A wrong tap ends it."];
-  const PATH_HOW_SIMON_ES = ["Mira cómo se iluminan las casillas y tócalas en el mismo orden.", "La ronda 1 empieza con 4 casillas, y cada ronda suma una, hasta 20. Un toque equivocado termina el juego."];
+  const PATH_HOW_SIMON = ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 1 square, and each round adds one, up to 20. A wrong tap ends it."];
+  const PATH_HOW_SIMON_ES = ["Mira cómo se iluminan las casillas y tócalas en el mismo orden.", "La ronda 1 empieza con 1 casilla, y cada ronda suma una, hasta 20. Un toque equivocado termina el juego."];
   // Lenient score table (Luke, Dec 11): points for the longest path fully cleared, by number of squares cleared (index = squares).
-  const SIMON_TABLE = [0, 0, 0, 0, 150, 250, 340, 420, 490, 550, 600, 640, 675, 700, 715, 725, 732, 738, 743, 747, 750];
+  const SIMON_TABLE = [0, 25, 60, 100, 150, 250, 340, 420, 490, 550, 600, 640, 675, 700, 715, 725, 732, 738, 743, 747, 750];
   // First day Cup Shuffle is retired. From this ET day key on, puzzle 1 is always Path Recall.
   const PATH_FROM = "2026-12-06";
   const PATH_DEFAULT = { grid: 4, steps: [8, 10], pts: [150, 225] };
@@ -100,11 +100,11 @@
     },
     // 12/11: riddle-style two-part Think Fast day. Part 1 is a number sequence (250, think-riddle.js), and Path Recall alone is the
     // 750-point game (Luke, Dec 11: no Track the Dot; noTrack). Path Recall is Simon-style on a 3-column x 4-row grid with a 20-step sequence
-    // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k+3 steps (4 ... 20, 17 rounds).
+    // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k steps (1 ... 20, 20 rounds).
     // Score by the longest path fully cleared, from SIMON_TABLE.
     "2026-12-11": {
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [20], start: 4, pts: [750], score: "table" }
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [20], start: 1, pts: [750], score: "table" }
     }
   };
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
@@ -634,7 +634,9 @@
     if (simon) {
       const more = node("p", "ee-sub pr-howto");
       more.textContent = play.path.score === "table"
-        ? env.tr("Round 1 shows the first {0} squares, round 2 the first {1}, and so on up to {2} squares ({3} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: {4} squares = {5} points, up to {6} for all {2}.", String(play.path.start), String(play.path.start + 1), String(play.path.len), String(play.path.rounds), String(play.path.start), String(simonTableScore(play.path.start)), String(play.path.total))
+        ? (play.path.start === 1
+          ? env.tr("Round 1 shows 1 square, round 2 shows 2, and so on up to {0} squares ({1} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: 1 square = {2} points, up to {3} for all {0}.", String(play.path.len), String(play.path.rounds), String(simonTableScore(1)), String(play.path.total))
+          : env.tr("Round 1 shows the first {0} squares, round 2 the first {1}, and so on up to {2} squares ({3} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: {4} squares = {5} points, up to {6} for all {2}.", String(play.path.start), String(play.path.start + 1), String(play.path.len), String(play.path.rounds), String(play.path.start), String(simonTableScore(play.path.start)), String(play.path.total)))
         : env.tr("Round 1 shows the first {0} squares, round 2 the first {1}, and so on up to {2} squares ({3} rounds). The squares can jump anywhere on the grid. Tap the whole path each round. Every round you finish scores.", String(play.path.start), String(play.path.start + 1), String(play.path.len), String(play.path.rounds));
       body.append(more);
     } else if (kind === "path") {
@@ -1003,9 +1005,9 @@
     const sub = node("div", "ee-sub");
     body.append(head, grid, st, sub);
     if (env.scheduleFit) env.scheduleFit();
-    const stepsLabel = k => env.tr("{0} steps", String(S + k - 1));
+    const stepsLabel = k => (S + k - 1) === 1 ? env.tr("1 step") : env.tr("{0} steps", String(S + k - 1));
     const reset = () => cells.forEach(c => { c.className = "pr-cell"; c.textContent = ""; c.disabled = true; });
-    const ON = 340, GAP = 110;
+    const ON = 374, GAP = 121;
     let done = 0, failed = false, lastTap = { i: -1, at: -1e9 };
     await sleep(700);
     for (let round = 1; round <= N && !failed; round++) {
