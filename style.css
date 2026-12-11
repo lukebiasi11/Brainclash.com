@@ -1604,7 +1604,7 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
 .pr-cell.miss{background:#FFF6E8;border-style:dashed;border-color:#E85A2B;color:#E85A2B}
 .pr-cell:focus-visible{outline:3px solid #F2C230;outline-offset:2px}
 .pr-howto{margin-top:8px}
-/* Dec 11: Simon-style Path Recall on a 5x5 grid. Squares shrink to fit 320-390 px phones (about 51-59 px, still above the 44 px tap minimum). */
+/* Dec 11: Simon-style Path Recall on a 5x4 grid (5 columns, 4 rows). Squares shrink to fit 320-390 px phones (about 51-59 px, still above the 44 px tap minimum). */
 .pr-grid.pr-grid-5{gap:6px;width:min(100%,330px)}
 .pr-grid.pr-grid-5 .pr-cell{min-width:0;min-height:0;border-width:2px;border-radius:10px;font-size:clamp(16px,5vw,24px)}
 
