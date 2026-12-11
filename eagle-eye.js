@@ -7,6 +7,9 @@
    square at a time; the player retraces it. Rounds of 8 then 10 steps (Luke, Dec 5: shorter rounds were too easy), 150 + 225 pts, per correct step in
    order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
    2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
+   2026-12-11: Path Recall is Simon-style (Luke, Dec 10): ONE fixed 20-square path on a 5x5 grid. Round 1 lights square 1, round 2
+   lights squares 1-2, round 3 squares 1-3 ... round 20 all 20; each round the player taps the whole path so far. The first wrong
+   tap ends it. Points: 281 split over the 20 rounds (round 1 = 15, rounds 2-20 = 14 each), every round you finish scores.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -23,6 +26,9 @@
   const DOT_HOW_ES = ["Sigue los puntos naranjas.", "Tócalos cuando se detengan."];
   const PATH_HOW = ["Watch the path light up one square at a time.", "Then tap the squares in the same order."];
   const PATH_HOW_ES = ["Mira cómo se ilumina el camino, una casilla a la vez.", "Luego toca las casillas en el mismo orden."];
+  // Simon-style Path Recall (12/11): the path grows by one square each round.
+  const PATH_HOW_SIMON = ["Watch the path light up, then tap it back.", "Each round adds one square, up to 20. A wrong tap ends it."];
+  const PATH_HOW_SIMON_ES = ["Mira cómo se ilumina el camino y tócalo igual.", "Cada ronda suma una casilla, hasta 20. Un toque equivocado termina el juego."];
   // First day Cup Shuffle is retired. From this ET day key on, puzzle 1 is always Path Recall.
   const PATH_FROM = "2026-12-06";
   const PATH_DEFAULT = { grid: 4, steps: [8, 10], pts: [150, 225] };
@@ -87,11 +93,12 @@
       ]
     },
     // 12/11: riddle-style two-part Think Fast day. Part 1 is a number sequence (250, think-riddle.js), and this
-    // Brain Teaser (Path Recall, then Track the Dot) is the 750-point game. Same puzzles as 12/06 with every
-    // share scaled by 0.75 (rounded so the parts add up exactly): Path Recall 281 = 112 + 169, Track the Dot 188 + 281.
+    // Brain Teaser (Path Recall, then Track the Dot) is the 750-point game. Track the Dot is the 12/06 puzzle scaled by 0.75
+    // (188 + 281). Path Recall (281) is Simon-style (Luke, Dec 10): one fixed 20-square path on a 5x5 grid, and round k shows
+    // and asks for squares 1..k. The first wrong tap ends it; each finished round scores (281 over 20 rounds).
     "2026-12-11": {
       first: "path", path: 281, track: [188, 281], scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { grid: 4, steps: [8, 10], pts: [112, 169] },
+      pathPlay: { mode: "simon", grid: 5, steps: [20], pts: [281] },
       trackPlay: [
         { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
         { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
@@ -116,7 +123,7 @@
     const pp = spec.pathPlay || PATH_DEFAULT;
     return {
       first: first, firstPts: firstPts, path: pathPts,
-      pathPlay: first === "path" ? { grid: pp.grid || PATH_DEFAULT.grid, steps: (pp.steps || PATH_DEFAULT.steps).slice(), pts: (pp.pts || PATH_DEFAULT.pts).slice() } : null,
+      pathPlay: first === "path" ? Object.assign({ grid: pp.grid || PATH_DEFAULT.grid, steps: (pp.steps || PATH_DEFAULT.steps).slice(), pts: (pp.pts || PATH_DEFAULT.pts).slice() }, pp.mode ? { mode: pp.mode } : {}) : null,
       cups: cups, track: track, cap: firstPts + track.reduce((a, b) => a + b, 0), scale: scale,
       dayTotal: spec.dayTotal || null, tier: spec.tier == null ? 2 : spec.tier,
       n: spec.n == null ? null : spec.n,
@@ -169,7 +176,31 @@
       for (let j = 0; j < k; j++) v.push(j < rem ? base + 1 : base);
       return v;
     });
-    return { grid: pp.grid, steps: steps, pts: pts, vals: vals, total: total };
+    const spec = { grid: pp.grid, steps: steps, pts: pts, vals: vals, total: total };
+    if (pp.mode === "simon") {
+      if (steps.length !== 1) throw new Error("Simon Path Recall is one path");
+      spec.mode = "simon";
+      spec.rounds = steps[0];
+    }
+    return spec;
+  }
+  // ---------- Simon-style Path Recall (12/11) ----------
+  // One fixed path of `rounds` squares. Round k lights squares 1..k and the player taps squares 1..k.
+  function simonShow(path, round) { return path.slice(0, round); }
+  // Judge the taps so far in a round: "wrong" on the first mismatch, "done" when the whole prefix is tapped, else "more".
+  function simonJudge(path, round, taps) {
+    const want = simonShow(path, round);
+    for (let i = 0; i < taps.length; i++) {
+      if (i >= want.length || taps[i] !== want[i]) return { state: "wrong", correct: i };
+    }
+    return { state: taps.length >= want.length ? "done" : "more", correct: taps.length };
+  }
+  // Points for finishing `done` rounds: the first `done` values of the one value list (a round is worth the value of its new square).
+  function scoreSimon(vals, done) {
+    const list = Array.isArray(vals[0]) ? vals[0] : vals;
+    let pts = 0;
+    for (let i = 0; i < done && i < list.length; i++) pts += list[i];
+    return pts;
   }
   const played = dayPlan(DAY);
   TIERS[2].pts = played.cups;
@@ -219,7 +250,10 @@
   function firstName(key) { const p = dayPlan(key); return p && p.first === "path" ? "Path Recall" : "Cup Shuffle"; }
   function firstHow(key, es) {
     const p = dayPlan(key);
-    if (p && p.first === "path") return es ? PATH_HOW_ES : PATH_HOW;
+    if (p && p.first === "path") {
+      if (p.pathPlay && p.pathPlay.mode === "simon") return es ? PATH_HOW_SIMON_ES : PATH_HOW_SIMON;
+      return es ? PATH_HOW_ES : PATH_HOW;
+    }
     return es ? CUPS_HOW_ES : CUPS_HOW;
   }
 
@@ -539,7 +573,9 @@
   async function howto(env, kind) {
     if (env && env.skipHowto) return; // first-time intro card (or an already-seen one) covers the rules
     setPhase(kind === "cups" ? "howto-cups" : kind === "path" ? "howto-path" : "howto-dot");
-    const lines = kind === "cups" ? CUPS_HOW : kind === "path" ? PATH_HOW : DOT_HOW;
+    const play0 = activePlay(env);
+    const simon = kind === "path" && play0 && play0.path && play0.path.mode === "simon";
+    const lines = kind === "cups" ? CUPS_HOW : kind === "path" ? (simon ? PATH_HOW_SIMON : PATH_HOW) : DOT_HOW;
     const slot = kind === "dot" ? 2 : 1;
     const name = kind === "cups" ? "Cup Shuffle" : kind === "path" ? "Path Recall" : "Track the Dot";
     const play = activePlay(env);
@@ -548,7 +584,11 @@
     const p = node("p", "prompt");
     p.textContent = lines.map(line => env.tr(line)).join(" ");
     body.append(p);
-    if (kind === "path") {
+    if (simon) {
+      const more = node("p", "ee-sub pr-howto");
+      more.textContent = env.tr("Round 1 shows one square, round 2 shows two, and so on up to {0}. Tap the whole path each round. Every round you finish scores.", String(play.path.rounds));
+      body.append(more);
+    } else if (kind === "path") {
       const more = node("p", "ee-sub pr-howto");
       more.textContent = env.tr("{0} rounds: {1} steps ({2} pts). Every square in the right order scores. A wrong tap ends the round.",
         String(play.path.steps.length), play.path.steps.join(" / "), play.path.pts.join(" / "));
@@ -882,6 +922,116 @@
     return { pts: pts, body: body };
   }
 
+  // Simon-style Path Recall (12/11). One screen, one fixed path. Round k lights squares 1..k, then the player taps them back.
+  // A finished round moves straight on to the next one; the first wrong tap (or finishing all rounds) ends the puzzle.
+  async function pathSimon(env) {
+    const play = activePlay(env);
+    const P = play.path;
+    if (!env._paths) env._paths = planPath(playSeed(env), P.grid, P.steps);
+    const path = env._paths[0];
+    const g = P.grid, N = P.rounds;
+    const dbg = { path: path.slice(), mode: "simon", taps: [], rounds: [], done: 0, correct: 0, pts: 0 };
+    root.PERC.debug.path.push(dbg);
+    setPhase("path-simon-show");
+    const body = openScreen(env, 1, "Path Recall", P.total);
+    const head = node("div", "ee-sub pr-round");
+    const grid = node("div", "pr-grid pr-grid-" + g);
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", env.tr("Path grid"));
+    grid.style.gridTemplateColumns = "repeat(" + g + ", 1fr)";
+    const cells = [];
+    for (let i = 0; i < g * g; i++) {
+      const b = node("button", "pr-cell");
+      b.type = "button";
+      b.dataset.cell = String(i);
+      b.setAttribute("aria-label", env.tr("Row {0}, column {1}", String(Math.floor(i / g) + 1), String(i % g + 1)));
+      b.disabled = true;
+      cells.push(b);
+      grid.append(b);
+    }
+    const st = node("div", "ee-status");
+    st.setAttribute("aria-live", "polite");
+    const sub = node("div", "ee-sub");
+    body.append(head, grid, st, sub);
+    if (env.scheduleFit) env.scheduleFit();
+    const stepsLabel = k => k === 1 ? env.tr("1 step") : env.tr("{0} steps", String(k));
+    const reset = () => cells.forEach(c => { c.className = "pr-cell"; c.textContent = ""; c.disabled = true; });
+    const ON = 340, GAP = 110;
+    let done = 0, failed = false;
+    await sleep(700);
+    for (let round = 1; round <= N && !failed; round++) {
+      reset();
+      head.textContent = env.tr("Round {0} of {1}", String(round), String(N)) + " · " + stepsLabel(round);
+      st.className = "ee-status";
+      st.textContent = env.tr("Watch the path…");
+      sub.textContent = "";
+      setPhase("path-simon-" + round + "-show");
+      for (const sq of simonShow(path, round)) {
+        const c = cells[sq];
+        c.classList.add("lit");
+        await sleep(ON);
+        c.classList.remove("lit");
+        await sleep(GAP);
+      }
+      setPhase("path-simon-" + round + "-pick");
+      st.textContent = env.tr("Your turn: tap the path");
+      sub.textContent = round === 1 ? env.tr("One more") : env.tr("{0} more", String(round));
+      const taps = [];
+      const verdict = await new Promise(res => {
+        let over = false;
+        const finish = v => { if (over) return; over = true; cells.forEach(c => { c.disabled = true; }); res(v); };
+        cells.forEach((c, i) => {
+          c.disabled = false;
+          c.onclick = () => {
+            if (over || c.classList.contains("ok")) return;
+            taps.push(i);
+            const j = simonJudge(path, round, taps);
+            if (j.state === "wrong") { c.classList.add("bad"); finish(j); return; }
+            c.classList.add("ok");
+            c.textContent = String(taps.length);
+            if (j.state === "done") { finish(j); return; }
+            const left = round - taps.length;
+            sub.textContent = left === 1 ? env.tr("One more") : env.tr("{0} more", String(left));
+          };
+        });
+      });
+      dbg.taps = taps.slice();
+      if (verdict.state === "wrong") {
+        failed = true;
+        dbg.correct = verdict.correct;
+        // Show this round's squares with their numbers; the ones not tapped get an outline.
+        simonShow(path, round).forEach((sq, k) => {
+          const c = cells[sq];
+          if (!c.classList.contains("ok") && !c.classList.contains("bad")) { c.classList.add("miss"); c.textContent = String(k + 1); }
+        });
+      } else {
+        done = round;
+        dbg.rounds.push(taps.slice());
+        if (env.onRound) env.onRound(scoreSimon(P.vals, done));
+        if (round < N) {
+          st.className = "ee-status ok";
+          st.textContent = env.tr("Round {0} done! +{1}", String(round), String(scoreSimon(P.vals, round)));
+          sub.textContent = "";
+          await sleep(900);
+        }
+      }
+    }
+    const pts = Math.min(P.total, scoreSimon(P.vals, done));
+    dbg.done = done; dbg.pts = pts;
+    setPhase("path-simon-reveal");
+    head.textContent = env.tr("Path Recall · +{0}", String(pts));
+    if (done >= N) {
+      st.className = "ee-status ok";
+      st.textContent = env.tr("All {0} rounds · Perfect path! +{1}", String(N), String(pts));
+      sub.textContent = "";
+    } else {
+      st.className = "ee-status no";
+      st.textContent = done === 1 ? env.tr("Wrong square · 1 round done · +{0}", String(pts)) : env.tr("Wrong square · {0} rounds done · +{1}", String(done), String(pts));
+      sub.textContent = env.tr("The numbers show the path.");
+    }
+    return { pts: pts, body: body };
+  }
+
   // Start positions and headings for the dots. The draw order is the same as it always was, so
   // earlier days' rounds are unchanged.
   function placeDots(rng, count, AW, AH, RAD) {
@@ -1139,7 +1289,13 @@
     let total = 0;
     const log = [];
     const play = activePlay(env);
-    if (play.first === "path") {
+    if (play.first === "path" && play.path.mode === "simon") {
+      await howto(env, "path");
+      const res = await pathSimon(env);
+      total += res.pts;
+      log.push(res.pts);
+      await waitBtn(env, res.body, env.tr("Final puzzle →"));
+    } else if (play.first === "path") {
       await howto(env, "path");
       let got = 0;
       const n = play.path.steps.length;
@@ -1190,7 +1346,7 @@
   const api = {
     DAY: DAY, THINK_PARTS: THINK_PARTS, THINK_MAX: THINK_MAX, WEIGHTS: WEIGHTS,
     CUPS_HOW: CUPS_HOW, CUPS_HOW_ES: CUPS_HOW_ES, PATH_HOW: PATH_HOW, PATH_HOW_ES: PATH_HOW_ES, PATH_FROM: PATH_FROM,
-    planPath: planPath, placeDots: placeDots, planTrackSteer: planTrackSteer, scorePath: scorePath, pathSpec: pathSpec, firstName: firstName, firstHow: firstHow,
+    planPath: planPath, placeDots: placeDots, planTrackSteer: planTrackSteer, scorePath: scorePath, pathSpec: pathSpec, simonShow: simonShow, simonJudge: simonJudge, scoreSimon: scoreSimon, PATH_HOW_SIMON: PATH_HOW_SIMON, PATH_HOW_SIMON_ES: PATH_HOW_SIMON_ES, firstName: firstName, firstHow: firstHow,
     DOT_HOW: DOT_HOW, DOT_HOW_ES: DOT_HOW_ES,
     TIERS: TIERS, TRACK: TRACK, POINTS: POINTS,
     on: on, onEpoch: onEpoch, roundPoints: roundPoints,

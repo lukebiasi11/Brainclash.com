@@ -826,7 +826,7 @@ window.CONTENT_ES = {
     {
       "pins": [
         {
-          "name": "Buenos Aires, Argentina"
+          "name": "Patagonia, Argentina"
         },
         {
           "name": "Monte Fuji, Japón"
@@ -4782,14 +4782,14 @@ window.CONTENT_ES = {
         "visual": "🏆",
         "q": "Relaciona a cada deportista con la hazaña por la que es conocido.",
         "left": [
-          "Jimmie Johnson",
+          "LeBron James",
           "Dwight Howard",
           "Albert Pujols",
           "Ben Roethlisberger"
         ],
         "right": [
-          "Se convirtió en el cuarto jugador de la historia de las Grandes Ligas en conectar 700 jonrones",
-          "Ganó cinco campeonatos seguidos de la Cup Series de NASCAR",
+          "Cuarto jugador en llegar a 700 jonrones en las Grandes Ligas",
+          "Máximo anotador de todos los tiempos de la NBA",
           "Se convirtió en el mariscal de campo titular más joven en ganar un Super Bowl",
           "Fue la primera selección del draft de la NBA de 2004, directo de la preparatoria"
         ],
@@ -4803,7 +4803,7 @@ window.CONTENT_ES = {
           "en": "Tap an athlete, then their feat, to pair them.",
           "es": "Toca a un deportista y luego su hazaña para emparejarlos."
         },
-        "explain": "Johnson ganó los títulos de la Cup Series de NASCAR de 2006 a 2010. Howard fue la primera selección del draft de la NBA de 2004, directo de la preparatoria Southwest Atlanta Christian Academy. Pujols conectó su jonrón 700 el 23 de septiembre de 2022. Roethlisberger ganó el Super Bowl XL a los 23 años, el mariscal de campo titular más joven en ganar uno (NASCAR; NBA.com; MLB.com; Pro Football Reference)."
+        "explain": "James superó a Kareem Abdul-Jabbar el 7 de febrero de 2023 y se convirtió en el máximo anotador de todos los tiempos de la NBA. Howard fue la primera selección del draft de la NBA de 2004, directo de la preparatoria Southwest Atlanta Christian Academy. Pujols conectó su jonrón 700 el 23 de septiembre de 2022. Roethlisberger ganó el Super Bowl XL a los 23 años, el mariscal de campo titular más joven en ganar uno (NBA.com; MLB.com; Pro Football Reference)."
       },
       {
         "type": "reveal",

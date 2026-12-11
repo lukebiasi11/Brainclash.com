@@ -1459,13 +1459,15 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-11: 2 pins (Buenos Aires easy; Mount Fuji medium-hard, a natural landmark people love).
+    // 2026-12-11: 2 pins (Patagonia, Argentina easy [Luke chose it over Buenos Aires, Dec 10]; Mount Fuji medium-hard, a natural landmark people love).
+    // Patagonia is a huge region, so the pin sits at the middle of Argentine Patagonia (Chubut, near Sarmiento / Lago Musters), not at one glacier or city:
+    // scoring is straight distance (500 x (1 - km / 4000)), there is no per-pin radius, so a central pin keeps every part of the region within ~1,200 km.
     {
       "pins": [
         {
-          "name": "Buenos Aires, Argentina",
-          "lat": -34.6037,
-          "lon": -58.3816
+          "name": "Patagonia, Argentina",
+          "lat": -44.0,
+          "lon": -69.5
         },
         {
           "name": "Mount Fuji, Japan",
@@ -5649,7 +5651,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-11: Spotlight/MVP ("I'll be back" who-said-it, sports four-names match, Justin Timberlake career-path reveal).
+    // 2026-12-11: Spotlight/MVP ("I'll be back" who-said-it, sports four-names match [LeBron/Howard/Pujols/Roethlisberger: two basketball], Justin Timberlake career-path reveal).
     [
       {
         "type": "mc",
@@ -5670,14 +5672,14 @@ window.CONTENT = {
         "visual": "🏆",
         "q": "Match each athlete to the feat they're known for.",
         "left": [
-          "Jimmie Johnson",
+          "LeBron James",
           "Dwight Howard",
           "Albert Pujols",
           "Ben Roethlisberger"
         ],
         "right": [
           "Became the fourth player in MLB history to hit 700 home runs",
-          "Won five NASCAR Cup Series championships in a row",
+          "Became the NBA's all-time leading scorer",
           "Became the youngest starting quarterback to win a Super Bowl",
           "Was the No. 1 pick in the 2004 NBA draft, straight out of high school"
         ],
@@ -5691,7 +5693,7 @@ window.CONTENT = {
           "en": "Tap an athlete, then their feat, to pair them.",
           "es": "Toca a un deportista y luego su hazaña para emparejarlos."
         },
-        "explain": "Johnson won NASCAR Cup Series titles from 2006 through 2010. Howard went first overall in the 2004 NBA draft out of Southwest Atlanta Christian Academy. Pujols hit his 700th career home run on Sept. 23, 2022. Roethlisberger won Super Bowl XL at 23, the youngest starting quarterback ever to win one (NASCAR; NBA.com; MLB.com; Pro Football Reference)."
+        "explain": "James passed Kareem Abdul-Jabbar on Feb. 7, 2023 to become the NBA's all-time leading scorer. Howard went first overall in the 2004 NBA draft out of Southwest Atlanta Christian Academy. Pujols hit his 700th career home run on Sept. 23, 2022. Roethlisberger won Super Bowl XL at 23, the youngest starting quarterback ever to win one (NBA.com; MLB.com; Pro Football Reference)."
       },
       {
         "type": "reveal",
@@ -7538,7 +7540,7 @@ window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"w
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 // 2026-12-10 approved (live): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Dolly the sheep 1996, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
-// 2026-12-11 DRAFT (not approved): World (Buenos Aires, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match, Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
+// 2026-12-11 DRAFT (not approved): World (Patagonia Argentina, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match [LeBron/Howard/Pujols/Roethlisberger: two basketball], Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-11"] = {"worldRush":77,"history":78,"sports":76,"oddOneOut":15};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to

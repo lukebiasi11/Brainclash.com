@@ -42,8 +42,8 @@ t("dec9 word game is still Word Bridge", B.getDailySet("2026-12-09").wordGame.id
 t("dec11 set carries the pinned content", [B.getDailySet(D).worldRush === C.worldRush[77], B.getDailySet(D).history === C.history[78], B.getDailySet(D).sports === C.sports[76], B.getDailySet(D).oddOneOut === C.oddOneOut[15]].join(), "true,true,true,true");
 // World Rush: 2 pins, no repeats
 const w = C.worldRush[o.worldRush];
-t("dec11 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Buenos Aires, Argentina@-34.6037,-58.3816|Mount Fuji, Japan@35.3606,138.7274");
-t("dec11 world ES", E.worldRush[o.worldRush].pins.map(p => p.name).join("|"), "Buenos Aires, Argentina|Monte Fuji, Japón");
+t("dec11 world pins", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Patagonia, Argentina@-44,-69.5|Mount Fuji, Japan@35.3606,138.7274");
+t("dec11 world ES", E.worldRush[o.worldRush].pins.map(p => p.name).join("|"), "Patagonia, Argentina|Monte Fuji, Japón");
 t("dec11 world has pins only (no mc)", w.mc, undefined);
 const pinNames = C.worldRush.flatMap((x, i) => i === o.worldRush ? [] : x.pins.map(p => p.name.toLowerCase()));
 t("dec11 pins never used before (and no Munich / Sagrada Familia)", w.pins.some(p => pinNames.includes(p.name.toLowerCase()) || /munich|sagrada/i.test(p.name)), false);
@@ -72,8 +72,8 @@ const sEn = C.sports[o.sports], sEs = E.sports[o.sports];
   t("dec11 " + lang + " Q1 has 4 options, answer Arnold", s[0].options.length + "|" + s[0].options[s[0].a], "4|Arnold Schwarzenegger");
   const m = s[1];
   t("dec11 " + lang + " four-names match pairs", m.left.map((l, i) => l + "=" + m.right[m.pairs[i]].slice(0, 24)).join("|"),
-    lang === "en" ? "Jimmie Johnson=Won five NASCAR Cup Seri|Dwight Howard=Was the No. 1 pick in th|Albert Pujols=Became the fourth player|Ben Roethlisberger=Became the youngest star"
-                  : "Jimmie Johnson=Ganó cinco campeonatos s|Dwight Howard=Fue la primera selección|Albert Pujols=Se convirtió en el cuart|Ben Roethlisberger=Se convirtió en el maris");
+    lang === "en" ? "LeBron James=Became the NBA's all-tim|Dwight Howard=Was the No. 1 pick in th|Albert Pujols=Became the fourth player|Ben Roethlisberger=Became the youngest star"
+                  : "LeBron James=Máximo anotador de todos|Dwight Howard=Fue la primera selección|Albert Pujols=Cuarto jugador en llegar|Ben Roethlisberger=Se convirtió en el maris");
   t("dec11 " + lang + " match is a permutation", m.pairs.slice().sort().join(), "0,1,2,3");
   const rq = s[2], rp = A.splitAccept(rq.accept);
   const rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: rq.person, wrong: rq.wrong };
@@ -85,7 +85,9 @@ t("dec11 ES Q1 uses the LatAm title Terminator, Q3 uses Red social", /Terminator
 t("dec11 EN Q1 text", sEn[0].q, "Who said it? \"I'll be back.\" Which action star made this line famous?");
 // Spotlight subjects are new (no other mention anywhere in content.js outside the Dec 11 entry)
 const others = JSON.stringify([C.sports.filter((_, i) => i !== o.sports), C.history, C.worldRush, C.thinkFast]);
-["Schwarzenegger", "Jimmie Johnson", "Dwight Howard", "Pujols", "Roethlisberger", "Timberlake"].forEach(n => t("dec11 Spotlight subject not repeated: " + n, others.includes(n), false));
+["Schwarzenegger", "Dwight Howard", "Pujols", "Roethlisberger", "Timberlake"].forEach(n => t("dec11 Spotlight subject not repeated: " + n, others.includes(n), false));
+// LeBron James is a new subject: the only other mention is one name in a five-name clue list (the common-teammate question).
+t("dec11 Spotlight subject not repeated: LeBron James (only one clue-list mention)", (others.match(/LeBron James/g) || []).length, 1);
 // Imposter
 const od = C.oddOneOut[o.oddOneOut], odEs = E.oddOneOut[o.oddOneOut];
 [od, odEs].forEach((x, i) => {
@@ -131,8 +133,8 @@ t("combine clamps the game share", TR.combine(D, 250, 999), 1000);
 const plan = EE.dayPlan(D), play = EE.playFor(D);
 t("brain teaser plan: path 281 + dots 188 + 281 = 750", [plan.path, plan.track.join("+"), plan.cap].join("|"), "281|188+281|750");
 t("brain teaser is Path Recall first", [plan.first, EE.firstName(D)].join(), "path,Path Recall");
-t("path rounds 8 and 10 steps, 112 + 169 = 281", [play.path.steps.join("/"), play.path.pts.join("+"), play.path.total].join("|"), "8/10|112+169|281");
-t("path step values add up to each round", play.path.vals.map(v => v.reduce((a, b) => a + b, 0)).join(), "112,169");
+t("path is Simon-style: one 20-square path on a 5x5 grid, 281 points", [play.path.mode, play.path.grid, play.path.steps.join("/"), play.path.rounds, play.path.pts.join("+"), play.path.total].join("|"), "simon|5|20|20|281|281");
+t("path step values add up to 281 over 20 rounds", play.path.vals.map(v => v.length + ":" + v.reduce((a, b) => a + b, 0)).join(), "20:281");
 t("track the dot rounds same as Dec 6 (all or nothing, 188 / 281)", play.track.map(r => r.dots + "/" + r.targets + "/" + r.speed + "/" + r.pts).join(" "), "11/2/340/188 13/2/370/281");
 const p6 = EE.playFor("2026-12-06");
 t("dec6 Brain Teaser is unchanged (375 + 250 + 375)", [p6.path.total, p6.track.map(r => r.pts).join("+"), p6.cap].join("|"), "375|250+375|1000");
@@ -149,8 +151,8 @@ t("sequence input opens the number pad", app.includes('input.setAttribute("input
 ["Sequence + Brain Teaser", "Sequence · {0} pts · one submission", "Sequence · {0} pts", "Brain Teaser · {0} pts", "One number sequence, then a game.", "Sequence {0} + Brain Teaser {1}",
   "Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play Brain Teaser for up to {2} points.",
   "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Brain Teaser, worth up to {2} points."].forEach(k => t("ES string: " + k.slice(0, 50), i18n.includes('"' + k.replace(/"/g, '\\"') + '": "'), true));
-t("cache tags bumped to dec11b on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11b")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11b")), true);
-t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11b"'), true);
+t("cache tags bumped to dec11c on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11c")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11c")), true);
+t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11c"'), true);
 t("admin shows the number sequence", admin.includes("Number sequence (") && admin.includes("ThinkRiddle.seqFor"), true);
 console.log(fail ? `dec11.test.js: ${fail} failed, ${pass} passed` : `dec11.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;

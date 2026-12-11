@@ -75,7 +75,7 @@ t(MM.introFor(1000, false, "2026-12-05") === MM.INTRO && MM.introFor(1000, true,
 // ---- wiring in app.js / pages ----
 t(/slot5 riddle|riddleDay\(key\)/.test(app) && app.includes("thinkFastRiddle(plan") && app.includes("ThinkRiddle.combine(session.key, base, total)"), "app runs the riddle then the game and saves the sum");
 t(app.includes("i === 4 && riddleDay(key)") && app.includes("slot5SplitLine()"), "share row tiles and results line show both parts");
-t(index.includes("think-riddle.js?v=dec11b") && admin.includes("think-riddle.js?v=dec11b") && index.indexOf("think-riddle.js") < index.indexOf("memory-match.js") && index.indexOf("memory-match.js") < index.indexOf("app.js?"), "think-riddle.js is loaded before the app on both pages");
+t(index.includes("think-riddle.js?v=dec11c") && admin.includes("think-riddle.js?v=dec11c") && index.indexOf("think-riddle.js") < index.indexOf("memory-match.js") && index.indexOf("memory-match.js") < index.indexOf("app.js?"), "think-riddle.js is loaded before the app on both pages");
 t(app.includes("tr(\"Riddle · {0} pts · one submission\", plan.riddlePts)") && app.includes("TBD.think"), "riddle uses the Think Fast 45 s clock");
 t(app.includes("return 1000;\n}\nfunction dayCap"), "slot cap stays 1,000 on every day");
 const esKeys = ["Riddle + Memory Match", "Riddle · {0} pts · one submission", "One riddle, then a game.", "Riddle · {0} pts", "Memory Match · {0} pts", "Riddle {0} + Memory Match {1}", "Pair found!", "Misses {0} · −{1}", "Misses {0} · {1} free",

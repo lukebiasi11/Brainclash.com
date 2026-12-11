@@ -2933,6 +2933,8 @@ function emojiQuestion(body, q, value, seconds, done) {
 }
 function thinkFastPerception() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to the Brain Teaser game (no part 1). Inert without ?preview=.
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runPerceptionGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runPerceptionGame(plan, earned));
   return runPerceptionGame(null, 0);
 }
@@ -3114,7 +3116,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec9e",
-  EagleEye: "eagle-eye.js?v=dec11b",
+  EagleEye: "eagle-eye.js?v=dec11c",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec7a"
 };
