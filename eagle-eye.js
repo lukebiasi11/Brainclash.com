@@ -3,13 +3,13 @@
    2026-11-27: Cup Shuffle tier 2 with 3 cups (16 moves, 260 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 240 px/s, then 2 dots at 230 px/s.
    2026-11-28: Cup Shuffle tier 2 with 3 cups (18 moves, 240 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 255 px/s for 5.5 s, then 2 dots at 245 px/s for 6.0 s.
    2026-12-02: Cup Shuffle tier 2 with 3 cups (20 moves, 220 ms, 0 feints, 375), then Track the Dot (250 + 375): 1 dot at 270 px/s for 5.5 s, then 2 dots at 260 px/s for 6.0 s.
-   2026-12-06 on: Path Recall replaces Cup Shuffle (Luke, Dec 5). A path lights up on a 4x4 grid one
+   2026-12-06 on: Path Recall replaces Cup Shuffle (Luke, Dec 5). A path lights up on a 3-column x 4-row grid one
    square at a time; the player retraces it. Rounds of 8 then 10 steps (Luke, Dec 5: shorter rounds were too easy), 150 + 225 pts, per correct step in
    order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
    2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
    2026-12-11: Path Recall is Simon-style (Luke, Dec 10-11) and is the ONLY interactive game, worth the full 750 (Luke, Dec 11:
-   Track the Dot is removed for 12/11). ONE fixed 20-step sequence on a 4x4 grid (16 squares): squares need not connect; a square
-   may reappear (20 steps on 16 squares need repeats) but never twice in a row, each square at most twice, repeats spread out.
+   Track the Dot is removed for 12/11). ONE fixed 20-step sequence on a 3-column x 4-row grid (16 squares): squares need not connect; a square
+   may reappear (20 steps on 16 squares need repeats) but never twice in a row (repeats are free, Luke, Dec 11).
    Round 1 shows the first 4 steps, round 2 the first 5, ... round 17 all 20 (17 rounds); each round the player taps the whole
    path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 4 = 150, 5 = 250,
    6 = 340, 7 = 420, 8 = 490, 9 = 550, 10 = 600, 11 = 640, 12 = 675, 13 = 700, 14 = 715, 15 = 725, 16 = 732, 17 = 738,
@@ -99,12 +99,12 @@
       ]
     },
     // 12/11: riddle-style two-part Think Fast day. Part 1 is a number sequence (250, think-riddle.js), and Path Recall alone is the
-    // 750-point game (Luke, Dec 11: no Track the Dot; noTrack). Path Recall is Simon-style on a 4x4 grid with a 20-step sequence
-    // (repeats allowed, never twice in a row, at most twice each). Round k shows and asks for the first k+3 steps (4 ... 20, 17 rounds).
+    // 750-point game (Luke, Dec 11: no Track the Dot; noTrack). Path Recall is Simon-style on a 3-column x 4-row grid with a 20-step sequence
+    // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k+3 steps (4 ... 20, 17 rounds).
     // Score by the longest path fully cleared, from SIMON_TABLE.
     "2026-12-11": {
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { mode: "simon", grid: 4, rows: 4, steps: [20], start: 4, pts: [750], score: "table" }
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [20], start: 4, pts: [750], score: "table" }
     }
   };
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
@@ -197,51 +197,33 @@
   }
   // Simon path (12/11). grid = columns, rows = rows (defaults to a square grid). Its own named stream; the same day always gives the same path.
   // Luke: the squares do NOT have to connect. If the path is no longer than the grid, every square is distinct.
-  // If it is longer (4x4 grid, 20 steps), squares may reappear, but never twice in a row, each square at most twice, and the
-  // repeats are spread out: the path is cut into `len - cells` stretches, and each stretch repeats one square of that stretch.
+  // If it is longer (3x4 grid, 20 steps), squares may repeat freely (Luke, Dec 11: "allow repeats"), but never twice in a row.
+  // Every square of the grid is used at least once (they are placed first, in random order).
   function planSimon(seed, grid, len, rows) {
     const g = grid || 5, cells = g * (rows || g);
     const r = rngFor(seed, "path-simon");
     const all = shuffle(r, Array.from({ length: cells }, (_, i) => i));
     if (len <= cells) return [all.slice(0, len)];
-    const extra = len - cells;
-    if (extra > cells) throw new Error("Simon path too long for the grid");
-    const path = all.slice();
-    // Stretch boundaries over the 0-based positions 0..cells-1 of the original order; one repeat per stretch.
-    const cuts = [];
-    for (let k = 0; k <= extra; k++) cuts.push(Math.round(k * cells / extra));
-    const picks = [];
-    for (let k = 0; k < extra; k++) {
-      const lo = cuts[k], hi = cuts[k + 1] - 1;
-      picks.push(lo + Math.floor(r() * (hi - lo + 1)));
-    }
-    // Each chosen square is repeated once, later in the path: at least 3 steps after its first appearance, inside its own
-    // stretch if possible, and never right next to another copy of itself.
-    const used = [];
-    picks.forEach((src, k) => {
-      const sq = all[src];
-      const stretchEnd = cuts[k + 1] - 1;
-      const cands = [];
-      const firstAt = path.indexOf(sq);
-      for (let q = 0; q <= path.length; q++) {
-        // Keep the two copies at least 3 steps apart (the copy may land before or after the first appearance).
-        if (q >= firstAt - 2 && q <= firstAt + 3) continue;
-        // q = index in the CURRENT path where the copy would be inserted (after path[q-1], before path[q]).
-        if (path[q - 1] === sq) continue;
-        if (q < path.length && path[q] === sq) continue;
-        cands.push(q);
+    // The extra steps were appended after the shuffled squares, so shuffle the tail positions back in, keeping
+    // neighbours different: swap-free approach, just rebuild by drawing each step from the allowed squares with
+    // the unused squares placed first.
+    const order = shuffle(r, Array.from({ length: cells }, (_, i) => i));
+    const out = [];
+    const left = order.slice();
+    while (out.length < len) {
+      const prev = out.length ? out[out.length - 1] : -1;
+      let sq;
+      if (left.length) {
+        const idx = left.findIndex(c => c !== prev);
+        sq = idx >= 0 ? left.splice(idx, 1)[0] : left.shift();
+      } else {
+        sq = Math.floor(r() * cells);
+        let guard = 0;
+        while (sq === prev && guard++ < 100) sq = Math.floor(r() * cells);
       }
-      if (!cands.length) throw new Error("no place for a Simon repeat");
-      // Prefer a spot inside the same stretch (mapped onto the current path by the square that ends it).
-      const endSq = all[stretchEnd];
-      const endAt = path.lastIndexOf(endSq);
-      const inStretch = cands.filter(q => q <= endAt + 1 && q > src);
-      const pool = inStretch.length ? inStretch : cands;
-      const at = pool[Math.floor(r() * pool.length)];
-      path.splice(at, 0, sq);
-      used.push(sq);
-    });
-    return [path];
+      out.push(sq);
+    }
+    return [out];
   }
 
   // ---------- Simon-style Path Recall (12/11) ----------

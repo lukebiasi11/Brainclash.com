@@ -1,39 +1,35 @@
-/* Simon-style Path Recall (2026-12-11): 4x4 grid, 20-step path with spread-out repeats, rounds start at 4 steps (17 rounds),
+/* Simon-style Path Recall (2026-12-11): 3x4 grid, 20-step path with free repeats, rounds start at 4 steps (17 rounds),
    lenient score table by the longest path cleared, and no Track the Dot.  node tools/path-simon.test.js */
 const EE = require("../eagle-eye.js");
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log("FAIL", name, extra === undefined ? "" : JSON.stringify(extra)); } };
 const D = "2026-12-11";
 const play = EE.playFor(D), P = play.path;
-t("12/11 Path Recall is Simon mode, 4x4 grid, 20 steps, starts at 4, 17 rounds, 750 pts, table scoring",
-  P.mode === "simon" && P.grid === 4 && P.rows === 4 && P.len === 20 && P.start === 4 && P.rounds === 17 && P.total === 750 && P.score === "table", P);
+t("12/11 Path Recall is Simon mode, 3x4 grid, 20 steps, starts at 4, 17 rounds, 750 pts, table scoring",
+  P.mode === "simon" && P.grid === 3 && P.rows === 4 && P.len === 20 && P.start === 4 && P.rounds === 17 && P.total === 750 && P.score === "table", P);
 t("12/11 has no Track the Dot (Path Recall alone is 750, the cap)", play.noTrack === true && play.cap === 750 && EE.soloPath(D) === true);
 t("other days still have Track the Dot", !EE.playFor("2026-12-06").noTrack && EE.soloPath("2026-12-06") === false && EE.playFor("2026-12-06").cap === 1000);
 t("earlier days keep the normal rounds (12/06 is not Simon)", !EE.playFor("2026-12-06").path.mode && EE.playFor("2026-12-06").path.steps.join() === "8,10");
 const CELLS = P.grid * P.rows;
 const path = EE.planSimon("eagleeye|" + D, P.grid, P.len, P.rows)[0];
-t("the grid has 16 squares and the path has 20 steps, all on the grid", CELLS === 16 && path.length === 20 && path.every(c => c >= 0 && c < 16), path);
+t("the grid has 12 squares and the path has 20 steps, all on the grid", CELLS === 12 && path.length === 20 && path.every(c => c >= 0 && c < 12), path);
 t("the same day always gives the same path", JSON.stringify(path) === JSON.stringify(EE.planSimon("eagleeye|" + D, P.grid, P.len, P.rows)[0]));
 function check(q) {
   const cnt = {};
   q.forEach(c => { cnt[c] = (cnt[c] || 0) + 1; });
-  const seen = {}, gaps = [];
-  q.forEach((c, i) => { if (seen[c] != null) gaps.push(i - seen[c]); seen[c] = i; });
-  return {
-    ok: q.length === 20 && Object.keys(cnt).length === 16 && Math.max(...Object.values(cnt)) === 2 && !q.some((c, i) => i && c === q[i - 1]),
-    gaps: gaps
-  };
+  return { ok: q.length === 20 && Object.keys(cnt).length === 12 && !q.some((c, i) => i && c === q[i - 1]), max: Math.max(...Object.values(cnt)), repeats: 20 - Object.keys(cnt).length };
 }
 const r0 = check(path);
-t("real-day path: every square is used, 4 squares appear twice, none more than twice, never twice in a row", r0.ok, path);
-t("real-day repeats are spread out (copies at least 3 steps apart)", r0.gaps.length === 4 && r0.gaps.every(g => g >= 3), r0.gaps);
-let bad = 0, minGap = 99;
+t("real-day path: every square is used, it has repeats, and no square comes twice in a row", r0.ok && r0.repeats === 8, { path, r0 });
+let bad = 0, maxSeen = 0, moreThanTwice = 0;
 for (let n = 0; n < 2000; n++) {
-  const c = check(EE.planSimon("seed" + n, 4, 20, 4)[0]);
-  if (!c.ok || c.gaps.length !== 4 || c.gaps.some(g => g < 3)) bad++;
-  c.gaps.forEach(g => { minGap = Math.min(minGap, g); });
+  const c = check(EE.planSimon("seed" + n, 3, 20, 4)[0]);
+  if (!c.ok || c.repeats !== 8) bad++;
+  maxSeen = Math.max(maxSeen, c.max);
+  if (c.max > 2) moreThanTwice++;
 }
-t("2000 other seeds: 20 steps, all 16 squares used, at most twice each, never twice in a row, repeats spread out", bad === 0, { bad, minGap });
+t("2000 other seeds: 20 steps, all 12 squares used, never twice in a row", bad === 0, { bad });
+t("repeats are free: some seeds use a square more than twice (the old at-most-twice cap is gone)", moreThanTwice > 0, { moreThanTwice, maxSeen });
 // Round growth: round k shows the first (k + 3) steps, i.e. 4, 5, ... 20
 for (let k = 1; k <= 17; k++) {
   const shown = EE.simonShow(path, k, P.start);
