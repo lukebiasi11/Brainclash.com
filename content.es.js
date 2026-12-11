@@ -4934,7 +4934,7 @@ window.CONTENT_ES = {
         "visual": "🏈",
         "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
         "clues": [
-          "Fue un mariscal de campo no seleccionado en el draft, de una universidad pequeña, que firmó como agente libre en 2003.",
+          "Fue un mariscal de campo que no fue elegido en el draft, de una universidad pequeña, que firmó como agente libre en 2003.",
           "Se convirtió en el mariscal de campo titular de los Dallas Cowboys en 2006 y llegó a cuatro Pro Bowls.",
           "Tras retirarse en 2017, se volvió analista de TV, conocido por predecir jugadas antes de que ocurran."
         ],
@@ -6570,8 +6570,8 @@ window.THINK_RIDDLES_ES["2026-12-11"] = {
 };
 window.THINK_RIDDLES_ES["2026-12-12"] = {
   q: "Cuanto más hay de mí, menos ves. ¿Qué soy?",
-  answers: ["oscuridad", "la oscuridad", "obscuridad", "darkness", "dark", "la obscuridad", "oscuro", "lo oscuro"],
+  answers: ["oscuridad", "la oscuridad", "obscuridad", "darkness", "dark", "niebla", "la niebla", "fog", "la obscuridad", "oscuro", "lo oscuro"],
   aliases: ["la oscuridad total", "las tinieblas", "tinieblas"],
   wrong: [],
-  explain: "La oscuridad. Cuanta más oscuridad hay, menos puedes ver."
+  explain: "La oscuridad (también vale la niebla). Cuanta más oscuridad o niebla hay, menos puedes ver."
 };

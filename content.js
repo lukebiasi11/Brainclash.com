@@ -7674,7 +7674,7 @@ window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"w
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
 // 2026-12-11 approved (live): World (Patagonia Argentina, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match [LeBron/Howard/Pujols/Roethlisberger: two basketball], Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-11"] = {"worldRush":77,"history":78,"sports":76,"oddOneOut":15};
-// 2026-12-12 DRAFT (not approved): World (Taj Mahal, Dubrovnik), Time Warp ("Modern space milestones": first ISS crew 2000, Pluto 2006, Curiosity 2012, black hole image 2019, Webb deep field 2022), Spotlight/MVP (hit songs release order, TV-comedy four-names match, Tony Romo career path). Word Nerd is Anagram Rush set 10 (WINTER); the rotation already schedules it for this day, so it is deliberately NOT pinned (pinning would drop set 10 from the fresh queue and shift every later Anagram day). Slot 5 is a riddle (250) + Memory Match (750; scheduled in memory-match.js; not pinned here).
+// 2026-12-12 approved (live): World (Taj Mahal, Dubrovnik), Time Warp ("Modern space milestones": first ISS crew 2000, Pluto 2006, Curiosity 2012, black hole image 2019, Webb deep field 2022), Spotlight/MVP (hit songs release order, TV-comedy four-names match, Tony Romo career path). Word Nerd is Anagram Rush set 10 (WINTER); the rotation already schedules it for this day, so it is deliberately NOT pinned (pinning would drop set 10 from the fresh queue and shift every later Anagram day). Slot 5 is a riddle (250) + Memory Match (750; scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
@@ -7720,15 +7720,15 @@ window.THINK_RIDDLES["2026-12-11"] = {
   aliases: ["fifty six", "fifty-six"],
   explain: "56. The gaps between the numbers are the square numbers: +1, +4, +9, +16, so the next gap is +25 and 31 + 25 = 56."
 };
-// 2026-12-12 DRAFT (not approved): Think Fast part 1 is a RIDDLE again (rotation: Dec 9 riddle, Dec 10 guesstimate, Dec 11 sequence), then Memory Match (750).
+// 2026-12-12 approved (live): Think Fast part 1 is a RIDDLE again (rotation: Dec 9 riddle, Dec 10 guesstimate, Dec 11 sequence), then Memory Match (750).
 // Classic folk riddle, no known author. Typed answer, all or nothing (250 or 0).
 window.THINK_RIDDLES["2026-12-12"] = {
   pts: 250,
   q: "The more of me there is, the less you see. What am I?",
-  answers: ["darkness", "dark", "the dark", "the darkness"],
+  answers: ["darkness", "dark", "the dark", "the darkness", "fog", "the fog"],
   aliases: [],
   wrong: [],
-  explain: "Darkness. The more darkness there is, the less you can see."
+  explain: "Darkness (fog also works). The more darkness, or fog, there is, the less you can see."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

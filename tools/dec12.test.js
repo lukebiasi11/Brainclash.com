@@ -34,7 +34,7 @@ t("dec12 overrides (anagram deliberately unpinned: rotation already schedules WI
 t("dec11/10/9/8 overrides unchanged", [O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
 t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "79,80,78|79,80,78");
-t("dec12 is marked DRAFT (not approved) in content.js", src.includes("2026-12-12 DRAFT (not approved)"), true);
+t("dec12 is marked approved (live), no DRAFT label left", src.includes("// 2026-12-12 approved (live)") && !src.includes("2026-12-12 DRAFT (not approved)"), true);
 const set = B.getDailySet(D);
 t("dec12 set carries the pinned content", [set.worldRush === C.worldRush[78], set.history === C.history[79], set.sports === C.sports[77]].join(), "true,true,true");
 // World Rush
@@ -78,12 +78,13 @@ t("dec12 word game is Anagram Rush set 10 WINTER, unpinned and unchanged from th
 const TR = sandbox.ThinkRiddle, MM = sandbox.MemoryMatch, EE = sandbox.EagleEye;
 t("dec12 is a riddle day with Memory Match (not Reaction Tap, Brain Teaser, City Street)", [TR.on(D), TR.partType(D), MM.on(D), sandbox.ReactionTap.on(D), EE.on(D), sandbox.CityStreet.on(D)].join(), "true,riddle,true,false,false,false");
 t("dec12 split 250 + 750 = 1,000", [TR.riddlePts(D), TR.gamePts(D), TR.combine(D, 250, 750)].join(), "250,750,1000");
-t("dec12 riddle q / answers", TR.riddleFor(D, "en").q + "|" + TR.riddleFor(D, "en").answers.join(), "The more of me there is, the less you see. What am I?|darkness,dark,the dark,the darkness");
+t("dec12 riddle q / answers", TR.riddleFor(D, "en").q + "|" + TR.riddleFor(D, "en").answers.join(), "The more of me there is, the less you see. What am I?|darkness,dark,the dark,the darkness,fog,the fog");
 const rd = TR.riddleFor(D, "en"), rdEs = TR.riddleFor(D, "es");
 const rO = r => ({ aliases: r.aliases, wrong: r.wrong, person: false });
-["darkness", "Darkness", "dark", "the dark", "The Darkness", " darkness "].forEach(x => t("dec12 riddle accepts " + JSON.stringify(x), A.checkAnswer(x, rd.answers, rO(rd)), true));
-["light", "fog", "night", "shadow", "", "a clue"].forEach(x => t("dec12 riddle rejects " + JSON.stringify(x), A.checkAnswer(x, rd.answers, rO(rd)), false));
-["oscuridad", "la oscuridad", "obscuridad", "darkness", "dark"].forEach(x => t("dec12 ES riddle accepts " + x, A.checkAnswer(x, rdEs.answers, rO(rdEs)) , true));
+["darkness", "Darkness", "dark", "the dark", "The Darkness", " darkness ", "fog", "Fog", "the fog", "The Fog"].forEach(x => t("dec12 riddle accepts " + JSON.stringify(x), A.checkAnswer(x, rd.answers, rO(rd)), true));
+["light", "night", "shadow", "", "a clue"].forEach(x => t("dec12 riddle rejects " + JSON.stringify(x), A.checkAnswer(x, rd.answers, rO(rd)), false));
+["oscuridad", "la oscuridad", "obscuridad", "darkness", "dark", "niebla", "la niebla", "fog", "La Niebla"].forEach(x => t("dec12 ES riddle accepts " + x, A.checkAnswer(x, rdEs.answers, rO(rdEs)) , true));
+t("dec12 Romo ES clue 1 uses elegido", E.sports[o.sports][2].clues[0], "Fue un mariscal de campo que no fue elegido en el draft, de una universidad pequeña, que firmó como agente libre en 2003.");
 t("dec12 ES riddle q", rdEs.q, "Cuanto más hay de mí, menos ves. ¿Qué soy?");
 t("dec12 riddle all-or-nothing 250 or 0", [TR.riddleScore(D, true), TR.riddleScore(D, false)].join(), "250,0");
 t("dec11/10/9 part types unchanged", [TR.partType("2026-12-11"), TR.partType("2026-12-10"), TR.partType("2026-12-09")].join(), "sequence,guesstimate,riddle");
