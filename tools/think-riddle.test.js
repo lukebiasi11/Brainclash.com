@@ -18,7 +18,7 @@ const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why)
 const D = "2026-12-09";
 
 // ---- config / split ----
-t(TR.on(D) && !TR.on("2026-12-08") && !TR.on("2026-12-05") && !TR.on("2026-12-01") && TR.on("2026-12-10") && TR.on("2026-12-11") && !TR.on("2026-12-12") && !TR.on(null), "2026-12-09, 2026-12-10 and 2026-12-11 are the riddle days");
+t(TR.on(D) && !TR.on("2026-12-08") && !TR.on("2026-12-05") && !TR.on("2026-12-01") && TR.on("2026-12-10") && TR.on("2026-12-11") && TR.on("2026-12-12") && !TR.on("2026-12-13") && !TR.on(null), "2026-12-09, 2026-12-10, 2026-12-11 and 2026-12-12 are the riddle days");
 t(TR.riddlePts(D) === 250 && TR.gamePts(D) === 750 && TR.riddlePts(D) + TR.gamePts(D) === 1000, "default split 250 + 750 = 1,000");
 t(TR.gamePts("2026-12-08") === 1000 && TR.riddlePts("2026-12-08") === 0, "old days: game-only 1,000, no riddle share");
 const keep = window.THINK_RIDDLES[D];

@@ -31,7 +31,7 @@ t("dec11 overrides", JSON.stringify(o), JSON.stringify({ worldRush: 77, history:
 t("dec10 overrides unchanged", JSON.stringify(O["2026-12-10"]), JSON.stringify({ worldRush: 76, history: 77, sports: 75, connections: 16 }));
 t("dec9 overrides unchanged", JSON.stringify(O["2026-12-09"]), JSON.stringify({ worldRush: 75, history: 76, sports: 74, wordBridge: 15 }));
 t("dec8 overrides unchanged", JSON.stringify(O["2026-12-08"]), JSON.stringify({ worldRush: 74, history: 75, sports: 73, wordFlip: 14 }));
-t("lists are one longer in EN and ES (index alignment)", [C.worldRush.length, C.history.length, C.sports.length, C.oddOneOut.length, E.worldRush.length, E.history.length, E.sports.length, E.oddOneOut.length].join(), "78,79,77,16,78,79,77,16");
+t("lists are one longer in EN and ES (index alignment)", [C.worldRush.length, C.history.length, C.sports.length, C.oddOneOut.length, E.worldRush.length, E.history.length, E.sports.length, E.oddOneOut.length].join(), "79,80,78,16,79,80,78,16");
 t("stale DRAFT (not approved) labels are gone for Dec 8, 9 and 10", /20(26)-12-(08|09|10) DRAFT \(not approved\)/.test(src.replace(/2026/g, "2026")), false);
 t("dec8/9/10 comments say approved (live)", ["08", "09", "10"].every(d => src.includes("// 2026-12-" + d + " approved (live)")), true);
 t("dec11 is marked approved (live)", src.includes("// 2026-12-11 approved (live)") && !src.includes("// 2026-12-11 DRAFT (not approved)"), true);
@@ -152,7 +152,7 @@ t("sequence input opens the number pad", app.includes('input.setAttribute("input
 ["Sequence + Brain Teaser", "Sequence · {0} pts · one submission", "Sequence · {0} pts", "Brain Teaser · {0} pts", "One number sequence, then a game.", "Sequence {0} + Brain Teaser {1}",
   "Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play Brain Teaser for up to {2} points.",
   "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Brain Teaser, worth up to {2} points."].forEach(k => t("ES string: " + k.slice(0, 50), i18n.includes('"' + k.replace(/"/g, '\\"') + '": "'), true));
-t("cache tags bumped to dec11h on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11h")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11h")), true);
+t("cache tags: i18n, think-riddle, eagle-eye and style stay dec11h; content and app moved on to dec12a (Dec 12 draft)", ["i18n.js", "think-riddle.js", "eagle-eye.js", "style.css"].every(f => index.includes(f + "?v=dec11h") && admin.includes(f + "?v=dec11h")) && ["content.js", "content.es.js", "app.js"].every(f => index.includes(f + "?v=dec12a")) && ["content.js", "app.js"].every(f => admin.includes(f + "?v=dec12a")), true);
 t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11h"'), true);
 t("admin shows the number sequence", admin.includes("Number sequence (") && admin.includes("ThinkRiddle.seqFor"), true);
 console.log(fail ? `dec11.test.js: ${fail} failed, ${pass} passed` : `dec11.test.js: all pass (${pass})`);
