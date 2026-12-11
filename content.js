@@ -1475,6 +1475,22 @@ window.CONTENT = {
           "lon": 138.7274
         }
       ]
+    },
+
+    // 2026-12-12: 2 pins (Taj Mahal, India easy; Dubrovnik, Croatia medium-hard). Two famous places people enjoy, no capitals.
+    {
+      "pins": [
+        {
+          "name": "Taj Mahal, India",
+          "lat": 27.1751,
+          "lon": 78.0421
+        },
+        {
+          "name": "Dubrovnik, Croatia",
+          "lat": 42.6408,
+          "lon": 18.1100
+        }
+      ]
     }
 
   ],
@@ -3049,6 +3065,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "The U.S. \"Dream Team,\" the first Olympic team to feature NBA stars, beat Croatia 117-85 for gold in Barcelona on Aug 8, 1992 (Olympics.com; Basketball Hall of Fame). The U.S. women's team beat China 5-4 on penalty kicks in the 1999 World Cup final at the Rose Bowl on July 10, 1999, and Brandi Chastain scored the winning kick (FIFA). Michael Phelps won eight gold medals at the 2008 Beijing Olympics, passing Mark Spitz's record of seven from 1972 (Olympics.com). The Chicago Cubs beat the Cleveland Indians 8-7 in 10 innings in Game 7 on Nov 2, 2016, their first championship since 1908 (MLB.com). Tiger Woods won the Masters on April 14, 2019, his 15th major and his first since the 2008 U.S. Open (Masters.com; PGA Tour)."
+    },
+
+    // 2026-12-12: one 5-event timeline, modern space milestones (first ISS crew 2000, Pluto reclassified 2006, Curiosity 2012, first black hole image 2019, Webb deep field 2022).
+    {
+      "type": "timeline",
+      "theme": "Modern space milestones",
+      "events": [
+        [
+          "🛰️",
+          "The International Space Station welcomes its first crew",
+          2000
+        ],
+        [
+          "🪐",
+          "Pluto is reclassified as a dwarf planet",
+          2006
+        ],
+        [
+          "🚙",
+          "NASA's Curiosity rover lands on Mars",
+          2012
+        ],
+        [
+          "🕳️",
+          "The first image of a black hole is released",
+          2019
+        ],
+        [
+          "🔭",
+          "The James Webb Space Telescope releases its first deep-field image",
+          2022
+        ]
+      ],
+      "explain": "The first resident crew, Expedition 1, arrived at the International Space Station on Nov 2, 2000 (NASA). The International Astronomical Union voted on Aug 24, 2006 to reclassify Pluto as a dwarf planet (IAU). NASA's Curiosity rover landed on Mars on Aug 6, 2012 (Aug 5 in U.S. Pacific time) (NASA JPL). The Event Horizon Telescope team released the first image of a black hole, in the galaxy M87, on April 10, 2019 (NSF; EHT). The James Webb Space Telescope's first full-color images, including its deep field of galaxy cluster SMACS 0723, were released on July 11-12, 2022 (NASA)."
     }
 
   ],
@@ -5723,6 +5773,88 @@ window.CONTENT = {
         ],
         "explain": "Justin Timberlake started on Disney Channel's The Mickey Mouse Club (1993-94), rose to fame with *NSYNC in the late 1990s, went solo with Justified (2002), whose hit singles included \"Cry Me a River,\" and played Sean Parker in The Social Network (2010) (Wikipedia; Rolling Stone)."
       }
+    ],
+
+    // 2026-12-12: Spotlight/MVP (hit songs release order with pairScoring, TV-comedy four-names match [Poehler/Fey/Samberg/Parsons], Tony Romo career-path reveal).
+    [
+      {
+        "type": "order",
+        "kind": "singer",
+        "visual": "🎵",
+        "pairScoring": true,
+        "q": "Put these hit songs in order of release, earliest first.",
+        "items": [
+          "\"Livin' on a Prayer\" by Bon Jovi",
+          "\"Hey, Soul Sister\" by Train",
+          "\"Moves Like Jagger\" by Maroon 5"
+        ],
+        "hint": {
+          "en": "Drag the songs into release order, earliest at the top.",
+          "es": "Arrastra las canciones en orden de lanzamiento, la más antigua arriba."
+        },
+        "explain": "Bon Jovi's \"Livin' on a Prayer\" came out in 1986 (single released in October). Train's \"Hey, Soul Sister\" followed in 2009 and Maroon 5's \"Moves Like Jagger\" in 2011 (Billboard; Wikipedia)."
+      },
+      {
+        "type": "match",
+        "kind": "actor",
+        "visual": "📺",
+        "q": "Match each star to the TV comedy they starred in.",
+        "left": [
+          "Amy Poehler",
+          "Tina Fey",
+          "Andy Samberg",
+          "Jim Parsons"
+        ],
+        "right": [
+          "30 Rock",
+          "The Big Bang Theory",
+          "Parks and Recreation",
+          "Brooklyn Nine-Nine"
+        ],
+        "pairs": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "hint": {
+          "en": "Tap a star, then their TV comedy, to pair them.",
+          "es": "Toca a una estrella y luego su comedia de TV para emparejarlos."
+        },
+        "explain": "Amy Poehler starred as Leslie Knope in Parks and Recreation, Tina Fey created and starred in 30 Rock, Andy Samberg starred as Jake Peralta in Brooklyn Nine-Nine, and Jim Parsons starred as Sheldon Cooper in The Big Bang Theory (NBC; CBS; Fox; Emmys)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Name this NFL star from his career stops, in order.",
+        "clues": [
+          "He was an undrafted quarterback from a small college who signed as a free agent in 2003.",
+          "He took over as the Dallas Cowboys' starting quarterback in 2006 and went on to make four Pro Bowls.",
+          "After retiring in 2017, he became a TV analyst known for predicting plays before they happen."
+        ],
+        "answer": "Tony Romo",
+        "accept": [
+          "Tony Romo",
+          "Romo",
+          "Anthony Romo",
+          "Tony Romoe",
+          "Tony Ramo",
+          "Toni Romo",
+          "ony romo",
+          "Romoe",
+          "Romoo",
+          "Rommo"
+        ],
+        "wrong": [
+          "tony",
+          "tony stark",
+          "troy aikman",
+          "romeo",
+          "tony romeo"
+        ],
+        "explain": "Tony Romo went undrafted out of Eastern Illinois and signed with the Dallas Cowboys in 2003, became their starting quarterback in 2006 and made four Pro Bowls, then retired in 2017 and became a lead NFL analyst for CBS, famous for calling plays before they happen (Pro Football Reference; CBS Sports)."
+      }
     ]
 
   ],
@@ -7542,6 +7674,8 @@ window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"w
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
 // 2026-12-11 approved (live): World (Patagonia Argentina, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match [LeBron/Howard/Pujols/Roethlisberger: two basketball], Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-11"] = {"worldRush":77,"history":78,"sports":76,"oddOneOut":15};
+// 2026-12-12 DRAFT (not approved): World (Taj Mahal, Dubrovnik), Time Warp ("Modern space milestones": first ISS crew 2000, Pluto 2006, Curiosity 2012, black hole image 2019, Webb deep field 2022), Spotlight/MVP (hit songs release order, TV-comedy four-names match, Tony Romo career path). Word Nerd is Anagram Rush set 10 (WINTER); the rotation already schedules it for this day, so it is deliberately NOT pinned (pinning would drop set 10 from the fresh queue and shift every later Anagram day). Slot 5 is a riddle (250) + Memory Match (750; scheduled in memory-match.js; not pinned here).
+window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
 // change the split for that day. A day with no entry here keeps its game-only 1,000-point slot 5.
@@ -7585,6 +7719,16 @@ window.THINK_RIDDLES["2026-12-11"] = {
   answers: ["56"],
   aliases: ["fifty six", "fifty-six"],
   explain: "56. The gaps between the numbers are the square numbers: +1, +4, +9, +16, so the next gap is +25 and 31 + 25 = 56."
+};
+// 2026-12-12 DRAFT (not approved): Think Fast part 1 is a RIDDLE again (rotation: Dec 9 riddle, Dec 10 guesstimate, Dec 11 sequence), then Memory Match (750).
+// Classic folk riddle, no known author. Typed answer, all or nothing (250 or 0).
+window.THINK_RIDDLES["2026-12-12"] = {
+  pts: 250,
+  q: "The more of me there is, the less you see. What am I?",
+  answers: ["darkness", "dark", "the dark", "the darkness"],
+  aliases: [],
+  wrong: [],
+  explain: "Darkness. The more darkness there is, the less you can see."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

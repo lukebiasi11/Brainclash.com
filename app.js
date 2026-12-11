@@ -3029,6 +3029,8 @@ function runReactionGame(plan, riddleEarned) {
 }
 function thinkFastMemory() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to Memory Match (no part 1). Inert without ?preview=.
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runMemoryGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runMemoryGame(plan, earned));
   return runMemoryGame(null, 0);
 }
@@ -3117,7 +3119,7 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec9e",
+  MemoryMatch: "memory-match.js?v=dec12a",
   EagleEye: "eagle-eye.js?v=dec11h",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec7a"

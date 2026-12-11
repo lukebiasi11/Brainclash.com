@@ -832,6 +832,18 @@ window.CONTENT_ES = {
           "name": "Monte Fuji, Japón"
         }
       ]
+    },
+
+    // 2026-12-12.
+    {
+      "pins": [
+        {
+          "name": "Taj Mahal, India"
+        },
+        {
+          "name": "Dubrovnik, Croacia"
+        }
+      ]
     }
 
   ], "history": [
@@ -2741,6 +2753,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "El \"Dream Team\" de EE. UU., el primer equipo olímpico con estrellas de la NBA, venció 117-85 a Croacia y ganó el oro en Barcelona el 8 de agosto de 1992 (Olympics.com; Salón de la Fama del Baloncesto). La selección femenina de EE. UU. venció 5-4 a China en los penales en la final del Mundial de 1999, en el Rose Bowl, el 10 de julio de 1999, y Brandi Chastain anotó el penal decisivo (FIFA). Michael Phelps ganó ocho medallas de oro en los Juegos Olímpicos de Pekín 2008 y superó el récord de siete de Mark Spitz, de 1972 (Olympics.com). Los Chicago Cubs vencieron 8-7 a los Cleveland Indians en 10 entradas en el séptimo juego, el 2 de noviembre de 2016, y ganaron su primer campeonato desde 1908 (MLB.com). Tiger Woods ganó el Masters el 14 de abril de 2019, su 15.º major y el primero desde el Abierto de EE. UU. de 2008 (Masters.com; PGA Tour)."
+    },
+
+    // 2026-12-12.
+    {
+      "theme": "Hitos espaciales modernos",
+      "events": [
+        [
+          null,
+          "La Estación Espacial Internacional recibe a su primera tripulación",
+          null
+        ],
+        [
+          null,
+          "Plutón es reclasificado como planeta enano",
+          null
+        ],
+        [
+          null,
+          "El róver Curiosity de la NASA aterriza en Marte",
+          null
+        ],
+        [
+          null,
+          "Se publica la primera imagen de un agujero negro",
+          null
+        ],
+        [
+          null,
+          "El telescopio espacial James Webb publica su primera imagen de campo profundo",
+          null
+        ]
+      ],
+      "explain": "La primera tripulación residente, la Expedición 1, llegó a la Estación Espacial Internacional el 2 de noviembre de 2000 (NASA). La Unión Astronómica Internacional votó el 24 de agosto de 2006 reclasificar a Plutón como planeta enano (UAI). El róver Curiosity de la NASA aterrizó en Marte el 6 de agosto de 2012 (el 5 de agosto, hora del Pacífico de EE. UU.) (NASA JPL). El equipo del Event Horizon Telescope publicó la primera imagen de un agujero negro, en la galaxia M87, el 10 de abril de 2019 (NSF; EHT). Las primeras imágenes a todo color del telescopio espacial James Webb, incluido su campo profundo del cúmulo de galaxias SMACS 0723, se publicaron el 11 y 12 de julio de 2022 (NASA)."
     }
 
   ], "sports": [
@@ -4833,6 +4878,88 @@ window.CONTENT_ES = {
         ],
         "explain": "Justin Timberlake empezó en The Mickey Mouse Club de Disney Channel (1993-94), saltó a la fama con *NSYNC a finales de los noventa, se lanzó como solista con Justified (2002), cuyos sencillos incluyeron \"Cry Me a River\", e interpretó a Sean Parker en Red social (The Social Network, 2010) (Wikipedia; Rolling Stone)."
       }
+    ],
+
+    // 2026-12-12.
+    [
+      {
+        "type": "order",
+        "kind": "singer",
+        "visual": "🎵",
+        "pairScoring": true,
+        "q": "Ordena estas canciones de éxito por fecha de lanzamiento, de la más antigua a la más reciente.",
+        "items": [
+          "\"Livin' on a Prayer\", de Bon Jovi",
+          "\"Hey, Soul Sister\", de Train",
+          "\"Moves Like Jagger\", de Maroon 5"
+        ],
+        "hint": {
+          "en": "Drag the songs into release order, earliest at the top.",
+          "es": "Arrastra las canciones en orden de lanzamiento, la más antigua arriba."
+        },
+        "explain": "\"Livin' on a Prayer\", de Bon Jovi, salió en 1986 (el sencillo, en octubre). \"Hey, Soul Sister\", de Train, llegó en 2009 y \"Moves Like Jagger\", de Maroon 5, en 2011 (Billboard; Wikipedia)."
+      },
+      {
+        "type": "match",
+        "kind": "actor",
+        "visual": "📺",
+        "q": "Relaciona a cada estrella con la comedia de TV que protagonizó.",
+        "left": [
+          "Amy Poehler",
+          "Tina Fey",
+          "Andy Samberg",
+          "Jim Parsons"
+        ],
+        "right": [
+          "30 Rock",
+          "La teoría del Big Bang",
+          "Parks and Recreation",
+          "Brooklyn Nine-Nine"
+        ],
+        "pairs": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "hint": {
+          "en": "Tap a star, then their TV comedy, to pair them.",
+          "es": "Toca a una estrella y luego su comedia de TV para emparejarlos."
+        },
+        "explain": "Amy Poehler protagonizó a Leslie Knope en Parks and Recreation, Tina Fey creó y protagonizó 30 Rock, Andy Samberg protagonizó a Jake Peralta en Brooklyn Nine-Nine y Jim Parsons protagonizó a Sheldon Cooper en La teoría del Big Bang (NBC; CBS; Fox; Emmys)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
+        "clues": [
+          "Fue un mariscal de campo no seleccionado en el draft, de una universidad pequeña, que firmó como agente libre en 2003.",
+          "Se convirtió en el mariscal de campo titular de los Dallas Cowboys en 2006 y llegó a cuatro Pro Bowls.",
+          "Tras retirarse en 2017, se volvió analista de TV, conocido por predecir jugadas antes de que ocurran."
+        ],
+        "answer": "Tony Romo",
+        "accept": [
+          "Tony Romo",
+          "Romo",
+          "Anthony Romo",
+          "Tony Romoe",
+          "Tony Ramo",
+          "Toni Romo",
+          "ony romo",
+          "Romoe",
+          "Romoo",
+          "Rommo"
+        ],
+        "wrong": [
+          "tony",
+          "tony stark",
+          "troy aikman",
+          "romeo",
+          "tony romeo"
+        ],
+        "explain": "Tony Romo no fue seleccionado en el draft al salir de Eastern Illinois y firmó con los Dallas Cowboys en 2003, fue su mariscal de campo titular desde 2006 y llegó a cuatro Pro Bowls; se retiró en 2017 y se volvió analista principal de la NFL en CBS, famoso por anticipar jugadas (Pro Football Reference; CBS Sports)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6440,4 +6567,11 @@ window.THINK_RIDDLES_ES["2026-12-11"] = {
   q: "¿Qué número sigue en esta secuencia?",
   aliases: ["cincuenta y seis"],
   explain: "56. Las diferencias entre los números son los números cuadrados: +1, +4, +9, +16, así que la siguiente diferencia es +25 y 31 + 25 = 56."
+};
+window.THINK_RIDDLES_ES["2026-12-12"] = {
+  q: "Cuanto más hay de mí, menos ves. ¿Qué soy?",
+  answers: ["oscuridad", "la oscuridad", "obscuridad", "darkness", "dark", "la obscuridad", "oscuro", "lo oscuro"],
+  aliases: ["la oscuridad total", "las tinieblas", "tinieblas"],
+  wrong: [],
+  explain: "La oscuridad. Cuanta más oscuridad hay, menos puedes ver."
 };
