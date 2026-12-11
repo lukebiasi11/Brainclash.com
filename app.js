@@ -40,12 +40,16 @@ function memoryMatchDay(key) {
 function reactionTapDay(key) {
   return !!(key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key));
 }
+// Dec 11: ... and with the Brain Teaser (Path Recall only, 750; Track the Dot removed for Dec 11).
+function eagleDay(key) {
+  return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
+}
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key)));
 }
 // English name of the game that follows the riddle (pass through tr() to show it).
-function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : "Reaction Tap"; }
+function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
@@ -498,6 +502,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
+  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key))) return 1000;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -894,6 +899,7 @@ function introTypeFor(i) {
   const slot = slot5Wanted(session.key) || "puzzles";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
+  if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
   if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
   return "think:" + slot;
 }
@@ -915,8 +921,11 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap") || !riddleDay(session && session.key)) return null;
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle") || !riddleDay(session && session.key)) return null;
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
+  if (part1Type(session.key) === "sequence") return { tag: "One number sequence, then a game.",
+    rule: tr("Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
+    chips: [tr("Sequence · {0} pts", r), tr(game + " · {0} pts", g)] };
   if (part1Type(session.key) === "guesstimate") return { tag: "One guesstimate, then a game.",
     rule: tr("Guess the number ({0} points, {1} seconds). The closer you are, the more points you get. Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
     chips: [tr("Guesstimate · {0} pts", r), tr(game + " · {0} pts", g)] };
@@ -924,8 +933,21 @@ function riddleIntroInfo(type) {
     rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
     chips: [tr("Riddle · {0} pts", r), tr(game + " · {0} pts", g)] };
 }
+// Brain Teaser game rules for a riddle day (Dec 11), from the day's own Path Recall and Track the Dot plan.
+function eagleGameRules() {
+  const pts = EagleEye.roundPoints(session.key), how = EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW;
+  if (EagleEye.soloPath && EagleEye.soloPath(session.key)) return tr("{0} is worth {1} points. {2} {3}",
+    tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Path Recall"), pts[0], tr(how[0]), tr(how[1]));
+  return tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
+    tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), pts[0], tr(how[0]), tr(how[1]),
+    tr("Track the Dot"), pts[3] + pts[4], tr("Follow the orange dots."), tr("Tap them when they stop."));
+}
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
+    (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
+    tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
+  if (eagleDay(session.key)) return tr(part1Type(session.key) === "guesstimate" ? "First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Brain Teaser, worth up to {2} points." : "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Brain Teaser, worth up to {2} points.", r, THINK_SECS, g) + " " + eagleGameRules();
   if (part1Type(session.key) === "guesstimate") return tr("First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
     tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
@@ -1032,11 +1054,11 @@ function introText(id) {
       : (window.ReactionTap && ReactionTap.on(session.key))
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
-      ? tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
+      ? (EagleEye.soloPath && EagleEye.soloPath(session.key) ? eagleGameRules() : tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
         tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
         tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[0]), tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[1]),
         tr("Track the Dot"), EagleEye.roundPoints(session.key)[3] + EagleEye.roundPoints(session.key)[4],
-        tr("Follow the orange dots."), tr("Tap them when they stop."))
+        tr("Follow the orange dots."), tr("Tap them when they stop.")))
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
   }[id];
   if (id === "think" && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
@@ -2497,10 +2519,11 @@ function sports() {
   ask();
 }
 function textQuestion(body, q, answers, value, seconds, done, visual, display, explain, src, tq) {
-  if (visual) body.append(visual instanceof Node && visual.classList && (visual.classList.contains("tf-svg") || visual.classList.contains("ct-clues")) ? visual : h("div", { class: "visual" }, visual));
+  if (visual) body.append(visual instanceof Node && visual.classList && (visual.classList.contains("tf-svg") || visual.classList.contains("ct-clues") || visual.classList.contains("seq-strip")) ? visual : h("div", { class: "visual" }, visual));
   body.append(h("p", { class: "prompt" }, showText(q)));
   let over = false;
   const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+  if (tq && tq.numeric) input.setAttribute("inputmode", "numeric"); // number-sequence part 1 (Dec 11): number pad on phones
   const form = h("form", { class: "answer", onsubmit: e => { e.preventDefault(); if (input.value.trim()) submit(input.value); } }, input, h("button", { class: "btn primary", type: "submit" }, tr("Lock in")));
   body.append(form); setTimeout(() => input.focus(), 50);
   const skipBar = ensureSkipBar(body, () => submit(null, false, true));
@@ -2911,6 +2934,17 @@ function emojiQuestion(body, q, value, seconds, done) {
   textQuestion(body, pairLabel(q.prompt || q.q || "What word do these emojis spell?"), answers, value, seconds, done, null, answers[0] || "", q.explain, src, { timeoutZero: true });
 }
 function thinkFastPerception() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to the Brain Teaser game (no part 1). Inert without ?preview=.
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runPerceptionGame(plan, 0);
+  if (plan) return thinkFastPart1(plan, earned => runPerceptionGame(plan, earned));
+  return runPerceptionGame(null, 0);
+}
+// Brain Teaser (Path Recall, then Track the Dot) alone (1,000 on older days), or after part 1 on a riddle-style day
+// (the day's own plan is worth gamePts, e.g. 750; part 1's points are banked first and the saved detail is "250/612").
+function runPerceptionGame(plan, part1Earned) {
+  const base = plan ? part1Earned : 0;
+  slotBank = base;
   const seed = session.practice ? ("practice|" + Math.floor(Math.random() * 1e9)) : ("eagleeye|" + session.key);
   try {
     const run = EagleEye.run({
@@ -2922,8 +2956,13 @@ function thinkFastPerception() {
       actionBar: actionBar,
       nextBtn: nextBtn,
       scheduleFit: scheduleFit,
-      onRound: track,
-      onDone: (total, detail, body) => catDone(body, total, detail),
+      onRound: plan ? (pts => track(base + pts)) : track,
+      onDone: (total, detail, body) => {
+        if (!plan) return catDone(body, total, detail);
+        catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+        const card = body.querySelector(".cat-score");
+        if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
+      },
       onError: () => showSlot5Fallback()
     });
     if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
@@ -3007,10 +3046,24 @@ function thinkFastRiddle(plan, then) {
 function part1Type(key) {
   try { return (window.ThinkRiddle && typeof ThinkRiddle.partType === "function" && ThinkRiddle.partType(key)) || "riddle"; } catch (e) { return "riddle"; }
 }
-function part1Name(key) { return part1Type(key) === "guesstimate" ? "Guesstimate" : "Riddle"; }
+function part1Name(key) { const t = part1Type(key); return t === "guesstimate" ? "Guesstimate" : t === "sequence" ? "Sequence" : "Riddle"; }
 function thinkFastPart1(plan, then) {
   if (plan && plan.part === "guesstimate" && plan.guess) return thinkFastGuesstimate(plan, then);
+  if (plan && plan.part === "sequence" && plan.sequence) return thinkFastSequence(plan, then);
   return thinkFastRiddle(plan, then);
+}
+// Number-sequence half (Dec 11): the numbers in a row of tiles with a "?" at the end, then the player types the next number.
+// Exact number only, all or nothing (plan.riddlePts or 0), same 45 s clock, one submission and Skip as the riddle.
+function thinkFastSequence(plan, then) {
+  const q = plan.sequence;
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Sequence · {0} pts · one submission", plan.riddlePts));
+  slotBank = 0;
+  const strip = h("div", { class: "seq-strip", role: "img", "aria-label": q.seq.join(", ") + ", ?" },
+    q.seq.map(n => h("span", { class: "seq-n" }, String(n))), h("span", { class: "seq-n seq-q" }, "?"));
+  textQuestion(body, q.q, q.answers, plan.riddlePts, TBD.think, pts => {
+    track(pts);
+    nextBtn(actionBar(body), tr("Next: {0} →", tr(riddleGameName(session && session.key))), () => then(pts));
+  }, strip, q.answers[0], q.explain, { aliases: q.aliases, wrong: q.wrong, q: q.q, person: false, numeric: true });
 }
 // Guesstimate half: slider + typed number, scored by closeness (partial credit), up to plan.riddlePts.
 // The result shows the true number, the explanation and the source. Points are banked before the game starts.
@@ -3065,7 +3118,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec9e",
-  EagleEye: "eagle-eye.js?v=int3c",
+  EagleEye: "eagle-eye.js?v=dec11h",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec7a"
 };

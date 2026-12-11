@@ -820,6 +820,18 @@ window.CONTENT_ES = {
           "name": "Sagrada Família, Barcelona, España"
         }
       ]
+    },
+
+    // 2026-12-11.
+    {
+      "pins": [
+        {
+          "name": "Patagonia, Argentina"
+        },
+        {
+          "name": "Monte Fuji, Japón"
+        }
+      ]
     }
 
   ], "history": [
@@ -2696,6 +2708,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Nacida el 5 de julio de 1996 en el Instituto Roslin de Escocia, Dolly fue el primer mamífero clonado a partir de una célula adulta, y su nacimiento fue anunciado en febrero de 1997. Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
+    },
+
+    // 2026-12-11.
+    {
+      "theme": "Momentos deportivos inolvidables",
+      "events": [
+        [
+          null,
+          "El \"Dream Team\" de estrellas de la NBA de EE. UU. gana el oro olímpico de baloncesto en Barcelona",
+          null
+        ],
+        [
+          null,
+          "La selección femenina de EE. UU. gana el Mundial en los penales, con el famoso remate de Brandi Chastain",
+          null
+        ],
+        [
+          null,
+          "Michael Phelps gana un récord de ocho medallas de oro en una misma edición de los Juegos Olímpicos",
+          null
+        ],
+        [
+          null,
+          "Los Chicago Cubs ganan la Serie Mundial y terminan una sequía de 108 años",
+          null
+        ],
+        [
+          null,
+          "Tiger Woods gana el Masters, su primer título de un major en 11 años",
+          null
+        ]
+      ],
+      "explain": "El \"Dream Team\" de EE. UU., el primer equipo olímpico con estrellas de la NBA, venció 117-85 a Croacia y ganó el oro en Barcelona el 8 de agosto de 1992 (Olympics.com; Salón de la Fama del Baloncesto). La selección femenina de EE. UU. venció 5-4 a China en los penales en la final del Mundial de 1999, en el Rose Bowl, el 10 de julio de 1999, y Brandi Chastain anotó el penal decisivo (FIFA). Michael Phelps ganó ocho medallas de oro en los Juegos Olímpicos de Pekín 2008 y superó el récord de siete de Mark Spitz, de 1972 (Olympics.com). Los Chicago Cubs vencieron 8-7 a los Cleveland Indians en 10 entradas en el séptimo juego, el 2 de noviembre de 2016, y ganaron su primer campeonato desde 1908 (MLB.com). Tiger Woods ganó el Masters el 14 de abril de 2019, su 15.º major y el primero desde el Abierto de EE. UU. de 2008 (Masters.com; PGA Tour)."
     }
 
   ], "sports": [
@@ -4714,6 +4759,80 @@ window.CONTENT_ES = {
         },
         "explain": "El rey escorpión (The Scorpion King, 2002) fue su primer papel protagónico. Rápidos y furiosos: 5in control (Fast Five, 2011) fue su primera película de Rápidos y furiosos, como Luke Hobbs. Después llegaron Terremoto: La falla de San Andrés (San Andreas, 2015), Jumanji: En la selva (Jumanji: Welcome to the Jungle, 2017) y Black Adam (2022) (Wikipedia: filmografía de Dwayne Johnson; Box Office Mojo)."
       }
+    ],
+
+    // 2026-12-11.
+    [
+      {
+        "type": "mc",
+        "visual": "🎬",
+        "q": "¿Quién lo dijo? «Volveré». ¿Qué estrella de acción hizo famosa esta frase?",
+        "options": [
+          "Arnold Schwarzenegger",
+          "Sylvester Stallone",
+          "Harrison Ford",
+          "Clint Eastwood"
+        ],
+        "a": 0,
+        "explain": "Arnold Schwarzenegger dijo «Volveré» como el cyborg de Terminator (The Terminator, 1984) y repitió la frase en películas posteriores."
+      },
+      {
+        "type": "match",
+        "kind": "match-records",
+        "visual": "🏆",
+        "q": "Relaciona a cada deportista con la hazaña por la que es conocido.",
+        "left": [
+          "LeBron James",
+          "Dwight Howard",
+          "Albert Pujols",
+          "Ben Roethlisberger"
+        ],
+        "right": [
+          "Cuarto jugador en llegar a 700 jonrones en las Grandes Ligas",
+          "Máximo anotador de todos los tiempos de la NBA",
+          "Se convirtió en el mariscal de campo titular más joven en ganar un Super Bowl",
+          "Fue la primera selección del draft de la NBA de 2004, directo de la preparatoria"
+        ],
+        "pairs": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "hint": {
+          "en": "Tap an athlete, then their feat, to pair them.",
+          "es": "Toca a un deportista y luego su hazaña para emparejarlos."
+        },
+        "explain": "James superó a Kareem Abdul-Jabbar el 7 de febrero de 2023 y se convirtió en el máximo anotador de todos los tiempos de la NBA. Howard fue la primera selección del draft de la NBA de 2004, directo de la preparatoria Southwest Atlanta Christian Academy. Pujols conectó su jonrón 700 el 23 de septiembre de 2022. Roethlisberger ganó el Super Bowl XL a los 23 años, el mariscal de campo titular más joven en ganar uno (NBA.com; MLB.com; Pro Football Reference)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🎤",
+        "prompt": "Identifica a este artista por las etapas de su carrera, en orden.",
+        "clues": [
+          "Empezó de niño como artista en un programa de variedades de Disney Channel a principios de los años noventa.",
+          "A finales de los años noventa se hizo estrella de una banda juvenil como integrante de *NSYNC.",
+          "Se lanzó como solista con el éxito \"Cry Me a River\" y después interpretó a Sean Parker en Red social."
+        ],
+        "answer": "Justin Timberlake",
+        "accept": [
+          "Justin Timberlake",
+          "Timberlake",
+          "Justin Timberlak",
+          "Justin Timberlace",
+          "Justin Timerlake",
+          "Justin Timberlaik"
+        ],
+        "wrong": [
+          "justin",
+          "jc chasez",
+          "chasez",
+          "nsync",
+          "timber"
+        ],
+        "explain": "Justin Timberlake empezó en The Mickey Mouse Club de Disney Channel (1993-94), saltó a la fama con *NSYNC a finales de los noventa, se lanzó como solista con Justified (2002), cuyos sencillos incluyeron \"Cry Me a River\", e interpretó a Sean Parker en Red social (The Social Network, 2010) (Wikipedia; Rolling Stone)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6246,6 +6365,58 @@ window.CONTENT_ES = {
         "odd": 1,
         "why": "El maní es una legumbre, no un cereal"
       }
+    ],
+
+    // 2026-12-11.
+    [
+      {
+        "words": ["Penne", "Orzo", "Risotto", "Fusilli"],
+        "odd": 2,
+        "prompt": "¿Cuál NO es un tipo de pasta?",
+        "why": "El risotto es un plato de arroz; los demás son pasta (el orzo es la que tiene forma de arroz)"
+      },
+      {
+        "words": ["El origen", "Interestelar", "Oppenheimer", "Gravedad"],
+        "odd": 3,
+        "prompt": "¿Cuál NO fue dirigida por Christopher Nolan?",
+        "why": "Gravedad (Gravity) la dirigió Alfonso Cuarón; las demás son películas de Christopher Nolan"
+      },
+      {
+        "words": ["Texas", "Georgia", "Luisiana", "Alabama"],
+        "odd": 1,
+        "prompt": "¿Cuál de estos estados NO tiene costa en el golfo de México?",
+        "why": "La costa de Georgia da al Atlántico; Texas, Luisiana y Alabama sí tienen costa en el golfo de México"
+      },
+      {
+        "words": ["Renaissance", "Folklore", "Evermore", "Midnights"],
+        "odd": 0,
+        "prompt": "¿Cuál NO es un álbum de Taylor Swift?",
+        "why": "Renaissance es un álbum de Beyoncé; los demás son álbumes de Taylor Swift"
+      },
+      {
+        "words": ["Triceratops", "Estegosaurio", "Pterodáctilo", "Velociraptor"],
+        "odd": 2,
+        "prompt": "¿Cuál NO es un dinosaurio?",
+        "why": "El pterodáctilo era un reptil volador (un pterosaurio), no un dinosaurio"
+      },
+      {
+        "words": ["Oliver Twist", "Jane Eyre", "Grandes esperanzas", "Cuento de Navidad"],
+        "odd": 1,
+        "prompt": "¿Cuál NO fue escrita por Charles Dickens?",
+        "why": "Jane Eyre la escribió Charlotte Brontë; las demás son de Charles Dickens"
+      },
+      {
+        "words": ["Dulce", "Umami", "Picante", "Amargo"],
+        "odd": 2,
+        "prompt": "¿Cuál NO es uno de los sabores básicos?",
+        "why": "El picante se siente como dolor, no como sabor; los cinco sabores básicos son dulce, ácido, salado, amargo y umami"
+      },
+      {
+        "words": ["Plátano", "Uva", "Arándano", "Fresa"],
+        "odd": 3,
+        "prompt": "Botánicamente hablando, ¿cuál NO es una baya?",
+        "why": "Botánicamente, el plátano, la uva y el arándano son bayas verdaderas; la fresa no lo es"
+      }
     ]
  ]
 };
@@ -6264,4 +6435,9 @@ window.THINK_RIDDLES_ES["2026-12-10"] = {
   unit: "pies (ft)",
   source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
   explain: "La nariz de George Washington en el Monte Rushmore mide 21 pies (6,4 m), y su cabeza entera mide 60 pies de alto (Servicio de Parques Nacionales de EE. UU.)."
+};
+window.THINK_RIDDLES_ES["2026-12-11"] = {
+  q: "¿Qué número sigue en esta secuencia?",
+  aliases: ["cincuenta y seis"],
+  explain: "56. Las diferencias entre los números son los números cuadrados: +1, +4, +9, +16, así que la siguiente diferencia es +25 y 31 + 25 = 56."
 };

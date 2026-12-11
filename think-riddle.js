@@ -26,7 +26,8 @@
   function table() { return (root && root.THINK_RIDDLES) || {}; }
   function tableEs() { return (root && root.THINK_RIDDLES_ES) || {}; }
   // Part-1 types a Think Fast day can open with (later days can rotate these):
-  //   "riddle" (typed answer, all-or-nothing), "sequence", "illusion", "guesstimate" (number, closeness scoring).
+  //   "riddle" (typed answer, all-or-nothing), "sequence" (Dec 11: a number sequence, type the next number, exact match),
+  //   "illusion" (not built yet), "guesstimate" (number, closeness scoring).
   const PART_TYPES = ["riddle", "sequence", "illusion", "guesstimate"];
   function partTypeOf(e) {
     const p = e && typeof e.part === "string" ? e.part : "riddle";
@@ -36,9 +37,19 @@
     const e = key ? table()[key] : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;
+    if (partTypeOf(e) === "sequence" && !(Array.isArray(e.seq) && e.seq.length >= 3 && e.seq.every(n => Number.isFinite(Number(n))))) return null;
     return Array.isArray(e.answers) && e.answers.length ? e : null;
   }
   function partType(key) { const e = entry(key); return e ? partTypeOf(e) : null; }
+  // Number sequence for the day in `lang` (Dec 11): the numbers shown, then the player types the next one. Exact match,
+  // 250 or 0 like a riddle. Spanish fields (q, aliases, explain) fall back to English one by one.
+  function seqFor(key, lang) {
+    const e = entry(key);
+    if (!e || partTypeOf(e) !== "sequence") return null;
+    const es = lang === "es" ? (tableEs()[key] || {}) : {};
+    const pick = f => (es[f] != null && (!Array.isArray(es[f]) || es[f].length) && es[f] !== "") ? es[f] : e[f];
+    return { q: pick("q"), seq: e.seq.map(Number), answers: pick("answers").slice(), aliases: (pick("aliases") || []).slice(), wrong: (pick("wrong") || []).slice(), explain: pick("explain") || "" };
+  }
   // Guesstimate for the day in `lang`. Spanish fields (q, unit, source, explain) fall back to English one by one.
   function guessFor(key, lang) {
     const e = entry(key);
@@ -89,7 +100,8 @@
     if (!on(key)) return null;
     const part = partType(key);
     return { key: key, part: part, riddlePts: riddlePts(key), gamePts: gamePts(key), cap: CAP, secs: SECS,
-      riddle: part === "riddle" ? riddleFor(key, lang) : null, guess: part === "guesstimate" ? guessFor(key, lang) : null };
+      riddle: part === "riddle" ? riddleFor(key, lang) : null, guess: part === "guesstimate" ? guessFor(key, lang) : null,
+      sequence: part === "sequence" ? seqFor(key, lang) : null };
   }
   const clampInt = (n, max) => Math.max(0, Math.min(max, Math.round(Number(n) || 0)));
   // Riddle is all-or-nothing: it earns its points or 0.
@@ -105,7 +117,7 @@
   }
 
   const api = { CAP: CAP, DEFAULT_PTS: DEFAULT_PTS, MIN_PTS: MIN_PTS, MAX_PTS: MAX_PTS, SECS: SECS, PART_TYPES: PART_TYPES,
-    on: on, partType: partType, guessFor: guessFor, guessScore: guessScore, riddlePts: riddlePts, gamePts: gamePts, riddleFor: riddleFor, plan: plan,
+    on: on, partType: partType, seqFor: seqFor, guessFor: guessFor, guessScore: guessScore, riddlePts: riddlePts, gamePts: gamePts, riddleFor: riddleFor, plan: plan,
     riddleScore: riddleScore, combine: combine, detail: detail };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ThinkRiddle = api;

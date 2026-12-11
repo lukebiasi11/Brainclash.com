@@ -131,7 +131,7 @@ for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i1
 t(sandbox.DGScore.slot5Name("2026-12-01") === "Memory Match", "12/1 slot 5 is Memory Match");
 t(sandbox.DGScore.slot5Name("2026-11-30") === "City Street" && sandbox.DGScore.slot5Name("2026-11-29") === "Reaction Tap" && sandbox.DGScore.slot5Name("2026-11-27") === "Brain Teaser" && sandbox.DGScore.slot5Name("2026-11-22") === "Think Fast", "stored days keep their slot-5 names");
 t(sandbox.DGScore.slot5Name("2026-12-02") === "Brain Teaser", "12/2 slot 5 is Brain Teaser");
-t(sandbox.DGScore.slot5Name("2026-12-11") === "Think Fast", "an unscheduled later day stays Think Fast");
+t(sandbox.DGScore.slot5Name("2026-12-20") === "Think Fast", "an unscheduled later day stays Think Fast");
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap("2026-12-01", i);
 t(sandbox.DGTest.cap("2026-12-01", 4) === 1000 && day === 5000, "12/1 slot 5 is 1,000 and the day is 5,000");
 t(typeof sandbox.MemoryMatch.run === "function", "MemoryMatch is on the window in the page sandbox");

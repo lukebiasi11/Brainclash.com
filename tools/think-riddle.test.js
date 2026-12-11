@@ -18,7 +18,7 @@ const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why)
 const D = "2026-12-09";
 
 // ---- config / split ----
-t(TR.on(D) && !TR.on("2026-12-08") && !TR.on("2026-12-05") && !TR.on("2026-12-01") && TR.on("2026-12-10") && !TR.on("2026-12-11") && !TR.on(null), "2026-12-09 and 2026-12-10 are the riddle days");
+t(TR.on(D) && !TR.on("2026-12-08") && !TR.on("2026-12-05") && !TR.on("2026-12-01") && TR.on("2026-12-10") && TR.on("2026-12-11") && !TR.on("2026-12-12") && !TR.on(null), "2026-12-09, 2026-12-10 and 2026-12-11 are the riddle days");
 t(TR.riddlePts(D) === 250 && TR.gamePts(D) === 750 && TR.riddlePts(D) + TR.gamePts(D) === 1000, "default split 250 + 750 = 1,000");
 t(TR.gamePts("2026-12-08") === 1000 && TR.riddlePts("2026-12-08") === 0, "old days: game-only 1,000, no riddle share");
 const keep = window.THINK_RIDDLES[D];
@@ -75,7 +75,7 @@ t(MM.introFor(1000, false, "2026-12-05") === MM.INTRO && MM.introFor(1000, true,
 // ---- wiring in app.js / pages ----
 t(/slot5 riddle|riddleDay\(key\)/.test(app) && app.includes("thinkFastRiddle(plan") && app.includes("ThinkRiddle.combine(session.key, base, total)"), "app runs the riddle then the game and saves the sum");
 t(app.includes("i === 4 && riddleDay(key)") && app.includes("slot5SplitLine()"), "share row tiles and results line show both parts");
-t(index.includes("think-riddle.js?v=slide1") && admin.includes("think-riddle.js?v=slide1") && index.indexOf("think-riddle.js") < index.indexOf("memory-match.js") && index.indexOf("memory-match.js") < index.indexOf("app.js?"), "think-riddle.js is loaded before the app on both pages");
+t(index.includes("think-riddle.js?v=dec11h") && admin.includes("think-riddle.js?v=dec11h") && index.indexOf("think-riddle.js") < index.indexOf("memory-match.js") && index.indexOf("memory-match.js") < index.indexOf("app.js?"), "think-riddle.js is loaded before the app on both pages");
 t(app.includes("tr(\"Riddle · {0} pts · one submission\", plan.riddlePts)") && app.includes("TBD.think"), "riddle uses the Think Fast 45 s clock");
 t(app.includes("return 1000;\n}\nfunction dayCap"), "slot cap stays 1,000 on every day");
 const esKeys = ["Riddle + Memory Match", "Riddle · {0} pts · one submission", "One riddle, then a game.", "Riddle · {0} pts", "Memory Match · {0} pts", "Riddle {0} + Memory Match {1}", "Pair found!", "Misses {0} · −{1}", "Misses {0} · {1} free",

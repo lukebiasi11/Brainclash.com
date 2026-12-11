@@ -1603,7 +1603,14 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
 .pr-cell.bad{background:#D7263D;border-color:#8f1022;color:#fff}
 .pr-cell.miss{background:#FFF6E8;border-style:dashed;border-color:#E85A2B;color:#E85A2B}
 .pr-cell:focus-visible{outline:3px solid #F2C230;outline-offset:2px}
+/* Dec 11: Simon Path Recall tap feedback. A tapped square flashes briefly (about 230 ms) and goes back to neutral, so repeated squares stay tappable and readable. */
+.pr-cell.tap{background:#F2C230;border-color:#B8890F}
 .pr-howto{margin-top:8px}
+/* Dec 11: Simon-style Path Recall on a 5-wide or 4x4 grid. Squares shrink to fit 320-390 px phones (about 51-59 px, still above the 44 px tap minimum). */
+.pr-grid.pr-grid-5, .pr-grid.pr-grid-4x4, .pr-grid.pr-grid-3x4{gap:6px;width:min(100%,330px)}
+/* Dec 11: 3 columns x 4 rows. Narrower so the squares stay a comfortable size (about 84 px) instead of stretching. */
+.pr-grid.pr-grid-3x4{gap:8px;width:min(100%,268px)}
+.pr-grid.pr-grid-5 .pr-cell, .pr-grid.pr-grid-4x4 .pr-cell, .pr-grid.pr-grid-3x4 .pr-cell{letter-spacing:-0.5px;min-width:0;min-height:0;border-width:2px;border-radius:10px;font-size:clamp(16px,5vw,24px)}
 
 /* dec7 QA: the Word Nerd row carries "category · Today: game", which is longer in Spanish; wrap it instead of cutting it with an ellipsis */
 .path .step .nm small.sub-wrap{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
@@ -1644,6 +1651,12 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
   body.in-game .match-chip{flex:none}
 }
 
+/* Think Fast part 1 = number sequence (Dec 11): the numbers in a row of tiles, a "?" tile last. Wraps at 375px. */
+.seq-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 4px;padding:14px 10px;background:var(--cream);border:0;border-radius:0;box-shadow:5px 5px 0 var(--ink-bc)}
+.seq-n{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:52px;padding:0 8px;font-family:var(--display);font-size:28px;line-height:1;color:var(--ink-bc);background:#fff;border:2px solid var(--ink-bc);border-radius:10px}
+.seq-n.seq-q{background:#D9501F;color:var(--cream);border-color:var(--ink-bc)}
+body.in-game .game-body>.seq-strip{margin-bottom:12px}
+@media (max-width:420px){.seq-n{min-width:42px;height:46px;font-size:24px}.seq-strip{gap:6px}}
 /* Owner-only "bot / real" tags on the daily leaderboard (draft; only shown when the server allows the viewer). */
 .day-board[data-seed-view="1"] .board-row{grid-template-columns:2.4rem minmax(0,1fr) auto auto}
 .board-seed-tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800;letter-spacing:.02em;line-height:1.5;white-space:nowrap}
