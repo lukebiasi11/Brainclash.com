@@ -34,7 +34,7 @@ t("dec8 overrides unchanged", JSON.stringify(O["2026-12-08"]), JSON.stringify({ 
 t("lists are one longer in EN and ES (index alignment)", [C.worldRush.length, C.history.length, C.sports.length, C.oddOneOut.length, E.worldRush.length, E.history.length, E.sports.length, E.oddOneOut.length].join(), "78,79,77,16,78,79,77,16");
 t("stale DRAFT (not approved) labels are gone for Dec 8, 9 and 10", /20(26)-12-(08|09|10) DRAFT \(not approved\)/.test(src.replace(/2026/g, "2026")), false);
 t("dec8/9/10 comments say approved (live)", ["08", "09", "10"].every(d => src.includes("// 2026-12-" + d + " approved (live)")), true);
-t("dec11 is still marked draft", src.includes("// 2026-12-11 DRAFT (not approved)"), true);
+t("dec11 is marked approved (live)", src.includes("// 2026-12-11 approved (live)") && !src.includes("// 2026-12-11 DRAFT (not approved)"), true);
 // Word game rotation: Dec 9 Word Bridge, Dec 10 Clusters, Dec 11 Imposter
 t("dec11 word game is Imposter (rotation)", B.getDailySet(D).wordGame.id, "odd");
 t("dec10 word game is still Clusters", B.getDailySet("2026-12-10").wordGame.id, "conn");
@@ -133,9 +133,9 @@ t("combine clamps the game share", TR.combine(D, 250, 999), 1000);
 const plan = EE.dayPlan(D), play = EE.playFor(D);
 t("brain teaser plan: Path Recall 750, no Track the Dot, cap 750", [plan.path, plan.track.join("+"), plan.cap, plan.noTrack].join("|"), "750|0+0|750|true");
 t("brain teaser is Path Recall first", [plan.first, EE.firstName(D)].join(), "path,Path Recall");
-t("path is Simon-style: one 20-step sequence on a 3x4 grid, starts at 1 square, 20 rounds, 750 points", [play.path.mode, play.path.grid, play.path.rows, play.path.steps.join("/"), play.path.start, play.path.rounds, play.path.pts.join("+"), play.path.total, play.path.score].join("|"), "simon|3|4|20|1|20|750|750|table");
+t("path is Simon-style: one 20-step sequence on a 3x4 grid, starts at 1 square, 14 rounds, 750 points", [play.path.mode, play.path.grid, play.path.rows, play.path.steps.join("/"), play.path.start, play.path.rounds, play.path.pts.join("+"), play.path.total, play.path.score].join("|"), "simon|3|4|14|1|14|750|750|table");
 t("dec11 has no Track the Dot: Path Recall alone is the 750-point game", [play.noTrack, play.cap, play.track[0].pts + play.track[1].pts].join("|"), "true|750|0");
-t("dec11 score table: 1 square = 25, 4 = 150, 10 = 600, 20 = 750, failed round 1 = 0", [EE.simonTableScore(0), EE.simonTableScore(1), EE.simonTableScore(4), EE.simonTableScore(10), EE.simonTableScore(20)].join(), "0,25,150,600,750");
+t("dec11 score table: 1 square = 40, 4 = 220, 10 = 630, 14 = 750, failed round 1 = 0", [EE.simonTableScore(0), EE.simonTableScore(1), EE.simonTableScore(4), EE.simonTableScore(10), EE.simonTableScore(14)].join(), "0,40,220,630,750");
 t("dec11 Track the Dot rounds are worth 0 and never played", play.track.map(r => r.pts).join(), "0,0");
 const p6 = EE.playFor("2026-12-06");
 t("dec6 Brain Teaser is unchanged (375 + 250 + 375)", [p6.path.total, p6.track.map(r => r.pts).join("+"), p6.cap].join("|"), "375|250+375|1000");
@@ -152,8 +152,8 @@ t("sequence input opens the number pad", app.includes('input.setAttribute("input
 ["Sequence + Brain Teaser", "Sequence · {0} pts · one submission", "Sequence · {0} pts", "Brain Teaser · {0} pts", "One number sequence, then a game.", "Sequence {0} + Brain Teaser {1}",
   "Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play Brain Teaser for up to {2} points.",
   "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Brain Teaser, worth up to {2} points."].forEach(k => t("ES string: " + k.slice(0, 50), i18n.includes('"' + k.replace(/"/g, '\\"') + '": "'), true));
-t("cache tags bumped to dec11g on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11g")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11g")), true);
-t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11g"'), true);
+t("cache tags bumped to dec11h on both pages", ["content.js", "content.es.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => index.includes(f + "?v=dec11h")) && ["content.js", "i18n.js", "think-riddle.js", "eagle-eye.js", "app.js", "style.css"].every(f => admin.includes(f + "?v=dec11h")), true);
+t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec11h"'), true);
 t("admin shows the number sequence", admin.includes("Number sequence (") && admin.includes("ThinkRiddle.seqFor"), true);
 console.log(fail ? `dec11.test.js: ${fail} failed, ${pass} passed` : `dec11.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;

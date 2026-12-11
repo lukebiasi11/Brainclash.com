@@ -7540,7 +7540,7 @@ window.DAY_OVERRIDES["2026-12-08"] = {"worldRush":74,"history":75,"sports":73,"w
 window.DAY_OVERRIDES["2026-12-09"] = {"worldRush":75,"history":76,"sports":74,"wordBridge":15};
 // 2026-12-10 approved (live): World (Munich, Sagrada Família), Time Warp ("Headlines the whole world remembers": Dolly the sheep 1996, France World Cup 1998, millennium 2000, bin Laden 2011, COVID 2020), Spotlight/MVP (holiday-hits match, Odell Beckham Jr. career path, Dwayne Johnson movie order), and Clusters. Slot 5 is a riddle (250) + Reaction Tap (750; scheduled in reaction-tap.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"connections":16};
-// 2026-12-11 DRAFT (not approved): World (Patagonia Argentina, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match [LeBron/Howard/Pujols/Roethlisberger: two basketball], Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
+// 2026-12-11 approved (live): World (Patagonia Argentina, Mount Fuji), Time Warp ("Unforgettable sports moments": Dream Team 1992, U.S. women's World Cup 1999, Phelps 2008, Cubs 2016, Tiger Woods 2019), Spotlight/MVP ("I'll be back" who-said-it, sports four-names match [LeBron/Howard/Pujols/Roethlisberger: two basketball], Timberlake career path), and Imposter. Slot 5 is a number sequence (250) + Path Recall and Track the Dot (750; scheduled in eagle-eye.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-11"] = {"worldRush":77,"history":78,"sports":76,"oddOneOut":15};
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
@@ -7574,7 +7574,7 @@ window.THINK_RIDDLES["2026-12-10"] = {
   source: "National Park Service",
   explain: "George Washington's nose on Mount Rushmore is 21 feet (6.4 m) long, and his whole head is 60 feet tall (National Park Service)."
 };
-// 2026-12-11 DRAFT (not approved): Think Fast part 1 is a NUMBER SEQUENCE (Luke: part 1 rotates riddle / sequence / illusion / guesstimate; Dec 10 was a guesstimate).
+// 2026-12-11 approved (live): Think Fast part 1 is a NUMBER SEQUENCE (Luke: part 1 rotates riddle / sequence / illusion / guesstimate; Dec 10 was a guesstimate).
 // 1, 2, 6, 15, 31, ? : the gaps are the square numbers (+1, +4, +9, +16), so the next gap is +25 and the answer is 56.
 // Scoring: exact number only, all or nothing (250 or 0). The player types the next number.
 window.THINK_RIDDLES["2026-12-11"] = {

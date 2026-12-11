@@ -8,12 +8,11 @@
    order (100 + 125 + 150 = 375), then Track the Dot (250 + 375). Cup Shuffle never runs on or after
    2026-12-06 (dayPlan enforces it). Past days keep their saved plans and are never rescored.
    2026-12-11: Path Recall is Simon-style (Luke, Dec 10-11) and is the ONLY interactive game, worth the full 750 (Luke, Dec 11:
-   Track the Dot is removed for 12/11). ONE fixed 20-step sequence on a 3-column x 4-row grid (12 squares): squares need not connect; a square
-   may reappear (20 steps on 16 squares need repeats) but never twice in a row (repeats are free, Luke, Dec 11).
-   Round 1 shows the first step, round 2 the first 2, ... round 20 all 20 (20 rounds; Luke, Dec 11 night: start back at 1); each round the player taps the whole
-   path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 1 = 25, 2 = 60, 3 = 100, 4 = 150, 5 = 250,
-   6 = 340, 7 = 420, 8 = 490, 9 = 550, 10 = 600, 11 = 640, 12 = 675, 13 = 700, 14 = 715, 15 = 725, 16 = 732, 17 = 738,
-   18 = 743, 19 = 747, 20 = 750; failing round 1 = 0.
+   Track the Dot is removed for 12/11). ONE fixed 14-step sequence on a 3-column x 4-row grid (12 squares): squares need not connect; a square
+   may reappear (14 steps on 12 squares need repeats) but never twice in a row (repeats are free, Luke, Dec 11).
+   Round 1 shows the first step, round 2 the first 2, ... round 14 all 14 (14 rounds; Luke, Dec 11 night: start back at 1, max 14); each round the player taps the whole
+   path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 1 = 40, 2 = 90, 3 = 150, 4 = 220, 5 = 300, 6 = 380,
+   7 = 450, 8 = 520, 9 = 580, 10 = 630, 11 = 675, 12 = 710, 13 = 735, 14 = 750; failing round 1 = 0.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -31,10 +30,10 @@
   const PATH_HOW = ["Watch the path light up one square at a time.", "Then tap the squares in the same order."];
   const PATH_HOW_ES = ["Mira cómo se ilumina el camino, una casilla a la vez.", "Luego toca las casillas en el mismo orden."];
   // Simon-style Path Recall (12/11): the path grows by one square each round.
-  const PATH_HOW_SIMON = ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 1 square, and each round adds one, up to 20. A wrong tap ends it."];
-  const PATH_HOW_SIMON_ES = ["Mira cómo se iluminan las casillas y tócalas en el mismo orden.", "La ronda 1 empieza con 1 casilla, y cada ronda suma una, hasta 20. Un toque equivocado termina el juego."];
+  const PATH_HOW_SIMON = ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 1 square, and each round adds one, up to 14. A wrong tap ends it."];
+  const PATH_HOW_SIMON_ES = ["Mira cómo se iluminan las casillas y tócalas en el mismo orden.", "La ronda 1 empieza con 1 casilla, y cada ronda suma una, hasta 14. Un toque equivocado termina el juego."];
   // Lenient score table (Luke, Dec 11): points for the longest path fully cleared, by number of squares cleared (index = squares).
-  const SIMON_TABLE = [0, 25, 60, 100, 150, 250, 340, 420, 490, 550, 600, 640, 675, 700, 715, 725, 732, 738, 743, 747, 750];
+  const SIMON_TABLE = [0, 40, 90, 150, 220, 300, 380, 450, 520, 580, 630, 675, 710, 735, 750];
   // First day Cup Shuffle is retired. From this ET day key on, puzzle 1 is always Path Recall.
   const PATH_FROM = "2026-12-06";
   const PATH_DEFAULT = { grid: 4, steps: [8, 10], pts: [150, 225] };
@@ -99,12 +98,12 @@
       ]
     },
     // 12/11: riddle-style two-part Think Fast day. Part 1 is a number sequence (250, think-riddle.js), and Path Recall alone is the
-    // 750-point game (Luke, Dec 11: no Track the Dot; noTrack). Path Recall is Simon-style on a 3-column x 4-row grid with a 20-step sequence
-    // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k steps (1 ... 20, 20 rounds).
+    // 750-point game (Luke, Dec 11: no Track the Dot; noTrack). Path Recall is Simon-style on a 3-column x 4-row grid with a 14-step sequence
+    // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k steps (1 ... 14, 14 rounds).
     // Score by the longest path fully cleared, from SIMON_TABLE.
     "2026-12-11": {
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [20], start: 1, pts: [750], score: "table" }
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     }
   };
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
@@ -1008,6 +1007,14 @@
     const stepsLabel = k => (S + k - 1) === 1 ? env.tr("1 step") : env.tr("{0} steps", String(S + k - 1));
     const reset = () => cells.forEach(c => { c.className = "pr-cell"; c.textContent = ""; c.disabled = true; });
     const ON = 374, GAP = 121;
+    const flashTimers = new Map();
+    const flash = c => {
+      if (flashTimers.has(c)) clearTimeout(flashTimers.get(c));
+      c.classList.remove("tap");
+      void c.offsetWidth;
+      c.classList.add("tap");
+      flashTimers.set(c, setTimeout(() => { c.classList.remove("tap"); flashTimers.delete(c); }, 230));
+    };
     let done = 0, failed = false, lastTap = { i: -1, at: -1e9 };
     await sleep(700);
     for (let round = 1; round <= N && !failed; round++) {
@@ -1043,8 +1050,8 @@
             taps.push(i);
             const j = simonJudge(path, round, taps, S);
             if (j.state === "wrong") { c.classList.add("bad"); finish(j); return; }
-            c.classList.add("ok");
-            c.textContent = String(taps.length);
+            // Luke (Dec 11): tapped squares do NOT stay green with a number, because squares repeat. Brief flash, then neutral.
+            flash(c);
             if (j.state === "done") { finish(j); return; }
             const left = (S + round - 1) - taps.length;
             sub.textContent = left === 1 ? env.tr("One more") : env.tr("{0} more", String(left));
@@ -1055,13 +1062,7 @@
       if (verdict.state === "wrong") {
         failed = true;
         dbg.correct = verdict.correct;
-        // Show this round's squares with their numbers; the ones not tapped get an outline.
-        const nums = {};
-        simonShow(path, round, S).forEach((sq, k) => { (nums[sq] = nums[sq] || []).push(k + 1); });
-        Object.keys(nums).forEach(sq => {
-          const c = cells[sq];
-          if (!c.classList.contains("bad")) { if (!c.classList.contains("ok")) c.classList.add("miss"); c.textContent = nums[sq].join("·"); }
-        });
+        revealPath(round, dbg.correct);
       } else {
         done = round;
         dbg.rounds.push(taps.slice());
@@ -1074,8 +1075,22 @@
         }
       }
     }
+    // End-of-game reveal: number the squares of the longest path reached. A square used more than once lists each of its
+    // step numbers ("3·9"). The squares the player got right in the last round are green; the rest get an outline; a wrong tap stays red.
+    function revealPath(upto, okCount) {
+      cells.forEach(c => { c.classList.remove("tap", "ok"); });
+      const shown = simonShow(path, upto, S), nums = {}, got = new Set();
+      shown.forEach((sq, k) => { (nums[sq] = nums[sq] || []).push(k + 1); if (k < okCount) got.add(sq); });
+      Object.keys(nums).forEach(sq => {
+        const c = cells[sq];
+        if (c.classList.contains("bad")) return;
+        c.classList.add(got.has(Number(sq)) ? "ok" : "miss");
+        c.textContent = nums[sq].join("·");
+      });
+    }
     const cleared = done > 0 ? S + done - 1 : 0;
     const pts = Math.min(P.total, P.score === "table" ? simonTableScore(cleared) : scoreSimon(P.vals, done));
+    if (done >= N) revealPath(N, P.len);
     dbg.done = done; dbg.cleared = cleared; dbg.pts = pts;
     setPhase("path-simon-reveal");
     head.textContent = env.tr("Path Recall · +{0}", String(pts));
