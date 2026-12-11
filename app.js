@@ -40,7 +40,7 @@ function memoryMatchDay(key) {
 function reactionTapDay(key) {
   return !!(key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key));
 }
-// Dec 11: ... and with the Brain Teaser (Path Recall, then Track the Dot).
+// Dec 11: ... and with the Brain Teaser (Path Recall only, 750; Track the Dot removed for Dec 11).
 function eagleDay(key) {
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
@@ -936,6 +936,8 @@ function riddleIntroInfo(type) {
 // Brain Teaser game rules for a riddle day (Dec 11), from the day's own Path Recall and Track the Dot plan.
 function eagleGameRules() {
   const pts = EagleEye.roundPoints(session.key), how = EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW;
+  if (EagleEye.soloPath && EagleEye.soloPath(session.key)) return tr("{0} is worth {1} points. {2} {3}",
+    tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Path Recall"), pts[0], tr(how[0]), tr(how[1]));
   return tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
     tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), pts[0], tr(how[0]), tr(how[1]),
     tr("Track the Dot"), pts[3] + pts[4], tr("Follow the orange dots."), tr("Tap them when they stop."));
@@ -1052,11 +1054,11 @@ function introText(id) {
       : (window.ReactionTap && ReactionTap.on(session.key))
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
-      ? tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
+      ? (EagleEye.soloPath && EagleEye.soloPath(session.key) ? eagleGameRules() : tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
         tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
         tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[0]), tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[1]),
         tr("Track the Dot"), EagleEye.roundPoints(session.key)[3] + EagleEye.roundPoints(session.key)[4],
-        tr("Follow the orange dots."), tr("Tap them when they stop."))
+        tr("Follow the orange dots."), tr("Tap them when they stop.")))
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
   }[id];
   if (id === "think" && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
@@ -3116,7 +3118,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec9e",
-  EagleEye: "eagle-eye.js?v=dec11d",
+  EagleEye: "eagle-eye.js?v=dec11e",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec7a"
 };
