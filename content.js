@@ -7555,7 +7555,7 @@ window.THINK_RIDDLES["2026-12-09"] = {
 };
 // 2026-12-10 approved (live): Think Fast part 1 is a GUESSTIMATE (Luke, Dec 9: drop the fence riddle; "What's in the Box?" style).
 // George Washington's nose on Mount Rushmore is 21 ft (6.4 m) (National Park Service, "How Big Are The Heads?").
-// Scoring (closeness, partial credit, max 250): full points within ±5% of 21 ft; then straight down to 0 at ±50% or more.
+// Scoring (closeness, partial credit, max 250): full points within ±5% of 21 ft; then straight down to 0 at ±60% or more (zeroAt: 60).
 window.THINK_RIDDLES["2026-12-10"] = {
   part: "guesstimate",
   pts: 250,
@@ -7565,9 +7565,10 @@ window.THINK_RIDDLES["2026-12-10"] = {
   min: 0,
   max: 60,
   step: 1,
+  start: 0,  // Luke, Dec 9: the bar starts at 0
   typed: true,
   fullWithinPct: 5,
-  zeroAtPct: 50,
+  zeroAt: 60,  // Luke, Dec 9: points hit 0 at 60% off (was 50), so 30 ft is worth ~78
   source: "National Park Service",
   explain: "George Washington's nose on Mount Rushmore is 21 feet (6.4 m) long, and his whole head is 60 feet tall (National Park Service)."
 };

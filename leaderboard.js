@@ -995,6 +995,123 @@
     return host;
   }
 
+  // Owner-only "bot / real" tags (draft). The server (leaderboard/seed-view) decides who may see
+  // them from the device's anonymous sign-in, checked against private.board_seed_viewer.
+  // Everyone else gets {"allowed": false} and no tags. The public board response is unchanged.
+  const seedViewCache = {};
+  let seedViewLastAllowed = null;
+  let seedViewFreshP = null;
+  function readStoredBoardSession() {
+    try {
+      const raw = storage() && storage().getItem("sb-board-auth");
+      if (!raw) return null;
+      const o = JSON.parse(raw);
+      const sess = o && (o.access_token ? o : o.currentSession);
+      if (!sess || typeof sess.access_token !== "string") return null;
+      return sess;
+    } catch (e) { return null; }
+  }
+  function jwtExpiresSoon(jwt) {
+    try {
+      const part = String(jwt).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const p = JSON.parse(atob(part));
+      return !(Number(p.exp) * 1000 - Date.now() > 60000);
+    } catch (e) { return true; }
+  }
+
+  // Fresh board sign-in for the tag check. The stored access token only lasts an hour and nothing
+  // refreshes it while the player just looks at the board, so an expired one is refreshed through the
+  // existing board client (refresh token). Never creates a new anonymous account.
+  function freshBoardJwt() {
+    const sess = readStoredBoardSession();
+    if (!sess) return Promise.resolve("");
+    if (!jwtExpiresSoon(sess.access_token)) return Promise.resolve(sess.access_token);
+    // Expired and nothing to refresh with: skip the check rather than send a token the server will reject.
+    if (!sess.refresh_token) return Promise.resolve("");
+    if (seedViewFreshP) return seedViewFreshP;
+    seedViewFreshP = clientFor().then(supabase => supabase.auth.getSession()).then(got => {
+      const t = got && got.data && got.data.session && got.data.session.access_token;
+      seedViewFreshP = null;
+      return typeof t === "string" && t ? t : "";
+    }).catch(() => { seedViewFreshP = null; return ""; });
+    return seedViewFreshP;
+  }
+  function seedTag(kind) {
+    return el("span", {
+      class: "board-seed-tag board-seed-" + kind,
+      "data-seed-tag": kind,
+      text: kind === "bot" ? tr("bot") : tr("real")
+    });
+  }
+  function applySeedTags(host) {
+    const view = host && host._seedView;
+    const list = host && host.querySelector(".board-rows");
+    if (!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll("[data-seed-tag]"), n => n.remove());
+    const legend = host.querySelector("[data-seed-legend]");
+    if (!view || view.allowed !== true) { if (legend) legend.remove(); host && host.removeAttribute("data-seed-view"); return; }
+    const seeded = new Set(Array.isArray(view.seeded) ? view.seeded : []);
+    Array.prototype.forEach.call(list.querySelectorAll(".board-row[data-board-token]"), item => {
+      const name = item.querySelector(".board-name");
+      if (!name) return;
+      const tag = seedTag(seeded.has(item.getAttribute("data-board-token")) ? "bot" : "real");
+      name.insertAdjacentElement("afterend", tag);
+    });
+    host.setAttribute("data-seed-view", "1");
+    if (!legend) {
+      const note = el("p", { class: "board-seed-legend", "data-seed-legend": "1" });
+      note.append(seedTag("bot"), el("span", { text: " " + tr("= filler name") + "   " }), seedTag("real"), el("span", { text: " " + tr("= real player") }));
+      const rowsEl = host.querySelector(".board-rows");
+      rowsEl.parentNode.insertBefore(note, rowsEl);
+    }
+  }
+  function requestSeedView(day, sectionId, jwt) {
+    const c = cfg();
+    const url = String(c.url).replace(/\/$/, "") + "/functions/v1/leaderboard/seed-view?day=" + encodeURIComponent(day) + "&section=" + encodeURIComponent(sectionId);
+    return root.fetch(url, {
+      method: "GET",
+      headers: { apikey: c.publishableKey, Authorization: "Bearer " + c.publishableKey, "x-board-viewer": jwt }
+    }).then(res => res.ok ? res.json() : null, () => null);
+  }
+  function loadSeedView(host, sectionId, seq, stale) {
+    if (!host || shot()) return Promise.resolve(null);
+    const c = cfg();
+    const day = todayKey();
+    if (!c.url || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return Promise.resolve(null);
+    const key = day + "|" + sectionId;
+    if (!seedViewCache[key]) {
+      seedViewCache[key] = freshBoardJwt().then(jwt => {
+        if (!jwt) return { kind: "nosession" };
+        return requestSeedView(day, sectionId, jwt).then(body => {
+          if (body && body.allowed === true) {
+            return { kind: "allowed", view: body };
+          }
+          if (body && body.allowed === false) return { kind: "denied" };
+          return { kind: "error" };
+        });
+      }).then(got => {
+        // Only an "allowed" answer is kept for the page view. A "not allowed" answer is asked again on the
+        // next board load: it can also mean the saved sign-in was stale, and the check is cheap.
+        if (got.kind !== "allowed") delete seedViewCache[key];
+        return got;
+      }, () => { delete seedViewCache[key]; return { kind: "error" }; });
+    }
+    return seedViewCache[key].then(got => {
+      if (typeof stale === "function" && stale()) return got;
+      if (got.kind === "allowed") {
+        host._seedView = got.view;
+        seedViewLastAllowed = { day: day, view: got.view };
+      } else if (got.kind === "denied") {
+        // The server checked this device and said no.
+        host._seedView = null;
+        if (seedViewLastAllowed && seedViewLastAllowed.day === day) seedViewLastAllowed = null;
+      }
+      // Could not check (offline or error): leave whatever tags this board already has.
+      applySeedTags(host);
+      return got;
+    });
+  }
+
   function paint(host, model) {
     const list = host.querySelector(".board-rows");
     const empty = host.querySelector(".board-empty");
@@ -1034,6 +1151,7 @@
         el("span", { class: "board-name" + (isAutoRow(row) ? " board-auto" : ""), text: publicName(row), title: isAutoRow(row) ? tr("Automatic name") : false }),
         el("span", { class: "board-score", text: Number.isFinite(score) ? score.toLocaleString() : "" }));
       if (mine) item.append(el("span", { class: "sr-only", text: tr("(you)") }));
+      if (typeof row.token === "string" && row.token) item.setAttribute("data-board-token", row.token);
       return item;
     };
     rows.forEach(row => {
@@ -1047,6 +1165,11 @@
       item.setAttribute("data-own-below", "1");
       list.append(item);
     }
+    // A board that was rebuilt (home again, results page) gets the tags this page view already confirmed.
+    if (!(host._seedView && host._seedView.allowed === true) && seedViewLastAllowed && seedViewLastAllowed.day === todayKey()) {
+      host._seedView = seedViewLastAllowed.view;
+    }
+    applySeedTags(host);
   }
 
   function fixture(section) {
@@ -1086,6 +1209,7 @@
       host.hidden = false;
       host.removeAttribute("data-board-off");
       paint(host, { served: body.served !== false, rows: Array.isArray(body.rows) ? body.rows : [], total: body.total, me: body.me || null });
+      loadSeedView(host, sectionId, seq, stale);
     } catch (e) {
       if (stale()) return;
       host.hidden = false;

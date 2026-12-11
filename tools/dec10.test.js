@@ -111,21 +111,31 @@ t("guesstimate ES q", gEs.q, "Estimación: ¿Cuánto mide la nariz de George Was
 t("guesstimate answer 21 feet (NPS 21 ft)", [gEn.answer, gEn.unit, gEs.unit].join("|"), "21|feet|pies (ft)");
 t("guesstimate source", [gEn.source, gEs.source].join("|"), "National Park Service|Servicio de Parques Nacionales de EE. UU. (NPS)");
 t("guesstimate slider 0-60 step 1, typed", [gEn.min, gEn.max, gEn.step, gEn.typed].join("|"), "0|60|1|true");
-t("guesstimate band 5% / 50%", [gEn.fullWithinPct, gEn.zeroAtPct].join("|"), "5|50");
+t("guesstimate band 5% / 60% (Luke, Dec 9: zeroAt 60)", [gEn.fullWithinPct, gEn.zeroAtPct].join("|"), "5|60");
 const gs = x => TR.guessScore(x, gEn, 250);
 t("exact 21 = 250", gs(21), 250);
 t("20 ft (4.8% off) = 250", gs(20), 250);
 t("22 ft (4.8% off) = 250", gs(22), 250);
-t("19 ft (9.5% off) = 225", gs(19), 225);
-t("18 ft (14.3% off) = 198", gs(18), 198);
-t("15 ft (28.6% off) = 119", gs(15), 119);
-t("30 ft (42.9% off) = 40", gs(30), 40);
-t("11 ft (47.6% off) = 13", gs(11), 13);
-t("10 ft (52.4% off) = 0", gs(10), 0);
-t("32 ft (52.4% off) = 0", gs(32), 0);
+t("19 ft (9.5% off) = 229", gs(19), 229);
+t("18 ft (14.3% off) = 208", gs(18), 208);
+t("15 ft (28.6% off) = 143", gs(15), 143);
+t("30 ft (42.9% off) = 78", gs(30), 78);
+t("11 ft (47.6% off) = 56", gs(11), 56);
+t("10 ft (52.4% off) = 35", gs(10), 35);
+t("32 ft (52.4% off) = 35", gs(32), 35);
 t("no guess = 0", gs(null), 0);
 t("slider midpoint start 30 is not near the answer", Math.abs(A.sliderStart(0, 60, 1) - 21) > 0.1 * 30, true);
 t("plan carries guess", TR.plan(D, "en").guess.answer, 21);
 t("detail guesstimate/game", TR.detail(D, 119, 612), "119/612");
 console.log(fail ? `dec10.test.js: ${fail} failed, ${pass} passed` : `dec10.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;
+
+// Luke, Dec 10: guesstimate slider has no -10/-1/+1/+10 step buttons and no scale labels under the bar; drag the bar (arrow keys on the native range still work).
+{
+  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(__dirname, "..", "style.css"), "utf8");
+  const sq = app.slice(app.indexOf("function sliderQuestion("), app.indexOf("function liftGuesstimateTail("));
+  t("slider: no step-button (nudge) row", !/nudge-row/.test(sq) && !/class: "btn nudge"/.test(sq), true);
+  t("slider: nudge CSS removed", !/\.nudge/.test(css), true);
+  t("slider: big selected-value readout and native range kept", /slider-readout/.test(sq) && /class: "slider-range", type: "range"/.test(sq), true);
+}

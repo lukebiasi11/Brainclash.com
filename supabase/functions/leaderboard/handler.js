@@ -20,7 +20,7 @@ function cors(origin, allowed) {
   return {
     "Access-Control-Allow-Origin": origin,
     "Vary": "Origin",
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-board-operator",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-board-operator, x-board-viewer",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Max-Age": "600"
   };
@@ -109,6 +109,8 @@ function opOf(pathname, method) {
   if (pathname.endsWith("/post") && method === "POST") return "post";
   if (pathname.endsWith("/check") && method === "POST") return "check";
   if (pathname.endsWith("/admin-list") && method === "POST") return "admin-list";
+  // Owner-only "bot / real" tags (draft). Only allowlisted device identities get the filler row ids.
+  if (pathname.endsWith("/seed-view") && method === "GET") return "seed-view";
   if (pathname.endsWith("/rename") && method === "POST") return "rename";
   if (pathname.endsWith("/remove") && method === "POST") return "remove";
   return "";
@@ -160,6 +162,24 @@ export function createBoardHandler(options = {}) {
         if (mine.kind === "ok" && mine.result) payload.me = mine.result;
       }
       return json(200, payload, headers);
+    }
+    if (op === "seed-view") {
+      const day = url.searchParams.get("day");
+      const section = url.searchParams.get("section") || "overall";
+      if (!validDay(day) || !SECTIONS.has(section)) return json(400, { ok: false, error: "invalid_input" }, headers);
+      if (!getClaims) return json(200, { ok: true, allowed: false }, headers);
+      const viewer = request.headers.get("x-board-viewer") || "";
+      const identity = await verifyAnonymousClaims(getClaims, /^Bearer\s/i.test(viewer) ? viewer : "Bearer " + viewer);
+      if (!identity.ok) return json(200, { ok: true, allowed: false }, headers);
+      const limited = await callDb(db, "board_consume_rate", "board_consume_rate", [null]);
+      if (limited.kind === "down") return json(503, { ok: false, error: "db_unavailable" }, headers);
+      if (limited.kind === "limited") return json(429, { ok: false, error: "rate_limited" }, headers);
+      const view = await callDb(db, "board_seed_view", "board_seed_view", [identity.uid, day, section]);
+      // Before the migration is applied the function does not exist: answer "not allowed", never an error page.
+      if (view.kind !== "ok") return json(200, { ok: true, allowed: false }, headers);
+      const r = view.result || {};
+      if (r.allowed !== true) return json(200, { ok: true, allowed: false }, headers);
+      return json(200, { ok: true, allowed: true, day, section, seeded: Array.isArray(r.seeded) ? r.seeded : [] }, headers);
     }
     if (op === "check") {
       if (body.eligible !== true) return json(400, { ok: false, error: "not_eligible" }, headers);
