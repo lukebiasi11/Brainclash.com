@@ -844,6 +844,18 @@ window.CONTENT_ES = {
           "name": "Dubrovnik, Croacia"
         }
       ]
+    },
+
+    // 2026-12-13.
+    {
+      "pins": [
+        {
+          "name": "Gran Muralla China (Badaling), China"
+        },
+        {
+          "name": "Milford Sound, Nueva Zelanda"
+        }
+      ]
     }
 
   ], "history": [
@@ -2786,6 +2798,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "La primera tripulación residente, la Expedición 1, llegó a la Estación Espacial Internacional el 2 de noviembre de 2000 (NASA). La Unión Astronómica Internacional votó el 24 de agosto de 2006 reclasificar a Plutón como planeta enano (UAI). El róver Curiosity de la NASA aterrizó en Marte el 6 de agosto de 2012 (el 5 de agosto, hora del Pacífico de EE. UU.) (NASA JPL). El equipo del Event Horizon Telescope publicó la primera imagen de un agujero negro, en la galaxia M87, el 10 de abril de 2019 (NSF; EHT). Las primeras imágenes a todo color del telescopio espacial James Webb, incluido su campo profundo del cúmulo de galaxias SMACS 0723, se publicaron el 11 y 12 de julio de 2022 (NASA)."
+    },
+
+    // 2026-12-13.
+    {
+      "theme": "Furores de juguetes",
+      "events": [
+        [
+          null,
+          "Las muñecas Bratz llegan a las tiendas",
+          null
+        ],
+        [
+          null,
+          "Se lanzan las mascotas de peluche Webkinz",
+          null
+        ],
+        [
+          null,
+          "Se lanzan los hámsteres robóticos Zhu Zhu Pets",
+          null
+        ],
+        [
+          null,
+          "Los Hatchimals se agotan en la temporada navideña",
+          null
+        ],
+        [
+          null,
+          "Se lanzan las mascotas digitales Bitzee",
+          null
+        ]
+      ],
+      "explain": "Las muñecas Bratz llegaron a las tiendas en mayo de 2001 (MGA Entertainment; Wikipedia). Webkinz se lanzó el 15 de abril de 2005 y unía una mascota de peluche con un mundo en línea (Ganz; Wikipedia). Los Zhu Zhu Pets, los hámsteres robóticos de peluche de Cepia, fueron el juguete del momento en la temporada navideña de 2009 (The New York Times, 21 de noviembre de 2009). Los Hatchimals se agotaron en la temporada navideña de 2016 (The New York Times, 5 de diciembre de 2016; The Wall Street Journal). Las mascotas digitales Bitzee de Spin Master llegaron a las tiendas de Norteamérica el 1 de agosto de 2023 (Kidscreen; Spin Master)."
     }
 
   ], "sports": [
@@ -4960,6 +5005,91 @@ window.CONTENT_ES = {
         ],
         "explain": "Tony Romo no fue seleccionado en el draft al salir de Eastern Illinois y firmó con los Dallas Cowboys en 2003, fue su mariscal de campo titular desde 2006 y llegó a cuatro Pro Bowls; se retiró en 2017 y se volvió analista principal de la NFL en CBS, famoso por anticipar jugadas (Pro Football Reference; CBS Sports)."
       }
+    ],
+
+    // 2026-12-13.
+    [
+      {
+        "type": "order",
+        "kind": "singer",
+        "visual": "🎵",
+        "pairScoring": true,
+        "q": "Ordena estas canciones de éxito por fecha de lanzamiento, de la más antigua a la más reciente.",
+        "items": [
+          "\"Before He Cheats\", de Carrie Underwood",
+          "\"Firework\", de Katy Perry",
+          "\"Sunflower\", de Post Malone y Swae Lee"
+        ],
+        "hint": {
+          "en": "Drag the songs into release order, earliest at the top.",
+          "es": "Arrastra las canciones en orden de lanzamiento, la más antigua arriba."
+        },
+        "explain": "\"Before He Cheats\", de Carrie Underwood, salió como sencillo en 2006 (agosto). \"Firework\", de Katy Perry, llegó el 26 de octubre de 2010 y \"Sunflower\", de Post Malone y Swae Lee, el 18 de octubre de 2018 (Billboard; Wikipedia)."
+      },
+      {
+        "type": "match",
+        "kind": "actor",
+        "visual": "🎬",
+        "q": "Relaciona a cada estrella con la película o serie por la que es famosa.",
+        "left": [
+          "Tom Holland",
+          "Jenna Ortega",
+          "Timothée Chalamet",
+          "Adam Sandler"
+        ],
+        "right": [
+          "Dune",
+          "Happy Gilmore",
+          "Spider-Man",
+          "Merlina (Wednesday)"
+        ],
+        "pairs": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "hint": {
+          "en": "Tap a star, then their movie or show, to pair them.",
+          "es": "Toca a una estrella y luego su película o serie para emparejarlos."
+        },
+        "explain": "Tom Holland interpreta a Spider-Man en las películas de Marvel desde 2016, Jenna Ortega protagoniza Merlina (Wednesday) de Netflix como Merlina Addams, Timothée Chalamet protagonizó Dune como Paul Atreides y Adam Sandler protagonizó Happy Gilmore (1996) (Marvel; Netflix; Warner Bros.; Universal)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏀",
+        "prompt": "Identifica a esta estrella de la NBA por las etapas de su carrera, en orden.",
+        "clues": [
+          "Fue elegido en el puesto 15 del draft de la NBA de 2011 por los Indiana Pacers, y esa misma noche fue traspasado a los San Antonio Spurs.",
+          "Ganó el MVP de las Finales de la NBA con los Spurs en 2014; luego fue traspasado a los Toronto Raptors en 2018 y volvió a ganar el título y el MVP de las Finales en 2019.",
+          "En julio de 2019 firmó como agente libre con los Los Angeles Clippers, de vuelta en su Los Ángeles natal."
+        ],
+        "answer": "Kawhi Leonard",
+        "accept": [
+          "Kawhi Leonard",
+          "Leonard",
+          "the klaw",
+          "the claw",
+          "claw",
+          "Kawai Leonard",
+          "Kawhi Lenard",
+          "Kawhi"
+        ],
+        "exactOnly": [
+          "Kawhi",
+          "claw"
+        ],
+        "wrong": [
+          "paul george",
+          "raptors",
+          "sugar ray leonard",
+          "meyers leonard",
+          "kawhi walker",
+          "leonard cohen"
+        ],
+        "explain": "Kawhi Leonard fue elegido en el puesto 15 del draft de 2011 por los Indiana Pacers y esa misma noche fue traspasado a los San Antonio Spurs; ganó el MVP de las Finales con los Spurs en 2014, fue traspasado a los Toronto Raptors en 2018 y ganó el título y el MVP de las Finales de 2019; en julio de 2019 firmó como agente libre con los Los Angeles Clippers (NBA.com; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -5896,7 +6026,7 @@ window.CONTENT_ES = {
   ]
   ],
  "wordFlip": [
-  null,
+  [["CASTILLO","definition","Edificio fortificado y grande, con torres y murallas"],["BRILLANTE","synonym","Luminoso, resplandeciente"],["SILENCIOSO","antonym","Lo contrario de ruidoso"],["JARDÍN","riddle","Tengo flores, hierba y mariposas, pero no tengo techo"],["VIAJE","definition","Ir de un lugar a otro, a veces muy lejos"],["FORTUNA","synonym","Riqueza, suerte"]],
   null,
   null,
   null,
@@ -6574,4 +6704,10 @@ window.THINK_RIDDLES_ES["2026-12-12"] = {
   aliases: ["la oscuridad total", "las tinieblas", "tinieblas"],
   wrong: [],
   explain: "La oscuridad (también vale la niebla). Cuanta más oscuridad o niebla hay, menos puedes ver."
+};
+window.THINK_RIDDLES_ES["2026-12-13"] = {
+  q: "Estimación: ¿Qué altura tiene la Estatua de la Libertad, desde el suelo hasta la punta de la antorcha, incluido su pedestal, en pies?",
+  unit: "pies (ft)",
+  source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
+  explain: "La Estatua de la Libertad mide 305 pies y 1 pulgada (92,99 m) desde el suelo hasta la punta de la antorcha, incluido su pedestal y su cimentación. La estatua sola, desde la parte superior de la base hasta la antorcha, mide 151 pies y 1 pulgada (46,05 m) (Servicio de Parques Nacionales de EE. UU.)."
 };
