@@ -1491,6 +1491,22 @@ window.CONTENT = {
           "lon": 18.1100
         }
       ]
+    },
+
+    // 2026-12-13: 2 pins (Great Wall of China at Badaling, China easy; Milford Sound, New Zealand medium-hard). Two famous places people enjoy, no capitals.
+    {
+      "pins": [
+        {
+          "name": "Great Wall of China (Badaling), China",
+          "lat": 40.3542,
+          "lon": 116.0069
+        },
+        {
+          "name": "Milford Sound, New Zealand",
+          "lat": -44.6481,
+          "lon": 167.9056
+        }
+      ]
     }
 
   ],
@@ -3099,6 +3115,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "The first resident crew, Expedition 1, arrived at the International Space Station on Nov 2, 2000 (NASA). The International Astronomical Union voted on Aug 24, 2006 to reclassify Pluto as a dwarf planet (IAU). NASA's Curiosity rover landed on Mars on Aug 6, 2012 (Aug 5 in U.S. Pacific time) (NASA JPL). The Event Horizon Telescope team released the first image of a black hole, in the galaxy M87, on April 10, 2019 (NSF; EHT). The James Webb Space Telescope's first full-color images, including its deep field of galaxy cluster SMACS 0723, were released on July 11-12, 2022 (NASA)."
+    },
+
+    // 2026-12-13: one 5-event timeline, toy crazes (Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023). No movies or TV.
+    {
+      "type": "timeline",
+      "theme": "Toy crazes",
+      "events": [
+        [
+          "💄",
+          "Bratz dolls hit stores",
+          2001
+        ],
+        [
+          "🐾",
+          "Webkinz plush pets launch",
+          2005
+        ],
+        [
+          "🐹",
+          "Zhu Zhu Pets robotic hamsters launch",
+          2009
+        ],
+        [
+          "🥚",
+          "Hatchimals sell out for the holidays",
+          2016
+        ],
+        [
+          "👾",
+          "Bitzee digital pets launch",
+          2023
+        ]
+      ],
+      "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
     }
 
   ],
@@ -5855,6 +5905,91 @@ window.CONTENT = {
         ],
         "explain": "Tony Romo went undrafted out of Eastern Illinois and signed with the Dallas Cowboys in 2003, became their starting quarterback in 2006 and made four Pro Bowls, then retired in 2017 and became a lead NFL analyst for CBS, famous for calling plays before they happen (Pro Football Reference; CBS Sports)."
       }
+    ],
+
+    // 2026-12-13: Spotlight/MVP (hit songs release order with pairScoring, movie/show four-names match [Holland/Ortega/Chalamet/Sandler], Kawhi Leonard NBA career-path reveal).
+    [
+      {
+        "type": "order",
+        "kind": "singer",
+        "visual": "🎵",
+        "pairScoring": true,
+        "q": "Put these hit songs in order of release, earliest first.",
+        "items": [
+          "\"Before He Cheats\" by Carrie Underwood",
+          "\"Firework\" by Katy Perry",
+          "\"Sunflower\" by Post Malone and Swae Lee"
+        ],
+        "hint": {
+          "en": "Drag the songs into release order, earliest at the top.",
+          "es": "Arrastra las canciones en orden de lanzamiento, la más antigua arriba."
+        },
+        "explain": "Carrie Underwood's \"Before He Cheats\" was released as a single in 2006 (August). Katy Perry's \"Firework\" followed on Oct 26, 2010, and Post Malone and Swae Lee's \"Sunflower\" on Oct 18, 2018 (Billboard; Wikipedia)."
+      },
+      {
+        "type": "match",
+        "kind": "actor",
+        "visual": "🎬",
+        "q": "Match each star to the movie or show they're famous for.",
+        "left": [
+          "Tom Holland",
+          "Jenna Ortega",
+          "Timothée Chalamet",
+          "Adam Sandler"
+        ],
+        "right": [
+          "Dune",
+          "Happy Gilmore",
+          "Spider-Man",
+          "Wednesday"
+        ],
+        "pairs": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "hint": {
+          "en": "Tap a star, then their movie or show, to pair them.",
+          "es": "Toca a una estrella y luego su película o serie para emparejarlos."
+        },
+        "explain": "Tom Holland has played Spider-Man in the Marvel movies since 2016, Jenna Ortega stars as Wednesday Addams in Netflix's Wednesday, Timothée Chalamet starred as Paul Atreides in Dune, and Adam Sandler starred in Happy Gilmore (1996) (Marvel; Netflix; Warner Bros.; Universal)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏀",
+        "prompt": "Name this NBA star from his career stops, in order.",
+        "clues": [
+          "He was picked 15th overall in the 2011 NBA draft by the Indiana Pacers, then traded to the San Antonio Spurs on draft night.",
+          "He won NBA Finals MVP with the Spurs in 2014, then was traded to the Toronto Raptors in 2018 and won the title and Finals MVP again in 2019.",
+          "In July 2019 he signed with the Los Angeles Clippers as a free agent, back in his native Los Angeles."
+        ],
+        "answer": "Kawhi Leonard",
+        "accept": [
+          "Kawhi Leonard",
+          "Leonard",
+          "the klaw",
+          "the claw",
+          "claw",
+          "Kawai Leonard",
+          "Kawhi Lenard",
+          "Kawhi"
+        ],
+        "exactOnly": [
+          "Kawhi",
+          "claw"
+        ],
+        "wrong": [
+          "paul george",
+          "raptors",
+          "sugar ray leonard",
+          "meyers leonard",
+          "kawhi walker",
+          "leonard cohen"
+        ],
+        "explain": "Kawhi Leonard went 15th overall to the Indiana Pacers in the 2011 NBA draft and was traded that night to the San Antonio Spurs, won Finals MVP with the Spurs in 2014, was traded to the Toronto Raptors in 2018 and won the 2019 title and Finals MVP, then signed with the Los Angeles Clippers as a free agent in July 2019 (NBA.com; Wikipedia)."
+      }
     ]
 
   ],
@@ -7676,6 +7811,12 @@ window.DAY_OVERRIDES["2026-12-10"] = {"worldRush":76,"history":77,"sports":75,"c
 window.DAY_OVERRIDES["2026-12-11"] = {"worldRush":77,"history":78,"sports":76,"oddOneOut":15};
 // 2026-12-12 approved (live): World (Taj Mahal, Dubrovnik), Time Warp ("Modern space milestones": first ISS crew 2000, Pluto 2006, Curiosity 2012, black hole image 2019, Webb deep field 2022), Spotlight/MVP (hit songs release order, TV-comedy four-names match, Tony Romo career path). Word Nerd is Anagram Rush set 10 (WINTER); the rotation already schedules it for this day, so it is deliberately NOT pinned (pinning would drop set 10 from the fresh queue and shift every later Anagram day). Slot 5 is a riddle (250) + Memory Match (750; scheduled in memory-match.js; not pinned here).
 window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
+// 2026-12-13 approved (Luke): World (Great Wall at Badaling, Milford Sound), Time Warp ("Toy crazes": Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023), Spotlight/MVP (hit songs release order, movie/show four-names match, Kawhi Leonard NBA career path), Unscramble (wordFlip[0]: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE). Slot 5 is a Statue of Liberty guesstimate + Reaction Tap (scheduled in reaction-tap.js; not pinned here).
+// wordFlip[0] is already the rotation pick for 2026-12-13, so it is deliberately not pinned (same as the Dec 12 Anagram Rush set).
+window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
+// Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
+// CLEATS for CASTLE (Luke, Dec 13).
+window.FLIP_EXTRA_WORDS = ["CLEATS"];
 // THINK FAST RIDDLE DAYS (think-riddle.js): slot 5 = one riddle, then the day's interactive game.
 // `pts` is the riddle's share of the 1,000-point slot; the game gets the rest (default 250 + 750). Change `pts` to
 // change the split for that day. A day with no entry here keeps its game-only 1,000-point slot 5.
@@ -7729,6 +7870,25 @@ window.THINK_RIDDLES["2026-12-12"] = {
   aliases: [],
   wrong: [],
   explain: "Darkness (fog also works). The more darkness, or fog, there is, the less you can see."
+};
+// 2026-12-13 approved (Luke): Think Fast part 1 is a GUESSTIMATE (rotation: Dec 9 riddle, Dec 10 guesstimate, Dec 11 sequence, Dec 12 riddle), then Reaction Tap (750).
+// Statue of Liberty: 305 ft 1 in from the ground to the tip of the torch (including the pedestal and foundation); 151 ft 1 in from the top of the base to the torch (National Park Service, "Statue Statistics").
+// Scoring (closeness, partial credit, max 250): full points within ±5% of 305 ft; then straight down to 0 at ±60% or more (zeroAt: 60).
+window.THINK_RIDDLES["2026-12-13"] = {
+  part: "guesstimate",
+  pts: 250,
+  q: "Guesstimate: How tall is the Statue of Liberty from the ground to the tip of the torch, including its pedestal, in feet?",
+  answer: 305,
+  unit: "feet",
+  min: 0,
+  max: 600,
+  step: 1,
+  start: 0,
+  typed: true,
+  fullWithinPct: 5,
+  zeroAt: 60,
+  source: "National Park Service",
+  explain: "The Statue of Liberty is 305 feet 1 inch (92.99 m) tall from the ground to the tip of the torch, including its pedestal and foundation. The statue alone, from the top of the base to the torch, is 151 feet 1 inch (46.05 m) (National Park Service)."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

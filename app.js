@@ -2564,8 +2564,8 @@ function wordFlip() {
   const packed = flipPack(session.set.wordFlip), list = packed.list, flipSecs = packed.secs, R = rng(session.day);
   const body = screen("📝 Unscramble", "6 words · " + flipSecs + " seconds");
   let i = 0, total = 0, over = false, busy = false, built = [];
-  // Any dictionary word using exactly the same letters also counts (e.g. LISTEN for SILENT).
-  const dict = new Set(Object.values(window.ANAGRAM_SETS || {}).flatMap(s => s.valid || []).map(w => w.toUpperCase()));
+  // Any dictionary word using exactly the same letters also counts (e.g. LISTEN for SILENT). window.FLIP_EXTRA_WORDS (content.js) adds a few more, e.g. CLEATS for CASTLE.
+  const dict = new Set(Object.values(window.ANAGRAM_SETS || {}).flatMap(s => s.valid || []).concat(window.FLIP_EXTRA_WORDS || []).map(w => w.toUpperCase()));
   const hintEl = h("div", { class: "hint" }), slots = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), prog = h("div", { class: "prog" });
   const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built.pop(); draw(); } }, tr("↩ Undo")), h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built = []; draw(); } }, tr("Clear")), h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { if (busy) return; clearFlipVerdict(); letters = shuffleFreeTiles(letters, built); draw(); } }, tr("Shuffle")));
   // Skip is mid-screen in its own row so Undo/Clear/Shuffle still fit at 375px (especially in Spanish).
@@ -3119,10 +3119,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec12a",
+  MemoryMatch: "memory-match.js?v=dec13a",
   EagleEye: "eagle-eye.js?v=dec11h",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec7a"
+  ReactionTap: "reaction-tap.js?v=dec13a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
