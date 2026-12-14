@@ -3229,7 +3229,7 @@ window.CONTENT = {
         ],
         [
           "🏮",
-          "The Beijing Olympics open with a spectacular opening ceremony",
+          "The Beijing Summer Olympics open with a spectacular ceremony",
           2008
         ],
         [
@@ -3239,7 +3239,7 @@ window.CONTENT = {
         ],
         [
           "🌑",
-          "A total solar eclipse crosses the United States from coast to coast",
+          "A total solar eclipse sweeps across the United States from Oregon to South Carolina",
           2017
         ],
         [
@@ -3248,7 +3248,7 @@ window.CONTENT = {
           2021
         ]
       ],
-      "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse crossed the United States from coast to coast on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
+      "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
     }
 
   ],
@@ -6277,8 +6277,8 @@ window.CONTENT = {
             },
             "correct": "right",
             "note": {
-              "en": "La La Land: December 9, 2016. Blade Runner 2049: October 6, 2017.",
-              "es": "La La Land: 9 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
+              "en": "La La Land: December 16, 2016. Blade Runner 2049: October 6, 2017.",
+              "es": "La La Land: 16 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
             }
           },
           {
@@ -6307,8 +6307,8 @@ window.CONTENT = {
             },
             "correct": "left",
             "note": {
-              "en": "Crazy, Stupid, Love: July 29, 2011. The Big Short: December 11, 2015.",
-              "es": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 11 de diciembre de 2015."
+              "en": "Crazy, Stupid, Love: July 29, 2011. The Big Short: December 23, 2015.",
+              "es": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 23 de diciembre de 2015."
             }
           },
           {
@@ -6327,7 +6327,7 @@ window.CONTENT = {
             }
           }
         ],
-        "explain": "The Notebook opened June 25, 2004; Crazy, Stupid, Love July 29, 2011; Drive September 16, 2011; The Big Short December 11, 2015; The Nice Guys May 20, 2016; La La Land December 9, 2016; Blade Runner 2049 October 6, 2017; First Man October 12, 2018; Barbie July 21, 2023; and The Fall Guy May 3, 2024 (US release dates; Box Office Mojo)."
+        "explain": "The Notebook opened June 25, 2004; Crazy, Stupid, Love July 29, 2011; Drive September 16, 2011; The Big Short December 23, 2015; The Nice Guys May 20, 2016; La La Land December 16, 2016; Blade Runner 2049 October 6, 2017; First Man October 12, 2018; Barbie July 21, 2023; and The Fall Guy May 3, 2024 (US release dates; Box Office Mojo)."
       },
       {
         "type": "reveal",
@@ -6336,7 +6336,7 @@ window.CONTENT = {
         "prompt": "Name this singer from his career clues.",
         "clues": [
           "He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday.",
-          "His album titles are math symbols: +, x, ÷, = and −.",
+          "Five of his albums are titled with math symbols: +, ×, ÷, = and −.",
           "He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\"."
         ],
         "answer": "Ed Sheeran",
@@ -6359,7 +6359,7 @@ window.CONTENT = {
           "george ezra",
           "sam smith"
         ],
-        "explain": "Ed Sheeran had a cameo in Game of Thrones in 2017 and played himself in Yesterday (2019). His albums are titled +, x, ÷, = and −, and his hits include \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\" (Wikipedia; Official Charts Company)."
+        "explain": "Ed Sheeran had a cameo in Game of Thrones in 2017 and played himself in Yesterday (2019). Five of his albums are titled with math symbols: +, ×, ÷, = and −, and his hits include \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\" (Wikipedia; Official Charts Company)."
       },
       {
         "type": "reveal",

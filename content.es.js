@@ -2901,7 +2901,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Los Juegos Olímpicos de Pekín se inauguran con una espectacular ceremonia",
+          "Los Juegos Olímpicos de Verano de Pekín se inauguran con una espectacular ceremonia",
           null
         ],
         [
@@ -2911,7 +2911,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Un eclipse solar total cruza Estados Unidos de costa a costa",
+          "Un eclipse solar total cruza Estados Unidos de Oregón a Carolina del Sur",
           null
         ],
         [
@@ -2920,7 +2920,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de costa a costa el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
+      "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
     }
 
   ], "sports": [
@@ -5281,7 +5281,7 @@ window.CONTENT_ES = {
           {
             "left": "Blade Runner 2049",
             "right": "La La Land",
-            "note": "La La Land: 9 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
+            "note": "La La Land: 16 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
           },
           {
             "left": "Barbie",
@@ -5291,7 +5291,7 @@ window.CONTENT_ES = {
           {
             "left": "Crazy, Stupid, Love",
             "right": "The Big Short",
-            "note": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 11 de diciembre de 2015."
+            "note": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 23 de diciembre de 2015."
           },
           {
             "left": "The Nice Guys",
@@ -5299,13 +5299,13 @@ window.CONTENT_ES = {
             "note": "The Nice Guys: 20 de mayo de 2016. The Fall Guy: 3 de mayo de 2024."
           }
         ],
-        "explain": "The Notebook se estrenó el 25 de junio de 2004; Crazy, Stupid, Love el 29 de julio de 2011; Drive el 16 de septiembre de 2011; The Big Short el 11 de diciembre de 2015; The Nice Guys el 20 de mayo de 2016; La La Land el 9 de diciembre de 2016; Blade Runner 2049 el 6 de octubre de 2017; First Man el 12 de octubre de 2018; Barbie el 21 de julio de 2023 y The Fall Guy el 3 de mayo de 2024 (fechas de estreno en EE. UU.; Box Office Mojo)."
+        "explain": "The Notebook se estrenó el 25 de junio de 2004; Crazy, Stupid, Love el 29 de julio de 2011; Drive el 16 de septiembre de 2011; The Big Short el 23 de diciembre de 2015; The Nice Guys el 20 de mayo de 2016; La La Land el 16 de diciembre de 2016; Blade Runner 2049 el 6 de octubre de 2017; First Man el 12 de octubre de 2018; Barbie el 21 de julio de 2023 y The Fall Guy el 3 de mayo de 2024 (fechas de estreno en EE. UU.; Box Office Mojo)."
       },
       {
         "prompt": "Identifica a este cantante por las pistas de su carrera.",
         "clues": [
           "Hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en la película Yesterday, de 2019.",
-          "Los títulos de sus álbumes son símbolos matemáticos: +, x, ÷, = y −.",
+          "Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −.",
           "Cantó \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\"."
         ],
         "answer": "Ed Sheeran",
@@ -5328,7 +5328,7 @@ window.CONTENT_ES = {
           "george ezra",
           "sam smith"
         ],
-        "explain": "Ed Sheeran hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en Yesterday (2019). Sus álbumes se titulan +, x, ÷, = y −, y entre sus éxitos están \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\" (Wikipedia; Official Charts Company)."
+        "explain": "Ed Sheeran hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en Yesterday (2019). Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −, y entre sus éxitos están \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\" (Wikipedia; Official Charts Company)."
       },
       {
         "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
@@ -6438,7 +6438,37 @@ window.CONTENT_ES = {
   ]
  ],
  "connections": [
-  null,
+  {
+    "groups": [
+      {
+        "name": "Juegos de cartas",
+        "words": [
+          "PÓKER",
+          "RUMMY",
+          "BRIDGE"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Planetas",
+        "words": [
+          "JÚPITER",
+          "VENUS",
+          "SATURNO"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Barras de chocolate",
+        "words": [
+          "SNICKERS",
+          "TWIX",
+          "MILKY WAY"
+        ],
+        "pts": 400
+      }
+    ]
+  },
   null,
   null,
   null,
