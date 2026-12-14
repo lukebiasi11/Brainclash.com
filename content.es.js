@@ -5143,9 +5143,9 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál ocurrió primero?",
         "rounds": [
           {
-            "left": "Sabrina Carpenter protagoniza Girl Meets World, de Disney Channel",
+            "left": "Sabrina Carpenter protagoniza El mundo de Riley, de Disney Channel",
             "right": "Sabrina Carpenter lanza el álbum Emails I Can't Send",
-            "note": "Girl Meets World se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
+            "note": "El mundo de Riley se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
           },
           {
             "left": "Sabrina Carpenter lanza \"Manchild\"",
@@ -5168,7 +5168,7 @@ window.CONTENT_ES = {
             "note": "Telonera de The Eras Tour: 2023. Sus primeros Grammy: febrero de 2025."
           }
         ],
-        "explain": "Sabrina Carpenter, año por año: Girl Meets World (2014), Emails I Can't Send (2022), \"Espresso\" (2024), \"Manchild\" (2025), ser telonera de The Eras Tour (2023) y sus primeros Grammy (febrero de 2025)."
+        "explain": "El mundo de Riley se estrenó el 27 de junio de 2014; Emails I Can't Send salió el 15 de julio de 2022 (con \"Nonsense\" como tema del álbum); \"Espresso\" el 11 de abril de 2024; \"Please Please Please\" el 6 de junio de 2024; \"Taste\" el 23 de agosto de 2024; Short n' Sweet el 23 de agosto de 2024; \"Manchild\" el 5 de junio de 2025. Abrió los conciertos de The Eras Tour en 2023 y ganó sus primeros premios Grammy en febrero de 2025."
       },
       {
         "prompt": "Identifica a esta estrella por las pistas de su carrera.",
@@ -5196,7 +5196,7 @@ window.CONTENT_ES = {
       {
         "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
         "clues": [
-          "Comenzó su carrera profesional en Egipto, luego se fue al Basel de Suiza en 2012 y ganó dos títulos de la liga suiza.",
+          "Comenzó su carrera profesional en Egipto, luego se fue al Basel, de Suiza, en 2012 y ganó dos títulos de la liga suiza.",
           "Llegó al Chelsea en 2014, fue cedido a la Fiorentina y luego a la Roma, y brilló en la Roma antes de pasar al Liverpool en 2017.",
           "El máximo goleador extranjero de la historia de la Premier League, exestrella del Liverpool que firmó con el Trabzonspor en agosto de 2026."
         ],

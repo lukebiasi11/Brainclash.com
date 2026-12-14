@@ -6056,7 +6056,7 @@ window.CONTENT = {
           {
             "left": {
               "en": "Sabrina Carpenter stars in Disney Channel's Girl Meets World",
-              "es": "Sabrina Carpenter protagoniza Girl Meets World, de Disney Channel"
+              "es": "Sabrina Carpenter protagoniza El mundo de Riley, de Disney Channel"
             },
             "right": {
               "en": "Sabrina Carpenter releases the album Emails I Can't Send",
@@ -6065,7 +6065,7 @@ window.CONTENT = {
             "correct": "left",
             "note": {
               "en": "Girl Meets World premiered June 27, 2014. Emails I Can't Send came out July 15, 2022.",
-              "es": "Girl Meets World se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
+              "es": "El mundo de Riley se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
             }
           },
           {
@@ -6129,7 +6129,7 @@ window.CONTENT = {
             }
           }
         ],
-        "explain": "Sabrina Carpenter, one year at a time: Girl Meets World (2014), Emails I Can't Send (2022), \"Espresso\" (2024), \"Manchild\" (2025), the Eras Tour opening slot (2023) and her first Grammy wins (February 2025)."
+        "explain": "Girl Meets World premiered June 27, 2014; Emails I Can't Send came out July 15, 2022 (with \"Nonsense\" as an album track); \"Espresso\" April 11, 2024; \"Please Please Please\" June 6, 2024; \"Taste\" August 23, 2024; Short n' Sweet August 23, 2024; \"Manchild\" June 5, 2025. She opened for the Eras Tour in 2023 and won her first Grammys in February 2025."
       },
       {
         "type": "reveal",
