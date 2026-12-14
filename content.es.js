@@ -868,6 +868,18 @@ window.CONTENT_ES = {
           "name": "Salar de Uyuni, Bolivia"
         }
       ]
+    },
+
+    // 2026-12-15.
+    {
+      "pins": [
+        {
+          "name": "Gran Barrera de Coral, Australia"
+        },
+        {
+          "name": "Cataratas Victoria, Zambia/Zimbabue"
+        }
+      ]
     }
 
   ], "history": [
@@ -2876,6 +2888,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos por primera vez el 8 de noviembre de 2016 (Wikipedia)."
+    },
+
+    // 2026-12-15.
+    {
+      "theme": "Momentos que todo el mundo vio",
+      "events": [
+        [
+          null,
+          "La Corte Suprema pone fin al recuento en Florida y decide la elección presidencial entre Bush y Gore",
+          null
+        ],
+        [
+          null,
+          "Los Juegos Olímpicos de Pekín se inauguran con una espectacular ceremonia",
+          null
+        ],
+        [
+          null,
+          "Rescatan a los 33 mineros chilenos atrapados tras 69 días bajo tierra",
+          null
+        ],
+        [
+          null,
+          "Un eclipse solar total cruza Estados Unidos de costa a costa",
+          null
+        ],
+        [
+          null,
+          "Tom Brady gana su séptimo Super Bowl, un récord",
+          null
+        ]
+      ],
+      "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de costa a costa el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
     }
 
   ], "sports": [
@@ -5221,6 +5266,100 @@ window.CONTENT_ES = {
         ],
         "explain": "Mohamed Salah jugó en El Mokawloon, el Basel, el Chelsea, la Fiorentina (cedido), la Roma y el Liverpool, y es el máximo goleador extranjero de la historia de la Premier League. Firmó con el Trabzonspor el 6 de agosto de 2026 (Reuters; Guinness World Records; Wikipedia)."
       }
+    ],
+
+    // 2026-12-15.
+    [
+      {
+        "prompt": "Películas de Ryan Gosling: ¿cuál se estrenó primero?",
+        "rounds": [
+          {
+            "left": "The Notebook",
+            "right": "Drive",
+            "note": "The Notebook: 25 de junio de 2004. Drive: 16 de septiembre de 2011."
+          },
+          {
+            "left": "Blade Runner 2049",
+            "right": "La La Land",
+            "note": "La La Land: 9 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
+          },
+          {
+            "left": "Barbie",
+            "right": "First Man",
+            "note": "First Man: 12 de octubre de 2018. Barbie: 21 de julio de 2023."
+          },
+          {
+            "left": "Crazy, Stupid, Love",
+            "right": "The Big Short",
+            "note": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 11 de diciembre de 2015."
+          },
+          {
+            "left": "The Nice Guys",
+            "right": "The Fall Guy",
+            "note": "The Nice Guys: 20 de mayo de 2016. The Fall Guy: 3 de mayo de 2024."
+          }
+        ],
+        "explain": "The Notebook se estrenó el 25 de junio de 2004; Crazy, Stupid, Love el 29 de julio de 2011; Drive el 16 de septiembre de 2011; The Big Short el 11 de diciembre de 2015; The Nice Guys el 20 de mayo de 2016; La La Land el 9 de diciembre de 2016; Blade Runner 2049 el 6 de octubre de 2017; First Man el 12 de octubre de 2018; Barbie el 21 de julio de 2023 y The Fall Guy el 3 de mayo de 2024 (fechas de estreno en EE. UU.; Box Office Mojo)."
+      },
+      {
+        "prompt": "Identifica a este cantante por las pistas de su carrera.",
+        "clues": [
+          "Hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en la película Yesterday, de 2019.",
+          "Los títulos de sus álbumes son símbolos matemáticos: +, x, ÷, = y −.",
+          "Cantó \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\"."
+        ],
+        "answer": "Ed Sheeran",
+        "accept": [
+          "Ed Sheeran",
+          "Sheeran",
+          "Edward Sheeran",
+          "Ed Sheran",
+          "Ed Shearan",
+          "Ed Sheerin"
+        ],
+        "wrong": [
+          "taylor swift",
+          "justin bieber",
+          "harry styles",
+          "shawn mendes",
+          "bruno mars",
+          "ed",
+          "edward",
+          "george ezra",
+          "sam smith"
+        ],
+        "explain": "Ed Sheeran hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en Yesterday (2019). Sus álbumes se titulan +, x, ÷, = y −, y entre sus éxitos están \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\" (Wikipedia; Official Charts Company)."
+      },
+      {
+        "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
+        "clues": [
+          "Entró a las inferiores del Barcelona a los 13 años y debutó con el primer equipo en 2004.",
+          "Ganó cuatro Champions League con el Barcelona antes de pasar al Paris Saint-Germain en 2021.",
+          "Capitaneó a Argentina hacia el título del Mundial de 2022 y llegó al Inter Miami de la MLS en 2023."
+        ],
+        "answer": "Lionel Messi",
+        "accept": [
+          "Lionel Messi",
+          "Messi",
+          "Leo Messi",
+          "Lionel Andres Messi",
+          "Lionel Andrés Messi",
+          "Lional Messi",
+          "Lionel Mesi"
+        ],
+        "wrong": [
+          "cristiano ronaldo",
+          "ronaldo",
+          "neymar",
+          "maradona",
+          "mbappe",
+          "luis suarez",
+          "lionel",
+          "leo",
+          "di maria"
+        ],
+        "explain": "Lionel Messi entró a las inferiores del Barcelona a los 13 años, debutó con el primer equipo en 2004, ganó cuatro Champions League con el Barcelona y pasó al Paris Saint-Germain en 2021. Capitaneó a Argentina hacia el Mundial de 2022 y llegó al Inter Miami en 2023 (FC Barcelona; FIFA; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6855,4 +6994,10 @@ window.THINK_RIDDLES_ES["2026-12-14"] = {
   "aliases": [],
   "wrong": [],
   "explain": "El futuro. Siempre está delante de ti, pero todavía no ha ocurrido, así que nunca puedes verlo."
+};
+window.THINK_RIDDLES_ES["2026-12-15"] = {
+  q: "Estimación: ¿Cuántas millas mide la vuelta a la Tierra por el ecuador?",
+  unit: "millas (mi)",
+  source: "NASA",
+  explain: "La distancia alrededor de la Tierra por el ecuador es de unas 24 901 millas (40 075 km) (Hoja de datos de la Tierra de la NASA)."
 };

@@ -35,7 +35,7 @@ const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap,
 // Overrides and alignment
 t("dec14 overrides (wordBridge deliberately unpinned: the rotation already gives Dec 14 wordBridge[0])", JSON.stringify(o), JSON.stringify({ worldRush: 80, history: 81, sports: 79 }));
 t("dec13/12/11 overrides unchanged", [O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "81,82,80|81,82,80");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "82,83,81|82,83,81");
 const set = B.getDailySet(D);
 t("dec14 set carries the pinned content", [set.worldRush === C.worldRush[80], set.history === C.history[81], set.sports === C.sports[79]].join(), "true,true,true");
 t("dec14 set is NOT the old backup pool (Dakar/Ljubljana, Music/Exploration, golf holes)", [set.worldRush === C.worldRush[6], set.history === C.history[6], set.sports === C.sports[6]].join(), "false,false,false");
@@ -159,7 +159,7 @@ t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec14 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec14 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec14d on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec14d")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec14d")) && app.includes('EagleEye: "eagle-eye.js?v=dec14d"') && app.includes('MemoryMatch: "memory-match.js?v=dec14d"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14d"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec15a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec15a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec15a")) && app.includes('EagleEye: "eagle-eye.js?v=dec15a"') && app.includes('MemoryMatch: "memory-match.js?v=dec15a"') && app.includes('ReactionTap: "reaction-tap.js?v=dec15a"'), true);
 t("no dec13a tags left", /dec13a/.test(index + admin + app), false);
 // Track the Dot partial credit (Dec 14 only): both dots 375, one dot 150, none 0
 t("dec14 plan carries partial [150]", JSON.stringify(EE.dayPlan(D).partial) + "|" + JSON.stringify(play.partial), "[150]|[150]");

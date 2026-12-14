@@ -1523,6 +1523,22 @@ window.CONTENT = {
           "lon": -67.4891
         }
       ]
+    },
+
+    // 2026-12-15 DRAFT, pending Luke approval: 2 pins (Great Barrier Reef, Australia easy; Victoria Falls, Zambia/Zimbabwe medium-hard). Famous places people enjoy, no capitals, different continents.
+    {
+      "pins": [
+        {
+          "name": "Great Barrier Reef, Australia",
+          "lat": -16.756,
+          "lon": 145.972
+        },
+        {
+          "name": "Victoria Falls, Zambia/Zimbabwe",
+          "lat": -17.9243,
+          "lon": 25.8572
+        }
+      ]
     }
 
   ],
@@ -3199,6 +3215,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). U.S. forces captured Saddam Hussein near Tikrit on December 13, 2003 (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Donald Trump was elected president of the United States for the first time on November 8, 2016 (Wikipedia)."
+    },
+
+    // 2026-12-15 DRAFT, pending Luke approval: one 5-event timeline, moments the world watched (Bush v. Gore 2000, Beijing Olympics open 2008, Chilean miners rescued 2010, US total solar eclipse 2017, Brady's seventh Super Bowl 2021).
+    {
+      "type": "timeline",
+      "theme": "Moments the world watched",
+      "events": [
+        [
+          "🗳️",
+          "The Supreme Court ends the Florida recount, settling the Bush-Gore presidential election",
+          2000
+        ],
+        [
+          "🏮",
+          "The Beijing Olympics open with a spectacular opening ceremony",
+          2008
+        ],
+        [
+          "⛏️",
+          "All 33 trapped Chilean miners are rescued after 69 days underground",
+          2010
+        ],
+        [
+          "🌑",
+          "A total solar eclipse crosses the United States from coast to coast",
+          2017
+        ],
+        [
+          "🏈",
+          "Tom Brady wins a record seventh Super Bowl",
+          2021
+        ]
+      ],
+      "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse crossed the United States from coast to coast on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
     }
 
   ],
@@ -6188,6 +6238,162 @@ window.CONTENT = {
         ],
         "explain": "Mohamed Salah played for El Mokawloon, Basel, Chelsea, Fiorentina (loan), Roma and Liverpool, and is the Premier League's all-time top foreign scorer. He signed with Trabzonspor on Aug 6, 2026 (Reuters; Guinness World Records; Wikipedia)."
       }
+    ],
+
+    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: film Which-came-first (Ryan Gosling movies), musician reveal ladder (Ed Sheeran), soccer Career Path (Lionel Messi).
+    [
+      {
+        "type": "pair",
+        "kind": "actor",
+        "visual": "🎬",
+        "prompt": {
+          "en": "Ryan Gosling movies: which opened first?",
+          "es": "Películas de Ryan Gosling: ¿cuál se estrenó primero?"
+        },
+        "rounds": [
+          {
+            "left": {
+              "en": "The Notebook",
+              "es": "The Notebook"
+            },
+            "right": {
+              "en": "Drive",
+              "es": "Drive"
+            },
+            "correct": "left",
+            "note": {
+              "en": "The Notebook: June 25, 2004. Drive: September 16, 2011.",
+              "es": "The Notebook: 25 de junio de 2004. Drive: 16 de septiembre de 2011."
+            }
+          },
+          {
+            "left": {
+              "en": "Blade Runner 2049",
+              "es": "Blade Runner 2049"
+            },
+            "right": {
+              "en": "La La Land",
+              "es": "La La Land"
+            },
+            "correct": "right",
+            "note": {
+              "en": "La La Land: December 9, 2016. Blade Runner 2049: October 6, 2017.",
+              "es": "La La Land: 9 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
+            }
+          },
+          {
+            "left": {
+              "en": "Barbie",
+              "es": "Barbie"
+            },
+            "right": {
+              "en": "First Man",
+              "es": "First Man"
+            },
+            "correct": "right",
+            "note": {
+              "en": "First Man: October 12, 2018. Barbie: July 21, 2023.",
+              "es": "First Man: 12 de octubre de 2018. Barbie: 21 de julio de 2023."
+            }
+          },
+          {
+            "left": {
+              "en": "Crazy, Stupid, Love",
+              "es": "Crazy, Stupid, Love"
+            },
+            "right": {
+              "en": "The Big Short",
+              "es": "The Big Short"
+            },
+            "correct": "left",
+            "note": {
+              "en": "Crazy, Stupid, Love: July 29, 2011. The Big Short: December 11, 2015.",
+              "es": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 11 de diciembre de 2015."
+            }
+          },
+          {
+            "left": {
+              "en": "The Nice Guys",
+              "es": "The Nice Guys"
+            },
+            "right": {
+              "en": "The Fall Guy",
+              "es": "The Fall Guy"
+            },
+            "correct": "left",
+            "note": {
+              "en": "The Nice Guys: May 20, 2016. The Fall Guy: May 3, 2024.",
+              "es": "The Nice Guys: 20 de mayo de 2016. The Fall Guy: 3 de mayo de 2024."
+            }
+          }
+        ],
+        "explain": "The Notebook opened June 25, 2004; Crazy, Stupid, Love July 29, 2011; Drive September 16, 2011; The Big Short December 11, 2015; The Nice Guys May 20, 2016; La La Land December 9, 2016; Blade Runner 2049 October 6, 2017; First Man October 12, 2018; Barbie July 21, 2023; and The Fall Guy May 3, 2024 (US release dates; Box Office Mojo)."
+      },
+      {
+        "type": "reveal",
+        "kind": "singer",
+        "visual": "🎤",
+        "prompt": "Name this singer from his career clues.",
+        "clues": [
+          "He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday.",
+          "His album titles are math symbols: +, x, ÷, = and −.",
+          "He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\"."
+        ],
+        "answer": "Ed Sheeran",
+        "accept": [
+          "Ed Sheeran",
+          "Sheeran",
+          "Edward Sheeran",
+          "Ed Sheran",
+          "Ed Shearan",
+          "Ed Sheerin"
+        ],
+        "wrong": [
+          "taylor swift",
+          "justin bieber",
+          "harry styles",
+          "shawn mendes",
+          "bruno mars",
+          "ed",
+          "edward",
+          "george ezra",
+          "sam smith"
+        ],
+        "explain": "Ed Sheeran had a cameo in Game of Thrones in 2017 and played himself in Yesterday (2019). His albums are titled +, x, ÷, = and −, and his hits include \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\" (Wikipedia; Official Charts Company)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "⚽",
+        "prompt": "Name this soccer star from his career stops, in order.",
+        "clues": [
+          "He joined Barcelona's youth academy as a 13-year-old and made his first-team debut in 2004.",
+          "He won four Champions League titles with Barcelona before moving to Paris Saint-Germain in 2021.",
+          "He captained Argentina to the 2022 World Cup title and joined Inter Miami in MLS in 2023."
+        ],
+        "answer": "Lionel Messi",
+        "accept": [
+          "Lionel Messi",
+          "Messi",
+          "Leo Messi",
+          "Lionel Andres Messi",
+          "Lionel Andrés Messi",
+          "Lional Messi",
+          "Lionel Mesi"
+        ],
+        "wrong": [
+          "cristiano ronaldo",
+          "ronaldo",
+          "neymar",
+          "maradona",
+          "mbappe",
+          "luis suarez",
+          "lionel",
+          "leo",
+          "di maria"
+        ],
+        "explain": "Lionel Messi joined Barcelona's youth academy at 13, debuted for the first team in 2004, won four Champions League titles with Barcelona and moved to Paris Saint-Germain in 2021. He captained Argentina to the 2022 World Cup and joined Inter Miami in 2023 (FC Barcelona; FIFA; Wikipedia)."
+      }
     ]
 
   ],
@@ -8015,6 +8221,9 @@ window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
 // 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
+// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Victoria Falls), Time Warp ("Moments the world watched"), Spotlight (Ryan Gosling Which came first?, Ed Sheeran reveal ladder, Lionel Messi Career Path).
+// wordGame Clusters connections[0] is already the rotation pick for 2026-12-15, so it is deliberately not pinned (same as Dec 12, 13 and 14).
+window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -8106,6 +8315,25 @@ window.THINK_RIDDLES["2026-12-14"] = {
   "aliases": [],
   "wrong": [],
   "explain": "The future. It is always ahead of you, but it has not happened yet, so you can never see it."
+};
+// 2026-12-15 DRAFT, pending Luke approval: Think Fast part 1 is a GUESSTIMATE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate, Dec 14 riddle), then Path Recall (750).
+// Earth's equatorial circumference: about 40,075 km = 24,901 miles (NASA Earth Fact Sheet).
+// Scoring (closeness, partial credit, max 250): full points within ±5% of 24,901 miles; then straight down to 0 at ±60% or more (zeroAt: 60).
+window.THINK_RIDDLES["2026-12-15"] = {
+  part: "guesstimate",
+  pts: 250,
+  q: "Guesstimate: How many miles is it around the Earth at the equator?",
+  answer: 24901,
+  unit: "miles",
+  min: 0,
+  max: 50000,
+  step: 1,
+  start: 0,
+  typed: true,
+  fullWithinPct: 5,
+  zeroAt: 60,
+  source: "NASA",
+  explain: "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet)."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

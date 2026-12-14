@@ -115,8 +115,8 @@ t("ES streak label substitutes the number", I18N.t("{0}-day streak", 12) === "12
 t("flame flicker is off under Reduce Motion", /prefers-reduced-motion:reduce\)\{[^}]*\.flame[^}]*animation:none!important/.test(css));
 t("milestone pop and sparks are off, opacity fade only, under Reduce Motion", /\.has-ms \.flame-old,\.has-ms \.sparks\{display:none!important\}/.test(css) && /\.has-ms \.flame-new,\.has-ms \.streak-block__ms\{animation:ms-fade \.3s ease-out both!important\}/.test(css));
 // ---- keys ----
-t("style, i18n and app.js cache keys are dec8b", index.includes("style.css?v=dec11h") && admin.includes("style.css?v=dec11h") && index.includes("i18n.js?v=dec14d") && admin.includes("i18n.js?v=dec14d") && index.includes("app.js?v=dec14d") && admin.includes("app.js?v=dec14d"));
-t("old stk3a/stk3b/int3c app keys are gone; eagle-eye stays int3c", !/v=stk3a/.test(index) && !/v=stk3a/.test(admin) && !/v=stk3b/.test(index) && !/v=stk3b/.test(admin) && !/app\.js\?v=int3c/.test(index) && !/style\.css\?v=int3c/.test(index) && !/i18n\.js\?v=int3c/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/style\.css\?v=d6pr6/.test(index) && index.includes("eagle-eye.js?v=dec14d") && index.includes("content.js?v=dec14d") && index.includes("memory-match.js?v=dec14d"));
+t("style, i18n and app.js cache keys are dec8b", index.includes("style.css?v=dec11h") && admin.includes("style.css?v=dec11h") && index.includes("i18n.js?v=dec15a") && admin.includes("i18n.js?v=dec15a") && index.includes("app.js?v=dec15a") && admin.includes("app.js?v=dec15a"));
+t("old stk3a/stk3b/int3c app keys are gone; eagle-eye stays int3c", !/v=stk3a/.test(index) && !/v=stk3a/.test(admin) && !/v=stk3b/.test(index) && !/v=stk3b/.test(admin) && !/app\.js\?v=int3c/.test(index) && !/style\.css\?v=int3c/.test(index) && !/i18n\.js\?v=int3c/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/style\.css\?v=d6pr6/.test(index) && index.includes("eagle-eye.js?v=dec15a") && index.includes("content.js?v=dec15a") && index.includes("memory-match.js?v=dec15a"));
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("streak-flame: all ok");
