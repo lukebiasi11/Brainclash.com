@@ -2856,6 +2856,11 @@ window.CONTENT_ES = {
         ],
         [
           null,
+          "El Concorde hace su último vuelo comercial",
+          null
+        ],
+        [
+          null,
           "Muere Michael Jackson",
           null
         ],
@@ -2866,16 +2871,11 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "El buque portacontenedores Ever Given queda atascado en el canal de Suez",
-          null
-        ],
-        [
-          null,
-          "El sumergible Titán desaparece en una inmersión hacia el Titanic",
+          "El príncipe Harry y Meghan dejan sus funciones reales",
           null
         ]
       ],
-      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). El buque portacontenedores Ever Given encalló y bloqueó el canal de Suez el 23 de marzo de 2021, y fue liberado el 29 de marzo de 2021 (Wikipedia). El sumergible Titán perdió contacto el 18 de junio de 2023 durante una inmersión hacia los restos del Titanic (Wikipedia)."
+      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). El Concorde hizo su último vuelo comercial el 24 de octubre de 2003, aterrizando en el aeropuerto de Heathrow, en Londres (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). El príncipe Harry y Meghan anunciaron el 8 de enero de 2020 que dejarían de ser miembros principales de la familia real (Wikipedia)."
     }
 
   ], "sports": [
@@ -5165,7 +5165,7 @@ window.CONTENT_ES = {
           {
             "left": "Taylor Swift lanza el álbum The Life of a Showgirl",
             "right": "Taylor Swift anuncia su compromiso con Travis Kelce",
-            "note": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió: 3 de octubre de 2025."
+            "note": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió el 3 de octubre de 2025."
           }
         ],
         "explain": "\"Love Story\" salió el 12 de septiembre de 2008; Fearless ganó el Álbum del Año el 31 de enero de 2010; \"Shake It Off\" salió el 18 de agosto de 2014; Reputation el 10 de noviembre de 2017; Lover el 23 de agosto de 2019; Folklore el 24 de julio de 2020; Midnights el 21 de octubre de 2022; The Eras Tour comenzó el 17 de marzo de 2023. Anunció su compromiso el 26 de agosto de 2025 y The Life of a Showgirl llegó el 3 de octubre de 2025."

@@ -61,16 +61,16 @@ t("dec14 pins are far apart on different continents (Asia, South America)", hav(
 // Time Warp
 const h = C.history[o.history];
 t("dec14 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "News stories the world followed | Noticias que el mundo siguió");
-t("dec14 timeline years", h.events.map(e => e[2]).join(), "1998,2009,2011,2021,2023");
+t("dec14 timeline years", h.events.map(e => e[2]).join(), "1998,2003,2009,2011,2020");
 t("dec14 timeline starts in the late 90s and runs to the 2020s", h.events[0][2] >= 1997 && h.events[0][2] <= 1999 && h.events[4][2] >= 2020, true);
 t("dec14 timeline gaps are at least 2 years", h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2), true);
-t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "President Bill Clinton is impeached by the House of Representatives | Michael Jackson dies | A huge earthquake and tsunami strike Japan | The container ship Ever Given gets stuck in the Suez Canal | The Titan submersible goes missing on a dive to the Titanic");
-t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes | Muere Michael Jackson | Un enorme terremoto y tsunami golpean Japón | El buque portacontenedores Ever Given queda atascado en el canal de Suez | El sumergible Titán desaparece en una inmersión hacia el Titanic");
+t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "President Bill Clinton is impeached by the House of Representatives | Concorde makes its final commercial flight | Michael Jackson dies | A huge earthquake and tsunami strike Japan | Prince Harry and Meghan step back from royal duties");
+t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes | El Concorde hace su último vuelo comercial | Muere Michael Jackson | Un enorme terremoto y tsunami golpean Japón | El príncipe Harry y Meghan dejan sus funciones reales");
 t("dec14 timeline ES keeps emoji and years", setEs.history.events.map(e => e[0] + e[2]).join(), h.events.map(e => e[0] + e[2]).join());
 t("dec14 timeline has 5 events, increasing, no banned subjects", h.type === "timeline" && h.events.length === 5 && h.events.every((e, i) => i === 0 || h.events[i - 1][2] < e[2]) && !/berlin|lehman|mandela|movie|film|premiere|toy|space|meme|viral/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
-t("dec14 timeline explain EN/ES carries every exact date", /December 19, 1998/.test(h.explain) && /June 25, 2009/.test(h.explain) && /March 11, 2011/.test(h.explain) && /March 23, 2021/.test(h.explain) && /March 29, 2021/.test(h.explain) && /June 18, 2023/.test(h.explain) && /19 de diciembre de 1998/.test(setEs.history.explain) && /23 de marzo de 2021/.test(setEs.history.explain) && /18 de junio de 2023/.test(setEs.history.explain), true);
+t("dec14 timeline explain EN/ES carries every exact date", /December 19, 1998/.test(h.explain) && /June 25, 2009/.test(h.explain) && /March 11, 2011/.test(h.explain) && /October 24, 2003/.test(h.explain) && /January 8, 2020/.test(h.explain) && /19 de diciembre de 1998/.test(setEs.history.explain) && /24 de octubre de 2003/.test(setEs.history.explain) && /8 de enero de 2020/.test(setEs.history.explain), true);
 const otherEvents = C.history.flatMap((x, i) => i === o.history ? [] : [].concat(x.events || [], x.r1 ? x.r1.events : [], x.r2 ? x.r2.events : [])).map(e => String(e[1]).toLowerCase()).join("\n");
-t("dec14 timeline events never used before", /impeach|michael jackson dies|ever given|suez canal gets stuck|titan submersible|thai cave|earthquake and tsunami|tohoku|fukushima|lolcat|nyan|doge|skibidi/.test(otherEvents), false);
+t("dec14 timeline events never used before", /impeach|michael jackson dies|concorde makes its final|final commercial flight|step back|royal duties|ever given|titan submersible|thai cave|earthquake and tsunami|tohoku|fukushima|lolcat|nyan|doge|skibidi/.test(otherEvents), false);
 t("dec14 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
 // Spotlight
 const sEn = C.sports[o.sports], sEs = setEs.sports;
@@ -159,7 +159,15 @@ t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec14 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec14 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec14b on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec14b")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec14b")) && app.includes('EagleEye: "eagle-eye.js?v=dec14b"') && app.includes('MemoryMatch: "memory-match.js?v=dec14b"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14b"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec14d on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec14d")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec14d")) && app.includes('EagleEye: "eagle-eye.js?v=dec14d"') && app.includes('MemoryMatch: "memory-match.js?v=dec14d"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14d"'), true);
 t("no dec13a tags left", /dec13a/.test(index + admin + app), false);
+// Track the Dot partial credit (Dec 14 only): both dots 375, one dot 150, none 0
+t("dec14 plan carries partial [150]", JSON.stringify(EE.dayPlan(D).partial) + "|" + JSON.stringify(play.partial), "[150]|[150]");
+t("dec14 round 1 partial credit: 0 -> 0, 1 -> 150, 2 -> 375", [0, 1, 2].map(hh => EE.scoreTrack(hh, 0, play)).join(), "0,150,375");
+t("dec14 round 2 partial credit: 0 -> 0, 1 -> 150, 2 -> 375", [0, 1, 2].map(hh => EE.scoreTrack(hh, 1, play)).join(), "0,150,375");
+t("dec14 best possible part 2 is 750", EE.scoreTrack(2, 0, play) + EE.scoreTrack(2, 1, play), 750);
+t("other days stay all-or-nothing (Dec 6 Track the Dot, Dec 2)", [EE.playFor("2026-12-06").partial, EE.scoreTrack(1, 0, EE.playFor("2026-12-06")), EE.scoreTrack(1, 1, EE.playFor("2026-12-06")), EE.scoreTrack(2, 0, EE.playFor("2026-12-06")), EE.scoreTrack(1, 1, EE.playFor("2026-12-02")), EE.scoreTrack(2, 1, EE.playFor("2026-12-02"))].join(), ",0,0,250,0,375");
+t("dec14 round result uses scoreTrack and shows a partial-credit line", /const pts = scoreTrack\(hits, idx, play\);/.test(fs.readFileSync(path.join(root, "eagle-eye.js"), "utf8")) && /Found \{1\} of \{2\}/.test(fs.readFileSync(path.join(root, "eagle-eye.js"), "utf8")), true);
+t("dec14 partial-credit strings have Spanish", (() => { const I = require(path.join(root, "i18n.js")); return /^Dos rondas/.test(I.ES["Two rounds. In each round, finding both orange dots scores {0}, finding one scores {1}, and finding none scores 0."] || "") && /^Ronda/.test(I.ES["Round {0} · Found {1} of {2} · +{3}"] || ""); })(), true);
 console.log(fail ? "dec14.test.js: " + fail + " failed, " + pass + " passed" : "dec14.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

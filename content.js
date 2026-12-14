@@ -3167,7 +3167,7 @@ window.CONTENT = {
       "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
     },
 
-    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Ever Given stuck in the Suez Canal 2021, Titan submersible lost 2023). No movies, TV, toys, space or memes.
+    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Concorde final commercial flight 2003, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Harry and Meghan step back from royal duties 2020). No movies, TV, toys, space or memes.
     {
       "type": "timeline",
       "theme": "News stories the world followed",
@@ -3176,6 +3176,11 @@ window.CONTENT = {
           "🏛️",
           "President Bill Clinton is impeached by the House of Representatives",
           1998
+        ],
+        [
+          "✈️",
+          "Concorde makes its final commercial flight",
+          2003
         ],
         [
           "🕺",
@@ -3188,17 +3193,12 @@ window.CONTENT = {
           2011
         ],
         [
-          "🚢",
-          "The container ship Ever Given gets stuck in the Suez Canal",
-          2021
-        ],
-        [
-          "🤿",
-          "The Titan submersible goes missing on a dive to the Titanic",
-          2023
+          "👑",
+          "Prince Harry and Meghan step back from royal duties",
+          2020
         ]
       ],
-      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). The container ship Ever Given ran aground and blocked the Suez Canal on March 23, 2021, and was freed on March 29, 2021 (Wikipedia). The Titan submersible lost contact on June 18, 2023, during a dive to the Titanic wreck (Wikipedia)."
+      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). Concorde made its final commercial flight on October 24, 2003, landing at London Heathrow (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Prince Harry and Meghan announced on January 8, 2020 that they would step back as senior members of the royal family (Wikipedia)."
     }
 
   ],
@@ -6124,8 +6124,8 @@ window.CONTENT = {
             },
             "correct": "right",
             "note": {
-              "en": "Engagement announced: August 26, 2025. The Life of a Showgirl album was released: October 3, 2025.",
-              "es": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió: 3 de octubre de 2025."
+              "en": "Engagement announced: August 26, 2025. The Life of a Showgirl album was released on October 3, 2025.",
+              "es": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió el 3 de octubre de 2025."
             }
           }
         ],

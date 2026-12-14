@@ -110,6 +110,8 @@
     // 12/14: Track the Dot alone (dotsOnly), 750 = 375 + 375, after the Dec 14 riddle. Difficulty = the hardened 12/06 Track the Dot.
     "2026-12-14": {
       first: "dots", dotsOnly: true, path: 0, track: [375, 375], scale: 1, dayTotal: null, tier: 2,
+      // Partial credit (Luke, Dec 13): each 375-point round scores 375 for both dots, 150 for one dot, 0 for none.
+      partial: [150],
       trackPlay: [
         { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
         { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
@@ -141,7 +143,8 @@
       n: spec.n == null ? null : spec.n,
       moves: spec.moves == null ? null : spec.moves, ms: spec.ms == null ? null : spec.ms,
       feints: spec.feints == null ? null : spec.feints,
-      trackPlay: spec.trackPlay || null, noTrack: !!spec.noTrack, dotsOnly: !!spec.dotsOnly
+      trackPlay: spec.trackPlay || null, noTrack: !!spec.noTrack, dotsOnly: !!spec.dotsOnly,
+      partial: Array.isArray(spec.partial) ? spec.partial.slice() : null
     };
   }
   function playFor(key) {
@@ -170,7 +173,7 @@
       };
     });
     const path = plan.first === "path" ? pathSpec(plan.pathPlay, plan.path) : null;
-    return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal, noTrack: !!plan.noTrack, dotsOnly: !!plan.dotsOnly };
+    return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal, noTrack: !!plan.noTrack, dotsOnly: !!plan.dotsOnly, partial: plan.partial || null };
   }
   // Path Recall points. Round caps are explicit (150 for 8 steps, 225 for 10) and must add up to
   // the Path Recall total (375). Step values are whole numbers that add up exactly: the first
@@ -441,7 +444,10 @@
   // every orange dot, or 0. `play` is optional; tests and older days use the default TRACK table.
   function scoreTrack(hits, round, play) {
     const R = (play && play.track && play.track[round]) || TRACK[round];
-    return hits === R.targets ? R.pts : 0;
+    if (hits === R.targets) return R.pts;
+    // Dec 14 only (plan.partial): one of the two dots found scores partial[0] (150); none scores 0.
+    if (play && Array.isArray(play.partial) && hits > 0 && hits < R.targets && Number.isFinite(play.partial[hits - 1])) return play.partial[hits - 1];
+    return 0;
   }
   // A second tap inside this window on the same spot is the rest of a double tap, not a new dot.
   // A quick tap on a different dot (two fingers, or a fast second tap) counts. When no tap point is
@@ -644,6 +650,12 @@
     const p = node("p", "prompt");
     p.textContent = lines.map(line => env.tr(line)).join(" ");
     body.append(p);
+    if (kind === "dot" && play && Array.isArray(play.partial)) {
+      const rule = node("p", "ee-sub ee-partial");
+      rule.textContent = env.tr("Two rounds. In each round, finding both orange dots scores {0}, finding one scores {1}, and finding none scores 0.",
+        String(play.track[0].pts), String(play.partial[0]));
+      body.append(rule);
+    }
     if (simon) {
       const more = node("p", "ee-sub pr-howto");
       more.textContent = play.path.score === "table"
@@ -1357,14 +1369,17 @@
       rg.classList.remove("ee-pulse");
       rg.style.stroke = "#D7263D";
     });
-    const pts = hits === R.targets ? R.pts : 0;
+    const pts = scoreTrack(hits, idx, play);
     setPhase("track-" + idx + "-reveal");
     const roundNo = String(idx + 1);
+    const partialHit = hits !== R.targets && pts > 0;
     st.textContent = hits === R.targets
       ? env.tr("Round {0} · Locked on! +{1}", roundNo, String(pts))
-      : env.tr("Round {0} · Lost it · +0", roundNo);
-    st.classList.toggle("ok", hits === R.targets);
-    st.classList.toggle("no", hits !== R.targets);
+      : partialHit
+        ? env.tr("Round {0} · Found {1} of {2} · +{3}", roundNo, String(hits), String(R.targets), String(pts))
+        : env.tr("Round {0} · Lost it · +0", roundNo);
+    st.classList.toggle("ok", hits === R.targets || partialHit);
+    st.classList.toggle("no", hits !== R.targets && !partialHit);
     sub.textContent = R.targets > 1 ? env.tr("The orange dots were the ones to follow.") : env.tr("The orange dot was the one to follow.");
     return { pts: pts, body: body };
   }
