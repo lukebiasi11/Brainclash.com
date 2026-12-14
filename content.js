@@ -3167,7 +3167,7 @@ window.CONTENT = {
       "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
     },
 
-    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Notre-Dame fire 2019, Queen Elizabeth II dies 2022). No movies, TV, toys, space or memes.
+    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Ever Given stuck in the Suez Canal 2021, Titan submersible lost 2023). No movies, TV, toys, space or memes.
     {
       "type": "timeline",
       "theme": "News stories the world followed",
@@ -3188,17 +3188,17 @@ window.CONTENT = {
           2011
         ],
         [
-          "🔥",
-          "Fire severely damages Notre-Dame cathedral in Paris",
-          2019
+          "🚢",
+          "The container ship Ever Given gets stuck in the Suez Canal",
+          2021
         ],
         [
-          "👑",
-          "Queen Elizabeth II dies",
-          2022
+          "🤿",
+          "The Titan submersible goes missing on a dive to the Titanic",
+          2023
         ]
       ],
-      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). A fire badly damaged Notre-Dame cathedral on April 15, 2019 (Wikipedia). Queen Elizabeth II died on September 8, 2022 (Royal Family; Wikipedia)."
+      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). The container ship Ever Given ran aground and blocked the Suez Canal on March 23, 2021, and was freed on March 29, 2021 (Wikipedia). The Titan submersible lost contact on June 18, 2023, during a dive to the Titanic wreck (Wikipedia)."
     }
 
   ],
@@ -6071,7 +6071,7 @@ window.CONTENT = {
           {
             "left": {
               "en": "Taylor Swift opens the Eras Tour",
-              "es": "Taylor Swift inicia The Eras Tour"
+              "es": "Taylor Swift comienza The Eras Tour"
             },
             "right": {
               "en": "Taylor Swift wins Album of the Year for Fearless",
@@ -6124,8 +6124,8 @@ window.CONTENT = {
             },
             "correct": "right",
             "note": {
-              "en": "Engagement announced: August 26, 2025. The Life of a Showgirl: October 3, 2025.",
-              "es": "Compromiso anunciado: 26 de agosto de 2025. The Life of a Showgirl: 3 de octubre de 2025."
+              "en": "Engagement announced: August 26, 2025. The Life of a Showgirl album was released: October 3, 2025.",
+              "es": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió: 3 de octubre de 2025."
             }
           }
         ],
@@ -8012,7 +8012,7 @@ window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // 2026-12-13 approved (Luke): World (Great Wall at Badaling, Milford Sound), Time Warp ("Toy crazes": Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023), Spotlight/MVP (hit songs release order, movie/show four-names match, Kawhi Leonard NBA career path), Unscramble (wordFlip[0]: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE). Slot 5 is a Statue of Liberty guesstimate + Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 // wordFlip[0] is already the rotation pick for 2026-12-13, so it is deliberately not pinned (same as the Dec 12 Anagram Rush set).
 window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
-// 2026-12-14 DRAFT (not yet approved by Luke): World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Path Recall placeholder (Simon, 750).
+// 2026-12-14 DRAFT (not yet approved by Luke): World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
@@ -8091,7 +8091,7 @@ window.THINK_RIDDLES["2026-12-13"] = {
   source: "National Park Service",
   explain: "The Statue of Liberty is 305 feet 1 inch (92.99 m) tall from the ground to the tip of the torch, including its pedestal and foundation. The statue alone, from the top of the base to the torch, is 151 feet 1 inch (46.05 m) (National Park Service)."
 };
-// 2026-12-14 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then part 2 (TBD; Path Recall is a placeholder until Luke picks).
+// 2026-12-14 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then Track the Dot alone (750 = 375 + 375; Luke, Dec 13: no Path Recall, it ran Dec 11).
 // Classic folk riddle (the future), no known author. Typed answer, all or nothing (250 or 0).
 window.THINK_RIDDLES["2026-12-14"] = {
   "pts": 250,

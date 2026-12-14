@@ -2866,16 +2866,16 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Un incendio daña gravemente la catedral de Notre-Dame de París",
+          "El buque portacontenedores Ever Given queda atascado en el canal de Suez",
           null
         ],
         [
           null,
-          "Muere la reina Isabel II",
+          "El sumergible Titán desaparece en una inmersión hacia el Titanic",
           null
         ]
       ],
-      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Un incendio dañó gravemente la catedral de Notre-Dame el 15 de abril de 2019 (Wikipedia). La reina Isabel II murió el 8 de septiembre de 2022 (Familia Real; Wikipedia)."
+      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). El buque portacontenedores Ever Given encalló y bloqueó el canal de Suez el 23 de marzo de 2021, y fue liberado el 29 de marzo de 2021 (Wikipedia). El sumergible Titán perdió contacto el 18 de junio de 2023 durante una inmersión hacia los restos del Titanic (Wikipedia)."
     }
 
   ], "sports": [
@@ -5148,7 +5148,7 @@ window.CONTENT_ES = {
             "note": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
           },
           {
-            "left": "Taylor Swift inicia The Eras Tour",
+            "left": "Taylor Swift comienza The Eras Tour",
             "right": "Taylor Swift gana el Álbum del Año por Fearless",
             "note": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
           },
@@ -5165,7 +5165,7 @@ window.CONTENT_ES = {
           {
             "left": "Taylor Swift lanza el álbum The Life of a Showgirl",
             "right": "Taylor Swift anuncia su compromiso con Travis Kelce",
-            "note": "Compromiso anunciado: 26 de agosto de 2025. The Life of a Showgirl: 3 de octubre de 2025."
+            "note": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió: 3 de octubre de 2025."
           }
         ],
         "explain": "\"Love Story\" salió el 12 de septiembre de 2008; Fearless ganó el Álbum del Año el 31 de enero de 2010; \"Shake It Off\" salió el 18 de agosto de 2014; Reputation el 10 de noviembre de 2017; Lover el 23 de agosto de 2019; Folklore el 24 de julio de 2020; Midnights el 21 de octubre de 2022; The Eras Tour comenzó el 17 de marzo de 2023. Anunció su compromiso el 26 de agosto de 2025 y The Life of a Showgirl llegó el 3 de octubre de 2025."

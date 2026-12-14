@@ -152,8 +152,8 @@ t("sequence input opens the number pad", app.includes('input.setAttribute("input
 ["Sequence + Brain Teaser", "Sequence · {0} pts · one submission", "Sequence · {0} pts", "Brain Teaser · {0} pts", "One number sequence, then a game.", "Sequence {0} + Brain Teaser {1}",
   "Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play Brain Teaser for up to {2} points.",
   "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Brain Teaser, worth up to {2} points."].forEach(k => t("ES string: " + k.slice(0, 50), i18n.includes('"' + k.replace(/"/g, '\\"') + '": "'), true));
-t("cache tags: i18n, think-riddle, eagle-eye and style stay dec11h; content and app moved on to dec14a (Dec 12 draft)", ["i18n.js", "think-riddle.js", "style.css"].every(f => index.includes(f + "?v=dec11h") && admin.includes(f + "?v=dec11h")) && index.includes("eagle-eye.js?v=dec14a") && admin.includes("eagle-eye.js?v=dec14a") && ["content.js", "content.es.js", "app.js"].every(f => index.includes(f + "?v=dec14a")) && ["content.js", "app.js"].every(f => admin.includes(f + "?v=dec14a")), true);
-t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec14a"'), true);
+t("cache tags: think-riddle, eagle-eye and style stay dec11h; content and app moved on to dec14b (Dec 12 draft)", ["think-riddle.js", "style.css"].every(f => index.includes(f + "?v=dec11h") && admin.includes(f + "?v=dec11h")) && index.includes("eagle-eye.js?v=dec14b") && admin.includes("eagle-eye.js?v=dec14b") && ["content.js", "content.es.js", "app.js"].every(f => index.includes(f + "?v=dec14b")) && ["content.js", "app.js"].every(f => admin.includes(f + "?v=dec14b")), true);
+t("app.js lazy-loader eagle-eye key matches the page", app.includes('EagleEye: "eagle-eye.js?v=dec14b"'), true);
 t("admin shows the number sequence", admin.includes("Number sequence (") && admin.includes("ThinkRiddle.seqFor"), true);
 console.log(fail ? `dec11.test.js: ${fail} failed, ${pass} passed` : `dec11.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;

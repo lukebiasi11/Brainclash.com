@@ -40,7 +40,7 @@ const later = EE.dayPlan("2026-12-20");
 t(later.first === "path" && later.cups === 0 && later.cap === 1000 && EE.firstName("2026-12-20") === "Path Recall", "a later day written the old cups way still runs Path Recall, not Cup Shuffle");
 delete EE.DAY_SCORE["2026-12-20"];
 const scheduled = Object.keys(EE.DAY_SCORE).filter(k => k >= "2026-12-06");
-t(scheduled.length >= 1 && scheduled.every(k => EE.dayPlan(k).first === "path" && EE.playFor(k).cups === null), "no scheduled day on or after 12/06 plays Cup Shuffle");
+t(scheduled.length >= 1 && scheduled.every(k => (EE.dayPlan(k).first === "path" || EE.dayPlan(k).dotsOnly === true) && EE.playFor(k).cups === null), "no scheduled day on or after 12/06 plays Cup Shuffle");
 t(EE.firstName("2026-12-06") === "Path Recall" && EE.firstName("2026-12-02") === "Cup Shuffle", "puzzle names by day");
 t(EE.firstHow("2026-12-06").join(" ") === EE.PATH_HOW.join(" ") && EE.firstHow("2026-12-06", true).join(" ") === EE.PATH_HOW_ES.join(" "), "how-to lines by day (EN + ES)");
 

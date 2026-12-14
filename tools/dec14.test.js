@@ -1,5 +1,5 @@
 /* 2026-12-14 (DRAFT): World Rush (Bali, Salar de Uyuni), Time Warp (news stories the world followed), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path),
-   Word Nerd (Word Bridge wordBridge[0], unpinned: the rotation already schedules it), Think Fast = riddle "always in front of you, never seen" -> the future (250) + Path Recall placeholder, Simon-style (750; part 2 pending Luke).
+   Word Nerd (Word Bridge wordBridge[0], unpinned: the rotation already schedules it), Think Fast = riddle "always in front of you, never seen" -> the future (250) + Track the Dot alone (750 = 375 + 375).
    All five categories, 5,000 max.  node tools/dec14.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -61,16 +61,16 @@ t("dec14 pins are far apart on different continents (Asia, South America)", hav(
 // Time Warp
 const h = C.history[o.history];
 t("dec14 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "News stories the world followed | Noticias que el mundo siguió");
-t("dec14 timeline years", h.events.map(e => e[2]).join(), "1998,2009,2011,2019,2022");
+t("dec14 timeline years", h.events.map(e => e[2]).join(), "1998,2009,2011,2021,2023");
 t("dec14 timeline starts in the late 90s and runs to the 2020s", h.events[0][2] >= 1997 && h.events[0][2] <= 1999 && h.events[4][2] >= 2020, true);
 t("dec14 timeline gaps are at least 2 years", h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2), true);
-t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "President Bill Clinton is impeached by the House of Representatives | Michael Jackson dies | A huge earthquake and tsunami strike Japan | Fire severely damages Notre-Dame cathedral in Paris | Queen Elizabeth II dies");
-t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes | Muere Michael Jackson | Un enorme terremoto y tsunami golpean Japón | Un incendio daña gravemente la catedral de Notre-Dame de París | Muere la reina Isabel II");
+t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "President Bill Clinton is impeached by the House of Representatives | Michael Jackson dies | A huge earthquake and tsunami strike Japan | The container ship Ever Given gets stuck in the Suez Canal | The Titan submersible goes missing on a dive to the Titanic");
+t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes | Muere Michael Jackson | Un enorme terremoto y tsunami golpean Japón | El buque portacontenedores Ever Given queda atascado en el canal de Suez | El sumergible Titán desaparece en una inmersión hacia el Titanic");
 t("dec14 timeline ES keeps emoji and years", setEs.history.events.map(e => e[0] + e[2]).join(), h.events.map(e => e[0] + e[2]).join());
 t("dec14 timeline has 5 events, increasing, no banned subjects", h.type === "timeline" && h.events.length === 5 && h.events.every((e, i) => i === 0 || h.events[i - 1][2] < e[2]) && !/berlin|lehman|mandela|movie|film|premiere|toy|space|meme|viral/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
-t("dec14 timeline explain EN/ES carries every exact date", /December 19, 1998/.test(h.explain) && /June 25, 2009/.test(h.explain) && /March 11, 2011/.test(h.explain) && /April 15, 2019/.test(h.explain) && /September 8, 2022/.test(h.explain) && /19 de diciembre de 1998/.test(setEs.history.explain) && /8 de septiembre de 2022/.test(setEs.history.explain), true);
+t("dec14 timeline explain EN/ES carries every exact date", /December 19, 1998/.test(h.explain) && /June 25, 2009/.test(h.explain) && /March 11, 2011/.test(h.explain) && /March 23, 2021/.test(h.explain) && /March 29, 2021/.test(h.explain) && /June 18, 2023/.test(h.explain) && /19 de diciembre de 1998/.test(setEs.history.explain) && /23 de marzo de 2021/.test(setEs.history.explain) && /18 de junio de 2023/.test(setEs.history.explain), true);
 const otherEvents = C.history.flatMap((x, i) => i === o.history ? [] : [].concat(x.events || [], x.r1 ? x.r1.events : [], x.r2 ? x.r2.events : [])).map(e => String(e[1]).toLowerCase()).join("\n");
-t("dec14 timeline events never used before", /impeach|michael jackson dies|notre-dame cathedral|elizabeth ii dies|queen elizabeth ii|earthquake and tsunami|tohoku|fukushima|lolcat|nyan|doge|skibidi/.test(otherEvents), false);
+t("dec14 timeline events never used before", /impeach|michael jackson dies|ever given|suez canal gets stuck|titan submersible|thai cave|earthquake and tsunami|tohoku|fukushima|lolcat|nyan|doge|skibidi/.test(otherEvents), false);
 t("dec14 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
 // Spotlight
 const sEn = C.sports[o.sports], sEs = setEs.sports;
@@ -88,7 +88,7 @@ t("dec14 Q1 earlier events", q1.rounds.map(first).join(" | "), "Taylor Swift rel
 t("dec14 Q1 later events", q1.rounds.map(r => txt(r[r.correct === "left" ? "right" : "left"], "en")).join(" | "), "Taylor Swift releases \"Shake It Off\" | Taylor Swift opens the Eras Tour | Taylor Swift releases the album Midnights | Taylor Swift releases the album Lover | Taylor Swift releases the album The Life of a Showgirl");
 t("dec14 Q1 is 10 distinct events, no pair repeated or swapped", new Set(q1.rounds.flatMap(r => [txt(r.left, "en"), txt(r.right, "en")])).size, 10);
 t("dec14 Q1 cards do not show the years", q1.rounds.some(r => /\b(19|20)\d\d\b/.test(txt(r.left, "en") + txt(r.right, "en"))), false);
-t("dec14 Q1 ES rounds are Spanish strings in every round", q1e.rounds.every(r => /^Taylor Swift (lanza|inicia|gana|anuncia)/.test(txt(r.left, "es")) && /^Taylor Swift (lanza|inicia|gana|anuncia)/.test(txt(r.right, "es"))), true);
+t("dec14 Q1 ES rounds are Spanish strings in every round", q1e.rounds.every(r => /^Taylor Swift (lanza|comienza|gana|anuncia)/.test(txt(r.left, "es")) && /^Taylor Swift (lanza|comienza|gana|anuncia)/.test(txt(r.right, "es"))), true);
 t("dec14 Q1 ES keeps song and album titles in English", /"Love Story"/.test(txt(q1e.rounds[0].left, "es")) && /Folklore/.test(txt(q1e.rounds[2].right, "es")) && /Midnights/.test(txt(q1e.rounds[2].left, "es")), true);
 t("dec14 Q1 every round note carries an exact date", q1.rounds.every(r => (txt(r.note, "en").match(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, (19|20)\d\d/g) || []).length === 2) && q1e.rounds.every(r => (txt(r.note, "es").match(/\d{1,2} de [a-z]+ de (19|20)\d\d/g) || []).length === 2), true);
 t("dec14 Q1 explain is in date order EN/ES", (() => { const ds = [["Love Story", 0], ["Fearless", 0], ["Shake It Off", 0], ["Reputation", 0], ["Lover", 0], ["Folklore", 0], ["Midnights", 0], ["Eras Tour", 0], ["engagement", 0], ["Showgirl", 0]]; const ord = s => ds.map(([k]) => s.indexOf(k)); const e = ord(q1.explain), s = ord(q1e.explain.replace("compromiso", "engagement")); return e.every((x, i) => x > 0 && (i === 0 || x > e[i - 1])) && s.every((x, i) => x > 0 && (i === 0 || x > s[i - 1])); })(), true);
@@ -134,19 +134,19 @@ const rO = r => ({ aliases: r.aliases, wrong: r.wrong, person: false });
 ["el pasado", "pasado", "ayer", "hoy", "aire", "nada", ""].forEach(x => t("dec14 ES riddle rejects " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, rO(rdEs)), false));
 t("dec14 riddle is all-or-nothing 250 or 0", [TR.riddleScore(D, true), TR.riddleScore(D, false)].join(), "250,0");
 t("dec14 split 250 + 750 = 1,000", [TR.riddlePts(D), TR.gamePts(D), TR.combine(D, 250, 750), TR.detail(D, 250, 612)].join("|"), "250|750|1000|250/612");
-// Think Fast part 2: Path Recall Simon
-const plan = EE.dayPlan(D), play = EE.playFor(D), p11 = EE.dayPlan("2026-12-11");
-t("dec14 Path Recall plan: 750, no Track the Dot, cap 750, Simon", [plan.path, plan.track.join("+"), plan.cap, plan.noTrack, plan.pathPlay.mode].join("|"), "750|0+0|750|true|simon");
-t("dec14 Path Recall plan equals Dec 11's", JSON.stringify(plan) === JSON.stringify(p11), true);
-t("dec14 Path Recall is 3x4 grid, 14 steps starting at 1, table scoring", [plan.pathPlay.grid, plan.pathPlay.rows, plan.pathPlay.steps.join(), plan.pathPlay.start, plan.pathPlay.score].join("|"), "3|4|14|1|table");
-t("dec14 first game is Path Recall, solo", [EE.firstName(D), EE.soloPath(D)].join(), "Path Recall,true");
-t("dec14 round points helper", EE.roundPoints(D).join(), "750,250,350,0,0");
-t("dec14 score table: 1 = 40, 4 = 220, 10 = 630, 14 = 750, failed round 1 = 0", [EE.simonTableScore(0), EE.simonTableScore(1), EE.simonTableScore(4), EE.simonTableScore(10), EE.simonTableScore(14)].join(), "0,40,220,630,750");
-const P = play.path, path14 = EE.planSimon("eagleeye|" + D, P.grid, P.len, P.rows)[0], path11 = EE.planSimon("eagleeye|2026-12-11", P.grid, P.len, P.rows)[0];
-t("dec14 path has 14 steps on 12 squares, never the same square twice in a row", path14.length === 14 && path14.every((s, i) => s >= 0 && s < 12 && (i === 0 || s !== path14[i - 1])), true);
-t("dec14 path differs from Dec 11's path", JSON.stringify(path14) === JSON.stringify(path11), false);
-t("dec14 path is deterministic", JSON.stringify(path14) === JSON.stringify(EE.planSimon("eagleeye|" + D, P.grid, P.len, P.rows)[0]), true);
-t("dec14 slot 5 resolves to Path Recall in the app", /if \(key && window\.EagleEye && typeof EagleEye\.on === "function" && EagleEye\.on\(key\)\) return "eagle";/.test(app), true);
+// Think Fast part 2: Track the Dot ALONE (750 = 375 + 375), hardened Dec 6 difficulty. No Path Recall (ran Dec 11), no Cup Shuffle.
+const plan = EE.dayPlan(D), play = EE.playFor(D), p6 = EE.playFor("2026-12-06");
+t("dec14 part 2 is Track the Dot alone: dotsOnly, no Path Recall, no cups, cap 750", [plan.first, plan.dotsOnly, plan.path, plan.cups, play.path, play.cups, plan.cap, EE.dotsOnly(D)].join("|"), "dots|true|0|0|||750|true");
+t("dec14 Track the Dot rounds are 375 + 375", plan.track.join("+") + "|" + play.track.map(r => r.pts).join("+"), "375+375|375+375");
+t("dec14 Track the Dot keeps the hardened Dec 6 difficulty (dots, targets, speed, seconds, turns)", play.track.map(r => [r.dots, r.targets, r.speed, r.secs, r.turnSecs, r.weave].join()).join("|"), p6.track.map(r => [r.dots, r.targets, r.speed, r.secs, r.turnSecs, r.weave].join()).join("|"));
+t("dec14 difficulty numbers", play.track.map(r => [r.dots, r.targets, r.speed, r.secs].join()).join("|"), "11,2,340,6|13,2,370,6.5");
+t("dec14 game name is Track the Dot, not Path Recall", EE.firstName(D), "Track the Dot");
+t("dec14 how-to lines EN/ES are the Track the Dot lines", EE.firstHow(D).join(" ") + " | " + EE.firstHow(D, true).join(" "), "Follow the orange dots. Tap them when they stop. | Sigue los puntos naranjas. Tócalos cuando se detengan.");
+t("dec14 is not a solo Path Recall day and Dec 11 is unchanged", [EE.soloPath(D), EE.soloPath("2026-12-11"), EE.firstName("2026-12-11"), EE.dotsOnly("2026-12-11"), EE.dotsOnly("2026-12-06")].join(), "false,true,Path Recall,false,false");
+t("dec14 round points helper: Path Recall 0, Track the Dot 375 + 375", EE.roundPoints(D).slice(0, 1).concat(EE.roundPoints(D).slice(3)).join(), "0,375,375");
+t("dec14 eagle-eye run skips Path Recall and Cup Shuffle on a dots-only day", /if \(play\.dotsOnly\) \{/.test(fs.readFileSync(path.join(root, "eagle-eye.js"), "utf8")), true);
+t("dec14 slot 5 resolves to the Eagle Eye module in the app", /if \(key && window\.EagleEye && typeof EagleEye\.on === "function" && EagleEye\.on\(key\)\) return "eagle";/.test(app), true);
+t("dec14 preview skip=part1 exists for the slot 5 game", /skip=part1/.test(app), true);
 // Earlier and later days
 t("earlier days unchanged: Reaction Tap Dec 13, Memory Match Dec 12, Path Recall Dec 11 only", [RT.on("2026-12-13"), MM.on("2026-12-12"), EE.on("2026-12-11"), RT.on(D), MM.on(D), EE.on("2026-12-13"), EE.on("2026-12-12")].join(), "true,true,true,false,false,false,false");
 t("earlier days unchanged: part types Dec 11-14", ["2026-12-11", "2026-12-12", "2026-12-13", D].map(k => TR.partType(k)).join(), "sequence,riddle,guesstimate,riddle");
@@ -159,7 +159,7 @@ t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec14 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec14 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec14a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec14a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec14a")) && app.includes('EagleEye: "eagle-eye.js?v=dec14a"') && app.includes('MemoryMatch: "memory-match.js?v=dec14a"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec14b on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec14b")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec14b")) && app.includes('EagleEye: "eagle-eye.js?v=dec14b"') && app.includes('MemoryMatch: "memory-match.js?v=dec14b"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14b"'), true);
 t("no dec13a tags left", /dec13a/.test(index + admin + app), false);
 console.log(fail ? "dec14.test.js: " + fail + " failed, " + pass + " passed" : "dec14.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;
