@@ -2871,11 +2871,11 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Donald Trump es elegido presidente de EE. UU.",
+          "Donald Trump es elegido presidente de EE. UU. por primera vez",
           null
         ]
       ],
-      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos el 8 de noviembre de 2016 (Wikipedia)."
+      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos por primera vez el 8 de noviembre de 2016 (Wikipedia)."
     }
 
   ], "sports": [
