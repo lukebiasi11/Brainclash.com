@@ -1507,6 +1507,22 @@ window.CONTENT = {
           "lon": 167.9056
         }
       ]
+    },
+
+    // 2026-12-14: 2 pins (Bali, Indonesia easy; Salar de Uyuni, Bolivia medium-hard). Famous places people enjoy, no capitals, different continents.
+    {
+      "pins": [
+        {
+          "name": "Bali, Indonesia",
+          "lat": -8.409,
+          "lon": 115.189
+        },
+        {
+          "name": "Salar de Uyuni, Bolivia",
+          "lat": -20.1338,
+          "lon": -67.4891
+        }
+      ]
     }
 
   ],
@@ -3149,6 +3165,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
+    },
+
+    // 2026-12-14: one 5-event timeline, internet memes (LOLcats 2007, Nyan Cat 2011, Doge 2013, Distracted Boyfriend 2017, Skibidi Toilet 2023). No movies or TV.
+    {
+      "type": "timeline",
+      "theme": "Internet memes through the years",
+      "events": [
+        [
+          "🐱",
+          "LOLcats take over the internet",
+          2007
+        ],
+        [
+          "🌈",
+          "Nyan Cat goes viral",
+          2011
+        ],
+        [
+          "🐕",
+          "Doge goes viral",
+          2013
+        ],
+        [
+          "👀",
+          "Distracted Boyfriend goes viral",
+          2017
+        ],
+        [
+          "🚽",
+          "Skibidi Toilet goes viral",
+          2023
+        ]
+      ],
+      "explain": "LOLcats became a sensation in early 2007, after I Can Has Cheezburger? posted its first image in January 2007 (Wikipedia). The Nyan Cat video was uploaded in April 2011 (Wikipedia). Doge, based on a 2010 photo of a Shiba Inu named Kabosu, became a top meme in 2013 (Wikipedia). The Distracted Boyfriend stock photo went viral as a meme in August 2017 (Wikipedia). Skibidi Toilet posted its first short on Feb 7, 2023 and quickly went viral (Wikipedia)."
     }
 
   ],
@@ -5990,6 +6040,154 @@ window.CONTENT = {
         ],
         "explain": "Kawhi Leonard went 15th overall to the Indiana Pacers in the 2011 NBA draft and was traded that night to the San Antonio Spurs, won Finals MVP with the Spurs in 2014, was traded to the Toronto Raptors in 2018 and won the 2019 title and Finals MVP, then signed with the Los Angeles Clippers as a free agent in July 2019 (NBA.com; Wikipedia)."
       }
+    ],
+
+    // 2026-12-14: Spotlight: musician Which-came-first (Sabrina Carpenter), film/TV reveal ladder (Zendaya), soccer Career Path (Mohamed Salah).
+    [
+      {
+        "type": "pair",
+        "kind": "singer",
+        "visual": "🎤",
+        "prompt": {
+          "en": "Which came first?",
+          "es": "¿Cuál ocurrió primero?"
+        },
+        "rounds": [
+          {
+            "left": {
+              "en": "Sabrina Carpenter stars in Disney Channel's Girl Meets World",
+              "es": "Sabrina Carpenter protagoniza Girl Meets World, de Disney Channel"
+            },
+            "right": {
+              "en": "Sabrina Carpenter releases the album Emails I Can't Send",
+              "es": "Sabrina Carpenter lanza el álbum Emails I Can't Send"
+            },
+            "correct": "left",
+            "note": {
+              "en": "Girl Meets World premiered June 27, 2014. Emails I Can't Send came out July 15, 2022.",
+              "es": "Girl Meets World se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
+            }
+          },
+          {
+            "left": {
+              "en": "Sabrina Carpenter releases \"Manchild\"",
+              "es": "Sabrina Carpenter lanza \"Manchild\""
+            },
+            "right": {
+              "en": "Sabrina Carpenter releases \"Espresso\"",
+              "es": "Sabrina Carpenter lanza \"Espresso\""
+            },
+            "correct": "right",
+            "note": {
+              "en": "\"Espresso\": April 11, 2024. \"Manchild\": June 5, 2025.",
+              "es": "\"Espresso\": 11 de abril de 2024. \"Manchild\": 5 de junio de 2025."
+            }
+          },
+          {
+            "left": {
+              "en": "Sabrina Carpenter releases \"Taste\"",
+              "es": "Sabrina Carpenter lanza \"Taste\""
+            },
+            "right": {
+              "en": "Sabrina Carpenter releases \"Please Please Please\"",
+              "es": "Sabrina Carpenter lanza \"Please Please Please\""
+            },
+            "correct": "right",
+            "note": {
+              "en": "\"Please Please Please\": June 6, 2024. \"Taste\": August 23, 2024.",
+              "es": "\"Please Please Please\": 6 de junio de 2024. \"Taste\": 23 de agosto de 2024."
+            }
+          },
+          {
+            "left": {
+              "en": "Sabrina Carpenter releases \"Nonsense\" as an album track",
+              "es": "Sabrina Carpenter lanza \"Nonsense\" como tema del álbum"
+            },
+            "right": {
+              "en": "Sabrina Carpenter releases the album Short n' Sweet",
+              "es": "Sabrina Carpenter lanza el álbum Short n' Sweet"
+            },
+            "correct": "left",
+            "note": {
+              "en": "\"Nonsense\" came out on Emails I Can't Send in July 2022. Short n' Sweet: August 23, 2024.",
+              "es": "\"Nonsense\" salió en Emails I Can't Send en julio de 2022. Short n' Sweet: 23 de agosto de 2024."
+            }
+          },
+          {
+            "left": {
+              "en": "Sabrina Carpenter wins her first Grammy",
+              "es": "Sabrina Carpenter gana su primer Grammy"
+            },
+            "right": {
+              "en": "Sabrina Carpenter opens for Taylor Swift's Eras Tour",
+              "es": "Sabrina Carpenter abre los conciertos de The Eras Tour de Taylor Swift"
+            },
+            "correct": "right",
+            "note": {
+              "en": "Eras Tour opener: 2023. First Grammy wins: February 2025.",
+              "es": "Telonera de The Eras Tour: 2023. Sus primeros Grammy: febrero de 2025."
+            }
+          }
+        ],
+        "explain": "Sabrina Carpenter, one year at a time: Girl Meets World (2014), Emails I Can't Send (2022), \"Espresso\" (2024), \"Manchild\" (2025), the Eras Tour opening slot (2023) and her first Grammy wins (February 2025)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🌟",
+        "prompt": "Name this star from her career clues.",
+        "clues": [
+          "She got her start on Disney Channel sitcoms, including Shake It Up and K.C. Undercover.",
+          "She won two Emmys for playing Rue on the HBO drama Euphoria.",
+          "She plays MJ in the Spider-Man movies and starred in the tennis drama Challengers."
+        ],
+        "answer": "Zendaya",
+        "accept": [
+          "Zendaya",
+          "Zendaya Coleman",
+          "Zendya",
+          "Zendayah"
+        ],
+        "wrong": [
+          "tom holland",
+          "rue",
+          "mj",
+          "coleman",
+          "zenday"
+        ],
+        "explain": "Zendaya got her start on the Disney Channel sitcoms Shake It Up and K.C. Undercover, won two Primetime Emmys for playing Rue Bennett on Euphoria, and plays MJ in the Spider-Man movies. She also starred in Challengers (Television Academy; Wikipedia)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "⚽",
+        "prompt": "Name this soccer star from his career stops, in order.",
+        "clues": [
+          "He began his senior career in Egypt, then moved to Basel in Switzerland in 2012 and won two Swiss league titles.",
+          "He joined Chelsea in 2014, was loaned to Fiorentina and then Roma, and starred for Roma before moving to Liverpool in 2017.",
+          "The Premier League's all-time top foreign scorer, a former Liverpool star who signed with Trabzonspor in August 2026."
+        ],
+        "answer": "Mohamed Salah",
+        "accept": [
+          "Mohamed Salah",
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah",
+          "Muhammad Salah"
+        ],
+        "wrong": [
+          "sadio mane",
+          "firmino",
+          "liverpool",
+          "mohamed",
+          "mohammed",
+          "mo",
+          "mohamed ali",
+          "salahuddin",
+          "cristiano ronaldo"
+        ],
+        "explain": "Mohamed Salah played for El Mokawloon, Basel, Chelsea, Fiorentina (loan), Roma and Liverpool, and is the Premier League's all-time top foreign scorer. He signed with Trabzonspor on Aug 6, 2026 (Reuters; Guinness World Records; Wikipedia)."
+      }
     ]
 
   ],
@@ -7814,6 +8012,9 @@ window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // 2026-12-13 approved (Luke): World (Great Wall at Badaling, Milford Sound), Time Warp ("Toy crazes": Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023), Spotlight/MVP (hit songs release order, movie/show four-names match, Kawhi Leonard NBA career path), Unscramble (wordFlip[0]: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE). Slot 5 is a Statue of Liberty guesstimate + Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 // wordFlip[0] is already the rotation pick for 2026-12-13, so it is deliberately not pinned (same as the Dec 12 Anagram Rush set).
 window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
+// 2026-12-14 DRAFT (not yet approved by Luke): World (Bali, Salar de Uyuni), Time Warp ("Internet memes through the years"), Spotlight (Sabrina Carpenter Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast sequence 2,3,5,8,12,17 -> 23 + Path Recall (Simon, 750).
+// wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
+window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -7889,6 +8090,17 @@ window.THINK_RIDDLES["2026-12-13"] = {
   zeroAt: 60,
   source: "National Park Service",
   explain: "The Statue of Liberty is 305 feet 1 inch (92.99 m) tall from the ground to the tip of the torch, including its pedestal and foundation. The statue alone, from the top of the base to the torch, is 151 feet 1 inch (46.05 m) (National Park Service)."
+};
+// 2026-12-14 DRAFT (not yet approved by Luke): Think Fast part 1 is a SEQUENCE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then Path Recall (Simon-style, 750).
+// 2, 3, 5, 8, 12, 17 -> 23: the gaps grow by 1 each time (+1, +2, +3, +4, +5), so the next gap is +6.
+window.THINK_RIDDLES["2026-12-14"] = {
+  part: "sequence",
+  pts: 250,
+  q: "What number comes next in this sequence?",
+  seq: [2, 3, 5, 8, 12, 17],
+  answers: ["23"],
+  aliases: ["twenty three", "twenty-three"],
+  explain: "23. The gaps between the numbers grow by 1 each time: +1, +2, +3, +4, +5, so the next gap is +6 and 17 + 6 = 23."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

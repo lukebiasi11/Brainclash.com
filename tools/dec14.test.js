@@ -1,0 +1,159 @@
+/* 2026-12-14 (DRAFT): World Rush (Bali, Salar de Uyuni), Time Warp (internet memes), Spotlight (Sabrina Carpenter Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path),
+   Word Nerd (Word Bridge wordBridge[0], unpinned: the rotation already schedules it), Think Fast = number sequence 2,3,5,8,12,17 -> 23 (250) + Path Recall, Simon-style (750).
+   All five categories, 5,000 max.  node tools/dec14.test.js */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.join(__dirname, "..");
+const A = require("../answers.js");
+let pass = 0, fail = 0;
+const t = (name, got, exp) => { if (got === exp) pass++; else { fail++; console.log("FAIL", name, "->", JSON.stringify(got), "expected", JSON.stringify(exp)); } };
+const document = {
+  documentElement: { lang: "en", classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {} } },
+  body: { classList: { add() {}, remove() {}, contains() { return false; } }, append() {} },
+  querySelector() { return null; }, getElementById() { return { style: {} }; }, addEventListener() {},
+  createElement() { return { style: {}, classList: { add() {}, remove() {}, contains() { return false; } }, append() {}, setAttribute() {} }; }
+};
+const sandbox = {
+  console, document, location: { search: "?dgtest", protocol: "file:", href: "file:///index.html?dgtest" },
+  localStorage: { getItem: () => null, setItem() {} }, navigator: { userAgent: "node" },
+  MutationObserver: class { observe() {} disconnect() {} },
+  addEventListener() {}, requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
+  setTimeout, clearTimeout, setInterval, clearInterval, performance: { now: () => 0 }, Intl, Date, Math, JSON, Map, Set, Object, Array, String, Number, RegExp, Error,
+  parseInt, parseFloat, isNaN, isFinite, NaN, Infinity, undefined, CSS: { supports: () => true }, innerHeight: 667, innerWidth: 375,
+  matchMedia: () => ({ matches: false, addEventListener() {} })
+};
+sandbox.window = sandbox; sandbox.globalThis = sandbox; sandbox.BC_NO_BOOT = true;
+vm.createContext(sandbox);
+for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "think-riddle.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"])
+  vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
+const C = sandbox.CONTENT, E = sandbox.CONTENT_ES, O = sandbox.DAY_OVERRIDES, D = "2026-12-14", B = sandbox.BCDaily;
+const o = O[D];
+const src = fs.readFileSync(path.join(root, "content.js"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+const hav = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b), h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap, MM = sandbox.MemoryMatch;
+// Overrides and alignment
+t("dec14 overrides (wordBridge deliberately unpinned: the rotation already gives Dec 14 wordBridge[0])", JSON.stringify(o), JSON.stringify({ worldRush: 80, history: 81, sports: 79 }));
+t("dec13/12/11 overrides unchanged", [O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "81,82,80|81,82,80");
+const set = B.getDailySet(D);
+t("dec14 set carries the pinned content", [set.worldRush === C.worldRush[80], set.history === C.history[81], set.sports === C.sports[79]].join(), "true,true,true");
+t("dec14 set is NOT the old backup pool (Dakar/Ljubljana, Music/Exploration, golf holes)", [set.worldRush === C.worldRush[6], set.history === C.history[6], set.sports === C.sports[6]].join(), "false,false,false");
+t("dec14 is a draft in the source until Luke approves", src.includes("2026-12-14 DRAFT (not yet approved by Luke)"), true);
+// ES day through the same schedule code
+const cutS = (x, y) => { const i = app.indexOf(x), j = app.indexOf(y, i); if (i < 0 || j < 0) throw Error("missing " + x); return app.slice(i, j); };
+const esCode = cutS("const WORD_GAMES = [", "];") + "];\n" + cutS("function keyOf(day)", "\n") + cutS("function dayOfKey(k)", "\n") + cutS("const pick =", "\n") + cutS("const FROZEN = {", "// Practice replays");
+const esWin = {}; for (const f of ["content.js", "content.es.js", "anagrams.js"]) vm.runInNewContext(fs.readFileSync(path.join(root, f), "utf8"), { window: esWin });
+const esCtx = { window: esWin, C: esWin.CONTENT, LANG: "es" };
+vm.runInNewContext(esCode + "\nthis.getDailySet = getDailySet;", esCtx);
+const setEs = esCtx.getDailySet(D);
+// World Rush
+const w = C.worldRush[o.worldRush];
+t("dec14 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Bali, Indonesia@-8.409,115.189|Salar de Uyuni, Bolivia@-20.1338,-67.4891");
+t("dec14 world ES names", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Bali, Indonesia@-8.409,115.189|Salar de Uyuni, Bolivia@-20.1338,-67.4891");
+t("dec14 world: 2 pins, pins only, no mc", w.pins.length === 2 && w.mc === undefined, true);
+const others = [];
+C.worldRush.forEach((x, i) => { if (i !== o.worldRush) x.pins.forEach(p => others.push(p)); });
+const drafts = fs.readFileSync(path.join(root, "drafts.js"), "utf8");
+t("dec14 pins are 300+ km from every other pin in the pool", w.pins.map(p => Math.round(Math.min(...others.map(q => hav(p.lat, p.lon, q.lat, q.lon))))).every(km => km > 300), true);
+t("dec14 pins never used before (name check)", others.some(p => /bali|uyuni/i.test(p.name)) || /bali|uyuni/i.test(drafts), false);
+t("dec14 pins are far apart on different continents (Asia, South America)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon > 0 && w.pins[1].lon < 0, true);
+// Time Warp
+const h = C.history[o.history];
+t("dec14 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "Internet memes through the years | Memes de internet a través de los años");
+t("dec14 timeline years", h.events.map(e => e[2]).join(), "2007,2011,2013,2017,2023");
+t("dec14 timeline gaps are 2 to 6 years", h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2 && g <= 6), true);
+t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "LOLcats take over the internet | Nyan Cat goes viral | Doge goes viral | Distracted Boyfriend goes viral | Skibidi Toilet goes viral");
+t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "Los LOLcats conquistan internet | Nyan Cat se vuelve viral | Doge se vuelve viral | El meme del novio distraído se vuelve viral | Skibidi Toilet se vuelve viral");
+t("dec14 timeline ES keeps emoji and years", setEs.history.events.map(e => e[0] + e[2]).join(), h.events.map(e => e[0] + e[2]).join());
+t("dec14 timeline has 5 events, increasing, no banned subjects", h.type === "timeline" && h.events.length === 5 && h.events.every((e, i) => i === 0 || h.events[i - 1][2] < e[2]) && !/berlin|lehman|mandela|movie|film|premiere/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
+const otherEvents = C.history.flatMap((x, i) => i === o.history ? [] : [].concat(x.events || [], x.r1 ? x.r1.events : [], x.r2 ? x.r2.events : [])).map(e => String(e[1]).toLowerCase()).join("\n");
+t("dec14 timeline events never used before", /lolcat|nyan|doge|distracted boyfriend|skibidi/.test(otherEvents), false);
+t("dec14 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
+// Spotlight
+const sEn = C.sports[o.sports], sEs = setEs.sports;
+t("dec14 spotlight types EN/ES: pair, reveal, reveal", sEn.map(q => q.type).join() + "|" + sEs.map(q => q.type).join(), "pair,reveal,reveal|pair,reveal,reveal");
+t("dec14 spotlight has none of the Dec 12/13 formats (order, match)", sEn.some(q => q.type === "order" || q.type === "match"), false);
+const q1 = sEn[0], q1e = sEs[0];
+t("dec14 Q1 prompt EN/ES", [q1.prompt.en, q1e.prompt].join(" | "), "Which came first? | ¿Cuál ocurrió primero?");
+t("dec14 Q1 is 5 rounds", q1.rounds.length === 5 && q1e.rounds.length === 5, true);
+const sides = q1.rounds.map(r => r.correct);
+t("dec14 Q1 correct side is mixed (both left and right used, not all one side)", sides.includes("left") && sides.includes("right") && sides.join() !== "left,left,left,left,left", true);
+t("dec14 Q1 correct sides", sides.join(), "left,right,right,left,right");
+const txt = (v, l) => typeof v === "string" ? v : v[l];
+const first = r => txt(r[r.correct], "en");
+t("dec14 Q1 earlier events", q1.rounds.map(first).join(" | "), "Sabrina Carpenter stars in Disney Channel's Girl Meets World | Sabrina Carpenter releases \"Espresso\" | Sabrina Carpenter releases \"Please Please Please\" | Sabrina Carpenter releases \"Nonsense\" as an album track | Sabrina Carpenter opens for Taylor Swift's Eras Tour");
+t("dec14 Q1 later events", q1.rounds.map(r => txt(r[r.correct === "left" ? "right" : "left"], "en")).join(" | "), "Sabrina Carpenter releases the album Emails I Can't Send | Sabrina Carpenter releases \"Manchild\" | Sabrina Carpenter releases \"Taste\" | Sabrina Carpenter releases the album Short n' Sweet | Sabrina Carpenter wins her first Grammy");
+t("dec14 Q1 cards do not show the years", q1.rounds.some(r => /\b(19|20)\d\d\b/.test(txt(r.left, "en") + txt(r.right, "en"))), false);
+t("dec14 Q1 ES rounds are Spanish strings in every round", q1e.rounds.every(r => /Sabrina Carpenter (lanza|protagoniza|gana|abre)/.test(txt(r.left, "es")) && /Sabrina Carpenter (lanza|protagoniza|gana|abre)/.test(txt(r.right, "es"))), true);
+t("dec14 Q1 notes carry the dates", q1.rounds.map(r => txt(r.note, "en")).join(" ").match(/2014|2022|2024|2025|2023/g).length >= 8, true);
+t("dec14 Q1 pair scoring is proportional (3 of 5 = 150)", A.pairScore(3, 5, 250), 150);
+const q2 = sEn[1], q2e = sEs[1];
+t("dec14 Q2 prompt and clue order (EN)", q2.prompt + " || " + q2.clues.join(" || "), "Name this star from her career clues. || She got her start on Disney Channel sitcoms, including Shake It Up and K.C. Undercover. || She won two Emmys for playing Rue on the HBO drama Euphoria. || She plays MJ in the Spider-Man movies and starred in the tennis drama Challengers.");
+t("dec14 Q2 has no Dune and never names the answer", !/dune/i.test(q2.clues.join(" ") + q2e.clues.join(" ")) && !/zendaya/i.test(q2.clues.join(" ") + q2e.clues.join(" ")), true);
+t("dec14 Q2 ES has 3 Spanish clues in the same order", q2e.clues.length === 3 && /Disney Channel/.test(q2e.clues[0]) && /Emmy/.test(q2e.clues[1]) && /Spider-Man/.test(q2e.clues[2]), true);
+const q3 = sEn[2], q3e = sEs[2];
+t("dec14 Q3 prompt and clues (EN)", q3.prompt + " || " + q3.clues.join(" || "), "Name this soccer star from his career stops, in order. || He began his senior career in Egypt, then moved to Basel in Switzerland in 2012 and won two Swiss league titles. || He joined Chelsea in 2014, was loaned to Fiorentina and then Roma, and starred for Roma before moving to Liverpool in 2017. || The Premier League's all-time top foreign scorer, a former Liverpool star who signed with Trabzonspor in August 2026.");
+t("dec14 Q3 never names him, ES has 3 clues with Trabzonspor", !/salah|mohamed/i.test(q3.clues.join(" ") + q3e.clues.join(" ")) && q3e.clues.length === 3 && /Trabzonspor/.test(q3e.clues[2]) && /2026/.test(q3e.clues[2]), true);
+[["en", q2, ["Zendaya", "zendaya", "Zendaya Coleman", "Zendya", "Zendayah", "Zendaya."], ["Tom Holland", "Rue", "MJ", "Coleman", "Zenday", "Zendaya Smith", "Sydney Sweeney", "Florence Pugh", "Emma Stone", "Ariana Grande", ""]],
+ ["es", q2e, ["Zendaya", "zendaya", "Zendaya Coleman", "Zendya"], ["Tom Holland", "Rue", "MJ", "Coleman", "Zenday", ""]],
+ ["en", q3, ["Mohamed Salah", "mohamed salah", "Salah", "salah", "Mo Salah", "mo salah", "Mohammed Salah", "Muhammad Salah", "Salah."], ["Mohamed", "mohamed", "Mo", "mo", "Mohammed", "Sadio Mane", "Sadio Mané", "Firmino", "Liverpool", "Egypt", "Mohamed Ali", "Salahuddin", "Cristiano Ronaldo", "Lionel Messi", "Erling Haaland", ""]],
+ ["es", q3e, ["Mohamed Salah", "Salah", "Mo Salah", "Mohammed Salah", "Muhammad Salah"], ["Mohamed", "Mo", "Sadio Mane", "Liverpool", ""]]
+].forEach(([lang, rq, good, bad], k) => {
+  const rp = A.splitAccept(rq.accept);
+  const rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: true, wrong: rq.wrong };
+  good.forEach(x => t("dec14 " + lang + " " + rq.answer + " accepts " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), true));
+  bad.forEach(x => t("dec14 " + lang + " " + rq.answer + " rejects " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), false));
+});
+t("dec14 reveal scoring: Q3 400 -> clue 1 400, clue 2 267, clue 3 133", [1, 2, 3].map(k => A.revealScore(k, 400)).join(), "400,267,133");
+const textAll = JSON.stringify(C.sports.filter((_, i) => i !== o.sports)) + JSON.stringify(C.history.filter((_, i) => i !== o.history));
+t("dec14 spotlight subjects never used before", /Zendaya|Salah|Sabrina Carpenter|Trabzonspor|Euphoria|Challengers|Girl Meets World|Manchild/.test(textAll), false);
+t("dec14 spotlight: one musician, one film/TV, one sports figure", [q1.kind, q2.kind, q3.kind].join(), "singer,celebrity,celebrity");
+// Word Nerd: Word Bridge wordBridge[0], not pinned
+t("dec14 word game is Word Bridge wordBridge[0], unpinned and exactly the rotation pick", [set.wordGame.id, C.wordBridge.indexOf(set.wordBridge), o.wordBridge].join(), "bridge,0,");
+t("dec14 Word Bridge set (FIRST ? SECOND = ANSWER)", set.wordBridge.map(p => p[0] + " ? " + p[1] + " = " + p[2]).join(" | "), "HOT ? HOUSE = DOG | OVER ? PHONE = HEAD | SUN ? HOUSE = LIGHT | LAND ? DOWN = MARK | FOOT ? POINT = BALL | TOOTH ? POCKET = PICK");
+t("dec14 Word Bridge set has never been scheduled since launch (Oct 23 .. Dec 13)", (() => { let n = 0; for (let d = Date.parse("2026-10-23T00:00:00Z") / 864e5; d < Date.parse(D + "T00:00:00Z") / 864e5; d++) { const g = B.getDailySet(new Date(d * 864e5).toISOString().slice(0, 10)); if (g.wordGame.id === "bridge" && g.wordBridge === C.wordBridge[0]) n++; } return n; })(), 0);
+t("dec14 ES day serves the same English Word Bridge set (stays English by design)", JSON.stringify(setEs.wordBridge) === JSON.stringify(set.wordBridge), true);
+// Think Fast part 1: number sequence
+t("dec14 is a sequence day with Path Recall (not Reaction Tap, Memory Match, City Street)", [TR.on(D), TR.partType(D), EE.on(D), RT.on(D), MM.on(D), sandbox.CityStreet.on(D)].join(), "true,sequence,true,false,false,false");
+const sq = TR.seqFor(D, "en"), sqEs = TR.seqFor(D, "es");
+t("dec14 sequence numbers", sq.seq.join(","), "2,3,5,8,12,17");
+t("dec14 sequence q EN / ES", sq.q + " | " + sqEs.q, "What number comes next in this sequence? | ¿Qué número sigue en esta secuencia?");
+t("dec14 sequence answer 23 and the rule: gaps +1..+5, next +6", [sq.answers.join(), sq.seq.slice(1).map((n, i) => n - sq.seq[i]).join(), 17 + 6].join("|"), "23|1,2,3,4,5|23");
+t("dec14 sequence is not repeated from earlier days or the pool", JSON.stringify(sq.seq) !== JSON.stringify(TR.seqFor("2026-12-11", "en").seq) && !JSON.stringify(C.thinkFast).includes("2, 3, 5, 8, 12, 17"), true);
+t("dec14 explain EN/ES mention 23 and +6", /23/.test(sq.explain) && /\+6/.test(sq.explain) && /23/.test(sqEs.explain) && /\+6/.test(sqEs.explain), true);
+const sqO = { aliases: sq.aliases, wrong: sq.wrong, person: false };
+["23", " 23 ", "23.", "twenty three", "twenty-three", "Twenty Three", "Twenty-Three"].forEach(x => t("dec14 sequence accepts " + JSON.stringify(x), A.checkAnswer(x, sq.answers, sqO), true));
+["22", "24", "25", "21", "26", "20", "13", "230", "32", "2", "3", "twenty two", "twenty four", "twenty five", "", "abc"].forEach(x => t("dec14 sequence rejects " + JSON.stringify(x), A.checkAnswer(x, sq.answers, sqO), false));
+t("dec14 sequence ES accepts veintitrés", A.checkAnswer("veintitrés", sqEs.answers, { aliases: sqEs.aliases, wrong: [], person: false }) && A.checkAnswer("veintitres", sqEs.answers, { aliases: sqEs.aliases, wrong: [], person: false }), true);
+t("dec14 sequence is all-or-nothing 250 or 0", [TR.riddleScore(D, true), TR.riddleScore(D, false)].join(), "250,0");
+t("dec14 split 250 + 750 = 1,000", [TR.riddlePts(D), TR.gamePts(D), TR.combine(D, 250, 750), TR.detail(D, 250, 612)].join("|"), "250|750|1000|250/612");
+// Think Fast part 2: Path Recall Simon
+const plan = EE.dayPlan(D), play = EE.playFor(D), p11 = EE.dayPlan("2026-12-11");
+t("dec14 Path Recall plan: 750, no Track the Dot, cap 750, Simon", [plan.path, plan.track.join("+"), plan.cap, plan.noTrack, plan.pathPlay.mode].join("|"), "750|0+0|750|true|simon");
+t("dec14 Path Recall plan equals Dec 11's", JSON.stringify(plan) === JSON.stringify(p11), true);
+t("dec14 Path Recall is 3x4 grid, 14 steps starting at 1, table scoring", [plan.pathPlay.grid, plan.pathPlay.rows, plan.pathPlay.steps.join(), plan.pathPlay.start, plan.pathPlay.score].join("|"), "3|4|14|1|table");
+t("dec14 first game is Path Recall, solo", [EE.firstName(D), EE.soloPath(D)].join(), "Path Recall,true");
+t("dec14 round points helper", EE.roundPoints(D).join(), "750,250,350,0,0");
+t("dec14 score table: 1 = 40, 4 = 220, 10 = 630, 14 = 750, failed round 1 = 0", [EE.simonTableScore(0), EE.simonTableScore(1), EE.simonTableScore(4), EE.simonTableScore(10), EE.simonTableScore(14)].join(), "0,40,220,630,750");
+const P = play.path, path14 = EE.planSimon("eagleeye|" + D, P.grid, P.len, P.rows)[0], path11 = EE.planSimon("eagleeye|2026-12-11", P.grid, P.len, P.rows)[0];
+t("dec14 path has 14 steps on 12 squares, never the same square twice in a row", path14.length === 14 && path14.every((s, i) => s >= 0 && s < 12 && (i === 0 || s !== path14[i - 1])), true);
+t("dec14 path differs from Dec 11's path", JSON.stringify(path14) === JSON.stringify(path11), false);
+t("dec14 path is deterministic", JSON.stringify(path14) === JSON.stringify(EE.planSimon("eagleeye|" + D, P.grid, P.len, P.rows)[0]), true);
+t("dec14 slot 5 resolves to Path Recall in the app", /if \(key && window\.EagleEye && typeof EagleEye\.on === "function" && EagleEye\.on\(key\)\) return "eagle";/.test(app), true);
+// Earlier and later days
+t("earlier days unchanged: Reaction Tap Dec 13, Memory Match Dec 12, Path Recall Dec 11 only", [RT.on("2026-12-13"), MM.on("2026-12-12"), EE.on("2026-12-11"), RT.on(D), MM.on(D), EE.on("2026-12-13"), EE.on("2026-12-12")].join(), "true,true,true,false,false,false,false");
+t("earlier days unchanged: part types Dec 11-14", ["2026-12-11", "2026-12-12", "2026-12-13", D].map(k => TR.partType(k)).join(), "sequence,riddle,guesstimate,sequence");
+t("earlier days unchanged: Dec 13 content", [B.getDailySet("2026-12-13").worldRush.pins[0].name, B.getDailySet("2026-12-13").history.theme, B.getDailySet("2026-12-13").wordGame.id].join("|"), "Great Wall of China (Badaling), China|Toy crazes|flip");
+t("earlier days unchanged: Dec 12 content", [B.getDailySet("2026-12-12").worldRush.pins[0].name, B.getDailySet("2026-12-12").history.theme].join("|"), "Taj Mahal, India|Modern space milestones");
+t("dec15+ keep their rotation picks (Dec 15 Clusters 0, Dec 16 Imposter 0, Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-16").oddOneOut === C.oddOneOut[0], B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-15").wordGame.id, B.getDailySet("2026-12-19").wordGame.id].join(), "true,true,true,conn,bridge");
+// Five categories and 5,000 max
+let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
+t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
+t("dec14 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
+t("dec14 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
+// Cache tags
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec14a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec14a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec14a")) && app.includes('EagleEye: "eagle-eye.js?v=dec14a"') && app.includes('MemoryMatch: "memory-match.js?v=dec14a"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14a"'), true);
+t("no dec13a tags left", /dec13a/.test(index + admin + app), false);
+console.log(fail ? "dec14.test.js: " + fail + " failed, " + pass + " passed" : "dec14.test.js: all pass (" + pass + ")");
+if (fail) process.exitCode = 1;

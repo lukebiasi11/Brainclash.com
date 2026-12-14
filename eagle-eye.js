@@ -13,6 +13,7 @@
    Round 1 shows the first step, round 2 the first 2, ... round 14 all 14 (14 rounds; Luke, Dec 11 night: start back at 1, max 14); each round the player taps the whole
    path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 1 = 40, 2 = 90, 3 = 150, 4 = 220, 5 = 300, 6 = 380,
    7 = 450, 8 = 520, 9 = 580, 10 = 630, 11 = 675, 12 = 710, 13 = 735, 14 = 750; failing round 1 = 0.
+   2026-12-14: the same Simon-style Path Recall again (750, after the Dec 14 number sequence).
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -102,6 +103,11 @@
     // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k steps (1 ... 14, 14 rounds).
     // Score by the longest path fully cleared, from SIMON_TABLE.
     "2026-12-11": {
+      first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
+    },
+    // 12/14: same Simon-style Path Recall as 12/11 (750, no Track the Dot), after the Dec 14 number sequence. The 14-step path is seeded by the day, so it differs from Dec 11.
+    "2026-12-14": {
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     }

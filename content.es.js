@@ -856,6 +856,18 @@ window.CONTENT_ES = {
           "name": "Milford Sound, Nueva Zelanda"
         }
       ]
+    },
+
+    // 2026-12-14.
+    {
+      "pins": [
+        {
+          "name": "Bali, Indonesia"
+        },
+        {
+          "name": "Salar de Uyuni, Bolivia"
+        }
+      ]
     }
 
   ], "history": [
@@ -2831,6 +2843,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Las muñecas Bratz llegaron a las tiendas en mayo de 2001 (MGA Entertainment; Wikipedia). Webkinz se lanzó el 15 de abril de 2005 y unía una mascota de peluche con un mundo en línea (Ganz; Wikipedia). Los Zhu Zhu Pets, los hámsteres robóticos de peluche de Cepia, fueron el juguete del momento en la temporada navideña de 2009 (The New York Times, 21 de noviembre de 2009). Los Hatchimals se agotaron en la temporada navideña de 2016 (The New York Times, 5 de diciembre de 2016; The Wall Street Journal). Las mascotas digitales Bitzee de Spin Master llegaron a las tiendas de Norteamérica el 1 de agosto de 2023 (Kidscreen; Spin Master)."
+    },
+
+    // 2026-12-14.
+    {
+      "theme": "Memes de internet a través de los años",
+      "events": [
+        [
+          null,
+          "Los LOLcats conquistan internet",
+          null
+        ],
+        [
+          null,
+          "Nyan Cat se vuelve viral",
+          null
+        ],
+        [
+          null,
+          "Doge se vuelve viral",
+          null
+        ],
+        [
+          null,
+          "El meme del novio distraído se vuelve viral",
+          null
+        ],
+        [
+          null,
+          "Skibidi Toilet se vuelve viral",
+          null
+        ]
+      ],
+      "explain": "Los LOLcats se volvieron un fenómeno a principios de 2007, cuando I Can Has Cheezburger? publicó su primera imagen en enero de 2007 (Wikipedia). El video de Nyan Cat se subió en abril de 2011 (Wikipedia). Doge, basado en una foto de 2010 de un shiba inu llamado Kabosu, fue uno de los memes del año en 2013 (Wikipedia). La foto del novio distraído se hizo viral como meme en agosto de 2017 (Wikipedia). Skibidi Toilet publicó su primer corto el 7 de febrero de 2023 y se volvió viral enseguida (Wikipedia)."
     }
 
   ], "sports": [
@@ -5090,6 +5135,92 @@ window.CONTENT_ES = {
         ],
         "explain": "Kawhi Leonard fue elegido en el puesto 15 del draft de 2011 por los Indiana Pacers y esa misma noche fue traspasado a los San Antonio Spurs; ganó el MVP de las Finales con los Spurs en 2014, fue traspasado a los Toronto Raptors en 2018 y ganó el título y el MVP de las Finales de 2019; en julio de 2019 firmó como agente libre con los Los Angeles Clippers (NBA.com; Wikipedia)."
       }
+    ],
+
+    // 2026-12-14.
+    [
+      {
+        "prompt": "¿Cuál ocurrió primero?",
+        "rounds": [
+          {
+            "left": "Sabrina Carpenter protagoniza Girl Meets World, de Disney Channel",
+            "right": "Sabrina Carpenter lanza el álbum Emails I Can't Send",
+            "note": "Girl Meets World se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
+          },
+          {
+            "left": "Sabrina Carpenter lanza \"Manchild\"",
+            "right": "Sabrina Carpenter lanza \"Espresso\"",
+            "note": "\"Espresso\": 11 de abril de 2024. \"Manchild\": 5 de junio de 2025."
+          },
+          {
+            "left": "Sabrina Carpenter lanza \"Taste\"",
+            "right": "Sabrina Carpenter lanza \"Please Please Please\"",
+            "note": "\"Please Please Please\": 6 de junio de 2024. \"Taste\": 23 de agosto de 2024."
+          },
+          {
+            "left": "Sabrina Carpenter lanza \"Nonsense\" como tema del álbum",
+            "right": "Sabrina Carpenter lanza el álbum Short n' Sweet",
+            "note": "\"Nonsense\" salió en Emails I Can't Send en julio de 2022. Short n' Sweet: 23 de agosto de 2024."
+          },
+          {
+            "left": "Sabrina Carpenter gana su primer Grammy",
+            "right": "Sabrina Carpenter abre los conciertos de The Eras Tour de Taylor Swift",
+            "note": "Telonera de The Eras Tour: 2023. Sus primeros Grammy: febrero de 2025."
+          }
+        ],
+        "explain": "Sabrina Carpenter, año por año: Girl Meets World (2014), Emails I Can't Send (2022), \"Espresso\" (2024), \"Manchild\" (2025), ser telonera de The Eras Tour (2023) y sus primeros Grammy (febrero de 2025)."
+      },
+      {
+        "prompt": "Identifica a esta estrella por las pistas de su carrera.",
+        "clues": [
+          "Empezó en comedias de Disney Channel, como Shake It Up y K.C. Undercover.",
+          "Ganó dos premios Emmy por interpretar a Rue en el drama de HBO Euphoria.",
+          "Interpreta a MJ en las películas de Spider-Man y protagonizó el drama de tenis Challengers."
+        ],
+        "answer": "Zendaya",
+        "accept": [
+          "Zendaya",
+          "Zendaya Coleman",
+          "Zendya",
+          "Zendayah"
+        ],
+        "wrong": [
+          "tom holland",
+          "rue",
+          "mj",
+          "coleman",
+          "zenday"
+        ],
+        "explain": "Zendaya empezó en las comedias de Disney Channel Shake It Up y K.C. Undercover, ganó dos premios Emmy por interpretar a Rue Bennett en Euphoria e interpreta a MJ en las películas de Spider-Man. También protagonizó Challengers (Television Academy; Wikipedia)."
+      },
+      {
+        "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
+        "clues": [
+          "Comenzó su carrera profesional en Egipto, luego se fue al Basel de Suiza en 2012 y ganó dos títulos de la liga suiza.",
+          "Llegó al Chelsea en 2014, fue cedido a la Fiorentina y luego a la Roma, y brilló en la Roma antes de pasar al Liverpool en 2017.",
+          "El máximo goleador extranjero de la historia de la Premier League, exestrella del Liverpool que firmó con el Trabzonspor en agosto de 2026."
+        ],
+        "answer": "Mohamed Salah",
+        "accept": [
+          "Mohamed Salah",
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah",
+          "Muhammad Salah"
+        ],
+        "wrong": [
+          "sadio mane",
+          "firmino",
+          "liverpool",
+          "mohamed",
+          "mohammed",
+          "mo",
+          "mohamed ali",
+          "salahuddin",
+          "cristiano ronaldo"
+        ],
+        "explain": "Mohamed Salah jugó en El Mokawloon, el Basel, el Chelsea, la Fiorentina (cedido), la Roma y el Liverpool, y es el máximo goleador extranjero de la historia de la Premier League. Firmó con el Trabzonspor el 6 de agosto de 2026 (Reuters; Guinness World Records; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6710,4 +6841,9 @@ window.THINK_RIDDLES_ES["2026-12-13"] = {
   unit: "pies (ft)",
   source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
   explain: "La Estatua de la Libertad mide 305 pies y 1 pulgada (92,99 m) desde el suelo hasta la punta de la antorcha, incluido su pedestal y su cimentación. La estatua sola, desde la parte superior de la base hasta la antorcha, mide 151 pies y 1 pulgada (46,05 m) (Servicio de Parques Nacionales de EE. UU.)."
+};
+window.THINK_RIDDLES_ES["2026-12-14"] = {
+  q: "¿Qué número sigue en esta secuencia?",
+  aliases: ["veintitrés", "veintitres"],
+  explain: "23. Las diferencias entre los números aumentan de 1 en 1: +1, +2, +3, +4, +5, así que la siguiente diferencia es +6 y 17 + 6 = 23."
 };
