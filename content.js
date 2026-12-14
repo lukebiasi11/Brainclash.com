@@ -1507,6 +1507,22 @@ window.CONTENT = {
           "lon": 167.9056
         }
       ]
+    },
+
+    // 2026-12-14: 2 pins (Bali, Indonesia easy; Salar de Uyuni, Bolivia medium-hard). Famous places people enjoy, no capitals, different continents.
+    {
+      "pins": [
+        {
+          "name": "Bali, Indonesia",
+          "lat": -8.409,
+          "lon": 115.189
+        },
+        {
+          "name": "Salar de Uyuni, Bolivia",
+          "lat": -20.1338,
+          "lon": -67.4891
+        }
+      ]
     }
 
   ],
@@ -3149,6 +3165,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
+    },
+
+    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Saddam Hussein captured 2003, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Donald Trump elected 2016). No movies, TV, toys, space or memes.
+    {
+      "type": "timeline",
+      "theme": "News stories the world followed",
+      "events": [
+        [
+          "🏛️",
+          "President Bill Clinton is impeached by the House of Representatives",
+          1998
+        ],
+        [
+          "🪖",
+          "Saddam Hussein is captured by US forces",
+          2003
+        ],
+        [
+          "🕺",
+          "Michael Jackson dies",
+          2009
+        ],
+        [
+          "🌊",
+          "A huge earthquake and tsunami strike Japan",
+          2011
+        ],
+        [
+          "🗳️",
+          "Donald Trump is elected US president for the first time",
+          2016
+        ]
+      ],
+      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). U.S. forces captured Saddam Hussein near Tikrit on December 13, 2003 (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Donald Trump was elected president of the United States for the first time on November 8, 2016 (Wikipedia)."
     }
 
   ],
@@ -5990,6 +6040,154 @@ window.CONTENT = {
         ],
         "explain": "Kawhi Leonard went 15th overall to the Indiana Pacers in the 2011 NBA draft and was traded that night to the San Antonio Spurs, won Finals MVP with the Spurs in 2014, was traded to the Toronto Raptors in 2018 and won the 2019 title and Finals MVP, then signed with the Los Angeles Clippers as a free agent in July 2019 (NBA.com; Wikipedia)."
       }
+    ],
+
+    // 2026-12-14: Spotlight: musician Which-came-first (Taylor Swift), film/TV reveal ladder (Zendaya), soccer Career Path (Mohamed Salah).
+    [
+      {
+        "type": "pair",
+        "kind": "singer",
+        "visual": "🎤",
+        "prompt": {
+          "en": "Which came first?",
+          "es": "¿Cuál ocurrió primero?"
+        },
+        "rounds": [
+          {
+            "left": {
+              "en": "Taylor Swift releases \"Love Story\"",
+              "es": "Taylor Swift lanza \"Love Story\""
+            },
+            "right": {
+              "en": "Taylor Swift releases \"Shake It Off\"",
+              "es": "Taylor Swift lanza \"Shake It Off\""
+            },
+            "correct": "left",
+            "note": {
+              "en": "\"Love Story\": September 12, 2008. \"Shake It Off\": August 18, 2014.",
+              "es": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
+            }
+          },
+          {
+            "left": {
+              "en": "Taylor Swift opens the Eras Tour",
+              "es": "Taylor Swift comienza The Eras Tour"
+            },
+            "right": {
+              "en": "Taylor Swift wins Album of the Year for Fearless",
+              "es": "Taylor Swift gana el Álbum del Año por Fearless"
+            },
+            "correct": "right",
+            "note": {
+              "en": "Fearless wins Album of the Year: January 31, 2010. Eras Tour opens: March 17, 2023.",
+              "es": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
+            }
+          },
+          {
+            "left": {
+              "en": "Taylor Swift releases the album Midnights",
+              "es": "Taylor Swift lanza el álbum Midnights"
+            },
+            "right": {
+              "en": "Taylor Swift releases the album Folklore",
+              "es": "Taylor Swift lanza el álbum Folklore"
+            },
+            "correct": "right",
+            "note": {
+              "en": "Folklore: July 24, 2020. Midnights: October 21, 2022.",
+              "es": "Folklore: 24 de julio de 2020. Midnights: 21 de octubre de 2022."
+            }
+          },
+          {
+            "left": {
+              "en": "Taylor Swift releases the album Reputation",
+              "es": "Taylor Swift lanza el álbum Reputation"
+            },
+            "right": {
+              "en": "Taylor Swift releases the album Lover",
+              "es": "Taylor Swift lanza el álbum Lover"
+            },
+            "correct": "left",
+            "note": {
+              "en": "Reputation: November 10, 2017. Lover: August 23, 2019.",
+              "es": "Reputation: 10 de noviembre de 2017. Lover: 23 de agosto de 2019."
+            }
+          },
+          {
+            "left": {
+              "en": "Taylor Swift releases the album The Life of a Showgirl",
+              "es": "Taylor Swift lanza el álbum The Life of a Showgirl"
+            },
+            "right": {
+              "en": "Taylor Swift announces her engagement to Travis Kelce",
+              "es": "Taylor Swift anuncia su compromiso con Travis Kelce"
+            },
+            "correct": "right",
+            "note": {
+              "en": "Engagement announced: August 26, 2025. The Life of a Showgirl album was released on October 3, 2025.",
+              "es": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió el 3 de octubre de 2025."
+            }
+          }
+        ],
+        "explain": "\"Love Story\" came out September 12, 2008; Fearless won Album of the Year on January 31, 2010; \"Shake It Off\" came out August 18, 2014; Reputation November 10, 2017; Lover August 23, 2019; Folklore July 24, 2020; Midnights October 21, 2022; the Eras Tour opened March 17, 2023. She announced her engagement on August 26, 2025, and The Life of a Showgirl followed on October 3, 2025."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🌟",
+        "prompt": "Name this star from her career clues.",
+        "clues": [
+          "She got her start on Disney Channel sitcoms, including Shake It Up and K.C. Undercover.",
+          "She won two Emmys for playing Rue on the HBO drama Euphoria.",
+          "She plays MJ in the Spider-Man movies and starred in the tennis drama Challengers."
+        ],
+        "answer": "Zendaya",
+        "accept": [
+          "Zendaya",
+          "Zendaya Coleman",
+          "Zendya",
+          "Zendayah"
+        ],
+        "wrong": [
+          "tom holland",
+          "rue",
+          "mj",
+          "coleman",
+          "zenday"
+        ],
+        "explain": "Zendaya got her start on the Disney Channel sitcoms Shake It Up and K.C. Undercover, won two Primetime Emmys for playing Rue Bennett on Euphoria, and plays MJ in the Spider-Man movies. She also starred in Challengers (Television Academy; Wikipedia)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "⚽",
+        "prompt": "Name this soccer star from his career stops, in order.",
+        "clues": [
+          "He began his senior career in Egypt, then moved to Basel in Switzerland in 2012 and won two Swiss league titles.",
+          "He joined Chelsea in 2014, was loaned to Fiorentina and then Roma, and starred for Roma before moving to Liverpool in 2017.",
+          "The Premier League's all-time top foreign scorer, a former Liverpool star who signed with Trabzonspor in August 2026."
+        ],
+        "answer": "Mohamed Salah",
+        "accept": [
+          "Mohamed Salah",
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah",
+          "Muhammad Salah"
+        ],
+        "wrong": [
+          "sadio mane",
+          "firmino",
+          "liverpool",
+          "mohamed",
+          "mohammed",
+          "mo",
+          "mohamed ali",
+          "salahuddin",
+          "cristiano ronaldo"
+        ],
+        "explain": "Mohamed Salah played for El Mokawloon, Basel, Chelsea, Fiorentina (loan), Roma and Liverpool, and is the Premier League's all-time top foreign scorer. He signed with Trabzonspor on Aug 6, 2026 (Reuters; Guinness World Records; Wikipedia)."
+      }
     ]
 
   ],
@@ -7814,6 +8012,9 @@ window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // 2026-12-13 approved (Luke): World (Great Wall at Badaling, Milford Sound), Time Warp ("Toy crazes": Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023), Spotlight/MVP (hit songs release order, movie/show four-names match, Kawhi Leonard NBA career path), Unscramble (wordFlip[0]: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE). Slot 5 is a Statue of Liberty guesstimate + Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 // wordFlip[0] is already the rotation pick for 2026-12-13, so it is deliberately not pinned (same as the Dec 12 Anagram Rush set).
 window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
+// 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
+// wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
+window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -7889,6 +8090,22 @@ window.THINK_RIDDLES["2026-12-13"] = {
   zeroAt: 60,
   source: "National Park Service",
   explain: "The Statue of Liberty is 305 feet 1 inch (92.99 m) tall from the ground to the tip of the torch, including its pedestal and foundation. The statue alone, from the top of the base to the torch, is 151 feet 1 inch (46.05 m) (National Park Service)."
+};
+// 2026-12-14 approved by Luke Dec 13: Think Fast part 1 is a RIDDLE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then Track the Dot alone (750 = 375 + 375; Luke, Dec 13: no Path Recall, it ran Dec 11).
+// Classic folk riddle (the future), no known author. Typed answer, all or nothing (250 or 0).
+window.THINK_RIDDLES["2026-12-14"] = {
+  "pts": 250,
+  "q": "What is always in front of you, but you can never see it?",
+  "answers": [
+    "the future",
+    "future",
+    "your future",
+    "my future",
+    "tomorrow"
+  ],
+  "aliases": [],
+  "wrong": [],
+  "explain": "The future. It is always ahead of you, but it has not happened yet, so you can never see it."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

@@ -856,6 +856,18 @@ window.CONTENT_ES = {
           "name": "Milford Sound, Nueva Zelanda"
         }
       ]
+    },
+
+    // 2026-12-14.
+    {
+      "pins": [
+        {
+          "name": "Bali, Indonesia"
+        },
+        {
+          "name": "Salar de Uyuni, Bolivia"
+        }
+      ]
     }
 
   ], "history": [
@@ -2831,6 +2843,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Las muñecas Bratz llegaron a las tiendas en mayo de 2001 (MGA Entertainment; Wikipedia). Webkinz se lanzó el 15 de abril de 2005 y unía una mascota de peluche con un mundo en línea (Ganz; Wikipedia). Los Zhu Zhu Pets, los hámsteres robóticos de peluche de Cepia, fueron el juguete del momento en la temporada navideña de 2009 (The New York Times, 21 de noviembre de 2009). Los Hatchimals se agotaron en la temporada navideña de 2016 (The New York Times, 5 de diciembre de 2016; The Wall Street Journal). Las mascotas digitales Bitzee de Spin Master llegaron a las tiendas de Norteamérica el 1 de agosto de 2023 (Kidscreen; Spin Master)."
+    },
+
+    // 2026-12-14.
+    {
+      "theme": "Noticias que el mundo siguió",
+      "events": [
+        [
+          null,
+          "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes",
+          null
+        ],
+        [
+          null,
+          "Saddam Hussein es capturado por las fuerzas de EE. UU.",
+          null
+        ],
+        [
+          null,
+          "Muere Michael Jackson",
+          null
+        ],
+        [
+          null,
+          "Un enorme terremoto y tsunami golpean Japón",
+          null
+        ],
+        [
+          null,
+          "Donald Trump es elegido presidente de EE. UU. por primera vez",
+          null
+        ]
+      ],
+      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos por primera vez el 8 de noviembre de 2016 (Wikipedia)."
     }
 
   ], "sports": [
@@ -5090,6 +5135,92 @@ window.CONTENT_ES = {
         ],
         "explain": "Kawhi Leonard fue elegido en el puesto 15 del draft de 2011 por los Indiana Pacers y esa misma noche fue traspasado a los San Antonio Spurs; ganó el MVP de las Finales con los Spurs en 2014, fue traspasado a los Toronto Raptors en 2018 y ganó el título y el MVP de las Finales de 2019; en julio de 2019 firmó como agente libre con los Los Angeles Clippers (NBA.com; Wikipedia)."
       }
+    ],
+
+    // 2026-12-14.
+    [
+      {
+        "prompt": "¿Cuál ocurrió primero?",
+        "rounds": [
+          {
+            "left": "Taylor Swift lanza \"Love Story\"",
+            "right": "Taylor Swift lanza \"Shake It Off\"",
+            "note": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
+          },
+          {
+            "left": "Taylor Swift comienza The Eras Tour",
+            "right": "Taylor Swift gana el Álbum del Año por Fearless",
+            "note": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
+          },
+          {
+            "left": "Taylor Swift lanza el álbum Midnights",
+            "right": "Taylor Swift lanza el álbum Folklore",
+            "note": "Folklore: 24 de julio de 2020. Midnights: 21 de octubre de 2022."
+          },
+          {
+            "left": "Taylor Swift lanza el álbum Reputation",
+            "right": "Taylor Swift lanza el álbum Lover",
+            "note": "Reputation: 10 de noviembre de 2017. Lover: 23 de agosto de 2019."
+          },
+          {
+            "left": "Taylor Swift lanza el álbum The Life of a Showgirl",
+            "right": "Taylor Swift anuncia su compromiso con Travis Kelce",
+            "note": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió el 3 de octubre de 2025."
+          }
+        ],
+        "explain": "\"Love Story\" salió el 12 de septiembre de 2008; Fearless ganó el Álbum del Año el 31 de enero de 2010; \"Shake It Off\" salió el 18 de agosto de 2014; Reputation el 10 de noviembre de 2017; Lover el 23 de agosto de 2019; Folklore el 24 de julio de 2020; Midnights el 21 de octubre de 2022; The Eras Tour comenzó el 17 de marzo de 2023. Anunció su compromiso el 26 de agosto de 2025 y The Life of a Showgirl llegó el 3 de octubre de 2025."
+      },
+      {
+        "prompt": "Identifica a esta estrella por las pistas de su carrera.",
+        "clues": [
+          "Empezó en comedias de Disney Channel, como Shake It Up y K.C. Undercover.",
+          "Ganó dos premios Emmy por interpretar a Rue en el drama de HBO Euphoria.",
+          "Interpreta a MJ en las películas de Spider-Man y protagonizó el drama de tenis Challengers."
+        ],
+        "answer": "Zendaya",
+        "accept": [
+          "Zendaya",
+          "Zendaya Coleman",
+          "Zendya",
+          "Zendayah"
+        ],
+        "wrong": [
+          "tom holland",
+          "rue",
+          "mj",
+          "coleman",
+          "zenday"
+        ],
+        "explain": "Zendaya empezó en las comedias de Disney Channel Shake It Up y K.C. Undercover, ganó dos premios Emmy por interpretar a Rue Bennett en Euphoria e interpreta a MJ en las películas de Spider-Man. También protagonizó Challengers (Television Academy; Wikipedia)."
+      },
+      {
+        "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
+        "clues": [
+          "Comenzó su carrera profesional en Egipto, luego se fue al Basel, de Suiza, en 2012 y ganó dos títulos de la liga suiza.",
+          "Llegó al Chelsea en 2014, fue cedido a la Fiorentina y luego a la Roma, y brilló en la Roma antes de pasar al Liverpool en 2017.",
+          "El máximo goleador extranjero de la historia de la Premier League, exestrella del Liverpool que firmó con el Trabzonspor en agosto de 2026."
+        ],
+        "answer": "Mohamed Salah",
+        "accept": [
+          "Mohamed Salah",
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah",
+          "Muhammad Salah"
+        ],
+        "wrong": [
+          "sadio mane",
+          "firmino",
+          "liverpool",
+          "mohamed",
+          "mohammed",
+          "mo",
+          "mohamed ali",
+          "salahuddin",
+          "cristiano ronaldo"
+        ],
+        "explain": "Mohamed Salah jugó en El Mokawloon, el Basel, el Chelsea, la Fiorentina (cedido), la Roma y el Liverpool, y es el máximo goleador extranjero de la historia de la Premier League. Firmó con el Trabzonspor el 6 de agosto de 2026 (Reuters; Guinness World Records; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6710,4 +6841,18 @@ window.THINK_RIDDLES_ES["2026-12-13"] = {
   unit: "pies (ft)",
   source: "Servicio de Parques Nacionales de EE. UU. (NPS)",
   explain: "La Estatua de la Libertad mide 305 pies y 1 pulgada (92,99 m) desde el suelo hasta la punta de la antorcha, incluido su pedestal y su cimentación. La estatua sola, desde la parte superior de la base hasta la antorcha, mide 151 pies y 1 pulgada (46,05 m) (Servicio de Parques Nacionales de EE. UU.)."
+};
+window.THINK_RIDDLES_ES["2026-12-14"] = {
+  "q": "¿Qué tienes siempre delante de ti, pero nunca puedes ver?",
+  "answers": [
+    "el futuro",
+    "futuro",
+    "tu futuro",
+    "mi futuro",
+    "mañana",
+    "el mañana"
+  ],
+  "aliases": [],
+  "wrong": [],
+  "explain": "El futuro. Siempre está delante de ti, pero todavía no ha ocurrido, así que nunca puedes verlo."
 };

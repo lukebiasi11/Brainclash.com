@@ -936,6 +936,13 @@ function riddleIntroInfo(type) {
 // Brain Teaser game rules for a riddle day (Dec 11), from the day's own Path Recall and Track the Dot plan.
 function eagleGameRules() {
   const pts = EagleEye.roundPoints(session.key), how = EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW;
+  if (EagleEye.dotsOnly && EagleEye.dotsOnly(session.key)) {
+    const base = tr("{0} is worth {1} points. {2} {3}", tr("Track the Dot"), pts[3] + pts[4], tr("Follow the orange dots."), tr("Tap them when they stop."));
+    const pp = EagleEye.dayPlan && EagleEye.dayPlan(session.key);
+    return pp && Array.isArray(pp.partial)
+      ? base + " " + tr("Two rounds. In each round, finding both orange dots scores {0}, finding one scores {1}, and finding none scores 0.", pts[3], pp.partial[0])
+      : base;
+  }
   if (EagleEye.soloPath && EagleEye.soloPath(session.key)) return tr("{0} is worth {1} points. {2} {3}",
     tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Path Recall"), pts[0], tr(how[0]), tr(how[1]));
   return tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
@@ -1054,7 +1061,7 @@ function introText(id) {
       : (window.ReactionTap && ReactionTap.on(session.key))
       ? tr(ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
-      ? (EagleEye.soloPath && EagleEye.soloPath(session.key) ? eagleGameRules() : tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
+      ? ((EagleEye.soloPath && EagleEye.soloPath(session.key)) || (EagleEye.dotsOnly && EagleEye.dotsOnly(session.key)) ? eagleGameRules() : tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
         tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
         tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[0]), tr((EagleEye.firstHow ? EagleEye.firstHow(session.key) : EagleEye.CUPS_HOW)[1]),
         tr("Track the Dot"), EagleEye.roundPoints(session.key)[3] + EagleEye.roundPoints(session.key)[4],
@@ -3119,10 +3126,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec13a",
-  EagleEye: "eagle-eye.js?v=dec11h",
+  MemoryMatch: "memory-match.js?v=dec14d",
+  EagleEye: "eagle-eye.js?v=dec14d",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec13a"
+  ReactionTap: "reaction-tap.js?v=dec14d"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

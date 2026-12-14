@@ -13,6 +13,8 @@
    Round 1 shows the first step, round 2 the first 2, ... round 14 all 14 (14 rounds; Luke, Dec 11 night: start back at 1, max 14); each round the player taps the whole
    path so far. The first wrong tap ends it. Score = Luke's lenient table by the longest path fully cleared: 1 = 40, 2 = 90, 3 = 150, 4 = 220, 5 = 300, 6 = 380,
    7 = 450, 8 = 520, 9 = 580, 10 = 630, 11 = 675, 12 = 710, 13 = 735, 14 = 750; failing round 1 = 0.
+   2026-12-14: Track the Dot ALONE (750 = 375 + 375, after the Dec 14 riddle; Luke, Dec 13: no Path Recall, it ran Dec 11).
+   Two rounds at the hardened Dec 6 difficulty (11 dots at 340 px/s, then 13 dots at 370 px/s). No Path Recall, no Cup Shuffle.
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -104,10 +106,21 @@
     "2026-12-11": {
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
+    },
+    // 12/14: Track the Dot alone (dotsOnly), 750 = 375 + 375, after the Dec 14 riddle. Difficulty = the hardened 12/06 Track the Dot.
+    "2026-12-14": {
+      first: "dots", dotsOnly: true, path: 0, track: [375, 375], scale: 1, dayTotal: null, tier: 2,
+      // Partial credit (Luke, Dec 13): each 375-point round scores 375 for both dots, 150 for one dot, 0 for none.
+      partial: [150],
+      trackPlay: [
+        { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
+        { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
+      ]
     }
   };
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
   function firstKind(key, spec) {
+    if (spec && spec.dotsOnly) return "dots"; // Dec 14: Track the Dot alone
     if (String(key) >= PATH_FROM) return "path";
     return spec && spec.first === "path" ? "path" : "cups";
   }
@@ -116,7 +129,7 @@
     if (!spec) return null;
     const scale = spec.scale == null ? 1 : spec.scale;
     const first = firstKind(key, spec);
-    const firstRaw = first === "path" ? (spec.path != null ? spec.path : spec.cups) : spec.cups;
+    const firstRaw = first === "dots" ? 0 : first === "path" ? (spec.path != null ? spec.path : spec.cups) : spec.cups;
     const firstPts = Math.round(firstRaw * scale);
     const cups = first === "cups" ? firstPts : 0;
     const pathPts = first === "path" ? firstPts : 0;
@@ -130,7 +143,8 @@
       n: spec.n == null ? null : spec.n,
       moves: spec.moves == null ? null : spec.moves, ms: spec.ms == null ? null : spec.ms,
       feints: spec.feints == null ? null : spec.feints,
-      trackPlay: spec.trackPlay || null, noTrack: !!spec.noTrack
+      trackPlay: spec.trackPlay || null, noTrack: !!spec.noTrack, dotsOnly: !!spec.dotsOnly,
+      partial: Array.isArray(spec.partial) ? spec.partial.slice() : null
     };
   }
   function playFor(key) {
@@ -159,7 +173,7 @@
       };
     });
     const path = plan.first === "path" ? pathSpec(plan.pathPlay, plan.path) : null;
-    return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal, noTrack: !!plan.noTrack };
+    return { key: key, first: plan.first, tier: tier, cups: plan.first === "cups" ? cups : null, path: path, track: track, cap: plan.cap, dayTotal: plan.dayTotal, noTrack: !!plan.noTrack, dotsOnly: !!plan.dotsOnly, partial: plan.partial || null };
   }
   // Path Recall points. Round caps are explicit (150 for 8 steps, 225 for 10) and must add up to
   // the Path Recall total (375). Step values are whole numbers that add up exactly: the first
@@ -290,9 +304,10 @@
     return base + "|" + key;
   }
   function activePlay(env) { return playFor(env && env.day) || playFor(DAY); }
-  function firstName(key) { const p = dayPlan(key); return p && p.first === "path" ? "Path Recall" : "Cup Shuffle"; }
+  function firstName(key) { const p = dayPlan(key); return p && p.dotsOnly ? "Track the Dot" : p && p.first === "path" ? "Path Recall" : "Cup Shuffle"; }
   function firstHow(key, es) {
     const p = dayPlan(key);
+    if (p && p.dotsOnly) return es ? DOT_HOW_ES : DOT_HOW;
     if (p && p.first === "path") {
       if (p.pathPlay && p.pathPlay.mode === "simon") return es ? PATH_HOW_SIMON_ES : PATH_HOW_SIMON;
       return es ? PATH_HOW_ES : PATH_HOW;
@@ -429,7 +444,10 @@
   // every orange dot, or 0. `play` is optional; tests and older days use the default TRACK table.
   function scoreTrack(hits, round, play) {
     const R = (play && play.track && play.track[round]) || TRACK[round];
-    return hits === R.targets ? R.pts : 0;
+    if (hits === R.targets) return R.pts;
+    // Dec 14 only (plan.partial): one of the two dots found scores partial[0] (150); none scores 0.
+    if (play && Array.isArray(play.partial) && hits > 0 && hits < R.targets && Number.isFinite(play.partial[hits - 1])) return play.partial[hits - 1];
+    return 0;
   }
   // A second tap inside this window on the same spot is the rest of a double tap, not a new dot.
   // A quick tap on a different dot (two fingers, or a fast second tap) counts. When no tap point is
@@ -598,7 +616,9 @@
 
   // Dec 11: Path Recall is the only puzzle, so its header does not say "Puzzle 1 of 2".
   function soloPath(env) { const play = activePlay(env); return !!(play && play.noTrack); }
+  function dotsOnly(env) { const play = activePlay(env); return !!(play && play.dotsOnly); }
   function puzzleLine(env, n, name, pts) {
+    if (dotsOnly(env)) return env.tr(name) + " \u00b7 " + env.tr("{0} pts", String(pts)) + " \u00b7 " + env.tr("one submission");
     if (n === 1 && soloPath(env)) return env.tr(name) + " · " + env.tr("{0} pts", String(pts)) + " · " + env.tr("one submission");
     return env.tr("Puzzle {0} of 2{1} · {2} pts · one submission", String(n), " · " + env.tr(name), String(pts));
   }
@@ -622,7 +642,7 @@
     const play0 = activePlay(env);
     const simon = kind === "path" && play0 && play0.path && play0.path.mode === "simon";
     const lines = kind === "cups" ? CUPS_HOW : kind === "path" ? (simon ? PATH_HOW_SIMON : PATH_HOW) : DOT_HOW;
-    const slot = kind === "dot" ? 2 : 1;
+    const slot = kind === "dot" && !dotsOnly(env) ? 2 : 1;
     const name = kind === "cups" ? "Cup Shuffle" : kind === "path" ? "Path Recall" : "Track the Dot";
     const play = activePlay(env);
     const max = kind === "cups" ? play.cups.pts : kind === "path" ? play.path.total : play.track[0].pts + play.track[1].pts;
@@ -630,6 +650,12 @@
     const p = node("p", "prompt");
     p.textContent = lines.map(line => env.tr(line)).join(" ");
     body.append(p);
+    if (kind === "dot" && play && Array.isArray(play.partial)) {
+      const rule = node("p", "ee-sub ee-partial");
+      rule.textContent = env.tr("Two rounds. In each round, finding both orange dots scores {0}, finding one scores {1}, and finding none scores 0.",
+        String(play.track[0].pts), String(play.partial[0]));
+      body.append(rule);
+    }
     if (simon) {
       const more = node("p", "ee-sub pr-howto");
       more.textContent = play.path.score === "table"
@@ -1173,7 +1199,7 @@
     root.PERC.debug.track.push(dbg);
     setPhase("track-" + idx + "-show");
     const dotMax = play ? play.track[0].pts + play.track[1].pts : TRACK[0].pts + TRACK[1].pts;
-    const body = openScreen(env, 2, "Track the Dot", dotMax);
+    const body = openScreen(env, dotsOnly(env) ? 1 : 2, "Track the Dot", dotMax);
     const NS = "http://www.w3.org/2000/svg";
     const arena = document.createElementNS(NS, "svg");
     arena.setAttribute("class", "ee-arena");
@@ -1343,14 +1369,17 @@
       rg.classList.remove("ee-pulse");
       rg.style.stroke = "#D7263D";
     });
-    const pts = hits === R.targets ? R.pts : 0;
+    const pts = scoreTrack(hits, idx, play);
     setPhase("track-" + idx + "-reveal");
     const roundNo = String(idx + 1);
+    const partialHit = hits !== R.targets && pts > 0;
     st.textContent = hits === R.targets
       ? env.tr("Round {0} · Locked on! +{1}", roundNo, String(pts))
-      : env.tr("Round {0} · Lost it · +0", roundNo);
-    st.classList.toggle("ok", hits === R.targets);
-    st.classList.toggle("no", hits !== R.targets);
+      : partialHit
+        ? env.tr("Round {0} · Found {1} of {2} · +{3}", roundNo, String(hits), String(R.targets), String(pts))
+        : env.tr("Round {0} · Lost it · +0", roundNo);
+    st.classList.toggle("ok", hits === R.targets || partialHit);
+    st.classList.toggle("no", hits !== R.targets && !partialHit);
     sub.textContent = R.targets > 1 ? env.tr("The orange dots were the ones to follow.") : env.tr("The orange dot was the one to follow.");
     return { pts: pts, body: body };
   }
@@ -1365,7 +1394,9 @@
     let total = 0;
     const log = [];
     const play = activePlay(env);
-    if (play.first === "path" && play.path.mode === "simon") {
+    if (play.dotsOnly) {
+      // Dec 14: Track the Dot alone, two rounds, no puzzle before it.
+    } else if (play.first === "path" && play.path.mode === "simon") {
       await howto(env, "path");
       const res = await pathSimon(env);
       total += res.pts;
@@ -1428,6 +1459,7 @@
     DAY: DAY, THINK_PARTS: THINK_PARTS, THINK_MAX: THINK_MAX, WEIGHTS: WEIGHTS,
     CUPS_HOW: CUPS_HOW, CUPS_HOW_ES: CUPS_HOW_ES, PATH_HOW: PATH_HOW, PATH_HOW_ES: PATH_HOW_ES, PATH_FROM: PATH_FROM,
     soloPath: function (key) { const p = dayPlan(key); return !!(p && p.noTrack); },
+    dotsOnly: function (key) { const p = dayPlan(key); return !!(p && p.dotsOnly); },
     planPath: planPath, placeDots: placeDots, planTrackSteer: planTrackSteer, scorePath: scorePath, pathSpec: pathSpec, simonShow: simonShow, simonJudge: simonJudge, planSimon: planSimon, simonTableScore: simonTableScore, SIMON_TABLE: SIMON_TABLE, scoreSimon: scoreSimon, PATH_HOW_SIMON: PATH_HOW_SIMON, PATH_HOW_SIMON_ES: PATH_HOW_SIMON_ES, firstName: firstName, firstHow: firstHow,
     DOT_HOW: DOT_HOW, DOT_HOW_ES: DOT_HOW_ES,
     TIERS: TIERS, TRACK: TRACK, POINTS: POINTS,
