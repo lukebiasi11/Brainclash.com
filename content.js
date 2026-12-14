@@ -3167,7 +3167,7 @@ window.CONTENT = {
       "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
     },
 
-    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Concorde final commercial flight 2003, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Harry and Meghan step back from royal duties 2020). No movies, TV, toys, space or memes.
+    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Saddam Hussein captured 2003, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Donald Trump elected 2016). No movies, TV, toys, space or memes.
     {
       "type": "timeline",
       "theme": "News stories the world followed",
@@ -3178,8 +3178,8 @@ window.CONTENT = {
           1998
         ],
         [
-          "✈️",
-          "Concorde makes its final commercial flight",
+          "🪖",
+          "Saddam Hussein is captured by US forces",
           2003
         ],
         [
@@ -3193,12 +3193,12 @@ window.CONTENT = {
           2011
         ],
         [
-          "👑",
-          "Prince Harry and Meghan step back from royal duties",
-          2020
+          "🗳️",
+          "Donald Trump is elected US president",
+          2016
         ]
       ],
-      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). Concorde made its final commercial flight on October 24, 2003, landing at London Heathrow (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Prince Harry and Meghan announced on January 8, 2020 that they would step back as senior members of the royal family (Wikipedia)."
+      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). U.S. forces captured Saddam Hussein near Tikrit on December 13, 2003 (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Donald Trump was elected president of the United States on November 8, 2016 (Wikipedia)."
     }
 
   ],
@@ -8012,7 +8012,7 @@ window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // 2026-12-13 approved (Luke): World (Great Wall at Badaling, Milford Sound), Time Warp ("Toy crazes": Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023), Spotlight/MVP (hit songs release order, movie/show four-names match, Kawhi Leonard NBA career path), Unscramble (wordFlip[0]: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE). Slot 5 is a Statue of Liberty guesstimate + Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 // wordFlip[0] is already the rotation pick for 2026-12-13, so it is deliberately not pinned (same as the Dec 12 Anagram Rush set).
 window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
-// 2026-12-14 DRAFT (not yet approved by Luke): World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
+// 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
@@ -8091,7 +8091,7 @@ window.THINK_RIDDLES["2026-12-13"] = {
   source: "National Park Service",
   explain: "The Statue of Liberty is 305 feet 1 inch (92.99 m) tall from the ground to the tip of the torch, including its pedestal and foundation. The statue alone, from the top of the base to the torch, is 151 feet 1 inch (46.05 m) (National Park Service)."
 };
-// 2026-12-14 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then Track the Dot alone (750 = 375 + 375; Luke, Dec 13: no Path Recall, it ran Dec 11).
+// 2026-12-14 approved by Luke Dec 13: Think Fast part 1 is a RIDDLE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then Track the Dot alone (750 = 375 + 375; Luke, Dec 13: no Path Recall, it ran Dec 11).
 // Classic folk riddle (the future), no known author. Typed answer, all or nothing (250 or 0).
 window.THINK_RIDDLES["2026-12-14"] = {
   "pts": 250,

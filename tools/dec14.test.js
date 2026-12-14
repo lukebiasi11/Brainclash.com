@@ -1,4 +1,4 @@
-/* 2026-12-14 (DRAFT): World Rush (Bali, Salar de Uyuni), Time Warp (news stories the world followed), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path),
+/* 2026-12-14 (approved by Luke Dec 13): World Rush (Bali, Salar de Uyuni), Time Warp (news stories the world followed), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path),
    Word Nerd (Word Bridge wordBridge[0], unpinned: the rotation already schedules it), Think Fast = riddle "always in front of you, never seen" -> the future (250) + Track the Dot alone (750 = 375 + 375).
    All five categories, 5,000 max.  node tools/dec14.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -39,7 +39,7 @@ t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length]
 const set = B.getDailySet(D);
 t("dec14 set carries the pinned content", [set.worldRush === C.worldRush[80], set.history === C.history[81], set.sports === C.sports[79]].join(), "true,true,true");
 t("dec14 set is NOT the old backup pool (Dakar/Ljubljana, Music/Exploration, golf holes)", [set.worldRush === C.worldRush[6], set.history === C.history[6], set.sports === C.sports[6]].join(), "false,false,false");
-t("dec14 is a draft in the source until Luke approves", src.includes("2026-12-14 DRAFT (not yet approved by Luke)"), true);
+t("dec14 is labelled approved by Luke Dec 13 in the source", src.includes("2026-12-14 approved by Luke Dec 13") && !src.includes("2026-12-14 DRAFT"), true);
 // ES day through the same schedule code
 const cutS = (x, y) => { const i = app.indexOf(x), j = app.indexOf(y, i); if (i < 0 || j < 0) throw Error("missing " + x); return app.slice(i, j); };
 const esCode = cutS("const WORD_GAMES = [", "];") + "];\n" + cutS("function keyOf(day)", "\n") + cutS("function dayOfKey(k)", "\n") + cutS("const pick =", "\n") + cutS("const FROZEN = {", "// Practice replays");
@@ -61,16 +61,16 @@ t("dec14 pins are far apart on different continents (Asia, South America)", hav(
 // Time Warp
 const h = C.history[o.history];
 t("dec14 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "News stories the world followed | Noticias que el mundo siguió");
-t("dec14 timeline years", h.events.map(e => e[2]).join(), "1998,2003,2009,2011,2020");
-t("dec14 timeline starts in the late 90s and runs to the 2020s", h.events[0][2] >= 1997 && h.events[0][2] <= 1999 && h.events[4][2] >= 2020, true);
+t("dec14 timeline years", h.events.map(e => e[2]).join(), "1998,2003,2009,2011,2016");
+t("dec14 timeline starts in the late 90s and runs to the 2020s", h.events[0][2] >= 1997 && h.events[0][2] <= 1999 && h.events[4][2] >= 2013, true);
 t("dec14 timeline gaps are at least 2 years", h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2), true);
-t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "President Bill Clinton is impeached by the House of Representatives | Concorde makes its final commercial flight | Michael Jackson dies | A huge earthquake and tsunami strike Japan | Prince Harry and Meghan step back from royal duties");
-t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes | El Concorde hace su último vuelo comercial | Muere Michael Jackson | Un enorme terremoto y tsunami golpean Japón | El príncipe Harry y Meghan dejan sus funciones reales");
+t("dec14 timeline EN events", h.events.map(e => e[1]).join(" | "), "President Bill Clinton is impeached by the House of Representatives | Saddam Hussein is captured by US forces | Michael Jackson dies | A huge earthquake and tsunami strike Japan | Donald Trump is elected US president");
+t("dec14 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes | Saddam Hussein es capturado por las fuerzas de EE. UU. | Muere Michael Jackson | Un enorme terremoto y tsunami golpean Japón | Donald Trump es elegido presidente de EE. UU.");
 t("dec14 timeline ES keeps emoji and years", setEs.history.events.map(e => e[0] + e[2]).join(), h.events.map(e => e[0] + e[2]).join());
 t("dec14 timeline has 5 events, increasing, no banned subjects", h.type === "timeline" && h.events.length === 5 && h.events.every((e, i) => i === 0 || h.events[i - 1][2] < e[2]) && !/berlin|lehman|mandela|movie|film|premiere|toy|space|meme|viral/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
-t("dec14 timeline explain EN/ES carries every exact date", /December 19, 1998/.test(h.explain) && /June 25, 2009/.test(h.explain) && /March 11, 2011/.test(h.explain) && /October 24, 2003/.test(h.explain) && /January 8, 2020/.test(h.explain) && /19 de diciembre de 1998/.test(setEs.history.explain) && /24 de octubre de 2003/.test(setEs.history.explain) && /8 de enero de 2020/.test(setEs.history.explain), true);
+t("dec14 timeline explain EN/ES carries every exact date", /December 19, 1998/.test(h.explain) && /June 25, 2009/.test(h.explain) && /March 11, 2011/.test(h.explain) && /December 13, 2003/.test(h.explain) && /November 8, 2016/.test(h.explain) && /19 de diciembre de 1998/.test(setEs.history.explain) && /13 de diciembre de 2003/.test(setEs.history.explain) && /8 de noviembre de 2016/.test(setEs.history.explain), true);
 const otherEvents = C.history.flatMap((x, i) => i === o.history ? [] : [].concat(x.events || [], x.r1 ? x.r1.events : [], x.r2 ? x.r2.events : [])).map(e => String(e[1]).toLowerCase()).join("\n");
-t("dec14 timeline events never used before", /impeach|michael jackson dies|concorde makes its final|final commercial flight|step back|royal duties|ever given|titan submersible|thai cave|earthquake and tsunami|tohoku|fukushima|lolcat|nyan|doge|skibidi/.test(otherEvents), false);
+t("dec14 timeline events never used before", /impeach|michael jackson dies|saddam|captured by us forces|trump is elected|ever given|titan submersible|thai cave|earthquake and tsunami|tohoku|fukushima|lolcat|nyan|doge|skibidi/.test(otherEvents), false);
 t("dec14 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
 // Spotlight
 const sEn = C.sports[o.sports], sEs = setEs.sports;

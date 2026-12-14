@@ -2856,7 +2856,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "El Concorde hace su último vuelo comercial",
+          "Saddam Hussein es capturado por las fuerzas de EE. UU.",
           null
         ],
         [
@@ -2871,11 +2871,11 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "El príncipe Harry y Meghan dejan sus funciones reales",
+          "Donald Trump es elegido presidente de EE. UU.",
           null
         ]
       ],
-      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). El Concorde hizo su último vuelo comercial el 24 de octubre de 2003, aterrizando en el aeropuerto de Heathrow, en Londres (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). El príncipe Harry y Meghan anunciaron el 8 de enero de 2020 que dejarían de ser miembros principales de la familia real (Wikipedia)."
+      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos el 8 de noviembre de 2016 (Wikipedia)."
     }
 
   ], "sports": [
