@@ -3167,38 +3167,38 @@ window.CONTENT = {
       "explain": "Bratz dolls reached stores in May 2001 (MGA Entertainment; Wikipedia). Webkinz launched on April 15, 2005, pairing a plush pet with an online world (Ganz; Wikipedia). Zhu Zhu Pets, Cepia's plush robotic hamsters, were the hot toy of the 2009 holiday season (The New York Times, Nov 21, 2009). Hatchimals sold out during the 2016 holiday season (The New York Times, Dec 5, 2016; The Wall Street Journal). Spin Master's Bitzee digital pets rolled out to North American retailers on Aug 1, 2023 (Kidscreen; Spin Master)."
     },
 
-    // 2026-12-14: one 5-event timeline, internet memes (LOLcats 2007, Nyan Cat 2011, Doge 2013, Distracted Boyfriend 2017, Skibidi Toilet 2023). No movies or TV.
+    // 2026-12-14: one 5-event timeline, news stories the world followed (Clinton impeached 1998, Michael Jackson dies 2009, Japan earthquake and tsunami 2011, Notre-Dame fire 2019, Queen Elizabeth II dies 2022). No movies, TV, toys, space or memes.
     {
       "type": "timeline",
-      "theme": "Internet memes through the years",
+      "theme": "News stories the world followed",
       "events": [
         [
-          "🐱",
-          "LOLcats take over the internet",
-          2007
+          "🏛️",
+          "President Bill Clinton is impeached by the House of Representatives",
+          1998
         ],
         [
-          "🌈",
-          "Nyan Cat goes viral",
+          "🕺",
+          "Michael Jackson dies",
+          2009
+        ],
+        [
+          "🌊",
+          "A huge earthquake and tsunami strike Japan",
           2011
         ],
         [
-          "🐕",
-          "Doge goes viral",
-          2013
+          "🔥",
+          "Fire severely damages Notre-Dame cathedral in Paris",
+          2019
         ],
         [
-          "👀",
-          "Distracted Boyfriend goes viral",
-          2017
-        ],
-        [
-          "🚽",
-          "Skibidi Toilet goes viral",
-          2023
+          "👑",
+          "Queen Elizabeth II dies",
+          2022
         ]
       ],
-      "explain": "LOLcats became a sensation in early 2007, after I Can Has Cheezburger? posted its first image in January 2007 (Wikipedia). The Nyan Cat video was uploaded in April 2011 (Wikipedia). Doge, based on a 2010 photo of a Shiba Inu named Kabosu, became a top meme in 2013 (Wikipedia). The Distracted Boyfriend stock photo went viral as a meme in August 2017 (Wikipedia). Skibidi Toilet posted its first short on Feb 7, 2023 and quickly went viral (Wikipedia)."
+      "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). A fire badly damaged Notre-Dame cathedral on April 15, 2019 (Wikipedia). Queen Elizabeth II died on September 8, 2022 (Royal Family; Wikipedia)."
     }
 
   ],
@@ -6042,7 +6042,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-14: Spotlight: musician Which-came-first (Sabrina Carpenter), film/TV reveal ladder (Zendaya), soccer Career Path (Mohamed Salah).
+    // 2026-12-14: Spotlight: musician Which-came-first (Taylor Swift), film/TV reveal ladder (Zendaya), soccer Career Path (Mohamed Salah).
     [
       {
         "type": "pair",
@@ -6055,81 +6055,81 @@ window.CONTENT = {
         "rounds": [
           {
             "left": {
-              "en": "Sabrina Carpenter stars in Disney Channel's Girl Meets World",
-              "es": "Sabrina Carpenter protagoniza El mundo de Riley, de Disney Channel"
+              "en": "Taylor Swift releases \"Love Story\"",
+              "es": "Taylor Swift lanza \"Love Story\""
             },
             "right": {
-              "en": "Sabrina Carpenter releases the album Emails I Can't Send",
-              "es": "Sabrina Carpenter lanza el álbum Emails I Can't Send"
+              "en": "Taylor Swift releases \"Shake It Off\"",
+              "es": "Taylor Swift lanza \"Shake It Off\""
             },
             "correct": "left",
             "note": {
-              "en": "Girl Meets World premiered June 27, 2014. Emails I Can't Send came out July 15, 2022.",
-              "es": "El mundo de Riley se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
+              "en": "\"Love Story\": September 12, 2008. \"Shake It Off\": August 18, 2014.",
+              "es": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
             }
           },
           {
             "left": {
-              "en": "Sabrina Carpenter releases \"Manchild\"",
-              "es": "Sabrina Carpenter lanza \"Manchild\""
+              "en": "Taylor Swift opens the Eras Tour",
+              "es": "Taylor Swift inicia The Eras Tour"
             },
             "right": {
-              "en": "Sabrina Carpenter releases \"Espresso\"",
-              "es": "Sabrina Carpenter lanza \"Espresso\""
+              "en": "Taylor Swift wins Album of the Year for Fearless",
+              "es": "Taylor Swift gana el Álbum del Año por Fearless"
             },
             "correct": "right",
             "note": {
-              "en": "\"Espresso\": April 11, 2024. \"Manchild\": June 5, 2025.",
-              "es": "\"Espresso\": 11 de abril de 2024. \"Manchild\": 5 de junio de 2025."
+              "en": "Fearless wins Album of the Year: January 31, 2010. Eras Tour opens: March 17, 2023.",
+              "es": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
             }
           },
           {
             "left": {
-              "en": "Sabrina Carpenter releases \"Taste\"",
-              "es": "Sabrina Carpenter lanza \"Taste\""
+              "en": "Taylor Swift releases the album Midnights",
+              "es": "Taylor Swift lanza el álbum Midnights"
             },
             "right": {
-              "en": "Sabrina Carpenter releases \"Please Please Please\"",
-              "es": "Sabrina Carpenter lanza \"Please Please Please\""
+              "en": "Taylor Swift releases the album Folklore",
+              "es": "Taylor Swift lanza el álbum Folklore"
             },
             "correct": "right",
             "note": {
-              "en": "\"Please Please Please\": June 6, 2024. \"Taste\": August 23, 2024.",
-              "es": "\"Please Please Please\": 6 de junio de 2024. \"Taste\": 23 de agosto de 2024."
+              "en": "Folklore: July 24, 2020. Midnights: October 21, 2022.",
+              "es": "Folklore: 24 de julio de 2020. Midnights: 21 de octubre de 2022."
             }
           },
           {
             "left": {
-              "en": "Sabrina Carpenter releases \"Nonsense\" as an album track",
-              "es": "Sabrina Carpenter lanza \"Nonsense\" como tema del álbum"
+              "en": "Taylor Swift releases the album Reputation",
+              "es": "Taylor Swift lanza el álbum Reputation"
             },
             "right": {
-              "en": "Sabrina Carpenter releases the album Short n' Sweet",
-              "es": "Sabrina Carpenter lanza el álbum Short n' Sweet"
+              "en": "Taylor Swift releases the album Lover",
+              "es": "Taylor Swift lanza el álbum Lover"
             },
             "correct": "left",
             "note": {
-              "en": "\"Nonsense\" came out on Emails I Can't Send in July 2022. Short n' Sweet: August 23, 2024.",
-              "es": "\"Nonsense\" salió en Emails I Can't Send en julio de 2022. Short n' Sweet: 23 de agosto de 2024."
+              "en": "Reputation: November 10, 2017. Lover: August 23, 2019.",
+              "es": "Reputation: 10 de noviembre de 2017. Lover: 23 de agosto de 2019."
             }
           },
           {
             "left": {
-              "en": "Sabrina Carpenter wins her first Grammy",
-              "es": "Sabrina Carpenter gana su primer Grammy"
+              "en": "Taylor Swift releases the album The Life of a Showgirl",
+              "es": "Taylor Swift lanza el álbum The Life of a Showgirl"
             },
             "right": {
-              "en": "Sabrina Carpenter opens for Taylor Swift's Eras Tour",
-              "es": "Sabrina Carpenter abre los conciertos de The Eras Tour de Taylor Swift"
+              "en": "Taylor Swift announces her engagement to Travis Kelce",
+              "es": "Taylor Swift anuncia su compromiso con Travis Kelce"
             },
             "correct": "right",
             "note": {
-              "en": "Eras Tour opener: 2023. First Grammy wins: February 2025.",
-              "es": "Telonera de The Eras Tour: 2023. Sus primeros Grammy: febrero de 2025."
+              "en": "Engagement announced: August 26, 2025. The Life of a Showgirl: October 3, 2025.",
+              "es": "Compromiso anunciado: 26 de agosto de 2025. The Life of a Showgirl: 3 de octubre de 2025."
             }
           }
         ],
-        "explain": "Girl Meets World premiered June 27, 2014; Emails I Can't Send came out July 15, 2022 (with \"Nonsense\" as an album track); \"Espresso\" April 11, 2024; \"Please Please Please\" June 6, 2024; \"Taste\" August 23, 2024; Short n' Sweet August 23, 2024; \"Manchild\" June 5, 2025. She opened for the Eras Tour in 2023 and won her first Grammys in February 2025."
+        "explain": "\"Love Story\" came out September 12, 2008; Fearless won Album of the Year on January 31, 2010; \"Shake It Off\" came out August 18, 2014; Reputation November 10, 2017; Lover August 23, 2019; Folklore July 24, 2020; Midnights October 21, 2022; the Eras Tour opened March 17, 2023. She announced her engagement on August 26, 2025, and The Life of a Showgirl followed on October 3, 2025."
       },
       {
         "type": "reveal",
@@ -8012,7 +8012,7 @@ window.DAY_OVERRIDES["2026-12-12"] = {"worldRush":78,"history":79,"sports":77};
 // 2026-12-13 approved (Luke): World (Great Wall at Badaling, Milford Sound), Time Warp ("Toy crazes": Bratz 2001, Webkinz 2005, Zhu Zhu Pets 2009, Hatchimals 2016, Bitzee 2023), Spotlight/MVP (hit songs release order, movie/show four-names match, Kawhi Leonard NBA career path), Unscramble (wordFlip[0]: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE). Slot 5 is a Statue of Liberty guesstimate + Reaction Tap (scheduled in reaction-tap.js; not pinned here).
 // wordFlip[0] is already the rotation pick for 2026-12-13, so it is deliberately not pinned (same as the Dec 12 Anagram Rush set).
 window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
-// 2026-12-14 DRAFT (not yet approved by Luke): World (Bali, Salar de Uyuni), Time Warp ("Internet memes through the years"), Spotlight (Sabrina Carpenter Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast sequence 2,3,5,8,12,17 -> 23 + Path Recall (Simon, 750).
+// 2026-12-14 DRAFT (not yet approved by Luke): World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Path Recall placeholder (Simon, 750).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
@@ -8091,16 +8091,21 @@ window.THINK_RIDDLES["2026-12-13"] = {
   source: "National Park Service",
   explain: "The Statue of Liberty is 305 feet 1 inch (92.99 m) tall from the ground to the tip of the torch, including its pedestal and foundation. The statue alone, from the top of the base to the torch, is 151 feet 1 inch (46.05 m) (National Park Service)."
 };
-// 2026-12-14 DRAFT (not yet approved by Luke): Think Fast part 1 is a SEQUENCE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then Path Recall (Simon-style, 750).
-// 2, 3, 5, 8, 12, 17 -> 23: the gaps grow by 1 each time (+1, +2, +3, +4, +5), so the next gap is +6.
+// 2026-12-14 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate), then part 2 (TBD; Path Recall is a placeholder until Luke picks).
+// Classic folk riddle (the future), no known author. Typed answer, all or nothing (250 or 0).
 window.THINK_RIDDLES["2026-12-14"] = {
-  part: "sequence",
-  pts: 250,
-  q: "What number comes next in this sequence?",
-  seq: [2, 3, 5, 8, 12, 17],
-  answers: ["23"],
-  aliases: ["twenty three", "twenty-three"],
-  explain: "23. The gaps between the numbers grow by 1 each time: +1, +2, +3, +4, +5, so the next gap is +6 and 17 + 6 = 23."
+  "pts": 250,
+  "q": "What is always in front of you, but you can never see it?",
+  "answers": [
+    "the future",
+    "future",
+    "your future",
+    "my future",
+    "tomorrow"
+  ],
+  "aliases": [],
+  "wrong": [],
+  "explain": "The future. It is always ahead of you, but it has not happened yet, so you can never see it."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

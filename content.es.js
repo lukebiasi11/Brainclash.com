@@ -2847,35 +2847,35 @@ window.CONTENT_ES = {
 
     // 2026-12-14.
     {
-      "theme": "Memes de internet a través de los años",
+      "theme": "Noticias que el mundo siguió",
       "events": [
         [
           null,
-          "Los LOLcats conquistan internet",
+          "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes",
           null
         ],
         [
           null,
-          "Nyan Cat se vuelve viral",
+          "Muere Michael Jackson",
           null
         ],
         [
           null,
-          "Doge se vuelve viral",
+          "Un enorme terremoto y tsunami golpean Japón",
           null
         ],
         [
           null,
-          "El meme del novio distraído se vuelve viral",
+          "Un incendio daña gravemente la catedral de Notre-Dame de París",
           null
         ],
         [
           null,
-          "Skibidi Toilet se vuelve viral",
+          "Muere la reina Isabel II",
           null
         ]
       ],
-      "explain": "Los LOLcats se volvieron un fenómeno a principios de 2007, cuando I Can Has Cheezburger? publicó su primera imagen en enero de 2007 (Wikipedia). El video de Nyan Cat se subió en abril de 2011 (Wikipedia). Doge, basado en una foto de 2010 de un shiba inu llamado Kabosu, fue uno de los memes del año en 2013 (Wikipedia). La foto del novio distraído se hizo viral como meme en agosto de 2017 (Wikipedia). Skibidi Toilet publicó su primer corto el 7 de febrero de 2023 y se volvió viral enseguida (Wikipedia)."
+      "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Un incendio dañó gravemente la catedral de Notre-Dame el 15 de abril de 2019 (Wikipedia). La reina Isabel II murió el 8 de septiembre de 2022 (Familia Real; Wikipedia)."
     }
 
   ], "sports": [
@@ -5143,32 +5143,32 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál ocurrió primero?",
         "rounds": [
           {
-            "left": "Sabrina Carpenter protagoniza El mundo de Riley, de Disney Channel",
-            "right": "Sabrina Carpenter lanza el álbum Emails I Can't Send",
-            "note": "El mundo de Riley se estrenó el 27 de junio de 2014. Emails I Can't Send salió el 15 de julio de 2022."
+            "left": "Taylor Swift lanza \"Love Story\"",
+            "right": "Taylor Swift lanza \"Shake It Off\"",
+            "note": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
           },
           {
-            "left": "Sabrina Carpenter lanza \"Manchild\"",
-            "right": "Sabrina Carpenter lanza \"Espresso\"",
-            "note": "\"Espresso\": 11 de abril de 2024. \"Manchild\": 5 de junio de 2025."
+            "left": "Taylor Swift inicia The Eras Tour",
+            "right": "Taylor Swift gana el Álbum del Año por Fearless",
+            "note": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
           },
           {
-            "left": "Sabrina Carpenter lanza \"Taste\"",
-            "right": "Sabrina Carpenter lanza \"Please Please Please\"",
-            "note": "\"Please Please Please\": 6 de junio de 2024. \"Taste\": 23 de agosto de 2024."
+            "left": "Taylor Swift lanza el álbum Midnights",
+            "right": "Taylor Swift lanza el álbum Folklore",
+            "note": "Folklore: 24 de julio de 2020. Midnights: 21 de octubre de 2022."
           },
           {
-            "left": "Sabrina Carpenter lanza \"Nonsense\" como tema del álbum",
-            "right": "Sabrina Carpenter lanza el álbum Short n' Sweet",
-            "note": "\"Nonsense\" salió en Emails I Can't Send en julio de 2022. Short n' Sweet: 23 de agosto de 2024."
+            "left": "Taylor Swift lanza el álbum Reputation",
+            "right": "Taylor Swift lanza el álbum Lover",
+            "note": "Reputation: 10 de noviembre de 2017. Lover: 23 de agosto de 2019."
           },
           {
-            "left": "Sabrina Carpenter gana su primer Grammy",
-            "right": "Sabrina Carpenter abre los conciertos de The Eras Tour de Taylor Swift",
-            "note": "Telonera de The Eras Tour: 2023. Sus primeros Grammy: febrero de 2025."
+            "left": "Taylor Swift lanza el álbum The Life of a Showgirl",
+            "right": "Taylor Swift anuncia su compromiso con Travis Kelce",
+            "note": "Compromiso anunciado: 26 de agosto de 2025. The Life of a Showgirl: 3 de octubre de 2025."
           }
         ],
-        "explain": "El mundo de Riley se estrenó el 27 de junio de 2014; Emails I Can't Send salió el 15 de julio de 2022 (con \"Nonsense\" como tema del álbum); \"Espresso\" el 11 de abril de 2024; \"Please Please Please\" el 6 de junio de 2024; \"Taste\" el 23 de agosto de 2024; Short n' Sweet el 23 de agosto de 2024; \"Manchild\" el 5 de junio de 2025. Abrió los conciertos de The Eras Tour en 2023 y ganó sus primeros premios Grammy en febrero de 2025."
+        "explain": "\"Love Story\" salió el 12 de septiembre de 2008; Fearless ganó el Álbum del Año el 31 de enero de 2010; \"Shake It Off\" salió el 18 de agosto de 2014; Reputation el 10 de noviembre de 2017; Lover el 23 de agosto de 2019; Folklore el 24 de julio de 2020; Midnights el 21 de octubre de 2022; The Eras Tour comenzó el 17 de marzo de 2023. Anunció su compromiso el 26 de agosto de 2025 y The Life of a Showgirl llegó el 3 de octubre de 2025."
       },
       {
         "prompt": "Identifica a esta estrella por las pistas de su carrera.",
@@ -6843,7 +6843,16 @@ window.THINK_RIDDLES_ES["2026-12-13"] = {
   explain: "La Estatua de la Libertad mide 305 pies y 1 pulgada (92,99 m) desde el suelo hasta la punta de la antorcha, incluido su pedestal y su cimentación. La estatua sola, desde la parte superior de la base hasta la antorcha, mide 151 pies y 1 pulgada (46,05 m) (Servicio de Parques Nacionales de EE. UU.)."
 };
 window.THINK_RIDDLES_ES["2026-12-14"] = {
-  q: "¿Qué número sigue en esta secuencia?",
-  aliases: ["veintitrés", "veintitres"],
-  explain: "23. Las diferencias entre los números aumentan de 1 en 1: +1, +2, +3, +4, +5, así que la siguiente diferencia es +6 y 17 + 6 = 23."
+  "q": "¿Qué tienes siempre delante de ti, pero nunca puedes ver?",
+  "answers": [
+    "el futuro",
+    "futuro",
+    "tu futuro",
+    "mi futuro",
+    "mañana",
+    "el mañana"
+  ],
+  "aliases": [],
+  "wrong": [],
+  "explain": "El futuro. Siempre está delante de ti, pero todavía no ha ocurrido, así que nunca puedes verlo."
 };
