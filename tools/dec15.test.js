@@ -1,4 +1,4 @@
-/* 2026-12-15 DRAFT, pending Luke approval: World Rush (Great Barrier Reef, Victoria Falls), Time Warp (Moments the world watched), Spotlight (Ryan Gosling Which came first?, Ed Sheeran reveal ladder, Lionel Messi Career Path),
+/* 2026-12-15 DRAFT, pending Luke approval: World Rush (Great Barrier Reef, Victoria Falls), Time Warp (Moments the world watched), Spotlight (Tribute to Dan 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi Career Path),
    Word Nerd (Clusters connections[0], unpinned: the rotation already schedules it), Think Fast = Earth-circumference guesstimate (250) + Path Recall (750).
    All five categories, 5,000 max.  node tools/dec15.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -78,24 +78,26 @@ t("dec15 stored order scores full, a swap scores less", sandbox.DGScore.timeline
 // Spotlight
 const sEn = C.sports[o.sports], sEs = setEs.sports;
 t("dec15 spotlight types EN/ES: pair, reveal, reveal", sEn.map(q => q.type).join() + "|" + sEs.map(q => q.type).join(), "pair,reveal,reveal|pair,reveal,reveal");
-t("dec15 spotlight: one film/TV, one musician, one sports figure", [sEn[0].kind, sEn[1].kind, sEn[2].kind].join(), "actor,singer,celebrity");
+t("dec15 spotlight: Q1 is the Dan tribute (kind celebrity), one musician, one sports figure", [sEn[0].kind, sEn[1].kind, sEn[2].kind].join(), "celebrity,singer,celebrity");
 const q1 = sEn[0], q1e = sEs[0];
-t("dec15 Q1 prompt EN/ES", [q1.prompt.en, q1e.prompt].join(" | "), "Ryan Gosling movies: which opened first? | Películas de Ryan Gosling: ¿cuál se estrenó primero?");
-t("dec15 Q1 is 5 rounds", q1.rounds.length === 5 && q1e.rounds.length === 5, true);
-const sides = q1.rounds.map(r => r.correct);
-t("dec15 Q1 correct side is mixed", sides.includes("left") && sides.includes("right"), true);
-t("dec15 Q1 correct sides", sides.join(), "left,right,right,left,left");
 const txt = (v, l) => typeof v === "string" ? v : v[l];
-const first = r => txt(r[r.correct], "en");
-t("dec15 Q1 earlier movies", q1.rounds.map(first).join(" | "), "The Notebook | La La Land | First Man | Crazy, Stupid, Love | The Nice Guys");
-t("dec15 Q1 later movies", q1.rounds.map(r => txt(r[r.correct === "left" ? "right" : "left"], "en")).join(" | "), "Drive | Blade Runner 2049 | Barbie | The Big Short | The Fall Guy");
-t("dec15 Q1 is 10 distinct movies", new Set(q1.rounds.flatMap(r => [txt(r.left, "en"), txt(r.right, "en")])).size, 10);
-t("dec15 Q1 cards do not show the years", q1.rounds.some(r => /\b(19|20)\d\d\b/.test(txt(r.left, "en") + txt(r.right, "en"))), false);
-t("dec15 Q1 ES rounds keep the English titles", q1e.rounds.map(r => txt(r.left, "es") + "/" + txt(r.right, "es")).join(" | "), "The Notebook/Drive | Blade Runner 2049/La La Land | Barbie/First Man | Crazy, Stupid, Love/The Big Short | The Nice Guys/The Fall Guy");
-t("dec15 Q1 every round note carries two exact dates", q1.rounds.every(r => (txt(r.note, "en").match(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, (19|20)\d\d/g) || []).length === 2) && q1e.rounds.every(r => (txt(r.note, "es").match(/\d{1,2} de [a-z]+ de (19|20)\d\d/g) || []).length === 2), true);
-t("dec15 Q1 explain is in date order EN/ES", (() => { const ds = ["Notebook", "Crazy, Stupid, Love", "Drive", "Big Short", "Nice Guys", "La La Land", "Blade Runner 2049", "First Man", "Barbie", "Fall Guy"]; const ord = s => ds.map(k => s.indexOf(k)); const inc = a => a.every((x, i) => x >= 0 && (i === 0 || x > a[i - 1])); return inc(ord(q1.explain)) && inc(ord(q1e.explain)); })(), true);
-t("dec15 Q1 explain has the dates", ["June 25, 2004", "July 29, 2011", "September 16, 2011", "December 23, 2015", "May 20, 2016", "December 16, 2016", "October 6, 2017", "October 12, 2018", "July 21, 2023", "May 3, 2024"].every(x => q1.explain.includes(x)), true);
-t("dec15 Q1 pair scoring is proportional (3 of 5 = 150)", A.pairScore(3, 5, 250), 150);
+t("dec15 Q1 title EN/ES", [q1.prompt.en, q1.prompt.es, q1e.prompt].join(" | "), "Tribute to Dan: congrats to the newlyweds! | Homenaje a Dan: ¡felicidades a los recién casados! | Homenaje a Dan: ¡felicidades a los recién casados!");
+t("dec15 Q1 is 3 rounds EN/ES", q1.rounds.length === 3 && q1e.rounds.length === 3, true);
+const sides = q1.rounds.map(r => r.correct);
+t("dec15 Q1 correct sides left, right, left (round 2 correct on the right)", sides.join(), "left,right,left");
+t("dec15 Q1 round questions EN", q1.rounds.map(r => r.q.en).join(" | "), "Which school did Daniel Kuzemka go to for college first? | What bar did Daniel Kuzemka and Olivia Lawrence meet at? | What day did Daniel Kuzemka and Olivia Lawrence get married?");
+t("dec15 Q1 round questions ES (merged into the ES day)", q1e.rounds.map(r => txt(r.q, "es")).join(" | "), "¿A qué universidad fue primero Daniel Kuzemka? | ¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence? | ¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?");
+t("dec15 Q1 EN cards left/right", q1.rounds.map(r => r.left.en + " / " + r.right.en).join(" | "), "Clemson / UNC Charlotte | Sharehouse / Uptown Social | December 12 / December 11");
+t("dec15 Q1 ES cards left/right (proper nouns unchanged, dates in Spanish)", q1e.rounds.map(r => txt(r.left, "es") + " / " + txt(r.right, "es")).join(" | "), "Clemson / UNC Charlotte | Sharehouse / Uptown Social | 12 de diciembre / 11 de diciembre");
+t("dec15 Q1 correct answers", q1.rounds.map(r => txt(r[r.correct], "en")).join(" | "), "Clemson | Uptown Social | December 12");
+t("dec15 Q1 ES correct answers", q1e.rounds.map(r => txt(r[r.correct], "es")).join(" | "), "Clemson | Uptown Social | 12 de diciembre");
+t("dec15 Q1 no Gosling left and no 'which came first' wording", !/gosling|which came first|which opened first|cuál ocurrió primero/i.test(JSON.stringify(q1) + JSON.stringify(q1e)), true);
+t("dec15 Q1 explain EN restates the three answers and congratulates", q1.explain, "Congratulations to Daniel and Olivia! Daniel went to Clemson first for college, he and Olivia met at Uptown Social, and they got married on December 12.");
+t("dec15 Q1 explain ES restates the three answers and congratulates", q1e.explain, "¡Felicidades a Daniel y Olivia! Daniel fue primero a Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre.");
+t("dec15 Q1 max is still 250 with 3 rounds: 3/3 = 250, 2/3 = 167, 1/3 = 83, 0 = 0", [3, 2, 1, 0].map(k => A.pairScore(k, 3, 250)).join(), "250,167,83,0");
+t("dec15 Q1 UI: pairQuestion renders an optional per-round question (r.q) and hides it when absent", /const roundQ = h\("p", \{ class: "pair-q" \}\)/.test(app) && /const rq = r\.q != null \? pairLabel\(r\.q\) : "";/.test(app) && /roundQ\.hidden = !rq;/.test(app) && /body\.append\(meta, roundQ, cards, note\);/.test(app), true);
+t("dec15 Q1 style for the round question exists and the style cache tag is bumped to dec15b", /\.pair-q\{/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && index.includes("style.css?v=dec15b") && admin.includes("style.css?v=dec15b"), true);
+t("other pair items have no per-round q, so their layout is unchanged", C.sports.filter((_, k) => k !== o.sports).every(d => (Array.isArray(d) ? d : [d]).every(x => !(x && x.type === "pair" && (x.rounds || []).some(r => r && r.q != null)))), true);
 const q2 = sEn[1], q2e = sEs[1];
 t("dec15 Q2 prompt and clue order (EN)", q2.prompt + " || " + q2.clues.join(" || "), "Name this singer from his career clues. || He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday. || Five of his albums are titled with math symbols: +, ×, ÷, = and −. || He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\".");
 t("dec15 Q2 never names the answer", !/sheeran/i.test(q2.clues.join(" ") + q2e.clues.join(" ")), true);
@@ -116,17 +118,14 @@ t("dec15 Q3 never names him, ES has 3 clues in career order", !/messi|lionel/i.t
 t("dec15 no bare first names in the accept lists", [q2, q3, q2e, q3e].every(rq => rq.accept.every(a => /\s/.test(a) || /sheeran|messi/i.test(a))), true);
 t("dec15 reveal scoring: Q3 400 -> clue 1 400, clue 2 267, clue 3 133", [1, 2, 3].map(k => A.revealScore(k, 400)).join(), "400,267,133");
 const spotAll = JSON.stringify(C.sports.filter((_, k) => k !== o.sports));
-t("dec15 spotlight subjects never used before (Gosling / Sheeran / Messi are not a Spotlight answer or clue elsewhere)", /Sheeran|"answer": "Lionel Messi"|Ryan Gosling movies/.test(spotAll), false);
+t("dec15 spotlight subjects never used before (Sheeran / Messi are not a Spotlight answer or clue elsewhere; Q1 is the Dan tribute)", /Sheeran|"answer": "Lionel Messi"|Kuzemka/.test(spotAll), false);
 // Word Nerd: Clusters connections[0], not pinned
 t("dec15 word game is Clusters connections[0], unpinned and exactly the rotation pick", [set.wordGame.id, C.connections.indexOf(set.connections), o.connections].join(), "conn,0,");
 t("dec15 Word Nerd is not Word Bridge (Dec 14)", set.wordGame.id !== "bridge", true);
 t("dec15 ES Clusters connections[0] is translated (Fact Checker fix)", JSON.stringify(setEs.connections.groups.map(g => g.name + "=" + g.words.join("/"))), JSON.stringify(["Juegos de cartas=PÓKER/RUMMY/BRIDGE", "Planetas=JÚPITER/VENUS/SATURNO", "Barras de chocolate=SNICKERS/TWIX/MILKY WAY"]));
 t("dec15 ES Clusters keeps the EN points and group order", setEs.connections.groups.map(g => g.pts).join(), set.connections.groups.map(g => g.pts).join());
 t("dec15 timeline explain EN/ES uses Oregon to South Carolina", /swept across the United States from Oregon to South Carolina on August 21, 2017/.test(h.explain) && /cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017/.test(setEs.history.explain) && !/coast to coast|costa a costa/.test(h.events.map(e => e[1]).join() + setEs.history.events.map(e => e[1]).join()), true);
-t("dec15 Q1 wide US release dates in notes and explains EN/ES; limited dates gone", (() => { const en = JSON.stringify(q1), es = JSON.stringify(q1e); return /December 16, 2016/.test(en) && /December 23, 2015/.test(en) && /16 de diciembre de 2016/.test(en) && /23 de diciembre de 2015/.test(en) && /16 de diciembre de 2016/.test(es) && /23 de diciembre de 2015/.test(es) && !/December 9, 2016|December 11, 2015|9 de diciembre de 2016|11 de diciembre de 2015/.test(en + es); })(), true);
-t("dec15 Q1 correct sides unchanged with the wide dates (left,right,right,left,left)", sides.join(), "left,right,right,left,left");
 t("dec15 Q2 Sheeran explains match clue 2 EN/ES", /Five of his albums are titled with math symbols: \+, ×, ÷, = and −, and his hits/.test(q2.explain) && /Cinco de sus álbumes tienen como título símbolos matemáticos: \+, ×, ÷, = y −, y entre sus éxitos/.test(q2e.explain) && q2e.clues[1] === "Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −.", true);
-t("dec15 Q1 ES film titles still English (Luke decides regional titles)", q1e.rounds.map(r => txt(r.left, "es") + "/" + txt(r.right, "es")).join(" | "), "The Notebook/Drive | Blade Runner 2049/La La Land | Barbie/First Man | Crazy, Stupid, Love/The Big Short | The Nice Guys/The Fall Guy");
 // Think Fast part 1: guesstimate (Dec 14 was a riddle, Dec 11 the last sequence)
 const TRE = TR;
 t("dec15 is a guesstimate day, not a riddle (Dec 14) and not a sequence (Dec 11)", [TR.on(D), TR.partType(D), TR.partType("2026-12-14"), TR.partType("2026-12-11")].join(), "true,guesstimate,riddle,sequence");

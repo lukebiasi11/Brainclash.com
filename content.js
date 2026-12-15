@@ -6240,94 +6240,64 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: film Which-came-first (Ryan Gosling movies), musician reveal ladder (Ed Sheeran), soccer Career Path (Lionel Messi).
+    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: Q1 "Tribute to Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), soccer Career Path (Lionel Messi). Q1 was first a Ryan Gosling movies Which-opened-first item; Luke changed it (Dec 14).
     [
       {
         "type": "pair",
-        "kind": "actor",
-        "visual": "🎬",
+        "kind": "celebrity",
+        "visual": "💍",
         "prompt": {
-          "en": "Ryan Gosling movies: which opened first?",
-          "es": "Películas de Ryan Gosling: ¿cuál se estrenó primero?"
+          "en": "Tribute to Dan: congrats to the newlyweds!",
+          "es": "Homenaje a Dan: ¡felicidades a los recién casados!"
         },
         "rounds": [
           {
+            "q": {
+              "en": "Which school did Daniel Kuzemka go to for college first?",
+              "es": "¿A qué universidad fue primero Daniel Kuzemka?"
+            },
             "left": {
-              "en": "The Notebook",
-              "es": "The Notebook"
+              "en": "Clemson",
+              "es": "Clemson"
             },
             "right": {
-              "en": "Drive",
-              "es": "Drive"
+              "en": "UNC Charlotte",
+              "es": "UNC Charlotte"
             },
-            "correct": "left",
-            "note": {
-              "en": "The Notebook: June 25, 2004. Drive: September 16, 2011.",
-              "es": "The Notebook: 25 de junio de 2004. Drive: 16 de septiembre de 2011."
-            }
+            "correct": "left"
           },
           {
+            "q": {
+              "en": "What bar did Daniel Kuzemka and Olivia Lawrence meet at?",
+              "es": "¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence?"
+            },
             "left": {
-              "en": "Blade Runner 2049",
-              "es": "Blade Runner 2049"
+              "en": "Sharehouse",
+              "es": "Sharehouse"
             },
             "right": {
-              "en": "La La Land",
-              "es": "La La Land"
+              "en": "Uptown Social",
+              "es": "Uptown Social"
             },
-            "correct": "right",
-            "note": {
-              "en": "La La Land: December 16, 2016. Blade Runner 2049: October 6, 2017.",
-              "es": "La La Land: 16 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
-            }
+            "correct": "right"
           },
           {
+            "q": {
+              "en": "What day did Daniel Kuzemka and Olivia Lawrence get married?",
+              "es": "¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?"
+            },
             "left": {
-              "en": "Barbie",
-              "es": "Barbie"
+              "en": "December 12",
+              "es": "12 de diciembre"
             },
             "right": {
-              "en": "First Man",
-              "es": "First Man"
+              "en": "December 11",
+              "es": "11 de diciembre"
             },
-            "correct": "right",
-            "note": {
-              "en": "First Man: October 12, 2018. Barbie: July 21, 2023.",
-              "es": "First Man: 12 de octubre de 2018. Barbie: 21 de julio de 2023."
-            }
-          },
-          {
-            "left": {
-              "en": "Crazy, Stupid, Love",
-              "es": "Crazy, Stupid, Love"
-            },
-            "right": {
-              "en": "The Big Short",
-              "es": "The Big Short"
-            },
-            "correct": "left",
-            "note": {
-              "en": "Crazy, Stupid, Love: July 29, 2011. The Big Short: December 23, 2015.",
-              "es": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 23 de diciembre de 2015."
-            }
-          },
-          {
-            "left": {
-              "en": "The Nice Guys",
-              "es": "The Nice Guys"
-            },
-            "right": {
-              "en": "The Fall Guy",
-              "es": "The Fall Guy"
-            },
-            "correct": "left",
-            "note": {
-              "en": "The Nice Guys: May 20, 2016. The Fall Guy: May 3, 2024.",
-              "es": "The Nice Guys: 20 de mayo de 2016. The Fall Guy: 3 de mayo de 2024."
-            }
+            "correct": "left"
           }
         ],
-        "explain": "The Notebook opened June 25, 2004; Crazy, Stupid, Love July 29, 2011; Drive September 16, 2011; The Big Short December 23, 2015; The Nice Guys May 20, 2016; La La Land December 16, 2016; Blade Runner 2049 October 6, 2017; First Man October 12, 2018; Barbie July 21, 2023; and The Fall Guy May 3, 2024 (US release dates; Box Office Mojo)."
+        "explain": "Congratulations to Daniel and Olivia! Daniel went to Clemson first for college, he and Olivia met at Uptown Social, and they got married on December 12."
       },
       {
         "type": "reveal",

@@ -5271,35 +5271,25 @@ window.CONTENT_ES = {
     // 2026-12-15.
     [
       {
-        "prompt": "Películas de Ryan Gosling: ¿cuál se estrenó primero?",
+        "prompt": "Homenaje a Dan: ¡felicidades a los recién casados!",
         "rounds": [
           {
-            "left": "The Notebook",
-            "right": "Drive",
-            "note": "The Notebook: 25 de junio de 2004. Drive: 16 de septiembre de 2011."
+            "q": "¿A qué universidad fue primero Daniel Kuzemka?",
+            "left": "Clemson",
+            "right": "UNC Charlotte"
           },
           {
-            "left": "Blade Runner 2049",
-            "right": "La La Land",
-            "note": "La La Land: 16 de diciembre de 2016. Blade Runner 2049: 6 de octubre de 2017."
+            "q": "¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence?",
+            "left": "Sharehouse",
+            "right": "Uptown Social"
           },
           {
-            "left": "Barbie",
-            "right": "First Man",
-            "note": "First Man: 12 de octubre de 2018. Barbie: 21 de julio de 2023."
-          },
-          {
-            "left": "Crazy, Stupid, Love",
-            "right": "The Big Short",
-            "note": "Crazy, Stupid, Love: 29 de julio de 2011. The Big Short: 23 de diciembre de 2015."
-          },
-          {
-            "left": "The Nice Guys",
-            "right": "The Fall Guy",
-            "note": "The Nice Guys: 20 de mayo de 2016. The Fall Guy: 3 de mayo de 2024."
+            "q": "¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?",
+            "left": "12 de diciembre",
+            "right": "11 de diciembre"
           }
         ],
-        "explain": "The Notebook se estrenó el 25 de junio de 2004; Crazy, Stupid, Love el 29 de julio de 2011; Drive el 16 de septiembre de 2011; The Big Short el 23 de diciembre de 2015; The Nice Guys el 20 de mayo de 2016; La La Land el 16 de diciembre de 2016; Blade Runner 2049 el 6 de octubre de 2017; First Man el 12 de octubre de 2018; Barbie el 21 de julio de 2023 y The Fall Guy el 3 de mayo de 2024 (fechas de estreno en EE. UU.; Box Office Mojo)."
+        "explain": "¡Felicidades a Daniel y Olivia! Daniel fue primero a Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre."
       },
       {
         "prompt": "Identifica a este cantante por las pistas de su carrera.",

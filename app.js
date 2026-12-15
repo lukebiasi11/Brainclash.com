@@ -2079,9 +2079,10 @@ function pairQuestion(body, q, value, seconds, done) {
   const pairDiff = typeDiff(q); if (pairDiff) body.append(pairDiff);
   body.append(h("p", { class: "prompt" }, pairLabel(q.prompt || "")));
   const meta = h("p", { class: "pair-meta" });
+  const roundQ = h("p", { class: "pair-q" }); // optional per-round question (Dec 15 "Tribute to Dan"); hidden unless a round has "q"
   const cards = h("div", { class: "pair-cards" });
   const note = h("p", { class: "pair-note" });
-  body.append(meta, cards, note);
+  body.append(meta, roundQ, cards, note);
   const bar = actionBar(body);
   const roundSecs = pairRoundSeconds(q, seconds);
   let roundTimer = null;
@@ -2101,6 +2102,8 @@ function pairQuestion(body, q, value, seconds, done) {
     awaiting = false;
     body.querySelectorAll(":scope > .ans-pop").forEach(el => el.remove());
     meta.textContent = tr("Round {0} of {1}", i + 1, n);
+    const rq = r.q != null ? pairLabel(r.q) : "";
+    roundQ.textContent = rq; roundQ.hidden = !rq;
     note.textContent = "";
     note.className = "pair-note";
     cards.replaceChildren();
