@@ -147,7 +147,7 @@ t("dec13 slot 5 name", sandbox.DGScore.slot5Name(D), "Think Fast");
 const s12 = B.getDailySet("2026-12-12");
 t("dec12 still serves Taj Mahal / Dubrovnik, space timeline, Romo, WINTER", [s12.worldRush.pins[0].name, s12.history.theme, s12.sports[2].answer, s12.anagram.letters].join("|"), "Taj Mahal, India|Modern space milestones|Tony Romo|WINTER");
 t("dec11 still serves Patagonia + sports timeline", B.getDailySet("2026-12-11").history.theme, "Unforgettable sports moments");
-t("dec14+ keep their rotation picks (Dec 14 Word Bridge 0, Dec 15 Clusters 0, Dec 18 Unscramble 1)", [B.getDailySet("2026-12-14").wordBridge === C.wordBridge[0], B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-18").wordFlip === C.wordFlip[1]].join(), "true,true,true");
+t("dec14+ keep their rotation picks (Dec 14 Word Bridge 0, Dec 18 Unscramble 1); Dec 15 now pins the new harder Clusters set connections[17], Luke Dec 14)", [B.getDailySet("2026-12-14").wordBridge === C.wordBridge[0], B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-18").wordFlip === C.wordFlip[1]].join(), "true,false,true");
 // Five categories and 5,000 max
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
 t("dec13 day max is 5,000 (5 categories x 1,000)", day, 5000);

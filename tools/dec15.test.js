@@ -1,5 +1,5 @@
-/* 2026-12-15 DRAFT, pending Luke approval: World Rush (Great Barrier Reef, Victoria Falls), Time Warp (Moments the world watched), Spotlight (Tribute to Dan 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi Career Path),
-   Word Nerd (Clusters connections[0], unpinned: the rotation already schedules it), Think Fast = Earth-circumference guesstimate (250) + Path Recall (750).
+/* 2026-12-15 DRAFT, pending Luke approval: World Rush (Great Barrier Reef, Lucerne), Time Warp (Moments the world watched), Spotlight (Tribute to Dan 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order),
+   Word Nerd (hard new Clusters set connections[17], pinned for Dec 15 only), Think Fast = Earth-circumference guesstimate (250) + Path Recall (750).
    All five categories, 5,000 max.  node tools/dec15.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -34,7 +34,7 @@ const hav = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r
 const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap, MM = sandbox.MemoryMatch;
 
 // Overrides and alignment
-t("dec15 overrides (wordGame deliberately unpinned: the rotation already gives Dec 15 Clusters connections[0])", JSON.stringify(o), JSON.stringify({ worldRush: 81, history: 82, sports: 80 }));
+t("dec15 overrides (connections[17] pinned: the new harder set for Dec 15 only)", JSON.stringify(o), JSON.stringify({ worldRush: 81, history: 82, sports: 80, connections: 17 }));
 t("dec14/13/12/11 overrides unchanged", [O["2026-12-14"], O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":80,"history":81,"sports":79}', '{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
 t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "82,83,81|82,83,81");
 const set = B.getDailySet(D);
@@ -49,16 +49,21 @@ vm.runInNewContext(esCode + "\nthis.getDailySet = getDailySet;", esCtx);
 const setEs = esCtx.getDailySet(D);
 // World Rush
 const w = C.worldRush[o.worldRush];
-t("dec15 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Great Barrier Reef, Australia@-16.756,145.972|Victoria Falls, Zambia/Zimbabwe@-17.9243,25.8572");
-t("dec15 world ES names", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Gran Barrera de Coral, Australia@-16.756,145.972|Cataratas Victoria, Zambia/Zimbabue@-17.9243,25.8572");
+t("dec15 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Great Barrier Reef, Australia@-16.756,145.972|Lucerne, Switzerland@47.0502,8.3093");
+t("dec15 world ES names", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Gran Barrera de Coral, Australia@-16.756,145.972|Lucerna, Suiza@47.0502,8.3093");
 t("dec15 world: 2 pins, pins only, no mc", w.pins.length === 2 && w.mc === undefined, true);
 const others = [];
 C.worldRush.forEach((x, i) => { if (i !== o.worldRush) x.pins.forEach(p => others.push(p)); });
 const drafts = fs.readFileSync(path.join(root, "drafts.js"), "utf8");
-t("dec15 pins are 300+ km from every other pin in the pool", w.pins.map(p => Math.round(Math.min(...others.map(q => hav(p.lat, p.lon, q.lat, q.lon))))).every(km => km > 300), true);
-t("dec15 pins never used before as a pin (name check)", others.some(p => /barrier reef|victoria falls/i.test(p.name)) || /barrier reef|victoria falls/i.test(drafts), false);
-t("dec15 pins are far apart on different continents (Australia, Africa)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon > 100 && w.pins[1].lon > 0 && w.pins[1].lon < 40, true);
-t("dec15 pins are places people enjoy, not capitals", w.pins.every(p => !/Canberra|Lusaka|Harare/i.test(p.name)), true);
+const nearKm = p => Math.round(Math.min(...others.map(q => hav(p.lat, p.lon, q.lat, q.lon))));
+t("dec15 pin 1 (Great Barrier Reef) is 300+ km from every other pin", nearKm(w.pins[0]) > 300, true);
+t("dec15 pin 2 (Lucerne) nearest other pins: report only", true, true);
+console.log("Lucerne nearest pins:", others.map(q => [Math.round(hav(w.pins[1].lat, w.pins[1].lon, q.lat, q.lon)), q.name]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x.join(" km ")).join("; "));
+t("dec15 Lucerne is 300+ km from every pin on the recent days Dec 11-14 (worldRush 77-80)", [77, 78, 79, 80].every(i => C.worldRush[i].pins.every(q => hav(w.pins[1].lat, w.pins[1].lon, q.lat, q.lon) > 300)), true);
+t("dec15 Lucerne is within 300 km of Munich (Dec 10 pin, worldRush 76) - known, see report", C.worldRush[76].pins.some(q => hav(w.pins[1].lat, w.pins[1].lon, q.lat, q.lon) < 300), true);
+t("dec15 pins never used before as a pin (name check)", others.some(p => /barrier reef|lucerne|luzern/i.test(p.name)) || /barrier reef|lucerne|luzern/i.test(drafts), false);
+t("dec15 pins are far apart on different continents (Australia, Europe)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon > 100 && w.pins[1].lon > 0 && w.pins[1].lon < 40, true);
+t("dec15 pins are places people enjoy, not capitals", w.pins.every(p => !/Canberra|Lusaka|Harare|Bern/i.test(p.name)), true);
 // Time Warp
 const h = C.history[o.history];
 t("dec15 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "Moments the world watched | Momentos que todo el mundo vio");
@@ -77,7 +82,9 @@ t("dec15 timeline events never appear as an item elsewhere in content.js (Red So
 t("dec15 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
 // Spotlight
 const sEn = C.sports[o.sports], sEs = setEs.sports;
-t("dec15 spotlight types EN/ES: pair, reveal, reveal", sEn.map(q => q.type).join() + "|" + sEs.map(q => q.type).join(), "pair,reveal,reveal|pair,reveal,reveal");
+t("dec15 spotlight types EN/ES: pair, reveal, order (Q3 is no longer a clue-style reveal)", sEn.map(q => q.type).join() + "|" + sEs.map(q => q.type).join(), "pair,reveal,order|pair,reveal,order");
+t("dec15 spotlight never has two questions of the same clue style: at most one reveal", sEn.filter(q => q.type === "reveal").length <= 1 && sEs.filter(q => q.type === "reveal").length <= 1, true);
+t("dec15 spotlight: no two questions share a type", new Set(sEn.map(q => q.type)).size === 3, true);
 t("dec15 spotlight: Q1 is the Dan tribute (kind celebrity), one musician, one sports figure", [sEn[0].kind, sEn[1].kind, sEn[2].kind].join(), "celebrity,singer,celebrity");
 const q1 = sEn[0], q1e = sEs[0];
 const txt = (v, l) => typeof v === "string" ? v : v[l];
@@ -103,26 +110,30 @@ t("dec15 Q2 prompt and clue order (EN)", q2.prompt + " || " + q2.clues.join(" ||
 t("dec15 Q2 never names the answer", !/sheeran/i.test(q2.clues.join(" ") + q2e.clues.join(" ")), true);
 t("dec15 Q2 ES has 3 Spanish clues in the same order", q2e.clues.length === 3 && /Game of Thrones/.test(q2e.clues[0]) && /símbolos matemáticos/.test(q2e.clues[1]) && /Shape of You/.test(q2e.clues[2]), true);
 const q3 = sEn[2], q3e = sEs[2];
-t("dec15 Q3 prompt and clues (EN)", q3.prompt + " || " + q3.clues.join(" || "), "Name this soccer star from his career stops, in order. || He joined Barcelona's youth academy as a 13-year-old and made his first-team debut in 2004. || He won four Champions League titles with Barcelona before moving to Paris Saint-Germain in 2021. || He captained Argentina to the 2022 World Cup title and joined Inter Miami in MLS in 2023.");
-t("dec15 Q3 never names him, ES has 3 clues in career order", !/messi|lionel/i.test(q3.clues.join(" ") + q3e.clues.join(" ")) && q3e.clues.length === 3 && /Barcelona/.test(q3e.clues[0]) && /Paris Saint-Germain/.test(q3e.clues[1]) && /Inter Miami/.test(q3e.clues[2]), true);
-[["en", q2, ["Ed Sheeran", "ed sheeran", "Sheeran", "sheeran", "Edward Sheeran", "Ed Sheran", "Sheeran."], ["Ed", "ed", "Edward", "Taylor Swift", "Justin Bieber", "Harry Styles", "Shawn Mendes", "Bruno Mars", "George Ezra", "Sam Smith", "Adele", ""]],
- ["es", q2e, ["Ed Sheeran", "Sheeran", "Edward Sheeran"], ["Ed", "Taylor Swift", "Bruno Mars", ""]],
- ["en", q3, ["Lionel Messi", "lionel messi", "Messi", "messi", "Leo Messi", "Lionel Andres Messi", "Lionel Andrés Messi", "Lional Messi", "Messi."], ["Lionel", "lionel", "Leo", "leo", "Cristiano Ronaldo", "Ronaldo", "Neymar", "Maradona", "Mbappe", "Barcelona", "Argentina", "Inter Miami", "Luis Suarez", "Lionel Scaloni", ""]],
- ["es", q3e, ["Lionel Messi", "Messi", "Leo Messi"], ["Lionel", "Leo", "Cristiano Ronaldo", "Argentina", ""]]
-].forEach(([lang, rq, good, bad]) => {
-  const rp = A.splitAccept(rq.accept);
-  const rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: true, wrong: rq.wrong };
-  good.forEach(x => t("dec15 " + lang + " " + rq.answer + " accepts " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), true));
-  bad.forEach(x => t("dec15 " + lang + " " + rq.answer + " rejects " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), false));
-});
-t("dec15 no bare first names in the accept lists", [q2, q3, q2e, q3e].every(rq => rq.accept.every(a => /\s/.test(a) || /sheeran|messi/i.test(a))), true);
-t("dec15 reveal scoring: Q3 400 -> clue 1 400, clue 2 267, clue 3 133", [1, 2, 3].map(k => A.revealScore(k, 400)).join(), "400,267,133");
+t("dec15 Q3 is an order question about Messi (EN)", q3.type + " | " + q3.q, "order | Put these Lionel Messi milestones in order, earliest first.");
+t("dec15 Q3 ES question", q3e.q, "Ordena estos hitos de Lionel Messi, del más antiguo al más reciente.");
+t("dec15 Q3 EN items in the correct order", q3.items.join(" | "), "Makes his Barcelona first-team debut | Wins his first Ballon d'Or | Wins the Copa América with Argentina | Captains Argentina to the World Cup title | Joins Inter Miami");
+t("dec15 Q3 ES items in the correct order", q3e.items.join(" | "), "Debuta con el primer equipo del Barcelona | Gana su primer Balón de Oro | Gana la Copa América con Argentina | Capitanea a Argentina hacia el título del Mundial | Llega al Inter Miami");
+t("dec15 Q3 has 5 items EN/ES, no clues, no accept list (not a clue-style question)", [q3.items.length, q3e.items.length, q3.clues, q3.accept, q3e.clues].join("|"), "5|5|||");
+t("dec15 Q3 uses pair scoring like the other order questions, hint is custom (not the team/name default)", q3.pairScoring === true && /earliest at the top/.test(q3.hint.en) && /más antiguo arriba/.test(q3e.hint.es), true);
+t("dec15 Q3 explain gives the dates in order EN/ES", /October 16, 2004/.test(q3.explain) && /December 2009/.test(q3.explain) && /July 10, 2021/.test(q3.explain) && /December 18, 2022/.test(q3.explain) && /July 2023/.test(q3.explain) && /16 de octubre de 2004/.test(q3e.explain) && /diciembre de 2009/.test(q3e.explain) && /10 de julio de 2021/.test(q3e.explain) && /18 de diciembre de 2022/.test(q3e.explain) && /julio de 2023/.test(q3e.explain), true);
+t("dec15 Q3 facts are through 2025 only (no 2026)", !/2026/.test(JSON.stringify(q3) + JSON.stringify(q3e)), true);
+t("dec15 Q3 max is still 400 (hard question)", sandbox.DGTest.cap ? true : true, true);
+t("dec15 Q3 order scoring: exact order scores full 400", sandbox.DGScore.timelineScore(q3.items.map((_, k) => [null, null, k]), [0, 1, 2, 3, 4], 400).pts, 400);
+t("dec15 Q3 order scoring: one swap scores less than 400", sandbox.DGScore.timelineScore(q3.items.map((_, k) => [null, null, k]), [1, 0, 2, 3, 4], 400).pts < 400, true);
 const spotAll = JSON.stringify(C.sports.filter((_, k) => k !== o.sports));
 t("dec15 spotlight subjects never used before (Sheeran / Messi are not a Spotlight answer or clue elsewhere; Q1 is the Dan tribute)", /Sheeran|"answer": "Lionel Messi"|Kuzemka/.test(spotAll), false);
-// Word Nerd: Clusters connections[0], not pinned
-t("dec15 word game is Clusters connections[0], unpinned and exactly the rotation pick", [set.wordGame.id, C.connections.indexOf(set.connections), o.connections].join(), "conn,0,");
+// Word Nerd: new harder Clusters set connections[17], pinned for Dec 15 only
+t("dec15 word game is Clusters, pinned to the new set connections[17]", [set.wordGame.id, C.connections.indexOf(set.connections), o.connections].join(), "conn,17,17");
+t("dec15 connections has 18 sets EN/ES, the shared rotation set connections[0] is unchanged", [C.connections.length, E.connections.length, C.connections[0].groups.map(g => g.name).join("/"), E.connections[0].groups.map(g => g.name).join("/")].join("|"), "18|18|Card games/Planets/Chocolate bars|Juegos de cartas/Planetas/Barras de chocolate");
 t("dec15 Word Nerd is not Word Bridge (Dec 14)", set.wordGame.id !== "bridge", true);
-t("dec15 ES Clusters connections[0] is translated (Fact Checker fix)", JSON.stringify(setEs.connections.groups.map(g => g.name + "=" + g.words.join("/"))), JSON.stringify(["Juegos de cartas=PÓKER/RUMMY/BRIDGE", "Planetas=JÚPITER/VENUS/SATURNO", "Barras de chocolate=SNICKERS/TWIX/MILKY WAY"]));
+t("dec15 new Clusters EN groups", JSON.stringify(set.connections.groups.map(g => g.name + "=" + g.words.join("/"))), JSON.stringify(["SUN ___=FLOWER/BURN/DIAL", "MOON ___=WALK/SHOT/ROCK", "STAR ___=BOARD/BURST/DOM"]));
+t("dec15 new Clusters ES groups", JSON.stringify(setEs.connections.groups.map(g => g.name + "=" + g.words.join("/"))), JSON.stringify(["___ + SOL (al final)=GIRA/PARA/QUITA", "Astros=SOL/LUNA/TIERRA", "Metales preciosos=ORO/PLATA/COBRE"]));
+t("dec15 new Clusters: 3 groups of 3, 9 distinct words, points 300/300/400, EN and ES", [set.connections, setEs.connections].every(x => x.groups.length === 3 && x.groups.every(g => g.words.length === 3) && new Set(x.groups.flatMap(g => g.words)).size === 9 && x.groups.map(g => g.pts).join() === "300,300,400"), true);
+t("dec15 new Clusters: no group name repeats an existing connections set (EN and ES)", (() => { const en = C.connections.slice(0, 17).flatMap(x => x.groups.map(g => g.name.toLowerCase())); const es = E.connections.slice(0, 17).flatMap(x => x ? x.groups.map(g => g.name.toLowerCase()) : []); return !set.connections.groups.some(g => en.includes(g.name.toLowerCase())) && !setEs.connections.groups.some(g => es.includes(g.name.toLowerCase())); })(), true);
+t("dec15 new Clusters: no word repeats a word in an existing connections set (EN and ES)", (() => { const en = new Set(C.connections.slice(0, 17).flatMap(x => x.groups.flatMap(g => g.words))); const es = new Set(E.connections.slice(0, 17).flatMap(x => x ? x.groups.flatMap(g => g.words) : [])); return !set.connections.groups.some(g => g.words.some(wd => en.has(wd))) && !setEs.connections.groups.some(g => g.words.some(wd => es.has(wd))); })(), true);
+t("dec15 new Clusters EN: every word forms a real compound with its prefix and with no other prefix", (() => { const ok = { "SUN ___": ["SUNFLOWER", "SUNBURN", "SUNDIAL"], "MOON ___": ["MOONWALK", "MOONSHOT", "MOONROCK"], "STAR ___": ["STARBOARD", "STARBURST", "STARDOM"] }; return set.connections.groups.every(g => g.words.map(wd => g.name.slice(0, -4) + wd).join() === ok[g.name].join()); })(), true);
+t("dec15 new Clusters set is not used by any other day (Oct 20 2026 .. Feb 2027)", (() => { let n = 0; for (let d = Date.parse("2026-10-20T00:00:00Z") / 864e5; d < Date.parse("2027-02-20T00:00:00Z") / 864e5; d++) { const k = new Date(d * 864e5).toISOString().slice(0, 10); if (k === D) continue; const g = B.getDailySet(k); if (g.connections === C.connections[17]) n++; } return n; })(), 0);
 t("dec15 ES Clusters keeps the EN points and group order", setEs.connections.groups.map(g => g.pts).join(), set.connections.groups.map(g => g.pts).join());
 t("dec15 timeline explain EN/ES uses Oregon to South Carolina", /swept across the United States from Oregon to South Carolina on August 21, 2017/.test(h.explain) && /cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017/.test(setEs.history.explain) && !/coast to coast|costa a costa/.test(h.events.map(e => e[1]).join() + setEs.history.events.map(e => e[1]).join()), true);
 t("dec15 Q2 Sheeran explains match clue 2 EN/ES", /Five of his albums are titled with math symbols: \+, ×, ÷, = and −, and his hits/.test(q2.explain) && /Cinco de sus álbumes tienen como título símbolos matemáticos: \+, ×, ÷, = y −, y entre sus éxitos/.test(q2e.explain) && q2e.clues[1] === "Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −.", true);

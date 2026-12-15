@@ -877,7 +877,7 @@ window.CONTENT_ES = {
           "name": "Gran Barrera de Coral, Australia"
         },
         {
-          "name": "Cataratas Victoria, Zambia/Zimbabue"
+          "name": "Lucerna, Suiza"
         }
       ]
     }
@@ -5321,34 +5321,23 @@ window.CONTENT_ES = {
         "explain": "Ed Sheeran hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en Yesterday (2019). Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −, y entre sus éxitos están \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\" (Wikipedia; Official Charts Company)."
       },
       {
-        "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
-        "clues": [
-          "Entró a las inferiores del Barcelona a los 13 años y debutó con el primer equipo en 2004.",
-          "Ganó cuatro Champions League con el Barcelona antes de pasar al Paris Saint-Germain en 2021.",
-          "Capitaneó a Argentina hacia el título del Mundial de 2022 y llegó al Inter Miami de la MLS en 2023."
+        "type": "order",
+        "kind": "celebrity",
+        "visual": "⚽",
+        "pairScoring": true,
+        "q": "Ordena estos hitos de Lionel Messi, del más antiguo al más reciente.",
+        "items": [
+          "Debuta con el primer equipo del Barcelona",
+          "Gana su primer Balón de Oro",
+          "Gana la Copa América con Argentina",
+          "Capitanea a Argentina hacia el título del Mundial",
+          "Llega al Inter Miami"
         ],
-        "answer": "Lionel Messi",
-        "accept": [
-          "Lionel Messi",
-          "Messi",
-          "Leo Messi",
-          "Lionel Andres Messi",
-          "Lionel Andrés Messi",
-          "Lional Messi",
-          "Lionel Mesi"
-        ],
-        "wrong": [
-          "cristiano ronaldo",
-          "ronaldo",
-          "neymar",
-          "maradona",
-          "mbappe",
-          "luis suarez",
-          "lionel",
-          "leo",
-          "di maria"
-        ],
-        "explain": "Lionel Messi entró a las inferiores del Barcelona a los 13 años, debutó con el primer equipo en 2004, ganó cuatro Champions League con el Barcelona y pasó al Paris Saint-Germain en 2021. Capitaneó a Argentina hacia el Mundial de 2022 y llegó al Inter Miami en 2023 (FC Barcelona; FIFA; Wikipedia)."
+        "hint": {
+          "en": "Drag the milestones into order, earliest at the top.",
+          "es": "Arrastra los hitos en orden, el más antiguo arriba."
+        },
+        "explain": "Messi debutó con el primer equipo del Barcelona el 16 de octubre de 2004 y ganó su primer Balón de Oro en diciembre de 2009. Ganó la Copa América con Argentina el 10 de julio de 2021, capitaneó a Argentina hacia el título del Mundial el 18 de diciembre de 2022 y llegó al Inter Miami en julio de 2023 (FC Barcelona; Balón de Oro; FIFA; Wikipedia)."
       }
     ]
 
@@ -6641,6 +6630,37 @@ window.CONTENT_ES = {
           "CUBITO DE HIELO",
           "NIEVE",
           "PALETA HELADA"
+        ],
+        "pts": 400
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "___ + SOL (al final)",
+        "words": [
+          "GIRA",
+          "PARA",
+          "QUITA"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Astros",
+        "words": [
+          "SOL",
+          "LUNA",
+          "TIERRA"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Metales preciosos",
+        "words": [
+          "ORO",
+          "PLATA",
+          "COBRE"
         ],
         "pts": 400
       }

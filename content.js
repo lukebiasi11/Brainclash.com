@@ -1525,7 +1525,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-15 DRAFT, pending Luke approval: 2 pins (Great Barrier Reef, Australia easy; Victoria Falls, Zambia/Zimbabwe medium-hard). Famous places people enjoy, no capitals, different continents.
+    // 2026-12-15 DRAFT, pending Luke approval: 2 pins (Great Barrier Reef, Australia easy; Lucerne, Switzerland medium-hard; Luke, Dec 14: Lucerne replaces Victoria Falls). Famous places people enjoy, no capitals, different continents.
     {
       "pins": [
         {
@@ -1534,9 +1534,9 @@ window.CONTENT = {
           "lon": 145.972
         },
         {
-          "name": "Victoria Falls, Zambia/Zimbabwe",
-          "lat": -17.9243,
-          "lon": 25.8572
+          "name": "Lucerne, Switzerland",
+          "lat": 47.0502,
+          "lon": 8.3093
         }
       ]
     }
@@ -6240,7 +6240,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: Q1 "Tribute to Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), soccer Career Path (Lionel Messi). Q1 was first a Ryan Gosling movies Which-opened-first item; Luke changed it (Dec 14).
+    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: Q1 "Tribute to Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), Lionel Messi milestones in order (order format, 400 max; Luke, Dec 14: no two clue-style questions). Q1 was first a Ryan Gosling movies Which-opened-first item; Luke changed it (Dec 14).
     [
       {
         "type": "pair",
@@ -6332,37 +6332,23 @@ window.CONTENT = {
         "explain": "Ed Sheeran had a cameo in Game of Thrones in 2017 and played himself in Yesterday (2019). Five of his albums are titled with math symbols: +, ×, ÷, = and −, and his hits include \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\" (Wikipedia; Official Charts Company)."
       },
       {
-        "type": "reveal",
+        "type": "order",
         "kind": "celebrity",
         "visual": "⚽",
-        "prompt": "Name this soccer star from his career stops, in order.",
-        "clues": [
-          "He joined Barcelona's youth academy as a 13-year-old and made his first-team debut in 2004.",
-          "He won four Champions League titles with Barcelona before moving to Paris Saint-Germain in 2021.",
-          "He captained Argentina to the 2022 World Cup title and joined Inter Miami in MLS in 2023."
+        "pairScoring": true,
+        "q": "Put these Lionel Messi milestones in order, earliest first.",
+        "items": [
+          "Makes his Barcelona first-team debut",
+          "Wins his first Ballon d'Or",
+          "Wins the Copa América with Argentina",
+          "Captains Argentina to the World Cup title",
+          "Joins Inter Miami"
         ],
-        "answer": "Lionel Messi",
-        "accept": [
-          "Lionel Messi",
-          "Messi",
-          "Leo Messi",
-          "Lionel Andres Messi",
-          "Lionel Andrés Messi",
-          "Lional Messi",
-          "Lionel Mesi"
-        ],
-        "wrong": [
-          "cristiano ronaldo",
-          "ronaldo",
-          "neymar",
-          "maradona",
-          "mbappe",
-          "luis suarez",
-          "lionel",
-          "leo",
-          "di maria"
-        ],
-        "explain": "Lionel Messi joined Barcelona's youth academy at 13, debuted for the first team in 2004, won four Champions League titles with Barcelona and moved to Paris Saint-Germain in 2021. He captained Argentina to the 2022 World Cup and joined Inter Miami in 2023 (FC Barcelona; FIFA; Wikipedia)."
+        "hint": {
+          "en": "Drag the milestones into order, earliest at the top.",
+          "es": "Arrastra los hitos en orden, el más antiguo arriba."
+        },
+        "explain": "Messi made his Barcelona first-team debut on October 16, 2004, and won his first Ballon d'Or in December 2009. He won the Copa América with Argentina on July 10, 2021, captained Argentina to the World Cup title on December 18, 2022, and joined Inter Miami in July 2023 (FC Barcelona; Ballon d'Or; FIFA; Wikipedia)."
       }
     ]
 
@@ -6840,8 +6826,39 @@ window.CONTENT = {
           "pts": 400
         }
       ]
+    },
+    // 2026-12-15 DRAFT, pending Luke approval: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). Prefix groups SUN ___ / MOON ___ / STAR ___; ROCK, BOARD and DOM are red herrings.
+    {
+      "groups": [
+        {
+          "name": "SUN ___",
+          "words": [
+            "FLOWER",
+            "BURN",
+            "DIAL"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "MOON ___",
+          "words": [
+            "WALK",
+            "SHOT",
+            "ROCK"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "STAR ___",
+          "words": [
+            "BOARD",
+            "BURST",
+            "DOM"
+          ],
+          "pts": 400
+        }
+      ]
     }
-
   ],
   oddOneOut: [
     [ { words: ["Mercury", "Venus", "Pluto", "Mars"], odd: 2, why: "Pluto isn't a planet (others are planets)" },
@@ -8191,9 +8208,9 @@ window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
 // 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
-// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Victoria Falls), Time Warp ("Moments the world watched"), Spotlight (Ryan Gosling Which came first?, Ed Sheeran reveal ladder, Lionel Messi Career Path).
-// wordGame Clusters connections[0] is already the rotation pick for 2026-12-15, so it is deliberately not pinned (same as Dec 12, 13 and 14).
-window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80};
+// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Ryan Gosling Which came first?, Ed Sheeran reveal ladder, Lionel Messi Career Path).
+// Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
+window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

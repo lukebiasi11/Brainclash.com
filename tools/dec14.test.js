@@ -152,7 +152,7 @@ t("earlier days unchanged: Reaction Tap Dec 13, Memory Match Dec 12, Path Recall
 t("earlier days unchanged: part types Dec 11-14", ["2026-12-11", "2026-12-12", "2026-12-13", D].map(k => TR.partType(k)).join(), "sequence,riddle,guesstimate,riddle");
 t("earlier days unchanged: Dec 13 content", [B.getDailySet("2026-12-13").worldRush.pins[0].name, B.getDailySet("2026-12-13").history.theme, B.getDailySet("2026-12-13").wordGame.id].join("|"), "Great Wall of China (Badaling), China|Toy crazes|flip");
 t("earlier days unchanged: Dec 12 content", [B.getDailySet("2026-12-12").worldRush.pins[0].name, B.getDailySet("2026-12-12").history.theme].join("|"), "Taj Mahal, India|Modern space milestones");
-t("dec15+ keep their rotation picks (Dec 15 Clusters 0, Dec 16 Imposter 0, Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-16").oddOneOut === C.oddOneOut[0], B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-15").wordGame.id, B.getDailySet("2026-12-19").wordGame.id].join(), "true,true,true,conn,bridge");
+t("dec15+ keep their rotation picks (Dec 16 Imposter 0, Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-16").oddOneOut === C.oddOneOut[0], B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-15").wordGame.id, B.getDailySet("2026-12-19").wordGame.id].join(), "false,true,true,conn,bridge");
 // Five categories and 5,000 max
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
 t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
