@@ -1,4 +1,4 @@
-/* 2026-12-16 DRAFT (not yet approved by Luke): World Rush (Mount Everest, Galápagos Islands), Time Warp (Gadgets and apps we can't put down), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
+/* 2026-12-16 DRAFT (not yet approved by Luke): World Rush (Yellowstone, Uluru), Time Warp (Stories that took over the headlines), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
    Word Nerd (new harder Imposter set oddOneOut[16], pinned for Dec 16 only), Think Fast = echo riddle (250) + Memory Match (750).
    All five categories, 5,000 max.  node tools/dec16.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -50,30 +50,31 @@ t("dec16 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7) and
 t("dec16 is labelled as a draft, not approved, in the source", src.includes("2026-12-16 DRAFT (not yet approved by Luke)") && !src.includes("2026-12-16 approved"), true);
 // ---------- World Rush ----------
 const w = C.worldRush[o.worldRush];
-t("dec16 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Yellowstone National Park, Wyoming, USA@44.46,-110.83|Victoria Falls, Zambia/Zimbabwe@-17.9243,25.8572");
-t("dec16 world ES names (coordinates merge from EN)", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Parque Nacional de Yellowstone, Wyoming, EE. UU.@44.46,-110.83|Cataratas Victoria, Zambia/Zimbabue@-17.9243,25.8572");
+t("dec16 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Yellowstone National Park, Wyoming, USA@44.46,-110.83|Uluru (Ayers Rock), Australia@-25.3444,131.0369");
+t("dec16 world ES names (coordinates merge from EN)", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Parque Nacional de Yellowstone, Wyoming, EE. UU.@44.46,-110.83|Uluru (Ayers Rock), Australia@-25.3444,131.0369");
 t("dec16 world: 2 pins, pins only, no mc", w.pins.length === 2 && w.mc === undefined && w.pair === undefined, true);
 const others = [];
 C.worldRush.forEach((x, i) => { if (i !== o.worldRush) (x.pins || []).forEach(p => others.push(p)); });
 const nearest = p => others.map(q => [Math.round(hav(p.lat, p.lon, q.lat, q.lon)), q.name]).sort((a, b) => a[0] - b[0])[0];
-console.log("Yellowstone nearest other pin:", nearest(w.pins[0]).join(" km "), "| Victoria Falls nearest other pin:", nearest(w.pins[1]).join(" km "));
+console.log("Yellowstone nearest other pin:", nearest(w.pins[0]).join(" km "), "| Uluru nearest other pin:", nearest(w.pins[1]).join(" km "));
 t("dec16 both pins are 300+ km from every other pin in the pool", nearest(w.pins[0])[0] > 300 && nearest(w.pins[1])[0] > 300, true);
 t("dec16 both pins are 300+ km from the recent days Dec 11-15 (worldRush 77-81)", [77, 78, 79, 80, 81].every(i => C.worldRush[i].pins.every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) > 300))), true);
-t("dec16 pins never used before as a pin (name check)", others.some(p => /yellowstone|victoria falls/i.test(p.name)), false);
-t("dec16 pins are far apart on different continents (North America, Africa)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon < -60 && w.pins[1].lon > 0 && w.pins[1].lon < 60, true);
-t("dec16 pins are famous sights, not capitals", w.pins.every(p => !/Helena|Cheyenne|Lusaka|Harare/i.test(p.name)), true);
+t("dec16 pins never used before as a pin (name check; Victoria Falls was rejected by Luke on Dec 14 and must never come back)", others.some(p => /yellowstone|uluru|ayers rock|victoria falls/i.test(p.name)) || w.pins.some(p => /victoria falls/i.test(p.name)), false);
+t("dec16 pins are far apart on different continents (North America, Australia)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon < -60 && w.pins[1].lat < 0 && w.pins[1].lon > 100, true);
+t("dec16 pins are famous sights, not capitals", w.pins.every(p => !/Helena|Cheyenne|Canberra|Lusaka|Harare/i.test(p.name)), true);
 // ---------- Time Warp ----------
 const h = C.history[o.history];
-t("dec16 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "Gadgets and apps we can't put down | Aparatos y apps de los que no podemos despegarnos");
-t("dec16 timeline years", h.events.map(e => e[2]).join(), "2001,2007,2010,2014,2016");
-t("dec16 timeline runs from the early 2000s to the 2010s, increasing, gaps of at least 2 years", h.type === "timeline" && h.events.length === 5 && h.events[0][2] <= 2001 && h.events[4][2] >= 2013 && h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2), true);
-t("dec16 timeline EN events", h.events.map(e => e[1]).join(" | "), "Apple introduces the iPod | Steve Jobs unveils the first iPhone | The photo-sharing app Instagram launches | Amazon introduces the Echo smart speaker with Alexa | Apple announces its wireless AirPods");
-t("dec16 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "Apple presenta el iPod | Steve Jobs presenta el primer iPhone | Se lanza Instagram, la app para compartir fotos | Amazon presenta el altavoz inteligente Echo con Alexa | Apple anuncia sus AirPods inalámbricos");
+t("dec16 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "Stories that took over the headlines | Historias que coparon los titulares");
+t("dec16 timeline years", h.events.map(e => e[2]).join(), "1997,2010,2012,2014,2020");
+t("dec16 timeline runs from the late 1990s to 2020, increasing, gaps of at least 2 years (13, 2, 2, 6)", h.type === "timeline" && h.events.length === 5 && h.events[0][2] <= 2001 && h.events[0][2] >= 1996 && h.events[4][2] >= 2013 && h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2), true);
+t("dec16 timeline EN events", h.events.map(e => e[1]).join(" | "), "Princess Diana dies in a car crash in Paris | The Deepwater Horizon rig explodes, causing the BP oil spill in the Gulf of Mexico | Superstorm Sandy slams into the U.S. East Coast | The ALS Ice Bucket Challenge takes over social media | Joe Biden is elected U.S. president");
+t("dec16 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "La princesa Diana muere en un accidente de coche en París | La plataforma Deepwater Horizon explota y provoca el vertido de petróleo de BP en el golfo de México | La supertormenta Sandy golpea la costa este de Estados Unidos | El reto del cubo de agua helada contra la ELA arrasa en las redes sociales | Joe Biden es elegido presidente de Estados Unidos");
 t("dec16 timeline ES keeps emoji and years", setEs.history.events.map(e => e[0] + e[2]).join(), h.events.map(e => e[0] + e[2]).join());
-t("dec16 timeline avoids every banned or already-used subject", !/berlin wall|lehman|mandela|covid|brexit|thai cave|katrina|facebook|youtube|bin laden|chatgpt|cubs|pok[eé]mon|diana|deep blue|pope|royal wedding|inaugurat|ipad|apple watch|nintendo switch|napster|itunes|android|disney\+|threads|snapchat|angry birds|bitcoin|florida|beijing|chilean|eclipse|brady/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
-t("dec16 timeline explain EN/ES carries every exact date", /October 23, 2001/.test(h.explain) && /January 9, 2007/.test(h.explain) && /October 6, 2010/.test(h.explain) && /November 6, 2014/.test(h.explain) && /September 7, 2016/.test(h.explain) && /23 de octubre de 2001/.test(setEs.history.explain) && /9 de enero de 2007/.test(setEs.history.explain) && /6 de octubre de 2010/.test(setEs.history.explain) && /6 de noviembre de 2014/.test(setEs.history.explain) && /7 de septiembre de 2016/.test(setEs.history.explain), true);
+t("dec16 timeline avoids every banned or already-used subject", !/berlin wall|lehman|mandela|covid|pandemic|brexit|thai cave|katrina|facebook|youtube|bin laden|chatgpt|cubs|pok[eé]mon|deep blue|pope|royal wedding|ipad|apple watch|nintendo switch|napster|itunes|android|disney\+|threads|snapchat|angry birds|bitcoin|florida|beijing|chilean|eclipse|brady|trump|clinton|saddam|jackson|tsunami|japan|9\/11|september 11|gadget|ipod|iphone|instagram|airpods|echo|alexa/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
+t("dec16 timeline explain EN/ES carries every exact date", /August 31, 1997/.test(h.explain) && /April 20, 2010/.test(h.explain) && /July 15, 2010/.test(h.explain) && /October 29, 2012/.test(h.explain) && /July 31, 2014/.test(h.explain) && /November 7, 2020/.test(h.explain) && /31 de agosto de 1997/.test(setEs.history.explain) && /20 de abril de 2010/.test(setEs.history.explain) && /15 de julio de 2010/.test(setEs.history.explain) && /29 de octubre de 2012/.test(setEs.history.explain) && /31 de julio de 2014/.test(setEs.history.explain) && /7 de noviembre de 2020/.test(setEs.history.explain), true);
 const playedEvents = []; for (let d = Date.parse("2026-10-23T00:00:00Z") / 864e5; d <= Date.parse("2026-12-15T00:00:00Z") / 864e5; d++) { const x = B.getDailySet(new Date(d * 864e5).toISOString().slice(0, 10)).history; [].concat(x.events || [], x.r1 ? x.r1.events : [], x.r2 ? x.r2.events : []).forEach(e => playedEvents.push(String(e[1]).toLowerCase())); }
-t("dec16 timeline events were never played on any live day (Oct 23 - Dec 15)", playedEvents.length > 200 && /\bipod\b|\biphone\b|instagram|\balexa\b|airpods|\becho\b/.test(playedEvents.join("\n")), false);
+t("dec16 timeline events were never played on any live day (Oct 23 - Dec 15) and the gadgets and apps timeline is gone", playedEvents.length > 200 && /princess diana|deepwater|\bbp oil|sandy|ice bucket|biden/.test(playedEvents.join("\n")), false);
+t("dec16 timeline no longer contains the replaced gadgets and apps events", /ipod|iphone|instagram|airpods|alexa/i.test(JSON.stringify(h) + JSON.stringify(setEs.history) + src.slice(src.indexOf("2026-12-16 DRAFT"), src.indexOf("2026-12-16 DRAFT") + 900)), false);
 t("dec16 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
 // ---------- Spotlight ----------
 const sEn = C.sports[o.sports], sEs = setEs.sports;

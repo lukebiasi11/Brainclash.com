@@ -889,7 +889,7 @@ window.CONTENT_ES = {
           "name": "Parque Nacional de Yellowstone, Wyoming, EE. UU."
         },
         {
-          "name": "Cataratas Victoria, Zambia/Zimbabue"
+          "name": "Uluru (Ayers Rock), Australia"
         }
       ]
     }
@@ -2937,35 +2937,35 @@ window.CONTENT_ES = {
 
     // 2026-12-16.
     {
-      "theme": "Aparatos y apps de los que no podemos despegarnos",
+      "theme": "Historias que coparon los titulares",
       "events": [
         [
           null,
-          "Apple presenta el iPod",
+          "La princesa Diana muere en un accidente de coche en París",
           null
         ],
         [
           null,
-          "Steve Jobs presenta el primer iPhone",
+          "La plataforma Deepwater Horizon explota y provoca el vertido de petróleo de BP en el golfo de México",
           null
         ],
         [
           null,
-          "Se lanza Instagram, la app para compartir fotos",
+          "La supertormenta Sandy golpea la costa este de Estados Unidos",
           null
         ],
         [
           null,
-          "Amazon presenta el altavoz inteligente Echo con Alexa",
+          "El reto del cubo de agua helada contra la ELA arrasa en las redes sociales",
           null
         ],
         [
           null,
-          "Apple anuncia sus AirPods inalámbricos",
+          "Joe Biden es elegido presidente de Estados Unidos",
           null
         ]
       ],
-      "explain": "Apple presentó el iPod el 23 de octubre de 2001 (Apple). Steve Jobs presentó el iPhone el 9 de enero de 2007 (Apple). Instagram se lanzó el 6 de octubre de 2010 (Instagram; TechCrunch). Amazon anunció el Echo, el primer altavoz inteligente con Alexa, el 6 de noviembre de 2014 (Amazon; Reuters). Apple anunció los AirPods inalámbricos el 7 de septiembre de 2016 (Apple)."
+      "explain": "La princesa Diana murió en un accidente de coche en París el 31 de agosto de 1997 (BBC; Familia Real). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El reto del cubo de agua helada contra la ELA se hizo viral en agosto de 2014, después de que Pete Frates publicara su vídeo el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
     }
 
   ], "sports": [

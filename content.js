@@ -1541,7 +1541,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins (Yellowstone National Park easy; Victoria Falls medium-hard). Famous sights, no capitals, 300+ km from every pin used before.
+    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins (Yellowstone National Park easy; Uluru, Australia medium-hard; Luke rejected Victoria Falls on Dec 14). Famous sights, no capitals, 300+ km from every pin used before.
     {
       "pins": [
         {
@@ -1550,9 +1550,9 @@ window.CONTENT = {
           "lon": -110.83
         },
         {
-          "name": "Victoria Falls, Zambia/Zimbabwe",
-          "lat": -17.9243,
-          "lon": 25.8572
+          "name": "Uluru (Ayers Rock), Australia",
+          "lat": -25.3444,
+          "lon": 131.0369
         }
       ]
     }
@@ -3267,38 +3267,38 @@ window.CONTENT = {
       "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): one 5-event timeline, gadgets and apps we cannot put down (iPod 2001, iPhone 2007, Instagram 2010, Echo 2014, AirPods 2016).
+    // 2026-12-16 DRAFT (not yet approved by Luke): one 5-event timeline, stories that took over the headlines (Princess Diana 1997, Deepwater Horizon 2010, Superstorm Sandy 2012, ALS Ice Bucket Challenge 2014, Biden elected 2020). Replaces the gadgets and apps timeline, already used on a live day.
     {
       "type": "timeline",
-      "theme": "Gadgets and apps we can't put down",
+      "theme": "Stories that took over the headlines",
       "events": [
         [
-          "🎵",
-          "Apple introduces the iPod",
-          2001
+          "👑",
+          "Princess Diana dies in a car crash in Paris",
+          1997
         ],
         [
-          "📱",
-          "Steve Jobs unveils the first iPhone",
-          2007
-        ],
-        [
-          "📸",
-          "The photo-sharing app Instagram launches",
+          "🛢️",
+          "The Deepwater Horizon rig explodes, causing the BP oil spill in the Gulf of Mexico",
           2010
         ],
         [
-          "🔊",
-          "Amazon introduces the Echo smart speaker with Alexa",
+          "🌀",
+          "Superstorm Sandy slams into the U.S. East Coast",
+          2012
+        ],
+        [
+          "🧊",
+          "The ALS Ice Bucket Challenge takes over social media",
           2014
         ],
         [
-          "🎧",
-          "Apple announces its wireless AirPods",
-          2016
+          "🗳️",
+          "Joe Biden is elected U.S. president",
+          2020
         ]
       ],
-      "explain": "Apple introduced the iPod on October 23, 2001 (Apple). Steve Jobs unveiled the iPhone on January 9, 2007 (Apple). Instagram launched on October 6, 2010 (Instagram; TechCrunch). Amazon announced the Echo, the first Alexa smart speaker, on November 6, 2014 (Amazon; Reuters). Apple announced the wireless AirPods on September 7, 2016 (Apple)."
+      "explain": "Princess Diana died in a car crash in Paris on August 31, 1997 (BBC; Royal Family). The Deepwater Horizon rig exploded in the Gulf of Mexico on April 20, 2010, and the BP well was not capped until July 15, 2010 (NOAA). Superstorm Sandy made landfall near Atlantic City, New Jersey, on October 29, 2012 (National Weather Service). The ALS Ice Bucket Challenge went viral in August 2014, after Pete Frates posted his video on July 31, 2014 (ALS Association). Networks projected Joe Biden the winner of the U.S. presidential election on November 7, 2020, four days after Election Day (Associated Press)."
     }
 
   ],
@@ -8495,7 +8495,7 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
-// 2026-12-16 DRAFT (not yet approved by Luke): World (Yellowstone, Victoria Falls), Time Warp ("Gadgets and apps we can't put down"), Spotlight (Q1 actors-to-characters match, Q2 Kendrick Lamar Which came first?, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
+// 2026-12-16 DRAFT (not yet approved by Luke): World (Yellowstone, Uluru), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 actors-to-characters match, Q2 Kendrick Lamar Which came first?, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
 // Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
 window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
