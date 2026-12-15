@@ -54,24 +54,31 @@ const DAY = "2026-12-17";
     if (!pop) return null;
     const pr = pop.getBoundingClientRect();
     const boxes = [];
-    document.querySelectorAll(".beta, .brand, .game-head .crumb, .game-head h2, .game-head .muted, .runtotal, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
+    document.querySelectorAll(".top, .game-head .crumb").forEach(el => {
+      const b = el.getBoundingClientRect();
+      boxes.push({ l: 0, t: b.top, r: innerWidth, b: b.bottom, name: el.className || "line" });
+    });
+    document.querySelectorAll(".beta, .runtotal, .game-head h2, .game-head .muted, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
       const range = document.createRange();
       try { range.selectNodeContents(el); } catch (e) { return; }
-      for (const b of range.getClientRects()) if (b.width > 0 && b.height > 0) boxes.push({ l: b.left, t: b.top, r: b.right, b: b.bottom, name: (el.className && el.className.baseVal) || el.className || el.tagName });
+      for (const b of range.getClientRects()) if (b.width > 0 && b.height > 0) boxes.push({ l: b.left, t: b.top, r: b.right, b: b.bottom, name: (el.className && String(el.className)) || el.tagName });
     });
     const area = (a, b) => { const w = Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)); const h = Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t)); return w * h; };
     const popb = { l: pr.left, t: pr.top, r: pr.right, b: pr.bottom };
     let worst = 0, who = "";
-    boxes.forEach(b => { const n = area(popb, b); if (n > worst) { worst = n; who = String(b.name); } });
-    return { worst: Math.round(worst), who: who, op: getComputedStyle(pop).opacity };
+    boxes.forEach(b => { const n = area(popb, b); if (n > worst) { worst = Math.round(n); who = String(b.name); } });
+    return { worst: worst, who: who, op: getComputedStyle(pop).opacity, box: Math.round(pr.left) + "," + Math.round(pr.top) + "-" + Math.round(pr.right) + "," + Math.round(pr.bottom) };
   })()`);
   async function assertPopClear(label) {
+    const samples = [];
     for (const gap of [40, 160, 220]) {
       await sleep(gap);
       const hit = await popOverlap();
-      if (!hit) continue;
-      check(hit.worst === 0, label + " score pop misses text at opacity " + hit.op, hit);
+      samples.push(hit);
+      if (hit) check(hit.worst === 0, label + " pop " + hit.worst + "px² " + hit.box + (hit.who ? " on " + hit.who : "") + " op " + hit.op, hit);
     }
+    const shown = samples.filter(Boolean);
+    console.log("POP", label, shown.length ? shown.map(h => h.worst + "px² " + h.box).join(" | ") : "skipped");
   }
 
   async function boot(lang, w, h) {
@@ -119,24 +126,27 @@ const DAY = "2026-12-17";
         const choice = "ABCD"[letter];
         if (i === 0) {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
-          await assertPopClear(L + " 390");
+          await assertPopClear(L + " 390 round 1");
           const good = await ev(`({ score: (document.querySelector(".runtotal b")||{}).textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), body: document.querySelector(".game-body").textContent, title: document.querySelector(".game-head h2").textContent, pop: !!document.querySelector(".pts-pop") })`);
           const p = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds[0]`);
           check(good.score === "100" && good.right === "ABCD"[p.answer] && good.body.indexOf(p.explain) >= 0, L + " correct reveal is +100 and states the rule", good);
           check(L === "en" ? /Brain Teaser/.test(good.title) : /Rompecocos/.test(good.title), L + " round header is Brain Teaser / Rompecocos", good.title);
           await shot("rule-breaker-" + L + "-correct.png");
-        } else if (i === 1 && L === "en") {
-          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(400);
-          const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-          check(/Medium/.test(med.sub || "") && /140/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "240", "medium reveal states the size rule and 240 so far", med);
-          await shot("rule-breaker-en-medium.png");
-        } else if (i === 2 && L === "en") {
-          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(400);
-          const hard = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), score: (document.querySelector(".runtotal b")||{}).textContent })`);
-          check(/Hard/.test(hard.sub || "") && /160/.test(hard.sub || "") && /star and a circle/.test(hard.body || "") && hard.right === "B" && hard.score === "400", "hard reveal needs both a star and a circle, answer B", hard);
-          await shot("rule-breaker-en-hard.png");
+        } else if (i === 1) {
+          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
+          await assertPopClear(L + " 390 round 2");
+          if (L === "en") {
+            const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
+            check(/Medium/.test(med.sub || "") && /140/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "240", "medium reveal states the size rule and 240 so far", med);
+            await shot("rule-breaker-en-medium.png");
+          }
         } else {
-          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(350);
+          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
+          await assertPopClear(L + " 390 round 3");
+          const hard = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), score: (document.querySelector(".runtotal b")||{}).textContent })`);
+          check(/160/.test(hard.sub || "") && hard.right === "B" && hard.score === "400", L + " hard reveal answer B", hard.score + " " + hard.right);
+          check(L === "en" ? /star and a circle/.test(hard.body || "") : /estrella y un círculo/.test(hard.body || ""), L + " hard rule", hard.body);
+          await shot("rule-breaker-" + L + "-hard.png");
         }
         await clickBtn(".game-body .action-bar .btn.primary, .game-body .btn.primary.big");
       }
@@ -180,14 +190,21 @@ const DAY = "2026-12-17";
     check(ratios && ratios.keep.every(n => n >= 2) && ratios.wrong.every(n => n < 1), "320px medium rendered bottom is at least twice the top, and wrong options are not", ratios);
     const medSub = await ev(`(document.querySelector(".game-head .muted")||{}).textContent || ""`);
     check(/Medium/.test(medSub) && /140/.test(medSub), "320px is the medium round", medSub);
-    await boot("en", 320, 568);
-    await clickBtn(".game-body .btn.primary.big");
-    await ev(`document.querySelector('.rb-opt[data-choice="C"]').click()`);
-    await assertPopClear("320x568");
-    await sleep(200);
-    const seen = await ev(`(() => { const fb = document.querySelector(".ans-pop"), btn = document.querySelector(".action-bar .btn"); const box = el => el ? el.getBoundingClientRect() : null; const f = box(fb), b = box(btn); return { fbTop: f && Math.round(f.top), fbBottom: f && Math.round(f.bottom), btnTop: b && Math.round(b.top), btnBottom: b && Math.round(b.bottom), vh: innerHeight }; })()`);
-    check(seen.fbBottom != null && seen.fbBottom <= seen.vh + 1 && seen.btnBottom != null && seen.btnBottom <= seen.vh + 1 && seen.fbTop >= 0, "320x568 feedback and Next are in view", seen);
-    await shot("rule-breaker-en-320-answered.png");
+    for (const L of ["en", "es"]) {
+      await boot(L, 320, 568);
+      await clickBtn(".game-body .btn.primary.big");
+      for (let i = 0; i < 3; i++) {
+        const letter = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds[${i}].answer`);
+        await ev(`document.querySelector('.rb-opt[data-choice="${"ABCD"[letter]}"]').click()`);
+        await assertPopClear(L + " 320 round " + (i + 1));
+        if (i < 2) await clickBtn(".game-body .action-bar .btn.primary");
+      }
+      if (L === "en") {
+        const seen = await ev(`(() => { const fb = document.querySelector(".ans-pop"), btn = document.querySelector(".action-bar .btn"); const box = el => el ? el.getBoundingClientRect() : null; const f = box(fb), b = box(btn); return { fbTop: f && Math.round(f.top), fbBottom: f && Math.round(f.bottom), btnBottom: b && Math.round(b.bottom), vh: innerHeight }; })()`);
+        check(seen.fbBottom != null && seen.fbBottom <= seen.vh + 1 && seen.btnBottom != null && seen.btnBottom <= seen.vh + 1 && seen.fbTop >= 0, "320x568 feedback and Next are in view", seen);
+        await shot("rule-breaker-en-320-answered.png");
+      }
+    }
     // An old day still opens the classic pair, not Rule Breaker.
     await open("/index.html?preview=2026-12-16&dgtest&lang=en", 390, 844);
     await ev(`DGTest.at("2026-12-16", 4)`); await sleep(400);

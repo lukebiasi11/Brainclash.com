@@ -507,23 +507,35 @@ function placeRulePop(p, score) {
   document.body.append(p);
   const w = p.offsetWidth || 48, h = p.offsetHeight || 28;
   const boxes = [];
-  document.querySelectorAll(".beta, .brand, .game-head .crumb, .game-head h2, .game-head .muted, .runtotal, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
+  const add = (b, pad) => {
+    if (!b || b.width <= 0 || b.height <= 0) return;
+    const n = pad || 0;
+    boxes.push({ left: b.left - n, top: b.top - n, right: b.right + n, bottom: b.bottom + n });
+  };
+  // The whole top bar and the practice/date row, not only their glyphs.
+  document.querySelectorAll(".top, .game-head .crumb").forEach(el => {
+    const b = el.getBoundingClientRect();
+    boxes.push({ left: 0, top: b.top - 2, right: innerWidth, bottom: b.bottom + 2 });
+  });
+  document.querySelectorAll(".beta, .runtotal").forEach(el => add(el.getBoundingClientRect(), 3));
+  document.querySelectorAll(".game-head h2, .game-head .muted, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
     try {
       const range = document.createRange();
       range.selectNodeContents(el);
-      for (const box of range.getClientRects()) if (box.width > 0 && box.height > 0) boxes.push(box);
+      for (const box of range.getClientRects()) add(box, 4);
     } catch (e) {}
   });
   const clear = (x, y) => {
-    if (x < 4 || y < 4 || x + w > innerWidth - 4) return false;
+    if (x < 4 || y < 4 || x + w > innerWidth - 4 || y + h > innerHeight - 4) return false;
     return !boxes.some(b => x < b.right && x + w > b.left && y < b.bottom && y + h > b.top);
   };
+  // The empty header space under the score. Never fall back onto the practice line.
   const spots = [
-    [score.left - 8 - w, score.top + Math.max(0, (score.height - h) / 2)],
-    [score.right - w, score.bottom + 4],
-    [4, score.bottom + 4]
+    [score.right - w, score.bottom + 6],
+    [Math.max(4, score.left), score.bottom + 6]
   ];
-  let spot = spots.find(s => clear(s[0], s[1])) || spots[0];
+  const spot = spots.find(s => clear(s[0], s[1]));
+  if (!spot) { p.remove(); return; }
   p.style.left = spot[0] + "px";
   p.style.top = spot[1] + "px";
   p.style.visibility = "";
