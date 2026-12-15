@@ -34,7 +34,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs
 t("dec13 overrides (wordFlip deliberately unpinned: pinning it would shift Dec 18+ Unscramble days)", JSON.stringify(o), JSON.stringify({ worldRush: 79, history: 80, sports: 78 }));
 t("dec12/11/10/9/8 overrides unchanged", [O["2026-12-12"], O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "81,82,80|81,82,80");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "82,83,81|82,83,81");
 t("dec13 is marked approved, no DRAFT label left", src.includes("// 2026-12-13 approved (Luke)") && !src.includes("2026-12-13 DRAFT"), true);
 const set = B.getDailySet(D);
 t("dec13 set carries the pinned content", [set.worldRush === C.worldRush[79], set.history === C.history[80], set.sports === C.sports[78]].join(), "true,true,true");
@@ -147,14 +147,14 @@ t("dec13 slot 5 name", sandbox.DGScore.slot5Name(D), "Think Fast");
 const s12 = B.getDailySet("2026-12-12");
 t("dec12 still serves Taj Mahal / Dubrovnik, space timeline, Romo, WINTER", [s12.worldRush.pins[0].name, s12.history.theme, s12.sports[2].answer, s12.anagram.letters].join("|"), "Taj Mahal, India|Modern space milestones|Tony Romo|WINTER");
 t("dec11 still serves Patagonia + sports timeline", B.getDailySet("2026-12-11").history.theme, "Unforgettable sports moments");
-t("dec14+ keep their rotation picks (Dec 14 Word Bridge 0, Dec 15 Clusters 0, Dec 18 Unscramble 1)", [B.getDailySet("2026-12-14").wordBridge === C.wordBridge[0], B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-18").wordFlip === C.wordFlip[1]].join(), "true,true,true");
+t("dec14+ keep their rotation picks (Dec 14 Word Bridge 0, Dec 18 Unscramble 1); Dec 15 now pins the new harder Clusters set connections[17], Luke Dec 14)", [B.getDailySet("2026-12-14").wordBridge === C.wordBridge[0], B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-18").wordFlip === C.wordFlip[1]].join(), "true,false,true");
 // Five categories and 5,000 max
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
 t("dec13 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec13 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec13 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match dec14d on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec14d")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec14d")) && app.includes('MemoryMatch: "memory-match.js?v=dec14d"') && app.includes('ReactionTap: "reaction-tap.js?v=dec14d"'), true);
+t("cache tags: content/app/reaction-tap/memory-match dec15a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec15a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec15a")) && app.includes('MemoryMatch: "memory-match.js?v=dec15a"') && app.includes('ReactionTap: "reaction-tap.js?v=dec15a"'), true);
 t("no dec12a tags left", /dec12a/.test(index + admin + app), false);
 console.log(fail ? "dec13.test.js: " + fail + " failed, " + pass + " passed" : "dec13.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

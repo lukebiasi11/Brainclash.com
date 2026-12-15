@@ -628,6 +628,7 @@
     "Sequence {0} + Brain Teaser {1}": "Secuencia {0} + Rompecocos {1}",
     "Riddle {0} + Brain Teaser {1}": "Adivinanza {0} + Rompecocos {1}",
     "Guesstimate {0} + Brain Teaser {1}": "Estimación {0} + Rompecocos {1}",
+    "First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Brain Teaser, worth up to {2} points.": "Primero, una estimación que vale hasta {0} puntos: adivina el número en {1} segundos, con un solo intento. Cuanto más te acerques, más puntos ganas. Después, Rompecocos, por hasta {2} puntos.",
     // Dec 9: Memory Match harder scoring (2 free misses, then -100 each, no time bonus)
     "Pair found!": "¡Pareja!",
     "Misses {0} · −{1}": "Fallos {0} · −{1}",
