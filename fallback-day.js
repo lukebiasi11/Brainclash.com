@@ -20,6 +20,9 @@
   const GAME_ORDER = ["memory", "reaction", "dots", "path"];   // Memory Match, Reaction Tap, Track the Dot, Path Recall
   const GAME_NAME = { memory: "Memory Match", reaction: "Reaction Tap", dots: "Track the Dot", path: "Path Recall" };
   const MIN_PIN_KM = 300;
+  // The Dec 16 draft (PR #227) plays Memory Match. The 3-day rule already makes Memory Match the only legal Dec 16 game, so with or without that draft
+  // Dec 16 is Memory Match and Dec 17 to 19 never deal it. This pins that on purpose, so a later change to the rotation cannot move it.
+  const DRAFT_GAME = { "2026-12-16": "memory" };
   const SEQ_GAP = 4;          // a number sequence never has another one in the 4 days before it
   const GAME_GAP = 3;         // a part-2 game is not reused within the 3 days before it
   const clone = x => JSON.parse(JSON.stringify(x));
@@ -27,9 +30,11 @@
   const keyOfEpoch = d => new Date(d * 864e5).toISOString().slice(0, 10);
   const FROM_EPOCH = epoch(FROM);
   const norm = s => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
+  // Topic matching keeps word breaks (the block list is matched on whole words, so "memento" never contains "meme" and "rosa margarita" never contains "osama").
+  const bnorm = s => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const hav = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b), h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
   const bank = () => root.RESERVE_BANK || null;
-  const used = () => root.RESERVE_USED || { pins: [], events: [], subjects: [], words: [], think: [] };
+  const used = () => root.RESERVE_USED || { pins: [], events: [], subjects: [], words: [], think: [], block: [] };
   const reuseRefs = () => root.RESERVE_REUSE || { word: {} };
   const active = key => !!bank() && epoch(key) >= FROM_EPOCH;
   const daysSince = key => epoch(key) - FROM_EPOCH;
@@ -50,8 +55,17 @@
     if (kind === "think") return [item.part === "sequence" ? "seq:" + item.en.seq.join(",") : norm(item.en.q)];
     return [];
   }
+  // The topic group (RESERVE_USED.block, from tools/reserve-blocklist.js) an item's wording hits, or null. Used, rejected, never and Dec 16 draft topics.
+  function blockedBy(item) {
+    const u = used();
+    if (!u.block || !u.block.length || !item) return null;
+    const txt = " " + bnorm(JSON.stringify([item.en, item.es || null, item.subjects || []])) + " ";
+    for (const g of u.block) for (const t of g.terms) if (t && txt.indexOf(" " + t + " ") >= 0) return g.label;
+    return null;
+  }
   function eligible(kind, item) {
     const u = used();
+    if (blockedBy(item)) return false;
     const set = new Set([].concat(u.events, u.subjects, u.words, u.think, (u.pinNames || [])));
     if (keysOf(kind, item).some(k => set.has(k))) return false;
     if (kind === "worldRush") {
@@ -59,7 +73,7 @@
     }
     return true;
   }
-  function wordItemOk(game, item) { const u = used(); const set = new Set(u.words); return !wordKeys(game, item.en).some(k => set.has(k)); }
+  function wordItemOk(game, item) { const u = used(); const set = new Set(u.words); return !blockedBy(item) && !wordKeys(game, item.en).some(k => set.has(k)); }
   function reserveList(kind) { const b = bank(); return b && Array.isArray(b[kind]) ? b[kind].filter(it => eligible(kind, it)) : []; }
 
   // Built (EN) objects are cached so a date gives the same objects every time. Spanish goes on a hidden __es overlay that
@@ -119,7 +133,8 @@
     // differ from yesterday's type; a number sequence never has another one in the SEQ_GAP days before it.
     const off = days % GAME_ORDER.length;
     let game = null;
-    for (let i = 0; i < GAME_ORDER.length; i++) { const g = GAME_ORDER[(off + i) % GAME_ORDER.length]; if (recentGames.indexOf(g) < 0) { game = g; break; } }
+    if (DRAFT_GAME[key]) game = DRAFT_GAME[key];
+    else for (let i = 0; i < GAME_ORDER.length; i++) { const g = GAME_ORDER[(off + i) % GAME_ORDER.length]; if (recentGames.indexOf(g) < 0) { game = g; break; } }
     if (!game) game = GAME_ORDER[off];
     let chosen = null;
     for (const c of cands) {
@@ -196,7 +211,7 @@
     return set;
   }
 
-  const api = { FROM: FROM, REUSE_DAYS: REUSE_DAYS, GAME_NAME: GAME_NAME, norm: norm, keysOf: keysOf, wordKeys: wordKeys, eligible: eligible, hav: hav,
+  const api = { FROM: FROM, REUSE_DAYS: REUSE_DAYS, GAME_NAME: GAME_NAME, norm: norm, keysOf: keysOf, wordKeys: wordKeys, eligible: eligible, blockedBy: blockedBy, bnorm: bnorm, DRAFT_GAME: DRAFT_GAME, hav: hav,
     active: active, daysSince: daysSince, apply: apply, think: think, thinkEs: thinkEs, game: game, eagleSpec: eagleSpec, plan: planFor,
     reserveList: reserveList, _reset: function () { plans.clear(); cache.clear(); } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

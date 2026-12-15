@@ -28,6 +28,17 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 3. **Think Fast recency**: part 1 never has the same type as yesterday, a number sequence never has another in the 4 days before it, and part 2 is the first game in a date-rotated
    order that did not run in the last 3 days (pinned days count). Part 1 is the date's reserve item, or the oldest archived riddle / sequence / guesstimate.
 
+## Topics the reserve can never pick
+
+`tools/reserve-blocklist.js` lists topics Luke has said are used, rejected or never to be used, plus everything already in the Dec 16 draft (PR #227). `tools/reserve-build.js` copies it into `reserve-used.js` (`RESERVE_USED.block`, plus the pin coordinates and the echo riddle). `FallbackDay.eligible()` rejects any reserve item whose EN or ES wording (or Spotlight subject list) hits one of those topics as a whole word, so such an item is skipped like a used one. To block something new, add a group there and rebuild.
+
+- used: Princess Diana, Facebook launch, first iPhone / iPod, Brexit, COVID, Katrina, bin Laden, ChatGPT, Cubs World Series, Pokémon GO, Deep Blue, Pope Francis, royal weddings, Obama inauguration, Y2K / the millennium, Florida recount, Beijing Olympics, Chilean miners, 2017 eclipse, Brady's seventh Super Bowl, Thai cave rescue
+- rejected: Notre-Dame fire, Queen Elizabeth II's death, memes, Ever Given, Titan submersible, Concorde, Harry & Meghan, Sabrina Carpenter, Victoria Falls
+- never: Berlin Wall, Lehman Brothers, Nelson Mandela
+- Dec 16 draft: Yellowstone, Uluru, euro banknotes and coins, BP spill, Sandy, Ice Bucket Challenge, Biden 2020, Kendrick Lamar, Saquon Barkley, Daniel Radcliffe, Millie Bobby Brown, Hugh Jackman, Jason Momoa, the echo riddle. The Dec 16 draft plays Memory Match, so the fallback pins Dec 16 part 2 to Memory Match (`DRAFT_GAME`) and Dec 17 to 19 can never deal it.
+
+The emergency reuse days (Dec 9 to Dec 15) are archived live days, so they replay whatever ran on them. Dec 10, Dec 11 and Dec 15 include already-used topics (COVID, bin Laden, Obama, Y2K, Cubs, Beijing, recount, Chilean miners, eclipse, Brady). That path only runs once the reserve is out, so keep the reserve topped up.
+
 ## Regenerate
 
 ```

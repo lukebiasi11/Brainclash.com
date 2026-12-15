@@ -41,7 +41,7 @@ t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush"
   t("reserve TW: no event repeated inside the reserve", new Set(BANK.history.flatMap(h => h.en.events.map(e => norm(e[1])))).size, 15);
   t("reserve TW: explain carries every event's year, ES too", BANK.history.every(h => h.en.events.every(e => h.en.explain.indexOf(String(e[2])) >= 0 && h.es.explain.indexOf(String(e[2])) >= 0)), true);
   t("reserve TW: ES has 5 events and a theme", BANK.history.every(h => h.es.events.length === 5 && h.es.events.every(e => typeof e[1] === "string" && e[1]) && h.es.theme), true);
-  t("reserve TW: the six suggested candidates are the ones used", ["Floyd", "Deepwater", "Sandy", "Boston Marathon", "Ice Bucket"].every(w => JSON.stringify(BANK.history).indexOf(w) >= 0), true);
+  t("reserve TW: the three timelines are the revised, familiar, non-grim ones", ["Hudson", "Baumgartner", "Pharoah", "Moonlight", "Shatner", "Survivor", "Friends", "Twilight", "Force Awakens", "Endgame", "Wikipedia", "YouTube", "Kindle", "Instagram", "Alexa"].every(w => JSON.stringify(BANK.history.map(h => h.en)).indexOf(w) >= 0), true);
 }
 // Spotlight
 {
@@ -188,10 +188,10 @@ t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.sli
 // Spanish for the reserve days
 {
   const s0 = ES.BCDaily.getDailySet("2026-12-16"), s1 = ES.BCDaily.getDailySet("2026-12-17");
-  t("ES Dec 16: World Rush names, theme, Spotlight and riddle are Spanish", [s0.worldRush.pins[0].name, s0.history.theme, s0.sports[0].prompt, ES.ThinkRiddle.plan("2026-12-16", "es").riddle.q.slice(0, 20)], ["Uluru (Ayers Rock), Australia", "Noticias que paralizaron al mundo", "Identifica a este velocista por las pistas de su carrera.", "Hablo sin boca y esc"]);
-  t("ES Dec 16: pins keep the English coordinates and the timeline keeps years and emoji", [s0.worldRush.pins[0].lat, s0.history.events.map(e => e[2]).join(), s0.history.events[0][0]], [-25.3444, "1997,2003,2010,2012,2020", "👑"]);
+  t("ES Dec 16: World Rush names, theme, Spotlight and riddle are Spanish", [s0.worldRush.pins[0].name, s0.history.theme, s0.sports[0].prompt, ES.ThinkRiddle.plan("2026-12-16", "es").riddle.q.slice(0, 20)], ["Parque Nacional de las Great Smoky Mountains, EE. UU.", "Momentos que nadie vio venir", "Identifica a esta tenista por las pistas de su carrera.", "Tengo ciudades, pero"]);
+  t("ES Dec 16: pins keep the English coordinates and the timeline keeps years and emoji", [s0.worldRush.pins[0].lat, s0.history.events.map(e => e[2]).join(), s0.history.events[0][0]], [35.6118, "2009,2012,2015,2017,2021", "✈️"]);
   t("ES Dec 17: sequence part 1 and Spotlight match are Spanish", [ES.ThinkRiddle.plan("2026-12-17", "es").sequence.q, s1.sports[1].q], ["¿Qué número sigue en esta secuencia?", "Relaciona a cada estrella con el papel por el que es famosa."]);
-  t("ES Dec 16: either-or pair keeps both languages inline and the Spanish note", [ES.BCDaily.getDailySet("2026-12-16").sports[2].prompt, ES.BCDaily.getDailySet("2026-12-16").sports[2].rounds[0].note.es.slice(0, 18)], ["¿Cuál ocurrió primero?", "good kid, m.A.A.d "]);
+  t("ES Dec 16: either-or pair keeps both languages inline and the Spanish note", [ES.BCDaily.getDailySet("2026-12-16").sports[2].prompt, ES.BCDaily.getDailySet("2026-12-16").sports[2].rounds[0].note.es.slice(0, 18)], ["¿Cuál ocurrió primero?", "\"deja vu\": 1 de ab"]);
   const e2 = ES.BCDaily.getDailySet("2026-12-20");
   t("ES: a reused archived day is the same Spanish day as its source (Dec 20 = Dec 10 content)", e2.history.theme, ES.BCDaily.getDailySet("2026-12-10").history.theme);
 }
@@ -236,11 +236,53 @@ t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.sli
 }
 // Items the archive says were used are skipped
 {
-  const sb = load(root, {}); sb.RESERVE_USED.events.push(norm("Princess Diana dies in a car crash in Paris")); sb.FallbackDay._reset();
+  const sb = load(root, {}); sb.RESERVE_USED.events.push(norm("A pilot lands a jet safely on the Hudson River after birds knock out its engines")); sb.FallbackDay._reset();
   const s = sb.BCDaily.getDailySet(FROM);
   t("a reserve Time Warp whose event was used is skipped (Dec 16 moves to the next unused item)", [s.history.__rid, sb.BCDaily.getDailySet("2026-12-17").history.__rid], ["rsv-tw-2", "rsv-tw-3"]);
-  const sb2 = load(root, {}); sb2.RESERVE_USED.pins.push([-25.3, 131.0]); sb2.FallbackDay._reset();
+  const sb2 = load(root, {}); sb2.RESERVE_USED.pins.push([35.6, -83.5]); sb2.FallbackDay._reset();
   t("a reserve pin within 300 km of a used pin is skipped", sb2.BCDaily.getDailySet(FROM).worldRush.__rid, "rsv-wr-2");
+}
+
+// ---------- 2b. used, rejected, never and Dec 16 draft topics can never be picked (Luke, Dec 14) ----------
+{
+  const BL = require("./reserve-blocklist.js");
+  const hit = p => FD.blockedBy({ en: p });
+  const must = [
+    // already used
+    "Princess Diana dies in a car crash in Paris", "Facebook launches from a Harvard dorm room", "The first iPhone goes on sale", "Apple releases the first iPod",
+    "The United Kingdom votes to leave the European Union (Brexit)", "COVID-19 becomes a pandemic", "Hurricane Katrina hits the Gulf Coast", "Osama bin Laden is killed",
+    "ChatGPT launches", "The Chicago Cubs win the World Series", "Pokémon GO is released", "IBM's Deep Blue beats Garry Kasparov", "Pope Francis is elected",
+    "Prince William marries Kate Middleton in a royal wedding", "Barack Obama's inauguration", "The world celebrates Y2K and the new millennium", "The Florida recount decides the 2000 election",
+    "The Beijing Summer Olympics open", "All 33 Chilean miners are rescued", "A total solar eclipse crosses the US", "Tom Brady wins a record seventh Super Bowl", "The Thai cave rescue of a boys' soccer team",
+    // rejected by Luke
+    "A fire destroys the spire of Notre-Dame", "Queen Elizabeth II dies", "A viral meme takes over the internet", "The Ever Given blocks the Suez Canal", "The Titan submersible implodes", "Concorde makes its last flight",
+    "Prince Harry and Meghan Markle step back from royal duties", "Sabrina Carpenter", "Victoria Falls, Zambia",
+    // never
+    "The Berlin Wall falls", "Lehman Brothers collapses", "Nelson Mandela is freed",
+    // already in the Dec 16 draft (PR #227)
+    "Yellowstone National Park", "Uluru (Ayers Rock)", "Euro banknotes and coins enter circulation", "The Deepwater Horizon BP oil spill", "Hurricane Sandy", "The Ice Bucket Challenge", "Joe Biden is elected president",
+    "Kendrick Lamar", "Saquon Barkley", "Daniel Radcliffe", "Millie Bobby Brown", "Hugh Jackman", "Jason Momoa", "I speak without a mouth and hear without ears. What am I?",
+    // Spanish wording
+    "La princesa Diana muere", "Muere la reina Isabel II", "Cae el Muro de Berlín", "Un incendio destruye Notre-Dame", "Cataratas Victoria"
+  ];
+  t("block list: every used / rejected / never / Dec 16 draft topic Luke named is blocked", must.filter(p => !hit(p)), []);
+  t("block list: ordinary wording and a word that merely contains a term are not blocked", ["Rosa and Margarita are flowers", "A hummus recipe", "The Hudson River", "Wikipedia launches", "A pilot lands a jet", "Indiana", "Memento"].filter(p => hit(p)), []);
+  t("RESERVE_USED.block carries every group in tools/reserve-blocklist.js, each with terms", [USED.block.length, USED.block.every(g => g.terms.length > 0 && g.label && g.why), USED.block.map(g => g.label).join("|") === BL.groups.map(g => g.label).join("|")], [BL.groups.length, true, true]);
+  t("RESERVE_USED.block covers all four reasons", Array.from(new Set(USED.block.map(g => g.why))).sort(), ["dec16-draft", "never", "rejected", "used"]);
+  t("RESERVE_USED.pins and pinNames include Yellowstone, Uluru and Victoria Falls", [BL.pins.every(p => USED.pins.some(q => q[0] === p[0] && q[1] === p[1])), BL.pins.every(p => USED.pinNames.indexOf(norm(p[2])) >= 0)], [true, true]);
+  t("RESERVE_USED.think includes the Dec 16 echo riddle", USED.think.indexOf(norm("I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?")) >= 0, true);
+  const items = [].concat(BANK.worldRush, BANK.history, BANK.sports, BANK.think, Object.values(BANK.word));
+  t("no reserve item (EN, ES, subjects) touches a blocked topic", items.map(it => [it.id, FD.blockedBy(it)]).filter(x => x[1]), []);
+  t("reserve World Rush pins are 300+ km from Yellowstone, Uluru and Victoria Falls", BANK.worldRush.flatMap(x => x.en.pins).filter(p => BL.pins.some(q => FD.hav(p.lat, p.lon, q[0], q[1]) < 300)).map(p => p.name), []);
+  t("Dec 16 part 1 is not the echo riddle", /mouth/i.test(JSON.stringify(FD.think(FROM))), false);
+  t("Dec 16 part 2 is Memory Match (as in the Dec 16 draft) and Dec 17 to 19 never deal it again", [FD.game(FROM)].concat(["2026-12-17", "2026-12-18", "2026-12-19"].map(d => FD.game(d) === "memory")), ["memory", false, false, false]);
+  t("every reserve Time Warp event is 1996 or later, upbeat enough (no deaths, attacks, wars or disasters in the wording)", BANK.history.flatMap(h => h.en.events).filter(e => /\b(dies|death|killed|attack|bomb|war|crash|collapse|disaster|shooting|riot)\b/i.test(e[1])).map(e => e[1]), []);
+  const sp = BANK.sports;
+  t("Spotlight subjects are named in full: every reveal answer, match star and subject is at least two words", [sp.flatMap(d => d.en.filter(q => q.type === "reveal").map(q => q.answer)).filter(a => a.trim().split(/\s+/).length < 2), sp.flatMap(d => d.en.filter(q => q.type === "match").flatMap(q => q.left)).filter(a => a.trim().split(/\s+/).length < 2), sp.flatMap(d => d.subjects).flatMap(x => x.split(/,| as /)).map(x => x.trim()).filter(x => x.split(/\s+/).length < 2)], [[], [], []]);
+  t("every reserve day has 3 DIFFERENT Spotlight styles in sports / film or TV / music order of subjects", sp.map(d => new Set(d.en.map(style)).size), [3, 3, 3]);
+  // a blocked reserve item is skipped, like a used one
+  const sb = load(root, {}); sb.RESERVE_USED.block.push({ label: "test", why: "used", terms: [FD.bnorm("Hudson River")] }); sb.FallbackDay._reset();
+  t("a reserve item that hits a blocked topic is skipped (Dec 16 takes the next Time Warp)", [sb.BCDaily.getDailySet(FROM).history.__rid, sb.BCDaily.getDailySet("2026-12-17").history.__rid], ["rsv-tw-2", "rsv-tw-3"]);
 }
 
 // ---------- 3. nothing before Dec 16 and no pinned day changes ----------

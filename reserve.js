@@ -14,9 +14,9 @@ window.RESERVE_BANK = {
    "en": {
     "pins": [
      {
-      "name": "Uluru, Australia",
-      "lat": -25.3444,
-      "lon": 131.0369
+      "name": "Great Smoky Mountains National Park, USA",
+      "lat": 35.6118,
+      "lon": -83.4895
      },
      {
       "name": "Bagan, Myanmar",
@@ -28,7 +28,7 @@ window.RESERVE_BANK = {
    "es": {
     "pins": [
      {
-      "name": "Uluru (Ayers Rock), Australia"
+      "name": "Parque Nacional de las Great Smoky Mountains, EE. UU."
      },
      {
       "name": "Bagan, Myanmar"
@@ -107,66 +107,66 @@ window.RESERVE_BANK = {
    "id": "rsv-tw-1",
    "en": {
     "type": "timeline",
-    "theme": "Stories that stopped the world",
+    "theme": "Moments nobody saw coming",
     "events": [
      [
-      "👑",
-      "Princess Diana dies in a car crash in Paris",
-      1997
+      "✈️",
+      "A pilot lands a jet safely on the Hudson River after birds knock out its engines",
+      2009
      ],
      [
-      "🚀",
-      "The space shuttle Columbia breaks apart returning to Earth",
-      2003
-     ],
-     [
-      "🛢️",
-      "The Deepwater Horizon oil rig explodes, causing the huge BP oil spill in the Gulf of Mexico",
-      2010
-     ],
-     [
-      "🌀",
-      "Hurricane Sandy slams into the US East Coast",
+      "🪂",
+      "Felix Baumgartner free-falls from the edge of space and breaks the sound barrier",
       2012
      ],
      [
-      "✊",
-      "The killing of George Floyd sparks protests around the world",
-      2020
+      "🏇",
+      "American Pharoah wins the first horse racing Triple Crown in 37 years",
+      2015
+     ],
+     [
+      "🏆",
+      "The wrong movie is announced as Best Picture at the Oscars before Moonlight is named the real winner",
+      2017
+     ],
+     [
+      "🚀",
+      "William Shatner, Captain Kirk from Star Trek, flies to space at age 90",
+      2021
      ]
     ],
-    "explain": "Princess Diana died in a car crash in Paris on August 31, 1997 (BBC; Wikipedia). The space shuttle Columbia broke apart on re-entry on February 1, 2003 (NASA). The Deepwater Horizon rig exploded on April 20, 2010 and spilled oil into the Gulf of Mexico for 87 days (NOAA; Wikipedia). Hurricane Sandy made landfall in New Jersey on October 29, 2012 (National Hurricane Center). George Floyd was killed in Minneapolis on May 25, 2020, and protests spread worldwide (Wikipedia)."
+    "explain": "US Airways Flight 1549 landed on the Hudson River on January 15, 2009, and all 155 people on board survived (NTSB; Wikipedia). Felix Baumgartner jumped from about 128,000 feet on October 14, 2012 and broke the sound barrier in free fall (Red Bull Stratos; Wikipedia). American Pharoah won the Belmont Stakes on June 6, 2015, the first Triple Crown since 1978 (Belmont Stakes; Wikipedia). At the Oscars on February 26, 2017, La La Land was announced as Best Picture by mistake before Moonlight was named the real winner (Academy of Motion Picture Arts and Sciences; BBC). William Shatner flew to space on Blue Origin's New Shepard on October 13, 2021, at age 90 (Blue Origin; NASA)."
    },
    "es": {
-    "theme": "Noticias que paralizaron al mundo",
+    "theme": "Momentos que nadie vio venir",
     "events": [
      [
       null,
-      "La princesa Diana muere en un accidente de auto en París",
+      "Un piloto aterriza un avión con éxito en el río Hudson después de que unas aves dañaran sus motores",
       null
      ],
      [
       null,
-      "El transbordador espacial Columbia se desintegra al regresar a la Tierra",
+      "Felix Baumgartner cae en caída libre desde el borde del espacio y rompe la barrera del sonido",
       null
      ],
      [
       null,
-      "La plataforma Deepwater Horizon explota y provoca el enorme derrame de petróleo de BP en el Golfo de México",
+      "American Pharoah gana la primera Triple Corona de las carreras de caballos en 37 años",
       null
      ],
      [
       null,
-      "El huracán Sandy golpea la costa este de EE. UU.",
+      "Anuncian por error la película equivocada como Mejor Película en los Óscar antes de nombrar a Moonlight como la verdadera ganadora",
       null
      ],
      [
       null,
-      "El asesinato de George Floyd provoca protestas en todo el mundo",
+      "William Shatner, el capitán Kirk de Star Trek, viaja al espacio a los 90 años",
       null
      ]
     ],
-    "explain": "La princesa Diana murió en un accidente de auto en París el 31 de agosto de 1997 (BBC; Wikipedia). El transbordador espacial Columbia se desintegró al reingresar a la atmósfera el 1 de febrero de 2003 (NASA). La plataforma Deepwater Horizon explotó el 20 de abril de 2010 y derramó petróleo en el Golfo de México durante 87 días (NOAA; Wikipedia). El huracán Sandy tocó tierra en Nueva Jersey el 29 de octubre de 2012 (Centro Nacional de Huracanes). George Floyd murió en Minneapolis el 25 de mayo de 2020 y las protestas se extendieron por el mundo (Wikipedia)."
+    "explain": "El vuelo 1549 de US Airways aterrizó en el río Hudson el 15 de enero de 2009 y las 155 personas a bordo sobrevivieron (NTSB; Wikipedia). Felix Baumgartner saltó desde unos 128,000 pies el 14 de octubre de 2012 y rompió la barrera del sonido en caída libre (Red Bull Stratos; Wikipedia). American Pharoah ganó el Belmont Stakes el 6 de junio de 2015, la primera Triple Corona desde 1978 (Belmont Stakes; Wikipedia). En los Óscar del 26 de febrero de 2017 se anunció por error La La Land como Mejor Película antes de nombrar a Moonlight como la verdadera ganadora (Academia de Cine; BBC). William Shatner viajó al espacio en el New Shepard de Blue Origin el 13 de octubre de 2021, a los 90 años (Blue Origin; NASA)."
    }
   },
   {
@@ -174,66 +174,66 @@ window.RESERVE_BANK = {
    "id": "rsv-tw-2",
    "en": {
     "type": "timeline",
-    "theme": "Internet and viral moments",
+    "theme": "Screen hits we all watched",
     "events": [
      [
-      "👍",
-      "Facebook launches from a Harvard dorm room",
+      "🏝️",
+      "Survivor premieres on CBS and sparks the reality TV boom",
+      2000
+     ],
+     [
+      "☕",
+      "The Friends finale draws more than 50 million viewers",
       2004
      ],
      [
-      "📱",
-      "The first iPhone goes on sale",
-      2007
+      "🧛",
+      "Twilight hits theaters and the vampire craze takes over",
+      2008
      ],
      [
-      "🧊",
-      "The Ice Bucket Challenge takes over social media",
-      2014
+      "⭐",
+      "Star Wars: The Force Awakens hits theaters",
+      2015
      ],
      [
-      "🎵",
-      "TikTok goes global after merging with Musical.ly",
-      2018
-     ],
-     [
-      "🐯",
-      "Tiger King premieres on Netflix and becomes a lockdown obsession",
-      2020
+      "🦸",
+      "Avengers: Endgame hits theaters and breaks the opening weekend record",
+      2019
      ]
     ],
-    "explain": "Facebook launched on February 4, 2004 (Wikipedia). The first iPhone went on sale on June 29, 2007 (Apple). The ALS Ice Bucket Challenge went viral in August 2014 (ALS Association). TikTok absorbed Musical.ly and went global on August 2, 2018 (Wikipedia). Tiger King premiered on Netflix on March 20, 2020 (Netflix)."
+    "explain": "Survivor premiered on CBS on May 31, 2000 (CBS; Wikipedia). The Friends finale aired on May 6, 2004 to about 52.5 million viewers (Nielsen; Wikipedia). Twilight opened on November 21, 2008 (Summit Entertainment; Box Office Mojo). Star Wars: The Force Awakens opened in the US on December 18, 2015 (Lucasfilm; Box Office Mojo). Avengers: Endgame opened on April 26, 2019 and set a global opening weekend record of about $1.2 billion (Marvel Studios; Box Office Mojo)."
    },
    "es": {
-    "theme": "Momentos de internet y virales",
+    "theme": "Éxitos de la pantalla que todos vimos",
     "events": [
      [
       null,
-      "Facebook se lanza desde un dormitorio de Harvard",
+      "Survivor se estrena en CBS y desata el auge de los reality shows",
       null
      ],
      [
       null,
-      "El primer iPhone sale a la venta",
+      "El final de Friends atrae a más de 50 millones de espectadores",
       null
      ],
      [
       null,
-      "El Ice Bucket Challenge (reto del balde de hielo) invade las redes sociales",
+      "Twilight llega a los cines y la fiebre de los vampiros lo invade todo",
       null
      ],
      [
       null,
-      "TikTok se vuelve global tras fusionarse con Musical.ly",
+      "Star Wars: El despertar de la Fuerza llega a los cines",
       null
      ],
      [
       null,
-      "Tiger King se estrena en Netflix y se vuelve una obsesión del confinamiento",
+      "Avengers: Endgame llega a los cines y rompe el récord de taquilla de su primer fin de semana",
       null
      ]
     ],
-    "explain": "Facebook se lanzó el 4 de febrero de 2004 (Wikipedia). El primer iPhone salió a la venta el 29 de junio de 2007 (Apple). El Ice Bucket Challenge contra la ELA se hizo viral en agosto de 2014 (Asociación ELA). TikTok absorbió a Musical.ly y se volvió global el 2 de agosto de 2018 (Wikipedia). Tiger King se estrenó en Netflix el 20 de marzo de 2020 (Netflix)."
+    "explain": "Survivor se estrenó en CBS el 31 de mayo de 2000 (CBS; Wikipedia). El final de Friends se emitió el 6 de mayo de 2004 ante unos 52.5 millones de espectadores (Nielsen; Wikipedia). Twilight se estrenó el 21 de noviembre de 2008 (Summit Entertainment; Box Office Mojo). Star Wars: El despertar de la Fuerza se estrenó en EE. UU. el 18 de diciembre de 2015 (Lucasfilm; Box Office Mojo). Avengers: Endgame se estrenó el 26 de abril de 2019 y logró un récord mundial de taquilla de su primer fin de semana de unos 1,200 millones de dólares (Marvel Studios; Box Office Mojo)."
    }
   },
   {
@@ -241,66 +241,66 @@ window.RESERVE_BANK = {
    "id": "rsv-tw-3",
    "en": {
     "type": "timeline",
-    "theme": "Headlines around the globe",
+    "theme": "Websites and gadgets we use every day",
     "events": [
      [
-      "🕊️",
-      "Pope John Paul II dies",
+      "📚",
+      "Wikipedia launches as a free online encyclopedia anyone can edit",
+      2001
+     ],
+     [
+      "📹",
+      "The first video, \"Me at the zoo\", is uploaded to YouTube",
       2005
      ],
      [
-      "🏃",
-      "Bombs explode at the Boston Marathon finish line",
-      2013
+      "📖",
+      "Amazon releases the first Kindle e-reader",
+      2007
      ],
      [
-      "🗳️",
-      "The United Kingdom votes to leave the European Union (Brexit)",
-      2016
+      "📸",
+      "Instagram launches as a photo-sharing app",
+      2010
      ],
      [
-      "🔥",
-      "A fire destroys the spire and roof of Notre-Dame cathedral in Paris",
-      2019
-     ],
-     [
-      "👑",
-      "Queen Elizabeth II dies after 70 years on the throne",
-      2022
+      "🔊",
+      "Amazon introduces the Echo smart speaker with Alexa",
+      2014
      ]
     ],
-    "explain": "Pope John Paul II died on April 2, 2005 (Vatican). Two bombs exploded at the Boston Marathon finish line on April 15, 2013 (FBI; Wikipedia). The UK voted to leave the European Union on June 23, 2016 (BBC). A fire destroyed the spire and much of the roof of Notre-Dame on April 15, 2019 (Wikipedia). Queen Elizabeth II died on September 8, 2022, after reigning for 70 years (Royal Household; BBC)."
+    "explain": "Wikipedia launched on January 15, 2001 (Wikipedia). The first YouTube video, \"Me at the zoo\", was uploaded on April 23, 2005 (YouTube; Wikipedia). Amazon released the first Kindle on November 19, 2007 (Amazon). Instagram launched on October 6, 2010 (Instagram; Wikipedia). Amazon introduced the Echo with Alexa on November 6, 2014 (Amazon)."
    },
    "es": {
-    "theme": "Titulares de todo el mundo",
+    "theme": "Sitios web y aparatos que usamos a diario",
     "events": [
      [
       null,
-      "Muere el papa Juan Pablo II",
+      "Wikipedia se lanza como una enciclopedia en línea gratuita que cualquiera puede editar",
       null
      ],
      [
       null,
-      "Explotan bombas en la meta del Maratón de Boston",
+      "Se sube el primer video, \"Me at the zoo\", a YouTube",
       null
      ],
      [
       null,
-      "El Reino Unido vota por salir de la Unión Europea (Brexit)",
+      "Amazon lanza el primer lector de libros electrónicos Kindle",
       null
      ],
      [
       null,
-      "Un incendio destruye la aguja y el techo de la catedral de Notre-Dame en París",
+      "Instagram se lanza como una aplicación para compartir fotos",
       null
      ],
      [
       null,
-      "Muere la reina Isabel II tras 70 años en el trono",
+      "Amazon presenta el altavoz inteligente Echo con Alexa",
       null
      ]
     ],
-    "explain": "El papa Juan Pablo II murió el 2 de abril de 2005 (Vaticano). Dos bombas explotaron en la meta del Maratón de Boston el 15 de abril de 2013 (FBI; Wikipedia). El Reino Unido votó por salir de la Unión Europea el 23 de junio de 2016 (BBC). Un incendio destruyó la aguja y gran parte del techo de Notre-Dame el 15 de abril de 2019 (Wikipedia). La reina Isabel II murió el 8 de septiembre de 2022 tras reinar 70 años (Casa Real; BBC)."
+    "explain": "Wikipedia se lanzó el 15 de enero de 2001 (Wikipedia). El primer video de YouTube, \"Me at the zoo\", se subió el 23 de abril de 2005 (YouTube; Wikipedia). Amazon lanzó el primer Kindle el 19 de noviembre de 2007 (Amazon). Instagram se lanzó el 6 de octubre de 2010 (Instagram; Wikipedia). Amazon presentó el Echo con Alexa el 6 de noviembre de 2014 (Amazon)."
    }
   }
  ],
@@ -309,9 +309,9 @@ window.RESERVE_BANK = {
    "approved": false,
    "id": "rsv-sp-1",
    "subjects": [
-    "Usain Bolt",
+    "Coco Gauff",
     "Daniel Craig as James Bond",
-    "Kendrick Lamar"
+    "Olivia Rodrigo"
    ],
    "styles": [
     "reveal-ladder",
@@ -322,37 +322,38 @@ window.RESERVE_BANK = {
     {
      "type": "reveal",
      "kind": "celebrity",
-     "visual": "🏃",
-     "prompt": "Name this sprinter from his career clues.",
+     "visual": "🎾",
+     "prompt": "Name this tennis star from her career clues.",
      "clues": [
-      "He won the 200 m at the 2002 World Junior Championships in Kingston at age 15.",
-      "He won both the 100 m and the 200 m at the 2008 Beijing Olympics, each in world-record time.",
-      "His world records of 9.58 s in the 100 m and 19.19 s in the 200 m, set at the 2009 World Championships in Berlin, still stand."
+      "At 15 she qualified for Wimbledon as one of the youngest players ever, and she beat Venus Williams in the first round in 2019.",
+      "She won her first Grand Slam singles title at the 2023 US Open at age 19, beating Aryna Sabalenka in the final.",
+      "She carried the U.S. flag at the 2024 Paris Olympics opening ceremony, and in 2025 she won the French Open."
      ],
-     "answer": "Usain Bolt",
+     "answer": "Coco Gauff",
      "accept": [
-      "Usain Bolt",
-      "Bolt",
-      "Usain",
-      "Usain St Leo Bolt",
-      "Usian Bolt",
-      "Usain Bolte",
-      "Usain Boult"
+      "Coco Gauff",
+      "Gauff",
+      "Coco",
+      "Cori Gauff",
+      "Coco Gauf",
+      "Coco Goff",
+      "Coco Gaugh",
+      "Coco Gouff"
      ],
      "exactOnly": [
-      "Usain"
+      "Coco"
      ],
      "wrong": [
-      "yohan blake",
-      "tyson gay",
-      "justin gatlin",
-      "carl lewis",
-      "michael johnson",
-      "asafa powell",
-      "noah lyles",
-      "jesse owens"
+      "serena williams",
+      "venus williams",
+      "naomi osaka",
+      "iga swiatek",
+      "aryna sabalenka",
+      "emma raducanu",
+      "jessica pegula",
+      "coco chanel"
      ],
-     "explain": "Usain Bolt won the 200 m at the 2002 World Junior Championships at 15, won the 100 m and 200 m at the 2008 Beijing Olympics in world-record times, and still holds the world records of 9.58 s (100 m) and 19.19 s (200 m) from the 2009 World Championships in Berlin (World Athletics; Olympics.com; Wikipedia)."
+     "explain": "Coco Gauff qualified for Wimbledon at 15 and beat Venus Williams in 2019, won the 2023 US Open by beating Aryna Sabalenka in the final, was a U.S. flag bearer at the Paris 2024 opening ceremony, and won the 2025 French Open (WTA; Olympics.com; Wikipedia)."
     },
     {
      "type": "order",
@@ -384,92 +385,92 @@ window.RESERVE_BANK = {
      "rounds": [
       {
        "left": {
-        "en": "Kendrick Lamar releases the album To Pimp a Butterfly",
-        "es": "Kendrick Lamar lanza el álbum To Pimp a Butterfly"
+        "en": "Olivia Rodrigo releases the album SOUR",
+        "es": "Olivia Rodrigo lanza el álbum SOUR"
        },
        "right": {
-        "en": "Kendrick Lamar releases the album good kid, m.A.A.d city",
-        "es": "Kendrick Lamar lanza el álbum good kid, m.A.A.d city"
+        "en": "Olivia Rodrigo releases the song \"deja vu\"",
+        "es": "Olivia Rodrigo lanza la canción \"deja vu\""
        },
        "correct": "right",
        "note": {
-        "en": "good kid, m.A.A.d city: October 22, 2012. To Pimp a Butterfly: March 15, 2015.",
-        "es": "good kid, m.A.A.d city: 22 de octubre de 2012. To Pimp a Butterfly: 15 de marzo de 2015."
+        "en": "\"deja vu\": April 1, 2021. SOUR: May 21, 2021.",
+        "es": "\"deja vu\": 1 de abril de 2021. SOUR: 21 de mayo de 2021."
        }
       },
       {
        "left": {
-        "en": "Kendrick Lamar releases the album DAMN.",
-        "es": "Kendrick Lamar lanza el álbum DAMN."
+        "en": "Olivia Rodrigo wins Best New Artist at the Grammys",
+        "es": "Olivia Rodrigo gana Mejor Artista Nuevo en los Grammy"
        },
        "right": {
-        "en": "Kendrick Lamar wins the Pulitzer Prize for Music",
-        "es": "Kendrick Lamar gana el Premio Pulitzer de Música"
+        "en": "Olivia Rodrigo releases the song \"vampire\"",
+        "es": "Olivia Rodrigo lanza la canción \"vampire\""
        },
        "correct": "left",
        "note": {
-        "en": "DAMN.: April 14, 2017. Pulitzer Prize for Music: April 16, 2018.",
-        "es": "DAMN.: 14 de abril de 2017. Premio Pulitzer de Música: 16 de abril de 2018."
+        "en": "Grammys: April 3, 2022. \"vampire\": June 30, 2023.",
+        "es": "Grammy: 3 de abril de 2022. \"vampire\": 30 de junio de 2023."
        }
       },
       {
        "left": {
-        "en": "Kendrick Lamar releases the album GNX",
-        "es": "Kendrick Lamar lanza el álbum GNX"
+        "en": "Olivia Rodrigo releases the album GUTS",
+        "es": "Olivia Rodrigo lanza el álbum GUTS"
        },
        "right": {
-        "en": "Kendrick Lamar releases the song \"Not Like Us\"",
-        "es": "Kendrick Lamar lanza la canción \"Not Like Us\""
+        "en": "Olivia Rodrigo performs at Glastonbury Festival",
+        "es": "Olivia Rodrigo se presenta en el Festival de Glastonbury"
        },
        "correct": "right",
        "note": {
-        "en": "\"Not Like Us\": May 4, 2024. GNX: November 22, 2024.",
-        "es": "\"Not Like Us\": 4 de mayo de 2024. GNX: 22 de noviembre de 2024."
+        "en": "Glastonbury: June 25, 2022. GUTS: September 8, 2023.",
+        "es": "Glastonbury: 25 de junio de 2022. GUTS: 8 de septiembre de 2023."
        }
       },
       {
        "left": {
-        "en": "Kendrick Lamar and others release the album Black Panther: The Album",
-        "es": "Kendrick Lamar y otros lanzan el álbum Black Panther: The Album"
+        "en": "Olivia Rodrigo stars in the Disney+ series High School Musical: The Musical: The Series",
+        "es": "Olivia Rodrigo protagoniza la serie de Disney+ High School Musical: The Musical: The Series"
        },
        "right": {
-        "en": "Kendrick Lamar releases the album Mr. Morale & the Big Steppers",
-        "es": "Kendrick Lamar lanza el álbum Mr. Morale & the Big Steppers"
+        "en": "Olivia Rodrigo releases the song \"good 4 u\"",
+        "es": "Olivia Rodrigo lanza la canción \"good 4 u\""
        },
        "correct": "left",
        "note": {
-        "en": "Black Panther: The Album: February 9, 2018. Mr. Morale & the Big Steppers: May 13, 2022.",
-        "es": "Black Panther: The Album: 9 de febrero de 2018. Mr. Morale & the Big Steppers: 13 de mayo de 2022."
+        "en": "The series premiered on Disney+ in November 2019. \"good 4 u\": May 14, 2021.",
+        "es": "La serie se estrenó en Disney+ en noviembre de 2019. \"good 4 u\": 14 de mayo de 2021."
        }
       },
       {
        "left": {
-        "en": "Kendrick Lamar headlines the Super Bowl LIX halftime show",
-        "es": "Kendrick Lamar es la estrella del show de medio tiempo del Super Bowl LIX"
+        "en": "Olivia Rodrigo opens the GUTS World Tour in Palm Springs",
+        "es": "Olivia Rodrigo inaugura la gira GUTS World Tour en Palm Springs"
        },
        "right": {
-        "en": "Kendrick Lamar wins Record of the Year at the Grammys for \"Not Like Us\"",
-        "es": "Kendrick Lamar gana Grabación del Año en los Grammy por \"Not Like Us\""
+        "en": "Olivia Rodrigo opens the Sour Tour in Salt Lake City",
+        "es": "Olivia Rodrigo inaugura la gira Sour Tour en Salt Lake City"
        },
        "correct": "right",
        "note": {
-        "en": "Grammys: February 2, 2025. Super Bowl LIX halftime show: February 9, 2025.",
-        "es": "Grammy: 2 de febrero de 2025. Show de medio tiempo del Super Bowl LIX: 9 de febrero de 2025."
+        "en": "Sour Tour: April 5, 2022. GUTS World Tour: February 23, 2024.",
+        "es": "Sour Tour: 5 de abril de 2022. GUTS World Tour: 23 de febrero de 2024."
        }
       }
      ],
-     "explain": "good kid, m.A.A.d city came out on October 22, 2012 and To Pimp a Butterfly on March 15, 2015. DAMN. was released on April 14, 2017 and won the Pulitzer Prize for Music on April 16, 2018. Black Panther: The Album arrived on February 9, 2018 and Mr. Morale & the Big Steppers on May 13, 2022. \"Not Like Us\" came out on May 4, 2024 and GNX on November 22, 2024. He won Record of the Year for \"Not Like Us\" on February 2, 2025 and headlined the Super Bowl LIX halftime show on February 9, 2025 (Billboard; Pulitzer Prizes; Recording Academy; Wikipedia)."
+     "explain": "\"deja vu\" came out on April 1, 2021 and SOUR on May 21, 2021. She won Best New Artist at the Grammys on April 3, 2022, and \"vampire\" came out on June 30, 2023. She played Glastonbury on June 25, 2022 and released GUTS on September 8, 2023. High School Musical: The Musical: The Series premiered in November 2019 and \"good 4 u\" came out on May 14, 2021. The Sour Tour opened on April 5, 2022 and the GUTS World Tour on February 23, 2024 (Billboard; Recording Academy; setlist.fm; Wikipedia)."
     }
    ],
    "es": [
     {
-     "prompt": "Identifica a este velocista por las pistas de su carrera.",
+     "prompt": "Identifica a esta tenista por las pistas de su carrera.",
      "clues": [
-      "Ganó los 200 m en el Mundial Juvenil de 2002 en Kingston, a los 15 años.",
-      "Ganó los 100 m y los 200 m en los Juegos Olímpicos de Pekín 2008, ambos con récord mundial.",
-      "Sus récords mundiales de 9.58 s en los 100 m y 19.19 s en los 200 m, logrados en el Mundial de Berlín 2009, siguen vigentes."
+      "A los 15 años se clasificó para Wimbledon como una de las jugadoras más jóvenes de la historia y en 2019 venció a Venus Williams en la primera ronda.",
+      "Ganó su primer título individual de Grand Slam en el US Open 2023, a los 19 años, al vencer a Aryna Sabalenka en la final.",
+      "Fue abanderada de EE. UU. en la ceremonia inaugural de los Juegos Olímpicos de París 2024 y en 2025 ganó Roland Garros."
      ],
-     "explain": "Usain Bolt ganó los 200 m del Mundial Juvenil de 2002 a los 15 años, ganó los 100 m y 200 m en Pekín 2008 con récords mundiales y todavía tiene los récords de 9.58 s (100 m) y 19.19 s (200 m) del Mundial de Berlín 2009 (World Athletics; Olympics.com; Wikipedia)."
+     "explain": "Coco Gauff se clasificó para Wimbledon a los 15 años y venció a Venus Williams en 2019, ganó el US Open 2023 al vencer a Aryna Sabalenka en la final, fue abanderada de EE. UU. en la ceremonia inaugural de París 2024 y ganó Roland Garros 2025 (WTA; Olympics.com; Wikipedia)."
     },
     {
      "q": "Ordena estas películas de James Bond con Daniel Craig por fecha de estreno, de la más antigua a la más reciente.",
@@ -488,7 +489,7 @@ window.RESERVE_BANK = {
     },
     {
      "prompt": "¿Cuál ocurrió primero?",
-     "explain": "good kid, m.A.A.d city salió el 22 de octubre de 2012 y To Pimp a Butterfly el 15 de marzo de 2015. DAMN. salió el 14 de abril de 2017 y ganó el Pulitzer de Música el 16 de abril de 2018. Black Panther: The Album llegó el 9 de febrero de 2018 y Mr. Morale & the Big Steppers el 13 de mayo de 2022. \"Not Like Us\" salió el 4 de mayo de 2024 y GNX el 22 de noviembre de 2024. Ganó Grabación del Año por \"Not Like Us\" el 2 de febrero de 2025 y fue la estrella del show de medio tiempo del Super Bowl LIX el 9 de febrero de 2025 (Billboard; Premios Pulitzer; Academia de la Grabación; Wikipedia)."
+     "explain": "\"deja vu\" salió el 1 de abril de 2021 y SOUR el 21 de mayo de 2021. Ganó Mejor Artista Nuevo en los Grammy el 3 de abril de 2022 y \"vampire\" salió el 30 de junio de 2023. Tocó en Glastonbury el 25 de junio de 2022 y lanzó GUTS el 8 de septiembre de 2023. High School Musical: The Musical: The Series se estrenó en noviembre de 2019 y \"good 4 u\" salió el 14 de mayo de 2021. La Sour Tour comenzó el 5 de abril de 2022 y la GUTS World Tour el 23 de febrero de 2024 (Billboard; Academia de la Grabación; setlist.fm; Wikipedia)."
     }
    ]
   },
@@ -497,8 +498,8 @@ window.RESERVE_BANK = {
    "id": "rsv-sp-2",
    "subjects": [
     "Rory McIlroy",
-    "Meryl Streep, Millie Bobby Brown, Sigourney Weaver, Keanu Reeves",
-    "Sabrina Carpenter"
+    "Meryl Streep, Gal Gadot, Sigourney Weaver, Keanu Reeves",
+    "Dolly Parton"
    ],
    "styles": [
     "order",
@@ -531,12 +532,12 @@ window.RESERVE_BANK = {
      "q": "Match each star to the role they're famous for.",
      "left": [
       "Meryl Streep",
-      "Millie Bobby Brown",
+      "Gal Gadot",
       "Sigourney Weaver",
       "Keanu Reeves"
      ],
      "right": [
-      "Eleven",
+      "Wonder Woman",
       "John Wick",
       "Miranda Priestly",
       "Ellen Ripley"
@@ -551,7 +552,7 @@ window.RESERVE_BANK = {
       "en": "Tap a star, then their role, to pair them.",
       "es": "Toca a una estrella y luego su papel para emparejarlos."
      },
-     "explain": "Meryl Streep played fashion editor Miranda Priestly in The Devil Wears Prada (2006), Millie Bobby Brown plays Eleven in Stranger Things, Sigourney Weaver played Ellen Ripley in the Alien films, and Keanu Reeves plays the assassin John Wick (20th Century Fox; Netflix; Lionsgate; Wikipedia)."
+     "explain": "Meryl Streep played fashion editor Miranda Priestly in The Devil Wears Prada (2006), Gal Gadot plays Wonder Woman, Sigourney Weaver played Ellen Ripley in the Alien films, and Keanu Reeves plays the assassin John Wick (20th Century Fox; Warner Bros.; Lionsgate; Wikipedia)."
     },
     {
      "type": "reveal",
@@ -559,32 +560,36 @@ window.RESERVE_BANK = {
      "visual": "🎤",
      "prompt": "Name this singer from her career clues.",
      "clues": [
-      "She started as a Disney Channel actress on Girl Meets World before launching her pop career.",
-      "She won two Grammys in 2025, including Best Pop Vocal Album for Short n' Sweet.",
-      "She sang the hits \"Espresso\", \"Please Please Please\" and \"Taste\"."
+      "She was born in a one-room cabin in Sevier County, Tennessee, one of twelve children.",
+      "She wrote and sang the hits \"Jolene\" and \"9 to 5\", and the second was the title song of a 1980 comedy she starred in.",
+      "She opened a Tennessee theme park and started the Imagination Library, which mails free books to children."
      ],
-     "answer": "Sabrina Carpenter",
+     "answer": "Dolly Parton",
      "accept": [
-      "Sabrina Carpenter",
-      "Carpenter",
-      "Sabrina",
-      "Sabrina Carpentar",
-      "Sabrina Carpentier",
-      "Sabrina Carpener"
+      "Dolly Parton",
+      "Parton",
+      "Dolly",
+      "Dolly Partin",
+      "Dolly Parten",
+      "Dolly Partan",
+      "Dolley Parton",
+      "Dollie Parton"
      ],
      "exactOnly": [
-      "Sabrina"
+      "Dolly"
      ],
      "wrong": [
-      "taylor swift",
-      "olivia rodrigo",
-      "billie eilish",
-      "chappell roan",
-      "ariana grande",
-      "gracie abrams",
-      "sabrina spellman"
+      "reba mcentire",
+      "loretta lynn",
+      "tammy wynette",
+      "shania twain",
+      "carrie underwood",
+      "patsy cline",
+      "miranda lambert",
+      "kelly clarkson",
+      "emmylou harris"
      ],
-     "explain": "Sabrina Carpenter starred in Girl Meets World on Disney Channel, won the 2025 Grammys for Best Pop Solo Performance (\"Espresso\") and Best Pop Vocal Album (Short n' Sweet), and her hits include \"Espresso\", \"Please Please Please\" and \"Taste\" (Recording Academy; Billboard; Wikipedia)."
+     "explain": "Dolly Parton was born in Sevier County, Tennessee, the fourth of twelve children, wrote and sang \"Jolene\" and \"9 to 5\" (the title song of the 1980 film she starred in), and is the founder of the Dollywood theme park and the Imagination Library book program (Dolly Parton; Dollywood; Wikipedia)."
     }
    ],
    "es": [
@@ -606,12 +611,12 @@ window.RESERVE_BANK = {
      "q": "Relaciona a cada estrella con el papel por el que es famosa.",
      "left": [
       "Meryl Streep",
-      "Millie Bobby Brown",
+      "Gal Gadot",
       "Sigourney Weaver",
       "Keanu Reeves"
      ],
      "right": [
-      "Eleven",
+      "Wonder Woman (Mujer Maravilla)",
       "John Wick",
       "Miranda Priestly",
       "Ellen Ripley"
@@ -620,16 +625,16 @@ window.RESERVE_BANK = {
       "en": "Tap a star, then their role, to pair them.",
       "es": "Toca a una estrella y luego su papel para emparejarlos."
      },
-     "explain": "Meryl Streep interpretó a la editora de moda Miranda Priestly en El diablo viste de Prada (2006), Millie Bobby Brown interpreta a Eleven en Stranger Things, Sigourney Weaver interpretó a Ellen Ripley en las películas de Alien y Keanu Reeves interpreta al asesino John Wick (20th Century Fox; Netflix; Lionsgate; Wikipedia)."
+     "explain": "Meryl Streep interpretó a la editora de moda Miranda Priestly en El diablo viste de Prada (2006), Gal Gadot interpreta a Wonder Woman (Mujer Maravilla), Sigourney Weaver interpretó a Ellen Ripley en las películas de Alien y Keanu Reeves interpreta al asesino John Wick (20th Century Fox; Warner Bros.; Lionsgate; Wikipedia)."
     },
     {
      "prompt": "Identifica a esta cantante por las pistas de su carrera.",
      "clues": [
-      "Empezó como actriz de Disney Channel en Girl Meets World antes de lanzar su carrera pop.",
-      "Ganó dos premios Grammy en 2025, incluido Mejor Álbum Vocal Pop por Short n' Sweet.",
-      "Cantó los éxitos \"Espresso\", \"Please Please Please\" y \"Taste\"."
+      "Nació en una cabaña de una sola habitación en el condado de Sevier, Tennessee, una de doce hermanos.",
+      "Escribió y cantó los éxitos \"Jolene\" y \"9 to 5\", y la segunda fue la canción principal de una comedia de 1980 que protagonizó.",
+      "Abrió un parque temático en Tennessee y creó la Imagination Library, que envía libros gratis a los niños."
      ],
-     "explain": "Sabrina Carpenter protagonizó Girl Meets World en Disney Channel, ganó en los Grammy 2025 Mejor Interpretación Pop Solista (\"Espresso\") y Mejor Álbum Vocal Pop (Short n' Sweet), y sus éxitos incluyen \"Espresso\", \"Please Please Please\" y \"Taste\" (Academia de la Grabación; Billboard; Wikipedia)."
+     "explain": "Dolly Parton nació en el condado de Sevier, Tennessee, la cuarta de doce hermanos, escribió y cantó \"Jolene\" y \"9 to 5\" (la canción principal de la película de 1980 que protagonizó) y es la fundadora del parque temático Dollywood y del programa de libros Imagination Library (Dolly Parton; Dollywood; Wikipedia)."
     }
    ]
   },
@@ -638,8 +643,8 @@ window.RESERVE_BANK = {
    "id": "rsv-sp-3",
    "subjects": [
     "Connor McDavid",
-    "Harry Potter movies",
-    "Doja Cat, SZA, Travis Scott, Cardi B"
+    "Pixar films",
+    "Doja Cat, Chappell Roan, Travis Scott, Cardi B"
    ],
    "styles": [
     "career-path",
@@ -684,19 +689,19 @@ window.RESERVE_BANK = {
      "kind": "actor",
      "visual": "🎬",
      "pairScoring": true,
-     "q": "Put these Harry Potter movies in order of release, earliest first.",
+     "q": "Put these Pixar movies in order of release, earliest first.",
      "items": [
-      "Harry Potter and the Sorcerer's Stone",
-      "Harry Potter and the Chamber of Secrets",
-      "Harry Potter and the Prisoner of Azkaban",
-      "Harry Potter and the Goblet of Fire",
-      "Harry Potter and the Order of the Phoenix"
+      "Toy Story",
+      "Monsters, Inc.",
+      "Ratatouille",
+      "Up",
+      "Inside Out"
      ],
      "hint": {
       "en": "Drag the items into order, earliest at the top.",
       "es": "Arrastra los elementos en orden, el más antiguo arriba."
      },
-     "explain": "In the US, Sorcerer's Stone opened on November 16, 2001, Chamber of Secrets on November 15, 2002, Prisoner of Azkaban on June 4, 2004, Goblet of Fire on November 18, 2005 and Order of the Phoenix on July 11, 2007 (Warner Bros.; Box Office Mojo; Wikipedia)."
+     "explain": "In the US, Toy Story opened on November 22, 1995, Monsters, Inc. on November 2, 2001, Ratatouille on June 29, 2007, Up on May 29, 2009 and Inside Out on June 19, 2015 (Pixar; Box Office Mojo; Wikipedia)."
     },
     {
      "type": "match",
@@ -705,7 +710,7 @@ window.RESERVE_BANK = {
      "q": "Match each artist to their hit song.",
      "left": [
       "Doja Cat",
-      "SZA",
+      "Chappell Roan",
       "Travis Scott",
       "Cardi B"
      ],
@@ -713,7 +718,7 @@ window.RESERVE_BANK = {
       "Sicko Mode",
       "Say So",
       "Bodak Yellow",
-      "Kill Bill"
+      "Good Luck, Babe!"
      ],
      "pairs": [
       1,
@@ -725,7 +730,7 @@ window.RESERVE_BANK = {
       "en": "Tap an artist, then their song, to pair them.",
       "es": "Toca a un artista y luego su canción para emparejarlos."
      },
-     "explain": "Doja Cat's \"Say So\" came out in 2019, SZA's \"Kill Bill\" is from her 2022 album SOS, Travis Scott's \"Sicko Mode\" came out in 2018, and Cardi B's \"Bodak Yellow\" came out in 2017 (Billboard; Wikipedia)."
+     "explain": "Doja Cat's \"Say So\" came out in 2019, Chappell Roan's \"Good Luck, Babe!\" came out in 2024, Travis Scott's \"Sicko Mode\" came out in 2018, and Cardi B's \"Bodak Yellow\" came out in 2017 (Billboard; Wikipedia)."
     }
    ],
    "es": [
@@ -739,25 +744,25 @@ window.RESERVE_BANK = {
      "explain": "Connor McDavid fue la primera selección global del Draft de 2015 tras brillar con los Erie Otters, fue capitán de los Edmonton Oilers desde octubre de 2016 a los 19 años, ganó el Trofeo Hart en 2017, 2021 y 2023, y llevó a Edmonton al séptimo juego de la Final de la Copa Stanley 2024 (NHL.com; Wikipedia)."
     },
     {
-     "q": "Ordena estas películas de Harry Potter por fecha de estreno, de la más antigua a la más reciente.",
+     "q": "Ordena estas películas de Pixar por fecha de estreno, de la más antigua a la más reciente.",
      "items": [
-      "Harry Potter y la piedra filosofal",
-      "Harry Potter y la cámara secreta",
-      "Harry Potter y el prisionero de Azkaban",
-      "Harry Potter y el cáliz de fuego",
-      "Harry Potter y la Orden del Fénix"
+      "Toy Story",
+      "Monsters, Inc.",
+      "Ratatouille",
+      "Up",
+      "Intensamente (Inside Out)"
      ],
      "hint": {
       "en": "Drag the items into order, earliest at the top.",
       "es": "Arrastra los elementos en orden, el más antiguo arriba."
      },
-     "explain": "En EE. UU., La piedra filosofal se estrenó el 16 de noviembre de 2001, La cámara secreta el 15 de noviembre de 2002, El prisionero de Azkaban el 4 de junio de 2004, El cáliz de fuego el 18 de noviembre de 2005 y La Orden del Fénix el 11 de julio de 2007 (Warner Bros.; Box Office Mojo; Wikipedia)."
+     "explain": "En EE. UU., Toy Story se estrenó el 22 de noviembre de 1995, Monsters, Inc. el 2 de noviembre de 2001, Ratatouille el 29 de junio de 2007, Up el 29 de mayo de 2009 e Intensamente (Inside Out) el 19 de junio de 2015 (Pixar; Box Office Mojo; Wikipedia)."
     },
     {
      "q": "Relaciona a cada artista con su éxito.",
      "left": [
       "Doja Cat",
-      "SZA",
+      "Chappell Roan",
       "Travis Scott",
       "Cardi B"
      ],
@@ -765,13 +770,13 @@ window.RESERVE_BANK = {
       "Sicko Mode",
       "Say So",
       "Bodak Yellow",
-      "Kill Bill"
+      "Good Luck, Babe!"
      ],
      "hint": {
       "en": "Tap an artist, then their song, to pair them.",
       "es": "Toca a un artista y luego su canción para emparejarlos."
      },
-     "explain": "\"Say So\", de Doja Cat, salió en 2019; \"Kill Bill\", de SZA, es de su álbum SOS de 2022; \"Sicko Mode\", de Travis Scott, salió en 2018; y \"Bodak Yellow\", de Cardi B, salió en 2017 (Billboard; Wikipedia)."
+     "explain": "\"Say So\", de Doja Cat, salió en 2019; \"Good Luck, Babe!\", de Chappell Roan, salió en 2024; \"Sicko Mode\", de Travis Scott, salió en 2018; y \"Bodak Yellow\", de Cardi B, salió en 2017 (Billboard; Wikipedia)."
     }
    ]
   }
@@ -784,31 +789,30 @@ window.RESERVE_BANK = {
    "en": {
     "part": "riddle",
     "pts": 250,
-    "q": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",
+    "q": "I have cities, but no houses. I have forests, but no trees. I have water, but no fish. What am I?",
     "answers": [
-     "an echo",
-     "echo",
-     "the echo",
-     "echoes"
+     "a map",
+     "map",
+     "the map",
+     "maps"
     ],
     "aliases": [
-     "a echo",
-     "echos"
+     "a mape"
     ],
     "wrong": [],
-    "explain": "An echo. It repeats your voice without a mouth, hears it without ears, and has no body at all."
+    "explain": "A map. It shows cities, forests and water, but none of the real things."
    },
    "es": {
-    "q": "Hablo sin boca y escucho sin oídos. No tengo cuerpo, pero cobro vida con el viento. ¿Qué soy?",
+    "q": "Tengo ciudades, pero no casas. Tengo bosques, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?",
     "answers": [
-     "un eco",
-     "eco",
-     "el eco",
-     "ecos"
+     "un mapa",
+     "mapa",
+     "el mapa",
+     "mapas"
     ],
     "aliases": [],
     "wrong": [],
-    "explain": "Un eco. Repite tu voz sin tener boca, la escucha sin oídos y no tiene cuerpo."
+    "explain": "Un mapa. Muestra ciudades, bosques y agua, pero ninguna de las cosas reales."
    }
   },
   {
