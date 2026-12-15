@@ -6656,7 +6656,7 @@ window.CONTENT_ES = {
         "pts": 300
       },
       {
-        "name": "Metales preciosos",
+        "name": "Metales",
         "words": [
           "ORO",
           "PLATA",
