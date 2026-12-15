@@ -5271,7 +5271,7 @@ window.CONTENT_ES = {
     // 2026-12-15.
     [
       {
-        "prompt": "Homenaje a Dan: ¡felicidades a los recién casados!",
+        "prompt": "Homenaje a Liv y Dan: ¡felicidades a los recién casados!",
         "rounds": [
           {
             "q": "¿En qué universidad estudió primero Daniel Kuzemka?",

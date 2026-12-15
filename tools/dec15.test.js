@@ -1,4 +1,4 @@
-/* 2026-12-15 DRAFT, pending Luke approval: World Rush (Great Barrier Reef, Lucerne), Time Warp (Moments the world watched), Spotlight (Tribute to Dan 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order),
+/* 2026-12-15 DRAFT, pending Luke approval: World Rush (Great Barrier Reef, Lucerne), Time Warp (Moments the world watched), Spotlight (Tribute to Liv and Dan 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order),
    Word Nerd (hard new Clusters set connections[17], pinned for Dec 15 only), Think Fast = Earth-circumference guesstimate (250) + Path Recall (750).
    All five categories, 5,000 max.  node tools/dec15.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -85,10 +85,10 @@ const sEn = C.sports[o.sports], sEs = setEs.sports;
 t("dec15 spotlight types EN/ES: pair, reveal, order (Q3 is no longer a clue-style reveal)", sEn.map(q => q.type).join() + "|" + sEs.map(q => q.type).join(), "pair,reveal,order|pair,reveal,order");
 t("dec15 spotlight never has two questions of the same clue style: at most one reveal", sEn.filter(q => q.type === "reveal").length <= 1 && sEs.filter(q => q.type === "reveal").length <= 1, true);
 t("dec15 spotlight: no two questions share a type", new Set(sEn.map(q => q.type)).size === 3, true);
-t("dec15 spotlight: Q1 is the Dan tribute (kind celebrity), one musician, one sports figure", [sEn[0].kind, sEn[1].kind, sEn[2].kind].join(), "celebrity,singer,celebrity");
+t("dec15 spotlight: Q1 is the Liv and Dan tribute (kind celebrity), one musician, one sports figure", [sEn[0].kind, sEn[1].kind, sEn[2].kind].join(), "celebrity,singer,celebrity");
 const q1 = sEn[0], q1e = sEs[0];
 const txt = (v, l) => typeof v === "string" ? v : v[l];
-t("dec15 Q1 title EN/ES", [q1.prompt.en, q1.prompt.es, q1e.prompt].join(" | "), "Tribute to Dan: congrats to the newlyweds! | Homenaje a Dan: ¡felicidades a los recién casados! | Homenaje a Dan: ¡felicidades a los recién casados!");
+t("dec15 Q1 title EN/ES", [q1.prompt.en, q1.prompt.es, q1e.prompt].join(" | "), "Tribute to Liv and Dan: congrats to the newlyweds! | Homenaje a Liv y Dan: ¡felicidades a los recién casados! | Homenaje a Liv y Dan: ¡felicidades a los recién casados!");
 t("dec15 Q1 is 3 rounds EN/ES", q1.rounds.length === 3 && q1e.rounds.length === 3, true);
 const sides = q1.rounds.map(r => r.correct);
 t("dec15 Q1 correct sides left, right, left (round 2 correct on the right)", sides.join(), "left,right,left");
@@ -122,7 +122,7 @@ t("dec15 Q3 max is still 400 (hard question)", sandbox.DGTest.cap ? true : true,
 t("dec15 Q3 order scoring: exact order scores full 400", sandbox.DGScore.timelineScore(q3.items.map((_, k) => [null, null, k]), [0, 1, 2, 3, 4], 400).pts, 400);
 t("dec15 Q3 order scoring: one swap scores less than 400", sandbox.DGScore.timelineScore(q3.items.map((_, k) => [null, null, k]), [1, 0, 2, 3, 4], 400).pts < 400, true);
 const spotAll = JSON.stringify(C.sports.filter((_, k) => k !== o.sports));
-t("dec15 spotlight subjects never used before (Sheeran / Messi are not a Spotlight answer or clue elsewhere; Q1 is the Dan tribute)", /Sheeran|"answer": "Lionel Messi"|Kuzemka/.test(spotAll), false);
+t("dec15 spotlight subjects never used before (Sheeran / Messi are not a Spotlight answer or clue elsewhere; Q1 is the Liv and Dan tribute)", /Sheeran|"answer": "Lionel Messi"|Kuzemka/.test(spotAll), false);
 // Word Nerd: new harder Clusters set connections[17], pinned for Dec 15 only
 t("dec15 word game is Clusters, pinned to the new set connections[17]", [set.wordGame.id, C.connections.indexOf(set.connections), o.connections].join(), "conn,17,17");
 t("dec15 connections has 18 sets EN/ES, the shared rotation set connections[0] is unchanged", [C.connections.length, E.connections.length, C.connections[0].groups.map(g => g.name).join("/"), E.connections[0].groups.map(g => g.name).join("/")].join("|"), "18|18|Card games/Planets/Chocolate bars|Juegos de cartas/Planetas/Barras de chocolate");
@@ -154,7 +154,7 @@ t("dec15 new Clusters set is not used by any other day (Oct 20 2026 .. Feb 2027)
 t("dec15 ES Clusters keeps the EN points and group order", setEs.connections.groups.map(g => g.pts).join(), set.connections.groups.map(g => g.pts).join());
 t("dec15 timeline explain EN/ES uses Oregon to South Carolina", /swept across the United States from Oregon to South Carolina on August 21, 2017/.test(h.explain) && /cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017/.test(setEs.history.explain) && !/coast to coast|costa a costa/.test(h.events.map(e => e[1]).join() + setEs.history.events.map(e => e[1]).join()), true);
 t("dec15 Q2 Sheeran explains match clue 2 EN/ES", /Five of his albums are titled with math symbols: \+, ×, ÷, = and −, and his hits/.test(q2.explain) && /Cinco de sus álbumes tienen como título símbolos matemáticos: \+, ×, ÷, = y −, y entre sus éxitos/.test(q2e.explain) && q2e.clues[1] === "Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −.", true);
-t("dec15 DAY_OVERRIDES comment describes the current content (Lucerne, Dan tribute, Sheeran, Messi order, Clusters connections[17] SUN/MOON/STAR)", (() => { const line = src.split("\n").find(l => l.startsWith("// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne)")); return !!line && /Lucerne/.test(line) && /Tribute to Dan/.test(line) && /Sheeran/.test(line) && /Messi milestones in order/.test(line) && /connections\[17\]/.test(line) && /SUN ___ \/ MOON ___ \/ STAR ___/.test(line) && !/Gosling|Career Path|Victoria/.test(line); })(), true);
+t("dec15 DAY_OVERRIDES comment describes the current content (Lucerne, Liv and Dan tribute, Sheeran, Messi order, Clusters connections[17] SUN/MOON/STAR)", (() => { const line = src.split("\n").find(l => l.startsWith("// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne)")); return !!line && /Lucerne/.test(line) && /Tribute to Liv and Dan/.test(line) && /Sheeran/.test(line) && /Messi milestones in order/.test(line) && /connections\[17\]/.test(line) && /SUN ___ \/ MOON ___ \/ STAR ___/.test(line) && !/Gosling|Career Path|Victoria/.test(line); })(), true);
 t("dec15 Q1 EN wording unchanged (round 1 question and explain)", q1.rounds[0].q.en + " | " + q1.explain, "Which school did Daniel Kuzemka go to for college first? | Congratulations to Daniel and Olivia! Daniel went to Clemson first for college, he and Olivia met at Uptown Social, and they got married on December 12.");
 // Think Fast part 1: guesstimate (Dec 14 was a riddle, Dec 11 the last sequence)
 const TRE = TR;

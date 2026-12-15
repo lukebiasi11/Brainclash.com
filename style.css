@@ -1664,6 +1664,6 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 .board-seed-real{background:#d9efdc;color:#1f6b32;border:1px solid #1f6b32}
 .board-seed-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 6px;font-size:.8rem;opacity:.85}
 
-/* Dec 15 Spotlight Q1 (Tribute to Dan): optional per-round question under the round counter */
+/* Dec 15 Spotlight Q1 (Tribute to Liv and Dan): optional per-round question under the round counter */
 .pair-q{margin:2px 0 10px;font-weight:700;font-size:19px;line-height:1.25}
 .pair-q[hidden]{display:none}

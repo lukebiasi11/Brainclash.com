@@ -2079,7 +2079,7 @@ function pairQuestion(body, q, value, seconds, done) {
   const pairDiff = typeDiff(q); if (pairDiff) body.append(pairDiff);
   body.append(h("p", { class: "prompt" }, pairLabel(q.prompt || "")));
   const meta = h("p", { class: "pair-meta" });
-  const roundQ = h("p", { class: "pair-q" }); // optional per-round question (Dec 15 "Tribute to Dan"); hidden unless a round has "q"
+  const roundQ = h("p", { class: "pair-q" }); // optional per-round question (Dec 15 "Tribute to Liv and Dan"); hidden unless a round has "q"
   const cards = h("div", { class: "pair-cards" });
   const note = h("p", { class: "pair-note" });
   body.append(meta, roundQ, cards, note);
