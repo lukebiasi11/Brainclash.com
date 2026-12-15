@@ -6827,7 +6827,7 @@ window.CONTENT = {
         }
       ]
     },
-    // 2026-12-15 DRAFT, pending Luke approval: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). Prefix groups SUN ___ / MOON ___ / STAR ___; ROCK, BOARD and DOM are red herrings.
+    // 2026-12-15 DRAFT, pending Luke approval: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). Prefix groups SUN ___ / MOON ___ / STAR ___; ROCK, BOARD and DOM are red herrings; BURST was replaced by LING (starling) because BURST also fit SUN.
     {
       "groups": [
         {
@@ -6852,7 +6852,7 @@ window.CONTENT = {
           "name": "STAR ___",
           "words": [
             "BOARD",
-            "BURST",
+            "LING",
             "DOM"
           ],
           "pts": 400
