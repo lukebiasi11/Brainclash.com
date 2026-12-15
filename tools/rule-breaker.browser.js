@@ -1,5 +1,6 @@
-// Rule Breaker (2026-12-17) in a real browser. EN and ES at 390px: start card, a round,
-// a correct reveal, a wrong reveal, and a perfect category result. Also checks 320px fit.
+// Rule Breaker (2026-12-16, part 2 after the riddle) in a real browser. EN and ES at 390px: start card, a round,
+// a correct reveal, a wrong reveal, and a perfect Rule Breaker result (750). The main loop uses ?skip=part1 (preview only) to start at
+// Rule Breaker; the last section plays the whole slot: riddle (250) then Rule Breaker (750) = 1,000. Also checks 320px fit.
 // Screenshots: /opt/cursor/artifacts (override with RB_SHOTS). Needs google-chrome.
 const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
@@ -27,7 +28,7 @@ class CDP {
     this.pending.set(id, { resolve: v => { clearTimeout(t); resolve(v); }, reject: e => { clearTimeout(t); reject(e); } }); this.ws.send(JSON.stringify({ id, method, params })); }); }
 }
 const wsOpen = url => { const ws = new WebSocket(url); return new Promise((res, rej) => { ws.addEventListener("open", () => res(ws)); ws.addEventListener("error", () => rej(new Error("ws"))); }); };
-const DAY = "2026-12-17";
+const DAY = "2026-12-16";
 (async () => {
   const srv = await startServer(), origin = "http://127.0.0.1:" + srv.address().port;
   const userDir = fs.mkdtempSync("/tmp/bc-rb-");
@@ -81,10 +82,11 @@ const DAY = "2026-12-17";
     console.log("POP", label, shown.length ? shown.map(h => h.worst + "px² " + h.box).join(" | ") : "skipped");
   }
 
-  async function boot(lang, w, h) {
-    await open("/index.html?preview=" + DAY + "&dgtest&intros=force&lang=" + lang, w, h);
+  async function boot(lang, w, h, full) {
+    const q = "/index.html?preview=" + DAY + "&dgtest&intros=force" + (full ? "" : "&skip=part1") + "&lang=" + lang;
+    await open(q, w, h);
     await ev(`localStorage.clear()`);
-    await open("/index.html?preview=" + DAY + "&dgtest&intros=force&lang=" + lang, w, h);
+    await open(q, w, h);
     await ev(`DGTest.at("${DAY}", 4)`); await sleep(1000);
   }
   const letters = await (async () => null)();
@@ -94,19 +96,19 @@ const DAY = "2026-12-17";
       await boot(L, 390, 844);
       const plan = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds.map(r => ({ letter: "ABCD"[r.answer], pts: r.pts, explain: r.explain }))`);
       const intro = await ev(`({ title: document.querySelector(".game-head h2").textContent, txt: document.querySelector(".intro, .intro1, .game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-      check(L === "en" ? /Brain Teaser/.test(intro.title) : /Rompecocos/.test(intro.title), L + " header is Brain Teaser / Rompecocos", intro.title);
+      check(L === "en" ? /Think Fast/.test(intro.title) : /Pensar Rápido/.test(intro.title), L + " header is Think Fast / Pensar Rápido", intro.title);
       check(!/Eagle Eye|Ojo de águila/i.test(intro.title + intro.txt), L + " no Eagle Eye text", intro.title);
-      check(/60/.test(intro.txt) && /90/.test(intro.txt) && /250/.test(intro.txt) && /750/.test(intro.txt) && /1[,.]?000|1000/.test(intro.txt), L + " start card states 60, 90, 250, 750 and 1,000", intro.txt.slice(0, 700));
-      check(L === "en" ? /These three follow a secret rule/.test(intro.txt) : /regla secreta/.test(intro.txt), L + " start card has the directions", intro.txt.slice(0, 400));
+      check(/180/.test(intro.txt) && /270/.test(intro.txt) && /300/.test(intro.txt) && /250/.test(intro.txt) && /750/.test(intro.txt) && !/Reaction Tap|Reflejos/.test(intro.txt), L + " start card states the riddle 250, Rule Breaker 750 and rounds 180, 270, 300 (no Reaction Tap)", intro.txt.slice(0, 700));
+      check(L === "en" ? /Rule Breaker is three rounds/.test(intro.txt) && /follow a secret rule/.test(intro.txt) : /Caza la regla son tres rondas/.test(intro.txt) && /regla secreta/.test(intro.txt), L + " start card has the directions", intro.txt.slice(0, 400));
       await shot("rule-breaker-" + L + "-start.png");
       await clickBtn(".game-body .btn.primary.big, .intro1 ~ .action-bar .btn.primary, .game-body .btn.primary");
       const round = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, prompt: (document.querySelector(".rb-prompt")||{}).textContent, examples: document.querySelectorAll(".rb-card").length, options: document.querySelectorAll(".rb-opt").length, svg: document.querySelectorAll(".rb-svg").length })`);
       check(round.examples === 3 && round.options === 4 && round.svg === 7, L + " round shows 3 examples and 4 options as SVG", round);
-      check(/60/.test(round.sub || ""), L + " round 1 stage points are 60", round.sub);
+      check(/180/.test(round.sub || ""), L + " round 1 stage points are 180", round.sub);
       check(L === "en" ? /These three follow a secret rule\. Tap the one that does too\./.test(round.prompt) : /Estas tres siguen una regla secreta\. Toca la que también la cumple\./.test(round.prompt), L + " round directions", round.prompt);
       const hint = await ev(`(document.querySelector(".rb-keys")||{}).textContent || ""`);
       check(L === "en" ? /A–D or 1–4 · Enter or Space/.test(hint) : /A–D o 1–4 · Enter o Espacio/.test(hint), L + " keyboard hint", hint);
-      if (L === "en") check(/1,000 points/.test(intro.txt) && !/\bstill 1000 points\b/.test(intro.txt), "intro formats 1,000", (intro.txt.match(/.{0,24}1,?000 points/) || [intro.txt.slice(0, 80)])[0]);
+      // (the 1,000 cap is not on the Rule Breaker intro any more: the riddle is 250 and Rule Breaker 750)
       const lay = await layout();
       check(lay.overflowX <= 1 && lay.cols === 2 && lay.minH >= 44, L + " 390px 2x2 grid, no overflow, tap target", lay);
       await shot("rule-breaker-" + L + "-round.png");
@@ -129,41 +131,38 @@ const DAY = "2026-12-17";
           await assertPopClear(L + " 390 round 1");
           const good = await ev(`({ score: (document.querySelector(".runtotal b")||{}).textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), body: document.querySelector(".game-body").textContent, title: document.querySelector(".game-head h2").textContent, pop: !!document.querySelector(".pts-pop") })`);
           const p = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds[0]`);
-          check(good.score === "60" && good.right === "ABCD"[p.answer] && good.body.indexOf(p.explain) >= 0, L + " correct reveal is +60 and states the rule", good);
-          check(L === "en" ? /Brain Teaser/.test(good.title) : /Rompecocos/.test(good.title), L + " round header is Brain Teaser / Rompecocos", good.title);
+          check(good.score === "180" && good.right === "ABCD"[p.answer] && good.body.indexOf(p.explain) >= 0, L + " correct reveal is +180 and states the rule", good);
+          check(L === "en" ? /Think Fast/.test(good.title) : /Pensar Rápido/.test(good.title), L + " round header is Think Fast / Pensar Rápido", good.title);
           await shot("rule-breaker-" + L + "-correct.png");
         } else if (i === 1) {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
           await assertPopClear(L + " 390 round 2");
           if (L === "en") {
             const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-            check(/Medium/.test(med.sub || "") && /90/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "150", "medium reveal states the size rule and 150 so far", med);
+            check(/Medium/.test(med.sub || "") && /270/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "450", "medium reveal states the size rule and 450 so far", med);
             await shot("rule-breaker-en-medium.png");
           }
         } else {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
           await assertPopClear(L + " 390 round 3");
           const hard = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), score: (document.querySelector(".runtotal b")||{}).textContent })`);
-          check(/100/.test(hard.sub || "") && hard.right === "B" && hard.score === "250", L + " hard reveal answer B", hard.score + " " + hard.right);
+          check(/300/.test(hard.sub || "") && hard.right === "B" && hard.score === "750", L + " hard reveal answer B", hard.score + " " + hard.right);
           check(L === "en" ? /star and a circle/.test(hard.body || "") : /estrella y un círculo/.test(hard.body || ""), L + " hard rule", hard.body);
           await shot("rule-breaker-" + L + "-hard.png");
         }
         await clickBtn(".game-body .action-bar .btn.primary, .game-body .btn.primary.big");
       }
-      const slot2 = await ev(`new Promise(r => { const t = Date.now(); const k = () => { const sub = (document.querySelector(".game-head .muted")||{}).textContent || ""; if (/Round 1|Ronda 1/.test(sub) && document.querySelector(".rt-arena, .rt-count")) return r({ sub: sub, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent }); if (Date.now() - t > 8000) return r(null); setTimeout(k, 40); }; k(); })`);
-      check(slot2 && /188|187/.test(slot2.sub || "") && slot2.score === "250" && !/bat and a ball|1\.10/.test(slot2.body || ""), L + " part 2 is Reaction Tap round 1 at 188 pts and the header kept 250", slot2);
-      await shot("rule-breaker-" + L + "-tap.png");
-      const finished = await ev(`new Promise(r => { const t = Date.now(); const k = () => { document.querySelectorAll('.rt-dot[data-kind="good"]').forEach(el => el.click()); if (document.querySelector(".cat-score b")) return r(true); if (Date.now() - t > 50000) return r(false); setTimeout(k, 40); }; k(); })`, 60000);
-      check(finished, L + " a perfect Reaction Tap reaches the category card", finished);
+      const finished = await ev(`new Promise(r => { const t = Date.now(); const k = () => { if (document.querySelector(".cat-score b")) return r(true); if (Date.now() - t > 8000) return r(false); setTimeout(k, 40); }; k(); })`, 12000);
+      check(finished, L + " the last round goes straight to the category card (no second game)", finished);
       await sleep(800);
       await ev(`document.querySelectorAll(".result-modal").forEach(m => m.remove()); const c = document.querySelector(".cat-score"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "center" });`);
       await sleep(200);
       await ev(`document.querySelectorAll(".result-modal").forEach(m => m.remove())`);
       const done = await ev(`({ score: (document.querySelector(".cat-score b")||{}).getAttribute && document.querySelector(".cat-score b").getAttribute("data-score"), text: (document.querySelector(".cat-score")||{}).textContent, split: (document.querySelector(".tf-split")||{}).textContent, quip: (document.querySelector(".quip")||{}).textContent, modal: !!document.querySelector(".result-modal") })`);
       const saved = await ev(`(DGTest.state().details || []).slice(-1)[0]`);
-      check(done.score === "1000" && /1[,.]?000|1000/.test(done.text || ""), L + " perfect category score is 1000", done);
-      check(saved === "250/750", L + " saved detail is the 250 + 750 split", saved);
-      check(/250/.test(done.split || "") && /750/.test(done.split || ""), L + " result split is Rule Breaker 250 + Reaction Tap 750", done.split);
+      check(done.score === "750" && /750/.test(done.text || ""), L + " perfect Rule Breaker (skipping the riddle) scores 750", done);
+      check(saved === "0/750", L + " saved detail is the riddle 0 + Rule Breaker 750 split", saved);
+      check(/0/.test(done.split || "") && /750/.test(done.split || "") && !/Reaction|Reflejos/.test(done.split || ""), L + " result split is Riddle 0 + Rule Breaker 750", done.split);
       check(done.quip && done.quip.length > 2, L + " a ratio quip is shown", done.quip);
       check(!done.modal, L + " category card is not covered by the day popup", done.modal);
       await shot("rule-breaker-" + L + "-result.png");
@@ -174,7 +173,7 @@ const DAY = "2026-12-17";
     await sleep(500);
     const share = await ev(`(document.querySelector("pre.share")||{}).textContent || ""`);
     const brain = (share.split("\n").find(l => l.indexOf("🧠") >= 0) || "");
-    check((brain.match(/🟩/g) || []).length === 2, "share row is two ratio tiles for a perfect 250 + 750", brain);
+    check((brain.match(/🟩/g) || []).length === 2, "share row is two ratio tiles for a perfect riddle 250 + Rule Breaker 750", brain);
     check(/5,000|5000/.test(share), "share total stays 5,000", share.split("\n").slice(-2));
     // 320px: the round still fits, 2 columns, no sideways scroll.
     await boot("en", 320, 640);
@@ -189,7 +188,7 @@ const DAY = "2026-12-17";
     const ratios = await ev(`(() => { const r = RuleBreaker.plan("${DAY}","en").rounds[1]; const area = c => RuleBreaker.pieceArea(c.b) / RuleBreaker.pieceArea(c.a); const keep = r.examples.concat([r.options[r.answer]]).map(area); const wrong = r.options.filter((_, i) => i !== r.answer).map(area); return { keep: keep.map(n => Math.round(n * 10) / 10), wrong: wrong.map(n => Math.round(n * 10) / 10) }; })()`);
     check(ratios && ratios.keep.every(n => n >= 2) && ratios.wrong.every(n => n < 1), "320px medium rendered bottom is at least twice the top, and wrong options are not", ratios);
     const medSub = await ev(`(document.querySelector(".game-head .muted")||{}).textContent || ""`);
-    check(/Medium/.test(medSub) && /90/.test(medSub), "320px is the medium round", medSub);
+    check(/Medium/.test(medSub) && /270/.test(medSub), "320px is the medium round", medSub);
     for (const L of ["en", "es"]) {
       await boot(L, 320, 568);
       await clickBtn(".game-body .btn.primary.big");
@@ -205,12 +204,35 @@ const DAY = "2026-12-17";
         await shot("rule-breaker-en-320-answered.png");
       }
     }
-    // An old day still opens the classic pair, not Rule Breaker.
-    await open("/index.html?preview=2026-12-16&dgtest&lang=en", 390, 844);
-    await ev(`DGTest.at("2026-12-16", 4)`); await sleep(400);
-    await clickBtn(".game-body .btn.primary.big");
-    const old = await ev(`({ rb: !!document.querySelector(".rb-play"), prompt: (document.querySelector(".prompt")||{}).textContent })`);
-    check(!old.rb && /Divide 30 by one half/.test(old.prompt || ""), "Dec 16 still plays its own first puzzle", old);
+    // The whole slot, EN and ES at 390px: riddle (250) then Rule Breaker (750) = 1,000, saved detail 250/750.
+    for (const L2 of ["en", "es"]) {
+      await boot(L2, 390, 844, true);
+      await clickBtn(".game-body .btn.primary.big");
+      const rq = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, q: document.body.textContent, input: !!document.querySelector("input[type=text], input:not([type]), textarea") })`);
+      check(rq.input && (L2 === "en" ? /keys but open no locks/.test(rq.q) && /250/.test(rq.sub || "") : /teclas/.test(rq.q) && /250/.test(rq.sub || "")), L2 + " the riddle comes first and is worth 250", rq.sub);
+      await ev(`(() => { const i = document.querySelector("input[type=text], input:not([type]), textarea"); i.value = ${JSON.stringify(L2 === "en" ? "keyboard" : "teclado")}; i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+      await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /^(Submit|Enviar|Check|Comprobar|Answer|Responder)/i.test(x.textContent.trim())) || document.querySelector(".game-body .btn.primary"); b.click(); })()`); await sleep(500);
+      const afterRid = await ev(`({ score: (document.querySelector(".runtotal b")||{}).textContent, next: [...document.querySelectorAll(".action-bar .btn")].map(b => b.textContent).join("|") })`);
+      check(afterRid.score === "250" && /Rule Breaker|Caza la regla/.test(afterRid.next), L2 + " the right riddle answer banks 250 and the next button names Rule Breaker", afterRid);
+      await clickBtn(".game-body .action-bar .btn.primary");
+      for (let i = 0; i < 3; i++) {
+        const letter = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L2)}).rounds[${i}].answer`);
+        await ev(`document.querySelector('.rb-opt[data-choice="${"ABCD"[letter]}"]').click()`);
+        await sleep(700);
+        if (i === 0) { const sc = await ev(`(document.querySelector(".runtotal b")||{}).textContent`); check(sc === "430", L2 + " round 1 adds 180 on top of the riddle 250", sc); }
+        await clickBtn(".game-body .action-bar .btn.primary, .game-body .btn.primary.big");
+      }
+      await ev(`new Promise(r => { const t = Date.now(); const k = () => { if (document.querySelector(".cat-score b") || Date.now() - t > 8000) return r(true); setTimeout(k, 40); }; k(); })`, 12000);
+      await sleep(600);
+      await ev(`document.querySelectorAll(".result-modal").forEach(m => m.remove())`);
+      const whole = await ev(`({ score: (document.querySelector(".cat-score b")||{}).getAttribute && document.querySelector(".cat-score b").getAttribute("data-score"), split: (document.querySelector(".tf-split")||{}).textContent })`);
+      const savedWhole = await ev(`(DGTest.state().details || []).slice(-1)[0]`);
+      check(whole.score === "1000" && savedWhole === "250/750" && /250/.test(whole.split || "") && /750/.test(whole.split || ""), L2 + " riddle 250 + Rule Breaker 750 = 1,000, saved 250/750", { whole, savedWhole });
+      await shot("rule-breaker-" + L2 + "-whole-slot.png");
+    }
+    // Dec 15 (the day before) and Dec 17 (nothing pinned) are not Rule Breaker days.
+    await open("/index.html?preview=2026-12-15&dgtest&lang=en", 390, 844);
+    check(await ev(`RuleBreaker.on("2026-12-15") === false && RuleBreaker.on("2026-12-17") === false`), "Dec 15 and Dec 17 are not Rule Breaker days");
     check(errors.length === 0, "no JS errors", errors.slice(0, 4));
     check(posts.length === 0, "no POST/PUT requests", posts.slice(0, 3));
   } catch (e) { fail("exception", String(e && e.stack || e)); }

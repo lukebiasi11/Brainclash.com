@@ -1,16 +1,17 @@
-/* Rule Breaker, Think Fast slot 1 (the logic slot) on 2026-12-17.
+/* Rule Breaker, Think Fast part 2 on 2026-12-16 (after the Dec 16 riddle).
    Luke approved this format. Three rounds (easy, medium, hard): three example
    pictures that share one hidden rule, then four choices. Exactly one choice
    follows the rule. One tap each, partial credit per correct round.
-   Part 1 is 60 + 90 + 100 = 250. Part 2 is Reaction Tap at 750, the same
-   split as every Think Fast day since Dec 9. The category stays 1,000.
-   dayTotal null keeps the day at 5,000. Past days are not in DAY_SCORE,
-   so they render exactly as before. Saved results are never rewritten.
+   Part 1 is the riddle at 250. Part 2 is Rule Breaker alone at 750, scored
+   180 + 270 + 300 (three times the 60 / 90 / 100 it had as a 250 part). The
+   Think Fast category stays 1,000 and the day stays 5,000 (dayTotal null).
+   Past days are not in DAY_SCORE, so they render exactly as before. Saved
+   results are never rewritten.
    Pictures are drawn as SVG (no image files). Rules are logic only: no numbers,
    counting, math, or letters. */
 (function (root) {
   "use strict";
-  const DAY = "2026-12-17";
+  const DAY = "2026-12-16";
   const SHAPES = ["circle", "square", "triangle", "star", "heart"];
   const COLORS = ["red", "blue", "yellow", "green"];
   const SIZE_RANK = { sm: 1, md: 2, lg: 3 };
@@ -23,9 +24,9 @@
     green: { fill: "#1b8a3e", stroke: "#0d5a26" }
   };
   const R = { sm: 12, md: 20, lg: 36 };
-  // Part 1 is 250 (60 / 90 / 100). slot2 is the part-2 game, Reaction Tap at 750.
+  // Rule Breaker is part 2 (750 = 180 / 270 / 300) after the 250 riddle. slot2 is 0: there is no second game.
   const DAY_SCORE = {
-    "2026-12-17": { rounds: [60, 90, 100], slot2: 750, cap: 1000, dayTotal: null }
+    "2026-12-16": { rounds: [180, 270, 300], slot2: 0, cap: 750, dayTotal: null }
   };
   const TIERS = ["easy", "medium", "hard"];
   const TIER_EN = { easy: "Easy", medium: "Medium", hard: "Hard" };
@@ -371,8 +372,8 @@
     const problems = [];
     const bad = msg => problems.push(msg);
     const spec = DAY_SCORE[DAY];
-    if (!spec || spec.rounds.length !== 3 || spec.rounds.reduce((a, b) => a + b, 0) !== 250 || spec.slot2 !== 750 || spec.cap !== 1000 || spec.dayTotal != null) {
-      bad("day score must be 60+90+100 part 1, Reaction Tap 750, cap 1000, day total unchanged");
+    if (!spec || spec.rounds.length !== 3 || spec.rounds.reduce((a, b) => a + b, 0) !== 750 || spec.slot2 !== 0 || spec.cap !== 750 || spec.dayTotal != null) {
+      bad("day score must be 180+270+300 = 750 (part 2 after the 250 riddle), no second game, day total unchanged");
     }
     if (ROUNDS.length !== 3) bad("needs 3 rounds");
     const seen = {};

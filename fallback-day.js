@@ -19,10 +19,9 @@
   const WORD_LIST = { flip: "wordFlip", bridge: "wordBridge", conn: "connections", odd: "oddOneOut", anag: "anagram" };
   const GAME_ORDER = ["memory", "reaction", "dots", "path"];   // Memory Match, Reaction Tap, Track the Dot, Path Recall
   const GAME_NAME = { memory: "Memory Match", reaction: "Reaction Tap", dots: "Track the Dot", path: "Path Recall" };
-  const MIN_PIN_KM = 300;
-  // The Dec 16 draft (PR #227) plays Memory Match. The 3-day rule already makes Memory Match the only legal Dec 16 game, so with or without that draft
-  // Dec 16 is Memory Match and Dec 17 to 19 never deal it. This pins that on purpose, so a later change to the rotation cannot move it.
-  const DRAFT_GAME = { "2026-12-16": "memory" };
+  const MIN_PIN_KM = 25;   // a reserve pin within 25 km of ANY used pin is the same site, so it is skipped. The 300 km spacing is for back-to-back days only (tools/fallback-day.test.js).
+  // Dec 16 (PR #227) is pinned: riddle + Rule Breaker (THINK_RIDDLES and RuleBreaker), so the fallback never builds it. Nothing is pinned for a fallback date here.
+  const DRAFT_GAME = {};
   const SEQ_GAP = 4;          // a number sequence never has another one in the 4 days before it
   const GAME_GAP = 3;         // a part-2 game is not reused within the 3 days before it
   const clone = x => JSON.parse(JSON.stringify(x));

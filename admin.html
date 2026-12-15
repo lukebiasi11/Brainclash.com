@@ -12,7 +12,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <title>Brain Clash — Admin preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=dec17a">
+<link rel="stylesheet" href="style.css?v=dec16b">
 <style>
 :root{--o:#E8582A;--y:#F2C230;--c:#FFF6E8;--n:#1F2C7A}
 *{box-sizing:border-box}
@@ -82,22 +82,23 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec7a"></script>
-<script src="content.js?v=fb16a"></script>
+<script src="content.js?v=dec16b"></script>
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec9c"></script>
-<script src="i18n.js?v=fb16a"></script>
+<script src="i18n.js?v=dec16b"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sb2119c"></script>
-<script src="reserve-used.js?v=fb16a"></script>
-<script src="reserve.js?v=fb16a"></script>
-<script src="fallback-day.js?v=fb16a"></script>
-<script src="think-riddle.js?v=fb16a"></script>
-<script src="memory-match.js?v=fb16a"></script>
-<script src="eagle-eye.js?v=fb16a"></script>
-<script src="reaction-tap.js?v=fb16a"></script>
+<script src="reserve-used.js?v=dec16b"></script>
+<script src="reserve.js?v=dec16b"></script>
+<script src="fallback-day.js?v=dec16b"></script>
+<script src="think-riddle.js?v=dec16b"></script>
+<script src="memory-match.js?v=dec16b"></script>
+<script src="eagle-eye.js?v=dec16b"></script>
+<script src="reaction-tap.js?v=dec16b"></script>
 <script src="city-street.js?v=dec8b"></script>
-<script src="app.js?v=fb16a"></script>
+<script src="rule-breaker.js?v=dec16b"></script>
+<script src="app.js?v=dec16b"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -229,13 +230,12 @@ function listParts(list, tagOf) {
 const SPORT_TAG = { mc: "multiple choice", order: "order", match: "match", bracket: "bracket", guess: "estimate", pair: "pair", reveal: "reveal", slider: "slider" };
 function sportParts(list) { return listParts(list, q => SPORT_TAG[q.type] || "type answer"); }
 function thinkParts(list) { return listParts(list, q => q.kind || q.type || "text"); }
-// Rule Breaker day: part 1 is the three logic rounds (250); part 2 is Reaction Tap (750).
+// Rule Breaker day (Dec 16): part 1 is the riddle (250); part 2 is Rule Breaker alone, three logic rounds (750 = 180 + 270 + 300).
 function ruleBreakerParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
   const p = window.RuleBreaker.plan(k, es ? "es" : "en");
   const letters = ["A", "B", "C", "D"];
   const name = es ? "Caza la regla" : "Rule Breaker";
-  const game = es ? "Reflejos" : "Reaction Tap";
   let items = "";
   const answers = [];
   p.rounds.forEach((r, i) => {
@@ -243,12 +243,11 @@ function ruleBreakerParts(k) {
     items += `<li><span class="tag">${esc(r.tier)}</span>${esc(r.explain)} · ${r.pts} pts · ${esc(letter)}</li>`;
     answers.push((i + 1) + ". " + name + " (" + r.tierName + ", " + r.pts + "): " + letter + ". " + r.explain);
   });
-  const tap = window.ReactionTap && ReactionTap.on && ReactionTap.on(k) ? reactionParts(k) : { items: "", answers: "" };
-  items += `<li><span class="tag">250+750</span>${esc(name)} ${p.slot1} + ${esc(game)} ${p.slot2} = ${p.cap}. ${esc(es ? "El día sigue en 5,000." : "The day total stays 5,000.")}</li>` + (tap.items || "");
+  items += `<li><span class="tag">${p.rounds.map(r => r.pts).join("+")}</span>${esc(name)} ${p.slot1} = ${p.rounds.map(r => r.pts).join(" + ")}. ${esc(es ? "Sin segundo juego. El día sigue en 5,000." : "No second game. The day total stays 5,000.")}</li>`;
   return {
     items: items,
-    answers: answers.map(esc).join("<br>") + (tap.answers ? "<br>" + tap.answers : ""),
-    name: name + " (" + p.slot1 + ") + " + game + " (" + p.slot2 + ")"
+    answers: answers.map(esc).join("<br>"),
+    name: name
   };
 }
 function cityStreetParts(k) {
@@ -283,10 +282,9 @@ function reactionParts(k) {
   const how = (es ? RT.HOW_ES : RT.HOW).join(" ");
   // Riddle days (Dec 10): Reaction Tap is worth the slot minus the riddle, and each round scales the same way.
   const TRd = window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k);
-  const rbPlan = window.RuleBreaker && RuleBreaker.on && RuleBreaker.on(k) && RuleBreaker.plan ? RuleBreaker.plan(k, es ? "es" : "en") : null;
-  const env = TRd ? { gamePts: ThinkRiddle.gamePts(k) } : rbPlan ? { gamePts: rbPlan.slot2 } : {};
+  const env = TRd ? { gamePts: ThinkRiddle.gamePts(k) } : {};
   const pts = i => RT.roundPts ? Math.round(RT.roundPts(env, i)) : RT.ROUNDS[i].pts;
-  const cap = TRd ? ThinkRiddle.gamePts(k) : rbPlan ? rbPlan.slot2 : 1000;
+  const cap = TRd ? ThinkRiddle.gamePts(k) : 1000;
   const items = RT.ROUNDS.map((r, i) => `<li><span class="tag">r${i + 1}</span>${es ? "Ronda" : "Round"} ${i + 1}: ${r.targets} · ${r.life} ms · ${r.every} ms · ${r.size} px · ${pts(i)} pts${r.decoys ? " · " + r.decoys + (es ? " rojos" : " red") : ""}</li>`).join("")
     + `<li><span class="tag">how</span>${esc(how)}</li>`;
   const split = RT.ROUNDS.map((r, i) => pts(i)).join(" + ");
@@ -473,7 +471,7 @@ function card(k, dup, isToday) {
   const tf = slotPlan ? plannedSlot5Parts(slotPlan) : rbParts ? { items: rbParts.items, answers: rbParts.answers } : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
   let tfName = rbParts ? rbParts.name : slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
   // Think Fast riddle day: show the riddle (all-or-nothing) above the game, with its answers, aliases and blocked near-misses.
-  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee);
+  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || rb);
   const adminLang = /[?&]lang=es\b/.test(location.search) ? "es" : "en";
   const p1 = twoPart && ThinkRiddle.partType ? ThinkRiddle.partType(k) : "riddle";
   const rid = twoPart && p1 === "riddle" ? ThinkRiddle.riddleFor(k, adminLang) : null;

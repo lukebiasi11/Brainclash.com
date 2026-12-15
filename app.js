@@ -46,18 +46,16 @@ function eagleDay(key) {
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key)));
 }
-// Rule Breaker (2026-12-17): Think Fast slot 1 only. Other days never match.
+// Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
   return !!(key && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key));
 }
 // English name of the game that follows the riddle (pass through tr() to show it).
-function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
+function riddleGameName(key) { return ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  // Cup Shuffle, Path Recall, and Track the Dot title the play screen "Brain Teaser".
-  if (ruleBreakerDay(key)) return "Brain Teaser";
   if (memoryMatchDay(key)) return "Memory Match";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -69,7 +67,6 @@ function catsFor(key) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
     if (riddleDay(key)) list[4].desc = tr(part1Name(key) + " + " + riddleGameName(key));
-    else if (ruleBreakerDay(key)) list[4].desc = tr("Rule Breaker + Reaction Tap");
     else if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
     else if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
     else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
@@ -557,7 +554,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
-  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key))) return 1000;
+  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key))) return 1000;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -952,7 +949,7 @@ function introTypeFor(i) {
   if (i === 2) return "sports";
   if (i === 3) return "word:" + wordGameFor(session.day).id;
   const slot = slot5Wanted(session.key) || "puzzles";
-  if (ruleBreakerDay(session.key)) return "think:rule";
+  if (ruleBreakerDay(session.key) && riddleDay(session.key)) return "think:riddle-rule";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
@@ -977,7 +974,7 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle") || !riddleDay(session && session.key)) return null;
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule") || !riddleDay(session && session.key)) return null;
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
   if (part1Type(session.key) === "sequence") return { tag: "One number sequence, then a game.",
     rule: tr("Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
@@ -988,15 +985,6 @@ function riddleIntroInfo(type) {
   return { tag: "One riddle, then a game.",
     rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
     chips: [tr("Riddle · {0} pts", r), tr(game + " · {0} pts", g)] };
-}
-// Intro card for Rule Breaker. Points come from that day's plan, so the card, the rounds, and the result match.
-function ruleIntroInfo(type) {
-  if (type !== "think:rule" || !ruleBreakerDay(session && session.key)) return null;
-  const p = RuleBreaker.plan(session.key, LANG);
-  const pts = p.rounds.map(r => r.pts);
-  return { tag: "Find the hidden rule.",
-    rule: tr("These three follow a secret rule. Tap the one that does too. Three rounds, worth {0}, {1}, then {2} points (250 in all). Then Reaction Tap for up to {3} points.", pts[0], pts[1], pts[2], p.slot2),
-    chips: [tr("Rule Breaker · {0} pts", p.slot1), tr("Reaction Tap · {0} pts", p.slot2)] };
 }
 // Brain Teaser game rules for a riddle day (Dec 11), from the day's own Path Recall and Track the Dot plan.
 function eagleGameRules() {
@@ -1014,8 +1002,14 @@ function eagleGameRules() {
     tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), pts[0], tr(how[0]), tr(how[1]),
     tr("Track the Dot"), pts[3] + pts[4], tr("Follow the orange dots."), tr("Tap them when they stop."));
 }
+// Rule Breaker rules for the intro card, from the day's own plan so the points always match.
+function ruleBreakerRules() {
+  const pts = RuleBreaker.plan(session.key, LANG).rounds.map(x => x.pts);
+  return tr("Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}.", pts[0], pts[1], pts[2]);
+}
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (ruleBreakerDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.", r, THINK_SECS, g) + " " + ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
     tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
@@ -1049,7 +1043,7 @@ function introCard(i, type, mode, go) {
   const c = catsFor(session.key)[i];
   const wg = i === 3 ? wordGameFor(session.day) : null;
   const name = wg ? wg.name : c.name;
-  const info = riddleIntroInfo(type) || ruleIntroInfo(type) || INTRO_CARDS[type] || INTRO_CARDS["think:puzzles"];
+  const info = riddleIntroInfo(type) || INTRO_CARDS[type] || INTRO_CARDS["think:puzzles"];
   const body = screen(c.icon + " " + c.name, wg ? tr("Rotates daily · today's format below") : null);
   const cap = catCapFor(session.key, i);
   const chips = info.chips.map(s => h("span", { class: "wg-chip" }, tr(s)));
@@ -1115,12 +1109,7 @@ function introText(id) {
         : window.Answers && Answers.anagramStrict(session.key)
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points. No penalty for wrong guesses.")
         : tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 25, 5 = 50, 6 = 100. No penalty for wrong guesses.")) },
-    think: ruleBreakerDay(session.key)
-      ? (function () {
-          const p = RuleBreaker.plan(session.key, LANG), pts = p.rounds.map(r => r.pts);
-          return tr("Rule Breaker is three rounds, worth 250 points in all. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then Reaction Tap, worth up to {3} points. Brain Teaser is still {4} points, and the day is still 5,000.", pts[0], pts[1], pts[2], p.slot2, fmtGrouped(p.cap));
-        })()
-      : riddleDay(session.key)
+    think: riddleDay(session.key)
       ? riddleIntroText()
       : (memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.hardOn && MemoryMatch.hardOn(session.key))
       ? MemoryMatch.introFor(1000, LANG === "es", session.key)
@@ -3199,10 +3188,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=fb16a",
-  EagleEye: "eagle-eye.js?v=fb16a",
+  MemoryMatch: "memory-match.js?v=dec16b",
+  EagleEye: "eagle-eye.js?v=dec16b",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=fb16a"
+  ReactionTap: "reaction-tap.js?v=dec16b"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -3270,7 +3259,17 @@ function thinkFast() {
   return thinkFastPuzzles();
 }
 function thinkFastRuleBreaker() {
+  const rplan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to Rule Breaker (no riddle). Inert without ?preview=.
+  if (rplan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runRuleBreaker(rplan, 0);
+  if (rplan) return thinkFastPart1(rplan, earned => runRuleBreaker(rplan, earned));
+  return runRuleBreaker(null, 0);
+}
+// Rule Breaker alone is part 2 of the riddle day (750 = 180 / 270 / 300): the riddle's points are banked first, then the three rounds.
+function runRuleBreaker(rplan, riddleEarned) {
   const plan = RuleBreaker.plan(session.key, LANG);
+  const base = rplan ? riddleEarned : 0;
+  slotBank = base;
   const letters = ["A", "B", "C", "D"];
   const earned = [];
   let i = 0;
@@ -3332,10 +3331,10 @@ function thinkFastRuleBreaker() {
       const pts = ok ? round.pts : 0;
       earned[i] = pts;
       const soFar = earned.reduce((a, b) => a + b, 0);
-      track(soFar);
+      track(base + soFar);
       answerBanner(body, { ok: ok, answer: letters[round.answer], reveal: !ok, pts: ok ? pts : null, extra: round.explain });
       const last = i >= plan.rounds.length - 1;
-      nextBtn(actionBar(body), last ? tr("Next: {0} →", tr("Reaction Tap")) : tr("Next round →"), () => { if (last) askPart2(soFar); else { i++; roundScreen(); } });
+      nextBtn(actionBar(body), last ? tr("See score") : tr("Next round →"), () => { if (last) finish(body, soFar); else { i++; roundScreen(); } });
       body.classList.add("rb-answered");
       const pinAnswer = () => {
         const btn = body.querySelector(".action-bar .btn");
@@ -3349,34 +3348,13 @@ function thinkFastRuleBreaker() {
       setTimeout(pinAnswer, prefersReduce() ? 0 : 280);
     }
   };
-  // Part 2 is Reaction Tap at plan.slot2 (750), the same handoff a riddle day uses: bank part 1, then the game.
-  const askPart2 = soFar => {
-    slotBank = soFar;
-    const fail = () => showSlot5Fallback();
-    try {
-      const run = ReactionTap.run({
-        seed: "reaction|" + session.key,
-        day: session.key,
-        gamePts: plan.slot2,
-        tr: tr,
-        skipHowto: introNoHowto,
-        screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session.key)), sub),
-        actionBar: actionBar,
-        nextBtn: nextBtn,
-        scheduleFit: scheduleFit,
-        onRound: pts => track(soFar + pts),
-        onDone: (total, _detail, body) => {
-          const game = Math.max(0, Math.min(plan.slot2, Math.round(total)));
-          catDone(body, RuleBreaker.score(session.key, earned, game), RuleBreaker.detail(session.key, earned, game));
-          const card = body.querySelector(".cat-score");
-          if (card) card.after(h("p", { class: "muted tf-split" }, tr("Rule Breaker {0} + Reaction Tap {1}", soFar, game)));
-        },
-        onError: fail
-      });
-      if (run && typeof run.then === "function") run.catch(fail);
-    } catch (e) {
-      fail();
-    }
+  // Slot score = riddle + Rule Breaker rounds; the saved detail is "250/530" (one tile per part), like the other riddle days.
+  const finish = (body, game) => {
+    const g = Math.max(0, Math.min(plan.slot1, Math.round(game)));
+    if (!rplan) return catDone(body, RuleBreaker.score(session.key, earned, 0), RuleBreaker.detail(session.key, earned, 0));
+    catDone(body, ThinkRiddle.combine(session.key, base, g), ThinkRiddle.detail(session.key, base, g));
+    const card = body.querySelector(".cat-score");
+    if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, g)));
   };
   roundScreen();
 }
@@ -3900,7 +3878,6 @@ function questionMaxes(key, i, set) {
     if (i === 1) { const r = historyPlan(set && set.history); return r.length > 1 ? r.map(x => x.max) : null; }
     if (i === 2) return [250, 350, 400];
     if (i === 4 && riddleDay(key)) return [ThinkRiddle.riddlePts(key), ThinkRiddle.gamePts(key)]; // riddle tile, game tile
-    if (i === 4 && ruleBreakerDay(key) && window.RuleBreaker && RuleBreaker.maxes) return RuleBreaker.maxes(key); // 3 rounds, then the scheduled puzzle
   } catch (e) {}
   return null;
 }
@@ -3918,15 +3895,8 @@ function tileRow(i) {
 // "Riddle 250 + Memory Match 412" for a finished riddle day (saved detail "250/412"); "" for every other run.
 function slot5SplitLine() {
   try {
-    if (!session) return "";
-    const det = (session.details || [])[4];
-    if (ruleBreakerDay(session.key) && typeof det === "string") {
-      const m = det.match(/^(\d+)\/(\d+)$/);
-      if (!m || Math.abs(Number(m[1]) + Number(m[2]) - session.scores[4]) > 2) return "";
-      return tr("Rule Breaker {0} + Reaction Tap {1}", Number(m[1]), Number(m[2]));
-    }
-    if (!riddleDay(session.key)) return "";
-    const m = typeof det === "string" ? det.match(/^(\d+)\/(\d+)$/) : null;
+    if (!session || !riddleDay(session.key)) return "";
+    const det = (session.details || [])[4], m = typeof det === "string" ? det.match(/^(\d+)\/(\d+)$/) : null;
     if (!m || Math.abs(Number(m[1]) + Number(m[2]) - session.scores[4]) > 2) return "";
     return riddleSplitText(Number(m[1]), Number(m[2]));
   } catch (e) { return ""; }

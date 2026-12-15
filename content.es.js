@@ -7264,9 +7264,9 @@ window.THINK_RIDDLES_ES["2026-12-15"] = {
   explain: "La distancia alrededor de la Tierra por el ecuador es de unas 24 901 millas (40 075 km) (Hoja de datos de la Tierra de la NASA)."
 };
 window.THINK_RIDDLES_ES["2026-12-16"] = {
-  q: "Hablo sin boca y escucho sin oídos. No tengo cuerpo, pero cobro vida con el sonido. ¿Qué soy?",
-  answers: ["el eco", "eco", "un eco", "los ecos", "ecos", "echo", "an echo", "the echo", "mi eco"],
+  q: "Tengo teclas, pero no abro ninguna cerradura. Tengo un espacio, pero no una habitación. Puedes darme Enter, pero nunca podrás entrar en mí. ¿Qué soy?",
+  answers: ["teclado", "el teclado", "un teclado", "mi teclado", "teclado de computadora", "el teclado de computadora", "un teclado de computadora", "teclado de la computadora", "teclado de laptop", "teclados", "keyboard", "a keyboard", "the keyboard"],
   aliases: [],
-  wrong: [],
-  explain: "El eco. Repite lo que dices sin tener boca ni oídos, y solo cobra vida cuando hay sonido."
+  wrong: ["piano", "un piano", "computadora", "una computadora", "laptop", "máquina de escribir", "una máquina de escribir", "llavero", "un llavero"],
+  explain: "El teclado. Sus teclas no abren ninguna cerradura, su barra espaciadora es un espacio sin habitación, y puedes presionar Enter pero nunca entrar."
 };

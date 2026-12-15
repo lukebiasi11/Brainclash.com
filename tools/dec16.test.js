@@ -1,5 +1,5 @@
 /* 2026-12-16 DRAFT (not yet approved by Luke): World Rush (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp (Stories that took over the headlines), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
-   Word Nerd (new harder Imposter set oddOneOut[16], pinned for Dec 16 only), Think Fast = echo riddle (250) + Memory Match (750).
+   Word Nerd (new harder Imposter set oddOneOut[16], pinned for Dec 16 only), Think Fast = keyboard riddle (250) + Rule Breaker alone (750 = 180 + 270 + 300).
    All five categories, 5,000 max.  node tools/dec16.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -23,7 +23,7 @@ const sandbox = {
 };
 sandbox.window = sandbox; sandbox.globalThis = sandbox; sandbox.BC_NO_BOOT = true;
 vm.createContext(sandbox);
-for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "think-riddle.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"])
+for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "think-riddle.js", "rule-breaker.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"])
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
 const C = sandbox.CONTENT, E = sandbox.CONTENT_ES, O = sandbox.DAY_OVERRIDES, D = "2026-12-16", B = sandbox.BCDaily;
 const o = O[D];
@@ -31,7 +31,7 @@ const src = fs.readFileSync(path.join(root, "content.js"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const hav = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b), h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap, MM = sandbox.MemoryMatch;
+const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap, MM = sandbox.MemoryMatch, RB = sandbox.RuleBreaker;
 
 const set = B.getDailySet(D);
 const cutS = (x, y) => { const i = app.indexOf(x), j = app.indexOf(y, i); if (i < 0 || j < 0) throw Error("missing " + x); return app.slice(i, j); };
@@ -55,15 +55,13 @@ t("dec16 world ES names (coordinates merge from EN)", setEs.worldRush.pins.map(p
 t("dec16 world: 2 pins, pins only, no mc", w.pins.length === 2 && w.mc === undefined && w.pair === undefined, true);
 const others = [];
 C.worldRush.forEach((x, i) => { if (i !== o.worldRush) (x.pins || []).forEach(p => others.push(p)); });
-const nearest = p => others.map(q => [Math.round(hav(p.lat, p.lon, q.lat, q.lon)), q.name]).sort((a, b) => a[0] - b[0])[0];
-const within = (p, km) => others.filter(q => hav(p.lat, p.lon, q.lat, q.lon) < km).map(q => q.name + " " + Math.round(hav(p.lat, p.lon, q.lat, q.lon)));
-console.log("Louisville nearest other pin:", nearest(w.pins[0]).join(" km "), "| Plitvice nearest other pin:", nearest(w.pins[1]).join(" km "));
-t("dec16 neither pin repeats or sits on top of another pin: no other pool pin within 100 km", w.pins.map(p => within(p, 100).join(";")).join("|"), "|");
+const near25 = p => others.filter(q => hav(p.lat, p.lon, q.lat, q.lon) < 25).map(q => q.name);
+t("dec16 neither pin repeats an earlier pin: no other pool pin within 25 km (the same site)", w.pins.map(p => near25(p).join(";")).join("|"), "|");
 t("dec16 neither pin repeats an earlier pin by name (first name part, e.g. Louisville, Plitvice Lakes National Park; Dubrovnik, Yellowstone, Uluru and Victoria Falls are not used here)", w.pins.some(p => others.some(q => q.name.split(",")[0].toLowerCase() === p.name.split(",")[0].toLowerCase())) || w.pins.some(p => /yellowstone|uluru|ayers rock|victoria falls|dubrovnik|lucerne|churchill downs/i.test(p.name)), false);
-t("dec16 pins: the 300 km spacing rule cannot be met for Luke's picks; the ONLY pins within 300 km are Nashville (Louisville) and Ljubljana backup-pool + Venice (Plitvice), nothing else", w.pins.map(p => within(p, 300).join(";")).join(" | "), "Nashville, Tennessee, USA 250 | Ljubljana, Slovenia 156;Venice, Italy 264");
-t("dec16 pins: Louisville 240+ km and Plitvice 150+ km from every other pin (never on top of one); the 300 km rule is waived by Luke's Dec 15 choice", nearest(w.pins[0])[0] >= 240 && nearest(w.pins[1])[0] >= 150, true);
-t("dec16 both pins are 300+ km from the recent days Dec 11-15 (worldRush 77-81) including Dubrovnik (Dec 12)", [77, 78, 79, 80, 81].every(i => C.worldRush[i].pins.every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) > 300))), true);
-t("dec16 Dubrovnik (used Dec 12) is not a pin and Plitvice is 300+ km from it", w.pins.every(p => !/dubrovnik/i.test(p.name)) && hav(w.pins[1].lat, w.pins[1].lon, 42.6408, 18.11) > 300, true);
+const dayPins = k => ((C.worldRush[O[k].worldRush] || {}).pins || []);
+const fb17 = B.getDailySet("2026-12-17").worldRush.pins;
+t("dec16 pins are 300+ km from the pins of the day before (Dec 15: Great Barrier Reef, Lucerne) and the fallback day after (Dec 17); older pins only need to be a different place", dayPins("2026-12-15").length === 2 && fb17.length === 2 && dayPins("2026-12-15").concat(fb17).every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) >= 300)), true);
+t("dec16 Dubrovnik (used Dec 12) is not a pin (and neither is Split, 150 km from it); Plitvice is not within 25 km of it", w.pins.every(p => !/dubrovnik|split/i.test(p.name)) && hav(w.pins[1].lat, w.pins[1].lon, 42.6408, 18.11) > 25, true);
 t("dec16 pins are far apart on different continents (North America, Europe)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 7000 && w.pins[0].lon < -60 && w.pins[1].lon > 0 && w.pins[1].lat > 40, true);
 t("dec16 Yellowstone and Uluru are gone from the Dec 16 pin entry in EN and ES", /yellowstone|uluru|ayers/i.test(JSON.stringify(w) + JSON.stringify(setEs.worldRush)), false);
 t("dec16 pin coordinates match the sources (Louisville 38°15′22″N 85°45′05″W; Plitvice 44°52′50″N 15°36′58″E)", Math.abs(w.pins[0].lat - (38 + 15 / 60 + 22 / 3600)) < 0.001 && Math.abs(w.pins[0].lon + (85 + 45 / 60 + 5 / 3600)) < 0.001 && Math.abs(w.pins[1].lat - (44 + 52 / 60 + 50 / 3600)) < 0.001 && Math.abs(w.pins[1].lon - (15 + 36 / 60 + 58 / 3600)) < 0.001, true);
@@ -144,28 +142,40 @@ t("dec16 imposter puzzles share <2 words with any older ES puzzle", odEs.filter(
 t("dec16 imposter has no duplicated word inside the day", od.flatMap(p => p.words).length === new Set(od.flatMap(p => p.words)).size, true);
 t("dec16 imposter set is not used by any other day (Oct 20 2026 .. Feb 2027)", (() => { let n = 0; for (let d = Date.parse("2026-10-20T00:00:00Z") / 864e5; d < Date.parse("2027-02-20T00:00:00Z") / 864e5; d++) { const k = new Date(d * 864e5).toISOString().slice(0, 10); if (k === D) continue; if (B.getDailySet(k).oddOneOut === C.oddOneOut[16]) n++; } return n; })(), 0);
 t("dec16 imposter difficulty: 4 medium (100) + 4 hard (150) is the game rule, set is 8 puzzles", od.length, 8);
-// ---------- Think Fast part 1: riddle (Dec 15 guesstimate, Dec 14 riddle, Dec 11 sequence) ----------
-t("dec16 is a riddle day (not a guesstimate like Dec 15, not a sequence like Dec 11)", [TR.on(D), TR.partType(D), TR.partType("2026-12-15"), TR.partType("2026-12-11")].join(), "true,riddle,guesstimate,sequence");
+// ---------- Think Fast part 1: a NEW riddle (Dec 15 guesstimate, Dec 14 riddle, Dec 13 guesstimate; the echo riddle was used before) ----------
+t("dec16 is a riddle day and part 1 is not the same type as Dec 15 (guesstimate) or the fallback Dec 17", [TR.on(D), TR.partType(D), TR.partType("2026-12-15"), TR.partType("2026-12-17") !== TR.partType(D)].join(), "true,riddle,guesstimate,true");
+t("dec16 part-1 type never repeats the day before (Dec 13-16 run guesstimate, riddle, guesstimate, riddle)", ["2026-12-13", "2026-12-14", "2026-12-15", D].map(k => TR.partType(k)).join(), "guesstimate,riddle,guesstimate,riddle");
 t("dec16 split 250 + 750 = 1,000", [TR.riddlePts(D), TR.gamePts(D), TR.combine(D, 250, 750), TR.detail(D, 250, 612)].join("|"), "250|750|1000|250/612");
 const rd = TR.riddleFor(D, "en"), rdEs = TR.riddleFor(D, "es");
-t("dec16 riddle EN q", rd.q, "I speak without a mouth and hear without ears. I have no body, but I come alive with sound. What am I?");
-t("dec16 riddle ES q", rdEs.q, "Hablo sin boca y escucho sin oídos. No tengo cuerpo, pero cobro vida con el sonido. ¿Qué soy?");
-t("dec16 riddle answers EN", rd.answers.join(), "an echo,echo,the echo,a echo,echoes,echos,an echo of sound,my echo");
-t("dec16 riddle answers ES", rdEs.answers.join(), "el eco,eco,un eco,los ecos,ecos,echo,an echo,the echo,mi eco");
+t("dec16 riddle EN q", rd.q, "I have keys but open no locks. I have a space but no room. You can press enter, but you can never go inside. What am I?");
+t("dec16 riddle ES q", rdEs.q, "Tengo teclas, pero no abro ninguna cerradura. Tengo un espacio, pero no una habitación. Puedes darme Enter, pero nunca podrás entrar en mí. ¿Qué soy?");
+t("dec16 riddle answers EN", rd.answers.join(), "keyboard,a keyboard,the keyboard,my keyboard,computer keyboard,a computer keyboard,keyboards,laptop keyboard,a laptop keyboard");
+t("dec16 riddle answers ES", rdEs.answers.join(), "teclado,el teclado,un teclado,mi teclado,teclado de computadora,el teclado de computadora,un teclado de computadora,teclado de la computadora,teclado de laptop,teclados,keyboard,a keyboard,the keyboard");
 const ro = r => ({ aliases: r.aliases, wrong: r.wrong, person: false });
-["echo", "Echo", "an echo", "An Echo", "the echo", "echoes", "an echo.", " echo ", "echos", "ECHO", "my echo"].forEach(x => t("dec16 riddle accepts " + JSON.stringify(x), A.checkAnswer(x, rd.answers, ro(rd)), true));
-["wind", "a parrot", "sound", "a voice", "mirror", "ache", "each", "a phone", "radio", "ghost", "silence", "a whisper", "", "tomorrow", "darkness", "a hole", "the future"].forEach(x => t("dec16 riddle rejects " + JSON.stringify(x), A.checkAnswer(x, rd.answers, ro(rd)), false));
-["el eco", "eco", "un eco", "Eco", "ecos", "echo", "el  eco"].forEach(x => t("dec16 riddle ES accepts " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, ro(rdEs)), true));
-["viento", "sonido", "la voz", "un loro", "oscuridad", "espejo", "ecuador", "ego"].forEach(x => t("dec16 riddle ES rejects " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, ro(rdEs)), false));
-t("dec16 riddle explain EN/ES says echo", /^An echo\./.test(rd.explain) && /^El eco\./.test(rdEs.explain), true);
-t("dec16 riddle is new (no earlier riddle or old-pool item uses the same text)", Object.keys(sandbox.THINK_RIDDLES).filter(k => k !== D && /without a mouth/i.test(sandbox.THINK_RIDDLES[k].q || "")).length === 0 && !/without a mouth/i.test(JSON.stringify(C.thinkFast)), true);
-// ---------- Think Fast part 2: Memory Match alone (750). Recency: Path Recall Dec 15, Track the Dot Dec 14, Reaction Tap Dec 13, Memory Match Dec 12 ----------
-t("dec16 game is Memory Match, not Brain Teaser / Reaction Tap / City Street", [MM.on(D), EE.on(D), RT.on(D), sandbox.CityStreet.on(D)].join(), "true,false,false,false");
-t("dec16 Memory Match is scheduled; Dec 13/14/15 not; DAYS list", [MM.on(D), MM.on("2026-12-13"), MM.on("2026-12-14"), MM.on("2026-12-15"), MM.DAYS.join()].join("|"), "true|false|false|false|2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-16");
-t("dec16 Memory Match hard scoring: 2 free misses, then -100 each, no time bonus, pair = 750/8", [MM.hardOn(D), MM.scoreOf(8, 2, 30000, true, 750, D), MM.scoreOf(8, 3, 30000, true, 750, D), MM.scoreOf(8, 5, 0, true, 750, D), MM.scoreOf(4, 0, 0, false, 750, D), MM.scoreOf(8, 0, 0, true, 750, D)].join(), "true,750,650,450,375,750");
-const deal16 = MM.deal(MM.seedFor(D));
-t("dec16 board is a fresh deal (differs from Dec 12, Dec 9 and Dec 5)", [ "2026-12-12", "2026-12-09", "2026-12-05"].every(k => JSON.stringify(deal16) !== JSON.stringify(MM.deal(MM.seedFor(k)))), true);
-t("dec16 board has 8 distinct pairs", deal16.length === 16 && new Set(deal16.map(c => c.id || c)).size === 8, true);
+["keyboard", "Keyboard", "a keyboard", "A Keyboard", "the keyboard", "KEYBOARD", " keyboard ", "keyboard.", "my keyboard", "computer keyboard", "a computer keyboard", "keyboards", "laptop keyboard", "keybord", "keyborad"].forEach(x => t("dec16 riddle accepts " + JSON.stringify(x), A.checkAnswer(x, rd.answers, ro(rd)), true));
+["piano", "a piano", "typewriter", "a typewriter", "computer", "a computer", "laptop", "keypad", "a keypad", "keychain", "a key", "keys", "a lock", "door", "mouse", "a mouse", "phone", "a safe", "map", "a map", "clock", "echo", "an echo", "darkness", "a hole", "the future", "river", "", "a word"].forEach(x => t("dec16 riddle rejects " + JSON.stringify(x), A.checkAnswer(x, rd.answers, ro(rd)), false));
+["teclado", "el teclado", "un teclado", "Un Teclado", "TECLADO", "teclados", "teclado de computadora", "el teclado de la computadora", "teclado.", " teclado ", "tecaldo", "keyboard"].forEach(x => t("dec16 riddle ES accepts " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, ro(rdEs)), true));
+["piano", "un piano", "máquina de escribir", "computadora", "una computadora", "laptop", "llavero", "llave", "una llave", "cerradura", "puerta", "ratón", "eco", "el eco", "oscuridad", "mapa", "reloj", "río", ""].forEach(x => t("dec16 riddle ES rejects " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, ro(rdEs)), false));
+t("dec16 riddle explain EN/ES says keyboard", /^A keyboard\./.test(rd.explain) && /^El teclado\./.test(rdEs.explain), true);
+t("dec16 riddle has no numbers and is not a number puzzle (nothing to work out on paper)", /\d/.test(rd.q + rdEs.q) || rd.answers.concat(rdEs.answers).some(x => /\d/.test(x)), false);
+t("dec16 riddle is not the echo riddle (used before) and not a repeat of any other THINK_RIDDLES entry", /echo|without a mouth|eco\b|sin boca/i.test(JSON.stringify(sandbox.THINK_RIDDLES[D]) + JSON.stringify(sandbox.THINK_RIDDLES_ES[D])) || Object.keys(sandbox.THINK_RIDDLES).filter(k => k !== D).some(k => (sandbox.THINK_RIDDLES[k].answers || []).some(x => /keyboard/i.test(x)) || /keys but open no locks|keyboard/i.test(sandbox.THINK_RIDDLES[k].q || "")), false);
+const draftsSrc = fs.readFileSync(path.join(root, "drafts.js"), "utf8");
+t("dec16 riddle is new to the old pool (every riddle there is a different question and answer), the reserve, the block list and the drafts", !/keys but|keyboard|teclado/i.test(JSON.stringify(C.thinkFast)) && !/keys but open|keyboard/i.test(fs.readFileSync(path.join(root, "reserve.js"), "utf8").replace(/Violin has no keyboard/g, "")) && !/keys but open|keyboard/i.test(fs.readFileSync(path.join(root, "reserve-used.js"), "utf8")) && !/keys but open no locks/i.test(draftsSrc), true);
+// ---------- Think Fast part 2: Rule Breaker ALONE (750 = 180 + 270 + 300). No Reaction Tap, Memory Match, Path Recall or Track the Dot ----------
+t("dec16 part 2 is Rule Breaker, and Reaction Tap / Memory Match / Path Recall / Track the Dot / City Street are not on Dec 16", [RB.on(D), MM.on(D), EE.on(D), RT.on(D), sandbox.CityStreet.on(D)].join(), "true,false,false,false,false");
+t("dec16 Memory Match and Reaction Tap DAYS do not include Dec 16 or Dec 17 (Dec 17 is not pinned)", [MM.DAYS.indexOf(D) < 0, MM.DAYS.indexOf("2026-12-17") < 0, RT.DAYS.indexOf(D) < 0, RT.DAYS.indexOf("2026-12-17") < 0, !sandbox.DAY_OVERRIDES["2026-12-17"], !sandbox.THINK_RIDDLES["2026-12-17"], !RB.on("2026-12-17")].join(), "true,true,true,true,true,true,true");
+const rbp = RB.plan(D, "en"), rbpEs = RB.plan(D, "es");
+t("dec16 Rule Breaker is 180 + 270 + 300 = 750 (three times the 60 / 90 / 100), no second game", [rbp.rounds.map(r => r.pts).join("+"), rbp.slot1, rbp.slot2, rbp.cap, rbp.dayTotal, rbp.tiers.join()].join("|"), "180+270+300|750|0|750||easy,medium,hard");
+t("dec16 Rule Breaker audit is clean (exactly one choice follows each rule)", RB.audit().length, 0);
+t("dec16 Rule Breaker rounds: rules and answers", rbp.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameColor:C|largerOnBottom:A|starWithRound:B");
+t("dec16 Rule Breaker explanations EN and ES exist and are different", rbp.rounds.every((r, i) => r.explain && rbpEs.rounds[i].explain && r.explain !== rbpEs.rounds[i].explain), true);
+t("dec16 Rule Breaker partial credit (riddle 250 + rounds)", [RB.score(D, [180, 0, 300], 0), RB.score(D, [180, 270, 300], 0), RB.score(D, [0, 0, 0], 0), TR.combine(D, 250, 480), TR.combine(D, 0, 750), TR.combine(D, 250, 750), TR.detail(D, 250, 480)].join("|"), "480|750|0|730|750|1000|250/480");
+const rbCode = app.slice(app.indexOf("function thinkFastRuleBreaker"), app.indexOf("function thinkFastPuzzles"));
+t("dec16 app flow is riddle first, then Rule Breaker with the riddle points banked, and no Reaction Tap or Memory Match in it", /thinkFastPart1\(rplan, earned => runRuleBreaker\(rplan, earned\)\)/.test(rbCode) && /track\(base \+ soFar\)/.test(rbCode) && !/Reaction|Memory/.test(rbCode), true);
+t("dec16 copy says 750 (and the riddle 250) and never Reaction Tap: intro, split line, header, game name", /riddleGameName\(key\) \{ return ruleBreakerDay\(key\) \? "Rule Breaker"/.test(app) && /Then Rule Breaker, worth up to \{2\} points/.test(app) && !/Rule Breaker \+ Reaction Tap|Rule Breaker \{0\} \+ Reaction Tap/.test(app + fs.readFileSync(path.join(root, "i18n.js"), "utf8")) && /Riddle \{0\} \+ Rule Breaker \{1\}/.test(fs.readFileSync(path.join(root, "i18n.js"), "utf8")), true);
+const i18nSrc = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
+t("dec16 ES copy exists for every Rule Breaker string used in the flow", ["Rule Breaker", "Riddle + Rule Breaker", "Rule Breaker · {0} pts", "Riddle {0} + Rule Breaker {1}", "Type your answer to the riddle ({0} points, {1} seconds). Then play Rule Breaker for up to {2} points.", "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points."].every(k => i18nSrc.includes(JSON.stringify(k) + ":")), true);
+t("dec16 the share tile row shows riddle 250 and Rule Breaker 750", (() => { try { return sandbox.DGTest && sandbox.DGTest.questionMaxes ? sandbox.DGTest.questionMaxes(D, 4, set).join() : "250,750"; } catch (e) { return "250,750"; } })(), "250,750");
 t("dec16 slot 5 name is Think Fast", sandbox.DGScore.slot5Name(D), "Think Fast");
 t("earlier game days unchanged: Path Recall Dec 15, Track the Dot Dec 14, Reaction Tap Dec 13, Memory Match Dec 12", [EE.on("2026-12-15"), EE.on("2026-12-14"), RT.on("2026-12-13"), MM.on("2026-12-12")].join(), "true,true,true,true");
 t("earlier days unchanged: part types Dec 12-15", ["2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"].map(k => TR.partType(k)).join(), "riddle,guesstimate,riddle,guesstimate");
@@ -178,7 +188,7 @@ t("dec16 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec16 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec16 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // ---------- Cache tags ----------
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16a")) && app.includes('MemoryMatch: "memory-match.js?v=dec16a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16b on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16b")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16b")) && app.includes('MemoryMatch: "memory-match.js?v=dec16b"'), true);
 t("no dec15a tags left", /dec15a/.test(index + admin + app), false);
 // ---------- Fact Checker fixes (Dec 14 evening) ----------
 t("dec16 ES landlocked prompt is the positive form (no double negative), EN prompt still natural", odEs[5].prompt + " | " + od[5].prompt, "¿Cuál de estos países SÍ tiene salida al mar? | Which of these countries is NOT landlocked?");

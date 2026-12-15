@@ -1541,7 +1541,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins chosen by Luke on Dec 15 (Louisville, Kentucky easy; Plitvice Lakes National Park, Croatia medium-hard; Dubrovnik was already used on Dec 12, Yellowstone already used). Neither pin repeats a used pin. NOTE the usual 300 km spacing cannot be met: Louisville is 250 km from Nashville (Dec 8) and Plitvice is 264 km from Venice (Nov 13), and Louisville and Croatia are what Luke asked for.
+    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins chosen by Luke on Dec 15 (Louisville, Kentucky easy; Plitvice Lakes National Park, Croatia medium-hard; Dubrovnik was already used on Dec 12, Yellowstone already used). Neither pin repeats a used pin. The 300 km spacing is for back-to-back days only (Luke, Dec 15): both pins are 300+ km from the Dec 15 pins (Great Barrier Reef, Lucerne) and from the fallback Dec 17 pins; older pins only need to be a different place.
     {
       "pins": [
         {
@@ -8567,15 +8567,16 @@ window.THINK_RIDDLES["2026-12-15"] = {
   source: "NASA",
   explain: "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet)."
 };
-// 2026-12-16 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 13 guesstimate, Dec 14 riddle, Dec 15 guesstimate; Dec 11 was the one sequence), then Memory Match (750).
-// Classic folk riddle, no known author. Typed answer, all or nothing (250 or 0).
+// 2026-12-16 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 13 guesstimate, Dec 14 riddle, Dec 15 guesstimate), then Rule Breaker alone as part 2 (750 = 180 + 270 + 300).
+// Luke, Dec 15: the echo riddle was used before, so Dec 16 gets a brand-new riddle. Classic folk riddle (keys / space / enter), no known author. Not used anywhere in the archive, the old pool, the reserve, or earlier THINK_RIDDLES.
+// Typed answer, all or nothing (250 or 0). No numbers, nothing to work out on paper.
 window.THINK_RIDDLES["2026-12-16"] = {
   pts: 250,
-  q: "I speak without a mouth and hear without ears. I have no body, but I come alive with sound. What am I?",
-  answers: ["an echo", "echo", "the echo", "a echo", "echoes", "echos", "an echo of sound", "my echo"],
+  q: "I have keys but open no locks. I have a space but no room. You can press enter, but you can never go inside. What am I?",
+  answers: ["keyboard", "a keyboard", "the keyboard", "my keyboard", "computer keyboard", "a computer keyboard", "keyboards", "laptop keyboard", "a laptop keyboard"],
   aliases: [],
-  wrong: [],
-  explain: "An echo. It repeats what you say without having a mouth or ears, and it only comes alive when there is sound."
+  wrong: ["piano", "a piano", "computer", "a computer", "laptop", "a laptop", "typewriter", "a typewriter", "keychain", "a keychain", "keypad", "a keypad"],
+  explain: "A keyboard. Its keys open no locks, its space bar is a space with no room, and you can press Enter but never walk in."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

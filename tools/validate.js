@@ -290,7 +290,7 @@ try {
   const RB = require(path.join(root, "rule-breaker.js"));
   (RB.audit ? RB.audit() : ["audit missing"]).forEach(p => E("rule-breaker", p));
   const day = RB.plan && RB.plan(RB.DAY, "en");
-  if (!day || day.slot1 + day.slot2 !== day.cap || day.cap !== 1000 || day.dayTotal != null) E("rule-breaker", "slot points must keep the 1,000 category and the 5,000 day");
+  if (!day || day.slot1 !== 750 || day.slot2 !== 0 || day.cap !== 750 || day.dayTotal != null) E("rule-breaker", "Rule Breaker is part 2 at 750 after the 250 riddle: the category stays 1,000 and the day 5,000");
 } catch (e) { E("rule-breaker.js", e.message); }
 if (require.main === module) {
   if (errs.length) { console.log(`❌ ${errs.length} problem(s):\n - ` + errs.join("\n - ")); process.exit(1); }

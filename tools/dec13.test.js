@@ -135,13 +135,13 @@ t("slider start 0 is not near the answer", Math.abs(0 - 305) > 0.1 * 600, true);
 t("plan carries guess", TR.plan(D, "en").guess.answer, 305);
 t("detail guesstimate/game", TR.detail(D, 250, 612), "250/612");
 // Reaction Tap
-t("dec13 Reaction Tap is scheduled with standard timing", [RT.on(D), RT.DAYS.join()].join("|"), "true|2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13,2026-12-17");
+t("dec13 Reaction Tap is scheduled with standard timing", [RT.on(D), RT.DAYS.join()].join("|"), "true|2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13");
 t("dec13 Reaction Tap rounds scale to 750", [0, 1, 2].map(i => RT.roundPts({ gamePts: 750 }, i)).join(), "187.5,281.25,281.25");
 t("dec13 Reaction Tap perfect total = 750", RT.scoreTotal([0, 1, 2].map(i => RT.scoreRound(16, 16, 0, RT.roundPts({ gamePts: 750 }, i)))), 750);
 t("dec13 timing is standard (same as Dec 10)", JSON.stringify(RT.timingFor ? RT.timingFor(D) : RT.TIMING_FOR_DAY ? RT.TIMING_FOR_DAY(D) : "n/a") === JSON.stringify(RT.timingFor ? RT.timingFor("2026-12-10") : RT.TIMING_FOR_DAY ? RT.TIMING_FOR_DAY("2026-12-10") : "n/a"), true);
 t("earlier days unchanged: Reaction Tap Dec 3/7/10 yes; Dec 11/12 no", ["2026-12-03", "2026-12-07", "2026-12-10", "2026-12-11", "2026-12-12"].map(k => RT.on(k)).join(), "true,true,true,false,false");
 t("earlier days unchanged: part types Dec 9-12", ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"].map(k => TR.partType(k)).join(), "riddle,guesstimate,sequence,riddle");
-t("earlier days unchanged: Memory Match days", MM.DAYS.join(), "2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-16");
+t("earlier days unchanged: Memory Match days", MM.DAYS.join(), "2026-12-01,2026-12-05,2026-12-09,2026-12-12");
 t("dec13 slot 5 name", sandbox.DGScore.slot5Name(D), "Think Fast");
 // Dec 12 and earlier content is untouched
 const s12 = B.getDailySet("2026-12-12");
@@ -154,7 +154,7 @@ t("dec13 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec13 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec13 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match fb16a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=fb16a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=fb16a")) && app.includes('MemoryMatch: "memory-match.js?v=fb16a"') && app.includes('ReactionTap: "reaction-tap.js?v=fb16a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match dec16b on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec16b")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec16b")) && app.includes('MemoryMatch: "memory-match.js?v=dec16b"') && app.includes('ReactionTap: "reaction-tap.js?v=dec16b"'), true);
 t("no dec12a tags left", /dec12a/.test(index + admin + app), false);
 console.log(fail ? "dec13.test.js: " + fail + " failed, " + pass + " passed" : "dec13.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

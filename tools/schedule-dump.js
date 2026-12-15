@@ -24,7 +24,7 @@ function load(root, opt) {
   vm.createContext(sandbox);
   const files = ["content.js", "content.es.js", "anagrams.js"];
   if (opt.fallback !== false) files.push("reserve-used.js", "reserve.js", "fallback-day.js");
-  files.push("answers.js", opt.lang === "es" ? null : "i18n.js", "think-riddle.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js");
+  files.push("answers.js", opt.lang === "es" ? null : "i18n.js", "think-riddle.js", "rule-breaker.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js");
   for (const f of files) { if (!f) continue; const p = path.join(root, f); if (!fs.existsSync(p)) continue; vm.runInContext(fs.readFileSync(p, "utf8"), sandbox, { filename: f }); }
   return sandbox;
 }
