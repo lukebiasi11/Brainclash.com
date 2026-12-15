@@ -6827,7 +6827,7 @@ window.CONTENT = {
         }
       ]
     },
-    // 2026-12-15 DRAFT, pending Luke approval: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). Prefix groups SUN ___ / MOON ___ / STAR ___; ROCK, BOARD and DOM are red herrings; BURST was replaced by LING (starling) because BURST also fit SUN.
+    // 2026-12-15 DRAFT, pending Luke approval: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). SUN ___ kept; the other two groups are categories (Luke, Dec 14). Parts of a flower: PETAL, STEM, BUD (FLOWER is bait). Things with a dial: COMPASS, RADIO, SAFE (DIAL is bait).
     {
       "groups": [
         {
@@ -6840,20 +6840,20 @@ window.CONTENT = {
           "pts": 300
         },
         {
-          "name": "MOON ___",
+          "name": "Parts of a flower",
           "words": [
-            "WALK",
-            "SHOT",
-            "ROCK"
+            "PETAL",
+            "STEM",
+            "BUD"
           ],
           "pts": 300
         },
         {
-          "name": "STAR ___",
+          "name": "Things with a dial",
           "words": [
-            "BOARD",
-            "LING",
-            "DOM"
+            "COMPASS",
+            "RADIO",
+            "SAFE"
           ],
           "pts": 400
         }
@@ -8208,7 +8208,7 @@ window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
 // 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
-// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ / MOON ___ / STAR ___).
+// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).

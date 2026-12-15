@@ -6647,20 +6647,20 @@ window.CONTENT_ES = {
         "pts": 300
       },
       {
-        "name": "Cuerpos celestes",
+        "name": "Partes de una flor",
         "words": [
-          "SOL",
-          "LUNA",
-          "TIERRA"
+          "PÉTALO",
+          "TALLO",
+          "CAPULLO"
         ],
         "pts": 300
       },
       {
-        "name": "Metales",
+        "name": "Cosas con dial",
         "words": [
-          "ORO",
-          "PLATA",
-          "COBRE"
+          "BRÚJULA",
+          "RADIO",
+          "CAJA FUERTE"
         ],
         "pts": 400
       }
