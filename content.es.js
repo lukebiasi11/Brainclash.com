@@ -7265,8 +7265,8 @@ window.THINK_RIDDLES_ES["2026-12-15"] = {
 };
 window.THINK_RIDDLES_ES["2026-12-16"] = {
   q: "Tengo teclas, pero no abro ninguna cerradura. Tengo un espacio, pero no una habitación. Puedes darme Enter, pero nunca podrás entrar en mí. ¿Qué soy?",
-  answers: ["teclado", "el teclado", "un teclado", "mi teclado", "teclado de computadora", "el teclado de computadora", "un teclado de computadora", "teclado de la computadora", "teclado de laptop", "teclados", "keyboard", "a keyboard", "the keyboard"],
+  answers: ["teclado", "el teclado", "un teclado", "mi teclado", "teclado de computadora", "el teclado de computadora", "un teclado de computadora", "teclado de la computadora", "teclado de laptop", "teclado de la laptop", "un teclado de laptop", "teclado de computadora portátil", "teclado de la computadora portátil", "teclado de la compu", "teclado de pc", "teclado de la pc", "teclado de ordenador", "teclados", "keyboard", "a keyboard", "the keyboard"],
   aliases: [],
-  wrong: ["piano", "un piano", "computadora", "una computadora", "laptop", "máquina de escribir", "una máquina de escribir", "llavero", "un llavero"],
+  wrong: ["piano", "un piano", "computadora", "una computadora", "laptop", "una laptop", "computador", "ordenador", "portátil", "máquina de escribir", "una máquina de escribir", "llavero", "un llavero"],
   explain: "El teclado. Sus teclas no abren ninguna cerradura, su barra espaciadora es un espacio sin habitación, y puedes presionar Enter pero nunca entrar."
 };

@@ -7439,14 +7439,14 @@ window.CONTENT = {
       },
       {
         "words": [
-          "Roland Garros",
+          "French Open",
           "Wimbledon",
           "US Open",
           "Indian Wells"
         ],
         "odd": 3,
         "prompt": "Which of these is NOT a Grand Slam tennis tournament?",
-        "why": "Indian Wells is a big tournament in California, but it is not a Grand Slam; Roland Garros, Wimbledon and the US Open are"
+        "why": "Indian Wells is a big tournament in California, but it is not a Grand Slam; the French Open, Wimbledon and the US Open are"
       },
       {
         "words": [
