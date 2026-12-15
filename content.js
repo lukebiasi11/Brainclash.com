@@ -3274,7 +3274,7 @@ window.CONTENT = {
       "events": [
         [
           "💶",
-          "Euro banknotes and coins go into circulation across Europe",
+          "Euro cash goes into circulation in 12 European countries",
           2002
         ],
         [
@@ -3298,7 +3298,7 @@ window.CONTENT = {
           2020
         ]
       ],
-      "explain": "Euro banknotes and coins entered circulation in 12 European countries on January 1, 2002 (European Central Bank). The Deepwater Horizon rig exploded in the Gulf of Mexico on April 20, 2010, and the BP well was not capped until July 15, 2010 (NOAA). Superstorm Sandy made landfall near Atlantic City, New Jersey, on October 29, 2012 (National Weather Service). The ALS Ice Bucket Challenge went viral in August 2014, after Pete Frates posted his video on July 31, 2014 (ALS Association). Networks projected Joe Biden the winner of the U.S. presidential election on November 7, 2020, four days after Election Day (Associated Press)."
+      "explain": "Euro banknotes and coins entered circulation in 12 European countries on January 1, 2002 (European Central Bank). The Deepwater Horizon rig exploded in the Gulf of Mexico on April 20, 2010, and the BP well was not capped until July 15, 2010 (NOAA). Superstorm Sandy made landfall near Atlantic City, New Jersey, on October 29, 2012 (National Weather Service). The ALS Ice Bucket Challenge took off in July and August 2014, after Pete Frates posted his challenge video on July 31, 2014 (ALS Association). Networks projected Joe Biden the winner of the U.S. presidential election on November 7, 2020, four days after Election Day (Associated Press)."
     }
 
   ],
@@ -6523,11 +6523,28 @@ window.CONTENT = {
           "Saquan Barkley",
           "Saquon Barkly",
           "Saquon Berkley",
-          "Sacquon Barkley"
+          "Sacquon Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Barkley Saquon",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
         ],
         "exactOnly": [
           "Saquon",
-          "Barkley"
+          "Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
         ],
         "wrong": [
           "charles barkley",
@@ -7466,7 +7483,7 @@ window.CONTENT = {
         ],
         "odd": 0,
         "prompt": "Which is NOT the capital of its country?",
-        "why": "Istanbul is Turkey's biggest city, but its capital is Ankara; Ottawa, Canberra and Brasília are national capitals"
+        "why": "Istanbul is Türkiye's biggest city, but its capital is Ankara; Ottawa, Canberra and Brasília are national capitals"
       },
       {
         "words": [
@@ -7481,14 +7498,14 @@ window.CONTENT = {
       },
       {
         "words": [
-          "Ratatouille",
-          "Luca",
-          "Soul",
-          "Tangled"
+          "Roland Garros",
+          "Wimbledon",
+          "US Open",
+          "Indian Wells"
         ],
         "odd": 3,
-        "prompt": "Which was NOT made by Pixar?",
-        "why": "Tangled was made by Walt Disney Animation Studios; Ratatouille, Luca and Soul are Pixar films"
+        "prompt": "Which of these is NOT a Grand Slam tennis tournament?",
+        "why": "Indian Wells is a big tournament in California, but it is not a Grand Slam; Roland Garros, Wimbledon and the US Open are"
       },
       {
         "words": [

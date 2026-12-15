@@ -2937,16 +2937,16 @@ window.CONTENT_ES = {
 
     // 2026-12-16.
     {
-      "theme": "Historias que coparon los titulares",
+      "theme": "Historias que dominaron los titulares",
       "events": [
         [
           null,
-          "Los billetes y monedas de euro entran en circulación en toda Europa",
+          "El efectivo en euros entra en circulación en 12 países europeos",
           null
         ],
         [
           null,
-          "La plataforma Deepwater Horizon explota y provoca el vertido de petróleo de BP en el golfo de México",
+          "La plataforma Deepwater Horizon explota y provoca el derrame de petróleo de BP en el golfo de México",
           null
         ],
         [
@@ -2956,7 +2956,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "El reto del cubo de agua helada contra la ELA arrasa en las redes sociales",
+          "El desafío del balde de agua helada contra la ELA arrasa en las redes sociales",
           null
         ],
         [
@@ -2965,7 +2965,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "Los billetes y monedas de euro entraron en circulación en 12 países europeos el 1 de enero de 2002 (Banco Central Europeo). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El reto del cubo de agua helada contra la ELA se hizo viral en agosto de 2014, después de que Pete Frates publicara su vídeo el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
+      "explain": "Los billetes y monedas de euro entraron en circulación en 12 países europeos el 1 de enero de 2002 (Banco Central Europeo). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El desafío del balde de agua helada contra la ELA se volvió viral en julio y agosto de 2014, después de que Pete Frates publicara su video del desafío el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
     }
 
   ], "sports": [
@@ -5449,11 +5449,28 @@ window.CONTENT_ES = {
           "Saquan Barkley",
           "Saquon Barkly",
           "Saquon Berkley",
-          "Sacquon Barkley"
+          "Sacquon Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Barkley Saquon",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
         ],
         "exactOnly": [
           "Saquon",
-          "Barkley"
+          "Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
         ],
         "wrong": [
           "charles barkley",
@@ -7152,14 +7169,14 @@ window.CONTENT_ES = {
       },
       {
         "words": [
-          "Ratatouille",
-          "Luca",
-          "Soul",
-          "Enredados"
+          "Roland Garros",
+          "Wimbledon",
+          "US Open",
+          "Indian Wells"
         ],
         "odd": 3,
-        "prompt": "¿Cuál NO fue hecha por Pixar?",
-        "why": "Enredados (Tangled) fue hecha por Walt Disney Animation Studios; Ratatouille, Luca y Soul son películas de Pixar"
+        "prompt": "¿Cuál de estos torneos NO es un Grand Slam de tenis?",
+        "why": "Indian Wells es un gran torneo en California, pero no es un Grand Slam; Roland Garros, Wimbledon y el US Open sí lo son"
       },
       {
         "words": [
@@ -7180,7 +7197,7 @@ window.CONTENT_ES = {
           "Uruguay"
         ],
         "odd": 3,
-        "prompt": "¿Cuál de estos países NO es un país sin salida al mar?",
+        "prompt": "¿Cuál de estos países SÍ tiene salida al mar?",
         "why": "Uruguay tiene costa en el Atlántico; Bolivia, Etiopía y Paraguay no tienen costa"
       },
       {
