@@ -642,6 +642,7 @@
     "Puzzle · {0} pts": "Acertijo · {0} pts",
     "Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.": "Caza la regla son tres rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que también cumple la regla. Un toque por ronda. La fácil vale {0} puntos, la media {1} y la difícil {2}. Después hay un acertijo más de {3} puntos. Rompecocos sigue valiendo {4} puntos, y el día sigue siendo de 5,000.",
     "Round {0} of 3 · {1} · {2} pts": "Ronda {0} de 3 · {1} · {2} pts",
+    "⌨️ A–D or 1–4 · Enter or Space": "⌨️ A–D o 1–4 · Enter o Espacio",
     "Examples": "Ejemplos",
     "Choices": "Opciones",
     "Picture {0}": "Imagen {0}",

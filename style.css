@@ -811,9 +811,11 @@ body.flash-bad::after{box-shadow:inset 0 0 110px rgba(179,18,46,.7)}
 .snark{margin:6px auto 0;max-width:30ch;font-weight:700;font-style:italic;color:var(--ink-bc);text-align:center}
 .result-modal__card .snark{margin:4px auto 10px}
 @media (prefers-reduced-motion:reduce){.pts-pop,.runtotal b.bump{animation:none}.pts-pop{display:none}}
-/* Rule Breaker: float the score pop up into the header so it does not cover the directions. */
-.pts-pop.pts-up{animation:bc-pts-up .85s ease-out forwards}
-@keyframes bc-pts-up{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}20%{opacity:1;transform:translate(-50%,-10px) scale(1)}100%{opacity:0;transform:translate(-50%,-22px) scale(1)}}
+/* Rule Breaker: fade the score pop in place. It is positioned in a clear gap, so it must not drift. */
+.pts-pop.pts-side{transform:none;animation:bc-pts-fade .85s ease-out forwards}
+@keyframes bc-pts-fade{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+body.in-game .game-body.rb-live.rb-answered{overflow-y:auto}
+.rb-play .kbd-tip{display:block;margin:6px 0 0}
 pre.share{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 /* Timeline drag: source card stays in the DOM (hidden) while a placeholder marks the drop slot */
 .timeline .card.drag-src{display:none}

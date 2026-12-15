@@ -15,9 +15,7 @@ const largerOnBottom = c => c.layout === "stack" && { sm: 1, md: 2, lg: 3 }[c.b.
 const ROUND = { circle: 1, heart: 1 };
 const starWithRound = c => {
   const shapes = [c.a.shape, c.b.shape];
-  if (shapes.filter(s => s === "star").length !== 1) return false;
-  const other = shapes[0] === "star" ? shapes[1] : shapes[0];
-  return other === "circle";
+  return shapes.indexOf("star") >= 0 && shapes.indexOf("circle") >= 0;
 };
 const PRED = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound };
 
@@ -28,6 +26,8 @@ t("slot points 100+140+160=400, slot 2 stays 600, cap 1000", [plan.rounds.map(r 
 t("day total stays unset", plan.dayTotal, null);
 t("tiers easy, medium, hard", plan.tiers.join(","), "easy,medium,hard");
 t("rules and correct letters", plan.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameColor:C|largerOnBottom:A|starWithRound:B");
+const letters = plan.rounds.map(r => "ABCD"[r.answer]);
+t("correct letters differ and are not all A", new Set(letters).size === letters.length && letters.some(l => l !== "A"), true);
 
 const mid = plan.rounds[1];
 const ratio = c => RB.pieceArea(c.b) / RB.pieceArea(c.a);
@@ -43,7 +43,10 @@ const largeCircleW = RB.drawnWidth({ shape: "circle", size: "lg" });
 t("a large heart is wider than a small circle", heartW > smallCircleW && heartW >= largeCircleW * 0.95, true);
 const hard = plan.rounds[2];
 t("hard round uses circles, never hearts", hard.examples.concat(hard.options).every(c => c.a.shape !== "heart" && c.b.shape !== "heart"), true);
-t("hard answer is the only star paired with a circle", hard.options.filter(c => starWithRound(c)).length === 1 && starWithRound(hard.options[1]) && hard.answer === 1, true);
+t("hard answer is the only picture with both a star and a circle", hard.options.filter(starWithRound).length === 1 && starWithRound(hard.options[hard.answer]), true);
+t("hard examples each have a star and a circle", hard.examples.every(starWithRound), true);
+t("hard has a circle with no star and a star with no circle", hard.options.some((c, i) => i !== hard.answer && (c.a.shape === "circle" || c.b.shape === "circle") && c.a.shape !== "star" && c.b.shape !== "star") && hard.options.some((c, i) => i !== hard.answer && (c.a.shape === "star" || c.b.shape === "star") && c.a.shape !== "circle" && c.b.shape !== "circle"), true);
+t("hard rule text names both shapes", hard.explain === "Every picture has a star and a circle." && planEs.rounds[2].explain === "Cada imagen tiene una estrella y un círculo.", true);
 const starEs = RB.describe({ layout: "row", a: { shape: "star", fill: true, color: "red", size: "md" }, b: { shape: "circle", fill: false, color: "blue", size: "lg" } }, "es");
 t("Spanish star agrees in gender", starEs.indexOf("estrella roja mediana") >= 0 && starEs.indexOf("círculo azul grande") >= 0, true);
 t("Spanish does not use a masculine adjective on a star", /estrella rojo|estrella mediano/.test(starEs), false);
@@ -85,6 +88,7 @@ const strings = [
   "Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.",
   "Round {0} of 3 · {1} · {2} pts",
   "Examples", "Choices", "Picture {0}", "Choice {0}", "Next round →", "Next puzzle →",
+  "⌨️ A–D or 1–4 · Enter or Space",
   "Rule Breaker {0} + puzzle {1}"
 ];
 strings.forEach(s => t("ES string: " + s.slice(0, 42), typeof I.ES[s] === "string" && I.ES[s] !== s && !/\b(the|that|these|then)\b/i.test(I.ES[s]), true));
@@ -126,6 +130,7 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 ok("app runs Rule Breaker before the classic pair", /if \(ruleBreakerDay\(key\)\) return thinkFastRuleBreaker\(\)/.test(app) && app.indexOf("function thinkFastRuleBreaker") < app.indexOf("function thinkFastPuzzles"));
 ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec17a") && admin.includes("rule-breaker.js?v=dec17a") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
 ok("share maxes use the day's plan", /RuleBreaker\.maxes\(key\)/.test(app));
+ok("unmapped keys return false so Enter and Space reach the focused choice", /if \(map\[k\] == null\) return false/.test(app));
 t("Dec 17 word game is still Anagram Rush", set.wordGame.id, "anag");
 t("picture words exist in both languages", RB.describe(plan.rounds[0].examples[0], "en").includes("red") && RB.describe(plan.rounds[0].examples[0], "es").includes("rojo"), true);
 

@@ -494,11 +494,39 @@ function scorePop(gain) {
   b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
   const chip = b.closest ? (b.closest(".runtotal") || b) : b;
   const r = chip.getBoundingClientRect();
-  // Rule Breaker: the usual pop falls onto the directions. Keep this one in the header.
-  const up = !!document.querySelector(".game-body.rb-live");
-  const p = h("span", { class: "pts-pop" + (up ? " pts-up" : ""), "aria-hidden": "true" }, "+" + fmt(gain));
-  p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (up ? r.top - 6 : r.bottom + 2) + "px";
-  document.body.append(p); setTimeout(() => p.remove(), 900);
+  const p = h("span", { class: "pts-pop", "aria-hidden": "true" }, "+" + fmt(gain));
+  if (document.querySelector(".game-body.rb-live")) placeRulePop(p, r);
+  else { p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (r.bottom + 2) + "px"; document.body.append(p); }
+  setTimeout(() => p.remove(), 900);
+}
+// Rule Breaker: the shared pop drops onto the directions, and lifting it covers the score.
+// Sit it in a clear gap, fading in place, so it never crosses the score, BETA, or other text.
+function placeRulePop(p, score) {
+  p.classList.add("pts-side");
+  p.style.left = "0px"; p.style.top = "0px"; p.style.visibility = "hidden";
+  document.body.append(p);
+  const w = p.offsetWidth || 48, h = p.offsetHeight || 28;
+  const boxes = [];
+  document.querySelectorAll(".beta, .brand, .game-head .crumb, .game-head h2, .game-head .muted, .runtotal, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      for (const box of range.getClientRects()) if (box.width > 0 && box.height > 0) boxes.push(box);
+    } catch (e) {}
+  });
+  const clear = (x, y) => {
+    if (x < 4 || y < 4 || x + w > innerWidth - 4) return false;
+    return !boxes.some(b => x < b.right && x + w > b.left && y < b.bottom && y + h > b.top);
+  };
+  const spots = [
+    [score.left - 8 - w, score.top + Math.max(0, (score.height - h) / 2)],
+    [score.right - w, score.bottom + 4],
+    [4, score.bottom + 4]
+  ];
+  let spot = spots.find(s => clear(s[0], s[1])) || spots[0];
+  p.style.left = spot[0] + "px";
+  p.style.top = spot[1] + "px";
+  p.style.visibility = "";
 }
 const flashBody = cls => { document.body.classList.remove("flash-good", "flash-bad"); void document.body.offsetWidth; document.body.classList.add(cls); setTimeout(() => document.body.classList.remove(cls), 600); };
 // Header "Total" follows points as they are earned (committed categories + the current one so far).
@@ -1073,7 +1101,7 @@ function introText(id) {
     think: ruleBreakerDay(session.key)
       ? (function () {
           const p = RuleBreaker.plan(session.key, LANG), pts = p.rounds.map(r => r.pts);
-          return tr("Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.", pts[0], pts[1], pts[2], p.slot2, p.cap);
+          return tr("Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.", pts[0], pts[1], pts[2], p.slot2, fmtGrouped(p.cap));
         })()
       : riddleDay(session.key)
       ? riddleIntroText()
@@ -3259,12 +3287,15 @@ function thinkFastRuleBreaker() {
       return btn;
     });
     play.append(opts);
+    play.append(h("p", { class: "kbd-tip rb-keys" }, tr("⌨️ A–D or 1–4 · Enter or Space")));
     body.append(play);
     onKey = e => {
-      if (over) return;
+      if (over) return false;
       const k = String(e.key || "").toLowerCase();
       const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
-      if (map[k] == null) return;
+      // Unmapped keys (Enter, Space) must reach the focused button. Returning
+      // anything else makes the global listener call preventDefault.
+      if (map[k] == null) return false;
       choose(map[k]);
     };
     function choose(n) {
@@ -3285,6 +3316,17 @@ function thinkFastRuleBreaker() {
       answerBanner(body, { ok: ok, answer: letters[round.answer], reveal: !ok, pts: ok ? pts : null, extra: round.explain });
       const last = i >= plan.rounds.length - 1;
       nextBtn(actionBar(body), last ? tr("Next puzzle →") : tr("Next round →"), () => { if (last) askSlot2(soFar); else { i++; roundScreen(); } });
+      body.classList.add("rb-answered");
+      const pinAnswer = () => {
+        const btn = body.querySelector(".action-bar .btn");
+        if (!btn) return;
+        const view = window.visualViewport ? window.visualViewport.height : innerHeight;
+        const over = btn.getBoundingClientRect().bottom - view;
+        if (over > 1) body.scrollTop += over + 12;
+      };
+      pinAnswer();
+      requestAnimationFrame(pinAnswer);
+      setTimeout(pinAnswer, prefersReduce() ? 0 : 280);
     }
   };
   const askSlot2 = soFar => {

@@ -59,10 +59,7 @@
   function starWithRound(c) {
     if (!c) return false;
     const shapes = [c.a.shape, c.b.shape];
-    const stars = shapes.filter(s => s === "star").length;
-    if (stars !== 1) return false;
-    const other = shapes[0] === "star" ? shapes[1] : shapes[0];
-    return other === "circle";
+    return shapes.indexOf("star") >= 0 && shapes.indexOf("circle") >= 0;
   }
   const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound };
 
@@ -103,7 +100,7 @@
     },
     {
       id: "star-round", rule: "starWithRound", tier: "hard",
-      explain: { en: "A star is always paired with a circle.", es: "Una estrella siempre va con un círculo." },
+      explain: { en: "Every picture has a star and a circle.", es: "Cada imagen tiene una estrella y un círculo." },
       examples: [
         card("row", piece("star", true, "red", "md"), piece("circle", false, "blue", "lg")),
         card("stack", piece("circle", true, "yellow", "lg"), piece("star", false, "green", "sm")),
@@ -113,7 +110,7 @@
         card("row", piece("star", true, "green", "md"), piece("square", false, "red", "lg")),
         card("stack", piece("star", false, "yellow", "sm"), piece("circle", true, "red", "lg")),
         card("stack", piece("triangle", true, "blue", "lg"), piece("star", false, "yellow", "sm")),
-        card("row", piece("square", true, "red", "md"), piece("star", true, "green", "md"))
+        card("row", piece("circle", true, "red", "md"), piece("square", true, "blue", "lg"))
       ],
       answer: 1
     }
@@ -402,6 +399,8 @@
       });
       Object.keys(OBVIOUS).forEach(name => {
         if (name === r.rule || !r.examples || !r.options) return;
+        // A star or a circle by itself is only half of "both". Distractors may have one.
+        if (r.rule === "starWithRound" && (name === "hasStar" || name === "exactlyOneStar" || name === "hasCircle" || name === "hasRound")) return;
         const P = OBVIOUS[name];
         if (!r.examples.every(P)) return;
         const optHits = r.options.filter(P);
