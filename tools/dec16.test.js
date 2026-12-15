@@ -1,4 +1,4 @@
-/* 2026-12-16 DRAFT (not yet approved by Luke): World Rush (Yellowstone, Uluru), Time Warp (Stories that took over the headlines), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
+/* 2026-12-16 DRAFT (not yet approved by Luke): World Rush (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp (Stories that took over the headlines), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
    Word Nerd (new harder Imposter set oddOneOut[16], pinned for Dec 16 only), Think Fast = echo riddle (250) + Memory Match (750).
    All five categories, 5,000 max.  node tools/dec16.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -50,17 +50,23 @@ t("dec16 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7) and
 t("dec16 is labelled as a draft, not approved, in the source", src.includes("2026-12-16 DRAFT (not yet approved by Luke)") && !src.includes("2026-12-16 approved"), true);
 // ---------- World Rush ----------
 const w = C.worldRush[o.worldRush];
-t("dec16 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Yellowstone National Park, Wyoming, USA@44.46,-110.83|Uluru (Ayers Rock), Australia@-25.3444,131.0369");
-t("dec16 world ES names (coordinates merge from EN)", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Parque Nacional de Yellowstone, Wyoming, EE. UU.@44.46,-110.83|Uluru (Ayers Rock), Australia@-25.3444,131.0369");
+t("dec16 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Louisville, Kentucky, USA (home of the Kentucky Derby)@38.2561,-85.7514|Plitvice Lakes National Park, Croatia@44.8806,15.6161");
+t("dec16 world ES names (coordinates merge from EN)", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Louisville, Kentucky, EE. UU. (sede del Derby de Kentucky)@38.2561,-85.7514|Parque Nacional de los Lagos de Plitvice, Croacia@44.8806,15.6161");
 t("dec16 world: 2 pins, pins only, no mc", w.pins.length === 2 && w.mc === undefined && w.pair === undefined, true);
 const others = [];
 C.worldRush.forEach((x, i) => { if (i !== o.worldRush) (x.pins || []).forEach(p => others.push(p)); });
 const nearest = p => others.map(q => [Math.round(hav(p.lat, p.lon, q.lat, q.lon)), q.name]).sort((a, b) => a[0] - b[0])[0];
-console.log("Yellowstone nearest other pin:", nearest(w.pins[0]).join(" km "), "| Uluru nearest other pin:", nearest(w.pins[1]).join(" km "));
-t("dec16 both pins are 300+ km from every other pin in the pool", nearest(w.pins[0])[0] > 300 && nearest(w.pins[1])[0] > 300, true);
-t("dec16 both pins are 300+ km from the recent days Dec 11-15 (worldRush 77-81)", [77, 78, 79, 80, 81].every(i => C.worldRush[i].pins.every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) > 300))), true);
-t("dec16 pins never used before as a pin (name check; Victoria Falls was rejected by Luke on Dec 14 and must never come back)", others.some(p => /yellowstone|uluru|ayers rock|victoria falls/i.test(p.name)) || w.pins.some(p => /victoria falls/i.test(p.name)), false);
-t("dec16 pins are far apart on different continents (North America, Australia)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon < -60 && w.pins[1].lat < 0 && w.pins[1].lon > 100, true);
+const within = (p, km) => others.filter(q => hav(p.lat, p.lon, q.lat, q.lon) < km).map(q => q.name + " " + Math.round(hav(p.lat, p.lon, q.lat, q.lon)));
+console.log("Louisville nearest other pin:", nearest(w.pins[0]).join(" km "), "| Plitvice nearest other pin:", nearest(w.pins[1]).join(" km "));
+t("dec16 neither pin repeats or sits on top of another pin: no other pool pin within 100 km", w.pins.map(p => within(p, 100).join(";")).join("|"), "|");
+t("dec16 neither pin repeats an earlier pin by name (first name part, e.g. Louisville, Plitvice Lakes National Park; Dubrovnik, Yellowstone, Uluru and Victoria Falls are not used here)", w.pins.some(p => others.some(q => q.name.split(",")[0].toLowerCase() === p.name.split(",")[0].toLowerCase())) || w.pins.some(p => /yellowstone|uluru|ayers rock|victoria falls|dubrovnik|lucerne|churchill downs/i.test(p.name)), false);
+t("dec16 pins: the 300 km spacing rule cannot be met for Luke's picks; the ONLY pins within 300 km are Nashville (Louisville) and Ljubljana backup-pool + Venice (Plitvice), nothing else", w.pins.map(p => within(p, 300).join(";")).join(" | "), "Nashville, Tennessee, USA 250 | Ljubljana, Slovenia 156;Venice, Italy 264");
+t("dec16 pins: Louisville 240+ km and Plitvice 150+ km from every other pin (never on top of one); the 300 km rule is waived by Luke's Dec 15 choice", nearest(w.pins[0])[0] >= 240 && nearest(w.pins[1])[0] >= 150, true);
+t("dec16 both pins are 300+ km from the recent days Dec 11-15 (worldRush 77-81) including Dubrovnik (Dec 12)", [77, 78, 79, 80, 81].every(i => C.worldRush[i].pins.every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) > 300))), true);
+t("dec16 Dubrovnik (used Dec 12) is not a pin and Plitvice is 300+ km from it", w.pins.every(p => !/dubrovnik/i.test(p.name)) && hav(w.pins[1].lat, w.pins[1].lon, 42.6408, 18.11) > 300, true);
+t("dec16 pins are far apart on different continents (North America, Europe)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 7000 && w.pins[0].lon < -60 && w.pins[1].lon > 0 && w.pins[1].lat > 40, true);
+t("dec16 Yellowstone and Uluru are gone from the Dec 16 pin entry in EN and ES", /yellowstone|uluru|ayers/i.test(JSON.stringify(w) + JSON.stringify(setEs.worldRush)), false);
+t("dec16 pin coordinates match the sources (Louisville 38°15′22″N 85°45′05″W; Plitvice 44°52′50″N 15°36′58″E)", Math.abs(w.pins[0].lat - (38 + 15 / 60 + 22 / 3600)) < 0.001 && Math.abs(w.pins[0].lon + (85 + 45 / 60 + 5 / 3600)) < 0.001 && Math.abs(w.pins[1].lat - (44 + 52 / 60 + 50 / 3600)) < 0.001 && Math.abs(w.pins[1].lon - (15 + 36 / 60 + 58 / 3600)) < 0.001, true);
 t("dec16 pins are famous sights, not capitals", w.pins.every(p => !/Helena|Cheyenne|Canberra|Lusaka|Harare/i.test(p.name)), true);
 // ---------- Time Warp ----------
 const h = C.history[o.history];

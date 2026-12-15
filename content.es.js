@@ -886,10 +886,10 @@ window.CONTENT_ES = {
     {
       "pins": [
         {
-          "name": "Parque Nacional de Yellowstone, Wyoming, EE. UU."
+          "name": "Louisville, Kentucky, EE. UU. (sede del Derby de Kentucky)"
         },
         {
-          "name": "Uluru (Ayers Rock), Australia"
+          "name": "Parque Nacional de los Lagos de Plitvice, Croacia"
         }
       ]
     }

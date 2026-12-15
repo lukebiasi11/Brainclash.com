@@ -1541,18 +1541,18 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins (Yellowstone National Park easy; Uluru, Australia medium-hard; Luke rejected Victoria Falls on Dec 14). Famous sights, no capitals, 300+ km from every pin used before.
+    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins chosen by Luke on Dec 15 (Louisville, Kentucky easy; Plitvice Lakes National Park, Croatia medium-hard; Dubrovnik was already used on Dec 12, Yellowstone already used). Neither pin repeats a used pin. NOTE the usual 300 km spacing cannot be met: Louisville is 250 km from Nashville (Dec 8) and Plitvice is 264 km from Venice (Nov 13), and Louisville and Croatia are what Luke asked for.
     {
       "pins": [
         {
-          "name": "Yellowstone National Park, Wyoming, USA",
-          "lat": 44.46,
-          "lon": -110.83
+          "name": "Louisville, Kentucky, USA (home of the Kentucky Derby)",
+          "lat": 38.2561,
+          "lon": -85.7514
         },
         {
-          "name": "Uluru (Ayers Rock), Australia",
-          "lat": -25.3444,
-          "lon": 131.0369
+          "name": "Plitvice Lakes National Park, Croatia",
+          "lat": 44.8806,
+          "lon": 15.6161
         }
       ]
     }
@@ -8512,7 +8512,7 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
-// 2026-12-16 DRAFT (not yet approved by Luke): World (Yellowstone, Uluru), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 actors-to-characters match, Q2 Kendrick Lamar Which came first?, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
+// 2026-12-16 DRAFT (not yet approved by Luke): World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 actors-to-characters match, Q2 Kendrick Lamar Which came first?, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
 // Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
 window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
