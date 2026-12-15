@@ -1539,6 +1539,22 @@ window.CONTENT = {
           "lon": 8.3093
         }
       ]
+    },
+
+    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins (Yellowstone National Park easy; Victoria Falls medium-hard). Famous sights, no capitals, 300+ km from every pin used before.
+    {
+      "pins": [
+        {
+          "name": "Yellowstone National Park, Wyoming, USA",
+          "lat": 44.46,
+          "lon": -110.83
+        },
+        {
+          "name": "Victoria Falls, Zambia/Zimbabwe",
+          "lat": -17.9243,
+          "lon": 25.8572
+        }
+      ]
     }
 
   ],
@@ -3249,6 +3265,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
+    },
+
+    // 2026-12-16 DRAFT (not yet approved by Luke): one 5-event timeline, gadgets and apps we cannot put down (iPod 2001, iPhone 2007, Instagram 2010, Echo 2014, AirPods 2016).
+    {
+      "type": "timeline",
+      "theme": "Gadgets and apps we can't put down",
+      "events": [
+        [
+          "🎵",
+          "Apple introduces the iPod",
+          2001
+        ],
+        [
+          "📱",
+          "Steve Jobs unveils the first iPhone",
+          2007
+        ],
+        [
+          "📸",
+          "The photo-sharing app Instagram launches",
+          2010
+        ],
+        [
+          "🔊",
+          "Amazon introduces the Echo smart speaker with Alexa",
+          2014
+        ],
+        [
+          "🎧",
+          "Apple announces its wireless AirPods",
+          2016
+        ]
+      ],
+      "explain": "Apple introduced the iPod on October 23, 2001 (Apple). Steve Jobs unveiled the iPhone on January 9, 2007 (Apple). Instagram launched on October 6, 2010 (Instagram; TechCrunch). Amazon announced the Echo, the first Alexa smart speaker, on November 6, 2014 (Amazon; Reuters). Apple announced the wireless AirPods on September 7, 2016 (Apple)."
     }
 
   ],
@@ -6350,6 +6400,148 @@ window.CONTENT = {
         },
         "explain": "Messi made his Barcelona first-team debut on October 16, 2004, and won his first Ballon d'Or in December 2009. He won the Copa América with Argentina on July 10, 2021, captained Argentina to the World Cup title on December 18, 2022, and joined Inter Miami in July 2023 (FC Barcelona; Ballon d'Or; FIFA; Wikipedia)."
       }
+    ],
+
+    // 2026-12-16 DRAFT (not yet approved by Luke): Spotlight: Q1 match (film/TV: actors to characters, 250), Q2 either/or pair (musician: Kendrick Lamar, which came first, 350), Q3 career path (NFL: Saquon Barkley, 400). Three different clue styles.
+    [
+      {
+        "type": "match",
+        "kind": "actor",
+        "visual": "🎬",
+        "q": "Match each actor to the character they're famous for playing.",
+        "left": [
+          "Daniel Radcliffe",
+          "Millie Bobby Brown",
+          "Hugh Jackman",
+          "Jason Momoa"
+        ],
+        "right": [
+          "Eleven",
+          "Aquaman",
+          "Harry Potter",
+          "Wolverine"
+        ],
+        "pairs": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "hint": {
+          "en": "Tap an actor, then the character they play, to pair them.",
+          "es": "Toca a un actor y luego a su personaje para emparejarlos."
+        },
+        "explain": "Daniel Radcliffe played Harry Potter in all eight Harry Potter films, Millie Bobby Brown plays Eleven in Netflix's Stranger Things, Hugh Jackman played Wolverine in the X-Men movies from 2000 and again in Deadpool & Wolverine (2024), and Jason Momoa plays Aquaman in DC's Aquaman films (Warner Bros.; Netflix; 20th Century Studios)."
+      },
+      {
+        "type": "pair",
+        "kind": "singer",
+        "visual": "🎤",
+        "prompt": {
+          "en": "Which came first?",
+          "es": "¿Cuál ocurrió primero?"
+        },
+        "rounds": [
+          {
+            "left": {
+              "en": "Kendrick Lamar wins the Pulitzer Prize for Music",
+              "es": "Kendrick Lamar gana el Premio Pulitzer de Música"
+            },
+            "right": {
+              "en": "Kendrick Lamar releases the single \"HUMBLE.\"",
+              "es": "Kendrick Lamar lanza el sencillo \"HUMBLE.\""
+            },
+            "correct": "right",
+            "note": {
+              "en": "\"HUMBLE.\": March 30, 2017. Pulitzer Prize for Music: April 16, 2018.",
+              "es": "\"HUMBLE.\": 30 de marzo de 2017. Premio Pulitzer de Música: 16 de abril de 2018."
+            }
+          },
+          {
+            "left": {
+              "en": "Kendrick Lamar releases the album To Pimp a Butterfly",
+              "es": "Kendrick Lamar lanza el álbum To Pimp a Butterfly"
+            },
+            "right": {
+              "en": "Kendrick Lamar releases the album Mr. Morale & the Big Steppers",
+              "es": "Kendrick Lamar lanza el álbum Mr. Morale & the Big Steppers"
+            },
+            "correct": "left",
+            "note": {
+              "en": "To Pimp a Butterfly: March 15, 2015. Mr. Morale & the Big Steppers: May 13, 2022.",
+              "es": "To Pimp a Butterfly: 15 de marzo de 2015. Mr. Morale & the Big Steppers: 13 de mayo de 2022."
+            }
+          },
+          {
+            "left": {
+              "en": "Kendrick Lamar releases the album GNX",
+              "es": "Kendrick Lamar lanza el álbum GNX"
+            },
+            "right": {
+              "en": "Kendrick Lamar releases the single \"Not Like Us\"",
+              "es": "Kendrick Lamar lanza el sencillo \"Not Like Us\""
+            },
+            "correct": "right",
+            "note": {
+              "en": "\"Not Like Us\": May 4, 2024. GNX: November 22, 2024.",
+              "es": "\"Not Like Us\": 4 de mayo de 2024. GNX: 22 de noviembre de 2024."
+            }
+          },
+          {
+            "left": {
+              "en": "Kendrick Lamar wins five Grammys for \"Not Like Us\"",
+              "es": "Kendrick Lamar gana cinco premios Grammy por \"Not Like Us\""
+            },
+            "right": {
+              "en": "Kendrick Lamar headlines the Super Bowl LIX halftime show",
+              "es": "Kendrick Lamar encabeza el espectáculo de medio tiempo del Super Bowl LIX"
+            },
+            "correct": "left",
+            "note": {
+              "en": "Grammys: February 2, 2025. Super Bowl LIX halftime show: February 9, 2025.",
+              "es": "Premios Grammy: 2 de febrero de 2025. Espectáculo de medio tiempo del Super Bowl LIX: 9 de febrero de 2025."
+            }
+          }
+        ],
+        "explain": "\"HUMBLE.\" came out March 30, 2017; To Pimp a Butterfly March 15, 2015 and Mr. Morale & the Big Steppers May 13, 2022; the Pulitzer Prize for Music was announced April 16, 2018; \"Not Like Us\" came out May 4, 2024 and GNX November 22, 2024; he won five Grammys for \"Not Like Us\" on February 2, 2025 and headlined the Super Bowl LIX halftime show a week later, on February 9, 2025 (Recording Academy; Pulitzer Prizes; NFL; Wikipedia)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Name this NFL star from his career stops, in order.",
+        "clues": [
+          "He starred at Penn State, then went No. 2 overall in the 2018 NFL draft to the New York Giants and was named Offensive Rookie of the Year.",
+          "After six seasons with the Giants, he left as a free agent and signed with the Philadelphia Eagles in March 2024.",
+          "In his first season in Philadelphia he ran for more than 2,000 yards, was named Offensive Player of the Year and won Super Bowl LIX."
+        ],
+        "answer": "Saquon Barkley",
+        "accept": [
+          "Saquon Barkley",
+          "Barkley",
+          "Saquon",
+          "Saquan Barkley",
+          "Saquon Barkly",
+          "Saquon Berkley",
+          "Sacquon Barkley"
+        ],
+        "exactOnly": [
+          "Saquon",
+          "Barkley"
+        ],
+        "wrong": [
+          "charles barkley",
+          "derrick henry",
+          "christian mccaffrey",
+          "jalen hurts",
+          "barry sanders",
+          "josh jacobs",
+          "eagles",
+          "giants",
+          "saquon williams"
+        ],
+        "explain": "Saquon Barkley starred at Penn State and went No. 2 overall to the New York Giants in the 2018 NFL draft, winning Offensive Rookie of the Year. After six seasons with the Giants he signed with the Philadelphia Eagles in March 2024, ran for 2,005 yards that season, was named Offensive Player of the Year and won Super Bowl LIX in February 2025 (NFL.com; Pro Football Reference; Wikipedia)."
+      }
     ]
 
   ],
@@ -7249,6 +7441,98 @@ window.CONTENT = {
         "odd": 3,
         "prompt": "Botanically speaking, which is NOT a berry?",
         "why": "Botanically, bananas, grapes and blueberries are true berries; a strawberry is not"
+      }
+    ],
+
+    // 2026-12-16 DRAFT (not yet approved by Luke): new Imposter set (4 medium x 100 + 4 hard x 150), one valid answer per puzzle, pinned for Dec 16 only.
+    [
+      {
+        "words": [
+          "Femur",
+          "Sternum",
+          "Cornea",
+          "Scapula"
+        ],
+        "odd": 2,
+        "prompt": "Which is NOT a bone in the human body?",
+        "why": "The cornea is the clear tissue at the front of the eye; the femur, sternum and scapula are bones"
+      },
+      {
+        "words": [
+          "Istanbul",
+          "Ottawa",
+          "Canberra",
+          "Brasília"
+        ],
+        "odd": 0,
+        "prompt": "Which is NOT the capital of its country?",
+        "why": "Istanbul is Turkey's biggest city, but its capital is Ankara; Ottawa, Canberra and Brasília are national capitals"
+      },
+      {
+        "words": [
+          "Golden Gate Bridge",
+          "Hoover Dam",
+          "Brooklyn Bridge",
+          "Tower Bridge"
+        ],
+        "odd": 1,
+        "prompt": "Which of these is NOT a bridge?",
+        "why": "The Hoover Dam is a dam on the Colorado River; the Golden Gate, Brooklyn and Tower are bridges"
+      },
+      {
+        "words": [
+          "Ratatouille",
+          "Luca",
+          "Soul",
+          "Tangled"
+        ],
+        "odd": 3,
+        "prompt": "Which was NOT made by Pixar?",
+        "why": "Tangled was made by Walt Disney Animation Studios; Ratatouille, Luca and Soul are Pixar films"
+      },
+      {
+        "words": [
+          "53",
+          "51",
+          "59",
+          "61"
+        ],
+        "odd": 1,
+        "prompt": "Which of these is NOT a prime number?",
+        "why": "51 = 3 × 17; 53, 59 and 61 are prime"
+      },
+      {
+        "words": [
+          "Bolivia",
+          "Ethiopia",
+          "Paraguay",
+          "Uruguay"
+        ],
+        "odd": 3,
+        "prompt": "Which of these countries is NOT landlocked?",
+        "why": "Uruguay has an Atlantic coastline; Bolivia, Ethiopia and Paraguay have no coast"
+      },
+      {
+        "words": [
+          "Breaking",
+          "Karate",
+          "Skateboarding",
+          "Sport climbing"
+        ],
+        "odd": 1,
+        "prompt": "Which was NOT a sport at the Paris 2024 Olympics?",
+        "why": "Karate was in the Tokyo 2020 Games but not in Paris 2024; breaking, skateboarding and sport climbing were all there"
+      },
+      {
+        "words": [
+          "Nairobi",
+          "Lima",
+          "Singapore",
+          "Jakarta"
+        ],
+        "odd": 2,
+        "prompt": "Which of these cities is NOT in the Southern Hemisphere?",
+        "why": "Singapore is about 1.3° north of the equator; Nairobi, Lima and Jakarta are all south of it"
       }
     ]
 
@@ -8211,6 +8495,9 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
+// 2026-12-16 DRAFT (not yet approved by Luke): World (Yellowstone, Victoria Falls), Time Warp ("Gadgets and apps we can't put down"), Spotlight (Q1 actors-to-characters match, Q2 Kendrick Lamar Which came first?, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
+// Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
+window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -8321,6 +8608,16 @@ window.THINK_RIDDLES["2026-12-15"] = {
   zeroAt: 60,
   source: "NASA",
   explain: "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet)."
+};
+// 2026-12-16 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 13 guesstimate, Dec 14 riddle, Dec 15 guesstimate; Dec 11 was the one sequence), then Memory Match (750).
+// Classic folk riddle, no known author. Typed answer, all or nothing (250 or 0).
+window.THINK_RIDDLES["2026-12-16"] = {
+  pts: 250,
+  q: "I speak without a mouth and hear without ears. I have no body, but I come alive with sound. What am I?",
+  answers: ["an echo", "echo", "the echo", "a echo", "echoes", "echos", "an echo of sound", "my echo"],
+  aliases: [],
+  wrong: [],
+  explain: "An echo. It repeats what you say without having a mouth or ears, and it only comes alive when there is sound."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

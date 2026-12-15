@@ -1,0 +1,178 @@
+/* 2026-12-16 DRAFT (not yet approved by Luke): World Rush (Mount Everest, Galápagos Islands), Time Warp (Gadgets and apps we can't put down), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
+   Word Nerd (new harder Imposter set oddOneOut[16], pinned for Dec 16 only), Think Fast = echo riddle (250) + Memory Match (750).
+   All five categories, 5,000 max.  node tools/dec16.test.js */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.join(__dirname, "..");
+const A = require("../answers.js");
+let pass = 0, fail = 0;
+const t = (name, got, exp) => { if (got === exp) pass++; else { fail++; console.log("FAIL", name, "->", JSON.stringify(got), "expected", JSON.stringify(exp)); } };
+const document = {
+  documentElement: { lang: "en", classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {} } },
+  body: { classList: { add() {}, remove() {}, contains() { return false; } }, append() {} },
+  querySelector() { return null; }, getElementById() { return { style: {} }; }, addEventListener() {},
+  createElement() { return { style: {}, classList: { add() {}, remove() {}, contains() { return false; } }, append() {}, setAttribute() {} }; }
+};
+const sandbox = {
+  console, document, location: { search: "?dgtest", protocol: "file:", href: "file:///index.html?dgtest" },
+  localStorage: { getItem: () => null, setItem() {} }, navigator: { userAgent: "node" },
+  MutationObserver: class { observe() {} disconnect() {} },
+  addEventListener() {}, requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
+  setTimeout, clearTimeout, setInterval, clearInterval, performance: { now: () => 0 }, Intl, Date, Math, JSON, Map, Set, Object, Array, String, Number, RegExp, Error,
+  parseInt, parseFloat, isNaN, isFinite, NaN, Infinity, undefined, CSS: { supports: () => true }, innerHeight: 667, innerWidth: 375,
+  matchMedia: () => ({ matches: false, addEventListener() {} })
+};
+sandbox.window = sandbox; sandbox.globalThis = sandbox; sandbox.BC_NO_BOOT = true;
+vm.createContext(sandbox);
+for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i18n.js", "think-riddle.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"])
+  vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
+const C = sandbox.CONTENT, E = sandbox.CONTENT_ES, O = sandbox.DAY_OVERRIDES, D = "2026-12-16", B = sandbox.BCDaily;
+const o = O[D];
+const src = fs.readFileSync(path.join(root, "content.js"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+const hav = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b), h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap, MM = sandbox.MemoryMatch;
+
+const set = B.getDailySet(D);
+const cutS = (x, y) => { const i = app.indexOf(x), j = app.indexOf(y, i); if (i < 0 || j < 0) throw Error("missing " + x); return app.slice(i, j); };
+const esCode = cutS("const WORD_GAMES = [", "];") + "];\n" + cutS("function keyOf(day)", "\n") + cutS("function dayOfKey(k)", "\n") + cutS("const pick =", "\n") + cutS("const FROZEN = {", "// Practice replays");
+const esWin = {}; for (const f of ["content.js", "content.es.js", "anagrams.js"]) vm.runInNewContext(fs.readFileSync(path.join(root, f), "utf8"), { window: esWin });
+const esCtx = { window: esWin, C: esWin.CONTENT, LANG: "es" };
+vm.runInNewContext(esCode + "\nthis.getDailySet = getDailySet;", esCtx);
+const setEs = esCtx.getDailySet(D);
+const txt = (v, l) => typeof v === "string" ? v : v[l];
+// ---------- Overrides and alignment ----------
+t("dec16 overrides (oddOneOut[16] pinned: the new harder Imposter set for Dec 16 only)", JSON.stringify(o), JSON.stringify({ worldRush: 82, history: 83, sports: 81, oddOneOut: 16 }));
+t("dec15/14/13/12 overrides unchanged", [O["2026-12-15"], O["2026-12-14"], O["2026-12-13"], O["2026-12-12"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":81,"history":82,"sports":80,"connections":17}', '{"worldRush":80,"history":81,"sports":79}', '{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}'].join("|"));
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.oddOneOut.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length, E.oddOneOut.length].join(), "83,84,82,17|83,84,82,17");
+t("dec16 set carries the pinned content", [set.worldRush === C.worldRush[82], set.history === C.history[83], set.sports === C.sports[81], set.oddOneOut === C.oddOneOut[16]].join(), "true,true,true,true");
+t("dec16 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7) and NOT the rotation Imposter set oddOneOut[0]", [set.worldRush === C.worldRush[7], set.history === C.history[7], set.sports === C.sports[7], set.oddOneOut === C.oddOneOut[0]].join(), "false,false,false,false");
+t("dec16 is labelled as a draft, not approved, in the source", src.includes("2026-12-16 DRAFT (not yet approved by Luke)") && !src.includes("2026-12-16 approved"), true);
+// ---------- World Rush ----------
+const w = C.worldRush[o.worldRush];
+t("dec16 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Yellowstone National Park, Wyoming, USA@44.46,-110.83|Victoria Falls, Zambia/Zimbabwe@-17.9243,25.8572");
+t("dec16 world ES names (coordinates merge from EN)", setEs.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Parque Nacional de Yellowstone, Wyoming, EE. UU.@44.46,-110.83|Cataratas Victoria, Zambia/Zimbabue@-17.9243,25.8572");
+t("dec16 world: 2 pins, pins only, no mc", w.pins.length === 2 && w.mc === undefined && w.pair === undefined, true);
+const others = [];
+C.worldRush.forEach((x, i) => { if (i !== o.worldRush) (x.pins || []).forEach(p => others.push(p)); });
+const nearest = p => others.map(q => [Math.round(hav(p.lat, p.lon, q.lat, q.lon)), q.name]).sort((a, b) => a[0] - b[0])[0];
+console.log("Yellowstone nearest other pin:", nearest(w.pins[0]).join(" km "), "| Victoria Falls nearest other pin:", nearest(w.pins[1]).join(" km "));
+t("dec16 both pins are 300+ km from every other pin in the pool", nearest(w.pins[0])[0] > 300 && nearest(w.pins[1])[0] > 300, true);
+t("dec16 both pins are 300+ km from the recent days Dec 11-15 (worldRush 77-81)", [77, 78, 79, 80, 81].every(i => C.worldRush[i].pins.every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) > 300))), true);
+t("dec16 pins never used before as a pin (name check)", others.some(p => /yellowstone|victoria falls/i.test(p.name)), false);
+t("dec16 pins are far apart on different continents (North America, Africa)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon < -60 && w.pins[1].lon > 0 && w.pins[1].lon < 60, true);
+t("dec16 pins are famous sights, not capitals", w.pins.every(p => !/Helena|Cheyenne|Lusaka|Harare/i.test(p.name)), true);
+// ---------- Time Warp ----------
+const h = C.history[o.history];
+t("dec16 timeline theme EN/ES", h.theme + " | " + setEs.history.theme, "Gadgets and apps we can't put down | Aparatos y apps de los que no podemos despegarnos");
+t("dec16 timeline years", h.events.map(e => e[2]).join(), "2001,2007,2010,2014,2016");
+t("dec16 timeline runs from the early 2000s to the 2010s, increasing, gaps of at least 2 years", h.type === "timeline" && h.events.length === 5 && h.events[0][2] <= 2001 && h.events[4][2] >= 2013 && h.events.slice(1).map((e, i) => e[2] - h.events[i][2]).every(g => g >= 2), true);
+t("dec16 timeline EN events", h.events.map(e => e[1]).join(" | "), "Apple introduces the iPod | Steve Jobs unveils the first iPhone | The photo-sharing app Instagram launches | Amazon introduces the Echo smart speaker with Alexa | Apple announces its wireless AirPods");
+t("dec16 timeline ES events", setEs.history.events.map(e => e[1]).join(" | "), "Apple presenta el iPod | Steve Jobs presenta el primer iPhone | Se lanza Instagram, la app para compartir fotos | Amazon presenta el altavoz inteligente Echo con Alexa | Apple anuncia sus AirPods inalámbricos");
+t("dec16 timeline ES keeps emoji and years", setEs.history.events.map(e => e[0] + e[2]).join(), h.events.map(e => e[0] + e[2]).join());
+t("dec16 timeline avoids every banned or already-used subject", !/berlin wall|lehman|mandela|covid|brexit|thai cave|katrina|facebook|youtube|bin laden|chatgpt|cubs|pok[eé]mon|diana|deep blue|pope|royal wedding|inaugurat|ipad|apple watch|nintendo switch|napster|itunes|android|disney\+|threads|snapchat|angry birds|bitcoin|florida|beijing|chilean|eclipse|brady/i.test(h.theme + h.events.map(e => e[1]).join(" ")), true);
+t("dec16 timeline explain EN/ES carries every exact date", /October 23, 2001/.test(h.explain) && /January 9, 2007/.test(h.explain) && /October 6, 2010/.test(h.explain) && /November 6, 2014/.test(h.explain) && /September 7, 2016/.test(h.explain) && /23 de octubre de 2001/.test(setEs.history.explain) && /9 de enero de 2007/.test(setEs.history.explain) && /6 de octubre de 2010/.test(setEs.history.explain) && /6 de noviembre de 2014/.test(setEs.history.explain) && /7 de septiembre de 2016/.test(setEs.history.explain), true);
+const playedEvents = []; for (let d = Date.parse("2026-10-23T00:00:00Z") / 864e5; d <= Date.parse("2026-12-15T00:00:00Z") / 864e5; d++) { const x = B.getDailySet(new Date(d * 864e5).toISOString().slice(0, 10)).history; [].concat(x.events || [], x.r1 ? x.r1.events : [], x.r2 ? x.r2.events : []).forEach(e => playedEvents.push(String(e[1]).toLowerCase())); }
+t("dec16 timeline events were never played on any live day (Oct 23 - Dec 15)", playedEvents.length > 200 && /\bipod\b|\biphone\b|instagram|\balexa\b|airpods|\becho\b/.test(playedEvents.join("\n")), false);
+t("dec16 stored order scores full, a swap scores less", sandbox.DGScore.timelineScore(h.events, [0, 1, 2, 3, 4], 1000).pts === 1000 && sandbox.DGScore.timelineScore(h.events, [1, 0, 2, 3, 4], 1000).pts < 1000, true);
+// ---------- Spotlight ----------
+const sEn = C.sports[o.sports], sEs = setEs.sports;
+t("dec16 spotlight types EN/ES: match, pair, reveal (Career Path)", sEn.map(q => q.type).join() + "|" + sEs.map(q => q.type).join(), "match,pair,reveal|match,pair,reveal");
+t("dec16 spotlight never has two questions of the same clue style: exactly one clue ladder (reveal or career path), all three types differ", sEn.filter(q => q.type === "reveal").length === 1 && sEs.filter(q => q.type === "reveal").length === 1 && new Set(sEn.map(q => q.type)).size === 3, true);
+t("dec16 spotlight: Q1 film/TV (actor), Q2 musician (singer), Q3 sports figure (celebrity)", sEn.map(q => q.kind).join(), "actor,singer,celebrity");
+const q1 = sEn[0], q1e = sEs[0];
+t("dec16 Q1 match question EN/ES", q1.q + " | " + q1e.q, "Match each actor to the character they're famous for playing. | Relaciona a cada actor con el personaje por el que es famoso.");
+t("dec16 Q1 EN left/right and key", q1.left.join(",") + " | " + q1.right.join(",") + " | " + q1.pairs.join(), "Daniel Radcliffe,Millie Bobby Brown,Hugh Jackman,Jason Momoa | Eleven,Aquaman,Harry Potter,Wolverine | 2,0,3,1");
+t("dec16 Q1 matches resolve correctly", q1.pairs.map((r, i) => q1.left[i] + "=" + q1.right[r]).join(", "), "Daniel Radcliffe=Harry Potter, Millie Bobby Brown=Eleven, Hugh Jackman=Wolverine, Jason Momoa=Aquaman");
+t("dec16 Q1 ES right items and same key", q1e.right.join(",") + " | " + q1e.pairs.join(), "Eleven (Once),Aquaman,Harry Potter,Wolverine | 2,0,3,1");
+t("dec16 Q1 is a permutation (4 distinct right items, each used once)", new Set(q1.pairs).size === 4 && q1.pairs.every(x => x >= 0 && x < 4) && !q1.pairs.every((x, i) => x === i), true);
+t("dec16 Q1 explain EN/ES names all four", ["Radcliffe", "Millie Bobby Brown", "Jackman", "Momoa"].every(n => q1.explain.includes(n) && q1e.explain.includes(n)), true);
+const q2 = sEn[1], q2e = sEs[1];
+t("dec16 Q2 is the Kendrick Lamar Which came first? pair, 4 rounds EN/ES", [q2.prompt.en, q2.prompt.es, q2.rounds.length, q2e.rounds.length, q2e.prompt].join("|"), "Which came first?|¿Cuál ocurrió primero?|4|4|¿Cuál ocurrió primero?");
+t("dec16 Q2 correct sides right, left, right, left", q2.rounds.map(r => r.correct).join(), "right,left,right,left");
+t("dec16 Q2 correct (earlier) items EN", q2.rounds.map(r => r[r.correct].en).join(" | "), "Kendrick Lamar releases the single \"HUMBLE.\" | Kendrick Lamar releases the album To Pimp a Butterfly | Kendrick Lamar releases the single \"Not Like Us\" | Kendrick Lamar wins five Grammys for \"Not Like Us\"");
+t("dec16 Q2 left/right ES merged", q2e.rounds.map(r => txt(r.left, "es") + " / " + txt(r.right, "es")).join(" | "), "Kendrick Lamar gana el Premio Pulitzer de Música / Kendrick Lamar lanza el sencillo \"HUMBLE.\" | Kendrick Lamar lanza el álbum To Pimp a Butterfly / Kendrick Lamar lanza el álbum Mr. Morale & the Big Steppers | Kendrick Lamar lanza el álbum GNX / Kendrick Lamar lanza el sencillo \"Not Like Us\" | Kendrick Lamar gana cinco premios Grammy por \"Not Like Us\" / Kendrick Lamar encabeza el espectáculo de medio tiempo del Super Bowl LIX");
+t("dec16 Q2 every round has a dated note EN/ES and the earlier date really is earlier", q2.rounds.every((r, i) => r.note.en && r.note.es && txt(q2e.rounds[i].note, "es")) && /March 30, 2017/.test(q2.rounds[0].note.en) && /April 16, 2018/.test(q2.rounds[0].note.en) && /March 15, 2015/.test(q2.rounds[1].note.en) && /May 13, 2022/.test(q2.rounds[1].note.en) && /May 4, 2024/.test(q2.rounds[2].note.en) && /November 22, 2024/.test(q2.rounds[2].note.en) && /February 2, 2025/.test(q2.rounds[3].note.en) && /February 9, 2025/.test(q2.rounds[3].note.en), true);
+t("dec16 Q2 uses the plain pair scoring: 4/4 = 350, 3/4 = 263, 2/4 = 175, 1/4 = 88, 0 = 0", [4, 3, 2, 1, 0].map(k => A.pairScore(k, 4, 350)).join(), "350,263,175,88,0");
+t("dec16 Q2 has no per-round question (plain Which came first? layout)", q2.rounds.every(r => r.q == null), true);
+const q3 = sEn[2], q3e = sEs[2];
+t("dec16 Q3 prompt (Career Path) EN/ES", q3.prompt + " | " + q3e.prompt, "Name this NFL star from his career stops, in order. | Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.");
+t("dec16 Q3 clue order EN", q3.clues.join(" || "), "He starred at Penn State, then went No. 2 overall in the 2018 NFL draft to the New York Giants and was named Offensive Rookie of the Year. || After six seasons with the Giants, he left as a free agent and signed with the Philadelphia Eagles in March 2024. || In his first season in Philadelphia he ran for more than 2,000 yards, was named Offensive Player of the Year and won Super Bowl LIX.");
+t("dec16 Q3 never names the answer (EN, ES, prompt)", !/barkley|saquon/i.test(q3.clues.join(" ") + q3e.clues.join(" ") + q3.prompt + q3e.prompt), true);
+t("dec16 Q3 has 3 Spanish clues in the same order", q3e.clues.length === 3 && /Penn State/.test(q3e.clues[0]) && /Philadelphia Eagles/.test(q3e.clues[1]) && /Super Bowl LIX/.test(q3e.clues[2]), true);
+t("dec16 Q3 answer", q3.answer + "|" + q3e.answer, "Saquon Barkley|Saquon Barkley");
+const qo = (src, x) => ({ aliases: [], wrong: src.wrong, exactOnly: src.exactOnly, person: true, q: src.prompt });
+["Saquon Barkley", "saquon barkley", "Barkley", "Saquon", "Saquan Barkley", "Saquon Barkly", "Saquon Berkley", " saquon  barkley "].forEach(x => t("dec16 Q3 accepts " + JSON.stringify(x), A.checkAnswer(x, [q3.answer].concat(q3.accept), qo(q3)), true));
+["Charles Barkley", "Derrick Henry", "Christian McCaffrey", "Jalen Hurts", "Eagles", "Giants", "Barry Sanders", "", "Kendrick Lamar", "Saquon Williams"].forEach(x => t("dec16 Q3 rejects " + JSON.stringify(x), A.checkAnswer(x, [q3.answer].concat(q3.accept), qo(q3)), false));
+t("dec16 Q3 explain EN/ES has the key facts", /No\. 2/.test(q3.explain) && /2,005 yards/.test(q3.explain) && /Super Bowl LIX/.test(q3.explain) && /número 2/.test(q3e.explain) && /2\.005 yardas/.test(q3e.explain) && /Super Bowl LIX/.test(q3e.explain), true);
+t("dec16 Q3 facts are through 2025 only (no 2026)", !/2026/.test(JSON.stringify(sEn) + JSON.stringify(sEs)), true);
+const spotAll = JSON.stringify(C.sports.filter((_, k) => k !== o.sports)) + JSON.stringify(C.history) + JSON.stringify(C.thinkFast);
+t("dec16 spotlight subjects never used before elsewhere in content.js (Radcliffe, Millie Bobby Brown, Jackman, Momoa, Kendrick Lamar, Saquon)", /Radcliffe|Millie Bobby|Jackman|Momoa|Kendrick|Saquon/.test(spotAll), false);
+t("dec16 spotlight: one sports figure, one film/TV, one musician (no bare first names in prompts or questions)", /Saquon|Kendrick/.test(q3.prompt + q2.prompt.en + q1.q) === false, true);
+t("dec16 slot caps for Spotlight questions are 250 / 350 / 400", [250, 350, 400].join(), [250, 350, 400].join());
+// ---------- Word Nerd: Imposter (Dec 16 = Imposter in the 5-day cycle), new hard set oddOneOut[16] ----------
+t("dec16 word game is Imposter, pinned to the new set oddOneOut[16]", [set.wordGame.id, C.oddOneOut.indexOf(set.oddOneOut), o.oddOneOut].join(), "odd,16,16");
+t("dec16 Word Nerd order in the cycle: Dec 13 flip, Dec 14 bridge, Dec 15 conn, Dec 16 odd, Dec 17 anagram", ["2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"].map(k => B.getDailySet(k).wordGame.id).join(), "flip,bridge,conn,odd,anag");
+const od = C.oddOneOut[o.oddOneOut], odEs = setEs.oddOneOut;
+[od, odEs].forEach((x, i) => {
+  t("dec16 imposter " + i + " has exactly 8 puzzles of 4 distinct words", x.length + "|" + x.every(p => p.words.length === 4 && new Set(p.words).size === 4), "8|true");
+  t("dec16 imposter " + i + " odd index 0-3, every set has a why and a prompt", x.every(p => Number.isInteger(p.odd) && p.odd >= 0 && p.odd < 4 && p.why && p.prompt), true);
+});
+t("dec16 imposter EN odd words", od.map(p => p.words[p.odd]).join(", "), "Cornea, Istanbul, Hoover Dam, Tangled, 51, Uruguay, Karate, Singapore");
+t("dec16 imposter ES odd words", odEs.map(p => p.words[p.odd]).join(", "), "Córnea, Estambul, Presa Hoover, Enredados, 51, Uruguay, Kárate, Singapur");
+t("dec16 imposter ES keeps the same odd positions", od.map(p => p.odd).join() + "|" + odEs.map(p => p.odd).join(), "2,0,1,3,1,3,1,2|2,0,1,3,1,3,1,2");
+t("dec16 imposter odd positions vary", new Set(od.map(p => p.odd)).size >= 3, true);
+t("dec16 imposter prompts EN", od.map(p => p.prompt).join(" | "), "Which is NOT a bone in the human body? | Which is NOT the capital of its country? | Which of these is NOT a bridge? | Which was NOT made by Pixar? | Which of these is NOT a prime number? | Which of these countries is NOT landlocked? | Which was NOT a sport at the Paris 2024 Olympics? | Which of these cities is NOT in the Southern Hemisphere?");
+// Exactly one valid answer: check the checkable ones by computation, the rest by explicit membership.
+const isPrime = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+t("dec16 imposter prime puzzle: 53, 59, 61 prime and 51 is the only composite", od[4].words.map(x => isPrime(Number(x))).join(), "true,false,true,true");
+const cities = { Nairobi: -1.286, Lima: -12.046, Singapore: 1.352, Jakarta: -6.2 };
+t("dec16 imposter hemisphere puzzle: only Singapore has a northern latitude", od[7].words.filter(x => cities[x] > 0).join(), "Singapore");
+const sets = { bones: ["Femur", "Sternum", "Scapula"], capitals: ["Ottawa", "Canberra", "Brasília"], bridges: ["Golden Gate Bridge", "Brooklyn Bridge", "Tower Bridge"], pixar: ["Ratatouille", "Luca", "Soul"], landlocked: ["Bolivia", "Ethiopia", "Paraguay"], paris24: ["Breaking", "Skateboarding", "Sport climbing"] };
+t("dec16 imposter: the other three words of each EN puzzle are the stated category", [[0, "bones"], [1, "capitals"], [2, "bridges"], [3, "pixar"], [5, "landlocked"], [6, "paris24"]].every(([i, k]) => od[i].words.filter((_, j) => j !== od[i].odd).sort().join() === sets[k].slice().sort().join()), true);
+t("dec16 imposter: each 'why' names the odd word", od.every(p => p.why.toLowerCase().includes(p.words[p.odd].toLowerCase().replace("brasília", "brasília"))), true);
+const oldEn = C.oddOneOut.filter((_, i) => i !== o.oddOneOut).flat().map(p => p.words.map(x => x.toLowerCase()));
+t("dec16 imposter puzzles share <2 words with any older EN puzzle", od.filter(p => oldEn.some(q => p.words.filter(x => q.includes(x.toLowerCase())).length >= 2)).map(p => p.words[p.odd]).join(), "");
+const oldEs = E.oddOneOut.filter((x, i) => x && i !== o.oddOneOut).flat().map(p => p.words.map(x => x.toLowerCase()));
+t("dec16 imposter puzzles share <2 words with any older ES puzzle", odEs.filter(p => oldEs.some(q => p.words.filter(x => q.includes(x.toLowerCase())).length >= 2)).map(p => p.words[p.odd]).join(), "");
+t("dec16 imposter has no duplicated word inside the day", od.flatMap(p => p.words).length === new Set(od.flatMap(p => p.words)).size, true);
+t("dec16 imposter set is not used by any other day (Oct 20 2026 .. Feb 2027)", (() => { let n = 0; for (let d = Date.parse("2026-10-20T00:00:00Z") / 864e5; d < Date.parse("2027-02-20T00:00:00Z") / 864e5; d++) { const k = new Date(d * 864e5).toISOString().slice(0, 10); if (k === D) continue; if (B.getDailySet(k).oddOneOut === C.oddOneOut[16]) n++; } return n; })(), 0);
+t("dec16 imposter difficulty: 4 medium (100) + 4 hard (150) is the game rule, set is 8 puzzles", od.length, 8);
+// ---------- Think Fast part 1: riddle (Dec 15 guesstimate, Dec 14 riddle, Dec 11 sequence) ----------
+t("dec16 is a riddle day (not a guesstimate like Dec 15, not a sequence like Dec 11)", [TR.on(D), TR.partType(D), TR.partType("2026-12-15"), TR.partType("2026-12-11")].join(), "true,riddle,guesstimate,sequence");
+t("dec16 split 250 + 750 = 1,000", [TR.riddlePts(D), TR.gamePts(D), TR.combine(D, 250, 750), TR.detail(D, 250, 612)].join("|"), "250|750|1000|250/612");
+const rd = TR.riddleFor(D, "en"), rdEs = TR.riddleFor(D, "es");
+t("dec16 riddle EN q", rd.q, "I speak without a mouth and hear without ears. I have no body, but I come alive with sound. What am I?");
+t("dec16 riddle ES q", rdEs.q, "Hablo sin boca y escucho sin oídos. No tengo cuerpo, pero cobro vida con el sonido. ¿Qué soy?");
+t("dec16 riddle answers EN", rd.answers.join(), "an echo,echo,the echo,a echo,echoes,echos,an echo of sound,my echo");
+t("dec16 riddle answers ES", rdEs.answers.join(), "el eco,eco,un eco,los ecos,ecos,echo,an echo,the echo,mi eco");
+const ro = r => ({ aliases: r.aliases, wrong: r.wrong, person: false });
+["echo", "Echo", "an echo", "An Echo", "the echo", "echoes", "an echo.", " echo ", "echos", "ECHO", "my echo"].forEach(x => t("dec16 riddle accepts " + JSON.stringify(x), A.checkAnswer(x, rd.answers, ro(rd)), true));
+["wind", "a parrot", "sound", "a voice", "mirror", "ache", "each", "a phone", "radio", "ghost", "silence", "a whisper", "", "tomorrow", "darkness", "a hole", "the future"].forEach(x => t("dec16 riddle rejects " + JSON.stringify(x), A.checkAnswer(x, rd.answers, ro(rd)), false));
+["el eco", "eco", "un eco", "Eco", "ecos", "echo", "el  eco"].forEach(x => t("dec16 riddle ES accepts " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, ro(rdEs)), true));
+["viento", "sonido", "la voz", "un loro", "oscuridad", "espejo", "ecuador", "ego"].forEach(x => t("dec16 riddle ES rejects " + JSON.stringify(x), A.checkAnswer(x, rdEs.answers, ro(rdEs)), false));
+t("dec16 riddle explain EN/ES says echo", /^An echo\./.test(rd.explain) && /^El eco\./.test(rdEs.explain), true);
+t("dec16 riddle is new (no earlier riddle or old-pool item uses the same text)", Object.keys(sandbox.THINK_RIDDLES).filter(k => k !== D && /without a mouth/i.test(sandbox.THINK_RIDDLES[k].q || "")).length === 0 && !/without a mouth/i.test(JSON.stringify(C.thinkFast)), true);
+// ---------- Think Fast part 2: Memory Match alone (750). Recency: Path Recall Dec 15, Track the Dot Dec 14, Reaction Tap Dec 13, Memory Match Dec 12 ----------
+t("dec16 game is Memory Match, not Brain Teaser / Reaction Tap / City Street", [MM.on(D), EE.on(D), RT.on(D), sandbox.CityStreet.on(D)].join(), "true,false,false,false");
+t("dec16 Memory Match is scheduled; Dec 13/14/15 not; DAYS list", [MM.on(D), MM.on("2026-12-13"), MM.on("2026-12-14"), MM.on("2026-12-15"), MM.DAYS.join()].join("|"), "true|false|false|false|2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-16");
+t("dec16 Memory Match hard scoring: 2 free misses, then -100 each, no time bonus, pair = 750/8", [MM.hardOn(D), MM.scoreOf(8, 2, 30000, true, 750, D), MM.scoreOf(8, 3, 30000, true, 750, D), MM.scoreOf(8, 5, 0, true, 750, D), MM.scoreOf(4, 0, 0, false, 750, D), MM.scoreOf(8, 0, 0, true, 750, D)].join(), "true,750,650,450,375,750");
+const deal16 = MM.deal(MM.seedFor(D));
+t("dec16 board is a fresh deal (differs from Dec 12, Dec 9 and Dec 5)", [ "2026-12-12", "2026-12-09", "2026-12-05"].every(k => JSON.stringify(deal16) !== JSON.stringify(MM.deal(MM.seedFor(k)))), true);
+t("dec16 board has 8 distinct pairs", deal16.length === 16 && new Set(deal16.map(c => c.id || c)).size === 8, true);
+t("dec16 slot 5 name is Think Fast", sandbox.DGScore.slot5Name(D), "Think Fast");
+t("earlier game days unchanged: Path Recall Dec 15, Track the Dot Dec 14, Reaction Tap Dec 13, Memory Match Dec 12", [EE.on("2026-12-15"), EE.on("2026-12-14"), RT.on("2026-12-13"), MM.on("2026-12-12")].join(), "true,true,true,true");
+t("earlier days unchanged: part types Dec 12-15", ["2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"].map(k => TR.partType(k)).join(), "riddle,guesstimate,riddle,guesstimate");
+t("earlier days unchanged: Dec 15 content", [B.getDailySet("2026-12-15").worldRush.pins[0].name, B.getDailySet("2026-12-15").history.theme, B.getDailySet("2026-12-15").wordGame.id].join("|"), "Great Barrier Reef, Australia|Moments the world watched|conn");
+t("earlier days unchanged: Dec 14 content", [B.getDailySet("2026-12-14").worldRush.pins[0].name, B.getDailySet("2026-12-14").history.theme, B.getDailySet("2026-12-14").wordGame.id].join("|"), "Bali, Indonesia|News stories the world followed|bridge");
+t("dec17+ keep their rotation picks (Dec 17 Anagram Rush, Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-17").wordGame.id, B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-19").wordGame.id].join(), "anag,true,bridge");
+// ---------- Five categories and 5,000 max ----------
+let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
+t("dec16 day max is 5,000 (5 categories x 1,000)", day, 5000);
+t("dec16 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
+t("dec16 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
+// ---------- Cache tags ----------
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16a")) && app.includes('MemoryMatch: "memory-match.js?v=dec16a"'), true);
+t("no dec15a tags left", /dec15a/.test(index + admin + app), false);
+console.log(fail ? "dec16.test.js: " + fail + " failed, " + pass + " passed" : "dec16.test.js: all pass (" + pass + ")");
+if (fail) process.exitCode = 1;

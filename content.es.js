@@ -880,6 +880,18 @@ window.CONTENT_ES = {
           "name": "Lucerna, Suiza"
         }
       ]
+    },
+
+    // 2026-12-16.
+    {
+      "pins": [
+        {
+          "name": "Parque Nacional de Yellowstone, Wyoming, EE. UU."
+        },
+        {
+          "name": "Cataratas Victoria, Zambia/Zimbabue"
+        }
+      ]
     }
 
   ], "history": [
@@ -2921,6 +2933,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
+    },
+
+    // 2026-12-16.
+    {
+      "theme": "Aparatos y apps de los que no podemos despegarnos",
+      "events": [
+        [
+          null,
+          "Apple presenta el iPod",
+          null
+        ],
+        [
+          null,
+          "Steve Jobs presenta el primer iPhone",
+          null
+        ],
+        [
+          null,
+          "Se lanza Instagram, la app para compartir fotos",
+          null
+        ],
+        [
+          null,
+          "Amazon presenta el altavoz inteligente Echo con Alexa",
+          null
+        ],
+        [
+          null,
+          "Apple anuncia sus AirPods inalámbricos",
+          null
+        ]
+      ],
+      "explain": "Apple presentó el iPod el 23 de octubre de 2001 (Apple). Steve Jobs presentó el iPhone el 9 de enero de 2007 (Apple). Instagram se lanzó el 6 de octubre de 2010 (Instagram; TechCrunch). Amazon anunció el Echo, el primer altavoz inteligente con Alexa, el 6 de noviembre de 2014 (Amazon; Reuters). Apple anunció los AirPods inalámbricos el 7 de septiembre de 2016 (Apple)."
     }
 
   ], "sports": [
@@ -5339,6 +5384,90 @@ window.CONTENT_ES = {
         },
         "explain": "Messi debutó con el primer equipo del Barcelona el 16 de octubre de 2004 y ganó su primer Balón de Oro en diciembre de 2009. Ganó la Copa América con Argentina el 10 de julio de 2021, capitaneó a Argentina hacia el título del Mundial el 18 de diciembre de 2022 y llegó al Inter Miami en julio de 2023 (FC Barcelona; Balón de Oro; FIFA; Wikipedia)."
       }
+    ],
+
+    // 2026-12-16.
+    [
+      {
+        "q": "Relaciona a cada actor con el personaje por el que es famoso.",
+        "left": [
+          "Daniel Radcliffe",
+          "Millie Bobby Brown",
+          "Hugh Jackman",
+          "Jason Momoa"
+        ],
+        "right": [
+          "Eleven (Once)",
+          "Aquaman",
+          "Harry Potter",
+          "Wolverine"
+        ],
+        "hint": {
+          "en": "Tap an actor, then the character they play, to pair them.",
+          "es": "Toca a un actor y luego a su personaje para emparejarlos."
+        },
+        "explain": "Daniel Radcliffe interpretó a Harry Potter en las ocho películas de Harry Potter, Millie Bobby Brown interpreta a Eleven (Once) en Stranger Things, de Netflix, Hugh Jackman interpretó a Wolverine en las películas de X-Men desde 2000 y de nuevo en Deadpool y Wolverine (2024), y Jason Momoa interpreta a Aquaman en las películas de DC (Warner Bros.; Netflix; 20th Century Studios)."
+      },
+      {
+        "prompt": "¿Cuál ocurrió primero?",
+        "rounds": [
+          {
+            "left": "Kendrick Lamar gana el Premio Pulitzer de Música",
+            "right": "Kendrick Lamar lanza el sencillo \"HUMBLE.\"",
+            "note": "\"HUMBLE.\": 30 de marzo de 2017. Premio Pulitzer de Música: 16 de abril de 2018."
+          },
+          {
+            "left": "Kendrick Lamar lanza el álbum To Pimp a Butterfly",
+            "right": "Kendrick Lamar lanza el álbum Mr. Morale & the Big Steppers",
+            "note": "To Pimp a Butterfly: 15 de marzo de 2015. Mr. Morale & the Big Steppers: 13 de mayo de 2022."
+          },
+          {
+            "left": "Kendrick Lamar lanza el álbum GNX",
+            "right": "Kendrick Lamar lanza el sencillo \"Not Like Us\"",
+            "note": "\"Not Like Us\": 4 de mayo de 2024. GNX: 22 de noviembre de 2024."
+          },
+          {
+            "left": "Kendrick Lamar gana cinco premios Grammy por \"Not Like Us\"",
+            "right": "Kendrick Lamar encabeza el espectáculo de medio tiempo del Super Bowl LIX",
+            "note": "Premios Grammy: 2 de febrero de 2025. Espectáculo de medio tiempo del Super Bowl LIX: 9 de febrero de 2025."
+          }
+        ],
+        "explain": "\"HUMBLE.\" salió el 30 de marzo de 2017; To Pimp a Butterfly el 15 de marzo de 2015 y Mr. Morale & the Big Steppers el 13 de mayo de 2022; el Premio Pulitzer de Música se anunció el 16 de abril de 2018; \"Not Like Us\" salió el 4 de mayo de 2024 y GNX el 22 de noviembre de 2024; ganó cinco premios Grammy por \"Not Like Us\" el 2 de febrero de 2025 y encabezó el espectáculo de medio tiempo del Super Bowl LIX una semana después, el 9 de febrero de 2025 (Recording Academy; Premios Pulitzer; NFL; Wikipedia)."
+      },
+      {
+        "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
+        "clues": [
+          "Brilló en Penn State y fue el número 2 del draft de la NFL de 2018, elegido por los New York Giants, y ganó el premio al Novato Ofensivo del Año.",
+          "Tras seis temporadas con los Giants, se fue como agente libre y firmó con los Philadelphia Eagles en marzo de 2024.",
+          "En su primera temporada en Filadelfia corrió más de 2.000 yardas, fue nombrado Jugador Ofensivo del Año y ganó el Super Bowl LIX."
+        ],
+        "answer": "Saquon Barkley",
+        "accept": [
+          "Saquon Barkley",
+          "Barkley",
+          "Saquon",
+          "Saquan Barkley",
+          "Saquon Barkly",
+          "Saquon Berkley",
+          "Sacquon Barkley"
+        ],
+        "exactOnly": [
+          "Saquon",
+          "Barkley"
+        ],
+        "wrong": [
+          "charles barkley",
+          "derrick henry",
+          "christian mccaffrey",
+          "jalen hurts",
+          "barry sanders",
+          "josh jacobs",
+          "eagles",
+          "giants",
+          "saquon williams"
+        ],
+        "explain": "Saquon Barkley brilló en Penn State y fue el número 2 del draft de 2018, elegido por los New York Giants; ganó el premio al Novato Ofensivo del Año. Tras seis temporadas con los Giants firmó con los Philadelphia Eagles en marzo de 2024, corrió 2.005 yardas esa temporada, fue nombrado Jugador Ofensivo del Año y ganó el Super Bowl LIX en febrero de 2025 (NFL.com; Pro Football Reference; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6984,6 +7113,98 @@ window.CONTENT_ES = {
         "prompt": "Botánicamente hablando, ¿cuál NO es una baya?",
         "why": "Botánicamente, el plátano, la uva y el arándano son bayas verdaderas; la fresa no lo es"
       }
+    ],
+
+    // 2026-12-16.
+    [
+      {
+        "words": [
+          "Fémur",
+          "Esternón",
+          "Córnea",
+          "Escápula"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál NO es un hueso del cuerpo humano?",
+        "why": "La córnea es el tejido transparente de la parte delantera del ojo; el fémur, el esternón y la escápula son huesos"
+      },
+      {
+        "words": [
+          "Estambul",
+          "Ottawa",
+          "Canberra",
+          "Brasilia"
+        ],
+        "odd": 0,
+        "prompt": "¿Cuál NO es la capital de su país?",
+        "why": "Estambul es la ciudad más grande de Turquía, pero su capital es Ankara; Ottawa, Canberra y Brasilia son capitales nacionales"
+      },
+      {
+        "words": [
+          "Puente Golden Gate",
+          "Presa Hoover",
+          "Puente de Brooklyn",
+          "Puente de la Torre"
+        ],
+        "odd": 1,
+        "prompt": "¿Cuál de estos NO es un puente?",
+        "why": "La presa Hoover es una presa sobre el río Colorado; el Golden Gate, el de Brooklyn y el de la Torre son puentes"
+      },
+      {
+        "words": [
+          "Ratatouille",
+          "Luca",
+          "Soul",
+          "Enredados"
+        ],
+        "odd": 3,
+        "prompt": "¿Cuál NO fue hecha por Pixar?",
+        "why": "Enredados (Tangled) fue hecha por Walt Disney Animation Studios; Ratatouille, Luca y Soul son películas de Pixar"
+      },
+      {
+        "words": [
+          "53",
+          "51",
+          "59",
+          "61"
+        ],
+        "odd": 1,
+        "prompt": "¿Cuál de estos NO es un número primo?",
+        "why": "51 = 3 × 17; 53, 59 y 61 son primos"
+      },
+      {
+        "words": [
+          "Bolivia",
+          "Etiopía",
+          "Paraguay",
+          "Uruguay"
+        ],
+        "odd": 3,
+        "prompt": "¿Cuál de estos países NO es un país sin salida al mar?",
+        "why": "Uruguay tiene costa en el Atlántico; Bolivia, Etiopía y Paraguay no tienen costa"
+      },
+      {
+        "words": [
+          "Breaking",
+          "Kárate",
+          "Skateboarding",
+          "Escalada deportiva"
+        ],
+        "odd": 1,
+        "prompt": "¿Cuál NO fue un deporte de los Juegos Olímpicos de París 2024?",
+        "why": "El kárate estuvo en Tokio 2020 pero no en París 2024; el breaking, el skateboarding y la escalada deportiva sí estuvieron"
+      },
+      {
+        "words": [
+          "Nairobi",
+          "Lima",
+          "Singapur",
+          "Yakarta"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál de estas ciudades NO está en el hemisferio sur?",
+        "why": "Singapur está a unos 1,3° al norte del ecuador; Nairobi, Lima y Yakarta están al sur"
+      }
     ]
  ]
 };
@@ -7040,4 +7261,11 @@ window.THINK_RIDDLES_ES["2026-12-15"] = {
   unit: "millas (mi)",
   source: "NASA",
   explain: "La distancia alrededor de la Tierra por el ecuador es de unas 24 901 millas (40 075 km) (Hoja de datos de la Tierra de la NASA)."
+};
+window.THINK_RIDDLES_ES["2026-12-16"] = {
+  q: "Hablo sin boca y escucho sin oídos. No tengo cuerpo, pero cobro vida con el sonido. ¿Qué soy?",
+  answers: ["el eco", "eco", "un eco", "los ecos", "ecos", "echo", "an echo", "the echo", "mi eco"],
+  aliases: [],
+  wrong: [],
+  explain: "El eco. Repite lo que dices sin tener boca ni oídos, y solo cobra vida cuando hay sonido."
 };

@@ -3129,10 +3129,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec15a",
-  EagleEye: "eagle-eye.js?v=dec15a",
+  MemoryMatch: "memory-match.js?v=dec16a",
+  EagleEye: "eagle-eye.js?v=dec16a",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec15a"
+  ReactionTap: "reaction-tap.js?v=dec16a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
