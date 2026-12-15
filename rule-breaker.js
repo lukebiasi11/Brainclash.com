@@ -96,7 +96,7 @@
       options: [
         card("stack", piece("star", true, "blue", "sm"), piece("circle", false, "green", "lg")),
         card("stack", piece("circle", true, "red", "lg"), piece("triangle", false, "blue", "sm")),
-        card("stack", piece("square", false, "yellow", "md"), piece("circle", true, "yellow", "md")),
+        card("stack", piece("square", false, "yellow", "md"), piece("triangle", true, "yellow", "md")),
         card("stack", piece("square", true, "green", "lg"), piece("star", false, "red", "sm"))
       ],
       answer: 0
@@ -231,9 +231,20 @@
     const spec = heartCurves(cx, cy, r);
     const pts = [];
     spec.curves.forEach(c => {
-      for (let i = 0; i < 8; i++) pts.push(cubicPoint(c[0], c[1], c[2], c[3], i / 8));
+      for (let i = 0; i <= 8; i++) pts.push(cubicPoint(c[0], c[1], c[2], c[3], i / 8));
     });
     return pts;
+  }
+  // Horizontal span of the shape as drawn. A circle is its diameter. A heart is the width of heartPath.
+  function drawnWidth(p) {
+    const r = R[p.size];
+    if (!r) return 0;
+    if (p.shape === "circle") return 2 * r;
+    if (p.shape === "heart") {
+      const xs = heartCoords(0, 0, r).map(pt => pt[0]);
+      return Math.max.apply(null, xs) - Math.min.apply(null, xs);
+    }
+    return 0;
   }
   function heartPath(cx, cy, r) {
     const spec = heartCurves(cx, cy, r);
@@ -402,7 +413,7 @@
   }
 
   const api = {
-    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea,
+    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
     on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
     describe: describe, svg: svg, audit: audit, cardKey: cardKey, WORD: WORD
   };
