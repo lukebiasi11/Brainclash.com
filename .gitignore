@@ -3,3 +3,4 @@ tools/*
 !tools/common-words.txt
 !tools/common-first-names.txt
 !tools/common-surnames.txt
+!tools/fallback-golden.json
