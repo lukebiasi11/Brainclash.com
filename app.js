@@ -56,6 +56,8 @@ function ruleBreakerDay(key) {
 function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
+  // Cup Shuffle, Path Recall, and Track the Dot title the play screen "Brain Teaser".
+  if (ruleBreakerDay(key)) return "Brain Teaser";
   if (memoryMatchDay(key)) return "Memory Match";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -491,8 +493,11 @@ function scorePop(gain) {
   const b = document.querySelector(".runtotal b"); if (!b) return;
   b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
   const chip = b.closest ? (b.closest(".runtotal") || b) : b;
-  const r = chip.getBoundingClientRect(), p = h("span", { class: "pts-pop", "aria-hidden": "true" }, "+" + fmt(gain));
-  p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (r.bottom + 2) + "px";
+  const r = chip.getBoundingClientRect();
+  // Rule Breaker: the usual pop falls onto the directions. Keep this one in the header.
+  const up = !!document.querySelector(".game-body.rb-live");
+  const p = h("span", { class: "pts-pop" + (up ? " pts-up" : ""), "aria-hidden": "true" }, "+" + fmt(gain));
+  p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (up ? r.top - 6 : r.bottom + 2) + "px";
   document.body.append(p); setTimeout(() => p.remove(), 900);
 }
 const flashBody = cls => { document.body.classList.remove("flash-good", "flash-bad"); void document.body.offsetWidth; document.body.classList.add(cls); setTimeout(() => document.body.classList.remove(cls), 600); };
@@ -1068,7 +1073,7 @@ function introText(id) {
     think: ruleBreakerDay(session.key)
       ? (function () {
           const p = RuleBreaker.plan(session.key, LANG), pts = p.rounds.map(r => r.pts);
-          return tr("Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Think Fast is still {4} points, and the day is still 5,000.", pts[0], pts[1], pts[2], p.slot2, p.cap);
+          return tr("Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.", pts[0], pts[1], pts[2], p.slot2, p.cap);
         })()
       : riddleDay(session.key)
       ? riddleIntroText()

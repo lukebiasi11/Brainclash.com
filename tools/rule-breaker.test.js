@@ -29,6 +29,14 @@ t("day total stays unset", plan.dayTotal, null);
 t("tiers easy, medium, hard", plan.tiers.join(","), "easy,medium,hard");
 t("rules and correct letters", plan.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameColor:C|largerOnBottom:A|starWithRound:B");
 
+const mid = plan.rounds[1];
+const rank = { sm: 1, md: 2, lg: 3 };
+const midCards = mid.examples.concat(mid.options);
+t("medium round uses only a small shape and a large shape", midCards.every(c => (c.a.size === "sm" && c.b.size === "lg") || (c.a.size === "lg" && c.b.size === "sm")), true);
+t("medium wrong options are not the same size", mid.options.every((c, i) => i === mid.answer || c.a.size !== c.b.size), true);
+t("medium size step is at least two ranks", midCards.every(c => Math.abs(rank[c.a.size] - rank[c.b.size]) >= 2), true);
+t("drawn large shape is at least twice the small one", RB.R.lg / RB.R.sm >= 2, true);
+
 plan.rounds.forEach((r, i) => {
   const P = PRED[r.rule];
   const ex = r.examples.filter(P).length, opts = r.options.filter(P);
@@ -63,7 +71,7 @@ const strings = [
   "These three follow a secret rule. Tap the one that does too. Three rounds, worth {0}, {1}, then {2} points. Then one more puzzle for {3} points.",
   "Rule Breaker · {0} pts",
   "Puzzle · {0} pts",
-  "Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Think Fast is still {4} points, and the day is still 5,000.",
+  "Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.",
   "Round {0} of 3 · {1} · {2} pts",
   "Examples", "Choices", "Picture {0}", "Choice {0}", "Next round →", "Next puzzle →",
   "Rule Breaker {0} + puzzle {1}"
@@ -99,7 +107,7 @@ t("Dec 16 and Dec 18 are not Rule Breaker days", sandbox.RuleBreaker.on("2026-12
 t("Dec 16 still has both rotation puzzles", B.getDailySet("2026-12-16").thinkFast.map(q => q.q).join(" | "), "Divide 30 by one half, then add 10. What do you get? | Guesstimate: how many keys (white + black) are on a standard modern piano?");
 t("Dec 14 stays the riddle day", sandbox.ThinkRiddle.on("2026-12-14") && sandbox.ThinkRiddle.partType("2026-12-14") === "riddle" && sandbox.EagleEye.dotsOnly("2026-12-14"), true);
 t("Dec 17 category cap stays 1,000 and the day stays 5,000", sandbox.DGTest.cap(D, 4) + "/" + [0, 1, 2, 3].map(i => sandbox.DGTest.cap(D, i)).join(","), "1000/1000,1000,1000,1000");
-t("Dec 17 slot name stays Think Fast", sandbox.DGScore.slot5Name(D), "Think Fast");
+t("Dec 17 header name matches the other Brain Teaser games", sandbox.DGScore.slot5Name(D), "Brain Teaser");
 t("Dec 18 slot name stays Think Fast", sandbox.DGScore.slot5Name("2026-12-18"), "Think Fast");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");

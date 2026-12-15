@@ -22,7 +22,7 @@
     yellow: { fill: "#f5c400", stroke: "#8a6d00" },
     green: { fill: "#1b8a3e", stroke: "#0d5a26" }
   };
-  const R = { sm: 16, md: 21, lg: 28 };
+  const R = { sm: 12, md: 20, lg: 36 };
   // Slot 1 keeps the classic thinking-puzzle 400. Slot 2 keeps the scheduled 600.
   const DAY_SCORE = {
     "2026-12-17": { rounds: [100, 140, 160], slot2: 600, cap: 1000, dayTotal: null }
@@ -90,13 +90,13 @@
       explain: { en: "The larger shape is always on the bottom.", es: "La figura más grande siempre está abajo." },
       examples: [
         card("stack", piece("circle", false, "red", "sm"), piece("heart", false, "blue", "lg")),
-        card("stack", piece("square", true, "yellow", "md"), piece("triangle", true, "yellow", "lg")),
+        card("stack", piece("square", true, "yellow", "sm"), piece("triangle", true, "yellow", "lg")),
         card("stack", piece("star", false, "green", "sm"), piece("square", true, "red", "lg"))
       ],
       options: [
         card("stack", piece("circle", true, "blue", "sm"), piece("star", false, "green", "lg")),
         card("stack", piece("heart", true, "red", "lg"), piece("triangle", false, "blue", "sm")),
-        card("stack", piece("square", false, "yellow", "md"), piece("heart", true, "yellow", "md")),
+        card("stack", piece("square", false, "yellow", "lg"), piece("heart", true, "red", "sm")),
         card("stack", piece("star", true, "green", "lg"), piece("circle", false, "red", "sm"))
       ],
       answer: 0
@@ -229,11 +229,11 @@
     if (!doc || !doc.createElementNS || !c) return null;
     const NS = "http://www.w3.org/2000/svg";
     const el = doc.createElementNS(NS, "svg");
-    el.setAttribute("viewBox", "0 0 140 140");
+    el.setAttribute("viewBox", "0 0 160 150");
     el.setAttribute("class", "rb-svg");
     el.setAttribute("aria-hidden", "true");
     el.setAttribute("focusable", "false");
-    const spots = c.layout === "row" ? [[38, 70], [102, 70]] : [[70, 36], [70, 104]];
+    const spots = c.layout === "row" ? [[40, 75], [120, 75]] : [[80, 40], [80, 110]];
     el.append(drawPiece(doc, c.a, spots[0][0], spots[0][1]), drawPiece(doc, c.b, spots[1][0], spots[1][1]));
     return el;
   }
@@ -337,7 +337,7 @@
   }
 
   const api = {
-    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED,
+    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R,
     on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
     describe: describe, svg: svg, audit: audit, cardKey: cardKey, WORD: WORD
   };

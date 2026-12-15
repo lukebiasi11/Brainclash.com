@@ -63,7 +63,8 @@ const DAY = "2026-12-17";
       await boot(L, 390, 844);
       const plan = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds.map(r => ({ letter: "ABCD"[r.answer], pts: r.pts, explain: r.explain }))`);
       const intro = await ev(`({ title: document.querySelector(".game-head h2").textContent, txt: document.querySelector(".intro, .intro1, .game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-      check(/Think Fast|Pensar R/.test(intro.title), L + " category is Think Fast", intro.title);
+      check(L === "en" ? /Brain Teaser/.test(intro.title) : /Rompecocos/.test(intro.title), L + " header is Brain Teaser / Rompecocos", intro.title);
+      check(!/Eagle Eye|Ojo de águila/i.test(intro.title + intro.txt), L + " no Eagle Eye text", intro.title);
       check(/100/.test(intro.txt) && /140/.test(intro.txt) && /160/.test(intro.txt) && /600/.test(intro.txt) && /1[,.]?000|1000/.test(intro.txt), L + " start card states 100, 140, 160, 600 and 1,000", intro.txt.slice(0, 500));
       check(L === "en" ? /These three follow a secret rule/.test(intro.txt) : /regla secreta/.test(intro.txt), L + " start card has the directions", intro.txt.slice(0, 400));
       await shot("rule-breaker-" + L + "-start.png");
@@ -89,10 +90,16 @@ const DAY = "2026-12-17";
         const choice = "ABCD"[letter];
         if (i === 0) {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(400);
-          const good = await ev(`({ score: (document.querySelector(".runtotal b")||{}).textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), body: document.querySelector(".game-body").textContent })`);
+          const good = await ev(`({ score: (document.querySelector(".runtotal b")||{}).textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), body: document.querySelector(".game-body").textContent, title: document.querySelector(".game-head h2").textContent, pop: !!document.querySelector(".pts-pop.pts-up, .pts-pop") })`);
           const p = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds[0]`);
           check(good.score === "100" && good.right === "ABCD"[p.answer] && good.body.indexOf(p.explain) >= 0, L + " correct reveal is +100 and states the rule", good);
+          check(L === "en" ? /Brain Teaser/.test(good.title) : /Rompecocos/.test(good.title), L + " round header is Brain Teaser / Rompecocos", good.title);
           await shot("rule-breaker-" + L + "-correct.png");
+        } else if (i === 1 && L === "en") {
+          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(400);
+          const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
+          check(/Medium/.test(med.sub || "") && /140/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "240", "medium reveal states the size rule and 240 so far", med);
+          await shot("rule-breaker-en-medium.png");
         } else {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(350);
         }
@@ -130,6 +137,14 @@ const DAY = "2026-12-17";
     const narrow = await layout();
     check(narrow.overflowX <= 1 && narrow.cols === 2 && narrow.examples === 3 && narrow.options === 4 && narrow.minH >= 40, "320px round fits in a 2x2 grid", narrow);
     check(narrow.btnBottom == null || narrow.btnBottom <= narrow.vh + 2, "320px action stays on screen before the answer", narrow);
+    const first = await ev(`"ABCD"[RuleBreaker.plan("${DAY}","en").rounds[0].answer]`);
+    await ev(`document.querySelector('.rb-opt[data-choice="${first}"]').click()`);
+    await sleep(400);
+    await clickBtn(".game-body .action-bar .btn.primary");
+    const ratios = await ev(`(() => [...document.querySelectorAll(".rb-svg")].map(svg => { const parts = [...svg.children].map(el => { const b = el.getBBox(); return Math.max(1, b.width * b.height); }); return Math.round(Math.max(parts[0], parts[1]) / Math.min(parts[0], parts[1]) * 10) / 10; }))()`);
+    check(Array.isArray(ratios) && ratios.length === 7 && ratios.every(n => n >= 2), "320px medium shapes differ by at least 2x and none are equal", ratios);
+    const medSub = await ev(`(document.querySelector(".game-head .muted")||{}).textContent || ""`);
+    check(/Medium/.test(medSub) && /140/.test(medSub), "320px is the medium round", medSub);
     // An old day still opens the classic pair, not Rule Breaker.
     await open("/index.html?preview=2026-12-16&dgtest&lang=en", 390, 844);
     await ev(`DGTest.at("2026-12-16", 4)`); await sleep(400);
