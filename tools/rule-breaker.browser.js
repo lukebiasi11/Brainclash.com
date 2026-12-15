@@ -96,13 +96,13 @@ const DAY = "2026-12-17";
       const intro = await ev(`({ title: document.querySelector(".game-head h2").textContent, txt: document.querySelector(".intro, .intro1, .game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
       check(L === "en" ? /Brain Teaser/.test(intro.title) : /Rompecocos/.test(intro.title), L + " header is Brain Teaser / Rompecocos", intro.title);
       check(!/Eagle Eye|Ojo de águila/i.test(intro.title + intro.txt), L + " no Eagle Eye text", intro.title);
-      check(/100/.test(intro.txt) && /140/.test(intro.txt) && /160/.test(intro.txt) && /600/.test(intro.txt) && /1[,.]?000|1000/.test(intro.txt), L + " start card states 100, 140, 160, 600 and 1,000", intro.txt.slice(0, 500));
+      check(/60/.test(intro.txt) && /90/.test(intro.txt) && /250/.test(intro.txt) && /750/.test(intro.txt) && /1[,.]?000|1000/.test(intro.txt), L + " start card states 60, 90, 250, 750 and 1,000", intro.txt.slice(0, 700));
       check(L === "en" ? /These three follow a secret rule/.test(intro.txt) : /regla secreta/.test(intro.txt), L + " start card has the directions", intro.txt.slice(0, 400));
       await shot("rule-breaker-" + L + "-start.png");
       await clickBtn(".game-body .btn.primary.big, .intro1 ~ .action-bar .btn.primary, .game-body .btn.primary");
       const round = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, prompt: (document.querySelector(".rb-prompt")||{}).textContent, examples: document.querySelectorAll(".rb-card").length, options: document.querySelectorAll(".rb-opt").length, svg: document.querySelectorAll(".rb-svg").length })`);
       check(round.examples === 3 && round.options === 4 && round.svg === 7, L + " round shows 3 examples and 4 options as SVG", round);
-      check(/100/.test(round.sub || ""), L + " round 1 stage points are 100", round.sub);
+      check(/60/.test(round.sub || ""), L + " round 1 stage points are 60", round.sub);
       check(L === "en" ? /These three follow a secret rule\. Tap the one that does too\./.test(round.prompt) : /Estas tres siguen una regla secreta\. Toca la que también la cumple\./.test(round.prompt), L + " round directions", round.prompt);
       const hint = await ev(`(document.querySelector(".rb-keys")||{}).textContent || ""`);
       check(L === "en" ? /A–D or 1–4 · Enter or Space/.test(hint) : /A–D o 1–4 · Enter o Espacio/.test(hint), L + " keyboard hint", hint);
@@ -129,7 +129,7 @@ const DAY = "2026-12-17";
           await assertPopClear(L + " 390 round 1");
           const good = await ev(`({ score: (document.querySelector(".runtotal b")||{}).textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), body: document.querySelector(".game-body").textContent, title: document.querySelector(".game-head h2").textContent, pop: !!document.querySelector(".pts-pop") })`);
           const p = await ev(`RuleBreaker.plan("${DAY}", ${JSON.stringify(L)}).rounds[0]`);
-          check(good.score === "100" && good.right === "ABCD"[p.answer] && good.body.indexOf(p.explain) >= 0, L + " correct reveal is +100 and states the rule", good);
+          check(good.score === "60" && good.right === "ABCD"[p.answer] && good.body.indexOf(p.explain) >= 0, L + " correct reveal is +60 and states the rule", good);
           check(L === "en" ? /Brain Teaser/.test(good.title) : /Rompecocos/.test(good.title), L + " round header is Brain Teaser / Rompecocos", good.title);
           await shot("rule-breaker-" + L + "-correct.png");
         } else if (i === 1) {
@@ -137,24 +137,24 @@ const DAY = "2026-12-17";
           await assertPopClear(L + " 390 round 2");
           if (L === "en") {
             const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-            check(/Medium/.test(med.sub || "") && /140/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "240", "medium reveal states the size rule and 240 so far", med);
+            check(/Medium/.test(med.sub || "") && /90/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "150", "medium reveal states the size rule and 150 so far", med);
             await shot("rule-breaker-en-medium.png");
           }
         } else {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
           await assertPopClear(L + " 390 round 3");
           const hard = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), score: (document.querySelector(".runtotal b")||{}).textContent })`);
-          check(/160/.test(hard.sub || "") && hard.right === "B" && hard.score === "400", L + " hard reveal answer B", hard.score + " " + hard.right);
+          check(/100/.test(hard.sub || "") && hard.right === "B" && hard.score === "250", L + " hard reveal answer B", hard.score + " " + hard.right);
           check(L === "en" ? /star and a circle/.test(hard.body || "") : /estrella y un círculo/.test(hard.body || ""), L + " hard rule", hard.body);
           await shot("rule-breaker-" + L + "-hard.png");
         }
         await clickBtn(".game-body .action-bar .btn.primary, .game-body .btn.primary.big");
       }
-      const slot2 = await ev(`({ q: (document.querySelector(".prompt")||{}).textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-      check(/600/.test(slot2.sub || "") && slot2.score === "400", L + " slot 2 is the scheduled 600-point puzzle and the header kept 400", slot2);
-      check(/bat and a ball|1\.10/.test(slot2.q || ""), L + " slot 2 question is unchanged", slot2.q);
-      await ev(`(() => { const i = document.querySelector("input.txt"); i.value = "5"; document.querySelector("form.answer").requestSubmit(); })()`);
-      await ev(`new Promise(r => { const t = Date.now(); const k = () => document.querySelector(".cat-score b") ? r(true) : Date.now() - t > 4000 ? r(false) : setTimeout(k, 50); k(); })`);
+      const slot2 = await ev(`new Promise(r => { const t = Date.now(); const k = () => { const sub = (document.querySelector(".game-head .muted")||{}).textContent || ""; if (/Round 1|Ronda 1/.test(sub) && document.querySelector(".rt-arena, .rt-count")) return r({ sub: sub, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent }); if (Date.now() - t > 8000) return r(null); setTimeout(k, 40); }; k(); })`);
+      check(slot2 && /188|187/.test(slot2.sub || "") && slot2.score === "250" && !/bat and a ball|1\.10/.test(slot2.body || ""), L + " part 2 is Reaction Tap round 1 at 188 pts and the header kept 250", slot2);
+      await shot("rule-breaker-" + L + "-tap.png");
+      const finished = await ev(`new Promise(r => { const t = Date.now(); const k = () => { document.querySelectorAll('.rt-dot[data-kind="good"]').forEach(el => el.click()); if (document.querySelector(".cat-score b")) return r(true); if (Date.now() - t > 50000) return r(false); setTimeout(k, 40); }; k(); })`, 60000);
+      check(finished, L + " a perfect Reaction Tap reaches the category card", finished);
       await sleep(800);
       await ev(`document.querySelectorAll(".result-modal").forEach(m => m.remove()); const c = document.querySelector(".cat-score"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "center" });`);
       await sleep(200);
@@ -162,19 +162,19 @@ const DAY = "2026-12-17";
       const done = await ev(`({ score: (document.querySelector(".cat-score b")||{}).getAttribute && document.querySelector(".cat-score b").getAttribute("data-score"), text: (document.querySelector(".cat-score")||{}).textContent, split: (document.querySelector(".tf-split")||{}).textContent, quip: (document.querySelector(".quip")||{}).textContent, modal: !!document.querySelector(".result-modal") })`);
       const saved = await ev(`(DGTest.state().details || []).slice(-1)[0]`);
       check(done.score === "1000" && /1[,.]?000|1000/.test(done.text || ""), L + " perfect category score is 1000", done);
-      check(saved === "100/140/160/600", L + " saved detail is the four stage scores", saved);
-      check(/400/.test(done.split || "") && /600/.test(done.split || ""), L + " result split is Rule Breaker 400 + puzzle 600", done.split);
+      check(saved === "250/750", L + " saved detail is the 250 + 750 split", saved);
+      check(/250/.test(done.split || "") && /750/.test(done.split || ""), L + " result split is Rule Breaker 250 + Reaction Tap 750", done.split);
       check(done.quip && done.quip.length > 2, L + " a ratio quip is shown", done.quip);
       check(!done.modal, L + " category card is not covered by the day popup", done.modal);
       await shot("rule-breaker-" + L + "-result.png");
       const lay2 = await layout();
       check(lay2.overflowX <= 1, L + " result has no horizontal overflow", lay2);
     }
-    await ev(`DGTest.openResults("${DAY}", [1000,1000,1000,1000,1000], { details: ["500/500","400/600","250/350/400","600/400","100/140/160/600"] })`);
+    await ev(`DGTest.openResults("${DAY}", [1000,1000,1000,1000,1000], { details: ["500/500","400/600","250/350/400","600/400","250/750"] })`);
     await sleep(500);
     const share = await ev(`(document.querySelector("pre.share")||{}).textContent || ""`);
     const brain = (share.split("\n").find(l => l.indexOf("🧠") >= 0) || "");
-    check((brain.match(/🟩/g) || []).length === 4, "share row is four ratio tiles for a perfect Rule Breaker", brain);
+    check((brain.match(/🟩/g) || []).length === 2, "share row is two ratio tiles for a perfect 250 + 750", brain);
     check(/5,000|5000/.test(share), "share total stays 5,000", share.split("\n").slice(-2));
     // 320px: the round still fits, 2 columns, no sideways scroll.
     await boot("en", 320, 640);
@@ -189,7 +189,7 @@ const DAY = "2026-12-17";
     const ratios = await ev(`(() => { const r = RuleBreaker.plan("${DAY}","en").rounds[1]; const area = c => RuleBreaker.pieceArea(c.b) / RuleBreaker.pieceArea(c.a); const keep = r.examples.concat([r.options[r.answer]]).map(area); const wrong = r.options.filter((_, i) => i !== r.answer).map(area); return { keep: keep.map(n => Math.round(n * 10) / 10), wrong: wrong.map(n => Math.round(n * 10) / 10) }; })()`);
     check(ratios && ratios.keep.every(n => n >= 2) && ratios.wrong.every(n => n < 1), "320px medium rendered bottom is at least twice the top, and wrong options are not", ratios);
     const medSub = await ev(`(document.querySelector(".game-head .muted")||{}).textContent || ""`);
-    check(/Medium/.test(medSub) && /140/.test(medSub), "320px is the medium round", medSub);
+    check(/Medium/.test(medSub) && /90/.test(medSub), "320px is the medium round", medSub);
     for (const L of ["en", "es"]) {
       await boot(L, 320, 568);
       await clickBtn(".game-body .btn.primary.big");

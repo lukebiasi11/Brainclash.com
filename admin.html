@@ -92,7 +92,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="think-riddle.js?v=dec11h"></script>
 <script src="memory-match.js?v=dec15a"></script>
 <script src="eagle-eye.js?v=dec15a"></script>
-<script src="reaction-tap.js?v=dec15a"></script>
+<script src="reaction-tap.js?v=dec17a"></script>
 <script src="city-street.js?v=dec8b"></script>
 <script src="rule-breaker.js?v=dec17a"></script>
 <script src="app.js?v=dec17a"></script>
@@ -227,13 +227,13 @@ function listParts(list, tagOf) {
 const SPORT_TAG = { mc: "multiple choice", order: "order", match: "match", bracket: "bracket", guess: "estimate", pair: "pair", reveal: "reveal", slider: "slider" };
 function sportParts(list) { return listParts(list, q => SPORT_TAG[q.type] || "type answer"); }
 function thinkParts(list) { return listParts(list, q => q.kind || q.type || "text"); }
-// Rule Breaker day: slot 1 is the three logic rounds; slot 2 stays the scheduled puzzle.
-function ruleBreakerParts(k, list) {
+// Rule Breaker day: part 1 is the three logic rounds (250); part 2 is Reaction Tap (750).
+function ruleBreakerParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
   const p = window.RuleBreaker.plan(k, es ? "es" : "en");
   const letters = ["A", "B", "C", "D"];
   const name = es ? "Caza la regla" : "Rule Breaker";
-  const puzzle = es ? "acertijo" : "puzzle";
+  const game = es ? "Reflejos" : "Reaction Tap";
   let items = "";
   const answers = [];
   p.rounds.forEach((r, i) => {
@@ -241,12 +241,12 @@ function ruleBreakerParts(k, list) {
     items += `<li><span class="tag">${esc(r.tier)}</span>${esc(r.explain)} · ${r.pts} pts · ${esc(letter)}</li>`;
     answers.push((i + 1) + ". " + name + " (" + r.tierName + ", " + r.pts + "): " + letter + ". " + r.explain);
   });
-  const slot2 = Array.isArray(list) && list[1] ? thinkParts([list[1]]) : { items: "", answers: "" };
-  items += `<li><span class="tag">${esc(puzzle)}</span>${esc(name)} ${p.slot1} + ${esc(puzzle)} ${p.slot2} = ${p.cap}. ${esc(es ? "El día sigue en 5,000." : "The day total stays 5,000.")}</li>` + (slot2.items || "");
+  const tap = window.ReactionTap && ReactionTap.on && ReactionTap.on(k) ? reactionParts(k) : { items: "", answers: "" };
+  items += `<li><span class="tag">250+750</span>${esc(name)} ${p.slot1} + ${esc(game)} ${p.slot2} = ${p.cap}. ${esc(es ? "El día sigue en 5,000." : "The day total stays 5,000.")}</li>` + (tap.items || "");
   return {
     items: items,
-    answers: answers.map(esc).join("<br>") + (slot2.answers ? "<br>" + slot2.answers : ""),
-    name: name + " (" + p.slot1 + ") + " + puzzle + " (" + p.slot2 + ")"
+    answers: answers.map(esc).join("<br>") + (tap.answers ? "<br>" + tap.answers : ""),
+    name: name + " (" + p.slot1 + ") + " + game + " (" + p.slot2 + ")"
   };
 }
 function cityStreetParts(k) {
@@ -281,9 +281,10 @@ function reactionParts(k) {
   const how = (es ? RT.HOW_ES : RT.HOW).join(" ");
   // Riddle days (Dec 10): Reaction Tap is worth the slot minus the riddle, and each round scales the same way.
   const TRd = window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k);
-  const env = TRd ? { gamePts: ThinkRiddle.gamePts(k) } : {};
+  const rbPlan = window.RuleBreaker && RuleBreaker.on && RuleBreaker.on(k) && RuleBreaker.plan ? RuleBreaker.plan(k, es ? "es" : "en") : null;
+  const env = TRd ? { gamePts: ThinkRiddle.gamePts(k) } : rbPlan ? { gamePts: rbPlan.slot2 } : {};
   const pts = i => RT.roundPts ? Math.round(RT.roundPts(env, i)) : RT.ROUNDS[i].pts;
-  const cap = TRd ? ThinkRiddle.gamePts(k) : 1000;
+  const cap = TRd ? ThinkRiddle.gamePts(k) : rbPlan ? rbPlan.slot2 : 1000;
   const items = RT.ROUNDS.map((r, i) => `<li><span class="tag">r${i + 1}</span>${es ? "Ronda" : "Round"} ${i + 1}: ${r.targets} · ${r.life} ms · ${r.every} ms · ${r.size} px · ${pts(i)} pts${r.decoys ? " · " + r.decoys + (es ? " rojos" : " red") : ""}</li>`).join("")
     + `<li><span class="tag">how</span>${esc(how)}</li>`;
   const split = RT.ROUNDS.map((r, i) => pts(i)).join(" + ");

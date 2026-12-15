@@ -1,5 +1,5 @@
-/* Rule Breaker (2026-12-17): Think Fast slot 1, three logic rounds, partial credit.
-   Slot 2 stays the scheduled puzzle. Category stays 1,000. Day stays 5,000.
+/* Rule Breaker (2026-12-17): Think Fast part 1, three logic rounds, partial credit.
+   Part 1 is 250. Part 2 is Reaction Tap at 750. Category stays 1,000. Day stays 5,000.
    node tools/rule-breaker.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -22,7 +22,7 @@ const PRED = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRou
 ok("audit is clean", RB.audit().length === 0);
 t("only Dec 17 is scheduled", RB.on(D) && !RB.on("2026-12-16") && !RB.on("2026-12-18") && !RB.on("2026-12-14") && !RB.on("2026-12-15") && !RB.on(null), true);
 const plan = RB.plan(D, "en"), planEs = RB.plan(D, "es");
-t("slot points 100+140+160=400, slot 2 stays 600, cap 1000", [plan.rounds.map(r => r.pts).join("+"), plan.slot1, plan.slot2, plan.cap].join("|"), "100+140+160|400|600|1000");
+t("part 1 is 60+90+100=250 and Reaction Tap is 750", [plan.rounds.map(r => r.pts).join("+"), plan.slot1, plan.slot2, plan.cap].join("|"), "60+90+100|250|750|1000");
 t("day total stays unset", plan.dayTotal, null);
 t("tiers easy, medium, hard", plan.tiers.join(","), "easy,medium,hard");
 t("rules and correct letters", plan.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameColor:C|largerOnBottom:A|starWithRound:B");
@@ -60,36 +60,36 @@ plan.rounds.forEach((r, i) => {
   t("round " + (i + 1) + " explanations have no digits", /\d/.test(r.explain + planEs.rounds[i].explain), false);
 });
 
-// Partial credit: a miss on the medium round still keeps the other two, and slot 2 cannot exceed 600.
-t("two of three rounds", RB.score(D, [100, 0, 160], 600), 860);
-t("perfect", RB.score(D, [100, 140, 160], 600), 1000);
-t("slot 2 is clamped at 600", RB.score(D, [100, 140, 160], 900), 1000);
-t("a negative round is 0", RB.score(D, [-40, 140, 160], 0), 300);
-t("detail matches the four parts", RB.detail(D, [100, 0, 160], 600), "100/0/160/600");
-t("maxes are the stage points", RB.maxes(D).join("/"), "100/140/160/600");
-t("a different day is not rescored as Rule Breaker", RB.score("2026-12-14", [100, 140, 160], 600), 600);
+// Partial credit: a miss on the medium round still keeps the other two, and part 2 cannot exceed 750.
+t("two of three rounds", RB.score(D, [60, 0, 100], 750), 910);
+t("perfect", RB.score(D, [60, 90, 100], 750), 1000);
+t("part 2 is clamped at 750", RB.score(D, [60, 90, 100], 900), 1000);
+t("a negative round is 0", RB.score(D, [-40, 90, 100], 0), 190);
+t("detail is the 250 + 750 split", RB.detail(D, [60, 0, 100], 750), "160/750");
+t("maxes are part 1 and part 2", RB.maxes(D).join("/"), "250/750");
+t("a different day is not rescored as Rule Breaker", RB.score("2026-12-14", [60, 90, 100], 750), 750);
 
 // Ratio bands used by quips (scaled to the 1,000 category) and share tiles (scaled per part).
 const quipBand = s => s >= 900 ? "top" : s >= 650 ? "good" : s >= 350 ? "mid" : s > 0 ? "low" : "zero";
 const tile = s => s >= 800 ? "green" : s >= 550 ? "yellow" : s >= 300 ? "orange" : s > 0 ? "red" : "black";
 t("perfect category is the top quip", quipBand(1000 / 1000 * 1000), "top");
-t("two rounds plus a miss is still a good ratio", quipBand(860 / 1000 * 1000), "good");
+t("part 1 with a miss plus a full game is still a top ratio", quipBand(910 / 1000 * 1000), "top");
 t("zero is the zero quip", quipBand(0), "zero");
-t("a full round tile is green and a miss is black", [tile(100 / 100 * 1000), tile(0 / 140 * 1000), tile(600 / 600 * 1000)].join(","), "green,black,green");
+t("a full part tile is green and a miss is black", [tile(250 / 250 * 1000), tile(0 / 750 * 1000), tile(750 / 750 * 1000)].join(","), "green,black,green");
 
 const strings = [
   "Rule Breaker",
-  "Rule Breaker · 3 rounds, then one puzzle",
+  "Rule Breaker + Reaction Tap",
   "Find the hidden rule.",
   "These three follow a secret rule. Tap the one that does too.",
-  "These three follow a secret rule. Tap the one that does too. Three rounds, worth {0}, {1}, then {2} points. Then one more puzzle for {3} points.",
+  "These three follow a secret rule. Tap the one that does too. Three rounds, worth {0}, {1}, then {2} points (250 in all). Then Reaction Tap for up to {3} points.",
   "Rule Breaker · {0} pts",
-  "Puzzle · {0} pts",
-  "Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Brain Teaser is still {4} points, and the day is still 5,000.",
+  "Reaction Tap · {0} pts",
+  "Rule Breaker is three rounds, worth 250 points in all. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then Reaction Tap, worth up to {3} points. Brain Teaser is still {4} points, and the day is still 5,000.",
   "Round {0} of 3 · {1} · {2} pts",
-  "Examples", "Choices", "Picture {0}", "Choice {0}", "Next round →", "Next puzzle →",
+  "Examples", "Choices", "Picture {0}", "Choice {0}", "Next round →",
   "⌨️ A–D or 1–4 · Enter or Space",
-  "Rule Breaker {0} + puzzle {1}"
+  "Rule Breaker {0} + Reaction Tap {1}"
 ];
 strings.forEach(s => t("ES string: " + s.slice(0, 42), typeof I.ES[s] === "string" && I.ES[s] !== s && !/\b(the|that|these|then)\b/i.test(I.ES[s]), true));
 t("directions stay the short line", I.ES["These three follow a secret rule. Tap the one that does too."], "Estas tres siguen una regla secreta. Toca la que también la cumple.");
@@ -116,7 +116,8 @@ for (const f of ["content.js", "content.es.js", "anagrams.js", "answers.js", "i1
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
 const B = sandbox.BCDaily, C = sandbox.CONTENT;
 const set = B.getDailySet(D);
-t("Dec 17 slot 2 is still the scheduled bat-and-ball puzzle", set.thinkFast[1].q, "A bat and a ball cost $1.10 total. The bat costs $1.00 more than the ball. How many cents does the ball cost?");
+t("Dec 17 part 2 is Reaction Tap at 750 with Dec 13's standard timing", sandbox.ReactionTap.on(D) && sandbox.ReactionTap.DAY_TIMING[D] === "standard" && sandbox.ReactionTap.timingFor(D).id === sandbox.ReactionTap.timingFor("2026-12-13").id, true);
+t("Dec 17 Reaction Tap rounds scale the same way as Dec 13", [0, 1, 2].map(i => sandbox.ReactionTap.roundPts({ gamePts: 750 }, i)).join(), [0, 1, 2].map(i => sandbox.ReactionTap.roundPts({ gamePts: sandbox.ThinkRiddle.gamePts("2026-12-13") }, i)).join());
 t("Dec 17 slot 1 text is still in the bank (not deleted)", set.thinkFast[0].q, "What comes next? 2, 6, 12, 20, 30, ___");
 t("Dec 16 and Dec 18 are not Rule Breaker days", sandbox.RuleBreaker.on("2026-12-16") || sandbox.RuleBreaker.on("2026-12-18"), false);
 t("Dec 16 still has both rotation puzzles", B.getDailySet("2026-12-16").thinkFast.map(q => q.q).join(" | "), "Divide 30 by one half, then add 10. What do you get? | Guesstimate: how many keys (white + black) are on a standard modern piano?");
@@ -125,6 +126,7 @@ t("Dec 17 category cap stays 1,000 and the day stays 5,000", sandbox.DGTest.cap(
 t("Dec 17 header name matches the other Brain Teaser games", sandbox.DGScore.slot5Name(D), "Brain Teaser");
 t("Dec 18 slot name stays Think Fast", sandbox.DGScore.slot5Name("2026-12-18"), "Think Fast");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+t("the old bat-and-ball text stays in the bank and is not what Dec 17 plays", set.thinkFast[1].q === "A bat and a ball cost $1.10 total. The bat costs $1.00 more than the ball. How many cents does the ball cost?" && !/thinkFast\[1\]/.test(app.slice(app.indexOf("function thinkFastRuleBreaker"), app.indexOf("function thinkFastPuzzles"))), true);
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 ok("app runs Rule Breaker before the classic pair", /if \(ruleBreakerDay\(key\)\) return thinkFastRuleBreaker\(\)/.test(app) && app.indexOf("function thinkFastRuleBreaker") < app.indexOf("function thinkFastPuzzles"));

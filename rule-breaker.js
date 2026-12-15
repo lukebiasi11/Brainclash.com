@@ -2,9 +2,9 @@
    Luke approved this format. Three rounds (easy, medium, hard): three example
    pictures that share one hidden rule, then four choices. Exactly one choice
    follows the rule. One tap each, partial credit per correct round.
-   Slot 1 is 100 + 140 + 160 = 400, the same 400 the thinking puzzle has always
-   been worth. Slot 2 stays the scheduled puzzle at 600. The category stays
-   1,000. dayTotal null keeps the day at 5,000. Past days are not in DAY_SCORE,
+   Part 1 is 60 + 90 + 100 = 250. Part 2 is Reaction Tap at 750, the same
+   split as every Think Fast day since Dec 9. The category stays 1,000.
+   dayTotal null keeps the day at 5,000. Past days are not in DAY_SCORE,
    so they render exactly as before. Saved results are never rewritten.
    Pictures are drawn as SVG (no image files). Rules are logic only: no numbers,
    counting, math, or letters. */
@@ -23,9 +23,9 @@
     green: { fill: "#1b8a3e", stroke: "#0d5a26" }
   };
   const R = { sm: 12, md: 20, lg: 36 };
-  // Slot 1 keeps the classic thinking-puzzle 400. Slot 2 keeps the scheduled 600.
+  // Part 1 is 250 (60 / 90 / 100). slot2 is the part-2 game, Reaction Tap at 750.
   const DAY_SCORE = {
-    "2026-12-17": { rounds: [100, 140, 160], slot2: 600, cap: 1000, dayTotal: null }
+    "2026-12-17": { rounds: [60, 90, 100], slot2: 750, cap: 1000, dayTotal: null }
   };
   const TIERS = ["easy", "medium", "hard"];
   const TIER_EN = { easy: "Easy", medium: "Medium", hard: "Hard" };
@@ -143,7 +143,7 @@
     if (!Number.isFinite(v)) return 0;
     return Math.max(0, Math.min(max, v));
   };
-  // Round points, then the scheduled slot-2 points. Each part is held inside its own max.
+  // Round points, then the part-2 game. Each part is held inside its own max.
   function score(key, roundPts, slot2Pts) {
     const spec = specFor(key);
     if (!spec) return clampPart(slot2Pts, 1000);
@@ -155,11 +155,13 @@
     const spec = specFor(key);
     if (!spec) return String(clampPart(slot2Pts, 1000));
     const rounds = spec.rounds.map((max, i) => clampPart((roundPts || [])[i], max));
-    return rounds.concat(clampPart(slot2Pts, spec.slot2)).join("/");
+    const part1 = rounds.reduce((a, b) => a + b, 0);
+    return part1 + "/" + clampPart(slot2Pts, spec.slot2);
   }
   function maxes(key) {
     const spec = specFor(key);
-    return spec ? spec.rounds.concat([spec.slot2]) : null;
+    if (!spec) return null;
+    return [spec.rounds.reduce((a, b) => a + b, 0), spec.slot2];
   }
 
   function placeName(layout, index, lang) {
@@ -369,8 +371,8 @@
     const problems = [];
     const bad = msg => problems.push(msg);
     const spec = DAY_SCORE[DAY];
-    if (!spec || spec.rounds.length !== 3 || spec.rounds.reduce((a, b) => a + b, 0) !== 400 || spec.slot2 !== 600 || spec.cap !== 1000 || spec.dayTotal != null) {
-      bad("day score must be 100+140+160 slot 1, slot 2 600, cap 1000, day total unchanged");
+    if (!spec || spec.rounds.length !== 3 || spec.rounds.reduce((a, b) => a + b, 0) !== 250 || spec.slot2 !== 750 || spec.cap !== 1000 || spec.dayTotal != null) {
+      bad("day score must be 60+90+100 part 1, Reaction Tap 750, cap 1000, day total unchanged");
     }
     if (ROUNDS.length !== 3) bad("needs 3 rounds");
     const seen = {};
