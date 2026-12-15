@@ -27,6 +27,8 @@ const groups = [
   { label: "2017 solar eclipse", why: "used", terms: ["eclipse", "eclipses", "eclipsed"] },
   { label: "Brady's seventh Super Bowl", why: "used", terms: ["tom brady", "brady", "bradys"] },
   { label: "Thai cave rescue", why: "used", terms: ["thai cave", "thailand cave", "tham luang", "wild boars", "cueva de tailandia", "cueva tailandesa"] },
+  { label: "YouTube", why: "used", terms: ["youtube", "you tube"] },
+  { label: "Gadgets / tech theme", why: "used", terms: ["gadget", "gadgets", "tech", "technology", "tecnologia", "aparato", "aparatos"] },
   // ---- rejected by Luke ----
   { label: "Notre-Dame fire", why: "rejected", terms: ["notre dame"] },
   { label: "Queen Elizabeth II's death", why: "rejected", terms: ["queen elizabeth", "elizabeth ii", "reina isabel", "isabel ii"] },

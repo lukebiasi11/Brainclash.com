@@ -16,9 +16,9 @@ const norm = FD.norm;
 const style = q => q.type === "pair" ? "either-or-pair" : q.type === "order" ? "order" : q.type === "match" ? "match" : q.type === "reveal" ? (/career stops/i.test(q.prompt) ? "career-path" : "reveal-ladder") : q.type === "mc" ? "multiple-choice" : (q.type || "typed-answer");
 
 // ---------- 1. the reserve bank ----------
-const approvedAll = [].concat(BANK.worldRush, BANK.history, BANK.sports, BANK.think, Object.values(BANK.word));
+const approvedAll = [].concat(BANK.worldRush, BANK.history, BANK.sports, BANK.think, Object.values(BANK.word), Object.values(BANK.word2 || {}));
 t("reserve: every item is approved:false", approvedAll.every(x => x.approved === false), true);
-t("reserve: seeded for at least 3 complete days (WR, TW, Spotlight, Think Fast part 1) and all 5 Word Nerd games", [BANK.worldRush.length, BANK.history.length, BANK.sports.length, BANK.think.length, Object.keys(BANK.word).sort().join()], [3, 3, 3, 3, "anag,bridge,conn,flip,odd"]);
+t("reserve: seeded for 7 complete days (WR, TW, Spotlight, Think Fast part 1), all 5 Word Nerd games and a second Imposter and Anagram Rush set", [BANK.worldRush.length, BANK.history.length, BANK.sports.length, BANK.think.length, Object.keys(BANK.word).sort().join(), Object.keys(BANK.word2).sort().join()], [7, 7, 7, 7, "anag,bridge,conn,flip,odd", "anag,odd"]);
 t("reserve: ids unique", new Set(approvedAll.map(x => x.id)).size, approvedAll.length);
 t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush", "history", "sports", "think"].every(k => BANK[k].every(it => FD.eligible(k, it))) && Object.keys(BANK.word).every(g => !FD.wordKeys(g, BANK.word[g].en).some(k => USED.words.indexOf(k) >= 0)), true);
 // World Rush
@@ -38,10 +38,13 @@ t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush"
   t("reserve TW: one timeline of 5 events, strictly increasing years, gaps of 2+, 1996 or later", BANK.history.every(h => h.en.type === "timeline" && h.en.events.length === 5 && h.en.events.every((e, i, a) => e[2] >= 1996 && (i === 0 || e[2] - a[i - 1][2] >= 2))), true);
   t("reserve TW: no Berlin Wall, Lehman or Mandela", BANK.history.every(h => !bad.test(JSON.stringify(h))), true);
   t("reserve TW: no event repeats an archived event", BANK.history.every(h => FD.keysOf("history", h).every(k => USED.events.indexOf(k) < 0)), true);
-  t("reserve TW: no event repeated inside the reserve", new Set(BANK.history.flatMap(h => h.en.events.map(e => norm(e[1])))).size, 15);
+  t("reserve TW: no event repeated inside the reserve", new Set(BANK.history.flatMap(h => h.en.events.map(e => norm(e[1])))).size, 35);
   t("reserve TW: explain carries every event's year, ES too", BANK.history.every(h => h.en.events.every(e => h.en.explain.indexOf(String(e[2])) >= 0 && h.es.explain.indexOf(String(e[2])) >= 0)), true);
   t("reserve TW: ES has 5 events and a theme", BANK.history.every(h => h.es.events.length === 5 && h.es.events.every(e => typeof e[1] === "string" && e[1]) && h.es.theme), true);
-  t("reserve TW: the three timelines are the revised, familiar, non-grim ones", ["Hudson", "Baumgartner", "Pharoah", "Moonlight", "Shatner", "Survivor", "Friends", "Twilight", "Force Awakens", "Endgame", "Wikipedia", "YouTube", "Kindle", "Instagram", "Alexa"].every(w => JSON.stringify(BANK.history.map(h => h.en)).indexOf(w) >= 0), true);
+  const twAll = JSON.stringify(BANK.history.map(h => h.en));
+  t("reserve TW: the seven timelines are the ones named (Days 1 and 2 as before, Day 3 replaced, Days 4 to 7 new)", ["Hudson", "Baumgartner", "Pharoah", "Moonlight", "Shatner", "Survivor", "Friends", "Twilight", "Force Awakens", "Endgame", "Prince", "Destiny", "Katy Perry", "Lady Gaga", "Shakira", "Millionaire", "Oprah", "Betty White", "Ellen", "Last Dance", "Bradbury", "Giants", "Mavericks", "Cavaliers", "UMBC", "Glenn", "Atlantis", "Falcon", "Perseverance", "Rent opens", "Mamma Mia", "Wicked", "Book of Mormon", "Hamilton"].filter(w => twAll.indexOf(w) < 0), []);
+  t("reserve TW: Day 3 is Super Bowl halftime shows, no gadgets / tech theme and no YouTube anywhere in the reserve", [BANK.history[2].en.theme, /YouTube|Kindle|Instagram|Alexa|gadget|\btech\b/i.test(JSON.stringify(BANK.history.map(h => [h.en, h.es]))), /YouTube/i.test(JSON.stringify(BANK))], ["Super Bowl halftime shows", false, false]);
+  t("reserve TW: the seven themes are all different and none was a used live theme", new Set(BANK.history.map(h => h.en.theme)).size, 7);
 }
 // Spotlight
 {
@@ -55,8 +58,16 @@ t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush"
   t("reserve Spotlight: hard clues never name the answer", rev.every(q => { const words = q.answer.toLowerCase().split(/\s+/).filter(w => w.length >= 4); return q.clues.concat([q.prompt]).every(c => words.every(w => c.toLowerCase().indexOf(w) < 0)); }), true);
   t("reserve Spotlight: no bare first name is accepted unless it is distinctive and exact-only", rev.every(q => { const first = q.answer.split(" ")[0].toLowerCase(); return q.accept.map(a => a.toLowerCase()).indexOf(first) < 0 || (q.exactOnly || []).map(a => a.toLowerCase()).indexOf(first) >= 0; }), true);
   const pairs = sp.flatMap(d => d.en).filter(q => q.type === "pair"), orders = sp.flatMap(d => d.en).filter(q => q.type === "order"), matches = sp.flatMap(d => d.en).filter(q => q.type === "match");
-  t("reserve Spotlight: pair has 5 rounds, each with a side and a dated note in EN and ES", pairs.length === 1 && pairs.every(q => q.rounds.length === 5 && q.rounds.every(r => (r.correct === "left" || r.correct === "right") && r.left.en && r.left.es && r.right.en && r.right.es && /\d{4}/.test(r.note.en) && /\d{4}/.test(r.note.es))), true);
-  t("reserve Spotlight: pair rounds do not all have the same correct side", new Set(pairs[0].rounds.map(r => r.correct)).size, 2);
+  t("reserve Spotlight: each pair has 5 rounds, each with a side and a dated note in EN and ES", pairs.length === 2 && pairs.every(q => q.rounds.length === 5 && q.rounds.every(r => (r.correct === "left" || r.correct === "right") && r.left.en && r.left.es && r.right.en && r.right.es && /\d{4}/.test(r.note.en) && /\d{4}/.test(r.note.es))), true);
+  t("reserve Spotlight: pair rounds do not all have the same correct side", pairs.map(q => new Set(q.rounds.map(r => r.correct)).size), [2, 2]);
+  t("reserve Spotlight: the Jay-Z pair has 10 distinct events and the right earlier side each round", [new Set(pairs[1].rounds.flatMap(r => [r.left.en, r.right.en])).size, pairs[1].rounds.map(r => r.correct).join()], [10, "right,left,right,right,left"]);
+  // Day 4 to 7 order questions: the listed order is the real release / win order
+  const chron = (q, dates) => q.items.map(x => dates[x]).every((d, i, a) => d && (i === 0 || a[i - 1] < d));
+  const OD = { "Wins his first Masters": "2022-04-10", "Wins his second Masters": "2024-04-14", "Wins Olympic gold in Paris": "2024-08-04", "Wins the PGA Championship at Quail Hollow": "2025-05-18", "Wins the Open Championship at Royal Portrush": "2025-07-20", "Parachutes": "2000-07-10", "A Rush of Blood to the Head": "2002-08-26", "X&Y": "2005-06-06", "Viva la Vida or Death and All His Friends": "2008-06-12", "Mylo Xyloto": "2011-10-19", "Toronto Raptors": "2019", "Los Angeles Lakers": "2020", "Milwaukee Bucks": "2021", "Golden State Warriors": "2022", "Denver Nuggets": "2023", "The Curse of the Black Pearl": "2003-07-09", "Dead Man's Chest": "2006-07-07", "At World's End": "2007-05-25", "On Stranger Tides": "2011-05-20", "Dead Men Tell No Tales": "2017-05-26", "Toy Story": "1995-11-22", "Monsters, Inc.": "2001-11-02", "Ratatouille": "2007-06-29", "Up": "2009-05-29", "Inside Out": "2015-06-19" };
+  t("reserve Spotlight: every order question (Pixar, Scheffler, Coldplay, NBA champions, Pirates) lists its items in true date order", orders.filter(q => q.items.every(x => OD[x])).map(q => chron(q, OD)), [true, true, true, true, true]);
+  const mt = matches.map(q => q.left.map((l, i) => l + ">" + q.right[q.pairs[i]]).join("; "));
+  t("reserve Spotlight: the match pairs are the real ones (stars to roles, singers to songs, voices to characters, bands to songs)", mt.filter(x => /Shrek|Imagine|Doja|Meryl/.test(x)).sort(), ["Doja Cat>Say So; Chappell Roan>Good Luck, Babe!; Travis Scott>Sicko Mode; Cardi B>Bodak Yellow", "Imagine Dragons>Believer; Twenty One Pilots>Stressed Out; Panic! at the Disco>High Hopes; Fall Out Boy>Centuries", "Meryl Streep>Miranda Priestly; Gal Gadot>Wonder Woman; Sigourney Weaver>Ellen Ripley; Keanu Reeves>John Wick", "Mike Myers>Shrek; Eddie Murphy>Donkey; Cameron Diaz>Princess Fiona; Antonio Banderas>Puss in Boots"].sort());
+  t("reserve Spotlight: no subject repeats inside the reserve and every day has sports, film or TV and music in some order of 3", [new Set(sp.flatMap(d => d.subjects)).size, sp.map(d => d.subjects.length)], [21, [3, 3, 3, 3, 3, 3, 3]]);
   t("reserve Spotlight: order has 3-5 items in release order with pairScoring and a hint", orders.every(q => q.items.length >= 3 && q.items.length <= 5 && q.pairScoring === true && q.hint.en && q.hint.es && new Set(q.items.map(x => x.toLowerCase())).size === q.items.length), true);
   t("reserve Spotlight: match is 4 to 4 with pairs a permutation", matches.every(q => q.left.length === 4 && q.right.length === 4 && q.pairs.slice().sort().join() === "0,1,2,3"), true);
   const dateOrder = { "Casino Royale": 2006, "Quantum of Solace": 2008, "Skyfall": 2012, "Spectre": 2015, "No Time to Die": 2021 };
@@ -65,11 +76,12 @@ t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush"
 // Think Fast part 1
 {
   const th = BANK.think;
-  t("reserve Think Fast: riddle, sequence and guesstimate, 250 each, no riddle/question already used", th.map(x => x.part).join() === "riddle,sequence,guesstimate" && th.every(x => x.en.pts === 250 && FD.keysOf("think", x).every(k => USED.think.indexOf(k) < 0)), true);
-  const s = th[1].en.seq, d = s.slice(1).map((v, i) => v - s[i]);
-  t("reserve Think Fast: the sequence has exactly one rule (gaps are consecutive odd numbers) and its answer", d.join() === "3,5,7,9" && s[s.length - 1] + 11 === Number(th[1].en.answers[0]), true);
-  const g = th[2].en;
-  t("reserve Think Fast: guesstimate answer sits inside the range and not on the start", g.answer > g.min && g.answer < g.max && g.start === 0 && g.fullWithinPct === 5 && g.zeroAt === 60, true);
+  t("reserve Think Fast: types rotate riddle, sequence, guesstimate, riddle, guesstimate, riddle, sequence, 250 each, no riddle / question already used", th.map(x => x.part).join() === "riddle,sequence,guesstimate,riddle,guesstimate,riddle,sequence" && th.every(x => x.en.pts === 250 && FD.keysOf("think", x).every(k => USED.think.indexOf(k) < 0)), true);
+  t("reserve Think Fast: no two consecutive days share a part 1 type, and the two sequences are 5 days apart", [th.every((x, i) => i === 0 || x.part !== th[i - 1].part), th.map((x, i) => x.part === "sequence" ? i : -1).filter(i => i >= 0).join()], [true, "1,6"]);
+  const s = th[1].en.seq, d = s.slice(1).map((v, i) => v - s[i]), s2 = th[6].en.seq, d2 = s2.slice(1).map((v, i) => v - s2[i]);
+  t("reserve Think Fast: each sequence has exactly one rule (gaps are consecutive odd numbers; gaps grow by 2) and its answer", [d.join() === "3,5,7,9" && s[s.length - 1] + 11 === Number(th[1].en.answers[0]), d2.join() === "4,6,8,10" && s2[s2.length - 1] + 12 === Number(th[6].en.answers[0]), s2.map((v, i) => (i + 1) * (i + 2)).join() === s2.join()], [true, true, true]);
+  const gs = [th[2].en, th[4].en];
+  t("reserve Think Fast: guesstimate answers sit inside the range and not on the start, in feet", gs.every(g => g.answer > g.min && g.answer < g.max && g.start === 0 && g.fullWithinPct === 5 && g.zeroAt === 60 && g.unit === "feet") && gs.map(g => g.answer).join() === "1454,630", true);
   t("reserve Think Fast: ES for every part 1", th.every(x => x.es.q && x.es.explain), true);
 }
 // Word Nerd
@@ -99,6 +111,8 @@ t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush"
   t("reserve Imposter: 8 sets of 4, one odd each, ES 8 sets, none used", B.odd.en.length === 8 && B.odd.es.length === 8 && B.odd.en.every((s, i) => s.words.length === 4 && s.odd >= 0 && s.odd < 4 && s.why && B.odd.es[i].words.length === 4 && B.odd.es[i].odd === s.odd) && FD.wordKeys("odd", B.odd.en).every(k => USED.words.indexOf(k) < 0), true);
   const a = B.anag.en;
   t("reserve Anagram Rush: six letters, every valid word buildable, common is a subset with a 6-letter word", a.letters.length === 6 && a.valid.every(w => w.length >= 3 && w.length <= 6 && (() => { const c = {}; for (const ch of a.letters.toLowerCase()) c[ch] = (c[ch] || 0) + 1; for (const ch of w) { if (!c[ch]) return false; c[ch]--; } return true; })()) && a.common.every(w => a.valid.indexOf(w) >= 0) && a.common.length >= 24 && a.common.some(w => w.length === 6) && USED.words.indexOf("anag:" + a.letters.toLowerCase().split("").sort().join("")) < 0, true);
+  const o2 = BANK.word2.odd, a2 = BANK.word2.anag.en, buildable = (letters, w) => { const c = {}; for (const ch of letters.toLowerCase()) c[ch] = (c[ch] || 0) + 1; for (const ch of w) { if (!c[ch]) return false; c[ch]--; } return true; };
+  t("reserve second sets: Imposter 8 sets of 4 (EN + ES, one odd each, none used, a different odd position mix) and Anagram Rush six letters (every valid word buildable, 24+ common with a 6-letter word, none used)", [o2.en.length === 8 && o2.es.length === 8 && o2.en.every((x, i) => x.words.length === 4 && x.odd >= 0 && x.odd < 4 && x.why && o2.es[i].words.length === 4 && o2.es[i].odd === x.odd) && FD.wordKeys("odd", o2.en).every(k => USED.words.indexOf(k) < 0) && new Set(o2.en.map(x => x.odd)).size >= 3, a2.letters.length === 6 && a2.valid.every(w => w.length >= 3 && w.length <= 6 && buildable(a2.letters, w)) && a2.common.every(w => a2.valid.indexOf(w) >= 0) && a2.common.length >= 24 && a2.common.some(w => w.length === 6) && USED.words.indexOf("anag:" + a2.letters.toLowerCase().split("").sort().join("")) < 0, FD.wordKeys("odd", BANK.word.odd.en).every(k => FD.wordKeys("odd", o2.en).indexOf(k) < 0)], [true, true, true]);
 }
 // The original content checker: the reserve adds no problem it does not already report on main
 {
@@ -108,7 +122,7 @@ t("reserve: nothing in the reserve is flagged used by the archive", ["worldRush"
   const run = () => cp.spawnSync(process.execPath, [path.join(tmp, "tools", "validate.js")], { encoding: "utf8" }).stdout.split("\n").filter(l => /^ - /.test(l)).join("|");
   const base = run();
   const bankSrc = fs.readFileSync(path.join(root, "reserve.js"), "utf8");
-  fs.appendFileSync(path.join(tmp, "demo-types.js"), "\n" + bankSrc + "\nwindow.RESERVE_BANK.worldRush.forEach(x => window.CONTENT.worldRush.push(x.en));\nwindow.RESERVE_BANK.history.forEach(x => window.CONTENT.history.push(x.en));\nwindow.RESERVE_BANK.sports.forEach(x => window.CONTENT.sports.push(x.en));\nwindow.RESERVE_BANK.word.flip.en && window.CONTENT.wordFlip.push(window.RESERVE_BANK.word.flip.en);\nwindow.CONTENT.wordBridge.push(window.RESERVE_BANK.word.bridge.en);\nwindow.CONTENT.connections.push(window.RESERVE_BANK.word.conn.en);\nwindow.CONTENT.oddOneOut.push(window.RESERVE_BANK.word.odd.en);\nwindow.ANAGRAM_SETS.push(window.RESERVE_BANK.word.anag.en);\n");
+  fs.appendFileSync(path.join(tmp, "demo-types.js"), "\n" + bankSrc + "\nwindow.RESERVE_BANK.worldRush.forEach(x => window.CONTENT.worldRush.push(x.en));\nwindow.RESERVE_BANK.history.forEach(x => window.CONTENT.history.push(x.en));\nwindow.RESERVE_BANK.sports.forEach(x => window.CONTENT.sports.push(x.en));\nwindow.RESERVE_BANK.word.flip.en && window.CONTENT.wordFlip.push(window.RESERVE_BANK.word.flip.en);\nwindow.CONTENT.wordBridge.push(window.RESERVE_BANK.word.bridge.en);\nwindow.CONTENT.connections.push(window.RESERVE_BANK.word.conn.en);\nwindow.CONTENT.oddOneOut.push(window.RESERVE_BANK.word.odd.en);\nwindow.ANAGRAM_SETS.push(window.RESERVE_BANK.word.anag.en);\nwindow.CONTENT.oddOneOut.push(window.RESERVE_BANK.word2.odd.en);\nwindow.ANAGRAM_SETS.push(window.RESERVE_BANK.word2.anag.en);\n");
   const withReserve = run();
   t("content checker (tools/validate.js): the reserve items add no new problem", withReserve, base);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -181,10 +195,12 @@ for (const d of dates) {
   const sig = EN.BCDaily && null;
 }
 t("every date: no World Rush / Time Warp / Spotlight / Word Nerd / Think Fast problem (" + problems + " total)", fails, {});
-ok("reserve days are used first (Dec 16, 17, 18) and the rest reuse archived current-format days", reserveDays === 3 && reuseDays === dates.length - 3, reserveDays + "/" + reuseDays);
-ok("Word Nerd reserve sets play on the first cycle (Dec 16 to Dec 20)", wordReserve <= 5, wordReserve);
-t("first three dates are the three reserve days in order", dates.slice(0, 3).map(d => EN.BCDaily.getDailySet(d).worldRush.__rid + "," + EN.BCDaily.getDailySet(d).history.__rid + "," + EN.BCDaily.getDailySet(d).sports.__rid).join(" | "), "rsv-wr-1,rsv-tw-1,rsv-sp-1 | rsv-wr-2,rsv-tw-2,rsv-sp-2 | rsv-wr-3,rsv-tw-3,rsv-sp-3");
-t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.slice(0, 3).map(d => EN.ThinkRiddle.plan(d, "en").part).join(), "riddle,sequence,guesstimate");
+ok("reserve days are used first (Dec 16 to Dec 22) and the rest reuse archived current-format days", reserveDays === 7 && reuseDays === dates.length - 7, reserveDays + "/" + reuseDays);
+const playedRes = dates.map(d => { const s = EN.BCDaily.getDailySet(d); return !!s[wordSlot[s.wordGame.id]].__rid; });
+t("Word Nerd: the played game is a reserve set on Dec 16 to Dec 22 (first cycle, plus the second Imposter and Anagram Rush sets) and an archived set after", [playedRes.slice(0, 7).join(), playedRes.slice(7).some(x => x)], ["true,true,true,true,true,true,true", false]);
+t("Word Nerd: Dec 21 plays the second Imposter set and Dec 22 the second Anagram Rush set", [EN.BCDaily.getDailySet("2026-12-21").oddOneOut.__rid, EN.BCDaily.getDailySet("2026-12-22").anagram.__rid], ["rsv-wn-odd-2", "rsv-wn-anag-2"]);
+t("first seven dates are the seven reserve days in order", dates.slice(0, 7).map(d => EN.BCDaily.getDailySet(d).worldRush.__rid + "," + EN.BCDaily.getDailySet(d).history.__rid + "," + EN.BCDaily.getDailySet(d).sports.__rid).join(" | "), [1, 2, 3, 4, 5, 6, 7].map(n => "rsv-wr-" + n + ",rsv-tw-" + n + ",rsv-sp-" + n).join(" | "));
+t("Dec 16 to Dec 22 Think Fast part 1: riddle, sequence, guesstimate, riddle, guesstimate, riddle, sequence", dates.slice(0, 7).map(d => EN.ThinkRiddle.plan(d, "en").part).join(), "riddle,sequence,guesstimate,riddle,guesstimate,riddle,sequence");
 // Spanish for the reserve days
 {
   const s0 = ES.BCDaily.getDailySet("2026-12-16"), s1 = ES.BCDaily.getDailySet("2026-12-17");
@@ -192,8 +208,8 @@ t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.sli
   t("ES Dec 16: pins keep the English coordinates and the timeline keeps years and emoji", [s0.worldRush.pins[0].lat, s0.history.events.map(e => e[2]).join(), s0.history.events[0][0]], [35.6118, "2009,2012,2015,2017,2021", "✈️"]);
   t("ES Dec 17: sequence part 1 and Spotlight match are Spanish", [ES.ThinkRiddle.plan("2026-12-17", "es").sequence.q, s1.sports[1].q], ["¿Qué número sigue en esta secuencia?", "Relaciona a cada estrella con el papel por el que es famosa."]);
   t("ES Dec 16: either-or pair keeps both languages inline and the Spanish note", [ES.BCDaily.getDailySet("2026-12-16").sports[2].prompt, ES.BCDaily.getDailySet("2026-12-16").sports[2].rounds[0].note.es.slice(0, 18)], ["¿Cuál ocurrió primero?", "\"deja vu\": 1 de ab"]);
-  const e2 = ES.BCDaily.getDailySet("2026-12-20");
-  t("ES: a reused archived day is the same Spanish day as its source (Dec 20 = Dec 10 content)", e2.history.theme, ES.BCDaily.getDailySet("2026-12-10").history.theme);
+  const e2 = ES.BCDaily.getDailySet("2026-12-23");
+  t("ES: a reused archived day is the same Spanish day as its source (Dec 23 = Dec 9 content)", e2.history.theme, ES.BCDaily.getDailySet("2026-12-09").history.theme);
 }
 // A pin never shifts another date: pin Dec 17, Dec 16 and Dec 18 do not change, Dec 17 takes the pinned content
 {
@@ -217,7 +233,7 @@ t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.sli
 // Reserve out: the fallback still never uses old-pool content
 {
   const sb = load(root, {});
-  sb.RESERVE_BANK.worldRush = []; sb.RESERVE_BANK.history = []; sb.RESERVE_BANK.sports = []; sb.RESERVE_BANK.think = []; sb.RESERVE_BANK.word = {};
+  sb.RESERVE_BANK.worldRush = []; sb.RESERVE_BANK.history = []; sb.RESERVE_BANK.sports = []; sb.RESERVE_BANK.think = []; sb.RESERVE_BANK.word = {}; sb.RESERVE_BANK.word2 = {};
   sb.FallbackDay._reset();
   const Cs = sb.CONTENT, Os = sb.DAY_OVERRIDES, R = sb.RESERVE_REUSE;
   const a = d => new Set(R.days.map(x => Os[x][d]).filter(Number.isInteger));
@@ -266,7 +282,8 @@ t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.sli
     "La princesa Diana muere", "Muere la reina Isabel II", "Cae el Muro de Berlín", "Un incendio destruye Notre-Dame", "Cataratas Victoria"
   ];
   t("block list: every used / rejected / never / Dec 16 draft topic Luke named is blocked", must.filter(p => !hit(p)), []);
-  t("block list: ordinary wording and a word that merely contains a term are not blocked", ["Rosa and Margarita are flowers", "A hummus recipe", "The Hudson River", "Wikipedia launches", "A pilot lands a jet", "Indiana", "Memento"].filter(p => hit(p)), []);
+  t("block list: ordinary wording and a word that merely contains a term are not blocked", ["Rosa and Margarita are flowers", "A hummus recipe", "The Hudson River", "Wikipedia launches", "A pilot lands a jet", "Indiana", "Memento", "A technique for baking", "Attention please", "Tesla Roadster launches on Falcon Heavy", "Hamilton opens on Broadway"].filter(p => hit(p)), []);
+  t("block list: YouTube and the gadgets / tech theme are blocked (EN and ES), Luke Dec 14 night", ["The first video is uploaded to YouTube", "Se sube el primer video a You Tube", "Websites and gadgets we use every day", "Amazon introduces the Echo smart speaker, a new gadget", "Sitios web y tecnología que usamos a diario", "Tech launches of the 2000s", "Kindle and other gadgets"].filter(p => !hit(p)), []);
   t("RESERVE_USED.block carries every group in tools/reserve-blocklist.js, each with terms", [USED.block.length, USED.block.every(g => g.terms.length > 0 && g.label && g.why), USED.block.map(g => g.label).join("|") === BL.groups.map(g => g.label).join("|")], [BL.groups.length, true, true]);
   t("RESERVE_USED.block covers all four reasons", Array.from(new Set(USED.block.map(g => g.why))).sort(), ["dec16-draft", "never", "rejected", "used"]);
   t("RESERVE_USED.pins and pinNames include Yellowstone, Uluru and Victoria Falls", [BL.pins.every(p => USED.pins.some(q => q[0] === p[0] && q[1] === p[1])), BL.pins.every(p => USED.pinNames.indexOf(norm(p[2])) >= 0)], [true, true]);
@@ -279,7 +296,7 @@ t("Dec 16 to Dec 18 Think Fast part 1: riddle, sequence, guesstimate", dates.sli
   t("every reserve Time Warp event is 1996 or later, upbeat enough (no deaths, attacks, wars or disasters in the wording)", BANK.history.flatMap(h => h.en.events).filter(e => /\b(dies|death|killed|attack|bomb|war|crash|collapse|disaster|shooting|riot)\b/i.test(e[1])).map(e => e[1]), []);
   const sp = BANK.sports;
   t("Spotlight subjects are named in full: every reveal answer, match star and subject is at least two words", [sp.flatMap(d => d.en.filter(q => q.type === "reveal").map(q => q.answer)).filter(a => a.trim().split(/\s+/).length < 2), sp.flatMap(d => d.en.filter(q => q.type === "match").flatMap(q => q.left)).filter(a => a.trim().split(/\s+/).length < 2), sp.flatMap(d => d.subjects).flatMap(x => x.split(/,| as /)).map(x => x.trim()).filter(x => x.split(/\s+/).length < 2)], [[], [], []]);
-  t("every reserve day has 3 DIFFERENT Spotlight styles in sports / film or TV / music order of subjects", sp.map(d => new Set(d.en.map(style)).size), [3, 3, 3]);
+  t("every reserve day has 3 DIFFERENT Spotlight styles", sp.map(d => new Set(d.en.map(style)).size), [3, 3, 3, 3, 3, 3, 3]);
   // a blocked reserve item is skipped, like a used one
   const sb = load(root, {}); sb.RESERVE_USED.block.push({ label: "test", why: "used", terms: [FD.bnorm("Hudson River")] }); sb.FallbackDay._reset();
   t("a reserve item that hits a blocked topic is skipped (Dec 16 takes the next Time Warp)", [sb.BCDaily.getDailySet(FROM).history.__rid, sb.BCDaily.getDailySet("2026-12-17").history.__rid], ["rsv-tw-2", "rsv-tw-3"]);

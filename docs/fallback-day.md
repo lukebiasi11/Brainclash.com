@@ -23,6 +23,7 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 1. **The reserve bank** (`reserve.js`, source `tools/reserve-source.js`): new current-format items kept apart from the old pools, EN + ES, every item `"approved": false`.
    The item for a date is picked by date alone (days since Dec 16), so pinning one date never shifts another. Anything the archive says was used (`reserve-used.js`:
    pins, Time Warp events, Spotlight subjects, Word Nerd sets, Think Fast questions) is skipped, and a pin within 300 km of a used pin is skipped.
+   The reserve is **7 complete days** (Dec 16 to Dec 22: World Rush, Time Warp, Spotlight, Think Fast part 1) plus the first Word Nerd cycle and a second Imposter and Anagram Rush set (`RESERVE_BANK.word2`, played on Dec 21 and Dec 22), so a week passes before any archived day is reused. Part 1 types rotate riddle, sequence, guesstimate, riddle, guesstimate, riddle, sequence.
 2. **When a category's reserve runs out**, the day reuses the OLDEST current-format archived days (Dec 9 on: `FallbackDay.REUSE_DAYS`), in order, then repeats. Word Nerd reuses the
    archived set for that game (`RESERVE_REUSE.word`). The old pool is never read, and a test enforces it with the reserve emptied.
 3. **Think Fast recency**: part 1 never has the same type as yesterday, a number sequence never has another in the 4 days before it, and part 2 is the first game in a date-rotated
@@ -32,7 +33,7 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 
 `tools/reserve-blocklist.js` lists topics Luke has said are used, rejected or never to be used, plus everything already in the Dec 16 draft (PR #227). `tools/reserve-build.js` copies it into `reserve-used.js` (`RESERVE_USED.block`, plus the pin coordinates and the echo riddle). `FallbackDay.eligible()` rejects any reserve item whose EN or ES wording (or Spotlight subject list) hits one of those topics as a whole word, so such an item is skipped like a used one. To block something new, add a group there and rebuild.
 
-- used: Princess Diana, Facebook launch, first iPhone / iPod, Brexit, COVID, Katrina, bin Laden, ChatGPT, Cubs World Series, Pokémon GO, Deep Blue, Pope Francis, royal weddings, Obama inauguration, Y2K / the millennium, Florida recount, Beijing Olympics, Chilean miners, 2017 eclipse, Brady's seventh Super Bowl, Thai cave rescue
+- used: YouTube, the gadgets / tech Time Warp theme, Princess Diana, Facebook launch, first iPhone / iPod, Brexit, COVID, Katrina, bin Laden, ChatGPT, Cubs World Series, Pokémon GO, Deep Blue, Pope Francis, royal weddings, Obama inauguration, Y2K / the millennium, Florida recount, Beijing Olympics, Chilean miners, 2017 eclipse, Brady's seventh Super Bowl, Thai cave rescue
 - rejected: Notre-Dame fire, Queen Elizabeth II's death, memes, Ever Given, Titan submersible, Concorde, Harry & Meghan, Sabrina Carpenter, Victoria Falls
 - never: Berlin Wall, Lehman Brothers, Nelson Mandela
 - Dec 16 draft: Yellowstone, Uluru, euro banknotes and coins, BP spill, Sandy, Ice Bucket Challenge, Biden 2020, Kendrick Lamar, Saquon Barkley, Daniel Radcliffe, Millie Bobby Brown, Hugh Jackman, Jason Momoa, the echo riddle. The Dec 16 draft plays Memory Match, so the fallback pins Dec 16 part 2 to Memory Match (`DRAFT_GAME`) and Dec 17 to 19 can never deal it.

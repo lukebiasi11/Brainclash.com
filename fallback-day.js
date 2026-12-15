@@ -175,9 +175,10 @@
     const l = id === "anag" ? root.ANAGRAM_SETS : root.CONTENT && root.CONTENT[WORD_LIST[id]];
     return Array.isArray(l) && Number.isInteger(idx) && idx >= 0 && idx < l.length ? l[idx] : null;
   }
-  function wordFor(id, n) {   // n = how many cycles of this game since FROM (0 = reserve)
-    const b = bank(), w = b && b.word && b.word[id];
-    if (n === 0 && w && wordItemOk(id, w)) return built(w.id, id === "anag" ? w.en : w.en, w.es);
+  function wordFor(id, n) {   // n = how many cycles of this game since FROM (0 = first reserve set, 1 = second reserve set where there is one)
+    const b = bank(), w = b && b.word && b.word[id], w2 = b && b.word2 && b.word2[id];
+    if (n === 0 && w && wordItemOk(id, w)) return built(w.id, w.en, w.es);
+    if (n === 1 && w2 && wordItemOk(id, w2)) return built(w2.id, w2.en, w2.es);
     const refs = (reuseRefs().word || {})[id] || [];
     for (let i = 0; i < refs.length; i++) { const it = wordPool(id, refs[(Math.max(n - 1, 0) + i) % refs.length]); if (it) return it; }
     return w ? built(w.id, w.en, w.es) : null;
