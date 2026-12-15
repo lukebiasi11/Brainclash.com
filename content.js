@@ -3267,15 +3267,15 @@ window.CONTENT = {
       "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): one 5-event timeline, stories that took over the headlines (Princess Diana 1997, Deepwater Horizon 2010, Superstorm Sandy 2012, ALS Ice Bucket Challenge 2014, Biden elected 2020). Replaces the gadgets and apps timeline, already used on a live day.
+    // 2026-12-16 DRAFT (not yet approved by Luke): one 5-event timeline, stories that took over the headlines (euro cash arrives 2002, Deepwater Horizon 2010, Superstorm Sandy 2012, ALS Ice Bucket Challenge 2014, Biden elected 2020). Replaces the gadgets and apps timeline, already used on a live day.
     {
       "type": "timeline",
       "theme": "Stories that took over the headlines",
       "events": [
         [
-          "👑",
-          "Princess Diana dies in a car crash in Paris",
-          1997
+          "💶",
+          "Euro banknotes and coins go into circulation across Europe",
+          2002
         ],
         [
           "🛢️",
@@ -3298,7 +3298,7 @@ window.CONTENT = {
           2020
         ]
       ],
-      "explain": "Princess Diana died in a car crash in Paris on August 31, 1997 (BBC; Royal Family). The Deepwater Horizon rig exploded in the Gulf of Mexico on April 20, 2010, and the BP well was not capped until July 15, 2010 (NOAA). Superstorm Sandy made landfall near Atlantic City, New Jersey, on October 29, 2012 (National Weather Service). The ALS Ice Bucket Challenge went viral in August 2014, after Pete Frates posted his video on July 31, 2014 (ALS Association). Networks projected Joe Biden the winner of the U.S. presidential election on November 7, 2020, four days after Election Day (Associated Press)."
+      "explain": "Euro banknotes and coins entered circulation in 12 European countries on January 1, 2002 (European Central Bank). The Deepwater Horizon rig exploded in the Gulf of Mexico on April 20, 2010, and the BP well was not capped until July 15, 2010 (NOAA). Superstorm Sandy made landfall near Atlantic City, New Jersey, on October 29, 2012 (National Weather Service). The ALS Ice Bucket Challenge went viral in August 2014, after Pete Frates posted his video on July 31, 2014 (ALS Association). Networks projected Joe Biden the winner of the U.S. presidential election on November 7, 2020, four days after Election Day (Associated Press)."
     }
 
   ],

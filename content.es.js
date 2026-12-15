@@ -2941,7 +2941,7 @@ window.CONTENT_ES = {
       "events": [
         [
           null,
-          "La princesa Diana muere en un accidente de coche en París",
+          "Los billetes y monedas de euro entran en circulación en toda Europa",
           null
         ],
         [
@@ -2965,7 +2965,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "La princesa Diana murió en un accidente de coche en París el 31 de agosto de 1997 (BBC; Familia Real). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El reto del cubo de agua helada contra la ELA se hizo viral en agosto de 2014, después de que Pete Frates publicara su vídeo el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
+      "explain": "Los billetes y monedas de euro entraron en circulación en 12 países europeos el 1 de enero de 2002 (Banco Central Europeo). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El reto del cubo de agua helada contra la ELA se hizo viral en agosto de 2014, después de que Pete Frates publicara su vídeo el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
     }
 
   ], "sports": [
