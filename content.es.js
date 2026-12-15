@@ -5391,48 +5391,32 @@ window.CONTENT_ES = {
       {
         "q": "Relaciona a cada actor con el personaje por el que es famoso.",
         "left": [
-          "Daniel Radcliffe",
-          "Millie Bobby Brown",
-          "Hugh Jackman",
-          "Jason Momoa"
+          "Anya Taylor-Joy",
+          "Jeremy Allen White",
+          "Austin Butler",
+          "Elizabeth Olsen"
         ],
         "right": [
-          "Eleven (Once)",
-          "Aquaman",
-          "Harry Potter",
-          "Wolverine"
+          "Wanda Maximoff",
+          "Elvis Presley",
+          "Beth Harmon",
+          "Carmy Berzatto"
         ],
         "hint": {
           "en": "Tap an actor, then the character they play, to pair them.",
           "es": "Toca a un actor y luego a su personaje para emparejarlos."
         },
-        "explain": "Daniel Radcliffe interpretó a Harry Potter en las ocho películas de Harry Potter, Millie Bobby Brown interpreta a Eleven (Once) en Stranger Things, de Netflix, Hugh Jackman interpretó a Wolverine en las películas de X-Men desde 2000 y de nuevo en Deadpool y Wolverine (2024), y Jason Momoa interpreta a Aquaman en las películas de DC (Warner Bros.; Netflix; 20th Century Studios)."
+        "explain": "Anya Taylor-Joy interpretó a la prodigio del ajedrez Beth Harmon en Gambito de dama (The Queen's Gambit), de Netflix (2020); Jeremy Allen White interpreta al chef Carmen «Carmy» Berzatto en The Bear, de FX (desde 2022); Austin Butler interpretó a Elvis Presley en Elvis, de Baz Luhrmann (2022); y Elizabeth Olsen interpreta a Wanda Maximoff, la Bruja Escarlata, en las películas de Marvel y en WandaVision (Netflix; FX; Warner Bros.; Marvel Studios; Wikipedia)."
       },
       {
-        "prompt": "¿Cuál ocurrió primero?",
-        "rounds": [
-          {
-            "left": "Kendrick Lamar gana el Premio Pulitzer de Música",
-            "right": "Kendrick Lamar lanza el sencillo \"HUMBLE.\"",
-            "note": "\"HUMBLE.\": 30 de marzo de 2017. Premio Pulitzer de Música: 16 de abril de 2018."
-          },
-          {
-            "left": "Kendrick Lamar lanza el álbum To Pimp a Butterfly",
-            "right": "Kendrick Lamar lanza el álbum Mr. Morale & the Big Steppers",
-            "note": "To Pimp a Butterfly: 15 de marzo de 2015. Mr. Morale & the Big Steppers: 13 de mayo de 2022."
-          },
-          {
-            "left": "Kendrick Lamar lanza el álbum GNX",
-            "right": "Kendrick Lamar lanza el sencillo \"Not Like Us\"",
-            "note": "\"Not Like Us\": 4 de mayo de 2024. GNX: 22 de noviembre de 2024."
-          },
-          {
-            "left": "Kendrick Lamar gana cinco premios Grammy por \"Not Like Us\"",
-            "right": "Kendrick Lamar encabeza el espectáculo de medio tiempo del Super Bowl LIX",
-            "note": "Premios Grammy: 2 de febrero de 2025. Espectáculo de medio tiempo del Super Bowl LIX: 9 de febrero de 2025."
-          }
+        "q": "¿Qué álbum de Kendrick Lamar ganó el Premio Pulitzer de Música de 2018?",
+        "options": [
+          "good kid, m.A.A.d city",
+          "To Pimp a Butterfly",
+          "DAMN.",
+          "Black Panther: The Album"
         ],
-        "explain": "\"HUMBLE.\" salió el 30 de marzo de 2017; To Pimp a Butterfly el 15 de marzo de 2015 y Mr. Morale & the Big Steppers el 13 de mayo de 2022; el Premio Pulitzer de Música se anunció el 16 de abril de 2018; \"Not Like Us\" salió el 4 de mayo de 2024 y GNX el 22 de noviembre de 2024; ganó cinco premios Grammy por \"Not Like Us\" el 2 de febrero de 2025 y encabezó el espectáculo de medio tiempo del Super Bowl LIX una semana después, el 9 de febrero de 2025 (Recording Academy; Premios Pulitzer; NFL; Wikipedia)."
+        "explain": "DAMN. ganó el Premio Pulitzer de Música, anunciado el 16 de abril de 2018, la primera vez que el premio fue a una obra ajena a la música clásica y al jazz. good kid, m.A.A.d city (2012) y To Pimp a Butterfly (2015) fueron muy elogiados pero no lo ganaron, y Black Panther: The Album (2018) era una banda sonora (Pulitzer Prizes; Wikipedia)."
       },
       {
         "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
@@ -7180,14 +7164,14 @@ window.CONTENT_ES = {
       },
       {
         "words": [
-          "53",
-          "51",
-          "59",
-          "61"
+          "Vasco",
+          "Portugués",
+          "Rumano",
+          "Catalán"
         ],
-        "odd": 1,
-        "prompt": "¿Cuál de estos NO es un número primo?",
-        "why": "51 = 3 × 17; 53, 59 y 61 son primos"
+        "odd": 0,
+        "prompt": "¿Cuál de estos NO es una lengua romance?",
+        "why": "El vasco (euskera) es una lengua aislada sin parientes conocidos; el portugués, el rumano y el catalán descienden del latín"
       },
       {
         "words": [
@@ -7202,14 +7186,14 @@ window.CONTENT_ES = {
       },
       {
         "words": [
-          "Breaking",
-          "Kárate",
-          "Skateboarding",
-          "Escalada deportiva"
+          "Ganímedes",
+          "Titán",
+          "Ío",
+          "Europa"
         ],
         "odd": 1,
-        "prompt": "¿Cuál NO fue un deporte de los Juegos Olímpicos de París 2024?",
-        "why": "El kárate estuvo en Tokio 2020 pero no en París 2024; el breaking, el skateboarding y la escalada deportiva sí estuvieron"
+        "prompt": "¿Cuál de estos NO es una luna de Júpiter?",
+        "why": "Titán es la luna más grande de Saturno; Ganímedes, Ío y Europa son tres de las cuatro grandes lunas galileanas de Júpiter"
       },
       {
         "words": [

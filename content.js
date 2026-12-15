@@ -6402,7 +6402,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): Spotlight: Q1 match (film/TV: actors to characters, 250), Q2 either/or pair (musician: Kendrick Lamar, which came first, 350), Q3 career path (NFL: Saquon Barkley, 400). Three different clue styles.
+    // 2026-12-16 DRAFT (not yet approved by Luke): Spotlight: Q1 match (film/TV: harder actors to characters, 250), Q2 multiple choice (musician: Kendrick Lamar, which album won the 2018 Pulitzer, 350), Q3 career path (NFL: Saquon Barkley, 400). Three different clue styles.
     [
       {
         "type": "match",
@@ -6410,100 +6410,41 @@ window.CONTENT = {
         "visual": "🎬",
         "q": "Match each actor to the character they're famous for playing.",
         "left": [
-          "Daniel Radcliffe",
-          "Millie Bobby Brown",
-          "Hugh Jackman",
-          "Jason Momoa"
+          "Anya Taylor-Joy",
+          "Jeremy Allen White",
+          "Austin Butler",
+          "Elizabeth Olsen"
         ],
         "right": [
-          "Eleven",
-          "Aquaman",
-          "Harry Potter",
-          "Wolverine"
+          "Wanda Maximoff",
+          "Elvis Presley",
+          "Beth Harmon",
+          "Carmy Berzatto"
         ],
         "pairs": [
           2,
-          0,
           3,
-          1
+          1,
+          0
         ],
         "hint": {
           "en": "Tap an actor, then the character they play, to pair them.",
           "es": "Toca a un actor y luego a su personaje para emparejarlos."
         },
-        "explain": "Daniel Radcliffe played Harry Potter in all eight Harry Potter films, Millie Bobby Brown plays Eleven in Netflix's Stranger Things, Hugh Jackman played Wolverine in the X-Men movies from 2000 and again in Deadpool & Wolverine (2024), and Jason Momoa plays Aquaman in DC's Aquaman films (Warner Bros.; Netflix; 20th Century Studios)."
+        "explain": "Anya Taylor-Joy played chess prodigy Beth Harmon in Netflix's The Queen's Gambit (2020), Jeremy Allen White plays chef Carmen \"Carmy\" Berzatto in FX's The Bear (2022 on), Austin Butler played Elvis Presley in Baz Luhrmann's Elvis (2022), and Elizabeth Olsen plays Wanda Maximoff, the Scarlet Witch, in Marvel's films and in WandaVision (Netflix; FX; Warner Bros.; Marvel Studios; Wikipedia)."
       },
       {
-        "type": "pair",
-        "kind": "singer",
+        "type": "mc",
         "visual": "🎤",
-        "prompt": {
-          "en": "Which came first?",
-          "es": "¿Cuál ocurrió primero?"
-        },
-        "rounds": [
-          {
-            "left": {
-              "en": "Kendrick Lamar wins the Pulitzer Prize for Music",
-              "es": "Kendrick Lamar gana el Premio Pulitzer de Música"
-            },
-            "right": {
-              "en": "Kendrick Lamar releases the single \"HUMBLE.\"",
-              "es": "Kendrick Lamar lanza el sencillo \"HUMBLE.\""
-            },
-            "correct": "right",
-            "note": {
-              "en": "\"HUMBLE.\": March 30, 2017. Pulitzer Prize for Music: April 16, 2018.",
-              "es": "\"HUMBLE.\": 30 de marzo de 2017. Premio Pulitzer de Música: 16 de abril de 2018."
-            }
-          },
-          {
-            "left": {
-              "en": "Kendrick Lamar releases the album To Pimp a Butterfly",
-              "es": "Kendrick Lamar lanza el álbum To Pimp a Butterfly"
-            },
-            "right": {
-              "en": "Kendrick Lamar releases the album Mr. Morale & the Big Steppers",
-              "es": "Kendrick Lamar lanza el álbum Mr. Morale & the Big Steppers"
-            },
-            "correct": "left",
-            "note": {
-              "en": "To Pimp a Butterfly: March 15, 2015. Mr. Morale & the Big Steppers: May 13, 2022.",
-              "es": "To Pimp a Butterfly: 15 de marzo de 2015. Mr. Morale & the Big Steppers: 13 de mayo de 2022."
-            }
-          },
-          {
-            "left": {
-              "en": "Kendrick Lamar releases the album GNX",
-              "es": "Kendrick Lamar lanza el álbum GNX"
-            },
-            "right": {
-              "en": "Kendrick Lamar releases the single \"Not Like Us\"",
-              "es": "Kendrick Lamar lanza el sencillo \"Not Like Us\""
-            },
-            "correct": "right",
-            "note": {
-              "en": "\"Not Like Us\": May 4, 2024. GNX: November 22, 2024.",
-              "es": "\"Not Like Us\": 4 de mayo de 2024. GNX: 22 de noviembre de 2024."
-            }
-          },
-          {
-            "left": {
-              "en": "Kendrick Lamar wins five Grammys for \"Not Like Us\"",
-              "es": "Kendrick Lamar gana cinco premios Grammy por \"Not Like Us\""
-            },
-            "right": {
-              "en": "Kendrick Lamar headlines the Super Bowl LIX halftime show",
-              "es": "Kendrick Lamar encabeza el espectáculo de medio tiempo del Super Bowl LIX"
-            },
-            "correct": "left",
-            "note": {
-              "en": "Grammys: February 2, 2025. Super Bowl LIX halftime show: February 9, 2025.",
-              "es": "Premios Grammy: 2 de febrero de 2025. Espectáculo de medio tiempo del Super Bowl LIX: 9 de febrero de 2025."
-            }
-          }
+        "q": "Which Kendrick Lamar album won the 2018 Pulitzer Prize for Music?",
+        "options": [
+          "good kid, m.A.A.d city",
+          "To Pimp a Butterfly",
+          "DAMN.",
+          "Black Panther: The Album"
         ],
-        "explain": "\"HUMBLE.\" came out March 30, 2017; To Pimp a Butterfly March 15, 2015 and Mr. Morale & the Big Steppers May 13, 2022; the Pulitzer Prize for Music was announced April 16, 2018; \"Not Like Us\" came out May 4, 2024 and GNX November 22, 2024; he won five Grammys for \"Not Like Us\" on February 2, 2025 and headlined the Super Bowl LIX halftime show a week later, on February 9, 2025 (Recording Academy; Pulitzer Prizes; NFL; Wikipedia)."
+        "a": 2,
+        "explain": "DAMN. won the Pulitzer Prize for Music, announced April 16, 2018, the first time the prize went to a work outside classical and jazz. good kid, m.A.A.d city (2012) and To Pimp a Butterfly (2015) were hugely acclaimed but did not win it, and Black Panther: The Album (2018) was a soundtrack (Pulitzer Prizes; Wikipedia)."
       },
       {
         "type": "reveal",
@@ -7509,14 +7450,14 @@ window.CONTENT = {
       },
       {
         "words": [
-          "53",
-          "51",
-          "59",
-          "61"
+          "Basque",
+          "Portuguese",
+          "Romanian",
+          "Catalan"
         ],
-        "odd": 1,
-        "prompt": "Which of these is NOT a prime number?",
-        "why": "51 = 3 × 17; 53, 59 and 61 are prime"
+        "odd": 0,
+        "prompt": "Which of these is NOT a Romance language?",
+        "why": "Basque is a language isolate with no known relatives; Portuguese, Romanian and Catalan all descend from Latin"
       },
       {
         "words": [
@@ -7531,14 +7472,14 @@ window.CONTENT = {
       },
       {
         "words": [
-          "Breaking",
-          "Karate",
-          "Skateboarding",
-          "Sport climbing"
+          "Ganymede",
+          "Titan",
+          "Io",
+          "Europa"
         ],
         "odd": 1,
-        "prompt": "Which was NOT a sport at the Paris 2024 Olympics?",
-        "why": "Karate was in the Tokyo 2020 Games but not in Paris 2024; breaking, skateboarding and sport climbing were all there"
+        "prompt": "Which of these is NOT a moon of Jupiter?",
+        "why": "Titan is Saturn's largest moon; Ganymede, Io and Europa are three of Jupiter's four big Galilean moons"
       },
       {
         "words": [
@@ -8512,7 +8453,7 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
-// 2026-12-16 DRAFT (not yet approved by Luke): World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 actors-to-characters match, Q2 Kendrick Lamar Which came first?, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
+// 2026-12-16 DRAFT (not yet approved by Luke): World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
 // Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
 window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
