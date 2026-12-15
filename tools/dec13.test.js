@@ -154,7 +154,7 @@ t("dec13 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec13 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec13 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match dec15a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec15a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec15a")) && app.includes('MemoryMatch: "memory-match.js?v=dec15a"') && app.includes('ReactionTap: "reaction-tap.js?v=dec15a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match fb16a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=fb16a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=fb16a")) && app.includes('MemoryMatch: "memory-match.js?v=fb16a"') && app.includes('ReactionTap: "reaction-tap.js?v=fb16a"'), true);
 t("no dec12a tags left", /dec12a/.test(index + admin + app), false);
 console.log(fail ? "dec13.test.js: " + fail + " failed, " + pass + " passed" : "dec13.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

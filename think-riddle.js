@@ -25,6 +25,9 @@
 
   function table() { return (root && root.THINK_RIDDLES) || {}; }
   function tableEs() { return (root && root.THINK_RIDDLES_ES) || {}; }
+  // Current-format fallback (fallback-day.js): a date with no THINK_RIDDLES entry gets a reserve / reused entry. Null before 2026-12-16 and on pinned dates.
+  function fb(key) { const f = root && root.FallbackDay; return f && typeof f.think === "function" ? f.think(key) : null; }
+  function esOf(key) { const f = root && root.FallbackDay; return tableEs()[key] || (f && typeof f.thinkEs === "function" ? f.thinkEs(key) : null) || {}; }
   // Part-1 types a Think Fast day can open with (later days can rotate these):
   //   "riddle" (typed answer, all-or-nothing), "sequence" (Dec 11: a number sequence, type the next number, exact match),
   //   "illusion" (not built yet), "guesstimate" (number, closeness scoring).
@@ -34,7 +37,7 @@
     return PART_TYPES.indexOf(p) >= 0 ? p : "riddle";
   }
   function entry(key) {
-    const e = key ? table()[key] : null;
+    const e = key ? (table()[key] || fb(key)) : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;
     if (partTypeOf(e) === "sequence" && !(Array.isArray(e.seq) && e.seq.length >= 3 && e.seq.every(n => Number.isFinite(Number(n))))) return null;
@@ -46,7 +49,7 @@
   function seqFor(key, lang) {
     const e = entry(key);
     if (!e || partTypeOf(e) !== "sequence") return null;
-    const es = lang === "es" ? (tableEs()[key] || {}) : {};
+    const es = lang === "es" ? esOf(key) : {};
     const pick = f => (es[f] != null && (!Array.isArray(es[f]) || es[f].length) && es[f] !== "") ? es[f] : e[f];
     return { q: pick("q"), seq: e.seq.map(Number), answers: pick("answers").slice(), aliases: (pick("aliases") || []).slice(), wrong: (pick("wrong") || []).slice(), explain: pick("explain") || "" };
   }
@@ -54,7 +57,7 @@
   function guessFor(key, lang) {
     const e = entry(key);
     if (!e || partTypeOf(e) !== "guesstimate") return null;
-    const es = lang === "es" ? (tableEs()[key] || {}) : {};
+    const es = lang === "es" ? esOf(key) : {};
     const pick = f => (es[f] != null && es[f] !== "") ? es[f] : e[f];
     const full = Number(e.fullWithinPct), zero = Number(e.zeroAt != null ? e.zeroAt : e.zeroAtPct);  // optional `zeroAt` (alias of zeroAtPct), default 50
     return { q: pick("q"), answer: Number(e.answer), unit: pick("unit") || "", min: Number(e.min), max: Number(e.max),
@@ -92,7 +95,7 @@
   function riddleFor(key, lang) {
     const e = entry(key);
     if (!e || partTypeOf(e) !== "riddle") return null;
-    const es = lang === "es" ? (tableEs()[key] || {}) : {};
+    const es = lang === "es" ? esOf(key) : {};
     const pick = f => (es[f] != null && (!Array.isArray(es[f]) || es[f].length) && es[f] !== "") ? es[f] : e[f];
     return { q: pick("q"), answers: pick("answers").slice(), aliases: (pick("aliases") || []).slice(), wrong: (pick("wrong") || []).slice(), explain: pick("explain") || "" };
   }
