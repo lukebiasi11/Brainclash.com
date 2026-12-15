@@ -6240,7 +6240,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: Q1 "Tribute to Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), Lionel Messi milestones in order (order format, 400 max; Luke, Dec 14: no two clue-style questions). Q1 was first a Ryan Gosling movies Which-opened-first item; Luke changed it (Dec 14).
+    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: Q1 "Tribute to Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), Lionel Messi milestones in order (order format, 400 max; Luke, Dec 14: no two clue-style questions).
     [
       {
         "type": "pair",
