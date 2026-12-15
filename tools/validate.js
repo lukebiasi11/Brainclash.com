@@ -286,6 +286,12 @@ else emojiDays.forEach((day, i) => {
   else if (!str(q.emoji) || !list(q.answers) || !q.answers.every(str)) E(w, "emoji rebus needs an emoji string and answers");
   else if (q.prompt != null && !textOrI18n(q.prompt)) E(w, "prompt must be text or {en, es}");
 });
+try {
+  const RB = require(path.join(root, "rule-breaker.js"));
+  (RB.audit ? RB.audit() : ["audit missing"]).forEach(p => E("rule-breaker", p));
+  const day = RB.plan && RB.plan(RB.DAY, "en");
+  if (!day || day.slot1 + day.slot2 !== day.cap || day.cap !== 1000 || day.dayTotal != null) E("rule-breaker", "slot points must keep the 1,000 category and the 5,000 day");
+} catch (e) { E("rule-breaker.js", e.message); }
 if (require.main === module) {
   if (errs.length) { console.log(`❌ ${errs.length} problem(s):\n - ` + errs.join("\n - ")); process.exit(1); }
   console.log("✅ OK — content.js and anagrams.js look good.");

@@ -135,7 +135,7 @@ t("slider start 0 is not near the answer", Math.abs(0 - 305) > 0.1 * 600, true);
 t("plan carries guess", TR.plan(D, "en").guess.answer, 305);
 t("detail guesstimate/game", TR.detail(D, 250, 612), "250/612");
 // Reaction Tap
-t("dec13 Reaction Tap is scheduled with standard timing", [RT.on(D), RT.DAYS.join()].join("|"), "true|2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13");
+t("dec13 Reaction Tap is scheduled with standard timing", [RT.on(D), RT.DAYS.join()].join("|"), "true|2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13,2026-12-17");
 t("dec13 Reaction Tap rounds scale to 750", [0, 1, 2].map(i => RT.roundPts({ gamePts: 750 }, i)).join(), "187.5,281.25,281.25");
 t("dec13 Reaction Tap perfect total = 750", RT.scoreTotal([0, 1, 2].map(i => RT.scoreRound(16, 16, 0, RT.roundPts({ gamePts: 750 }, i)))), 750);
 t("dec13 timing is standard (same as Dec 10)", JSON.stringify(RT.timingFor ? RT.timingFor(D) : RT.TIMING_FOR_DAY ? RT.TIMING_FOR_DAY(D) : "n/a") === JSON.stringify(RT.timingFor ? RT.timingFor("2026-12-10") : RT.TIMING_FOR_DAY ? RT.TIMING_FOR_DAY("2026-12-10") : "n/a"), true);
