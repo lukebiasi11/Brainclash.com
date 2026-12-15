@@ -3316,7 +3316,6 @@ function thinkFastRuleBreaker() {
   roundScreen();
 }
 function thinkFastPuzzles() {
-  if (ruleBreakerDay(session && session.key)) return thinkFastRuleBreaker();
   const qs = session.set.thinkFast.map(normPuzzle), vals = [400, 600];
   let total = 0, i = 0; const log = [];
   const ask = () => {

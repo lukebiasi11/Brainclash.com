@@ -17,7 +17,7 @@ const starWithRound = c => {
   const shapes = [c.a.shape, c.b.shape];
   if (shapes.filter(s => s === "star").length !== 1) return false;
   const other = shapes[0] === "star" ? shapes[1] : shapes[0];
-  return !!ROUND[other];
+  return other === "circle";
 };
 const PRED = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound };
 
@@ -30,12 +30,19 @@ t("tiers easy, medium, hard", plan.tiers.join(","), "easy,medium,hard");
 t("rules and correct letters", plan.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameColor:C|largerOnBottom:A|starWithRound:B");
 
 const mid = plan.rounds[1];
-const rank = { sm: 1, md: 2, lg: 3 };
-const midCards = mid.examples.concat(mid.options);
-t("medium round uses only a small shape and a large shape", midCards.every(c => (c.a.size === "sm" && c.b.size === "lg") || (c.a.size === "lg" && c.b.size === "sm")), true);
-t("medium wrong options are not the same size", mid.options.every((c, i) => i === mid.answer || c.a.size !== c.b.size), true);
-t("medium size step is at least two ranks", midCards.every(c => Math.abs(rank[c.a.size] - rank[c.b.size]) >= 2), true);
-t("drawn large shape is at least twice the small one", RB.R.lg / RB.R.sm >= 2, true);
+const ratio = c => RB.pieceArea(c.b) / RB.pieceArea(c.a);
+const follows = mid.examples.concat([mid.options[mid.answer]]);
+t("medium rule cards have no hearts", follows.concat(mid.options).every(c => c.a.shape !== "heart" && c.b.shape !== "heart"), true);
+t("medium rendered bottom is at least twice the top when the rule holds", follows.every(c => ratio(c) >= 2), true);
+t("medium wrong options are not a larger bottom", mid.options.every((c, i) => i === mid.answer || ratio(c) < 1), true);
+t("a large triangle outweighs a medium square", RB.pieceArea({ shape: "triangle", size: "lg" }) > RB.pieceArea({ shape: "square", size: "md" }), true);
+t("a large heart is wider than a small circle", RB.R.lg * 2 > RB.R.sm * 2, true);
+const hard = plan.rounds[2];
+t("hard round uses circles, never hearts", hard.examples.concat(hard.options).every(c => c.a.shape !== "heart" && c.b.shape !== "heart"), true);
+t("hard answer is the only star paired with a circle", hard.options.filter(c => starWithRound(c)).length === 1 && starWithRound(hard.options[1]) && hard.answer === 1, true);
+const starEs = RB.describe({ layout: "row", a: { shape: "star", fill: true, color: "red", size: "md" }, b: { shape: "circle", fill: false, color: "blue", size: "lg" } }, "es");
+t("Spanish star agrees in gender", starEs.indexOf("estrella roja mediana") >= 0 && starEs.indexOf("círculo azul grande") >= 0, true);
+t("Spanish does not use a masculine adjective on a star", /estrella rojo|estrella mediano/.test(starEs), false);
 
 plan.rounds.forEach((r, i) => {
   const P = PRED[r.rule];

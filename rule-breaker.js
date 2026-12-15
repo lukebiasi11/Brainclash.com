@@ -14,7 +14,7 @@
   const SHAPES = ["circle", "square", "triangle", "star", "heart"];
   const COLORS = ["red", "blue", "yellow", "green"];
   const SIZE_RANK = { sm: 1, md: 2, lg: 3 };
-  const ROUND = { circle: 1, heart: 1 };
+  const ROUND = { circle: 1 }; // a round shape is a circle. A heart is its own shape.
   const CORNERED = { square: 1, triangle: 1, star: 1 };
   const INK = {
     red: { fill: "#e10600", stroke: "#9a0400" },
@@ -62,7 +62,7 @@
     const stars = shapes.filter(s => s === "star").length;
     if (stars !== 1) return false;
     const other = shapes[0] === "star" ? shapes[1] : shapes[0];
-    return !!ROUND[other];
+    return other === "circle";
   }
   const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound };
 
@@ -75,7 +75,7 @@
       examples: [
         card("row", piece("circle", false, "red", "md"), piece("circle", false, "red", "lg")),
         card("stack", piece("star", true, "blue", "lg"), piece("heart", true, "blue", "sm")),
-        card("row", piece("square", true, "yellow", "sm"), piece("triangle", false, "yellow", "md"))
+        card("row", piece("square", true, "green", "sm"), piece("triangle", false, "green", "md"))
       ],
       options: [
         card("row", piece("circle", true, "red", "md"), piece("heart", false, "blue", "lg")),
@@ -89,29 +89,29 @@
       id: "larger-bottom", rule: "largerOnBottom", tier: "medium",
       explain: { en: "The larger shape is always on the bottom.", es: "La figura más grande siempre está abajo." },
       examples: [
-        card("stack", piece("circle", false, "red", "sm"), piece("heart", false, "blue", "lg")),
-        card("stack", piece("square", true, "yellow", "sm"), piece("triangle", true, "yellow", "lg")),
+        card("stack", piece("triangle", false, "red", "sm"), piece("circle", false, "blue", "lg")),
+        card("stack", piece("circle", true, "yellow", "md"), piece("square", true, "yellow", "lg")),
         card("stack", piece("star", false, "green", "sm"), piece("square", true, "red", "lg"))
       ],
       options: [
-        card("stack", piece("circle", true, "blue", "sm"), piece("star", false, "green", "lg")),
-        card("stack", piece("heart", true, "red", "lg"), piece("triangle", false, "blue", "sm")),
-        card("stack", piece("square", false, "yellow", "lg"), piece("heart", true, "red", "sm")),
-        card("stack", piece("star", true, "green", "lg"), piece("circle", false, "red", "sm"))
+        card("stack", piece("star", true, "blue", "sm"), piece("circle", false, "green", "lg")),
+        card("stack", piece("circle", true, "red", "lg"), piece("triangle", false, "blue", "sm")),
+        card("stack", piece("square", false, "yellow", "md"), piece("circle", true, "yellow", "md")),
+        card("stack", piece("square", true, "green", "lg"), piece("star", false, "red", "sm"))
       ],
       answer: 0
     },
     {
       id: "star-round", rule: "starWithRound", tier: "hard",
-      explain: { en: "A star is always paired with a round shape.", es: "Una estrella siempre va con una figura redonda." },
+      explain: { en: "A star is always paired with a circle.", es: "Una estrella siempre va con un círculo." },
       examples: [
         card("row", piece("star", true, "red", "md"), piece("circle", false, "blue", "lg")),
-        card("stack", piece("heart", true, "yellow", "lg"), piece("star", false, "green", "sm")),
+        card("stack", piece("circle", true, "yellow", "lg"), piece("star", false, "green", "sm")),
         card("row", piece("circle", true, "blue", "md"), piece("star", true, "blue", "md"))
       ],
       options: [
         card("row", piece("star", true, "green", "md"), piece("square", false, "red", "lg")),
-        card("stack", piece("star", false, "yellow", "sm"), piece("heart", true, "red", "lg")),
+        card("stack", piece("star", false, "yellow", "sm"), piece("circle", true, "red", "lg")),
         card("stack", piece("triangle", true, "blue", "lg"), piece("star", false, "yellow", "sm")),
         card("row", piece("square", true, "red", "md"), piece("star", true, "green", "md"))
       ],
@@ -170,11 +170,24 @@
     if (layout === "row") return index === 0 ? w.left : w.right;
     return index === 0 ? w.top : w.bottom;
   }
+  const FEMININE = { star: 1 };
+  const ES_COLOR = {
+    m: { red: "rojo", blue: "azul", yellow: "amarillo", green: "verde" },
+    f: { red: "roja", blue: "azul", yellow: "amarilla", green: "verde" }
+  };
+  const ES_SIZE = {
+    m: { sm: "chico", md: "mediano", lg: "grande" },
+    f: { sm: "chica", md: "mediana", lg: "grande" }
+  };
   function pieceLine(layout, index, p, lang) {
     const w = WORD[lang === "es" ? "es" : "en"];
     const place = placeName(layout, index, lang);
+    if (lang === "es") {
+      const g = FEMININE[p.shape] ? "f" : "m";
+      const fill = p.fill ? (g === "f" ? "rellena" : "relleno") : "contorno";
+      return place + ": " + w[p.shape] + " " + ES_COLOR[g][p.color] + " " + ES_SIZE[g][p.size] + ", " + fill + ".";
+    }
     const fill = p.fill ? w.filled : w.outline;
-    if (lang === "es") return place + ": " + w[p.shape] + " " + w[p.color] + " " + w[p.size] + ", " + fill + ".";
     return place + ": " + w[p.size] + " " + w[p.color] + " " + w[p.shape] + ", " + fill + ".";
   }
   function describe(c, lang) {
@@ -182,23 +195,75 @@
     return pieceLine(c.layout, 0, c.a, lang) + " " + pieceLine(c.layout, 1, c.b, lang);
   }
 
-  function starPoints(cx, cy, r) {
+  function starCoords(cx, cy, r) {
     const pts = [];
     for (let i = 0; i < 10; i++) {
       const ang = -Math.PI / 2 + i * Math.PI / 5;
-      const rad = i % 2 ? r * 0.42 : r;
-      pts.push((cx + Math.cos(ang) * rad).toFixed(1) + "," + (cy + Math.sin(ang) * rad).toFixed(1));
+      const rad = i % 2 ? r * 0.45 : r;
+      pts.push([cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad]);
     }
-    return pts.join(" ");
+    return pts;
+  }
+  function starPoints(cx, cy, r) {
+    return starCoords(cx, cy, r).map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  }
+  // Two lobes and a point, as wide as the circle of the same size (diameter 2r).
+  function heartCurves(cx, cy, r) {
+    const start = [cx, cy + r * 0.85];
+    return {
+      start: start,
+      curves: [
+        [start, [cx, cy + r * 0.4], [cx - r, cy + r * 0.1], [cx - r, cy - r * 0.22]],
+        [[cx - r, cy - r * 0.22], [cx - r, cy - r * 0.9], [cx - r * 0.1, cy - r * 0.95], [cx, cy - r * 0.32]],
+        [[cx, cy - r * 0.32], [cx + r * 0.1, cy - r * 0.95], [cx + r, cy - r * 0.9], [cx + r, cy - r * 0.22]],
+        [[cx + r, cy - r * 0.22], [cx + r, cy + r * 0.1], [cx, cy + r * 0.4], start]
+      ]
+    };
+  }
+  function cubicPoint(p0, p1, p2, p3, t) {
+    const u = 1 - t;
+    return [
+      u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+      u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]
+    ];
+  }
+  function heartCoords(cx, cy, r) {
+    const spec = heartCurves(cx, cy, r);
+    const pts = [];
+    spec.curves.forEach(c => {
+      for (let i = 0; i < 8; i++) pts.push(cubicPoint(c[0], c[1], c[2], c[3], i / 8));
+    });
+    return pts;
   }
   function heartPath(cx, cy, r) {
-    const s = r / 16;
-    const x = cx, y = cy + r * 0.2;
-    return "M " + x + " " + (y + 6 * s) +
-      " C " + x + " " + (y + 2 * s) + ", " + (x - 8 * s) + " " + (y - 2 * s) + ", " + (x - 8 * s) + " " + (y - 8 * s) +
-      " C " + (x - 8 * s) + " " + (y - 14 * s) + ", " + (x - 2 * s) + " " + (y - 14 * s) + ", " + x + " " + (y - 8 * s) +
-      " C " + (x + 2 * s) + " " + (y - 14 * s) + ", " + (x + 8 * s) + " " + (y - 14 * s) + ", " + (x + 8 * s) + " " + (y - 8 * s) +
-      " C " + (x + 8 * s) + " " + (y - 2 * s) + ", " + x + " " + (y + 2 * s) + ", " + x + " " + (y + 6 * s) + " Z";
+    const spec = heartCurves(cx, cy, r);
+    const n = p => p[0].toFixed(1) + " " + p[1].toFixed(1);
+    let d = "M " + n(spec.start);
+    spec.curves.forEach(c => { d += " C " + n(c[1]) + ", " + n(c[2]) + ", " + n(c[3]); });
+    return d + " Z";
+  }
+  function triangleCoords(cx, cy, r) {
+    // Base and height both 2r, so a large triangle outweighs a medium square.
+    return [[cx, cy - r], [cx + r, cy + r], [cx - r, cy + r]];
+  }
+  function shoelace(pts) {
+    let sum = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const j = (i + 1) % pts.length;
+      sum += pts[i][0] * pts[j][1] - pts[j][0] * pts[i][1];
+    }
+    return Math.abs(sum) / 2;
+  }
+  // Filled area of the shape as drawn, in square pixels of the SVG. Size labels are not the measure.
+  function pieceArea(p) {
+    const r = R[p.size];
+    if (!r) return 0;
+    if (p.shape === "circle") return Math.PI * r * r;
+    if (p.shape === "square") return 4 * r * r;
+    if (p.shape === "triangle") return shoelace(triangleCoords(0, 0, r));
+    if (p.shape === "star") return shoelace(starCoords(0, 0, r));
+    if (p.shape === "heart") return shoelace(heartCoords(0, 0, r));
+    return 0;
   }
   function drawPiece(doc, p, cx, cy) {
     const ink = INK[p.color];
@@ -214,7 +279,7 @@
       el.setAttribute("x", cx - r); el.setAttribute("y", cy - r);
       el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", 3);
     } else if (p.shape === "triangle") {
-      el.setAttribute("points", cx + "," + (cy - r) + " " + (cx + r * 0.96) + "," + (cy + r * 0.78) + " " + (cx - r * 0.96) + "," + (cy + r * 0.78));
+      el.setAttribute("points", triangleCoords(cx, cy, r).map(pt => pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" "));
     } else if (p.shape === "star") el.setAttribute("points", starPoints(cx, cy, r));
     else el.setAttribute("d", heartPath(cx, cy, r));
     el.setAttribute("fill", p.fill ? ink.fill : "#ffffff");
@@ -337,7 +402,7 @@
   }
 
   const api = {
-    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R,
+    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea,
     on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
     describe: describe, svg: svg, audit: audit, cardKey: cardKey, WORD: WORD
   };

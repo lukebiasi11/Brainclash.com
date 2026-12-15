@@ -100,6 +100,11 @@ const DAY = "2026-12-17";
           const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
           check(/Medium/.test(med.sub || "") && /140/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "240", "medium reveal states the size rule and 240 so far", med);
           await shot("rule-breaker-en-medium.png");
+        } else if (i === 2 && L === "en") {
+          await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(400);
+          const hard = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), score: (document.querySelector(".runtotal b")||{}).textContent })`);
+          check(/Hard/.test(hard.sub || "") && /160/.test(hard.sub || "") && /paired with a circle/.test(hard.body || "") && hard.right === "B" && hard.score === "400", "hard reveal is circle-only and B", hard);
+          await shot("rule-breaker-en-hard.png");
         } else {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`); await sleep(350);
         }
@@ -141,8 +146,8 @@ const DAY = "2026-12-17";
     await ev(`document.querySelector('.rb-opt[data-choice="${first}"]').click()`);
     await sleep(400);
     await clickBtn(".game-body .action-bar .btn.primary");
-    const ratios = await ev(`(() => [...document.querySelectorAll(".rb-svg")].map(svg => { const parts = [...svg.children].map(el => { const b = el.getBBox(); return Math.max(1, b.width * b.height); }); return Math.round(Math.max(parts[0], parts[1]) / Math.min(parts[0], parts[1]) * 10) / 10; }))()`);
-    check(Array.isArray(ratios) && ratios.length === 7 && ratios.every(n => n >= 2), "320px medium shapes differ by at least 2x and none are equal", ratios);
+    const ratios = await ev(`(() => { const r = RuleBreaker.plan("${DAY}","en").rounds[1]; const area = c => RuleBreaker.pieceArea(c.b) / RuleBreaker.pieceArea(c.a); const keep = r.examples.concat([r.options[r.answer]]).map(area); const wrong = r.options.filter((_, i) => i !== r.answer).map(area); return { keep: keep.map(n => Math.round(n * 10) / 10), wrong: wrong.map(n => Math.round(n * 10) / 10) }; })()`);
+    check(ratios && ratios.keep.every(n => n >= 2) && ratios.wrong.every(n => n < 1), "320px medium rendered bottom is at least twice the top, and wrong options are not", ratios);
     const medSub = await ev(`(document.querySelector(".game-head .muted")||{}).textContent || ""`);
     check(/Medium/.test(medSub) && /140/.test(medSub), "320px is the medium round", medSub);
     // An old day still opens the classic pair, not Rule Breaker.
