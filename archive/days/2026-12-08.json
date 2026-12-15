@@ -1,0 +1,428 @@
+{
+ "schema": 1,
+ "date": "2026-12-08",
+ "gameNumber": 47,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 74,
+  "history": 75,
+  "sports": 73,
+  "wordFlip": 14
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 74,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Hallstatt, Austria",
+      "lat": 47.562,
+      "lon": 13.649
+     },
+     {
+      "name": "Nashville, Tennessee, USA",
+      "lat": 36.166,
+      "lon": -86.784
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Hallstatt, Austria",
+      "lat": 47.562,
+      "lon": 13.649
+     },
+     {
+      "name": "Nashville, Tennessee, EE. UU.",
+      "lat": 36.166,
+      "lon": -86.784
+     }
+    ]
+   },
+   "summary": "Hallstatt, Austria + Nashville, Tennessee, USA"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 75,
+   "format": "timeline-5",
+   "theme": "From a warrior heroine to a plumber's big-screen jump",
+   "events": [
+    {
+     "emoji": "⚔️",
+     "event": "Disney's Mulan hits theaters",
+     "year": 1998
+    },
+    {
+     "emoji": "📒",
+     "event": "Mean Girls hits theaters",
+     "year": 2004
+    },
+    {
+     "emoji": "💼",
+     "event": "Shark Tank premieres on ABC",
+     "year": 2009
+    },
+    {
+     "emoji": "🥂",
+     "event": "Crazy Rich Asians hits theaters",
+     "year": 2018
+    },
+    {
+     "emoji": "🍄",
+     "event": "The Super Mario Bros. Movie hits theaters",
+     "year": 2023
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "From a warrior heroine to a plumber's big-screen jump",
+    "events": [
+     [
+      "⚔️",
+      "Disney's Mulan hits theaters",
+      1998
+     ],
+     [
+      "📒",
+      "Mean Girls hits theaters",
+      2004
+     ],
+     [
+      "💼",
+      "Shark Tank premieres on ABC",
+      2009
+     ],
+     [
+      "🥂",
+      "Crazy Rich Asians hits theaters",
+      2018
+     ],
+     [
+      "🍄",
+      "The Super Mario Bros. Movie hits theaters",
+      2023
+     ]
+    ],
+    "explain": "Mulan opened in the US on June 19, 1998 (Box Office Mojo). Mean Girls opened in the US on April 30, 2004 (Paramount; The Numbers). Shark Tank premiered on ABC on Aug 9, 2009 (ABC / TheFutonCritic). Crazy Rich Asians opened in the US on Aug 15, 2018 (Warner Bros.). The Super Mario Bros. Movie opened in the US on April 5, 2023 (Universal; The Numbers)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De una heroína guerrera al gran salto de un plomero",
+    "events": [
+     [
+      "⚔️",
+      "Mulán de Disney llega a los cines",
+      1998
+     ],
+     [
+      "📒",
+      "Chicas pesadas (Mean Girls) llega a los cines",
+      2004
+     ],
+     [
+      "💼",
+      "Se estrena Shark Tank (Negociando con tiburones) en ABC",
+      2009
+     ],
+     [
+      "🥂",
+      "Locamente millonarios (Crazy Rich Asians) llega a los cines",
+      2018
+     ],
+     [
+      "🍄",
+      "Super Mario Bros.: La película llega a los cines",
+      2023
+     ]
+    ],
+    "explain": "Mulán se estrenó en EE. UU. el 19 de junio de 1998 (Box Office Mojo). Chicas pesadas (Mean Girls) se estrenó en EE. UU. el 30 de abril de 2004 (Paramount; The Numbers). Shark Tank (Negociando con tiburones) se estrenó en ABC el 9 de agosto de 2009 (ABC / TheFutonCritic). Locamente millonarios (Crazy Rich Asians) se estrenó en EE. UU. el 15 de agosto de 2018 (Warner Bros.). Super Mario Bros.: La película se estrenó en EE. UU. el 5 de abril de 2023 (Universal; The Numbers)."
+   },
+   "summary": "From a warrior heroine to a plumber's big-screen jump: Disney's Mulan hits theaters 1998; Mean Girls hits theaters 2004; Shark Tank premieres on ABC 2009; Crazy Rich Asians hits theaters 2018; The Super Mario Bros. Movie hits theaters 2023"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 73,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which U.S. midfielder scored a hat-trick, including a shot from midfi…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which singer starred as Disney Channel's Hannah Montana and won her f…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Margot Robbie"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which U.S. midfielder scored a hat-trick, including a shot from midfield, in the first 16 minutes of the 2015 Women's World Cup final against Japan?",
+     "options": [
+      "Carli Lloyd",
+      "Abby Wambach",
+      "Megan Rapinoe",
+      "Alex Morgan"
+     ],
+     "a": 0,
+     "explain": "Carli Lloyd scored a hat-trick in the first 16 minutes of the 2015 Women's World Cup final, including a shot from midfield, as the United States beat Japan 5-2 on July 5, 2015, in Vancouver. FIFA still lists her as the only player to score a Women's World Cup final hat-trick (FIFA; CONCACAF)."
+    },
+    {
+     "type": "text",
+     "q": "Which singer starred as Disney Channel's Hannah Montana and won her first Grammys in 2024 for the breakup anthem \"Flowers\"?",
+     "answers": [
+      "miley cyrus"
+     ],
+     "aliases": [
+      "destiny hope cyrus",
+      "miley ray cyrus",
+      "mylie cyrus",
+      "miley cirus",
+      "miley syrus",
+      "mily cyrus"
+     ],
+     "wrong": [
+      "miley",
+      "cyrus",
+      "hannah montana",
+      "billy ray cyrus",
+      "noah cyrus",
+      "selena gomez",
+      "demi lovato",
+      "flowers"
+     ],
+     "explain": "Miley Cyrus played the title role in Disney Channel's Hannah Montana. \"Flowers\" won Record of the Year and Best Pop Solo Performance at the Grammys on Feb 4, 2024, her first Grammy wins (Recording Academy; Billboard)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this actress.",
+     "clues": [
+      "She is an Australian actress and producer who got her start on the TV soap opera Neighbours.",
+      "Her breakout came in 2013 as Leonardo DiCaprio's on-screen wife in The Wolf of Wall Street, and she later played Harley Quinn in Suicide Squad.",
+      "She starred in and produced Barbie, the highest-grossing film of 2023 worldwide."
+     ],
+     "answer": "Margot Robbie",
+     "accept": [
+      "Margot Robbie",
+      "Margo Robbie",
+      "Margot Robie",
+      "Margot Roby",
+      "Margot Robbi",
+      "Margot Elise Robbie",
+      "Margot Ackerley"
+     ],
+     "wrong": [
+      "margot",
+      "robbie",
+      "barbie",
+      "harley quinn",
+      "naomi",
+      "ryan gosling",
+      "greta gerwig",
+      "emma stone",
+      "scarlett johansson",
+      "nicole kidman",
+      "cate blanchett",
+      "naomi watts",
+      "leonardo dicaprio"
+     ],
+     "explain": "Margot Robbie played Donna Freedman on Neighbours from 2008, broke out as Naomi in The Wolf of Wall Street (2013), played Harley Quinn in Suicide Squad (2016), and starred in and produced Barbie (2023), the year's top-grossing film worldwide (Variety; Biography.com; Box Office Mojo)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué mediocampista de EE. UU. anotó un triplete, incluido un gol desde mitad de cancha, en los primeros 16 minutos de la final del Mundial Femenino 2015 contra Japón?",
+     "options": [
+      "Carli Lloyd",
+      "Abby Wambach",
+      "Megan Rapinoe",
+      "Alex Morgan"
+     ],
+     "a": 0,
+     "explain": "Carli Lloyd marcó un hat-trick en los primeros 16 minutos de la final del Mundial femenino de 2015, incluido un gol desde medio campo, en la victoria 5-2 de Estados Unidos sobre Japón el 5 de julio de 2015, en Vancouver. La FIFA la sigue citando como la única jugadora en marcar un hat-trick en una final del Mundial femenino (FIFA; CONCACAF)."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué cantante protagonizó Hannah Montana en Disney Channel y ganó sus primeros Grammy en 2024 con el himno de ruptura \"Flowers\"?",
+     "answers": [
+      "miley cyrus"
+     ],
+     "aliases": [
+      "destiny hope cyrus",
+      "miley ray cyrus",
+      "mylie cyrus",
+      "miley cirus",
+      "miley syrus",
+      "mily cyrus"
+     ],
+     "wrong": [
+      "miley",
+      "cyrus",
+      "hannah montana",
+      "billy ray cyrus",
+      "noah cyrus",
+      "selena gomez",
+      "demi lovato",
+      "flowers"
+     ],
+     "explain": "Miley Cyrus interpretó a la protagonista de Hannah Montana en Disney Channel. \"Flowers\" ganó Grabación del Año y Mejor Interpretación Pop Solista en los Grammy del 4 de febrero de 2024, sus primeros Grammy (Recording Academy; Billboard)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta actriz.",
+     "clues": [
+      "Es una actriz y productora australiana que empezó en la telenovela Neighbours.",
+      "Saltó a la fama en 2013 como la esposa de Leonardo DiCaprio en El lobo de Wall Street, y después interpretó a Harley Quinn en Escuadrón suicida.",
+      "Protagonizó y produjo Barbie, la película más taquillera de 2023 en todo el mundo."
+     ],
+     "answer": "Margot Robbie",
+     "accept": [
+      "Margot Robbie",
+      "Margo Robbie",
+      "Margot Robie",
+      "Margot Roby",
+      "Margot Robbi",
+      "Margot Elise Robbie",
+      "Margot Ackerley"
+     ],
+     "wrong": [
+      "margot",
+      "robbie",
+      "barbie",
+      "harley quinn",
+      "naomi",
+      "ryan gosling",
+      "greta gerwig",
+      "emma stone",
+      "scarlett johansson",
+      "nicole kidman",
+      "cate blanchett",
+      "naomi watts",
+      "leonardo dicaprio"
+     ],
+     "explain": "Margot Robbie interpretó a Donna Freedman en Neighbours desde 2008, saltó a la fama como Naomi en El lobo de Wall Street (2013), interpretó a Harley Quinn en Escuadrón suicida (2016) y protagonizó y produjo Barbie (2023), la película más taquillera del año en todo el mundo (Variety; Biography.com; Box Office Mojo)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which U.S. midfielder scored a hat-trick, includi… | typed-answer: Which singer starred as Disney Channel's Hannah M… | reveal-ladder: Margot Robbie"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordFlip",
+   "poolIndex": 14,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "SLEIGH",
+     "riddle",
+     "Eight reindeer pull me across the sky on Christmas Eve."
+    ],
+    [
+     "CAUTIOUS",
+     "antonym",
+     "Opposite of reckless."
+    ],
+    [
+     "TRANQUIL",
+     "synonym",
+     "Calm, peaceful, serene."
+    ],
+    [
+     "ECLIPSE",
+     "definition",
+     "What happens when the Moon passes between the Sun and Earth and blocks the Sun's light."
+    ],
+    [
+     "AVALANCHE",
+     "riddle",
+     "Colorado's NHL team is named for this mountain hazard."
+    ],
+    [
+     "FROSTBITE",
+     "definition",
+     "Injury to skin, often on fingers and toes, caused by freezing cold."
+    ]
+   ],
+   "es": [
+    [
+     "TRINEO",
+     "riddle",
+     "Ocho renos me jalan por el cielo en Nochebuena."
+    ],
+    [
+     "PRUDENTE",
+     "antonym",
+     "Lo contrario de temerario."
+    ],
+    [
+     "SERENO",
+     "synonym",
+     "Tranquilo, calmado, sosegado."
+    ],
+    [
+     "ECLIPSE",
+     "definition",
+     "Lo que ocurre cuando la Luna pasa entre el Sol y la Tierra y tapa la luz del Sol."
+    ],
+    [
+     "AVALANCHA",
+     "riddle",
+     "El equipo de la NHL de Colorado lleva el nombre de este peligro de montaña."
+    ],
+    [
+     "ESCARCHA",
+     "definition",
+     "Capa fina de hielo que cubre el pasto y los vidrios en las mañanas muy frías."
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: SLEIGH, CAUTIOUS, TRANQUIL, ECLIPSE, AVALANCHE, FROSTBITE"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "City Street",
+    "points": 1000,
+    "plan": {
+     "cap": 1000,
+     "dayTotal": null,
+     "diffs": 8,
+     "time": 45000,
+     "find": 100
+    }
+   },
+   "summary": "City Street (1,000)",
+   "slotName": "City Street"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

@@ -1,0 +1,552 @@
+{
+ "schema": 1,
+ "date": "2026-10-30",
+ "gameNumber": 8,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 2,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Valletta, Malta",
+      "lat": 35.9,
+      "lon": 14.51
+     },
+     {
+      "name": "Kampala, Uganda",
+      "lat": 0.32,
+      "lon": 32.58
+     }
+    ],
+    "mc": {
+     "q": "The temple complex of Angkor Wat is in which country?",
+     "options": [
+      "Thailand",
+      "Laos",
+      "Cambodia",
+      "Vietnam"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Valletta, Malta",
+      "lat": 35.9,
+      "lon": 14.51
+     },
+     {
+      "name": "Kampala, Uganda",
+      "lat": 0.32,
+      "lon": 32.58
+     }
+    ],
+    "mc": {
+     "q": "The temple complex of Angkor Wat is in which country?",
+     "options": [
+      "Thailand",
+      "Laos",
+      "Cambodia",
+      "Vietnam"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Valletta, Malta + Kampala, Uganda"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 2,
+   "format": "two-timelines",
+   "theme": "Technology / Great discoveries",
+   "events": [
+    {
+     "emoji": "🖨️",
+     "event": "Gutenberg printing press",
+     "year": 1440
+    },
+    {
+     "emoji": "🚂",
+     "event": "First steam locomotive",
+     "year": 1804
+    },
+    {
+     "emoji": "📻",
+     "event": "Marconi's first wireless transmissions",
+     "year": 1895
+    },
+    {
+     "emoji": "💻",
+     "event": "World Wide Web invented",
+     "year": 1989
+    },
+    {
+     "emoji": "🔭",
+     "event": "Galileo's telescope",
+     "year": 1609
+    },
+    {
+     "emoji": "🍏",
+     "event": "Newton's Principia",
+     "year": 1687
+    },
+    {
+     "emoji": "🧬",
+     "event": "Darwin's Origin of Species",
+     "year": 1859
+    },
+    {
+     "emoji": "☢️",
+     "event": "Curie discovers radium",
+     "year": 1898
+    },
+    {
+     "emoji": "🧪",
+     "event": "Penicillin discovered",
+     "year": 1928
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Technology",
+     "events": [
+      [
+       "🖨️",
+       "Gutenberg printing press",
+       1440,
+       "hist-d3-r1-e1"
+      ],
+      [
+       "🚂",
+       "First steam locomotive",
+       1804,
+       "hist-d3-r1-e2"
+      ],
+      [
+       "📻",
+       "Marconi's first wireless transmissions",
+       1895,
+       "hist-d3-r1-e3"
+      ],
+      [
+       "💻",
+       "World Wide Web invented",
+       1989,
+       "hist-d3-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Great discoveries",
+     "events": [
+      [
+       "🔭",
+       "Galileo's telescope",
+       1609,
+       "hist-d3-r2-e1"
+      ],
+      [
+       "🍏",
+       "Newton's Principia",
+       1687,
+       "hist-d3-r2-e2"
+      ],
+      [
+       "🧬",
+       "Darwin's Origin of Species",
+       1859,
+       "hist-d3-r2-e3"
+      ],
+      [
+       "☢️",
+       "Curie discovers radium",
+       1898,
+       "hist-d3-r2-e4"
+      ],
+      [
+       "🧪",
+       "Penicillin discovered",
+       1928,
+       "hist-d3-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Technology",
+     "events": [
+      [
+       "🖨️",
+       "Gutenberg printing press",
+       1440,
+       "hist-d3-r1-e1"
+      ],
+      [
+       "🚂",
+       "First steam locomotive",
+       1804,
+       "hist-d3-r1-e2"
+      ],
+      [
+       "📻",
+       "Marconi's first wireless transmissions",
+       1895,
+       "hist-d3-r1-e3"
+      ],
+      [
+       "💻",
+       "World Wide Web invented",
+       1989,
+       "hist-d3-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Great discoveries",
+     "events": [
+      [
+       "🔭",
+       "Galileo's telescope",
+       1609,
+       "hist-d3-r2-e1"
+      ],
+      [
+       "🍏",
+       "Newton's Principia",
+       1687,
+       "hist-d3-r2-e2"
+      ],
+      [
+       "🧬",
+       "Darwin's Origin of Species",
+       1859,
+       "hist-d3-r2-e3"
+      ],
+      [
+       "☢️",
+       "Curie discovers radium",
+       1898,
+       "hist-d3-r2-e4"
+      ],
+      [
+       "🧪",
+       "Penicillin discovered",
+       1928,
+       "hist-d3-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Technology: Gutenberg printing press 1440; First steam locomotive 1804; Marconi's first wireless transmissions 1895; World Wide Web invented… || Great discoveries: Galileo's telescope 1609; Newton's Principia 1687; Darwin's Origin of Species 1859; Curie discovers radium 1898; Penicillin disco…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 2,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "How many players does each NHL team have on the ice (incl. goalie) at…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Silhouette clue: golfer famous for the red Sunday shirt, 15 majors."
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Fill in the blank: Wilt Chamberlain scored ___ points in a single NBA…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏒",
+     "img": "sports-d3-q1",
+     "q": "How many players does each NHL team have on the ice (incl. goalie) at even strength?",
+     "options": [
+      "5",
+      "6",
+      "7",
+      "11"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "⛳👤",
+     "img": "sports-d3-q2",
+     "q": "Silhouette clue: golfer famous for the red Sunday shirt, 15 majors.",
+     "answers": [
+      "tiger woods",
+      "tiger",
+      "woods"
+     ],
+     "aliases": [
+      "eldrick woods"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🏀",
+     "img": "sports-d3-q3",
+     "q": "Fill in the blank: Wilt Chamberlain scored ___ points in a single NBA game in 1962.",
+     "answers": [
+      "100",
+      "one hundred"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏒",
+     "img": "sports-d3-q1",
+     "q": "How many players does each NHL team have on the ice (incl. goalie) at even strength?",
+     "options": [
+      "5",
+      "6",
+      "7",
+      "11"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "⛳👤",
+     "img": "sports-d3-q2",
+     "q": "Silhouette clue: golfer famous for the red Sunday shirt, 15 majors.",
+     "answers": [
+      "tiger woods",
+      "tiger",
+      "woods"
+     ],
+     "aliases": [
+      "eldrick woods"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🏀",
+     "img": "sports-d3-q3",
+     "q": "Fill in the blank: Wilt Chamberlain scored ___ points in a single NBA game in 1962.",
+     "answers": [
+      "100",
+      "one hundred"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: How many players does each NHL team have on the i… | typed-answer: Silhouette clue: golfer famous for the red Sunday… | typed-answer: Fill in the blank: Wilt Chamberlain scored ___ po…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordBridge",
+   "poolIndex": 2,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "HILL",
+     "SOIL",
+     "TOP"
+    ],
+    [
+     "PASS",
+     "SMITH",
+     "WORD"
+    ],
+    [
+     "CAMP",
+     "PLACE",
+     "FIRE"
+    ],
+    [
+     "DOOR",
+     "LADDER",
+     "STEP"
+    ],
+    [
+     "RAIN",
+     "TAIL",
+     "COAT"
+    ],
+    [
+     "HEAD",
+     "STAND",
+     "BAND"
+    ]
+   ],
+   "es": [
+    [
+     "HILL",
+     "SOIL",
+     "TOP"
+    ],
+    [
+     "PASS",
+     "SMITH",
+     "WORD"
+    ],
+    [
+     "CAMP",
+     "PLACE",
+     "FIRE"
+    ],
+    [
+     "DOOR",
+     "LADDER",
+     "STEP"
+    ],
+    [
+     "RAIN",
+     "TAIL",
+     "COAT"
+    ],
+    [
+     "HEAD",
+     "STAND",
+     "BAND"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: HILL-SOIL-TOP, PASS-SMITH-WORD, CAMP-PLACE-FIRE, DOOR-LADDER-STEP, RAIN-TAIL-COAT, HEAD-STAND-BAND"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 2,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Three boxes are labelled APPLES, ORANGES and MIXED, and every label is wrong. You may take ONE fruit from ONE box, without looking inside, and then you must relabel all three correctly. Which box should you take the fruit from?",
+     "answers": [
+      "mixed",
+      "the mixed box",
+      "mixed box",
+      "the one labelled mixed",
+      "box labelled mixed",
+      "the mixed one",
+      "mixed one",
+      "the one labeled mixed",
+      "box labeled mixed",
+      "the mixed",
+      "the box marked mixed",
+      "box marked mixed"
+     ],
+     "noSurname": true,
+     "wrong": [
+      "apples",
+      "oranges"
+     ],
+     "explain": "The MIXED box must hold only one fruit type. The fruit you draw names it, and the other two labels then follow"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "I have a thumb and four fingers, but I'm not alive. What am I?",
+     "answers": [
+      "glove",
+      "a glove",
+      "gloves"
+     ],
+     "aliases": [
+      "a pair of gloves",
+      "rubber glove",
+      "work glove",
+      "baseball glove"
+     ],
+     "explain": "A glove"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Three boxes are labelled APPLES, ORANGES and MIXED, and every label is wrong. You may take ONE fruit from ONE box, without looking inside, and then you must relabel all three correctly. Which box should you take the fruit from?",
+     "answers": [
+      "mixed",
+      "the mixed box",
+      "mixed box",
+      "the one labelled mixed",
+      "box labelled mixed",
+      "the mixed one",
+      "mixed one",
+      "the one labeled mixed",
+      "box labeled mixed",
+      "the mixed",
+      "the box marked mixed",
+      "box marked mixed"
+     ],
+     "noSurname": true,
+     "wrong": [
+      "apples",
+      "oranges"
+     ],
+     "explain": "The MIXED box must hold only one fruit type. The fruit you draw names it, and the other two labels then follow"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "I have a thumb and four fingers, but I'm not alive. What am I?",
+     "answers": [
+      "glove",
+      "a glove",
+      "gloves"
+     ],
+     "aliases": [
+      "a pair of gloves",
+      "rubber glove",
+      "work glove",
+      "baseball glove"
+     ],
+     "explain": "A glove"
+    }
+   ],
+   "summary": "Brain Teaser pool #2: logic: Three boxes are labelled APPLES, ORANGES and MIXED, an… | riddle: I have a thumb and four fingers, but I'm not alive. Wh…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

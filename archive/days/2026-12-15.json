@@ -1,0 +1,528 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "gameNumber": 54,
+ "status": "draft-pending",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 81,
+  "history": 82,
+  "sports": 80,
+  "connections": 17
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 81,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Great Barrier Reef, Australia",
+      "lat": -16.756,
+      "lon": 145.972
+     },
+     {
+      "name": "Lucerne, Switzerland",
+      "lat": 47.0502,
+      "lon": 8.3093
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Gran Barrera de Coral, Australia",
+      "lat": -16.756,
+      "lon": 145.972
+     },
+     {
+      "name": "Lucerna, Suiza",
+      "lat": 47.0502,
+      "lon": 8.3093
+     }
+    ]
+   },
+   "summary": "Great Barrier Reef, Australia + Lucerne, Switzerland"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 82,
+   "format": "timeline-5",
+   "theme": "Moments the world watched",
+   "events": [
+    {
+     "emoji": "🗳️",
+     "event": "The Supreme Court ends the Florida recount, settling the Bush-Gore presidential election",
+     "year": 2000
+    },
+    {
+     "emoji": "🏮",
+     "event": "The Beijing Summer Olympics open with a spectacular ceremony",
+     "year": 2008
+    },
+    {
+     "emoji": "⛏️",
+     "event": "All 33 trapped Chilean miners are rescued after 69 days underground",
+     "year": 2010
+    },
+    {
+     "emoji": "🌑",
+     "event": "A total solar eclipse sweeps across the United States from Oregon to South Carolina",
+     "year": 2017
+    },
+    {
+     "emoji": "🏈",
+     "event": "Tom Brady wins a record seventh Super Bowl",
+     "year": 2021
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Moments the world watched",
+    "events": [
+     [
+      "🗳️",
+      "The Supreme Court ends the Florida recount, settling the Bush-Gore presidential election",
+      2000
+     ],
+     [
+      "🏮",
+      "The Beijing Summer Olympics open with a spectacular ceremony",
+      2008
+     ],
+     [
+      "⛏️",
+      "All 33 trapped Chilean miners are rescued after 69 days underground",
+      2010
+     ],
+     [
+      "🌑",
+      "A total solar eclipse sweeps across the United States from Oregon to South Carolina",
+      2017
+     ],
+     [
+      "🏈",
+      "Tom Brady wins a record seventh Super Bowl",
+      2021
+     ]
+    ],
+    "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Momentos que todo el mundo vio",
+    "events": [
+     [
+      "🗳️",
+      "La Corte Suprema pone fin al recuento en Florida y decide la elección presidencial entre Bush y Gore",
+      2000
+     ],
+     [
+      "🏮",
+      "Los Juegos Olímpicos de Verano de Pekín se inauguran con una espectacular ceremonia",
+      2008
+     ],
+     [
+      "⛏️",
+      "Rescatan a los 33 mineros chilenos atrapados tras 69 días bajo tierra",
+      2010
+     ],
+     [
+      "🌑",
+      "Un eclipse solar total cruza Estados Unidos de Oregón a Carolina del Sur",
+      2017
+     ],
+     [
+      "🏈",
+      "Tom Brady gana su séptimo Super Bowl, un récord",
+      2021
+     ]
+    ],
+    "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
+   },
+   "summary": "Moments the world watched: The Supreme Court ends the Florida recount, settling the Bush-Gore presidential election 2000; The Beijing Summer Olympics open with a spectacular ceremony 2008; All 33 trapped Chilean miners are rescued after 69 days underground 2010; A total solar eclipse s…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 80,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "either-or-pair",
+     "type": "pair",
+     "kind": "celebrity",
+     "subject": "Tribute to Liv and Dan: congrats to the newlyweds!: Which school did Daniel Kuzemka go to…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": "singer",
+     "subject": "Ed Sheeran"
+    },
+    {
+     "slot": 3,
+     "style": "order",
+     "type": "order",
+     "kind": "celebrity",
+     "subject": "Put these Lionel Messi milestones in order, earliest first."
+    }
+   ],
+   "en": [
+    {
+     "type": "pair",
+     "kind": "celebrity",
+     "visual": "💍",
+     "prompt": {
+      "en": "Tribute to Liv and Dan: congrats to the newlyweds!",
+      "es": "Homenaje a Liv y Dan: ¡felicidades a los recién casados!"
+     },
+     "rounds": [
+      {
+       "q": {
+        "en": "Which school did Daniel Kuzemka go to for college first?",
+        "es": "¿En qué universidad estudió primero Daniel Kuzemka?"
+       },
+       "left": {
+        "en": "Clemson",
+        "es": "Clemson"
+       },
+       "right": {
+        "en": "UNC Charlotte",
+        "es": "UNC Charlotte"
+       },
+       "correct": "left"
+      },
+      {
+       "q": {
+        "en": "What bar did Daniel Kuzemka and Olivia Lawrence meet at?",
+        "es": "¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence?"
+       },
+       "left": {
+        "en": "Sharehouse",
+        "es": "Sharehouse"
+       },
+       "right": {
+        "en": "Uptown Social",
+        "es": "Uptown Social"
+       },
+       "correct": "right"
+      },
+      {
+       "q": {
+        "en": "What day did Daniel Kuzemka and Olivia Lawrence get married?",
+        "es": "¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?"
+       },
+       "left": {
+        "en": "December 12",
+        "es": "12 de diciembre"
+       },
+       "right": {
+        "en": "December 11",
+        "es": "11 de diciembre"
+       },
+       "correct": "left"
+      }
+     ],
+     "explain": "Congratulations to Daniel and Olivia! Daniel went to Clemson first for college, he and Olivia met at Uptown Social, and they got married on December 12."
+    },
+    {
+     "type": "reveal",
+     "kind": "singer",
+     "visual": "🎤",
+     "prompt": "Name this singer from his career clues.",
+     "clues": [
+      "He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday.",
+      "Five of his albums are titled with math symbols: +, ×, ÷, = and −.",
+      "He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\"."
+     ],
+     "answer": "Ed Sheeran",
+     "accept": [
+      "Ed Sheeran",
+      "Sheeran",
+      "Edward Sheeran",
+      "Ed Sheran",
+      "Ed Shearan",
+      "Ed Sheerin"
+     ],
+     "wrong": [
+      "taylor swift",
+      "justin bieber",
+      "harry styles",
+      "shawn mendes",
+      "bruno mars",
+      "ed",
+      "edward",
+      "george ezra",
+      "sam smith"
+     ],
+     "explain": "Ed Sheeran had a cameo in Game of Thrones in 2017 and played himself in Yesterday (2019). Five of his albums are titled with math symbols: +, ×, ÷, = and −, and his hits include \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\" (Wikipedia; Official Charts Company)."
+    },
+    {
+     "type": "order",
+     "kind": "celebrity",
+     "visual": "⚽",
+     "pairScoring": true,
+     "q": "Put these Lionel Messi milestones in order, earliest first.",
+     "items": [
+      "Makes his Barcelona first-team debut",
+      "Wins his first Ballon d'Or",
+      "Wins the Copa América with Argentina",
+      "Captains Argentina to the World Cup title",
+      "Joins Inter Miami"
+     ],
+     "hint": {
+      "en": "Drag the milestones into order, earliest at the top.",
+      "es": "Arrastra los hitos en orden, el más antiguo arriba."
+     },
+     "explain": "Messi made his Barcelona first-team debut on October 16, 2004, and won his first Ballon d'Or in December 2009. He won the Copa América with Argentina on July 10, 2021, captained Argentina to the World Cup title on December 18, 2022, and joined Inter Miami in July 2023 (FC Barcelona; Ballon d'Or; FIFA; Wikipedia)."
+    }
+   ],
+   "es": [
+    {
+     "type": "pair",
+     "kind": "celebrity",
+     "visual": "💍",
+     "prompt": "Homenaje a Liv y Dan: ¡felicidades a los recién casados!",
+     "rounds": [
+      {
+       "q": "¿En qué universidad estudió primero Daniel Kuzemka?",
+       "left": "Clemson",
+       "right": "UNC Charlotte",
+       "correct": "left"
+      },
+      {
+       "q": "¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence?",
+       "left": "Sharehouse",
+       "right": "Uptown Social",
+       "correct": "right"
+      },
+      {
+       "q": "¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?",
+       "left": "12 de diciembre",
+       "right": "11 de diciembre",
+       "correct": "left"
+      }
+     ],
+     "explain": "¡Felicidades a Daniel y Olivia! Daniel estudió primero en Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre."
+    },
+    {
+     "type": "reveal",
+     "kind": "singer",
+     "visual": "🎤",
+     "prompt": "Identifica a este cantante por las pistas de su carrera.",
+     "clues": [
+      "Hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en la película Yesterday, de 2019.",
+      "Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −.",
+      "Cantó \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\"."
+     ],
+     "answer": "Ed Sheeran",
+     "accept": [
+      "Ed Sheeran",
+      "Sheeran",
+      "Edward Sheeran",
+      "Ed Sheran",
+      "Ed Shearan",
+      "Ed Sheerin"
+     ],
+     "wrong": [
+      "taylor swift",
+      "justin bieber",
+      "harry styles",
+      "shawn mendes",
+      "bruno mars",
+      "ed",
+      "edward",
+      "george ezra",
+      "sam smith"
+     ],
+     "explain": "Ed Sheeran hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en Yesterday (2019). Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −, y entre sus éxitos están \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\" (Wikipedia; Official Charts Company)."
+    },
+    {
+     "type": "order",
+     "kind": "celebrity",
+     "visual": "⚽",
+     "pairScoring": true,
+     "q": "Ordena estos hitos de Lionel Messi, del más antiguo al más reciente.",
+     "items": [
+      "Debuta con el primer equipo del Barcelona",
+      "Gana su primer Balón de Oro",
+      "Gana la Copa América con Argentina",
+      "Capitanea a Argentina hacia el título del Mundial",
+      "Llega al Inter Miami"
+     ],
+     "hint": {
+      "en": "Drag the milestones into order, earliest at the top.",
+      "es": "Arrastra los hitos en orden, el más antiguo arriba."
+     },
+     "explain": "Messi debutó con el primer equipo del Barcelona el 16 de octubre de 2004 y ganó su primer Balón de Oro en diciembre de 2009. Ganó la Copa América con Argentina el 10 de julio de 2021, capitaneó a Argentina hacia el título del Mundial el 18 de diciembre de 2022 y llegó al Inter Miami en julio de 2023 (FC Barcelona; Balón de Oro; FIFA; Wikipedia)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "either-or-pair: Tribute to Liv and Dan: congrats to the newlyweds… | reveal-ladder: Ed Sheeran | order: Put these Lionel Messi milestones in order, earli…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "connections",
+   "poolIndex": 17,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "SUN ___",
+      "words": [
+       "FLOWER",
+       "BURN",
+       "DIAL"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Parts of a flower",
+      "words": [
+       "PETAL",
+       "STEM",
+       "BUD"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Things with a dial",
+      "words": [
+       "COMPASS",
+       "RADIO",
+       "SAFE"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "___ + SOL (al final)",
+      "words": [
+       "GIRA",
+       "PARA",
+       "QUITA"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Partes de una flor",
+      "words": [
+       "PÉTALO",
+       "TALLO",
+       "CAPULLO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Cosas con dial",
+      "words": [
+       "BRÚJULA",
+       "RADIO",
+       "CAJA FUERTE"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: SUN ___ (FLOWER/BURN/DIAL); Parts of a flower (PETAL/STEM/BUD); Things with a dial (COMPASS/RADIO/SAFE)"
+  },
+  "thinkFast": {
+   "format": "part1+part2",
+   "source": "pinned",
+   "via": "THINK_RIDDLES",
+   "part1": {
+    "type": "guesstimate",
+    "points": 250,
+    "en": {
+     "q": "Guesstimate: How many miles is it around the Earth at the equator?",
+     "answer": 24901,
+     "unit": "miles",
+     "min": 0,
+     "max": 50000,
+     "step": 1,
+     "typed": true,
+     "fullWithinPct": 5,
+     "zeroAtPct": 60,
+     "source": "NASA",
+     "explain": "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet).",
+     "start": 0
+    },
+    "es": {
+     "q": "Estimación: ¿Cuántas millas mide la vuelta a la Tierra por el ecuador?",
+     "answer": 24901,
+     "unit": "millas (mi)",
+     "min": 0,
+     "max": 50000,
+     "step": 1,
+     "typed": true,
+     "fullWithinPct": 5,
+     "zeroAtPct": 60,
+     "source": "NASA",
+     "explain": "La distancia alrededor de la Tierra por el ecuador es de unas 24 901 millas (40 075 km) (Hoja de datos de la Tierra de la NASA).",
+     "start": 0
+    }
+   },
+   "part2": {
+    "game": "Path Recall",
+    "points": 750,
+    "plan": {
+     "first": "path",
+     "firstPts": 750,
+     "path": 750,
+     "pathPlay": {
+      "grid": 3,
+      "steps": [
+       14
+      ],
+      "pts": [
+       750
+      ],
+      "mode": "simon",
+      "start": 1,
+      "rows": 4,
+      "score": "table"
+     },
+     "cups": 0,
+     "track": [
+      0,
+      0
+     ],
+     "cap": 750,
+     "scale": 1,
+     "dayTotal": null,
+     "tier": 2,
+     "n": null,
+     "moves": null,
+     "ms": null,
+     "feints": null,
+     "trackPlay": null,
+     "noTrack": true,
+     "dotsOnly": false,
+     "partial": null
+    }
+   },
+   "summary": "guesstimate (250): Guesstimate: How many miles is it around the Earth at the equator? + Path Recall (750)",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Draft, not live. Resolved from branch dec15-day (PR #224) at head f5787c679a3c7ea655ee03e660806a9b2d996ebe. Spotlight Q3 (Messi order), the harder Clusters and the Lucerne pin still awaited Luke's OK when this was generated; rebuild with --status live once PR #224 merges."
+ ]
+}

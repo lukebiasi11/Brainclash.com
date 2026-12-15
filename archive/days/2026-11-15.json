@@ -1,0 +1,723 @@
+{
+ "schema": 1,
+ "date": "2026-11-15",
+ "gameNumber": 24,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 48,
+  "history": 48,
+  "sports": 48,
+  "thinkFast": 50,
+  "connections": 11
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 48,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Banff National Park, Alberta, Canada",
+      "lat": 51.5,
+      "lon": -116,
+      "explain": "Banff National Park, founded in 1885, is Canada's first national park (about 6,641 km²), in the Rocky Mountains of Alberta."
+     },
+     {
+      "name": "Istanbul, Türkiye",
+      "lat": 41.01,
+      "lon": 28.96
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which is larger by area?",
+      "es": "¿Cuál es más grande por superficie?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Canada",
+        "es": "Canadá"
+       },
+       "right": {
+        "en": "Italy",
+        "es": "Italia"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Canada: about 9.98 million km². Italy: about 0.30 million km².",
+        "es": "Canadá: unos 9,98 millones de km². Italia: unos 0,30 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "Germany",
+        "es": "Alemania"
+       },
+       "right": {
+        "en": "Mexico",
+        "es": "México"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Mexico: about 1.96 million km². Germany: about 0.36 million km².",
+        "es": "México: unos 1,96 millones de km². Alemania: unos 0,36 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "India",
+        "es": "India"
+       },
+       "right": {
+        "en": "Egypt",
+        "es": "Egipto"
+       },
+       "correct": "left",
+       "note": {
+        "en": "India: about 3.29 million km². Egypt: about 1.00 million km².",
+        "es": "India: unos 3,29 millones de km². Egipto: unos 1,00 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "Spain",
+        "es": "España"
+       },
+       "right": {
+        "en": "Argentina",
+        "es": "Argentina"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Argentina: about 2.78 million km². Spain: about 0.51 million km².",
+        "es": "Argentina: unos 2,78 millones de km². España: unos 0,51 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "Australia",
+        "es": "Australia"
+       },
+       "right": {
+        "en": "Saudi Arabia",
+        "es": "Arabia Saudita"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Australia: about 7.69 million km². Saudi Arabia: about 2.15 million km².",
+        "es": "Australia: unos 7,69 millones de km². Arabia Saudita: unos 2,15 millones de km²."
+       }
+      }
+     ],
+     "explain": "Total area of countries (Wikipedia, List of countries and dependencies by area). Every pair differs by at least 3x, so it can be reasoned out from common knowledge."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Parque Nacional Banff, Alberta, Canadá",
+      "lat": 51.5,
+      "lon": -116,
+      "explain": "El Parque Nacional Banff, fundado en 1885, es el primer parque nacional de Canadá (unos 6.641 km²), en las Montañas Rocosas de Alberta."
+     },
+     {
+      "name": "Estambul, Turquía",
+      "lat": 41.01,
+      "lon": 28.96
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál es más grande por superficie?",
+     "rounds": [
+      {
+       "left": "Canadá",
+       "right": "Italia",
+       "correct": "left",
+       "note": "Canadá: unos 9,98 millones de km². Italia: unos 0,30 millones de km²."
+      },
+      {
+       "left": "Alemania",
+       "right": "México",
+       "correct": "right",
+       "note": "México: unos 1,96 millones de km². Alemania: unos 0,36 millones de km²."
+      },
+      {
+       "left": "India",
+       "right": "Egipto",
+       "correct": "left",
+       "note": "India: unos 3,29 millones de km². Egipto: unos 1,00 millones de km²."
+      },
+      {
+       "left": "España",
+       "right": "Argentina",
+       "correct": "right",
+       "note": "Argentina: unos 2,78 millones de km². España: unos 0,51 millones de km²."
+      },
+      {
+       "left": "Australia",
+       "right": "Arabia Saudita",
+       "correct": "left",
+       "note": "Australia: unos 7,69 millones de km². Arabia Saudita: unos 2,15 millones de km²."
+      }
+     ],
+     "explain": "Superficie total de los países (Wikipedia, lista de países por superficie). Cada par se diferencia por al menos 3 veces, así que se puede razonar con conocimientos generales."
+    }
+   },
+   "summary": "Banff National Park, Alberta, Canada + Istanbul, Türkiye"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 48,
+   "format": "two-timelines",
+   "theme": "Brands and fun favorites / Fun firsts and crazes",
+   "events": [
+    {
+     "emoji": "🧃",
+     "event": "Edwin Perkins creates Kool-Aid",
+     "year": 1927
+    },
+    {
+     "emoji": "🥡",
+     "event": "Earl Tupper introduces Tupperware",
+     "year": 1946
+    },
+    {
+     "emoji": "❓",
+     "event": "Jeopardy! premieres on NBC",
+     "year": 1964
+    },
+    {
+     "emoji": "🐦",
+     "event": "Angry Birds is released",
+     "year": 2009
+    },
+    {
+     "emoji": "🎢",
+     "event": "The Switchback Railway, Coney Island's first roller coaster, opens",
+     "year": 1884
+    },
+    {
+     "emoji": "🧚",
+     "event": "Peter Pan premieres on stage in London",
+     "year": 1904
+    },
+    {
+     "emoji": "🟠",
+     "event": "Gatorade is developed at the University of Florida",
+     "year": 1965
+    },
+    {
+     "emoji": "🔤",
+     "event": "Wheel of Fortune premieres on NBC",
+     "year": 1975
+    },
+    {
+     "emoji": "👻",
+     "event": "Snapchat launches",
+     "year": 2011
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Brands and fun favorites",
+     "events": [
+      [
+       "🧃",
+       "Edwin Perkins creates Kool-Aid",
+       1927
+      ],
+      [
+       "🥡",
+       "Earl Tupper introduces Tupperware",
+       1946
+      ],
+      [
+       "❓",
+       "Jeopardy! premieres on NBC",
+       1964
+      ],
+      [
+       "🐦",
+       "Angry Birds is released",
+       2009
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Fun firsts and crazes",
+     "events": [
+      [
+       "🎢",
+       "The Switchback Railway, Coney Island's first roller coaster, opens",
+       1884
+      ],
+      [
+       "🧚",
+       "Peter Pan premieres on stage in London",
+       1904
+      ],
+      [
+       "🟠",
+       "Gatorade is developed at the University of Florida",
+       1965
+      ],
+      [
+       "🔤",
+       "Wheel of Fortune premieres on NBC",
+       1975
+      ],
+      [
+       "👻",
+       "Snapchat launches",
+       2011
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Marcas y favoritos divertidos",
+     "events": [
+      [
+       "🧃",
+       "Edwin Perkins crea Kool-Aid",
+       1927
+      ],
+      [
+       "🥡",
+       "Earl Tupper presenta Tupperware",
+       1946
+      ],
+      [
+       "❓",
+       "Se estrena Jeopardy! en NBC",
+       1964
+      ],
+      [
+       "🐦",
+       "Sale Angry Birds",
+       2009
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Primeras veces y modas divertidas",
+     "events": [
+      [
+       "🎢",
+       "Abre el Switchback Railway, la primera montaña rusa de Coney Island",
+       1884
+      ],
+      [
+       "🧚",
+       "Peter Pan se estrena en el teatro en Londres",
+       1904
+      ],
+      [
+       "🟠",
+       "Se crea Gatorade en la Universidad de Florida",
+       1965
+      ],
+      [
+       "🔤",
+       "Se estrena La rueda de la fortuna (Wheel of Fortune) en NBC",
+       1975
+      ],
+      [
+       "👻",
+       "Se lanza Snapchat",
+       2011
+      ]
+     ]
+    }
+   },
+   "summary": "Brands and fun favorites: Edwin Perkins creates Kool-Aid 1927; Earl Tupper introduces Tupperware 1946; Jeopardy! premieres on NBC 1964; Angry Birds is rele… || Fun firsts and crazes: The Switchback Railway, Coney Island's first roller coaster, opens 1884; Peter Pan premieres on stage in London 1904; Gatorade is…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 48,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which team selected French star Victor Wembanyama with the No. 1 pick…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Patrick Mahomes"
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Put these Summer Olympics host cities in order, earliest Ga…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏀",
+     "q": "Which team selected French star Victor Wembanyama with the No. 1 pick in the 2023 NBA Draft?",
+     "options": [
+      "San Antonio Spurs",
+      "Charlotte Hornets",
+      "Houston Rockets",
+      "Detroit Pistons"
+     ],
+     "a": 0,
+     "explain": "The San Antonio Spurs took Victor Wembanyama first overall in the 2023 NBA Draft (June 22, 2023). The Hornets picked second, the Rockets fourth and the Pistons fifth."
+    },
+    {
+     "type": "reveal",
+     "visual": "🏈",
+     "prompt": "Name this football star.",
+     "clues": [
+      "He was the 10th overall pick in the 2017 NFL draft out of Texas Tech, where he led the nation in passing yards as a junior.",
+      "He was named Super Bowl MVP after winning Super Bowl LIV, becoming the youngest quarterback to earn that honor.",
+      "A Kansas City Chiefs quarterback who also won Super Bowls in February 2023 and February 2024."
+     ],
+     "answer": "Patrick Mahomes",
+     "accept": [
+      "Patrick Mahomes",
+      "Mahomes",
+      "Patrick",
+      "Patrick Mahomes II",
+      "Patrick Mahome",
+      "Patrick Mahommes",
+      "Patrick Mahomez",
+      "Patrik Mahomes",
+      "Mahommes",
+      "Mahomes Patrick"
+     ],
+     "exactOnly": [
+      "Patrick"
+     ],
+     "hint": {
+      "en": "Hint: the Kansas City Chiefs quarterback.",
+      "es": "Pista: el mariscal de campo de los Kansas City Chiefs."
+     },
+     "explain": "Mahomes was picked 10th overall in 2017 (Texas Tech, Sammy Baugh Trophy as a junior), won Super Bowl LIV and its MVP award, and led the Chiefs to Super Bowl wins in Feb 2023 and Feb 2024."
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "visual": "🏅",
+     "q": "Put these Summer Olympics host cities in order, earliest Games first.",
+     "items": [
+      "Los Angeles",
+      "Barcelona",
+      "Sydney",
+      "Beijing",
+      "Rio"
+     ],
+     "hint": {
+      "en": "Drag the host cities into order, earliest Games at the top.",
+      "es": "Arrastra las ciudades anfitrionas en orden, los Juegos más antiguos arriba."
+     },
+     "explain": "Los Angeles (1984), Barcelona (1992), Sydney (2000), Beijing (2008), Rio (2016)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏀",
+     "q": "¿Qué equipo eligió a la estrella francesa Victor Wembanyama con la primera selección del Draft de la NBA de 2023?",
+     "options": [
+      "Spurs de San Antonio",
+      "Hornets de Charlotte",
+      "Rockets de Houston",
+      "Pistons de Detroit"
+     ],
+     "a": 0,
+     "explain": "Los Spurs de San Antonio eligieron a Victor Wembanyama en el primer lugar del Draft de la NBA de 2023 (22 de junio de 2023). Los Hornets eligieron segundo, los Rockets cuarto y los Pistons quinto."
+    },
+    {
+     "type": "reveal",
+     "visual": "🏈",
+     "prompt": "Nombra a esta estrella del fútbol americano.",
+     "clues": [
+      "Fue la décima selección global del draft de la NFL de 2017, salido de Texas Tech, donde lideró al país en yardas de pase en su año júnior.",
+      "Fue nombrado MVP del Super Bowl tras ganar el Super Bowl LIV y se convirtió en el mariscal de campo más joven en lograrlo.",
+      "Mariscal de campo de los Kansas City Chiefs que también ganó Super Bowls en febrero de 2023 y febrero de 2024."
+     ],
+     "answer": "Patrick Mahomes",
+     "accept": [
+      "Patrick Mahomes",
+      "Mahomes",
+      "Patrick",
+      "Patrick Mahomes II",
+      "Patrick Mahome",
+      "Patrick Mahommes",
+      "Patrick Mahomez",
+      "Patrik Mahomes",
+      "Mahommes",
+      "Mahomes Patrick"
+     ],
+     "exactOnly": [
+      "Patrick"
+     ],
+     "hint": "Pista: el mariscal de campo de los Kansas City Chiefs.",
+     "explain": "Mahomes fue la décima selección de 2017 (Texas Tech, trofeo Sammy Baugh en su año júnior), ganó el Super Bowl LIV y su MVP, y llevó a los Chiefs a ganar el Super Bowl en febrero de 2023 y febrero de 2024."
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "visual": "🏅",
+     "q": "Ordena estas ciudades sede de los Juegos Olímpicos de verano, los más antiguos primero.",
+     "items": [
+      "Los Ángeles",
+      "Barcelona",
+      "Sídney",
+      "Pekín",
+      "Río"
+     ],
+     "hint": "Arrastra las ciudades anfitrionas en orden, los Juegos más antiguos arriba.",
+     "explain": "Los Ángeles (1984), Barcelona (1992), Sídney (2000), Pekín (2008), Río (2016)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which team selected French star Victor Wembanyama… | reveal-ladder: Patrick Mahomes | team-path-order: Put these Summer Olympics host cities in order, e…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "connections",
+   "poolIndex": 11,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Things with a neck",
+      "words": [
+       "SHIRT",
+       "VASE",
+       "FLASK"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Things with a face",
+      "words": [
+       "CLOCK",
+       "CLIFF",
+       "DICE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Things with a bridge",
+      "words": [
+       "NOSE",
+       "GLASSES",
+       "SONG"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Cosas con cuello",
+      "words": [
+       "CAMISA",
+       "JARRÓN",
+       "FRASCO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Cosas con cara",
+      "words": [
+       "RELOJ",
+       "ACANTILADO",
+       "DADO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Cosas con puente",
+      "words": [
+       "NARIZ",
+       "LENTES",
+       "CANCIÓN"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Things with a neck (SHIRT/VASE/FLASK); Things with a face (CLOCK/CLIFF/DICE); Things with a bridge (NOSE/GLASSES/SONG)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 50,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "On an island, knights always tell the truth and knaves always lie. Alex says: \"Blake is a knave.\" Blake says: \"Alex and I are the same type.\" Is Alex a knight or a knave?",
+     "answers": [
+      "knight",
+      "a knight",
+      "alex is a knight",
+      "alex is the knight",
+      "caballero",
+      "un caballero",
+      "alex es un caballero",
+      "alex es caballero"
+     ],
+     "aliases": [
+      "the knight"
+     ],
+     "wrong": [
+      "knave",
+      "a knave",
+      "alex is a knave",
+      "bribon",
+      "bribón",
+      "un bribon",
+      "un bribón",
+      "alex es un bribon",
+      "alex es un bribón"
+     ],
+     "noSurname": true,
+     "explain": "Suppose Alex were a knave: then Blake is NOT a knave, so Blake is a knight, and Blake's claim that they are the same type would be false, which a knight cannot say. So Alex is a knight, which makes Blake a knave; Blake's false claim (they are the same type) fits a knave."
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "What begins with the letter E, ends with the letter E, but usually contains only one letter?",
+     "answers": [
+      "envelope",
+      "an envelope"
+     ],
+     "aliases": [
+      "the envelope",
+      "envelopes",
+      "a envelope",
+      "sobre",
+      "un sobre",
+      "el sobre"
+     ],
+     "wrong": [
+      "eye",
+      "eagle",
+      "elephant",
+      "eraser",
+      "ojo",
+      "aguila",
+      "águila",
+      "elefante"
+     ],
+     "explain": "An envelope begins and ends with E, and it usually holds just one letter (a piece of mail)."
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Alex dice: \"Blake es un bribón.\" Blake dice: \"Alex y yo somos del mismo tipo.\" ¿Alex es caballero o bribón?",
+     "answers": [
+      "caballero",
+      "un caballero",
+      "alex es un caballero",
+      "alex es caballero",
+      "knight",
+      "a knight",
+      "alex is a knight",
+      "alex is the knight"
+     ],
+     "aliases": [
+      "el caballero"
+     ],
+     "wrong": [
+      "bribón",
+      "bribon",
+      "un bribón",
+      "un bribon",
+      "alex es un bribón",
+      "knave",
+      "a knave",
+      "alex is a knave",
+      "alex es un bribón"
+     ],
+     "noSurname": true,
+     "explain": "Si Alex fuera un bribón, Blake no lo sería, así que Blake sería caballero, y su frase de que son del mismo tipo sería falsa, algo que un caballero no puede decir. Entonces Alex es caballero, Blake es bribón, y la frase falsa de Blake encaja con un bribón."
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "¿Qué palabra en inglés empieza con E, termina con E y normalmente contiene una sola carta?",
+     "answers": [
+      "envelope",
+      "an envelope",
+      "sobre",
+      "un sobre",
+      "el sobre"
+     ],
+     "aliases": [
+      "the envelope",
+      "envelopes",
+      "a envelope",
+      "sobre",
+      "un sobre",
+      "el sobre"
+     ],
+     "wrong": [
+      "eye",
+      "eagle",
+      "elephant",
+      "eraser",
+      "ojo",
+      "aguila",
+      "águila",
+      "elefante"
+     ],
+     "explain": "Envelope empieza y termina con E, y normalmente contiene una sola carta. En español es un sobre."
+    }
+   ],
+   "summary": "Brain Teaser pool #50: logic: On an island, knights always tell the truth and knaves… | riddle: What begins with the letter E, ends with the letter E,…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

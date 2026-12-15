@@ -1,0 +1,772 @@
+{
+ "schema": 1,
+ "date": "2026-11-17",
+ "gameNumber": 26,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 50,
+  "history": 50,
+  "sports": 50,
+  "thinkFast": 52,
+  "anagram": 13
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 50,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Crater Lake, Oregon, USA",
+      "lat": 42.95,
+      "lon": -122.1
+     },
+     {
+      "name": "Neuschwanstein Castle, Germany",
+      "lat": 47.56,
+      "lon": 10.75
+     }
+    ],
+    "mc": {
+     "q": "This is just a fragment of one country's flag. Which country's flag is it?",
+     "options": [
+      "India",
+      "Niger",
+      "Bangladesh",
+      "Sri Lanka"
+     ],
+     "a": 0,
+     "difficulty": "medium",
+     "explain": "The blue 24-spoke wheel (Ashoka Chakra) sits in the center of India's white band.",
+     "img": "flag-fragment-n17"
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Crater Lake, Oregon, USA",
+      "lat": 42.95,
+      "lon": -122.1
+     },
+     {
+      "name": "Neuschwanstein Castle, Germany",
+      "lat": 47.56,
+      "lon": 10.75
+     }
+    ],
+    "mc": {
+     "q": "This is just a fragment of one country's flag. Which country's flag is it?",
+     "options": [
+      "India",
+      "Niger",
+      "Bangladesh",
+      "Sri Lanka"
+     ],
+     "a": 0,
+     "difficulty": "medium",
+     "explain": "The blue 24-spoke wheel (Ashoka Chakra) sits in the center of India's white band.",
+     "img": "flag-fragment-n17"
+    }
+   },
+   "summary": "Crater Lake, Oregon, USA + Neuschwanstein Castle, Germany"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 50,
+   "format": "two-timelines",
+   "theme": "American history / Turning points",
+   "events": [
+    {
+     "emoji": "👖",
+     "event": "Levi Strauss and Jacob Davis receive a patent for blue jeans",
+     "year": 1873
+    },
+    {
+     "emoji": "🇺🇸",
+     "event": "The Pledge of Allegiance is first recited by schoolchildren",
+     "year": 1892
+    },
+    {
+     "emoji": "🕊️",
+     "event": "World War II ends",
+     "year": 1945
+    },
+    {
+     "emoji": "🌎",
+     "event": "The first Earth Day is held",
+     "year": 1970
+    },
+    {
+     "emoji": "💥",
+     "event": "The Gunpowder Plot against Parliament",
+     "year": 1605
+    },
+    {
+     "emoji": "☠️",
+     "event": "The Great Plague of London begins",
+     "year": 1665
+    },
+    {
+     "emoji": "📜",
+     "event": "Treaty of Paris ends the American Revolutionary War",
+     "year": 1783
+    },
+    {
+     "emoji": "🌋",
+     "event": "Mount Tambora erupts",
+     "year": 1815
+    },
+    {
+     "emoji": "👑",
+     "event": "The German Empire is proclaimed",
+     "year": 1871
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "American history",
+     "events": [
+      [
+       "👖",
+       "Levi Strauss and Jacob Davis receive a patent for blue jeans",
+       1873
+      ],
+      [
+       "🇺🇸",
+       "The Pledge of Allegiance is first recited by schoolchildren",
+       1892
+      ],
+      [
+       "🕊️",
+       "World War II ends",
+       1945
+      ],
+      [
+       "🌎",
+       "The first Earth Day is held",
+       1970
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Turning points",
+     "events": [
+      [
+       "💥",
+       "The Gunpowder Plot against Parliament",
+       1605
+      ],
+      [
+       "☠️",
+       "The Great Plague of London begins",
+       1665
+      ],
+      [
+       "📜",
+       "Treaty of Paris ends the American Revolutionary War",
+       1783
+      ],
+      [
+       "🌋",
+       "Mount Tambora erupts",
+       1815
+      ],
+      [
+       "👑",
+       "The German Empire is proclaimed",
+       1871
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Historia de Estados Unidos",
+     "events": [
+      [
+       "👖",
+       "Levi Strauss y Jacob Davis reciben la patente de los jeans",
+       1873
+      ],
+      [
+       "🇺🇸",
+       "Los escolares recitan por primera vez el Juramento a la Bandera",
+       1892
+      ],
+      [
+       "🕊️",
+       "Termina la Segunda Guerra Mundial",
+       1945
+      ],
+      [
+       "🌎",
+       "Se celebra el primer Día de la Tierra",
+       1970
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Puntos de inflexión",
+     "events": [
+      [
+       "💥",
+       "La Conspiración de la Pólvora contra el Parlamento",
+       1605
+      ],
+      [
+       "☠️",
+       "Comienza la Gran Plaga de Londres",
+       1665
+      ],
+      [
+       "📜",
+       "El Tratado de París pone fin a la Guerra de Independencia de EE. UU.",
+       1783
+      ],
+      [
+       "🌋",
+       "Hace erupción el monte Tambora",
+       1815
+      ],
+      [
+       "👑",
+       "Se proclama el Imperio alemán",
+       1871
+      ]
+     ]
+    }
+   },
+   "summary": "American history: Levi Strauss and Jacob Davis receive a patent for blue jeans 1873; The Pledge of Allegiance is first recited by schoolchildren 18… || Turning points: The Gunpowder Plot against Parliament 1605; The Great Plague of London begins 1665; Treaty of Paris ends the American Revolutiona…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 50,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which sweet treat, served with cream, is a famous tradition at the Wi…"
+    },
+    {
+     "slot": 2,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which tennis star won the 2022 US Open at age 19 and became the young…"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each tennis star to the country they play or played for."
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which sweet treat, served with cream, is a famous tradition at the Wimbledon tennis tournament?",
+     "options": [
+      "Strawberries",
+      "Raspberries",
+      "Blueberries",
+      "Cherries"
+     ],
+     "a": 0,
+     "difficulty": "easy",
+     "hint": {
+      "en": "Hint: it is red, sweet, and fans eat it with cream while watching on the grass courts.",
+      "es": "Pista: es roja, dulce y los aficionados la comen con crema mientras ven los partidos en las canchas de césped."
+     },
+     "explain": "Strawberries and cream is the classic Wimbledon snack; fans eat tens of thousands of portions each year."
+    },
+    {
+     "type": "mc",
+     "q": "Which tennis star won the 2022 US Open at age 19 and became the youngest man ever ranked world No. 1?",
+     "options": [
+      "Daniil Medvedev",
+      "Stefanos Tsitsipas",
+      "Carlos Alcaraz",
+      "Alexander Zverev"
+     ],
+     "a": 2,
+     "difficulty": "easy",
+     "explain": "Carlos Alcaraz of Spain won the 2022 US Open at 19 and became the youngest man ever to be ranked world No. 1 (September 2022).",
+     "es": {
+      "q": "¿Qué estrella del tenis ganó el US Open de 2022 a los 19 años y se convirtió en el hombre más joven en ser número 1 del mundo?",
+      "options": [
+       "Daniil Medvedev",
+       "Stefanos Tsitsipas",
+       "Carlos Alcaraz",
+       "Alexander Zverev"
+      ],
+      "explain": "Carlos Alcaraz, de España, ganó el US Open de 2022 a los 19 años y se convirtió en el hombre más joven en llegar al número 1 del mundo (septiembre de 2022)."
+     }
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Match each tennis star to the country they play or played for.",
+     "left": [
+      "Maria Sharapova",
+      "Andy Murray",
+      "Jannik Sinner",
+      "Ash Barty"
+     ],
+     "right": [
+      "Italy",
+      "Russia",
+      "Australia",
+      "Great Britain"
+     ],
+     "pairs": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "difficulty": "medium",
+     "explain": "Sharapova: Russia. Murray: Great Britain. Sinner: Italy. Barty: Australia.",
+     "hint": {
+      "en": "Tap a tennis star, then the country she or he plays or played for, to pair them.",
+      "es": "Toca a una estrella del tenis y luego el país al que representa o representó para emparejarlos."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué fruta, servida con crema, es una tradición famosa del torneo de tenis de Wimbledon?",
+     "options": [
+      "Fresas",
+      "Frambuesas",
+      "Arándanos",
+      "Cerezas"
+     ],
+     "a": 0,
+     "difficulty": "easy",
+     "hint": "Pista: es roja, dulce y los aficionados la comen con crema mientras ven los partidos en las canchas de césped.",
+     "explain": "Las fresas con crema son el refrigerio clásico de Wimbledon; los aficionados comen cientos de miles de porciones cada año."
+    },
+    {
+     "type": "mc",
+     "q": "¿Qué estrella del tenis ganó el US Open de 2022 a los 19 años y se convirtió en el hombre más joven en ser número 1 del mundo?",
+     "options": [
+      "Daniil Medvedev",
+      "Stefanos Tsitsipas",
+      "Carlos Alcaraz",
+      "Alexander Zverev"
+     ],
+     "a": 2,
+     "difficulty": "easy",
+     "explain": "Carlos Alcaraz, de España, ganó el US Open de 2022 a los 19 años y se convirtió en el hombre más joven en llegar al número 1 del mundo (septiembre de 2022).",
+     "es": {
+      "q": "¿Qué estrella del tenis ganó el US Open de 2022 a los 19 años y se convirtió en el hombre más joven en ser número 1 del mundo?",
+      "options": [
+       "Daniil Medvedev",
+       "Stefanos Tsitsipas",
+       "Carlos Alcaraz",
+       "Alexander Zverev"
+      ],
+      "explain": "Carlos Alcaraz, de España, ganó el US Open de 2022 a los 19 años y se convirtió en el hombre más joven en llegar al número 1 del mundo (septiembre de 2022)."
+     }
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Relaciona a cada estrella del tenis con el país al que representa o representó.",
+     "left": [
+      "Maria Sharapova",
+      "Andy Murray",
+      "Jannik Sinner",
+      "Ash Barty"
+     ],
+     "right": [
+      "Italia",
+      "Rusia",
+      "Australia",
+      "Gran Bretaña"
+     ],
+     "pairs": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "difficulty": "medium",
+     "explain": "Sharapova: Rusia. Murray: Gran Bretaña. Sinner: Italia. Barty: Australia.",
+     "hint": "Toca a una estrella del tenis y luego el país al que representa o representó para emparejarlos."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which sweet treat, served with cream, is a famous… | multiple-choice: Which tennis star won the 2022 US Open at age 19… | match: Match each tennis star to the country they play o…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "anagram",
+   "poolIndex": 13,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "PLAYER",
+    "valid": [
+     "parley",
+     "pearly",
+     "player",
+     "replay",
+     "apery",
+     "early",
+     "layer",
+     "leary",
+     "paler",
+     "parle",
+     "payer",
+     "pearl",
+     "plyer",
+     "relay",
+     "repay",
+     "reply",
+     "aery",
+     "aper",
+     "aryl",
+     "earl",
+     "eyra",
+     "leap",
+     "lear",
+     "lyre",
+     "pale",
+     "paly",
+     "pare",
+     "peal",
+     "pear",
+     "play",
+     "plea",
+     "pray",
+     "prey",
+     "pyre",
+     "rale",
+     "real",
+     "reap",
+     "rely",
+     "yare",
+     "year",
+     "yelp",
+     "ale",
+     "alp",
+     "ape",
+     "are",
+     "aye",
+     "ear",
+     "era",
+     "lap",
+     "lar",
+     "lay",
+     "lea",
+     "ley",
+     "lye",
+     "pal",
+     "par",
+     "pay",
+     "pea",
+     "per",
+     "ply",
+     "pry",
+     "pya",
+     "pye",
+     "rap",
+     "ray",
+     "rep",
+     "rya",
+     "rye",
+     "yap",
+     "yar",
+     "yea",
+     "yep"
+    ],
+    "common": [
+     "player",
+     "replay",
+     "early",
+     "layer",
+     "pearl",
+     "relay",
+     "repay",
+     "reply",
+     "earl",
+     "leap",
+     "pale",
+     "pear",
+     "play",
+     "plea",
+     "pray",
+     "prey",
+     "real",
+     "rely",
+     "year",
+     "are",
+     "aye",
+     "ear",
+     "era",
+     "lap",
+     "lay",
+     "pal",
+     "par",
+     "pay",
+     "per",
+     "rap",
+     "ray",
+     "rep",
+     "yea",
+     "yep"
+    ]
+   },
+   "es": {
+    "letters": "PLAYER",
+    "valid": [
+     "parley",
+     "pearly",
+     "player",
+     "replay",
+     "apery",
+     "early",
+     "layer",
+     "leary",
+     "paler",
+     "parle",
+     "payer",
+     "pearl",
+     "plyer",
+     "relay",
+     "repay",
+     "reply",
+     "aery",
+     "aper",
+     "aryl",
+     "earl",
+     "eyra",
+     "leap",
+     "lear",
+     "lyre",
+     "pale",
+     "paly",
+     "pare",
+     "peal",
+     "pear",
+     "play",
+     "plea",
+     "pray",
+     "prey",
+     "pyre",
+     "rale",
+     "real",
+     "reap",
+     "rely",
+     "yare",
+     "year",
+     "yelp",
+     "ale",
+     "alp",
+     "ape",
+     "are",
+     "aye",
+     "ear",
+     "era",
+     "lap",
+     "lar",
+     "lay",
+     "lea",
+     "ley",
+     "lye",
+     "pal",
+     "par",
+     "pay",
+     "pea",
+     "per",
+     "ply",
+     "pry",
+     "pya",
+     "pye",
+     "rap",
+     "ray",
+     "rep",
+     "rya",
+     "rye",
+     "yap",
+     "yar",
+     "yea",
+     "yep"
+    ],
+    "common": [
+     "player",
+     "replay",
+     "early",
+     "layer",
+     "pearl",
+     "relay",
+     "repay",
+     "reply",
+     "earl",
+     "leap",
+     "pale",
+     "pear",
+     "play",
+     "plea",
+     "pray",
+     "prey",
+     "real",
+     "rely",
+     "year",
+     "are",
+     "aye",
+     "ear",
+     "era",
+     "lap",
+     "lay",
+     "pal",
+     "par",
+     "pay",
+     "per",
+     "rap",
+     "ray",
+     "rep",
+     "yea",
+     "yep"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters PLAYER"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 52,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "slider",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Three friends are each either honest (always tells the truth) or a liar (always lies). Kit says: \"Roz is a liar.\" Roz says: \"Sal is a liar.\" Sal says: \"Kit and Roz are both honest.\" Who is honest?",
+     "answers": [
+      "roz",
+      "roz es honesta",
+      "roz dice la verdad",
+      "es roz"
+     ],
+     "aliases": [
+      "roz is honest",
+      "roz is the honest one",
+      "roz tells the truth",
+      "roz is telling the truth",
+      "roz is truthful",
+      "it is roz",
+      "its roz",
+      "roz es la honesta",
+      "roz es sincera",
+      "la honesta es roz"
+     ],
+     "wrong": [
+      "kit",
+      "sal"
+     ],
+     "noSurname": true,
+     "explain": "Step 1: suppose Sal is honest. Then Kit and Roz are both honest. But honest Kit says Roz is a liar, which would be false. That is impossible, so Sal is a liar. Step 2: Roz says Sal is a liar, and that is true, so Roz is honest. Step 3: Kit says Roz is a liar, which is false, so Kit is a liar too. Check: Sal's claim that Kit and Roz are both honest is false, as a liar's claim should be. Only Roz is honest."
+    },
+    {
+     "cat": "fun",
+     "type": "slider",
+     "kind": "guesstimate",
+     "prompt": "Guesstimate: how many marbles are in the jar?",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "answer": 38,
+     "unit": "marbles",
+     "scale": "percent",
+     "per_pct": 5,
+     "typed": true,
+     "image": "assets/tf-n17-marbles.jpg",
+     "explain": "There are exactly 38 marbles."
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Tres amigos son honestos (siempre dicen la verdad) o mentirosos (siempre mienten). Kit dice: \"Roz miente.\" Roz dice: \"Sal miente.\" Sal dice: \"Kit y Roz dicen la verdad.\" ¿Quién es honesto?",
+     "answers": [
+      "roz",
+      "roz es honesta",
+      "roz dice la verdad",
+      "es roz"
+     ],
+     "aliases": [
+      "roz is honest",
+      "roz is the honest one",
+      "roz tells the truth",
+      "roz is telling the truth",
+      "roz is truthful",
+      "it is roz",
+      "its roz",
+      "roz es la honesta",
+      "roz es sincera",
+      "la honesta es roz"
+     ],
+     "wrong": [
+      "kit",
+      "sal"
+     ],
+     "noSurname": true,
+     "explain": "Paso 1: si Sal fuera honesto, Kit y Roz dirían la verdad. Pero Kit diría que Roz miente, y eso sería falso: imposible. Entonces Sal miente. Paso 2: Roz dice que Sal miente, y es cierto, así que Roz es honesta. Paso 3: Kit dice que Roz miente, y eso es falso, así que Kit también miente. Comprobación: lo que dice Sal es falso, como corresponde a un mentiroso. Solo Roz es honesta."
+    },
+    {
+     "cat": "fun",
+     "type": "slider",
+     "kind": "guesstimate",
+     "prompt": "Guesstimate: how many marbles are in the jar?",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "answer": 38,
+     "unit": "marbles",
+     "scale": "percent",
+     "per_pct": 5,
+     "typed": true,
+     "image": "assets/tf-n17-marbles.jpg",
+     "explain": "There are exactly 38 marbles."
+    }
+   ],
+   "summary": "Brain Teaser pool #52: logic: Three friends are each either honest (always tells the… | guesstimate: Guesstimate: how many marbles are in the jar?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

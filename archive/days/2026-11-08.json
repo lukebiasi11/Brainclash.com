@@ -1,0 +1,534 @@
+{
+ "schema": 1,
+ "date": "2026-11-08",
+ "gameNumber": 17,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 39,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Vienna, Austria",
+      "lat": 48.21,
+      "lon": 16.37
+     },
+     {
+      "name": "Melbourne, Australia",
+      "lat": -37.81,
+      "lon": 144.96
+     }
+    ],
+    "mc": {
+     "q": "Which is the largest island in the world?",
+     "options": [
+      "Madagascar",
+      "Borneo",
+      "Greenland",
+      "New Guinea"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Viena, Austria",
+      "lat": 48.21,
+      "lon": 16.37
+     },
+     {
+      "name": "Melbourne, Australia",
+      "lat": -37.81,
+      "lon": 144.96
+     }
+    ],
+    "mc": {
+     "q": "¿Cuál es la isla más grande del mundo?",
+     "options": [
+      "Madagascar",
+      "Borneo",
+      "Groenlandia",
+      "Nueva Guinea"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Vienna, Austria + Melbourne, Australia"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 39,
+   "format": "two-timelines",
+   "theme": "TV landmarks / Famous books",
+   "events": [
+    {
+     "emoji": "🖖",
+     "event": "Star Trek premieres",
+     "year": 1966
+    },
+    {
+     "emoji": "🚁",
+     "event": "M*A*S*H finale airs",
+     "year": 1983
+    },
+    {
+     "emoji": "🍝",
+     "event": "The Sopranos premieres",
+     "year": 1999
+    },
+    {
+     "emoji": "🐉",
+     "event": "Game of Thrones premieres",
+     "year": 2011
+    },
+    {
+     "emoji": "🏝️",
+     "event": "Robinson Crusoe published",
+     "year": 1719
+    },
+    {
+     "emoji": "👻",
+     "event": "A Christmas Carol published",
+     "year": 1843
+    },
+    {
+     "emoji": "🔍",
+     "event": "First Sherlock Holmes story published",
+     "year": 1887
+    },
+    {
+     "emoji": "🧙",
+     "event": "The Hobbit published",
+     "year": 1937
+    },
+    {
+     "emoji": "🐦",
+     "event": "To Kill a Mockingbird published",
+     "year": 1960
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "TV landmarks",
+     "events": [
+      [
+       "🖖",
+       "Star Trek premieres",
+       1966
+      ],
+      [
+       "🚁",
+       "M*A*S*H finale airs",
+       1983
+      ],
+      [
+       "🍝",
+       "The Sopranos premieres",
+       1999
+      ],
+      [
+       "🐉",
+       "Game of Thrones premieres",
+       2011
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Famous books",
+     "events": [
+      [
+       "🏝️",
+       "Robinson Crusoe published",
+       1719
+      ],
+      [
+       "👻",
+       "A Christmas Carol published",
+       1843
+      ],
+      [
+       "🔍",
+       "First Sherlock Holmes story published",
+       1887
+      ],
+      [
+       "🧙",
+       "The Hobbit published",
+       1937
+      ],
+      [
+       "🐦",
+       "To Kill a Mockingbird published",
+       1960
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Hitos de la TV",
+     "events": [
+      [
+       "🖖",
+       "Se estrena Star Trek",
+       1966
+      ],
+      [
+       "🚁",
+       "Se transmite el final de M*A*S*H",
+       1983
+      ],
+      [
+       "🍝",
+       "Se estrena Los Soprano",
+       1999
+      ],
+      [
+       "🐉",
+       "Se estrena Game of Thrones (Juego de tronos)",
+       2011
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Libros famosos",
+     "events": [
+      [
+       "🏝️",
+       "Se publica Robinson Crusoe",
+       1719
+      ],
+      [
+       "👻",
+       "Se publica Cuento de Navidad",
+       1843
+      ],
+      [
+       "🔍",
+       "Se publica la primera historia de Sherlock Holmes",
+       1887
+      ],
+      [
+       "🧙",
+       "Se publica El hobbit",
+       1937
+      ],
+      [
+       "🐦",
+       "Se publica Matar a un ruiseñor",
+       1960
+      ]
+     ]
+    }
+   },
+   "summary": "TV landmarks: Star Trek premieres 1966; M*A*S*H finale airs 1983; The Sopranos premieres 1999; Game of Thrones premieres 2011 || Famous books: Robinson Crusoe published 1719; A Christmas Carol published 1843; First Sherlock Holmes story published 1887; The Hobbit publishe…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 39,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": "which-first",
+     "subject": "Which happened first?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "jersey-number",
+     "subject": "No. 4 — Green Bay Packers quarterback, the only player to win three s…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "In an ordinary singles tennis rally (not wheelchair tennis), your opp…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "kind": "which-first",
+     "q": "Which happened first?",
+     "options": [
+      "Serena Williams wins her first US Open singles title",
+      "Lionel Messi wins the men’s World Cup with Argentina"
+     ],
+     "a": 0,
+     "explain": "Serena Williams won her first US Open singles title in 1999; Lionel Messi won the men’s World Cup with Argentina in 2022."
+    },
+    {
+     "type": "text",
+     "kind": "jersey-number",
+     "visual": true,
+     "img": "sports-m01-d8-q2",
+     "q": "No. 4 — Green Bay Packers quarterback, the only player to win three straight NFL MVP awards. Who?",
+     "answers": [
+      "brett favre",
+      "favre"
+     ],
+     "aliases": [
+      "bret favre",
+      "brett farve",
+      "farve"
+     ],
+     "given": [
+      "brett",
+      "bret"
+     ],
+     "wrong": [
+      "packers",
+      "green bay"
+     ],
+     "explain": "Brett Favre won three consecutive AP MVP awards with Green Bay."
+    },
+    {
+     "type": "text",
+     "q": "In an ordinary singles tennis rally (not wheelchair tennis), your opponent’s shot bounces twice on your side before you return it. Who wins the point?",
+     "answers": [
+      "your opponent",
+      "opponent"
+     ],
+     "wrong": [
+      "you"
+     ],
+     "explain": "Your opponent wins the point. USTA permits one bounce in ordinary tennis; wheelchair tennis differs."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "kind": "which-first",
+     "q": "¿Qué pasó primero?",
+     "options": [
+      "Serena Williams gana su primer título de individuales del US Open",
+      "Lionel Messi gana la Copa del Mundo masculina con Argentina"
+     ],
+     "a": 0,
+     "explain": "Serena Williams ganó su primer título de individuales del US Open en 1999; Lionel Messi ganó la Copa del Mundo masculina con Argentina en 2022."
+    },
+    {
+     "type": "text",
+     "kind": "jersey-number",
+     "visual": true,
+     "img": "sports-m01-d8-q2",
+     "q": "N.º 4 — mariscal de campo de los Green Bay Packers, el único jugador que ganó tres premios MVP de la NFL seguidos. ¿Quién es?",
+     "answers": [
+      "brett favre",
+      "favre"
+     ],
+     "aliases": [
+      "bret favre",
+      "brett farve",
+      "farve"
+     ],
+     "given": [
+      "brett",
+      "bret"
+     ],
+     "wrong": [
+      "packers",
+      "green bay"
+     ],
+     "explain": "Brett Favre ganó tres MVP de AP consecutivos con Green Bay."
+    },
+    {
+     "type": "text",
+     "q": "En un peloteo normal de individuales (no tenis en silla de ruedas), el tiro de tu oponente bota dos veces en tu lado antes de que lo devuelvas. ¿Quién gana el punto?",
+     "answers": [
+      "tu oponente",
+      "oponente"
+     ],
+     "wrong": [
+      "tú",
+      "yo",
+      "you"
+     ],
+     "explain": "Gana tu oponente. En el tenis normal solo se permite un bote; el tenis en silla de ruedas es distinto.",
+     "aliases": [
+      "your opponent",
+      "opponent",
+      "tu rival",
+      "rival"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which happened first? | typed-answer: No. 4 — Green Bay Packers quarterback, the only p… | typed-answer: In an ordinary singles tennis rally (not wheelcha…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordFlip",
+   "poolIndex": 10,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "PUMPKIN",
+     "definition",
+     "A harvest favourite with a tough outer shell"
+    ],
+    [
+     "RAINBOW",
+     "definition",
+     "A fleeting display with a full spectrum"
+    ],
+    [
+     "GIRAFFE",
+     "definition",
+     "A spotted browser with a lofty outlook"
+    ],
+    [
+     "PICKLE",
+     "definition",
+     "A tangy guest in a sandwich"
+    ],
+    [
+     "CACTUS",
+     "definition",
+     "A slow grower with built-in defences"
+    ],
+    [
+     "WALRUS",
+     "definition",
+     "A heavyweight that lounges near icy seas"
+    ]
+   ],
+   "es": [
+    [
+     "CALABAZA",
+     "definition",
+     "Una favorita de la cosecha con una cáscara dura."
+    ],
+    [
+     "ARCOÍRIS",
+     "definition",
+     "Un espectáculo pasajero de muchos colores."
+    ],
+    [
+     "JIRAFA",
+     "definition",
+     "Un animal de manchas con una vista desde las alturas."
+    ],
+    [
+     "PEPINILLO",
+     "definition",
+     "Un acompañante ácido en un sándwich."
+    ],
+    [
+     "CACTUS",
+     "definition",
+     "Crece despacio y tiene sus propias defensas."
+    ],
+    [
+     "MORSA",
+     "definition",
+     "Un peso pesado que descansa junto a mares helados."
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: PUMPKIN, RAINBOW, GIRAFFE, PICKLE, CACTUS, WALRUS"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 19,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "An ice-cream shop has vanilla, chocolate, strawberry and mint. You choose two DIFFERENT flavours. Swapping their order does not make a new pair. How many pairs can you choose?",
+     "answers": [
+      "6",
+      "six",
+      "6 pairs",
+      "six pairs"
+     ],
+     "explain": "vanilla–chocolate, vanilla–strawberry, vanilla–mint, chocolate–strawberry, chocolate–mint, strawberry–mint."
+    },
+    {
+     "q": "Ava, Ben and Cy finish a race with no ties. Ava isn’t first. Ben finishes ahead of Cy. Who finishes first?",
+     "answers": [
+      "ben",
+      "ben finishes first"
+     ],
+     "wrong": [
+      "ava",
+      "cy"
+     ],
+     "explain": "Ava cannot be first; Cy cannot be first because Ben is ahead; Ben must be first."
+    }
+   ],
+   "es": [
+    {
+     "q": "Una heladería tiene vainilla, chocolate, fresa y menta. Eliges dos sabores DIFERENTES. Cambiar el orden no crea un par nuevo. ¿Cuántos pares puedes elegir?",
+     "answers": [
+      "6",
+      "seis",
+      "6 pares",
+      "seis pares"
+     ],
+     "explain": "vainilla–chocolate, vainilla–fresa, vainilla–menta, chocolate–fresa, chocolate–menta, fresa–menta.",
+     "aliases": [
+      "six",
+      "6 pairs",
+      "six pairs"
+     ]
+    },
+    {
+     "q": "Ava, Ben y Cy terminan una carrera sin empates. Ava no queda primera. Ben termina antes que Cy. ¿Quién termina primero?",
+     "answers": [
+      "ben",
+      "ben termina primero"
+     ],
+     "wrong": [
+      "ava",
+      "cy"
+     ],
+     "explain": "Ava no puede quedar primera; Cy no puede quedar primero porque Ben va adelante; Ben tiene que quedar primero.",
+     "aliases": [
+      "ben finishes first"
+     ]
+    }
+   ],
+   "summary": "Brain Teaser pool #19: q: An ice-cream shop has vanilla, chocolate, strawberry a… | q: Ava, Ben and Cy finish a race with no ties. Ava isn’t…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Pool indexes match the code as it stood at the end of this day. The Spotlight text was edited in place after the day aired; the archive holds the latest text."
+ ]
+}

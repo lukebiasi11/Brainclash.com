@@ -1,0 +1,587 @@
+{
+ "schema": 1,
+ "date": "2026-12-14",
+ "gameNumber": 53,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 80,
+  "history": 81,
+  "sports": 79
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 80,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Bali, Indonesia",
+      "lat": -8.409,
+      "lon": 115.189
+     },
+     {
+      "name": "Salar de Uyuni, Bolivia",
+      "lat": -20.1338,
+      "lon": -67.4891
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Bali, Indonesia",
+      "lat": -8.409,
+      "lon": 115.189
+     },
+     {
+      "name": "Salar de Uyuni, Bolivia",
+      "lat": -20.1338,
+      "lon": -67.4891
+     }
+    ]
+   },
+   "summary": "Bali, Indonesia + Salar de Uyuni, Bolivia"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 81,
+   "format": "timeline-5",
+   "theme": "News stories the world followed",
+   "events": [
+    {
+     "emoji": "🏛️",
+     "event": "President Bill Clinton is impeached by the House of Representatives",
+     "year": 1998
+    },
+    {
+     "emoji": "🪖",
+     "event": "Saddam Hussein is captured by US forces",
+     "year": 2003
+    },
+    {
+     "emoji": "🕺",
+     "event": "Michael Jackson dies",
+     "year": 2009
+    },
+    {
+     "emoji": "🌊",
+     "event": "A huge earthquake and tsunami strike Japan",
+     "year": 2011
+    },
+    {
+     "emoji": "🗳️",
+     "event": "Donald Trump is elected US president for the first time",
+     "year": 2016
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "News stories the world followed",
+    "events": [
+     [
+      "🏛️",
+      "President Bill Clinton is impeached by the House of Representatives",
+      1998
+     ],
+     [
+      "🪖",
+      "Saddam Hussein is captured by US forces",
+      2003
+     ],
+     [
+      "🕺",
+      "Michael Jackson dies",
+      2009
+     ],
+     [
+      "🌊",
+      "A huge earthquake and tsunami strike Japan",
+      2011
+     ],
+     [
+      "🗳️",
+      "Donald Trump is elected US president for the first time",
+      2016
+     ]
+    ],
+    "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). U.S. forces captured Saddam Hussein near Tikrit on December 13, 2003 (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Donald Trump was elected president of the United States for the first time on November 8, 2016 (Wikipedia)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Noticias que el mundo siguió",
+    "events": [
+     [
+      "🏛️",
+      "El presidente Bill Clinton es sometido a juicio político por la Cámara de Representantes",
+      1998
+     ],
+     [
+      "🪖",
+      "Saddam Hussein es capturado por las fuerzas de EE. UU.",
+      2003
+     ],
+     [
+      "🕺",
+      "Muere Michael Jackson",
+      2009
+     ],
+     [
+      "🌊",
+      "Un enorme terremoto y tsunami golpean Japón",
+      2011
+     ],
+     [
+      "🗳️",
+      "Donald Trump es elegido presidente de EE. UU. por primera vez",
+      2016
+     ]
+    ],
+    "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos por primera vez el 8 de noviembre de 2016 (Wikipedia)."
+   },
+   "summary": "News stories the world followed: President Bill Clinton is impeached by the House of Representatives 1998; Saddam Hussein is captured by US forces 2003; Michael Jackson dies 2009; A huge earthquake and tsunami strike Japan 2011; Donald Trump is elected US president for the first time 2016"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 79,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "either-or-pair",
+     "type": "pair",
+     "kind": "singer",
+     "subject": "Which came first?: Taylor Swift releases \"Love Story\""
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": "celebrity",
+     "subject": "Zendaya"
+    },
+    {
+     "slot": 3,
+     "style": "career-path",
+     "type": "reveal",
+     "kind": "celebrity",
+     "subject": "Mohamed Salah"
+    }
+   ],
+   "en": [
+    {
+     "type": "pair",
+     "kind": "singer",
+     "visual": "🎤",
+     "prompt": {
+      "en": "Which came first?",
+      "es": "¿Cuál ocurrió primero?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Taylor Swift releases \"Love Story\"",
+        "es": "Taylor Swift lanza \"Love Story\""
+       },
+       "right": {
+        "en": "Taylor Swift releases \"Shake It Off\"",
+        "es": "Taylor Swift lanza \"Shake It Off\""
+       },
+       "correct": "left",
+       "note": {
+        "en": "\"Love Story\": September 12, 2008. \"Shake It Off\": August 18, 2014.",
+        "es": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
+       }
+      },
+      {
+       "left": {
+        "en": "Taylor Swift opens the Eras Tour",
+        "es": "Taylor Swift comienza The Eras Tour"
+       },
+       "right": {
+        "en": "Taylor Swift wins Album of the Year for Fearless",
+        "es": "Taylor Swift gana el Álbum del Año por Fearless"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Fearless wins Album of the Year: January 31, 2010. Eras Tour opens: March 17, 2023.",
+        "es": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
+       }
+      },
+      {
+       "left": {
+        "en": "Taylor Swift releases the album Midnights",
+        "es": "Taylor Swift lanza el álbum Midnights"
+       },
+       "right": {
+        "en": "Taylor Swift releases the album Folklore",
+        "es": "Taylor Swift lanza el álbum Folklore"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Folklore: July 24, 2020. Midnights: October 21, 2022.",
+        "es": "Folklore: 24 de julio de 2020. Midnights: 21 de octubre de 2022."
+       }
+      },
+      {
+       "left": {
+        "en": "Taylor Swift releases the album Reputation",
+        "es": "Taylor Swift lanza el álbum Reputation"
+       },
+       "right": {
+        "en": "Taylor Swift releases the album Lover",
+        "es": "Taylor Swift lanza el álbum Lover"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Reputation: November 10, 2017. Lover: August 23, 2019.",
+        "es": "Reputation: 10 de noviembre de 2017. Lover: 23 de agosto de 2019."
+       }
+      },
+      {
+       "left": {
+        "en": "Taylor Swift releases the album The Life of a Showgirl",
+        "es": "Taylor Swift lanza el álbum The Life of a Showgirl"
+       },
+       "right": {
+        "en": "Taylor Swift announces her engagement to Travis Kelce",
+        "es": "Taylor Swift anuncia su compromiso con Travis Kelce"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Engagement announced: August 26, 2025. The Life of a Showgirl album was released on October 3, 2025.",
+        "es": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió el 3 de octubre de 2025."
+       }
+      }
+     ],
+     "explain": "\"Love Story\" came out September 12, 2008; Fearless won Album of the Year on January 31, 2010; \"Shake It Off\" came out August 18, 2014; Reputation November 10, 2017; Lover August 23, 2019; Folklore July 24, 2020; Midnights October 21, 2022; the Eras Tour opened March 17, 2023. She announced her engagement on August 26, 2025, and The Life of a Showgirl followed on October 3, 2025."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "visual": "🌟",
+     "prompt": "Name this star from her career clues.",
+     "clues": [
+      "She got her start on Disney Channel sitcoms, including Shake It Up and K.C. Undercover.",
+      "She won two Emmys for playing Rue on the HBO drama Euphoria.",
+      "She plays MJ in the Spider-Man movies and starred in the tennis drama Challengers."
+     ],
+     "answer": "Zendaya",
+     "accept": [
+      "Zendaya",
+      "Zendaya Coleman",
+      "Zendya",
+      "Zendayah"
+     ],
+     "wrong": [
+      "tom holland",
+      "rue",
+      "mj",
+      "coleman",
+      "zenday"
+     ],
+     "explain": "Zendaya got her start on the Disney Channel sitcoms Shake It Up and K.C. Undercover, won two Primetime Emmys for playing Rue Bennett on Euphoria, and plays MJ in the Spider-Man movies. She also starred in Challengers (Television Academy; Wikipedia)."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "visual": "⚽",
+     "prompt": "Name this soccer star from his career stops, in order.",
+     "clues": [
+      "He began his senior career in Egypt, then moved to Basel in Switzerland in 2012 and won two Swiss league titles.",
+      "He joined Chelsea in 2014, was loaned to Fiorentina and then Roma, and starred for Roma before moving to Liverpool in 2017.",
+      "The Premier League's all-time top foreign scorer, a former Liverpool star who signed with Trabzonspor in August 2026."
+     ],
+     "answer": "Mohamed Salah",
+     "accept": [
+      "Mohamed Salah",
+      "Salah",
+      "Mo Salah",
+      "Mohammed Salah",
+      "Muhammad Salah"
+     ],
+     "wrong": [
+      "sadio mane",
+      "firmino",
+      "liverpool",
+      "mohamed",
+      "mohammed",
+      "mo",
+      "mohamed ali",
+      "salahuddin",
+      "cristiano ronaldo"
+     ],
+     "explain": "Mohamed Salah played for El Mokawloon, Basel, Chelsea, Fiorentina (loan), Roma and Liverpool, and is the Premier League's all-time top foreign scorer. He signed with Trabzonspor on Aug 6, 2026 (Reuters; Guinness World Records; Wikipedia)."
+    }
+   ],
+   "es": [
+    {
+     "type": "pair",
+     "kind": "singer",
+     "visual": "🎤",
+     "prompt": "¿Cuál ocurrió primero?",
+     "rounds": [
+      {
+       "left": "Taylor Swift lanza \"Love Story\"",
+       "right": "Taylor Swift lanza \"Shake It Off\"",
+       "correct": "left",
+       "note": "\"Love Story\": 12 de septiembre de 2008. \"Shake It Off\": 18 de agosto de 2014."
+      },
+      {
+       "left": "Taylor Swift comienza The Eras Tour",
+       "right": "Taylor Swift gana el Álbum del Año por Fearless",
+       "correct": "right",
+       "note": "Fearless gana el Álbum del Año: 31 de enero de 2010. Inicio de The Eras Tour: 17 de marzo de 2023."
+      },
+      {
+       "left": "Taylor Swift lanza el álbum Midnights",
+       "right": "Taylor Swift lanza el álbum Folklore",
+       "correct": "right",
+       "note": "Folklore: 24 de julio de 2020. Midnights: 21 de octubre de 2022."
+      },
+      {
+       "left": "Taylor Swift lanza el álbum Reputation",
+       "right": "Taylor Swift lanza el álbum Lover",
+       "correct": "left",
+       "note": "Reputation: 10 de noviembre de 2017. Lover: 23 de agosto de 2019."
+      },
+      {
+       "left": "Taylor Swift lanza el álbum The Life of a Showgirl",
+       "right": "Taylor Swift anuncia su compromiso con Travis Kelce",
+       "correct": "right",
+       "note": "Compromiso anunciado: 26 de agosto de 2025. El álbum The Life of a Showgirl salió el 3 de octubre de 2025."
+      }
+     ],
+     "explain": "\"Love Story\" salió el 12 de septiembre de 2008; Fearless ganó el Álbum del Año el 31 de enero de 2010; \"Shake It Off\" salió el 18 de agosto de 2014; Reputation el 10 de noviembre de 2017; Lover el 23 de agosto de 2019; Folklore el 24 de julio de 2020; Midnights el 21 de octubre de 2022; The Eras Tour comenzó el 17 de marzo de 2023. Anunció su compromiso el 26 de agosto de 2025 y The Life of a Showgirl llegó el 3 de octubre de 2025."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "visual": "🌟",
+     "prompt": "Identifica a esta estrella por las pistas de su carrera.",
+     "clues": [
+      "Empezó en comedias de Disney Channel, como Shake It Up y K.C. Undercover.",
+      "Ganó dos premios Emmy por interpretar a Rue en el drama de HBO Euphoria.",
+      "Interpreta a MJ en las películas de Spider-Man y protagonizó el drama de tenis Challengers."
+     ],
+     "answer": "Zendaya",
+     "accept": [
+      "Zendaya",
+      "Zendaya Coleman",
+      "Zendya",
+      "Zendayah"
+     ],
+     "wrong": [
+      "tom holland",
+      "rue",
+      "mj",
+      "coleman",
+      "zenday"
+     ],
+     "explain": "Zendaya empezó en las comedias de Disney Channel Shake It Up y K.C. Undercover, ganó dos premios Emmy por interpretar a Rue Bennett en Euphoria e interpreta a MJ en las películas de Spider-Man. También protagonizó Challengers (Television Academy; Wikipedia)."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "visual": "⚽",
+     "prompt": "Identifica a esta estrella del fútbol por las etapas de su carrera, en orden.",
+     "clues": [
+      "Comenzó su carrera profesional en Egipto, luego se fue al Basel, de Suiza, en 2012 y ganó dos títulos de la liga suiza.",
+      "Llegó al Chelsea en 2014, fue cedido a la Fiorentina y luego a la Roma, y brilló en la Roma antes de pasar al Liverpool en 2017.",
+      "El máximo goleador extranjero de la historia de la Premier League, exestrella del Liverpool que firmó con el Trabzonspor en agosto de 2026."
+     ],
+     "answer": "Mohamed Salah",
+     "accept": [
+      "Mohamed Salah",
+      "Salah",
+      "Mo Salah",
+      "Mohammed Salah",
+      "Muhammad Salah"
+     ],
+     "wrong": [
+      "sadio mane",
+      "firmino",
+      "liverpool",
+      "mohamed",
+      "mohammed",
+      "mo",
+      "mohamed ali",
+      "salahuddin",
+      "cristiano ronaldo"
+     ],
+     "explain": "Mohamed Salah jugó en El Mokawloon, el Basel, el Chelsea, la Fiorentina (cedido), la Roma y el Liverpool, y es el máximo goleador extranjero de la historia de la Premier League. Firmó con el Trabzonspor el 6 de agosto de 2026 (Reuters; Guinness World Records; Wikipedia)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "either-or-pair: Which came first?: Taylor Swift releases \"Love St… | reveal-ladder: Zendaya | career-path: Mohamed Salah"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "fresh-queue",
+   "poolList": "wordBridge",
+   "poolIndex": 0,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "HOT",
+     "HOUSE",
+     "DOG"
+    ],
+    [
+     "OVER",
+     "PHONE",
+     "HEAD"
+    ],
+    [
+     "SUN",
+     "HOUSE",
+     "LIGHT"
+    ],
+    [
+     "LAND",
+     "DOWN",
+     "MARK"
+    ],
+    [
+     "FOOT",
+     "POINT",
+     "BALL"
+    ],
+    [
+     "TOOTH",
+     "POCKET",
+     "PICK"
+    ]
+   ],
+   "es": [
+    [
+     "HOT",
+     "HOUSE",
+     "DOG"
+    ],
+    [
+     "OVER",
+     "PHONE",
+     "HEAD"
+    ],
+    [
+     "SUN",
+     "HOUSE",
+     "LIGHT"
+    ],
+    [
+     "LAND",
+     "DOWN",
+     "MARK"
+    ],
+    [
+     "FOOT",
+     "POINT",
+     "BALL"
+    ],
+    [
+     "TOOTH",
+     "POCKET",
+     "PICK"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: HOT-HOUSE-DOG, OVER-PHONE-HEAD, SUN-HOUSE-LIGHT, LAND-DOWN-MARK, FOOT-POINT-BALL, TOOTH-POCKET-PICK"
+  },
+  "thinkFast": {
+   "format": "part1+part2",
+   "source": "pinned",
+   "via": "THINK_RIDDLES",
+   "part1": {
+    "type": "riddle",
+    "points": 250,
+    "en": {
+     "q": "What is always in front of you, but you can never see it?",
+     "answers": [
+      "the future",
+      "future",
+      "your future",
+      "my future",
+      "tomorrow"
+     ],
+     "aliases": [],
+     "wrong": [],
+     "explain": "The future. It is always ahead of you, but it has not happened yet, so you can never see it."
+    },
+    "es": {
+     "q": "¿Qué tienes siempre delante de ti, pero nunca puedes ver?",
+     "answers": [
+      "el futuro",
+      "futuro",
+      "tu futuro",
+      "mi futuro",
+      "mañana",
+      "el mañana"
+     ],
+     "aliases": [],
+     "wrong": [],
+     "explain": "El futuro. Siempre está delante de ti, pero todavía no ha ocurrido, así que nunca puedes verlo."
+    }
+   },
+   "part2": {
+    "game": "Track the Dot",
+    "points": 750,
+    "plan": {
+     "first": "dots",
+     "firstPts": 0,
+     "path": 0,
+     "pathPlay": null,
+     "cups": 0,
+     "track": [
+      375,
+      375
+     ],
+     "cap": 750,
+     "scale": 1,
+     "dayTotal": null,
+     "tier": 2,
+     "n": null,
+     "moves": null,
+     "ms": null,
+     "feints": null,
+     "trackPlay": [
+      {
+       "dots": 11,
+       "targets": 2,
+       "speed": 340,
+       "secs": 6,
+       "turnSecs": 1.4,
+       "weave": false
+      },
+      {
+       "dots": 13,
+       "targets": 2,
+       "speed": 370,
+       "secs": 6.5,
+       "turnSecs": 1.1,
+       "weave": false
+      }
+     ],
+     "noTrack": false,
+     "dotsOnly": true,
+     "partial": [
+      150
+     ]
+    }
+   },
+   "summary": "riddle (250): What is always in front of you, but you can never see it? + Track the Dot (750)",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

@@ -1,0 +1,704 @@
+{
+ "schema": 1,
+ "date": "2026-11-14",
+ "gameNumber": 23,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 47,
+  "history": 47,
+  "sports": 47,
+  "thinkFast": 49,
+  "wordBridge": 11
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 47,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Key West, Florida, USA",
+      "lat": 24.56,
+      "lon": -81.78
+     },
+     {
+      "name": "New Orleans, Louisiana, USA",
+      "lat": 29.95,
+      "lon": -90.07
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which is farther NORTH?",
+      "es": "¿Cuál está más al NORTE?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Jacksonville",
+        "es": "Jacksonville"
+       },
+       "right": {
+        "en": "Winnipeg",
+        "es": "Winnipeg"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Winnipeg 49.9°N vs Jacksonville 30.3°N.",
+        "es": "Winnipeg: 49,9°N. Jacksonville: 30,3°N."
+       }
+      },
+      {
+       "left": {
+        "en": "Bangkok",
+        "es": "Bangkok"
+       },
+       "right": {
+        "en": "Brisbane",
+        "es": "Brisbane"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Bangkok 13.8°N vs Brisbane 27.5°S (south of the equator).",
+        "es": "Bangkok: 13,8°N. Brisbane: 27,5°S (al sur del ecuador)."
+       }
+      },
+      {
+       "left": {
+        "en": "Taipei",
+        "es": "Taipéi"
+       },
+       "right": {
+        "en": "Tel Aviv",
+        "es": "Tel Aviv"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Tel Aviv 32.1°N vs Taipei 25.0°N.",
+        "es": "Tel Aviv: 32,1°N. Taipéi: 25,0°N."
+       }
+      },
+      {
+       "left": {
+        "en": "Halifax",
+        "es": "Halifax"
+       },
+       "right": {
+        "en": "Milwaukee",
+        "es": "Milwaukee"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Halifax 44.6°N vs Milwaukee 43.1°N.",
+        "es": "Halifax: 44,6°N. Milwaukee: 43,1°N."
+       }
+      },
+      {
+       "left": {
+        "en": "Baghdad",
+        "es": "Bagdad"
+       },
+       "right": {
+        "en": "Albuquerque",
+        "es": "Albuquerque"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Albuquerque 35.1°N vs Baghdad 33.3°N.",
+        "es": "Albuquerque: 35,1°N. Bagdad: 33,3°N."
+       }
+      }
+     ],
+     "explain": "Latitudes from Wikipedia city pages. Surprise: Albuquerque is farther north than Baghdad, and Halifax is farther north than Milwaukee."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Cayo Hueso (Key West), Florida, EE. UU.",
+      "lat": 24.56,
+      "lon": -81.78
+     },
+     {
+      "name": "Nueva Orleans, Luisiana, EE. UU.",
+      "lat": 29.95,
+      "lon": -90.07
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál está más al NORTE?",
+     "rounds": [
+      {
+       "left": "Jacksonville",
+       "right": "Winnipeg",
+       "correct": "right",
+       "note": "Winnipeg: 49,9°N. Jacksonville: 30,3°N."
+      },
+      {
+       "left": "Bangkok",
+       "right": "Brisbane",
+       "correct": "left",
+       "note": "Bangkok: 13,8°N. Brisbane: 27,5°S (al sur del ecuador)."
+      },
+      {
+       "left": "Taipéi",
+       "right": "Tel Aviv",
+       "correct": "right",
+       "note": "Tel Aviv: 32,1°N. Taipéi: 25,0°N."
+      },
+      {
+       "left": "Halifax",
+       "right": "Milwaukee",
+       "correct": "left",
+       "note": "Halifax: 44,6°N. Milwaukee: 43,1°N."
+      },
+      {
+       "left": "Bagdad",
+       "right": "Albuquerque",
+       "correct": "right",
+       "note": "Albuquerque: 35,1°N. Bagdad: 33,3°N."
+      }
+     ],
+     "explain": "Latitudes de las páginas de Wikipedia de cada ciudad. Sorpresa: Albuquerque está más al norte que Bagdad, y Halifax está más al norte que Milwaukee."
+    }
+   },
+   "summary": "Key West, Florida, USA + New Orleans, Louisiana, USA"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 47,
+   "format": "two-timelines",
+   "theme": "Fun favorites / Famous firsts and big moments",
+   "events": [
+    {
+     "emoji": "🚗",
+     "event": "Ford introduces the Mustang",
+     "year": 1964
+    },
+    {
+     "emoji": "📺",
+     "event": "The sports network ESPN launches",
+     "year": 1979
+    },
+    {
+     "emoji": "🎤",
+     "event": "The Fresh Prince of Bel-Air premieres on NBC",
+     "year": 1990
+    },
+    {
+     "emoji": "🪖",
+     "event": "The Mandalorian premieres",
+     "year": 2019
+    },
+    {
+     "emoji": "🦸",
+     "event": "Wonder Woman debuts in All Star Comics",
+     "year": 1941
+    },
+    {
+     "emoji": "🛒",
+     "event": "Sam Walton opens the first Walmart in Rogers, Arkansas",
+     "year": 1962
+    },
+    {
+     "emoji": "🐸",
+     "event": "The Muppet Show premieres",
+     "year": 1976
+    },
+    {
+     "emoji": "📡",
+     "event": "Cartoon Network launches",
+     "year": 1992
+    },
+    {
+     "emoji": "🏈",
+     "event": "The Patriots beat the Falcons in Super Bowl LI after the biggest comeback in Super Bowl history",
+     "year": 2017
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Fun favorites",
+     "events": [
+      [
+       "🚗",
+       "Ford introduces the Mustang",
+       1964
+      ],
+      [
+       "📺",
+       "The sports network ESPN launches",
+       1979
+      ],
+      [
+       "🎤",
+       "The Fresh Prince of Bel-Air premieres on NBC",
+       1990
+      ],
+      [
+       "🪖",
+       "The Mandalorian premieres",
+       2019
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Famous firsts and big moments",
+     "events": [
+      [
+       "🦸",
+       "Wonder Woman debuts in All Star Comics",
+       1941
+      ],
+      [
+       "🛒",
+       "Sam Walton opens the first Walmart in Rogers, Arkansas",
+       1962
+      ],
+      [
+       "🐸",
+       "The Muppet Show premieres",
+       1976
+      ],
+      [
+       "📡",
+       "Cartoon Network launches",
+       1992
+      ],
+      [
+       "🏈",
+       "The Patriots beat the Falcons in Super Bowl LI after the biggest comeback in Super Bowl history",
+       2017
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Favoritos divertidos",
+     "events": [
+      [
+       "🚗",
+       "Ford presenta el Mustang",
+       1964
+      ],
+      [
+       "📺",
+       "Se lanza la cadena deportiva ESPN",
+       1979
+      ],
+      [
+       "🎤",
+       "Se estrena El príncipe del rap en NBC",
+       1990
+      ],
+      [
+       "🪖",
+       "Se estrena The Mandalorian",
+       2019
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Famosas primeras veces y grandes momentos",
+     "events": [
+      [
+       "🦸",
+       "La Mujer Maravilla debuta en All Star Comics",
+       1941
+      ],
+      [
+       "🛒",
+       "Sam Walton abre el primer Walmart en Rogers, Arkansas",
+       1962
+      ],
+      [
+       "🐸",
+       "Se estrena El Show de los Muppets",
+       1976
+      ],
+      [
+       "📡",
+       "Se lanza Cartoon Network",
+       1992
+      ],
+      [
+       "🏈",
+       "Los Patriots vencen a los Falcons en el Super Bowl LI tras la mayor remontada de su historia",
+       2017
+      ]
+     ]
+    }
+   },
+   "summary": "Fun favorites: Ford introduces the Mustang 1964; The sports network ESPN launches 1979; The Fresh Prince of Bel-Air premieres on NBC 1990; The M… || Famous firsts and big moments: Wonder Woman debuts in All Star Comics 1941; Sam Walton opens the first Walmart in Rogers, Arkansas 1962; The Muppet Show premier…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 47,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which NFL star co-hosts the hit podcast \"New Heights\" with his older…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Muhammad Ali"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each sports star to his famous nickname."
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏈",
+     "q": "Which NFL star co-hosts the hit podcast \"New Heights\" with his older brother, Jason?",
+     "options": [
+      "Aaron Rodgers",
+      "Travis Kelce",
+      "Josh Allen",
+      "Joe Burrow"
+     ],
+     "a": 1,
+     "explain": "Travis Kelce, an NFL tight end, hosts New Heights with his older brother Jason, a former NFL center. The brothers grew up in Cleveland Heights, Ohio, which gave the show its name."
+    },
+    {
+     "type": "reveal",
+     "visual": "🥊",
+     "prompt": "Name this boxing legend.",
+     "clues": [
+      "At 18 he won Olympic gold in the light heavyweight division at the 1960 Rome Games.",
+      "In 1974 he beat George Foreman in the \"Rumble in the Jungle\" to win back the heavyweight title.",
+      "Louisville, Kentucky's three-time heavyweight champion, famous for \"float like a butterfly, sting like a bee.\""
+     ],
+     "answer": "Muhammad Ali",
+     "accept": [
+      "Muhammad Ali",
+      "Ali",
+      "Cassius Clay",
+      "Clay",
+      "Mohammed Ali",
+      "Mohamed Ali",
+      "Muhammed Ali",
+      "Cassius Marcellus Clay",
+      "Cassius Marcellus Clay Jr.",
+      "Muhammad",
+      "Cassius",
+      "The Greatest"
+     ],
+     "exactOnly": [
+      "Muhammad",
+      "Cassius"
+     ],
+     "explain": "Ali (born Cassius Clay) won 1960 Olympic gold, beat George Foreman in 1974 and won the heavyweight title three times."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "visual": "🏅",
+     "q": "Match each sports star to his famous nickname.",
+     "left": [
+      "Shaun White",
+      "Rafael Nadal",
+      "Giannis Antetokounmpo",
+      "Dale Earnhardt Sr."
+     ],
+     "right": [
+      "The Greek Freak",
+      "The Intimidator",
+      "The Flying Tomato",
+      "The King of Clay"
+     ],
+     "pairs": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "hint": {
+      "en": "Tap a legend, then his famous nickname, to pair them.",
+      "es": "Toca a una leyenda y luego su famoso apodo para emparejarlos."
+     },
+     "explain": "White: The Flying Tomato (snowboarding). Nadal: The King of Clay (tennis). Antetokounmpo: The Greek Freak (basketball). Earnhardt Sr.: The Intimidator (NASCAR)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏈",
+     "q": "¿Qué estrella de la NFL copresenta el popular pódcast «New Heights» con su hermano mayor, Jason?",
+     "options": [
+      "Aaron Rodgers",
+      "Travis Kelce",
+      "Josh Allen",
+      "Joe Burrow"
+     ],
+     "a": 1,
+     "explain": "Travis Kelce, ala cerrada de la NFL, presenta New Heights con su hermano mayor Jason, excentro de la NFL. Los hermanos crecieron en Cleveland Heights, Ohio, de ahí el nombre del programa."
+    },
+    {
+     "type": "reveal",
+     "visual": "🥊",
+     "prompt": "Nombra a esta leyenda del boxeo.",
+     "clues": [
+      "A los 18 años ganó el oro olímpico en peso semipesado en los Juegos de Roma 1960.",
+      "En 1974 venció a George Foreman en el \"Rumble in the Jungle\" y recuperó el título de peso pesado.",
+      "El tricampeón de peso pesado de Louisville, Kentucky, famoso por \"flota como mariposa, pica como abeja\"."
+     ],
+     "answer": "Muhammad Ali",
+     "accept": [
+      "Muhammad Ali",
+      "Ali",
+      "Cassius Clay",
+      "Clay",
+      "Mohammed Ali",
+      "Mohamed Ali",
+      "Muhammed Ali",
+      "Cassius Marcellus Clay",
+      "Cassius Marcellus Clay Jr.",
+      "Muhammad",
+      "Cassius",
+      "The Greatest"
+     ],
+     "exactOnly": [
+      "Muhammad",
+      "Cassius"
+     ],
+     "explain": "Ali (nacido Cassius Clay) ganó el oro olímpico en 1960, venció a George Foreman en 1974 y fue campeón de peso pesado tres veces."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "visual": "🏅",
+     "q": "Relaciona a cada estrella del deporte con su famoso apodo.",
+     "left": [
+      "Shaun White",
+      "Rafael Nadal",
+      "Giannis Antetokounmpo",
+      "Dale Earnhardt Sr."
+     ],
+     "right": [
+      "El Freak Griego",
+      "El Intimidador",
+      "El Tomate Volador",
+      "El Rey de la Tierra Batida"
+     ],
+     "pairs": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "hint": "Toca a una leyenda y luego su famoso apodo para emparejarlos.",
+     "explain": "White: El Tomate Volador (snowboard). Nadal: El Rey de la Tierra Batida (tenis). Antetokounmpo: El Freak Griego (básquetbol). Earnhardt Sr.: El Intimidador (NASCAR)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which NFL star co-hosts the hit podcast \"New Heig… | reveal-ladder: Muhammad Ali | match: Match each sports star to his famous nickname."
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordBridge",
+   "poolIndex": 11,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "PEA",
+     "CRACKER",
+     "NUT"
+    ],
+    [
+     "MICRO",
+     "LENGTH",
+     "WAVE"
+    ],
+    [
+     "EVER",
+     "HOUSE",
+     "GREEN"
+    ],
+    [
+     "SAFE",
+     "RAIL",
+     "GUARD"
+    ],
+    [
+     "BULL",
+     "TONE",
+     "RING"
+    ],
+    [
+     "WEEK",
+     "POINT",
+     "END"
+    ]
+   ],
+   "es": [
+    [
+     "PEA",
+     "CRACKER",
+     "NUT"
+    ],
+    [
+     "MICRO",
+     "LENGTH",
+     "WAVE"
+    ],
+    [
+     "EVER",
+     "HOUSE",
+     "GREEN"
+    ],
+    [
+     "SAFE",
+     "RAIL",
+     "GUARD"
+    ],
+    [
+     "BULL",
+     "TONE",
+     "RING"
+    ],
+    [
+     "WEEK",
+     "POINT",
+     "END"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: PEA-CRACKER-NUT, MICRO-LENGTH-WAVE, EVER-HOUSE-GREEN, SAFE-RAIL-GUARD, BULL-TONE-RING, WEEK-POINT-END"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 49,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "slider",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Priya, Ben and Zoe each own exactly one pet: a cat, a dog or a parrot. Priya does not own the dog. Ben owns neither the cat nor the dog. Who owns the dog?",
+     "answers": [
+      "zoe"
+     ],
+     "aliases": [
+      "zoe owns the dog",
+      "it is zoe",
+      "its zoe",
+      "zoe tiene el perro",
+      "es zoe"
+     ],
+     "wrong": [
+      "priya",
+      "ben"
+     ],
+     "noSurname": true,
+     "explain": "Ben owns neither the cat nor the dog, so Ben has the parrot. Priya cannot have the dog, so Priya has the cat, which leaves the dog for Zoe."
+    },
+    {
+     "cat": "fun",
+     "type": "slider",
+     "kind": "guesstimate",
+     "prompt": "Guesstimate: how many jelly beans are in the jar?",
+     "min": 20,
+     "max": 120,
+     "step": 1,
+     "answer": 57,
+     "unit": "jelly beans",
+     "scale": "percent",
+     "per_pct": 5,
+     "typed": true,
+     "image": "assets/tf-n14-jellybeans.jpg",
+     "explain": "There are exactly 57 jelly beans."
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Priya, Ben y Zoe tienen exactamente una mascota cada uno: un gato, un perro o un loro. Priya no tiene el perro. Ben no tiene ni el gato ni el perro. ¿Quién tiene el perro?",
+     "answers": [
+      "zoe",
+      "zoe tiene el perro",
+      "es zoe",
+      "zoe owns the dog",
+      "it is zoe",
+      "its zoe"
+     ],
+     "aliases": [
+      "la respuesta es zoe",
+      "it is zoe",
+      "its zoe",
+      "zoe tiene el perro",
+      "es zoe"
+     ],
+     "wrong": [
+      "priya",
+      "ben"
+     ],
+     "noSurname": true,
+     "explain": "Ben no tiene ni el gato ni el perro, así que Ben tiene el loro. Priya no puede tener el perro, así que Priya tiene el gato y el perro es de Zoe."
+    },
+    {
+     "cat": "fun",
+     "type": "slider",
+     "kind": "guesstimate",
+     "prompt": "Estima: ¿cuántos jelly beans hay en el frasco?",
+     "min": 20,
+     "max": 120,
+     "step": 1,
+     "answer": 57,
+     "unit": "jelly beans",
+     "scale": "percent",
+     "per_pct": 5,
+     "typed": true,
+     "image": "assets/tf-n14-jellybeans.jpg",
+     "explain": "Hay exactamente 57 jelly beans."
+    }
+   ],
+   "summary": "Brain Teaser pool #49: logic: Priya, Ben and Zoe each own exactly one pet: a cat, a… | guesstimate: Guesstimate: how many jelly beans are in the jar?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

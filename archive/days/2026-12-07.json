@@ -1,0 +1,549 @@
+{
+ "schema": 1,
+ "date": "2026-12-07",
+ "gameNumber": 46,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 73,
+  "history": 74,
+  "sports": 72,
+  "anagram": 16
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 73,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Bruges, Belgium",
+      "lat": 51.209,
+      "lon": 3.224
+     },
+     {
+      "name": "Monument Valley, Arizona, USA",
+      "lat": 36.989,
+      "lon": -110.084
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Brujas, Bélgica",
+      "lat": 51.209,
+      "lon": 3.224
+     },
+     {
+      "name": "Valle de los Monumentos, Arizona, EE. UU.",
+      "lat": 36.989,
+      "lon": -110.084
+     }
+    ]
+   },
+   "summary": "Bruges, Belgium + Monument Valley, Arizona, USA"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 74,
+   "format": "timeline-5",
+   "theme": "From a time-traveling DeLorean to a Hollywood biopic",
+   "events": [
+    {
+     "emoji": "⏰",
+     "event": "Back to the Future hits theaters",
+     "year": 1985
+    },
+    {
+     "emoji": "🍫",
+     "event": "Forrest Gump hits theaters",
+     "year": 1994
+    },
+    {
+     "emoji": "📎",
+     "event": "The Office premieres on NBC",
+     "year": 2005
+    },
+    {
+     "emoji": "🛡️",
+     "event": "The Avengers hits theaters",
+     "year": 2012
+    },
+    {
+     "emoji": "☢️",
+     "event": "Oppenheimer hits theaters",
+     "year": 2023
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "From a time-traveling DeLorean to a Hollywood biopic",
+    "events": [
+     [
+      "⏰",
+      "Back to the Future hits theaters",
+      1985
+     ],
+     [
+      "🍫",
+      "Forrest Gump hits theaters",
+      1994
+     ],
+     [
+      "📎",
+      "The Office premieres on NBC",
+      2005
+     ],
+     [
+      "🛡️",
+      "The Avengers hits theaters",
+      2012
+     ],
+     [
+      "☢️",
+      "Oppenheimer hits theaters",
+      2023
+     ]
+    ],
+    "explain": "Back to the Future opened in the US on July 3, 1985 (official site; AFI Catalog; Box Office Mojo). Forrest Gump opened in the US on July 6, 1994 (AFI Catalog; The Numbers). The US version of The Office aired a preview on NBC on March 24, 2005, with the regular-series premiere on March 29, 2005 (NBC / TheFutonCritic; TVWeek). The Avengers opened in the US on May 4, 2012 (Marvel.com; Box Office Mojo). Oppenheimer opened in the US on July 21, 2023 (Universal / Box Office Mojo; The Numbers)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De un DeLorean que viaja en el tiempo a un biopic de Hollywood",
+    "events": [
+     [
+      "⏰",
+      "Back to the Future llega a los cines",
+      1985
+     ],
+     [
+      "🍫",
+      "Forrest Gump llega a los cines",
+      1994
+     ],
+     [
+      "📎",
+      "Se estrena The Office en NBC",
+      2005
+     ],
+     [
+      "🛡️",
+      "The Avengers llega a los cines",
+      2012
+     ],
+     [
+      "☢️",
+      "Oppenheimer llega a los cines",
+      2023
+     ]
+    ],
+    "explain": "Back to the Future se estrenó en EE. UU. el 3 de julio de 1985 (sitio oficial; catálogo AFI; Box Office Mojo). Forrest Gump se estrenó en EE. UU. el 6 de julio de 1994 (catálogo AFI; The Numbers). La versión estadounidense de The Office tuvo un avance en NBC el 24 de marzo de 2005 y el estreno regular el 29 de marzo de 2005 (NBC / TheFutonCritic; TVWeek). The Avengers se estrenó en EE. UU. el 4 de mayo de 2012 (Marvel.com; Box Office Mojo). Oppenheimer se estrenó en EE. UU. el 21 de julio de 2023 (Universal / Box Office Mojo; The Numbers)."
+   },
+   "summary": "From a time-traveling DeLorean to a Hollywood biopic: Back to the Future hits theaters 1985; Forrest Gump hits theaters 1994; The Office premieres on NBC 2005; The Avengers hits theaters 2012; Oppenheimer hits theaters 2023"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 72,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which artist's 2016 album Starboy debuted at No. 1 on the Billboard 2…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which American actress played Katniss in The Hunger Games and won a B…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Chloe Kim"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which artist's 2016 album Starboy debuted at No. 1 on the Billboard 200 and included a title-track hit with Daft Punk?",
+     "options": [
+      "The Weeknd",
+      "Drake",
+      "Frank Ocean",
+      "Childish Gambino"
+     ],
+     "a": 0,
+     "explain": "The Weeknd's album Starboy was released on Nov 25, 2016, and debuted at No. 1 on the Billboard 200 dated Dec 17, 2016. The title track, featuring Daft Punk, reached No. 1 on the Billboard Hot 100 dated Jan 7, 2017 (Billboard)."
+    },
+    {
+     "type": "text",
+     "q": "Which American actress played Katniss in The Hunger Games and won a Best Actress Oscar for Silver Linings Playbook?",
+     "answers": [
+      "jennifer lawrence"
+     ],
+     "aliases": [
+      "jennifer shrader lawrence",
+      "jen lawrence",
+      "jlaw",
+      "j-law",
+      "j law",
+      "jennifer laurence"
+     ],
+     "wrong": [
+      "jennifer",
+      "lawrence",
+      "katniss",
+      "hunger games",
+      "jennifer aniston",
+      "jennifer lopez",
+      "j lo",
+      "silver linings playbook"
+     ],
+     "explain": "Jennifer Lawrence played Katniss Everdeen in The Hunger Games and won the Academy Award for Best Actress for Silver Linings Playbook at the 85th Academy Awards in 2013 (Academy of Motion Picture Arts and Sciences)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this Olympic snowboarder.",
+     "clues": [
+      "She is an American snowboarder who specializes in the halfpipe.",
+      "At the 2018 PyeongChang Olympics she won gold at age 17, and in 2022 she became the first woman to win back-to-back Olympic halfpipe titles.",
+      "She won halfpipe silver at the 2026 Milan-Cortina Games, and her first name is Chloe."
+     ],
+     "answer": "Chloe Kim",
+     "accept": [
+      "Chloe Kim",
+      "Cloe Kim",
+      "Chloe Kym",
+      "Chloe Kimm",
+      "Chloé Kim",
+      "Chloe Kimn"
+     ],
+     "wrong": [
+      "chloe",
+      "kim",
+      "shaun white",
+      "white",
+      "kelly clark",
+      "torah bright",
+      "kaitlyn farrington",
+      "gaon choi",
+      "choi gaon",
+      "halfpipe",
+      "snowboard",
+      "pyeongchang",
+      "pyongchang"
+     ],
+     "explain": "Chloe Kim won Olympic snowboard halfpipe gold at PyeongChang 2018 at age 17, then repeated at Beijing 2022, becoming the first woman to win consecutive Olympic halfpipe titles. She won silver at Milan-Cortina 2026 in Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué artista lanzó en 2016 el álbum Starboy, que debutó en el puesto número 1 del Billboard 200 e incluyó un éxito homónimo con Daft Punk?",
+     "options": [
+      "The Weeknd",
+      "Drake",
+      "Frank Ocean",
+      "Childish Gambino"
+     ],
+     "a": 0,
+     "explain": "El álbum Starboy de The Weeknd salió el 25 de noviembre de 2016 y debutó en el puesto número 1 del Billboard 200 con fecha del 17 de diciembre de 2016. El tema homónimo, con Daft Punk, llegó al número 1 del Billboard Hot 100 con fecha del 7 de enero de 2017 (Billboard)."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué actriz estadounidense interpretó a Katniss en The Hunger Games y ganó el Óscar a mejor actriz por Silver Linings Playbook?",
+     "answers": [
+      "jennifer lawrence"
+     ],
+     "aliases": [
+      "jennifer shrader lawrence",
+      "jen lawrence",
+      "jlaw",
+      "j-law",
+      "j law",
+      "jennifer laurence"
+     ],
+     "wrong": [
+      "jennifer",
+      "lawrence",
+      "katniss",
+      "hunger games",
+      "jennifer aniston",
+      "jennifer lopez",
+      "j lo",
+      "silver linings playbook"
+     ],
+     "explain": "Jennifer Lawrence interpretó a Katniss Everdeen en The Hunger Games y ganó el Óscar a mejor actriz por Silver Linings Playbook en la 85.ª ceremonia de los Óscar, en 2013 (Academia)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta snowboarder olímpica.",
+     "clues": [
+      "Es una snowboarder estadounidense especializada en el halfpipe.",
+      "En los Juegos Olímpicos de PyeongChang 2018 ganó el oro a los 17 años, y en 2022 se convirtió en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe.",
+      "Ganó la plata en halfpipe en los Juegos de Milán-Cortina 2026, y su nombre de pila es Chloe."
+     ],
+     "answer": "Chloe Kim",
+     "accept": [
+      "Chloe Kim",
+      "Cloe Kim",
+      "Chloe Kym",
+      "Chloe Kimm",
+      "Chloé Kim",
+      "Chloe Kimn"
+     ],
+     "wrong": [
+      "chloe",
+      "kim",
+      "shaun white",
+      "white",
+      "kelly clark",
+      "torah bright",
+      "kaitlyn farrington",
+      "gaon choi",
+      "choi gaon",
+      "halfpipe",
+      "snowboard",
+      "pyeongchang",
+      "pyongchang"
+     ],
+     "explain": "Chloe Kim ganó el oro olímpico de halfpipe en PyeongChang 2018 a los 17 años y lo repitió en Beijing 2022, convirtiéndose en la primera mujer en ganar títulos olímpicos consecutivos en halfpipe. Ganó la plata en Milán-Cortina 2026, en Livigno (Team USA; Olympics.com; U.S. Ski & Snowboard; Associated Press)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which artist's 2016 album Starboy debuted at No.… | typed-answer: Which American actress played Katniss in The Hung… | reveal-ladder: Chloe Kim"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "anagram",
+   "poolIndex": 16,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "ORANGE",
+    "valid": [
+     "onager",
+     "orange",
+     "agone",
+     "anger",
+     "argon",
+     "genoa",
+     "genro",
+     "goner",
+     "groan",
+     "orang",
+     "organ",
+     "range",
+     "regna",
+     "aeon",
+     "aero",
+     "ager",
+     "agon",
+     "earn",
+     "ergo",
+     "gaen",
+     "gane",
+     "gear",
+     "gnar",
+     "goer",
+     "gone",
+     "gore",
+     "gran",
+     "near",
+     "ogre",
+     "rage",
+     "rang",
+     "roan",
+     "age",
+     "ago",
+     "ane",
+     "are",
+     "ear",
+     "ego",
+     "eng",
+     "eon",
+     "era",
+     "erg",
+     "ern",
+     "gae",
+     "gan",
+     "gar",
+     "gen",
+     "goa",
+     "gor",
+     "nae",
+     "nag",
+     "nog",
+     "nor",
+     "oar",
+     "one",
+     "ora",
+     "ore",
+     "rag",
+     "ran",
+     "reg",
+     "roe"
+    ],
+    "common": [
+     "orange",
+     "anger",
+     "groan",
+     "organ",
+     "range",
+     "earn",
+     "gear",
+     "gone",
+     "gore",
+     "near",
+     "rage",
+     "rang",
+     "age",
+     "ago",
+     "are",
+     "ear",
+     "ego",
+     "era",
+     "nag",
+     "nor",
+     "oar",
+     "one",
+     "ore",
+     "ran"
+    ]
+   },
+   "es": {
+    "letters": "ORANGE",
+    "valid": [
+     "onager",
+     "orange",
+     "agone",
+     "anger",
+     "argon",
+     "genoa",
+     "genro",
+     "goner",
+     "groan",
+     "orang",
+     "organ",
+     "range",
+     "regna",
+     "aeon",
+     "aero",
+     "ager",
+     "agon",
+     "earn",
+     "ergo",
+     "gaen",
+     "gane",
+     "gear",
+     "gnar",
+     "goer",
+     "gone",
+     "gore",
+     "gran",
+     "near",
+     "ogre",
+     "rage",
+     "rang",
+     "roan",
+     "age",
+     "ago",
+     "ane",
+     "are",
+     "ear",
+     "ego",
+     "eng",
+     "eon",
+     "era",
+     "erg",
+     "ern",
+     "gae",
+     "gan",
+     "gar",
+     "gen",
+     "goa",
+     "gor",
+     "nae",
+     "nag",
+     "nog",
+     "nor",
+     "oar",
+     "one",
+     "ora",
+     "ore",
+     "rag",
+     "ran",
+     "reg",
+     "roe"
+    ],
+    "common": [
+     "orange",
+     "anger",
+     "groan",
+     "organ",
+     "range",
+     "earn",
+     "gear",
+     "gone",
+     "gore",
+     "near",
+     "rage",
+     "rang",
+     "age",
+     "ago",
+     "are",
+     "ear",
+     "ego",
+     "era",
+     "nag",
+     "nor",
+     "oar",
+     "one",
+     "ore",
+     "ran"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters ORANGE"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Reaction Tap",
+    "points": 1000,
+    "plan": {
+     "rounds": [
+      250,
+      375,
+      375
+     ],
+     "cap": 1000,
+     "dayTotal": null,
+     "hard": true
+    }
+   },
+   "summary": "Reaction Tap (1,000)",
+   "slotName": "Reaction Tap"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

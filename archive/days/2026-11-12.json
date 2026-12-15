@@ -1,0 +1,1043 @@
+{
+ "schema": 1,
+ "date": "2026-11-12",
+ "gameNumber": 21,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 46,
+  "history": 46,
+  "sports": 46,
+  "thinkFast": 48,
+  "anagram": 12
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 46,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Machu Picchu, Peru",
+      "lat": -13.16,
+      "lon": -72.55
+     },
+     {
+      "name": "Jerusalem",
+      "lat": 31.78,
+      "lon": 35.22
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which is bigger by area?",
+      "es": "¿Cuál tiene mayor superficie?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Alaska",
+        "es": "Alaska"
+       },
+       "right": {
+        "en": "Texas",
+        "es": "Texas"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Alaska 1.72 million km2 vs Texas 0.70 million km2.",
+        "es": "Alaska: 1,72 millones de km². Texas: 0,70 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "India",
+        "es": "India"
+       },
+       "right": {
+        "en": "Canada",
+        "es": "Canadá"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Canada 9.98 million km2 vs India 3.29 million km2.",
+        "es": "Canadá: 9,98 millones de km². India: 3,29 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "California",
+        "es": "California"
+       },
+       "right": {
+        "en": "Texas",
+        "es": "Texas"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Texas 695,660 km2 vs California 423,970 km2.",
+        "es": "Texas: 695.660 km². California: 423.970 km²."
+       }
+      },
+      {
+       "left": {
+        "en": "Greenland",
+        "es": "Groenlandia"
+       },
+       "right": {
+        "en": "Mexico",
+        "es": "México"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Greenland 2.17 million km2 vs Mexico 1.97 million km2.",
+        "es": "Groenlandia: 2,17 millones de km². México: 1,97 millones de km²."
+       }
+      },
+      {
+       "left": {
+        "en": "Australia",
+        "es": "Australia"
+       },
+       "right": {
+        "en": "The Sahara Desert",
+        "es": "El desierto del Sahara"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Sahara 9.2 million km2 vs Australia 7.69 million km2.",
+        "es": "El Sahara: 9,2 millones de km². Australia: 7,69 millones de km²."
+       }
+      }
+     ],
+     "explain": "Areas from Wikipedia: Alaska 1,717,856; Texas 695,660; Canada 9,984,670; India 3,287,263; California 423,970; Greenland 2,166,086; Mexico 1,972,550; Sahara 9,200,000; Australia 7,688,287 (all km2)."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Machu Picchu, Perú",
+      "lat": -13.16,
+      "lon": -72.55
+     },
+     {
+      "name": "Jerusalén",
+      "lat": 31.78,
+      "lon": 35.22
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál tiene mayor superficie?",
+     "rounds": [
+      {
+       "left": "Alaska",
+       "right": "Texas",
+       "correct": "left",
+       "note": "Alaska: 1,72 millones de km². Texas: 0,70 millones de km²."
+      },
+      {
+       "left": "India",
+       "right": "Canadá",
+       "correct": "right",
+       "note": "Canadá: 9,98 millones de km². India: 3,29 millones de km²."
+      },
+      {
+       "left": "California",
+       "right": "Texas",
+       "correct": "right",
+       "note": "Texas: 695.660 km². California: 423.970 km²."
+      },
+      {
+       "left": "Groenlandia",
+       "right": "México",
+       "correct": "left",
+       "note": "Groenlandia: 2,17 millones de km². México: 1,97 millones de km²."
+      },
+      {
+       "left": "Australia",
+       "right": "El desierto del Sahara",
+       "correct": "right",
+       "note": "El Sahara: 9,2 millones de km². Australia: 7,69 millones de km²."
+      }
+     ],
+     "explain": "Superficies de Wikipedia: Alaska 1.717.856; Texas 695.660; Canadá 9.984.670; India 3.287.263; California 423.970; Groenlandia 2.166.086; México 1.972.550; Sahara 9.200.000; Australia 7.688.287 (todas en km²)."
+    }
+   },
+   "summary": "Machu Picchu, Peru + Jerusalem"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 46,
+   "format": "two-timelines",
+   "theme": "American events / Great journeys",
+   "events": [
+    {
+     "emoji": "🚣",
+     "event": "The Erie Canal opens",
+     "year": 1825
+    },
+    {
+     "emoji": "❄️",
+     "event": "The US buys Alaska from Russia",
+     "year": 1867
+    },
+    {
+     "emoji": "🌋",
+     "event": "Mount St. Helens erupts",
+     "year": 1980
+    },
+    {
+     "emoji": "🌀",
+     "event": "Hurricane Katrina hits the Gulf Coast",
+     "year": 2005
+    },
+    {
+     "emoji": "🐘",
+     "event": "Hannibal crosses the Alps with his army",
+     "year": -218
+    },
+    {
+     "emoji": "🚢",
+     "event": "Zheng He sets sail on his first treasure voyage",
+     "year": 1405
+    },
+    {
+     "emoji": "🌍",
+     "event": "Magellan's expedition completes the first trip around the world",
+     "year": 1522
+    },
+    {
+     "emoji": "📰",
+     "event": "Nellie Bly finishes her race around the world in 72 days",
+     "year": 1890
+    },
+    {
+     "emoji": "🛶",
+     "event": "The Kon-Tiki raft sets sail across the Pacific",
+     "year": 1947
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "American events",
+     "events": [
+      [
+       "🚣",
+       "The Erie Canal opens",
+       1825
+      ],
+      [
+       "❄️",
+       "The US buys Alaska from Russia",
+       1867
+      ],
+      [
+       "🌋",
+       "Mount St. Helens erupts",
+       1980
+      ],
+      [
+       "🌀",
+       "Hurricane Katrina hits the Gulf Coast",
+       2005
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Great journeys",
+     "events": [
+      [
+       "🐘",
+       "Hannibal crosses the Alps with his army",
+       -218
+      ],
+      [
+       "🚢",
+       "Zheng He sets sail on his first treasure voyage",
+       1405
+      ],
+      [
+       "🌍",
+       "Magellan's expedition completes the first trip around the world",
+       1522
+      ],
+      [
+       "📰",
+       "Nellie Bly finishes her race around the world in 72 days",
+       1890
+      ],
+      [
+       "🛶",
+       "The Kon-Tiki raft sets sail across the Pacific",
+       1947
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Hechos de Estados Unidos",
+     "events": [
+      [
+       "🚣",
+       "Se inaugura el Canal Erie",
+       1825
+      ],
+      [
+       "❄️",
+       "EE. UU. le compra Alaska a Rusia",
+       1867
+      ],
+      [
+       "🌋",
+       "Hace erupción el monte St. Helens",
+       1980
+      ],
+      [
+       "🌀",
+       "El huracán Katrina azota la costa del Golfo",
+       2005
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Grandes viajes",
+     "events": [
+      [
+       "🐘",
+       "Aníbal cruza los Alpes con su ejército",
+       -218
+      ],
+      [
+       "🚢",
+       "Zheng He zarpa en su primer viaje del tesoro",
+       1405
+      ],
+      [
+       "🌍",
+       "La expedición de Magallanes completa la primera vuelta al mundo",
+       1522
+      ],
+      [
+       "📰",
+       "Nellie Bly termina su carrera alrededor del mundo en 72 días",
+       1890
+      ],
+      [
+       "🛶",
+       "La balsa Kon-Tiki zarpa para cruzar el Pacífico",
+       1947
+      ]
+     ]
+    }
+   },
+   "summary": "American events: The Erie Canal opens 1825; The US buys Alaska from Russia 1867; Mount St. Helens erupts 1980; Hurricane Katrina hits the Gulf Coa… || Great journeys: Hannibal crosses the Alps with his army -218; Zheng He sets sail on his first treasure voyage 1405; Magellan's expedition complet…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 46,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "either-or-pair",
+     "type": "pair",
+     "kind": null,
+     "subject": "Over or Under? Pick the true side.: Tom Brady won OVER 5 Super Bowls"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "fill",
+     "subject": "Which NFL team's rowdy end-zone fans are known as the \"Dawg Pound\"?"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each NFL legend to the team he is best known for."
+    }
+   ],
+   "en": [
+    {
+     "type": "pair",
+     "visual": "🏈",
+     "prompt": {
+      "en": "Over or Under? Pick the true side.",
+      "es": "¿Más de o menos de? Elige la verdadera."
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Tom Brady won OVER 5 Super Bowls",
+        "es": "Tom Brady ganó MÁS DE 5 Super Bowls"
+       },
+       "right": {
+        "en": "Tom Brady won UNDER 5 Super Bowls",
+        "es": "Tom Brady ganó MENOS DE 5 Super Bowls"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Brady won 7 Super Bowls.",
+        "es": "Brady ganó 7 Super Bowls."
+       }
+      },
+      {
+       "left": {
+        "en": "Joe Montana won OVER 5 Super Bowls",
+        "es": "Joe Montana ganó MÁS DE 5 Super Bowls"
+       },
+       "right": {
+        "en": "Joe Montana won UNDER 5 Super Bowls",
+        "es": "Joe Montana ganó MENOS DE 5 Super Bowls"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Montana won 4 Super Bowls, all with the 49ers.",
+        "es": "Montana ganó 4 Super Bowls, todos con los 49ers."
+       }
+      },
+      {
+       "left": {
+        "en": "Emmitt Smith ran for OVER 17,000 career yards",
+        "es": "Emmitt Smith corrió para MÁS DE 17,000 yardas en su carrera"
+       },
+       "right": {
+        "en": "Emmitt Smith ran for UNDER 17,000 career yards",
+        "es": "Emmitt Smith corrió para MENOS DE 17,000 yardas en su carrera"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Smith retired with 18,355 rushing yards.",
+        "es": "Smith se retiró con 18.355 yardas por tierra."
+       }
+      },
+      {
+       "left": {
+        "en": "Barry Sanders ran for OVER 16,000 career yards",
+        "es": "Barry Sanders corrió para MÁS DE 16,000 yardas en su carrera"
+       },
+       "right": {
+        "en": "Barry Sanders ran for UNDER 16,000 career yards",
+        "es": "Barry Sanders corrió para MENOS DE 16,000 yardas en su carrera"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Sanders retired after 10 seasons with 15,269 yards.",
+        "es": "Sanders se retiró tras 10 temporadas con 15.269 yardas."
+       }
+      },
+      {
+       "left": {
+        "en": "Dan Marino threw for OVER 5,000 yards in 1984",
+        "es": "Dan Marino lanzó para MÁS DE 5,000 yardas en 1984"
+       },
+       "right": {
+        "en": "Dan Marino threw for UNDER 5,000 yards in 1984",
+        "es": "Dan Marino lanzó para MENOS DE 5,000 yardas en 1984"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Marino threw for 5,084 yards in 1984.",
+        "es": "Marino lanzó para 5.084 yardas en 1984."
+       }
+      }
+     ],
+     "explain": "All figures are career or single-season totals for retired players."
+    },
+    {
+     "type": "text",
+     "kind": "fill",
+     "visual": "🏈",
+     "q": "Which NFL team's rowdy end-zone fans are known as the \"Dawg Pound\"?",
+     "answers": [
+      "cleveland browns",
+      "browns",
+      "the browns",
+      "cleveland"
+     ],
+     "aliases": [
+      "cleveland brown",
+      "cleavland",
+      "cleavland browns",
+      "browns cleveland"
+     ],
+     "wrong": [
+      "dogs",
+      "bengals"
+     ],
+     "noSurname": true,
+     "explain": "The Dawg Pound is the end-zone bleacher section where Cleveland Browns fans gather."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "visual": "🏈",
+     "q": "Match each NFL legend to the team he is best known for.",
+     "left": [
+      "Dan Marino",
+      "Barry Sanders",
+      "Joe Namath",
+      "Terry Bradshaw"
+     ],
+     "right": [
+      "New York Jets",
+      "Detroit Lions",
+      "Pittsburgh Steelers",
+      "Miami Dolphins"
+     ],
+     "pairs": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "hint": {
+      "en": "Tap a legend, then the team he is best known for, to pair them.",
+      "es": "Toca a una leyenda y luego el equipo con el que más se le identifica para emparejarlos."
+     },
+     "explain": "Marino: Dolphins. Sanders: Lions. Namath: Jets. Bradshaw: Steelers."
+    }
+   ],
+   "es": [
+    {
+     "type": "pair",
+     "visual": "🏈",
+     "prompt": "¿Más de o menos de? Elige la verdadera.",
+     "rounds": [
+      {
+       "left": "Tom Brady ganó MÁS DE 5 Super Bowls",
+       "right": "Tom Brady ganó MENOS DE 5 Super Bowls",
+       "correct": "left",
+       "note": "Brady ganó 7 Super Bowls."
+      },
+      {
+       "left": "Joe Montana ganó MÁS DE 5 Super Bowls",
+       "right": "Joe Montana ganó MENOS DE 5 Super Bowls",
+       "correct": "right",
+       "note": "Montana ganó 4 Super Bowls, todos con los 49ers."
+      },
+      {
+       "left": "Emmitt Smith corrió para MÁS DE 17,000 yardas en su carrera",
+       "right": "Emmitt Smith corrió para MENOS DE 17,000 yardas en su carrera",
+       "correct": "left",
+       "note": "Smith se retiró con 18.355 yardas por tierra."
+      },
+      {
+       "left": "Barry Sanders corrió para MÁS DE 16,000 yardas en su carrera",
+       "right": "Barry Sanders corrió para MENOS DE 16,000 yardas en su carrera",
+       "correct": "right",
+       "note": "Sanders se retiró tras 10 temporadas con 15.269 yardas."
+      },
+      {
+       "left": "Dan Marino lanzó para MÁS DE 5,000 yardas en 1984",
+       "right": "Dan Marino lanzó para MENOS DE 5,000 yardas en 1984",
+       "correct": "left",
+       "note": "Marino lanzó para 5.084 yardas en 1984."
+      }
+     ],
+     "explain": "Todas las cifras son totales de carrera o de una temporada de jugadores retirados."
+    },
+    {
+     "type": "text",
+     "kind": "fill",
+     "visual": "🏈",
+     "q": "¿De qué equipo de la NFL son los ruidosos aficionados de la zona de anotación conocidos como el \"Dawg Pound\"?",
+     "answers": [
+      "cleveland browns",
+      "browns",
+      "the browns",
+      "cleveland"
+     ],
+     "aliases": [
+      "cleveland brown",
+      "cleavland",
+      "cleavland browns",
+      "browns cleveland",
+      "browns de cleveland",
+      "browns de cleavland"
+     ],
+     "wrong": [
+      "dogs",
+      "bengals"
+     ],
+     "noSurname": true,
+     "explain": "El Dawg Pound es la grada de la zona de anotación donde se reúnen los aficionados de los Cleveland Browns."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "visual": "🏈",
+     "q": "Relaciona a cada leyenda de la NFL con el equipo por el que es más conocido.",
+     "left": [
+      "Dan Marino",
+      "Barry Sanders",
+      "Joe Namath",
+      "Terry Bradshaw"
+     ],
+     "right": [
+      "Jets de Nueva York",
+      "Leones de Detroit",
+      "Acereros de Pittsburgh",
+      "Delfines de Miami"
+     ],
+     "pairs": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "hint": "Toca a una leyenda y luego el equipo con el que más se le identifica para emparejarlos.",
+     "explain": "Marino: Dolphins. Sanders: Lions. Namath: Jets. Bradshaw: Steelers."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "either-or-pair: Over or Under? Pick the true side.: Tom Brady won… | typed-answer: Which NFL team's rowdy end-zone fans are known as… | match: Match each NFL legend to the team he is best know…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "anagram",
+   "poolIndex": 12,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "STABLE",
+    "valid": [
+     "ablest",
+     "bleats",
+     "stable",
+     "tables",
+     "abets",
+     "ables",
+     "bales",
+     "baste",
+     "bates",
+     "beast",
+     "beats",
+     "belts",
+     "betas",
+     "blase",
+     "blast",
+     "blate",
+     "blats",
+     "bleat",
+     "blest",
+     "blets",
+     "least",
+     "sable",
+     "setal",
+     "slate",
+     "stale",
+     "steal",
+     "stela",
+     "tabes",
+     "table",
+     "taels",
+     "tales",
+     "teals",
+     "tesla",
+     "abet",
+     "able",
+     "albs",
+     "ales",
+     "alts",
+     "ates",
+     "bale",
+     "bals",
+     "base",
+     "bast",
+     "bate",
+     "bats",
+     "beat",
+     "bels",
+     "belt",
+     "best",
+     "beta",
+     "bets",
+     "blae",
+     "blat",
+     "blet",
+     "east",
+     "eats",
+     "etas",
+     "labs",
+     "lase",
+     "last",
+     "late",
+     "lats",
+     "leas",
+     "lest",
+     "lets",
+     "sabe",
+     "sale",
+     "salt",
+     "sate",
+     "seal",
+     "seat",
+     "seta",
+     "slab",
+     "slat",
+     "stab",
+     "tabs",
+     "tael",
+     "tale",
+     "teal",
+     "teas",
+     "tela",
+     "tels",
+     "abs",
+     "alb",
+     "ale",
+     "als",
+     "alt",
+     "ate",
+     "bal",
+     "bas",
+     "bat",
+     "bel",
+     "bet",
+     "eat",
+     "els",
+     "eta",
+     "lab",
+     "las",
+     "lat",
+     "lea",
+     "let",
+     "sab",
+     "sae",
+     "sal",
+     "sat",
+     "sea",
+     "sel",
+     "set",
+     "tab",
+     "tae",
+     "tas",
+     "tea",
+     "tel"
+    ],
+    "common": [
+     "stable",
+     "tables",
+     "beast",
+     "beats",
+     "belts",
+     "blast",
+     "least",
+     "slate",
+     "stale",
+     "steal",
+     "table",
+     "tales",
+     "able",
+     "base",
+     "bats",
+     "beat",
+     "belt",
+     "best",
+     "beta",
+     "bets",
+     "east",
+     "eats",
+     "labs",
+     "last",
+     "late",
+     "lets",
+     "sale",
+     "salt",
+     "seal",
+     "seat",
+     "tale",
+     "ate",
+     "bat",
+     "bet",
+     "eat",
+     "lab",
+     "let",
+     "sat",
+     "sea",
+     "set",
+     "tab",
+     "tea"
+    ]
+   },
+   "es": {
+    "letters": "STABLE",
+    "valid": [
+     "ablest",
+     "bleats",
+     "stable",
+     "tables",
+     "abets",
+     "ables",
+     "bales",
+     "baste",
+     "bates",
+     "beast",
+     "beats",
+     "belts",
+     "betas",
+     "blase",
+     "blast",
+     "blate",
+     "blats",
+     "bleat",
+     "blest",
+     "blets",
+     "least",
+     "sable",
+     "setal",
+     "slate",
+     "stale",
+     "steal",
+     "stela",
+     "tabes",
+     "table",
+     "taels",
+     "tales",
+     "teals",
+     "tesla",
+     "abet",
+     "able",
+     "albs",
+     "ales",
+     "alts",
+     "ates",
+     "bale",
+     "bals",
+     "base",
+     "bast",
+     "bate",
+     "bats",
+     "beat",
+     "bels",
+     "belt",
+     "best",
+     "beta",
+     "bets",
+     "blae",
+     "blat",
+     "blet",
+     "east",
+     "eats",
+     "etas",
+     "labs",
+     "lase",
+     "last",
+     "late",
+     "lats",
+     "leas",
+     "lest",
+     "lets",
+     "sabe",
+     "sale",
+     "salt",
+     "sate",
+     "seal",
+     "seat",
+     "seta",
+     "slab",
+     "slat",
+     "stab",
+     "tabs",
+     "tael",
+     "tale",
+     "teal",
+     "teas",
+     "tela",
+     "tels",
+     "abs",
+     "alb",
+     "ale",
+     "als",
+     "alt",
+     "ate",
+     "bal",
+     "bas",
+     "bat",
+     "bel",
+     "bet",
+     "eat",
+     "els",
+     "eta",
+     "lab",
+     "las",
+     "lat",
+     "lea",
+     "let",
+     "sab",
+     "sae",
+     "sal",
+     "sat",
+     "sea",
+     "sel",
+     "set",
+     "tab",
+     "tae",
+     "tas",
+     "tea",
+     "tel"
+    ],
+    "common": [
+     "stable",
+     "tables",
+     "beast",
+     "beats",
+     "belts",
+     "blast",
+     "least",
+     "slate",
+     "stale",
+     "steal",
+     "table",
+     "tales",
+     "able",
+     "base",
+     "bats",
+     "beat",
+     "belt",
+     "best",
+     "beta",
+     "bets",
+     "east",
+     "eats",
+     "labs",
+     "last",
+     "late",
+     "lets",
+     "sale",
+     "salt",
+     "seal",
+     "seat",
+     "tale",
+     "ate",
+     "bat",
+     "bet",
+     "eat",
+     "lab",
+     "let",
+     "sat",
+     "sea",
+     "set",
+     "tab",
+     "tea"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters STABLE"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 48,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Sam says: \"Tia is lying.\" Tia says: \"Uma is lying.\" Uma says: \"Sam and Tia are both lying.\" Exactly one of the three is telling the truth. Who?",
+     "answers": [
+      "tia"
+     ],
+     "aliases": [
+      "tia is telling the truth",
+      "it is tia",
+      "its tia",
+      "tia is truthful"
+     ],
+     "wrong": [
+      "sam",
+      "uma"
+     ],
+     "noSurname": true,
+     "explain": "If Sam were truthful, Tia would be lying, which makes Uma truthful too: two truth-tellers, impossible. If Uma were truthful, Sam would be lying, so Tia would be truthful: again two. Only Tia works: Sam and Uma are then both lying, exactly as Tia says Uma is."
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-07",
+     "q": "Which labeled segment on the right continues the diagonal line from the left?",
+     "options": [
+      "Segment A",
+      "Segment B",
+      "Segment C"
+     ],
+     "a": 1,
+     "explain": "Segment B lines up exactly with the line on the left. The gray bar fools your eye into shifting the line (Poggendorff illusion)."
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Sam dice: \"Tia miente.\" Tia dice: \"Uma miente.\" Uma dice: \"Sam y Tia mienten los dos.\" Exactamente uno de los tres dice la verdad. ¿Quién?",
+     "answers": [
+      "tia"
+     ],
+     "aliases": [
+      "tia is telling the truth",
+      "it is tia",
+      "its tia",
+      "tia is truthful"
+     ],
+     "wrong": [
+      "sam",
+      "uma"
+     ],
+     "noSurname": true,
+     "explain": "Si Sam dijera la verdad, Tia mentiría y Uma también diría la verdad: dos personas sinceras, imposible. Si Uma dijera la verdad, Sam mentiría y Tia diría la verdad: otra vez dos. Solo funciona Tia: Sam y Uma mienten, tal como Tia dice que Uma miente."
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-07",
+     "q": "¿Qué segmento etiquetado a la derecha continúa la línea diagonal de la izquierda?",
+     "options": [
+      "Segmento A",
+      "Segmento B",
+      "Segmento C"
+     ],
+     "a": 1,
+     "explain": "El segmento B se alinea exactamente con la línea de la izquierda. La barra gris engaña al ojo y parece desplazar la línea (ilusión de Poggendorff)."
+    }
+   ],
+   "summary": "Brain Teaser pool #48: logic: Sam says: \"Tia is lying.\" Tia says: \"Uma is lying.\" Um… | illusion: Which labeled segment on the right continues the diago…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Pool indexes match the code as it stood at the end of this day. The Spotlight text was edited in place after the day aired; the archive holds the latest text."
+ ]
+}

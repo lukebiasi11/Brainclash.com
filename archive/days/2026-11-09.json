@@ -1,0 +1,532 @@
+{
+ "schema": 1,
+ "date": "2026-11-09",
+ "gameNumber": 18,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 40,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Lisbon, Portugal",
+      "lat": 38.73,
+      "lon": -9.15
+     },
+     {
+      "name": "Hong Kong",
+      "lat": 22.3,
+      "lon": 114.2
+     }
+    ],
+    "mc": {
+     "q": "The prehistoric stone circle Stonehenge is in which country?",
+     "options": [
+      "Ireland",
+      "England",
+      "France",
+      "Scotland"
+     ],
+     "a": 1
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Lisbon, Portugal",
+      "lat": 38.73,
+      "lon": -9.15
+     },
+     {
+      "name": "Hong Kong",
+      "lat": 22.3,
+      "lon": 114.2
+     }
+    ],
+    "mc": {
+     "q": "The prehistoric stone circle Stonehenge is in which country?",
+     "options": [
+      "Ireland",
+      "England",
+      "France",
+      "Scotland"
+     ],
+     "a": 1
+    }
+   },
+   "summary": "Lisbon, Portugal + Hong Kong"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 40,
+   "format": "two-timelines",
+   "theme": "Explorers & discoveries / Famous battles",
+   "events": [
+    {
+     "emoji": "🧭",
+     "event": "Marco Polo leaves medieval Venice on his journey to Asia",
+     "year": 1271
+    },
+    {
+     "emoji": "⛵",
+     "event": "The expedition begun by Magellan completes the first voyage around the world",
+     "year": 1522
+    },
+    {
+     "emoji": "🐢",
+     "event": "Charles Darwin sets sail on HMS Beagle, before publishing his theory of evolution",
+     "year": 1831
+    },
+    {
+     "emoji": "🤖",
+     "event": "Sojourner, NASA’s first Mars rover, explores the Red Planet",
+     "year": 1997
+    },
+    {
+     "emoji": "🎖️",
+     "event": "Bunker Hill: colonial militia face British troops near Boston early in the American Revolution.",
+     "year": 1775
+    },
+    {
+     "emoji": "🇺🇸",
+     "event": "Yorktown: British surrender in the American Revolutionary War",
+     "year": 1781
+    },
+    {
+     "emoji": "⚔️",
+     "event": "Gettysburg: Union and Confederate armies clash in the U.S. Civil War",
+     "year": 1863
+    },
+    {
+     "emoji": "🪖",
+     "event": "The Somme: a major battle of World War I",
+     "year": 1916
+    },
+    {
+     "emoji": "✈️",
+     "event": "Midway: a major U.S.–Japan naval battle in World War II",
+     "year": 1942
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Explorers & discoveries",
+     "events": [
+      [
+       "🧭",
+       "Marco Polo leaves medieval Venice on his journey to Asia",
+       1271
+      ],
+      [
+       "⛵",
+       "The expedition begun by Magellan completes the first voyage around the world",
+       1522
+      ],
+      [
+       "🐢",
+       "Charles Darwin sets sail on HMS Beagle, before publishing his theory of evolution",
+       1831
+      ],
+      [
+       "🤖",
+       "Sojourner, NASA’s first Mars rover, explores the Red Planet",
+       1997
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Famous battles",
+     "events": [
+      [
+       "🎖️",
+       "Bunker Hill: colonial militia face British troops near Boston early in the American Revolution.",
+       1775
+      ],
+      [
+       "🇺🇸",
+       "Yorktown: British surrender in the American Revolutionary War",
+       1781
+      ],
+      [
+       "⚔️",
+       "Gettysburg: Union and Confederate armies clash in the U.S. Civil War",
+       1863
+      ],
+      [
+       "🪖",
+       "The Somme: a major battle of World War I",
+       1916
+      ],
+      [
+       "✈️",
+       "Midway: a major U.S.–Japan naval battle in World War II",
+       1942
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Explorers & discoveries",
+     "events": [
+      [
+       "🧭",
+       "Marco Polo leaves medieval Venice on his journey to Asia",
+       1271
+      ],
+      [
+       "⛵",
+       "The expedition begun by Magellan completes the first voyage around the world",
+       1522
+      ],
+      [
+       "🐢",
+       "Charles Darwin sets sail on HMS Beagle, before publishing his theory of evolution",
+       1831
+      ],
+      [
+       "🤖",
+       "Sojourner, NASA’s first Mars rover, explores the Red Planet",
+       1997
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Famous battles",
+     "events": [
+      [
+       "🎖️",
+       "Bunker Hill: colonial militia face British troops near Boston early in the American Revolution.",
+       1775
+      ],
+      [
+       "🇺🇸",
+       "Yorktown: British surrender in the American Revolutionary War",
+       1781
+      ],
+      [
+       "⚔️",
+       "Gettysburg: Union and Confederate armies clash in the U.S. Civil War",
+       1863
+      ],
+      [
+       "🪖",
+       "The Somme: a major battle of World War I",
+       1916
+      ],
+      [
+       "✈️",
+       "Midway: a major U.S.–Japan naval battle in World War II",
+       1942
+      ]
+     ]
+    }
+   },
+   "summary": "Explorers & discoveries: Marco Polo leaves medieval Venice on his journey to Asia 1271; The expedition begun by Magellan completes the first voyage around… || Famous battles: Bunker Hill: colonial militia face British troops near Boston early in the American Revolution. 1775; Yorktown: British surrender…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 40,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which player beat Dominique Wilkins in the 1988 NBA Slam Dunk Contest…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Houston Rockets legend Hakeem ___ was nicknamed “The Dream” and dazzl…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which two-sport star played baseball for the Kansas City Royals and f…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which player beat Dominique Wilkins in the 1988 NBA Slam Dunk Contest, sealing the win with a free-throw-line dunk?",
+     "options": [
+      "Vince Carter",
+      "Michael Jordan",
+      "Julius Erving",
+      "Kobe Bryant"
+     ],
+     "a": 1,
+     "explain": "Michael Jordan won the 1988 contest in Chicago."
+    },
+    {
+     "type": "text",
+     "q": "Houston Rockets legend Hakeem ___ was nicknamed “The Dream” and dazzled defenders with his “Dream Shake”. Fill in his surname.",
+     "answers": [
+      "olajuwon",
+      "hakeem olajuwon"
+     ],
+     "aliases": [
+      "akeem olajuwon",
+      "olajuwan",
+      "hakeem olajuwan"
+     ],
+     "wrong": [
+      "hakeem",
+      "akeem",
+      "dream",
+      "dream shake"
+     ],
+     "explain": "Hakeem Olajuwon."
+    },
+    {
+     "type": "text",
+     "q": "Which two-sport star played baseball for the Kansas City Royals and football for the Los Angeles Raiders?",
+     "answers": [
+      "bo jackson"
+     ],
+     "aliases": [
+      "bo",
+      "vincent jackson",
+      "vincent bo jackson"
+     ],
+     "wrong": [
+      "jackson",
+      "deion sanders"
+     ],
+     "explain": "Bo Jackson played for both teams."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "Which player beat Dominique Wilkins in the 1988 NBA Slam Dunk Contest, sealing the win with a free-throw-line dunk?",
+     "options": [
+      "Vince Carter",
+      "Michael Jordan",
+      "Julius Erving",
+      "Kobe Bryant"
+     ],
+     "a": 1,
+     "explain": "Michael Jordan won the 1988 contest in Chicago."
+    },
+    {
+     "type": "text",
+     "q": "Houston Rockets legend Hakeem ___ was nicknamed “The Dream” and dazzled defenders with his “Dream Shake”. Fill in his surname.",
+     "answers": [
+      "olajuwon",
+      "hakeem olajuwon"
+     ],
+     "aliases": [
+      "akeem olajuwon",
+      "olajuwan",
+      "hakeem olajuwan"
+     ],
+     "wrong": [
+      "hakeem",
+      "akeem",
+      "dream",
+      "dream shake"
+     ],
+     "explain": "Hakeem Olajuwon."
+    },
+    {
+     "type": "text",
+     "q": "Which two-sport star played baseball for the Kansas City Royals and football for the Los Angeles Raiders?",
+     "answers": [
+      "bo jackson"
+     ],
+     "aliases": [
+      "bo",
+      "vincent jackson",
+      "vincent bo jackson"
+     ],
+     "wrong": [
+      "jackson",
+      "deion sanders"
+     ],
+     "explain": "Bo Jackson played for both teams."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which player beat Dominique Wilkins in the 1988 N… | typed-answer: Houston Rockets legend Hakeem ___ was nicknamed “… | typed-answer: Which two-sport star played baseball for the Kans…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordBridge",
+   "poolIndex": 10,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "NEWS",
+     "CLIP",
+     "PAPER"
+    ],
+    [
+     "RAIN",
+     "BOX",
+     "CHECK",
+     "DROP"
+    ],
+    [
+     "QUICK",
+     "PIT",
+     "SAND"
+    ],
+    [
+     "WING",
+     "TOE",
+     "TIP"
+    ],
+    [
+     "BUS",
+     "WATCH",
+     "STOP"
+    ],
+    [
+     "SPACE",
+     "WRECK",
+     "SHIP"
+    ]
+   ],
+   "es": [
+    [
+     "NEWS",
+     "CLIP",
+     "PAPER"
+    ],
+    [
+     "RAIN",
+     "BOX",
+     "CHECK",
+     "DROP"
+    ],
+    [
+     "QUICK",
+     "PIT",
+     "SAND"
+    ],
+    [
+     "WING",
+     "TOE",
+     "TIP"
+    ],
+    [
+     "BUS",
+     "WATCH",
+     "STOP"
+    ],
+    [
+     "SPACE",
+     "WRECK",
+     "SHIP"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: NEWS-CLIP-PAPER, RAIN-BOX-CHECK-DROP, QUICK-PIT-SAND, WING-TOE-TIP, BUS-WATCH-STOP, SPACE-WRECK-SHIP"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 20,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "You cut ONE corner off a square card with a straight cut joining the two sides next to that corner, without touching any other corner. How many corners does the larger remaining piece have?",
+     "answers": [
+      "5",
+      "five"
+     ],
+     "aliases": [
+      "5 corners",
+      "five corners"
+     ],
+     "explain": "Three original corners remain, and the cut creates two new ones: five."
+    },
+    {
+     "q": "Which five-letter word means a line of waiting people and sounds the same after you remove its last four letters?",
+     "answers": [
+      "queue"
+     ],
+     "aliases": [
+      "a queue",
+      "the word queue"
+     ],
+     "wrong": [
+      "q",
+      "cue",
+      "line"
+     ],
+     "explain": "QUEUE is pronounced like the letter Q; removing UEUE leaves Q."
+    }
+   ],
+   "es": [
+    {
+     "q": "You cut ONE corner off a square card with a straight cut joining the two sides next to that corner, without touching any other corner. How many corners does the larger remaining piece have?",
+     "answers": [
+      "5",
+      "five"
+     ],
+     "aliases": [
+      "5 corners",
+      "five corners"
+     ],
+     "explain": "Three original corners remain, and the cut creates two new ones: five."
+    },
+    {
+     "q": "Which five-letter word means a line of waiting people and sounds the same after you remove its last four letters?",
+     "answers": [
+      "queue"
+     ],
+     "aliases": [
+      "a queue",
+      "the word queue"
+     ],
+     "wrong": [
+      "q",
+      "cue",
+      "line"
+     ],
+     "explain": "QUEUE is pronounced like the letter Q; removing UEUE leaves Q."
+    }
+   ],
+   "summary": "Brain Teaser pool #20: q: You cut ONE corner off a square card with a straight c… | q: Which five-letter word means a line of waiting people…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

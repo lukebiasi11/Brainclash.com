@@ -1,0 +1,662 @@
+{
+ "schema": 1,
+ "date": "2026-11-19",
+ "gameNumber": 28,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 52,
+  "history": 52,
+  "sports": 52,
+  "thinkFast": 54,
+  "wordBridge": 12
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 52,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Puerto Rico (main island), Caribbean",
+      "lat": 18.22,
+      "lon": -66.5
+     },
+     {
+      "name": "Jeju Island, South Korea",
+      "lat": 33.38,
+      "lon": 126.53
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which has more people?",
+      "es": "¿Cuál tiene más habitantes?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "New York City (city proper)",
+        "es": "Nueva York (solo la ciudad)"
+       },
+       "right": {
+        "en": "Los Angeles (city proper)",
+        "es": "Los Ángeles (solo la ciudad)"
+       },
+       "correct": "left",
+       "note": "NYC: about 8.6 million (2026 est.). LA: 3.9 million (2020 census)."
+      },
+      {
+       "left": {
+        "en": "Texas",
+        "es": "Texas"
+       },
+       "right": {
+        "en": "California",
+        "es": "California"
+       },
+       "correct": "right",
+       "note": "California: 39.5 million vs Texas: 29.1 million (2020 census)."
+      },
+      {
+       "left": {
+        "en": "Pennsylvania",
+        "es": "Pensilvania"
+       },
+       "right": {
+        "en": "Florida",
+        "es": "Florida"
+       },
+       "correct": "right",
+       "note": "Florida: 21.5 million vs Pennsylvania: 13.0 million (2020 census)."
+      },
+      {
+       "left": {
+        "en": "Chicago (city proper)",
+        "es": "Chicago (solo la ciudad)"
+       },
+       "right": {
+        "en": "Philadelphia (city proper)",
+        "es": "Filadelfia (solo la ciudad)"
+       },
+       "correct": "left",
+       "note": "Chicago: 2.74 million vs Philadelphia: 1.60 million (2020 census)."
+      },
+      {
+       "left": {
+        "en": "Madrid (city proper)",
+        "es": "Madrid (solo la ciudad)"
+       },
+       "right": {
+        "en": "Berlin (city proper)",
+        "es": "Berlín (solo la ciudad)"
+       },
+       "correct": "right",
+       "note": "Berlin about 3.7 million (official, end of 2025). Madrid about 3.5 million (city proper, January 2026)."
+      }
+     ],
+     "explain": "2020 census figures and latest Wikipedia city estimates.",
+     "overlapNote": "Madrid also appears in the 11/14 World pair (London vs Madrid, latitude). Different angle (population vs latitude), so kept."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Puerto Rico (main island), Caribbean",
+      "lat": 18.22,
+      "lon": -66.5
+     },
+     {
+      "name": "Jeju Island, South Korea",
+      "lat": 33.38,
+      "lon": 126.53
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál tiene más habitantes?",
+     "rounds": [
+      {
+       "left": "Nueva York (solo la ciudad)",
+       "right": "Los Ángeles (solo la ciudad)",
+       "correct": "left",
+       "note": "NYC: about 8.6 million (2026 est.). LA: 3.9 million (2020 census)."
+      },
+      {
+       "left": "Texas",
+       "right": "California",
+       "correct": "right",
+       "note": "California: 39.5 million vs Texas: 29.1 million (2020 census)."
+      },
+      {
+       "left": "Pensilvania",
+       "right": "Florida",
+       "correct": "right",
+       "note": "Florida: 21.5 million vs Pennsylvania: 13.0 million (2020 census)."
+      },
+      {
+       "left": "Chicago (solo la ciudad)",
+       "right": "Filadelfia (solo la ciudad)",
+       "correct": "left",
+       "note": "Chicago: 2.74 million vs Philadelphia: 1.60 million (2020 census)."
+      },
+      {
+       "left": "Madrid (solo la ciudad)",
+       "right": "Berlín (solo la ciudad)",
+       "correct": "right",
+       "note": "Berlin about 3.7 million (official, end of 2025). Madrid about 3.5 million (city proper, January 2026)."
+      }
+     ],
+     "explain": "2020 census figures and latest Wikipedia city estimates.",
+     "overlapNote": "Madrid also appears in the 11/14 World pair (London vs Madrid, latitude). Different angle (population vs latitude), so kept."
+    }
+   },
+   "summary": "Puerto Rico (main island), Caribbean + Jeju Island, South Korea"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 52,
+   "format": "two-timelines",
+   "theme": "Movies and TV / Screen history",
+   "events": [
+    {
+     "emoji": "🦴",
+     "event": "The Flintstones premieres as the first prime-time animated series",
+     "year": 1960
+    },
+    {
+     "emoji": "🍫",
+     "event": "Willy Wonka & the Chocolate Factory is released",
+     "year": 1971
+    },
+    {
+     "emoji": "🏠",
+     "event": "Home Alone is released",
+     "year": 1990
+    },
+    {
+     "emoji": "🏹",
+     "event": "The Hunger Games hits theaters",
+     "year": 2012
+    },
+    {
+     "emoji": "🔥",
+     "event": "Gone with the Wind is released",
+     "year": 1939
+    },
+    {
+     "emoji": "🐶",
+     "event": "Scooby-Doo, Where Are You! premieres",
+     "year": 1969
+    },
+    {
+     "emoji": "👻",
+     "event": "Ghostbusters is released",
+     "year": 1984
+    },
+    {
+     "emoji": "🧽",
+     "event": "SpongeBob SquarePants debuts on Nickelodeon",
+     "year": 1999
+    },
+    {
+     "emoji": "🐆",
+     "event": "Black Panther is released",
+     "year": 2018
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Movies and TV",
+     "events": [
+      [
+       "🦴",
+       "The Flintstones premieres as the first prime-time animated series",
+       1960
+      ],
+      [
+       "🍫",
+       "Willy Wonka & the Chocolate Factory is released",
+       1971
+      ],
+      [
+       "🏠",
+       "Home Alone is released",
+       1990
+      ],
+      [
+       "🏹",
+       "The Hunger Games hits theaters",
+       2012
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Screen history",
+     "events": [
+      [
+       "🔥",
+       "Gone with the Wind is released",
+       1939
+      ],
+      [
+       "🐶",
+       "Scooby-Doo, Where Are You! premieres",
+       1969
+      ],
+      [
+       "👻",
+       "Ghostbusters is released",
+       1984
+      ],
+      [
+       "🧽",
+       "SpongeBob SquarePants debuts on Nickelodeon",
+       1999
+      ],
+      [
+       "🐆",
+       "Black Panther is released",
+       2018
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Cine y televisión",
+     "events": [
+      [
+       "🦴",
+       "Se estrena Los Picapiedra, la primera serie animada en horario estelar",
+       1960
+      ],
+      [
+       "🍫",
+       "Se estrena Willy Wonka y la fábrica de chocolate",
+       1971
+      ],
+      [
+       "🏠",
+       "Se estrena Mi pobre angelito",
+       1990
+      ],
+      [
+       "🏹",
+       "Se estrena Los juegos del hambre en los cines",
+       2012
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Historia de la pantalla",
+     "events": [
+      [
+       "🔥",
+       "Se estrena Lo que el viento se llevó",
+       1939
+      ],
+      [
+       "🐶",
+       "Se estrena «Scooby-Doo, ¿dónde estás?»",
+       1969
+      ],
+      [
+       "👻",
+       "Se estrena Los Cazafantasmas",
+       1984
+      ],
+      [
+       "🧽",
+       "Bob Esponja debuta en Nickelodeon",
+       1999
+      ],
+      [
+       "🐆",
+       "Se estrena Pantera Negra",
+       2018
+      ]
+     ]
+    }
+   },
+   "summary": "Movies and TV: The Flintstones premieres as the first prime-time animated series 1960; Willy Wonka & the Chocolate Factory is released 1971; Hom… || Screen history: Gone with the Wind is released 1939; Scooby-Doo, Where Are You! premieres 1969; Ghostbusters is released 1984; SpongeBob SquarePa…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 52,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "In casual golf, what is a \"mulligan\"?"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Ray Lewis"
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Put these quarterbacks in order of when each first won a Su…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "In casual golf, what is a \"mulligan\"?",
+     "options": [
+      "A free do-over of a bad shot",
+      "A hole in one on a par 3",
+      "A shot played out of a sand trap",
+      "A tie after 18 holes"
+     ],
+     "a": 0,
+     "explain": "A mulligan is an informal second chance to replay a stroke; it is not allowed under the formal rules of golf."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this football star.",
+     "clues": [
+      "He played linebacker at the University of Miami before the Ravens picked him in the first round of the 1996 NFL draft.",
+      "He spent all 17 NFL seasons with the Ravens, made 13 Pro Bowls, and was 2000 Defensive Player of the Year and Super Bowl XXXV MVP.",
+      "Widely considered the greatest middle linebacker in NFL history, he entered the Pro Football Hall of Fame in 2018."
+     ],
+     "answer": "Ray Lewis",
+     "accept": [
+      "Ray Lewis",
+      "Ray",
+      "Lewis",
+      "Raymond Lewis",
+      "Ray Louis",
+      "Ray Lewiss",
+      "Ray Luis",
+      "Rey Lewis",
+      "Ray Lewes"
+     ],
+     "explain": "Ray Lewis played all 17 NFL seasons for the Ravens, was Defensive Player of the Year and Super Bowl XXXV MVP in the 2000 season, won a second Super Bowl in his final game (2013), and was voted into the Pro Football Hall of Fame in 2018.",
+     "exactOnly": [
+      "Ray",
+      "Lewis"
+     ],
+     "es": {
+      "prompt": "Identifica a esta estrella del fútbol americano.",
+      "clues": [
+       "Jugó de linebacker en la Universidad de Miami antes de que los Ravens lo eligieran en la primera ronda del draft de la NFL de 1996.",
+       "Pasó sus 17 temporadas en la NFL con los Ravens, fue 13 veces al Pro Bowl y en 2000 fue Jugador Defensivo del Año y MVP del Super Bowl XXXV.",
+       "Considerado el mejor linebacker central en la historia de la NFL, entró al Salón de la Fama del Fútbol Americano Profesional en 2018."
+      ],
+      "explain": "Ray Lewis jugó las 17 temporadas de su carrera en la NFL con los Ravens, fue Jugador Defensivo del Año y MVP del Super Bowl XXXV en la temporada 2000, ganó un segundo Super Bowl en su último partido (2013) y fue elegido para el Salón de la Fama del Fútbol Americano Profesional en 2018."
+     }
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put these quarterbacks in order of when each first won a Super Bowl, earliest first.",
+     "items": [
+      "Troy Aikman",
+      "Kurt Warner",
+      "Drew Brees",
+      "Russell Wilson"
+     ],
+     "explain": "Aikman: Super Bowl XXVII (Jan 1993, Cowboys). Warner: Super Bowl XXXIV (Jan 2000, Rams). Brees: Super Bowl XLIV (Feb 2010, Saints). Wilson: Super Bowl XLVIII (Feb 2014, Seahawks).",
+     "hint": {
+      "en": "Drag the quarterbacks into order by their first Super Bowl win, earliest at the top.",
+      "es": "Arrastra a los mariscales de campo en orden según su primer Super Bowl ganado, el más antiguo arriba."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "En el golf informal, ¿qué es un \"mulligan\"?",
+     "options": [
+      "Una repetición gratis de un mal golpe",
+      "Un hoyo en uno en un par 3",
+      "Un golpe desde un búnker de arena",
+      "Un empate después de 18 hoyos"
+     ],
+     "a": 0,
+     "explain": "Un mulligan es una segunda oportunidad informal para repetir un golpe; las reglas formales del golf no lo permiten."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta estrella del fútbol americano.",
+     "clues": [
+      "Jugó de linebacker en la Universidad de Miami antes de que los Ravens lo eligieran en la primera ronda del draft de la NFL de 1996.",
+      "Pasó sus 17 temporadas en la NFL con los Ravens, fue 13 veces al Pro Bowl y en 2000 fue Jugador Defensivo del Año y MVP del Super Bowl XXXV.",
+      "Considerado el mejor linebacker central en la historia de la NFL, entró al Salón de la Fama del Fútbol Americano Profesional en 2018."
+     ],
+     "answer": "Ray Lewis",
+     "accept": [
+      "Ray Lewis",
+      "Ray",
+      "Lewis",
+      "Raymond Lewis",
+      "Ray Louis",
+      "Ray Lewiss",
+      "Ray Luis",
+      "Rey Lewis",
+      "Ray Lewes"
+     ],
+     "explain": "Ray Lewis jugó las 17 temporadas de su carrera en la NFL con los Ravens, fue Jugador Defensivo del Año y MVP del Super Bowl XXXV en la temporada 2000, ganó un segundo Super Bowl en su último partido (2013) y fue elegido para el Salón de la Fama del Fútbol Americano Profesional en 2018.",
+     "exactOnly": [
+      "Ray",
+      "Lewis"
+     ],
+     "es": {
+      "prompt": "Identifica a esta estrella del fútbol americano.",
+      "clues": [
+       "Jugó de linebacker en la Universidad de Miami antes de que los Ravens lo eligieran en la primera ronda del draft de la NFL de 1996.",
+       "Pasó sus 17 temporadas en la NFL con los Ravens, fue 13 veces al Pro Bowl y en 2000 fue Jugador Defensivo del Año y MVP del Super Bowl XXXV.",
+       "Considerado el mejor linebacker central en la historia de la NFL, entró al Salón de la Fama del Fútbol Americano Profesional en 2018."
+      ],
+      "explain": "Ray Lewis jugó las 17 temporadas de su carrera en la NFL con los Ravens, fue Jugador Defensivo del Año y MVP del Super Bowl XXXV en la temporada 2000, ganó un segundo Super Bowl en su último partido (2013) y fue elegido para el Salón de la Fama del Fútbol Americano Profesional en 2018."
+     }
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Ordena a estos mariscales de campo según cuándo ganó cada uno su primer Super Bowl, el más antiguo primero.",
+     "items": [
+      "Troy Aikman",
+      "Kurt Warner",
+      "Drew Brees",
+      "Russell Wilson"
+     ],
+     "explain": "Aikman: Super Bowl XXVII (enero de 1993, Cowboys). Warner: Super Bowl XXXIV (enero de 2000, Rams). Brees: Super Bowl XLIV (febrero de 2010, Saints). Wilson: Super Bowl XLVIII (febrero de 2014, Seahawks).",
+     "hint": "Arrastra a los mariscales de campo en orden según su primer Super Bowl ganado, el más antiguo arriba."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: In casual golf, what is a \"mulligan\"? | reveal-ladder: Ray Lewis | team-path-order: Put these quarterbacks in order of when each firs…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordBridge",
+   "poolIndex": 12,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "KICK",
+     "SHORE",
+     "OFF"
+    ],
+    [
+     "NICK",
+     "SAKE",
+     "NAME"
+    ],
+    [
+     "CARE",
+     "STYLE",
+     "FREE"
+    ],
+    [
+     "SNAKE",
+     "TIGHT",
+     "SKIN"
+    ],
+    [
+     "COPY",
+     "FULLY",
+     "RIGHT"
+    ],
+    [
+     "GRAND",
+     "PIECE",
+     "MASTER"
+    ]
+   ],
+   "es": [
+    [
+     "KICK",
+     "SHORE",
+     "OFF"
+    ],
+    [
+     "NICK",
+     "SAKE",
+     "NAME"
+    ],
+    [
+     "CARE",
+     "STYLE",
+     "FREE"
+    ],
+    [
+     "SNAKE",
+     "TIGHT",
+     "SKIN"
+    ],
+    [
+     "COPY",
+     "FULLY",
+     "RIGHT"
+    ],
+    [
+     "GRAND",
+     "PIECE",
+     "MASTER"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: KICK-SHORE-OFF, NICK-SAKE-NAME, CARE-STYLE-FREE, SNAKE-TIGHT-SKIN, COPY-FULLY-RIGHT, GRAND-PIECE-MASTER"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 54,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": "guesstimate",
+     "type": "slider",
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "q": "Four friends sit side by side in a row of four seats. Pia does not sit at either end. Rex sits directly to the left of Sue. Sue sits somewhere to the left of Pia. The fourth friend is Tim. Who sits in the left-most seat?",
+     "answers": [
+      "rex"
+     ],
+     "aliases": [
+      "rex sits in the left-most seat",
+      "rex is on the left",
+      "it is rex",
+      "its rex"
+     ],
+     "wrong": [
+      "pia",
+      "sue",
+      "tim"
+     ],
+     "explain": "Rex sits directly to the left of Sue, and Sue is to the left of Pia, so the order Rex, Sue, Pia must appear left to right. Pia is not at an end, so Tim must be at the far end after her: Rex, Sue, Pia, Tim."
+    },
+    {
+     "type": "slider",
+     "kind": "guesstimate",
+     "prompt": "Guesstimate: how many beads are in the jar?",
+     "min": 150,
+     "max": 650,
+     "step": 1,
+     "answer": 347,
+     "unit": "beads",
+     "scale": "percent",
+     "per_pct": 5,
+     "typed": true,
+     "image": "assets/tf-n19-beads.jpg",
+     "explain": "There are exactly 347 beads in the jar."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "q": "Four friends sit side by side in a row of four seats. Pia does not sit at either end. Rex sits directly to the left of Sue. Sue sits somewhere to the left of Pia. The fourth friend is Tim. Who sits in the left-most seat?",
+     "answers": [
+      "rex"
+     ],
+     "aliases": [
+      "rex sits in the left-most seat",
+      "rex is on the left",
+      "it is rex",
+      "its rex"
+     ],
+     "wrong": [
+      "pia",
+      "sue",
+      "tim"
+     ],
+     "explain": "Rex sits directly to the left of Sue, and Sue is to the left of Pia, so the order Rex, Sue, Pia must appear left to right. Pia is not at an end, so Tim must be at the far end after her: Rex, Sue, Pia, Tim."
+    },
+    {
+     "type": "slider",
+     "kind": "guesstimate",
+     "prompt": "Guesstimate: how many beads are in the jar?",
+     "min": 150,
+     "max": 650,
+     "step": 1,
+     "answer": 347,
+     "unit": "beads",
+     "scale": "percent",
+     "per_pct": 5,
+     "typed": true,
+     "image": "assets/tf-n19-beads.jpg",
+     "explain": "There are exactly 347 beads in the jar."
+    }
+   ],
+   "summary": "Brain Teaser pool #54: logic: Four friends sit side by side in a row of four seats.… | guesstimate: Guesstimate: how many beads are in the jar?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

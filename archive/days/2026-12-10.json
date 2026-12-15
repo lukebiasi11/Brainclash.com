@@ -1,0 +1,481 @@
+{
+ "schema": 1,
+ "date": "2026-12-10",
+ "gameNumber": 49,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 76,
+  "history": 77,
+  "sports": 75,
+  "connections": 16
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 76,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Munich, Germany",
+      "lat": 48.1374,
+      "lon": 11.5755
+     },
+     {
+      "name": "Sagrada Família, Barcelona, Spain",
+      "lat": 41.4037,
+      "lon": 2.1743
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Múnich, Alemania",
+      "lat": 48.1374,
+      "lon": 11.5755
+     },
+     {
+      "name": "Sagrada Família, Barcelona, España",
+      "lat": 41.4037,
+      "lon": 2.1743
+     }
+    ]
+   },
+   "summary": "Munich, Germany + Sagrada Família, Barcelona, Spain"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 77,
+   "format": "timeline-5",
+   "theme": "Headlines the whole world remembers",
+   "events": [
+    {
+     "emoji": "🐑",
+     "event": "Dolly the sheep is born, the first mammal cloned from an adult cell",
+     "year": 1996
+    },
+    {
+     "emoji": "⚽",
+     "event": "France wins the World Cup on home soil, beating Brazil 3-0 in the final",
+     "year": 1998
+    },
+    {
+     "emoji": "🎆",
+     "event": "The world celebrates the start of the new millennium",
+     "year": 2000
+    },
+    {
+     "emoji": "🎯",
+     "event": "U.S. forces kill Osama bin Laden in Pakistan",
+     "year": 2011
+    },
+    {
+     "emoji": "🦠",
+     "event": "The WHO declares COVID-19 a pandemic",
+     "year": 2020
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Headlines the whole world remembers",
+    "events": [
+     [
+      "🐑",
+      "Dolly the sheep is born, the first mammal cloned from an adult cell",
+      1996
+     ],
+     [
+      "⚽",
+      "France wins the World Cup on home soil, beating Brazil 3-0 in the final",
+      1998
+     ],
+     [
+      "🎆",
+      "The world celebrates the start of the new millennium",
+      2000
+     ],
+     [
+      "🎯",
+      "U.S. forces kill Osama bin Laden in Pakistan",
+      2011
+     ],
+     [
+      "🦠",
+      "The WHO declares COVID-19 a pandemic",
+      2020
+     ]
+    ],
+    "explain": "Born July 5, 1996, at Scotland's Roslin Institute, Dolly was the first mammal cloned from an adult cell, and her birth was announced in February 1997. France beat Brazil 3-0 in the World Cup final at the Stade de France on July 12, 1998, with two goals from Zinedine Zidane (FIFA). Countries around the world welcomed the year 2000 with huge celebrations as midnight struck on Jan 1, 2000 (BBC). President Obama announced that U.S. forces had killed Osama bin Laden in Abbottabad, Pakistan, on May 1, 2011 U.S. time (The White House; BBC). On March 11, 2020, the WHO Director-General said COVID-19 could be characterized as a pandemic (WHO)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Titulares que el mundo entero recuerda",
+    "events": [
+     [
+      "🐑",
+      "Nace la oveja Dolly, el primer mamífero clonado a partir de una célula adulta",
+      1996
+     ],
+     [
+      "⚽",
+      "Francia gana el Mundial en casa y vence 3-0 a Brasil en la final",
+      1998
+     ],
+     [
+      "🎆",
+      "El mundo celebra el inicio del nuevo milenio",
+      2000
+     ],
+     [
+      "🎯",
+      "Fuerzas de EE. UU. matan a Osama bin Laden en Pakistán",
+      2011
+     ],
+     [
+      "🦠",
+      "La OMS declara que la COVID-19 es una pandemia",
+      2020
+     ]
+    ],
+    "explain": "Nacida el 5 de julio de 1996 en el Instituto Roslin de Escocia, Dolly fue el primer mamífero clonado a partir de una célula adulta, y su nacimiento fue anunciado en febrero de 1997. Francia venció 3-0 a Brasil en la final del Mundial en el Stade de France el 12 de julio de 1998, con dos goles de Zinedine Zidane (FIFA). Países de todo el mundo recibieron el año 2000 con grandes celebraciones cuando llegó la medianoche del 1 de enero de 2000 (BBC). El presidente Obama anunció que fuerzas de EE. UU. habían matado a Osama bin Laden en Abbottabad, Pakistán, el 1 de mayo de 2011, hora de EE. UU. (La Casa Blanca; BBC). El 11 de marzo de 2020, el director general de la OMS dijo que la COVID-19 podía caracterizarse como una pandemia (OMS)."
+   },
+   "summary": "Headlines the whole world remembers: Dolly the sheep is born, the first mammal cloned from an adult cell 1996; France wins the World Cup on home soil, beating Brazil 3-0 in the final 1998; The world celebrates the start of the new millennium 2000; U.S. forces kill Osama bin Laden in Pakistan 201…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 75,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "match",
+     "type": "match",
+     "kind": "singer",
+     "subject": "Holiday hits: match each singer to the Christmas song they're famous…"
+    },
+    {
+     "slot": 2,
+     "style": "career-path",
+     "type": "reveal",
+     "kind": "celebrity",
+     "subject": "Odell Beckham Jr."
+    },
+    {
+     "slot": 3,
+     "style": "order",
+     "type": "order",
+     "kind": "actor",
+     "subject": "Put these Dwayne Johnson movies in order of release, earliest first."
+    }
+   ],
+   "en": [
+    {
+     "type": "match",
+     "kind": "singer",
+     "visual": "🎄",
+     "q": "Holiday hits: match each singer to the Christmas song they're famous for.",
+     "left": [
+      "José Feliciano",
+      "Bing Crosby",
+      "Brenda Lee",
+      "Kelly Clarkson"
+     ],
+     "right": [
+      "\"Rockin' Around the Christmas Tree\"",
+      "\"Underneath the Tree\"",
+      "\"Feliz Navidad\"",
+      "\"White Christmas\""
+     ],
+     "pairs": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "hint": {
+      "en": "Tap a singer, then their Christmas song, to pair them.",
+      "es": "Toca a un cantante y luego su canción navideña para emparejarlos."
+     },
+     "explain": "José Feliciano wrote and recorded \"Feliz Navidad\" in 1970. Bing Crosby's \"White Christmas\" (1942) is listed by Guinness World Records as the best-selling physical single of all time, with an estimated 50 million copies sold. Brenda Lee recorded \"Rockin' Around the Christmas Tree\" in 1958 at 13, and it finally hit No. 1 on the Billboard Hot 100 in December 2023. Kelly Clarkson released \"Underneath the Tree\" in 2013 on her album Wrapped in Red."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "visual": "🏈",
+     "prompt": "Name this NFL star from his career stops, in order.",
+     "clues": [
+      "He began his NFL career in 2014 as a first-round pick at wide receiver.",
+      "After five seasons with the New York Giants, he was traded to the Cleveland Browns in 2019.",
+      "He joined the Los Angeles Rams in 2021 and won a Super Bowl that season."
+     ],
+     "answer": "Odell Beckham Jr.",
+     "accept": [
+      "Odell Beckham Jr.",
+      "Odell Beckham",
+      "Odell Beckham Junior",
+      "OBJ",
+      "Odell Beckam",
+      "Odell Beckum",
+      "Odel Beckham",
+      "Odell Beckhem",
+      "o.b.j.",
+      "beckham jr",
+      "beckham jr.",
+      "odell",
+      "odel",
+      "odelle"
+     ],
+     "wrong": [
+      "beckham",
+      "david beckham",
+      "victor cruz",
+      "eli manning"
+     ],
+     "explain": "Odell Beckham Jr. went No. 12 overall to the New York Giants in the 2014 NFL draft out of LSU, was traded to the Cleveland Browns in March 2019, and joined the Los Angeles Rams in November 2021, winning Super Bowl LVI that season (NFL.com; Pro Football Reference)."
+    },
+    {
+     "type": "order",
+     "kind": "actor",
+     "visual": "🎬",
+     "pairScoring": true,
+     "q": "Put these Dwayne Johnson movies in order of release, earliest first.",
+     "items": [
+      "The Scorpion King",
+      "Fast Five",
+      "San Andreas",
+      "Jumanji: Welcome to the Jungle",
+      "Black Adam"
+     ],
+     "hint": {
+      "en": "Drag the movies into release order, earliest at the top.",
+      "es": "Arrastra las películas en orden de estreno, la más antigua arriba."
+     },
+     "explain": "The Scorpion King (2002) was his first leading role. Fast Five (2011) was his first Fast & Furious film, as Luke Hobbs. Then came San Andreas (2015), Jumanji: Welcome to the Jungle (2017) and Black Adam (2022) (Wikipedia: Dwayne Johnson filmography; Box Office Mojo)."
+    }
+   ],
+   "es": [
+    {
+     "type": "match",
+     "kind": "singer",
+     "visual": "🎄",
+     "q": "Éxitos navideños: relaciona a cada cantante con la canción de Navidad por la que es famoso.",
+     "left": [
+      "José Feliciano",
+      "Bing Crosby",
+      "Brenda Lee",
+      "Kelly Clarkson"
+     ],
+     "right": [
+      "\"Rockin' Around the Christmas Tree\"",
+      "\"Underneath the Tree\"",
+      "\"Feliz Navidad\"",
+      "\"White Christmas\""
+     ],
+     "pairs": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "hint": {
+      "en": "Tap a singer, then their Christmas song, to pair them.",
+      "es": "Toca a un cantante y luego su canción navideña para emparejarlos."
+     },
+     "explain": "José Feliciano escribió y grabó \"Feliz Navidad\" en 1970. \"White Christmas\" (1942), de Bing Crosby, figura en Guinness World Records como el sencillo físico más vendido de todos los tiempos, con unas 50 millones de copias vendidas. Brenda Lee grabó \"Rockin' Around the Christmas Tree\" en 1958, a los 13 años, y por fin llegó al n.º 1 del Billboard Hot 100 en diciembre de 2023. Kelly Clarkson lanzó \"Underneath the Tree\" en 2013, en su álbum Wrapped in Red."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "visual": "🏈",
+     "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
+     "clues": [
+      "Comenzó su carrera en la NFL en 2014 como selección de primera ronda en la posición de receptor abierto.",
+      "Tras cinco temporadas con los New York Giants, fue cambiado a los Cleveland Browns en 2019.",
+      "Se unió a Los Angeles Rams en 2021 y ganó un Super Bowl esa misma temporada."
+     ],
+     "answer": "Odell Beckham Jr.",
+     "accept": [
+      "Odell Beckham Jr.",
+      "Odell Beckham",
+      "Odell Beckham Junior",
+      "OBJ",
+      "Odell Beckam",
+      "Odell Beckum",
+      "Odel Beckham",
+      "Odell Beckhem",
+      "o.b.j.",
+      "beckham jr",
+      "beckham jr.",
+      "odell",
+      "odel",
+      "odelle"
+     ],
+     "wrong": [
+      "beckham",
+      "david beckham",
+      "victor cruz",
+      "eli manning"
+     ],
+     "explain": "Odell Beckham Jr. fue la selección número 12 del draft de la NFL de 2014 por los New York Giants, saliendo de LSU, fue cambiado a los Cleveland Browns en marzo de 2019 y se unió a Los Angeles Rams en noviembre de 2021, con quienes ganó el Super Bowl LVI esa temporada (NFL.com; Pro Football Reference)."
+    },
+    {
+     "type": "order",
+     "kind": "actor",
+     "visual": "🎬",
+     "pairScoring": true,
+     "q": "Ordena estas películas de Dwayne Johnson por fecha de estreno, de la más antigua a la más reciente.",
+     "items": [
+      "El rey escorpión (The Scorpion King)",
+      "Rápidos y furiosos: 5in control (Fast Five)",
+      "Terremoto: La falla de San Andrés (San Andreas)",
+      "Jumanji: En la selva (Jumanji: Welcome to the Jungle)",
+      "Black Adam"
+     ],
+     "hint": {
+      "en": "Drag the movies into release order, earliest at the top.",
+      "es": "Arrastra las películas en orden de estreno, la más antigua arriba."
+     },
+     "explain": "El rey escorpión (The Scorpion King, 2002) fue su primer papel protagónico. Rápidos y furiosos: 5in control (Fast Five, 2011) fue su primera película de Rápidos y furiosos, como Luke Hobbs. Después llegaron Terremoto: La falla de San Andrés (San Andreas, 2015), Jumanji: En la selva (Jumanji: Welcome to the Jungle, 2017) y Black Adam (2022) (Wikipedia: filmografía de Dwayne Johnson; Box Office Mojo)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "match: Holiday hits: match each singer to the Christmas… | career-path: Odell Beckham Jr. | order: Put these Dwayne Johnson movies in order of relea…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "connections",
+   "poolIndex": 16,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Christmas decorations",
+      "words": [
+       "WREATH",
+       "GARLAND",
+       "ORNAMENT"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "SNOW ___",
+      "words": [
+       "FLAKE",
+       "CONE",
+       "ANGEL"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Things that melt",
+      "words": [
+       "ICE CUBE",
+       "SNOW",
+       "POPSICLE"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Adornos navideños",
+      "words": [
+       "CORONA",
+       "GUIRNALDA",
+       "ESFERA"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ DE NIEVE",
+      "words": [
+       "COPO",
+       "TORMENTA",
+       "ÁNGEL"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Cosas que se derriten",
+      "words": [
+       "CUBITO DE HIELO",
+       "NIEVE",
+       "PALETA HELADA"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Christmas decorations (WREATH/GARLAND/ORNAMENT); SNOW ___ (FLAKE/CONE/ANGEL); Things that melt (ICE CUBE/SNOW/POPSICLE)"
+  },
+  "thinkFast": {
+   "format": "part1+part2",
+   "source": "pinned",
+   "via": "THINK_RIDDLES",
+   "part1": {
+    "type": "guesstimate",
+    "points": 250,
+    "en": {
+     "q": "Guesstimate: How long is George Washington's nose on Mount Rushmore?",
+     "answer": 21,
+     "unit": "feet",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "typed": true,
+     "fullWithinPct": 5,
+     "zeroAtPct": 60,
+     "source": "National Park Service",
+     "explain": "George Washington's nose on Mount Rushmore is 21 feet (6.4 m) long, and his whole head is 60 feet tall (National Park Service).",
+     "start": 0
+    },
+    "es": {
+     "q": "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?",
+     "answer": 21,
+     "unit": "pies (ft)",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "typed": true,
+     "fullWithinPct": 5,
+     "zeroAtPct": 60,
+     "source": "Servicio de Parques Nacionales de EE. UU. (NPS)",
+     "explain": "La nariz de George Washington en el Monte Rushmore mide 21 pies (6,4 m), y su cabeza entera mide 60 pies de alto (Servicio de Parques Nacionales de EE. UU.).",
+     "start": 0
+    }
+   },
+   "part2": {
+    "game": "Reaction Tap",
+    "points": 750,
+    "plan": {
+     "rounds": [
+      250,
+      375,
+      375
+     ],
+     "cap": 1000,
+     "dayTotal": null,
+     "hard": true
+    }
+   },
+   "summary": "guesstimate (250): Guesstimate: How long is George Washington's nose on Mount Rushmore? + Reaction Tap (750)",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

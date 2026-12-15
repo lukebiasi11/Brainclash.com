@@ -1,0 +1,512 @@
+{
+ "schema": 1,
+ "date": "2026-11-10",
+ "gameNumber": 19,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 41,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "New York City, USA",
+      "lat": 40.71,
+      "lon": -74.01
+     },
+     {
+      "name": "Kuala Lumpur, Malaysia",
+      "lat": 3.15,
+      "lon": 101.7
+     }
+    ],
+    "mc": {
+     "q": "Which is the largest country in South America by area?",
+     "options": [
+      "Argentina",
+      "Peru",
+      "Colombia",
+      "Brazil"
+     ],
+     "a": 3
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "New York City, USA",
+      "lat": 40.71,
+      "lon": -74.01
+     },
+     {
+      "name": "Kuala Lumpur, Malaysia",
+      "lat": 3.15,
+      "lon": 101.7
+     }
+    ],
+    "mc": {
+     "q": "Which is the largest country in South America by area?",
+     "options": [
+      "Argentina",
+      "Peru",
+      "Colombia",
+      "Brazil"
+     ],
+     "a": 3
+    }
+   },
+   "summary": "New York City, USA + Kuala Lumpur, Malaysia"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 41,
+   "format": "two-timelines",
+   "theme": "Blockbusters / Women who made history",
+   "events": [
+    {
+     "emoji": "🦍",
+     "event": "King Kong released",
+     "year": 1933
+    },
+    {
+     "emoji": "👽",
+     "event": "E.T. released",
+     "year": 1982
+    },
+    {
+     "emoji": "🦁",
+     "event": "The Lion King released",
+     "year": 1994
+    },
+    {
+     "emoji": "🔵",
+     "event": "Avatar released",
+     "year": 2009
+    },
+    {
+     "emoji": "🩺",
+     "event": "Florence Nightingale opens her nursing school",
+     "year": 1860
+    },
+    {
+     "emoji": "🙏",
+     "event": "Mother Teresa founds the Missionaries of Charity",
+     "year": 1950
+    },
+    {
+     "emoji": "🇮🇳",
+     "event": "Indira Gandhi becomes PM of India",
+     "year": 1966
+    },
+    {
+     "emoji": "🚀",
+     "event": "Sally Ride becomes the first American woman in space",
+     "year": 1983
+    },
+    {
+     "emoji": "🏛️",
+     "event": "Kamala Harris becomes US Vice President",
+     "year": 2021
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Blockbusters",
+     "events": [
+      [
+       "🦍",
+       "King Kong released",
+       1933
+      ],
+      [
+       "👽",
+       "E.T. released",
+       1982
+      ],
+      [
+       "🦁",
+       "The Lion King released",
+       1994
+      ],
+      [
+       "🔵",
+       "Avatar released",
+       2009
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Women who made history",
+     "events": [
+      [
+       "🩺",
+       "Florence Nightingale opens her nursing school",
+       1860
+      ],
+      [
+       "🙏",
+       "Mother Teresa founds the Missionaries of Charity",
+       1950
+      ],
+      [
+       "🇮🇳",
+       "Indira Gandhi becomes PM of India",
+       1966
+      ],
+      [
+       "🚀",
+       "Sally Ride becomes the first American woman in space",
+       1983
+      ],
+      [
+       "🏛️",
+       "Kamala Harris becomes US Vice President",
+       2021
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Blockbusters",
+     "events": [
+      [
+       "🦍",
+       "King Kong released",
+       1933
+      ],
+      [
+       "👽",
+       "E.T. released",
+       1982
+      ],
+      [
+       "🦁",
+       "The Lion King released",
+       1994
+      ],
+      [
+       "🔵",
+       "Avatar released",
+       2009
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Women who made history",
+     "events": [
+      [
+       "🩺",
+       "Florence Nightingale opens her nursing school",
+       1860
+      ],
+      [
+       "🙏",
+       "Mother Teresa founds the Missionaries of Charity",
+       1950
+      ],
+      [
+       "🇮🇳",
+       "Indira Gandhi becomes PM of India",
+       1966
+      ],
+      [
+       "🚀",
+       "Sally Ride becomes the first American woman in space",
+       1983
+      ],
+      [
+       "🏛️",
+       "Kamala Harris becomes US Vice President",
+       2021
+      ]
+     ]
+    }
+   },
+   "summary": "Blockbusters: King Kong released 1933; E.T. released 1982; The Lion King released 1994; Avatar released 2009 || Women who made history: Florence Nightingale opens her nursing school 1860; Mother Teresa founds the Missionaries of Charity 1950; Indira Gandhi becomes…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 41,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "In what year did the Boston Red Sox win the World Series and end the…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "In 1999, Brandi ___ scored the USA’s winning Women’s World Cup penalt…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "After the Knicks and Seattle SuperSonics, Patrick Ewing finished his…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "In what year did the Boston Red Sox win the World Series and end the “Curse of the Bambino”?",
+     "options": [
+      "1998",
+      "2001",
+      "2004",
+      "2007"
+     ],
+     "a": 2,
+     "explain": "2004: Boston’s first World Series title since 1918."
+    },
+    {
+     "type": "text",
+     "q": "In 1999, Brandi ___ scored the USA’s winning Women’s World Cup penalty against China. Fill in her surname.",
+     "answers": [
+      "chastain",
+      "brandi chastain"
+     ],
+     "aliases": [
+      "brandy chastain"
+     ],
+     "wrong": [
+      "brandi",
+      "brandy",
+      "mia hamm",
+      "hamm"
+     ],
+     "explain": "Brandi Chastain scored the decisive shootout penalty."
+    },
+    {
+     "type": "text",
+     "q": "After the Knicks and Seattle SuperSonics, Patrick Ewing finished his NBA playing career with which Orlando team?",
+     "answers": [
+      "magic",
+      "orlando magic"
+     ],
+     "wrong": [
+      "orlando",
+      "knicks",
+      "supersonics"
+     ],
+     "explain": "Orlando Magic, in the 2001–02 season."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "In what year did the Boston Red Sox win the World Series and end the “Curse of the Bambino”?",
+     "options": [
+      "1998",
+      "2001",
+      "2004",
+      "2007"
+     ],
+     "a": 2,
+     "explain": "2004: Boston’s first World Series title since 1918."
+    },
+    {
+     "type": "text",
+     "q": "In 1999, Brandi ___ scored the USA’s winning Women’s World Cup penalty against China. Fill in her surname.",
+     "answers": [
+      "chastain",
+      "brandi chastain"
+     ],
+     "aliases": [
+      "brandy chastain"
+     ],
+     "wrong": [
+      "brandi",
+      "brandy",
+      "mia hamm",
+      "hamm"
+     ],
+     "explain": "Brandi Chastain scored the decisive shootout penalty."
+    },
+    {
+     "type": "text",
+     "q": "After the Knicks and Seattle SuperSonics, Patrick Ewing finished his NBA playing career with which Orlando team?",
+     "answers": [
+      "magic",
+      "orlando magic"
+     ],
+     "wrong": [
+      "orlando",
+      "knicks",
+      "supersonics"
+     ],
+     "explain": "Orlando Magic, in the 2001–02 season."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: In what year did the Boston Red Sox win the World… | typed-answer: In 1999, Brandi ___ scored the USA’s winning Wome… | typed-answer: After the Knicks and Seattle SuperSonics, Patrick…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "connections",
+   "poolIndex": 10,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "___ bank",
+      "words": [
+       "RIVER",
+       "MEMORY",
+       "PIGGY"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ jacket",
+      "words": [
+       "DUST",
+       "LIFE",
+       "STRAIT"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Things with teeth",
+      "words": [
+       "COMB",
+       "ZIPPER",
+       "GEAR"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "___ bank",
+      "words": [
+       "RIVER",
+       "MEMORY",
+       "PIGGY"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ jacket",
+      "words": [
+       "DUST",
+       "LIFE",
+       "STRAIT"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Things with teeth",
+      "words": [
+       "COMB",
+       "ZIPPER",
+       "GEAR"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: ___ bank (RIVER/MEMORY/PIGGY); ___ jacket (DUST/LIFE/STRAIT); Things with teeth (COMB/ZIPPER/GEAR)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 21,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "A concert ticket has a two-digit seat number. Its digits add up to 9, and its tens digit is one more than its units digit. What is the seat number?",
+     "answers": [
+      "54",
+      "fifty four"
+     ],
+     "aliases": [
+      "fifty-four",
+      "seat 54"
+     ],
+     "explain": "5 + 4 = 9, and 5 is one more than 4. The tens digit comes first: 54."
+    },
+    {
+     "q": "In how many different orders can 5 different books be arranged side by side on one shelf? Hint: Choose a book for the first position, then the second, and so on. You have 5 choices, then 4, then 3… Multiply the choices.",
+     "answers": [
+      "120",
+      "one hundred twenty",
+      "one hundred and twenty"
+     ],
+     "aliases": [
+      "120 orders",
+      "120 ways"
+     ],
+     "explain": "5 × 4 × 3 × 2 × 1 = 120. Each book is used once; left-to-right order matters."
+    }
+   ],
+   "es": [
+    {
+     "q": "A concert ticket has a two-digit seat number. Its digits add up to 9, and its tens digit is one more than its units digit. What is the seat number?",
+     "answers": [
+      "54",
+      "fifty four"
+     ],
+     "aliases": [
+      "fifty-four",
+      "seat 54"
+     ],
+     "explain": "5 + 4 = 9, and 5 is one more than 4. The tens digit comes first: 54."
+    },
+    {
+     "q": "In how many different orders can 5 different books be arranged side by side on one shelf? Hint: Choose a book for the first position, then the second, and so on. You have 5 choices, then 4, then 3… Multiply the choices.",
+     "answers": [
+      "120",
+      "one hundred twenty",
+      "one hundred and twenty"
+     ],
+     "aliases": [
+      "120 orders",
+      "120 ways"
+     ],
+     "explain": "5 × 4 × 3 × 2 × 1 = 120. Each book is used once; left-to-right order matters."
+    }
+   ],
+   "summary": "Brain Teaser pool #21: q: A concert ticket has a two-digit seat number. Its digi… | q: In how many different orders can 5 different books be…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

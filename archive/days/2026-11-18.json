@@ -1,0 +1,759 @@
+{
+ "schema": 1,
+ "date": "2026-11-18",
+ "gameNumber": 27,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 51,
+  "history": 51,
+  "sports": 51,
+  "thinkFast": 53,
+  "wordFlip": 11
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 51,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Cappadocia, Türkiye",
+      "lat": 38.64,
+      "lon": 34.83
+     },
+     {
+      "name": "Alexandria, Egypt",
+      "lat": 31.2,
+      "lon": 29.89
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Over or Under? Pick the true side.",
+      "es": "¿Más de o menos de? Elige la verdadera."
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Lake Superior covers OVER 30,000 square miles",
+        "es": "El lago Superior abarca MÁS DE 30,000 millas cuadradas"
+       },
+       "right": {
+        "en": "Lake Superior covers UNDER 30,000 square miles",
+        "es": "El lago Superior abarca MENOS DE 30,000 millas cuadradas"
+       },
+       "correct": "left",
+       "note": "Lake Superior covers about 31,700 square miles (82,000 km²)."
+      },
+      {
+       "left": {
+        "en": "The Mississippi River is OVER 3,000 miles long",
+        "es": "El río Misisipi mide MÁS DE 3,000 millas de largo"
+       },
+       "right": {
+        "en": "The Mississippi River is UNDER 3,000 miles long",
+        "es": "El río Misisipi mide MENOS DE 3,000 millas de largo"
+       },
+       "correct": "right",
+       "note": "The Mississippi is about 2,340 miles (3,770 km) long."
+      },
+      {
+       "left": {
+        "en": "Lake Michigan covers OVER 20,000 square miles",
+        "es": "El lago Míchigan abarca MÁS DE 20,000 millas cuadradas"
+       },
+       "right": {
+        "en": "Lake Michigan covers UNDER 20,000 square miles",
+        "es": "El lago Míchigan abarca MENOS DE 20,000 millas cuadradas"
+       },
+       "correct": "left",
+       "note": "Lake Michigan covers about 22,300 square miles (57,757 km²)."
+      },
+      {
+       "left": {
+        "en": "France's Loire (Joan of Arc's river) is OVER 600 miles long",
+        "es": "El río Loira (el de Juana de Arco) mide MÁS DE 600 millas de largo"
+       },
+       "right": {
+        "en": "France's Loire (Joan of Arc's river) is UNDER 600 miles long",
+        "es": "El río Loira (el de Juana de Arco) mide MENOS DE 600 millas de largo"
+       },
+       "correct": "left",
+       "note": "The Loire is 1,006 km (625 mi) long."
+      },
+      {
+       "left": {
+        "en": "The Seine is OVER 500 miles long",
+        "es": "El río Sena mide MÁS DE 500 millas de largo"
+       },
+       "right": {
+        "en": "The Seine is UNDER 500 miles long",
+        "es": "El río Sena mide MENOS DE 500 millas de largo"
+       },
+       "correct": "right",
+       "note": "The Seine is 777 km (483 mi) long."
+      }
+     ],
+     "explain": "All numbers from Wikipedia: Lake Superior 31,700 sq mi; Mississippi 2,340 mi; Lake Michigan 22,300 sq mi; Loire 1,006 km (625 mi); Seine 777 km (483 mi). Famous rivers and lakes."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Cappadocia, Türkiye",
+      "lat": 38.64,
+      "lon": 34.83
+     },
+     {
+      "name": "Alexandria, Egypt",
+      "lat": 31.2,
+      "lon": 29.89
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Más de o menos de? Elige la verdadera.",
+     "rounds": [
+      {
+       "left": "El lago Superior abarca MÁS DE 30,000 millas cuadradas",
+       "right": "El lago Superior abarca MENOS DE 30,000 millas cuadradas",
+       "correct": "left",
+       "note": "Lake Superior covers about 31,700 square miles (82,000 km²)."
+      },
+      {
+       "left": "El río Misisipi mide MÁS DE 3,000 millas de largo",
+       "right": "El río Misisipi mide MENOS DE 3,000 millas de largo",
+       "correct": "right",
+       "note": "The Mississippi is about 2,340 miles (3,770 km) long."
+      },
+      {
+       "left": "El lago Míchigan abarca MÁS DE 20,000 millas cuadradas",
+       "right": "El lago Míchigan abarca MENOS DE 20,000 millas cuadradas",
+       "correct": "left",
+       "note": "Lake Michigan covers about 22,300 square miles (57,757 km²)."
+      },
+      {
+       "left": "El río Loira (el de Juana de Arco) mide MÁS DE 600 millas de largo",
+       "right": "El río Loira (el de Juana de Arco) mide MENOS DE 600 millas de largo",
+       "correct": "left",
+       "note": "The Loire is 1,006 km (625 mi) long."
+      },
+      {
+       "left": "El río Sena mide MÁS DE 500 millas de largo",
+       "right": "El río Sena mide MENOS DE 500 millas de largo",
+       "correct": "right",
+       "note": "The Seine is 777 km (483 mi) long."
+      }
+     ],
+     "explain": "All numbers from Wikipedia: Lake Superior 31,700 sq mi; Mississippi 2,340 mi; Lake Michigan 22,300 sq mi; Loire 1,006 km (625 mi); Seine 777 km (483 mi). Famous rivers and lakes."
+    }
+   },
+   "summary": "Cappadocia, Türkiye + Alexandria, Egypt"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 51,
+   "format": "two-timelines",
+   "theme": "Women who made history / Trailblazers through the ages",
+   "events": [
+    {
+     "emoji": "💧",
+     "event": "Helen Keller learns the word \"water\" with her teacher Anne Sullivan",
+     "year": 1887
+    },
+    {
+     "emoji": "⚛️",
+     "event": "Marie Curie becomes the first woman to win a Nobel Prize",
+     "year": 1903
+    },
+    {
+     "emoji": "📺",
+     "event": "The Oprah Winfrey Show goes national",
+     "year": 1986
+    },
+    {
+     "emoji": "🗳️",
+     "event": "Hillary Clinton becomes the first woman nominated for president by a major party",
+     "year": 2016
+    },
+    {
+     "emoji": "👑",
+     "event": "Cleopatra, the last queen of Egypt, dies",
+     "year": -30
+    },
+    {
+     "emoji": "👸",
+     "event": "Catherine the Great takes the Russian throne",
+     "year": 1762
+    },
+    {
+     "emoji": "🚂",
+     "event": "Harriet Tubman escapes slavery",
+     "year": 1849
+    },
+    {
+     "emoji": "🏃",
+     "event": "Wilma Rudolph wins three Olympic gold medals in Rome",
+     "year": 1960
+    },
+    {
+     "emoji": "📚",
+     "event": "Malala Yousafzai wins the Nobel Peace Prize",
+     "year": 2014
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Women who made history",
+     "events": [
+      [
+       "💧",
+       "Helen Keller learns the word \"water\" with her teacher Anne Sullivan",
+       1887
+      ],
+      [
+       "⚛️",
+       "Marie Curie becomes the first woman to win a Nobel Prize",
+       1903
+      ],
+      [
+       "📺",
+       "The Oprah Winfrey Show goes national",
+       1986
+      ],
+      [
+       "🗳️",
+       "Hillary Clinton becomes the first woman nominated for president by a major party",
+       2016
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Trailblazers through the ages",
+     "events": [
+      [
+       "👑",
+       "Cleopatra, the last queen of Egypt, dies",
+       -30
+      ],
+      [
+       "👸",
+       "Catherine the Great takes the Russian throne",
+       1762
+      ],
+      [
+       "🚂",
+       "Harriet Tubman escapes slavery",
+       1849
+      ],
+      [
+       "🏃",
+       "Wilma Rudolph wins three Olympic gold medals in Rome",
+       1960
+      ],
+      [
+       "📚",
+       "Malala Yousafzai wins the Nobel Peace Prize",
+       2014
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Mujeres que hicieron historia",
+     "events": [
+      [
+       "💧",
+       "Helen Keller aprende la palabra «agua» con su maestra Anne Sullivan",
+       1887
+      ],
+      [
+       "⚛️",
+       "Marie Curie es la primera mujer en ganar un Premio Nobel",
+       1903
+      ],
+      [
+       "📺",
+       "El programa de Oprah Winfrey comienza a emitirse a nivel nacional",
+       1986
+      ],
+      [
+       "🗳️",
+       "Hillary Clinton es la primera mujer nominada a la presidencia por un partido importante",
+       2016
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Pioneras a través de los siglos",
+     "events": [
+      [
+       "👑",
+       "Muere Cleopatra, la última reina de Egipto",
+       -30
+      ],
+      [
+       "👸",
+       "Catalina la Grande asume el trono de Rusia",
+       1762
+      ],
+      [
+       "🚂",
+       "Harriet Tubman escapa de la esclavitud",
+       1849
+      ],
+      [
+       "🏃",
+       "Wilma Rudolph gana tres medallas de oro olímpicas en Roma",
+       1960
+      ],
+      [
+       "📚",
+       "Malala Yousafzai gana el Premio Nobel de la Paz",
+       2014
+      ]
+     ]
+    }
+   },
+   "summary": "Women who made history: Helen Keller learns the word \"water\" with her teacher Anne Sullivan 1887; Marie Curie becomes the first woman to win a Nobel Priz… || Trailblazers through the ages: Cleopatra, the last queen of Egypt, dies -30; Catherine the Great takes the Russian throne 1762; Harriet Tubman escapes slavery 1…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 51,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "either-or-pair",
+     "type": "pair",
+     "kind": null,
+     "subject": "Which came first?: Kathrine Switzer runs the Boston Marathon as an official entrant"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Danica Patrick"
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Put these athletes in order of when each won her first Olym…"
+    }
+   ],
+   "en": [
+    {
+     "type": "pair",
+     "prompt": {
+      "en": "Which came first?",
+      "es": "¿Cuál ocurrió primero?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Kathrine Switzer runs the Boston Marathon as an official entrant",
+        "es": "Kathrine Switzer corre el Maratón de Boston como participante oficial"
+       },
+       "right": {
+        "en": "Title IX becomes law",
+        "es": "El Título IX se convierte en ley"
+       },
+       "correct": "left",
+       "note": "Switzer: 1967. Title IX: 1972."
+      },
+      {
+       "left": {
+        "en": "Women's soccer is first played at the Olympics",
+        "es": "El fútbol femenino se juega por primera vez en los Juegos Olímpicos"
+       },
+       "right": {
+        "en": "The women's marathon is first run at the Olympics",
+        "es": "El maratón femenino se corre por primera vez en los Juegos Olímpicos"
+       },
+       "correct": "right",
+       "note": "Women's Olympic marathon: 1984. Women's Olympic soccer: 1996."
+      },
+      {
+       "left": {
+        "en": "The WNBA plays its first season",
+        "es": "La WNBA juega su primera temporada"
+       },
+       "right": {
+        "en": "The NWSL plays its first season",
+        "es": "La NWSL juega su primera temporada"
+       },
+       "correct": "left",
+       "note": "WNBA: 1997. NWSL: 2013."
+      },
+      {
+       "left": {
+        "en": "Women's boxing debuts at the Summer Olympics",
+        "es": "El boxeo femenino debuta en los Juegos Olímpicos de Verano"
+       },
+       "right": {
+        "en": "Women's ice hockey debuts at the Winter Olympics",
+        "es": "El hockey sobre hielo femenino debuta en los Juegos Olímpicos de Invierno"
+       },
+       "correct": "right",
+       "note": "Women's Olympic hockey: 1998. Women's Olympic boxing: 2012."
+      },
+      {
+       "left": {
+        "en": "Women's pole vault debuts at the Olympics",
+        "es": "El salto con pértiga femenino debuta en los Juegos Olímpicos"
+       },
+       "right": {
+        "en": "Women's ski jumping debuts at the Olympics",
+        "es": "El salto de esquí femenino debuta en los Juegos Olímpicos"
+       },
+       "correct": "left",
+       "note": "Women's Olympic pole vault: 2000. Women's Olympic ski jumping: 2014."
+      }
+     ],
+     "explain": "Women's-sports milestones, one year each."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this racing driver.",
+     "clues": [
+      "In 2005 she became the first woman to lead laps at the Indianapolis 500 and finished fourth as a rookie.",
+      "In 2008 she won the Indy Japan 300, the first woman to win an IndyCar Series race.",
+      "In 2013 she became the first woman to win the pole for the NASCAR Cup Series' Daytona 500."
+     ],
+     "answer": "Danica Patrick",
+     "accept": [
+      "Danica Patrick",
+      "Patrick",
+      "Danica",
+      "Danika Patrick",
+      "Danica Patrik",
+      "Danika Patrik",
+      "Danica Sue Patrick"
+     ],
+     "explain": "Patrick led laps and finished 4th at the 2005 Indy 500, won the 2008 Indy Japan 300, and won the pole for the 2013 Daytona 500.",
+     "exactOnly": [
+      "Danica"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put these athletes in order of when each won her first Olympic gold medal, earliest first.",
+     "items": [
+      "Mary Lou Retton",
+      "Katie Ledecky",
+      "Mikaela Shiffrin",
+      "Simone Biles"
+     ],
+     "explain": "Retton 1984 (Los Angeles, all-around), Ledecky 2012 (London, 800 m freestyle), Shiffrin 2014 (Sochi, slalom), Biles 2016 (Rio).",
+     "hint": {
+      "en": "Drag the athletes into order by each one's first Olympic gold medal, earliest at the top.",
+      "es": "Arrastra a las atletas en orden según su primera medalla de oro olímpica, la más antigua arriba."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "pair",
+     "prompt": "¿Cuál ocurrió primero?",
+     "rounds": [
+      {
+       "left": "Kathrine Switzer corre el Maratón de Boston como participante oficial",
+       "right": "El Título IX se convierte en ley",
+       "correct": "left",
+       "note": "Switzer: 1967. Title IX: 1972."
+      },
+      {
+       "left": "El fútbol femenino se juega por primera vez en los Juegos Olímpicos",
+       "right": "El maratón femenino se corre por primera vez en los Juegos Olímpicos",
+       "correct": "right",
+       "note": "Women's Olympic marathon: 1984. Women's Olympic soccer: 1996."
+      },
+      {
+       "left": "La WNBA juega su primera temporada",
+       "right": "La NWSL juega su primera temporada",
+       "correct": "left",
+       "note": "WNBA: 1997. NWSL: 2013."
+      },
+      {
+       "left": "El boxeo femenino debuta en los Juegos Olímpicos de Verano",
+       "right": "El hockey sobre hielo femenino debuta en los Juegos Olímpicos de Invierno",
+       "correct": "right",
+       "note": "Women's Olympic hockey: 1998. Women's Olympic boxing: 2012."
+      },
+      {
+       "left": "El salto con pértiga femenino debuta en los Juegos Olímpicos",
+       "right": "El salto de esquí femenino debuta en los Juegos Olímpicos",
+       "correct": "left",
+       "note": "Women's Olympic pole vault: 2000. Women's Olympic ski jumping: 2014."
+      }
+     ],
+     "explain": "Women's-sports milestones, one year each."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this racing driver.",
+     "clues": [
+      "In 2005 she became the first woman to lead laps at the Indianapolis 500 and finished fourth as a rookie.",
+      "In 2008 she won the Indy Japan 300, the first woman to win an IndyCar Series race.",
+      "In 2013 she became the first woman to win the pole for the NASCAR Cup Series' Daytona 500."
+     ],
+     "answer": "Danica Patrick",
+     "accept": [
+      "Danica Patrick",
+      "Patrick",
+      "Danica",
+      "Danika Patrick",
+      "Danica Patrik",
+      "Danika Patrik",
+      "Danica Sue Patrick"
+     ],
+     "explain": "Patrick led laps and finished 4th at the 2005 Indy 500, won the 2008 Indy Japan 300, and won the pole for the 2013 Daytona 500.",
+     "exactOnly": [
+      "Danica"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put these athletes in order of when each won her first Olympic gold medal, earliest first.",
+     "items": [
+      "Mary Lou Retton",
+      "Katie Ledecky",
+      "Mikaela Shiffrin",
+      "Simone Biles"
+     ],
+     "explain": "Retton 1984 (Los Angeles, all-around), Ledecky 2012 (London, 800 m freestyle), Shiffrin 2014 (Sochi, slalom), Biles 2016 (Rio).",
+     "hint": "Arrastra a las atletas en orden según su primera medalla de oro olímpica, la más antigua arriba."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "either-or-pair: Which came first?: Kathrine Switzer runs the Bost… | reveal-ladder: Danica Patrick | team-path-order: Put these athletes in order of when each won her…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordFlip",
+   "poolIndex": 11,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "LIBRARY",
+     "riddle",
+     "I hold thousands of stories, and everyone inside whispers"
+    ],
+    [
+     "PRIVATE",
+     "antonym",
+     "Opposite of public"
+    ],
+    [
+     "MAGAZINE",
+     "definition",
+     "A glossy publication with articles and photos, issued weekly or monthly"
+    ],
+    [
+     "CALENDAR",
+     "riddle",
+     "My days are numbered, and I hang on the wall"
+    ],
+    [
+     "AMBULANCE",
+     "definition",
+     "An emergency vehicle that rushes the injured to the hospital"
+    ],
+    [
+     "LANDSCAPE",
+     "definition",
+     "A wide view of natural scenery, or a painting of one"
+    ]
+   ],
+   "es": [
+    [
+     "LIBRARY",
+     "riddle",
+     "I hold thousands of stories, and everyone inside whispers"
+    ],
+    [
+     "PRIVATE",
+     "antonym",
+     "Opposite of public"
+    ],
+    [
+     "MAGAZINE",
+     "definition",
+     "A glossy publication with articles and photos, issued weekly or monthly"
+    ],
+    [
+     "CALENDAR",
+     "riddle",
+     "My days are numbered, and I hang on the wall"
+    ],
+    [
+     "AMBULANCE",
+     "definition",
+     "An emergency vehicle that rushes the injured to the hospital"
+    ],
+    [
+     "LANDSCAPE",
+     "definition",
+     "A wide view of natural scenery, or a painting of one"
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: LIBRARY, PRIVATE, MAGAZINE, CALENDAR, AMBULANCE, LANDSCAPE"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 53,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": "illusion",
+     "type": "text",
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "q": "At a kite stall, every kite is red, yellow or pink. No yellow kite is for sale. Every pink kite hangs on the high hook. Pip's kite is for sale and does not hang on the high hook. What color is Pip's kite?",
+     "answers": [
+      "red",
+      "roja",
+      "rojo",
+      "es roja",
+      "la cometa es roja"
+     ],
+     "aliases": [
+      "its red",
+      "it is red",
+      "red kite",
+      "pips kite is red",
+      "pip's kite is red",
+      "la roja",
+      "de color rojo",
+      "color rojo",
+      "es de color rojo"
+     ],
+     "wrong": [
+      "yellow",
+      "pink",
+      "amarilla",
+      "amarillo",
+      "rosa",
+      "rosada"
+     ],
+     "noSurname": true,
+     "explain": "Start with the three possible colors: red, yellow, pink. Pip's kite is for sale, and no yellow kite is for sale, so it is not yellow. Pip's kite is not on the high hook, and every pink kite is on the high hook, so it is not pink. Only red is left."
+    },
+    {
+     "kind": "illusion",
+     "type": "text",
+     "img": "tf-n11-sd1",
+     "q": "How many differences are there between the top picture and the bottom picture?",
+     "answers": [
+      "5",
+      "five"
+     ],
+     "aliases": [
+      "5 differences",
+      "five differences",
+      "5 changes"
+     ],
+     "wrong": [
+      "4",
+      "6",
+      "3",
+      "7"
+     ],
+     "explain": "Five: the chimney color, the right-hand window, an apple on the tree, one fence post, and one flower's color."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "q": "En un puesto de cometas, todas las cometas son rojas, amarillas o rosas. Ninguna cometa amarilla está a la venta. Toda cometa rosa cuelga del gancho alto. La cometa de Pip está a la venta y no cuelga del gancho alto. ¿De qué color es la cometa de Pip?",
+     "answers": [
+      "red",
+      "roja",
+      "rojo",
+      "es roja",
+      "la cometa es roja"
+     ],
+     "aliases": [
+      "its red",
+      "it is red",
+      "red kite",
+      "pips kite is red",
+      "pip's kite is red",
+      "la roja",
+      "de color rojo",
+      "color rojo",
+      "es de color rojo"
+     ],
+     "wrong": [
+      "yellow",
+      "pink",
+      "amarilla",
+      "amarillo",
+      "rosa",
+      "rosada"
+     ],
+     "noSurname": true,
+     "explain": "Empieza con los tres colores posibles: roja, amarilla, rosa. La cometa de Pip está a la venta y ninguna amarilla se vende, así que no es amarilla. No cuelga del gancho alto y toda cometa rosa cuelga de ahí, así que no es rosa. Solo queda la roja."
+    },
+    {
+     "kind": "illusion",
+     "type": "text",
+     "img": "tf-n11-sd1",
+     "q": "How many differences are there between the top picture and the bottom picture?",
+     "answers": [
+      "5",
+      "five"
+     ],
+     "aliases": [
+      "5 differences",
+      "five differences",
+      "5 changes"
+     ],
+     "wrong": [
+      "4",
+      "6",
+      "3",
+      "7"
+     ],
+     "explain": "Five: the chimney color, the right-hand window, an apple on the tree, one fence post, and one flower's color."
+    }
+   ],
+   "summary": "Brain Teaser pool #53: logic: At a kite stall, every kite is red, yellow or pink. No… | illusion: How many differences are there between the top picture…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

@@ -1,0 +1,630 @@
+{
+ "schema": 1,
+ "date": "2026-11-11",
+ "gameNumber": 20,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 42,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Budapest, Hungary",
+      "lat": 47.49,
+      "lon": 19.05
+     },
+     {
+      "name": "Shanghai, China",
+      "lat": 31.23,
+      "lon": 121.47
+     }
+    ],
+    "mc": {
+     "q": "Which country has the most people in the world?",
+     "options": [
+      "China",
+      "United States",
+      "India",
+      "Indonesia"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Budapest, Hungary",
+      "lat": 47.49,
+      "lon": 19.05
+     },
+     {
+      "name": "Shanghai, China",
+      "lat": 31.23,
+      "lon": 121.47
+     }
+    ],
+    "mc": {
+     "q": "Which country has the most people in the world?",
+     "options": [
+      "China",
+      "United States",
+      "India",
+      "Indonesia"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Budapest, Hungary + Shanghai, China"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 42,
+   "format": "two-timelines",
+   "theme": "Pop-culture debuts / Animated movie milestones",
+   "events": [
+    {
+     "emoji": "🦸",
+     "event": "Superman debuts in Action Comics #1",
+     "year": 1938
+    },
+    {
+     "emoji": "🐶",
+     "event": "Peanuts comic strip debuts",
+     "year": 1950
+    },
+    {
+     "emoji": "⚡",
+     "event": "First Pokémon games released",
+     "year": 1996
+    },
+    {
+     "emoji": "🎮",
+     "event": "Fortnite released",
+     "year": 2017
+    },
+    {
+     "emoji": "🤥",
+     "event": "Disney’s original animated Pinocchio is released",
+     "year": 1940
+    },
+    {
+     "emoji": "🧜",
+     "event": "Disney’s original animated The Little Mermaid is released",
+     "year": 1989
+    },
+    {
+     "emoji": "🐠",
+     "event": "Finding Nemo is released",
+     "year": 2003
+    },
+    {
+     "emoji": "🌕",
+     "event": "The first Despicable Me film is released",
+     "year": 2010
+    },
+    {
+     "emoji": "🦋",
+     "event": "Encanto is released",
+     "year": 2021
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Pop-culture debuts",
+     "events": [
+      [
+       "🦸",
+       "Superman debuts in Action Comics #1",
+       1938
+      ],
+      [
+       "🐶",
+       "Peanuts comic strip debuts",
+       1950
+      ],
+      [
+       "⚡",
+       "First Pokémon games released",
+       1996
+      ],
+      [
+       "🎮",
+       "Fortnite released",
+       2017
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Animated movie milestones",
+     "events": [
+      [
+       "🤥",
+       "Disney’s original animated Pinocchio is released",
+       1940
+      ],
+      [
+       "🧜",
+       "Disney’s original animated The Little Mermaid is released",
+       1989
+      ],
+      [
+       "🐠",
+       "Finding Nemo is released",
+       2003
+      ],
+      [
+       "🌕",
+       "The first Despicable Me film is released",
+       2010
+      ],
+      [
+       "🦋",
+       "Encanto is released",
+       2021
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Pop-culture debuts",
+     "events": [
+      [
+       "🦸",
+       "Superman debuts in Action Comics #1",
+       1938
+      ],
+      [
+       "🐶",
+       "Peanuts comic strip debuts",
+       1950
+      ],
+      [
+       "⚡",
+       "First Pokémon games released",
+       1996
+      ],
+      [
+       "🎮",
+       "Fortnite released",
+       2017
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Animated movie milestones",
+     "events": [
+      [
+       "🤥",
+       "Disney’s original animated Pinocchio is released",
+       1940
+      ],
+      [
+       "🧜",
+       "Disney’s original animated The Little Mermaid is released",
+       1989
+      ],
+      [
+       "🐠",
+       "Finding Nemo is released",
+       2003
+      ],
+      [
+       "🌕",
+       "The first Despicable Me film is released",
+       2010
+      ],
+      [
+       "🦋",
+       "Encanto is released",
+       2021
+      ]
+     ]
+    }
+   },
+   "summary": "Pop-culture debuts: Superman debuts in Action Comics #1 1938; Peanuts comic strip debuts 1950; First Pokémon games released 1996; Fortnite released 2… || Animated movie milestones: Disney’s original animated Pinocchio is released 1940; Disney’s original animated The Little Mermaid is released 1989; Finding Ne…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 42,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": "true-false",
+     "subject": "Exactly one statement is false. Which?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "color-swatch",
+     "subject": "Blue and white: an Original Six NHL team from Toronto. Name the team."
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which NBA legend nicknamed “The Mailman” finished with more career re…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "kind": "true-false",
+     "q": "Exactly one statement is false. Which?",
+     "options": [
+      "David Beckham began his pro career at Manchester United",
+      "David Beckham played his whole career at Manchester United"
+     ],
+     "a": 1,
+     "explain": "Beckham started at Manchester United but also played in Spain, the U.S. and France."
+    },
+    {
+     "type": "text",
+     "kind": "color-swatch",
+     "visual": true,
+     "img": "sports-m01-d11-q2",
+     "q": "Blue and white: an Original Six NHL team from Toronto. Name the team.",
+     "answers": [
+      "maple leafs",
+      "toronto maple leafs"
+     ],
+     "aliases": [
+      "leafs",
+      "mapleleafs"
+     ],
+     "wrong": [
+      "toronto",
+      "raptors",
+      "blue jays"
+     ],
+     "explain": "The Toronto Maple Leafs."
+    },
+    {
+     "type": "text",
+     "q": "Which NBA legend nicknamed “The Mailman” finished with more career regular-season points than Dirk Nowitzki?",
+     "answers": [
+      "karl malone",
+      "malone"
+     ],
+     "aliases": [
+      "carl malone"
+     ],
+     "wrong": [
+      "moses malone",
+      "karl",
+      "dirk nowitzki"
+     ],
+     "explain": "Karl Malone: 36,928 points; Dirk Nowitzki: 31,560."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "kind": "true-false",
+     "q": "Exactly one statement is false. Which?",
+     "options": [
+      "David Beckham began his pro career at Manchester United",
+      "David Beckham played his whole career at Manchester United"
+     ],
+     "a": 1,
+     "explain": "Beckham started at Manchester United but also played in Spain, the U.S. and France."
+    },
+    {
+     "type": "text",
+     "kind": "color-swatch",
+     "visual": true,
+     "img": "sports-m01-d11-q2",
+     "q": "Blue and white: an Original Six NHL team from Toronto. Name the team.",
+     "answers": [
+      "maple leafs",
+      "toronto maple leafs"
+     ],
+     "aliases": [
+      "leafs",
+      "mapleleafs"
+     ],
+     "wrong": [
+      "toronto",
+      "raptors",
+      "blue jays"
+     ],
+     "explain": "The Toronto Maple Leafs."
+    },
+    {
+     "type": "text",
+     "q": "Which NBA legend nicknamed “The Mailman” finished with more career regular-season points than Dirk Nowitzki?",
+     "answers": [
+      "karl malone",
+      "malone"
+     ],
+     "aliases": [
+      "carl malone"
+     ],
+     "wrong": [
+      "moses malone",
+      "karl",
+      "dirk nowitzki"
+     ],
+     "explain": "Karl Malone: 36,928 points; Dirk Nowitzki: 31,560."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Exactly one statement is false. Which? | typed-answer: Blue and white: an Original Six NHL team from Tor… | typed-answer: Which NBA legend nicknamed “The Mailman” finished…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "oddOneOut",
+   "poolIndex": 5,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Chicken",
+      "Goat",
+      "Sheep",
+      "Cow"
+     ],
+     "odd": 0,
+     "why": "Chicken isn't a mammal"
+    },
+    {
+     "words": [
+      "Baseball",
+      "Rounders",
+      "Softball",
+      "Hockey"
+     ],
+     "odd": 3,
+     "why": "Hockey isn't a bat-and-ball game"
+    },
+    {
+     "words": [
+      "LEVEL",
+      "RADAR",
+      "CIVIC",
+      "RIVER"
+     ],
+     "odd": 3,
+     "why": "LEVEL, RADAR and CIVIC read the same forwards and backwards; RIVER reverses to REVIR."
+    },
+    {
+     "words": [
+      "MADE",
+      "PAID",
+      "SAID",
+      "LAID"
+     ],
+     "odd": 2,
+     "prompt": "Say these words aloud. Which has a different vowel sound?",
+     "why": "MADE, PAID and LAID rhyme, ending in /eɪd/. SAID is pronounced /sed/."
+    },
+    {
+     "words": [
+      "Tempo",
+      "Soprano",
+      "Tenor",
+      "Alto"
+     ],
+     "odd": 0,
+     "why": "Tempo isn't a voice type"
+    },
+    {
+     "words": [
+      "Ganges",
+      "Seine",
+      "Thames",
+      "Rhine"
+     ],
+     "odd": 0,
+     "why": "Ganges isn't a European river"
+    },
+    {
+     "words": [
+      "Sphinx",
+      "Griffin",
+      "Platypus",
+      "Phoenix"
+     ],
+     "odd": 2,
+     "why": "Platypus is a real animal (others are mythical)"
+    },
+    {
+     "words": [
+      "Byte",
+      "Bit",
+      "Pixel",
+      "Kilobyte"
+     ],
+     "odd": 2,
+     "why": "Pixel isn't a unit of data"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Chicken",
+      "Goat",
+      "Sheep",
+      "Cow"
+     ],
+     "odd": 0,
+     "why": "Chicken isn't a mammal"
+    },
+    {
+     "words": [
+      "Baseball",
+      "Rounders",
+      "Softball",
+      "Hockey"
+     ],
+     "odd": 3,
+     "why": "Hockey isn't a bat-and-ball game"
+    },
+    {
+     "words": [
+      "LEVEL",
+      "RADAR",
+      "CIVIC",
+      "RIVER"
+     ],
+     "odd": 3,
+     "why": "LEVEL, RADAR and CIVIC read the same forwards and backwards; RIVER reverses to REVIR."
+    },
+    {
+     "words": [
+      "MADE",
+      "PAID",
+      "SAID",
+      "LAID"
+     ],
+     "odd": 2,
+     "prompt": "Say these words aloud. Which has a different vowel sound?",
+     "why": "MADE, PAID and LAID rhyme, ending in /eɪd/. SAID is pronounced /sed/."
+    },
+    {
+     "words": [
+      "Tempo",
+      "Soprano",
+      "Tenor",
+      "Alto"
+     ],
+     "odd": 0,
+     "why": "Tempo isn't a voice type"
+    },
+    {
+     "words": [
+      "Ganges",
+      "Seine",
+      "Thames",
+      "Rhine"
+     ],
+     "odd": 0,
+     "why": "Ganges isn't a European river"
+    },
+    {
+     "words": [
+      "Sphinx",
+      "Griffin",
+      "Platypus",
+      "Phoenix"
+     ],
+     "odd": 2,
+     "why": "Platypus is a real animal (others are mythical)"
+    },
+    {
+     "words": [
+      "Byte",
+      "Bit",
+      "Pixel",
+      "Kilobyte"
+     ],
+     "odd": 2,
+     "why": "Pixel isn't a unit of data"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Chicken, Hockey, RIVER, SAID, Tempo, Ganges, Platypus, Pixel (odd ones)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 22,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "What common illness has a name that is also the opposite of hot?",
+     "answers": [
+      "cold",
+      "a cold",
+      "the cold"
+     ],
+     "aliases": [
+      "common cold",
+      "a common cold",
+      "the common cold"
+     ],
+     "wrong": [
+      "flu",
+      "influenza",
+      "hot",
+      "heat"
+     ],
+     "explain": "Cold names both a common illness and the opposite of hot."
+    },
+    {
+     "q": "The day before yesterday was Thursday. What day will it be the day after tomorrow?",
+     "answers": [
+      "monday"
+     ],
+     "explain": "Today is Saturday"
+    }
+   ],
+   "es": [
+    {
+     "q": "What common illness has a name that is also the opposite of hot?",
+     "answers": [
+      "cold",
+      "a cold",
+      "the cold"
+     ],
+     "aliases": [
+      "common cold",
+      "a common cold",
+      "the common cold"
+     ],
+     "wrong": [
+      "flu",
+      "influenza",
+      "hot",
+      "heat"
+     ],
+     "explain": "Cold names both a common illness and the opposite of hot."
+    },
+    {
+     "q": "The day before yesterday was Thursday. What day will it be the day after tomorrow?",
+     "answers": [
+      "monday"
+     ],
+     "explain": "Today is Saturday"
+    }
+   ],
+   "summary": "Brain Teaser pool #22: q: What common illness has a name that is also the opposi… | q: The day before yesterday was Thursday. What day will i…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

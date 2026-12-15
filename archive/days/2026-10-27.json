@@ -1,0 +1,602 @@
+{
+ "schema": 1,
+ "date": "2026-10-27",
+ "gameNumber": 5,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 17,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Beijing, China",
+      "lat": 39.9,
+      "lon": 116.41
+     },
+     {
+      "name": "Dublin, Ireland",
+      "lat": 53.35,
+      "lon": -6.26
+     }
+    ],
+    "mc": {
+     "q": "Lake Titicaca sits on the border of Peru and which country?",
+     "options": [
+      "Chile",
+      "Ecuador",
+      "Bolivia",
+      "Brazil"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Beijing, China",
+      "lat": 39.9,
+      "lon": 116.41
+     },
+     {
+      "name": "Dublin, Ireland",
+      "lat": 53.35,
+      "lon": -6.26
+     }
+    ],
+    "mc": {
+     "q": "Lake Titicaca sits on the border of Peru and which country?",
+     "options": [
+      "Chile",
+      "Ecuador",
+      "Bolivia",
+      "Brazil"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Beijing, China + Dublin, Ireland"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 17,
+   "format": "two-timelines",
+   "theme": "Video games / Renaissance & Reformation",
+   "events": [
+    {
+     "emoji": "🏓",
+     "event": "Pong released",
+     "year": 1972
+    },
+    {
+     "emoji": "🟡",
+     "event": "Pac-Man released",
+     "year": 1980
+    },
+    {
+     "emoji": "🎮",
+     "event": "Game Boy released",
+     "year": 1989
+    },
+    {
+     "emoji": "🕹️",
+     "event": "PlayStation released (Japan)",
+     "year": 1994
+    },
+    {
+     "emoji": "🎨",
+     "event": "Sistine Chapel ceiling completed",
+     "year": 1512
+    },
+    {
+     "emoji": "📜",
+     "event": "Luther's 95 Theses",
+     "year": 1517
+    },
+    {
+     "emoji": "🎭",
+     "event": "Shakespeare born",
+     "year": 1564
+    },
+    {
+     "emoji": "📖",
+     "event": "King James Bible published",
+     "year": 1611
+    },
+    {
+     "emoji": "⛵",
+     "event": "Mayflower reaches America",
+     "year": 1620
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Video games",
+     "events": [
+      [
+       "🏓",
+       "Pong released",
+       1972,
+       "hist-d18-r1-e1"
+      ],
+      [
+       "🟡",
+       "Pac-Man released",
+       1980,
+       "hist-d18-r1-e2"
+      ],
+      [
+       "🎮",
+       "Game Boy released",
+       1989,
+       "hist-d18-r1-e3"
+      ],
+      [
+       "🕹️",
+       "PlayStation released (Japan)",
+       1994,
+       "hist-d18-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Renaissance & Reformation",
+     "events": [
+      [
+       "🎨",
+       "Sistine Chapel ceiling completed",
+       1512,
+       "hist-d18-r2-e1"
+      ],
+      [
+       "📜",
+       "Luther's 95 Theses",
+       1517,
+       "hist-d18-r2-e2"
+      ],
+      [
+       "🎭",
+       "Shakespeare born",
+       1564,
+       "hist-d18-r2-e3"
+      ],
+      [
+       "📖",
+       "King James Bible published",
+       1611,
+       "hist-d18-r2-e4"
+      ],
+      [
+       "⛵",
+       "Mayflower reaches America",
+       1620,
+       "hist-d18-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Video games",
+     "events": [
+      [
+       "🏓",
+       "Pong released",
+       1972,
+       "hist-d18-r1-e1"
+      ],
+      [
+       "🟡",
+       "Pac-Man released",
+       1980,
+       "hist-d18-r1-e2"
+      ],
+      [
+       "🎮",
+       "Game Boy released",
+       1989,
+       "hist-d18-r1-e3"
+      ],
+      [
+       "🕹️",
+       "PlayStation released (Japan)",
+       1994,
+       "hist-d18-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Renaissance & Reformation",
+     "events": [
+      [
+       "🎨",
+       "Sistine Chapel ceiling completed",
+       1512,
+       "hist-d18-r2-e1"
+      ],
+      [
+       "📜",
+       "Luther's 95 Theses",
+       1517,
+       "hist-d18-r2-e2"
+      ],
+      [
+       "🎭",
+       "Shakespeare born",
+       1564,
+       "hist-d18-r2-e3"
+      ],
+      [
+       "📖",
+       "King James Bible published",
+       1611,
+       "hist-d18-r2-e4"
+      ],
+      [
+       "⛵",
+       "Mayflower reaches America",
+       1620,
+       "hist-d18-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Video games: Pong released 1972; Pac-Man released 1980; Game Boy released 1989; PlayStation released (Japan) 1994 || Renaissance & Reformation: Sistine Chapel ceiling completed 1512; Luther's 95 Theses 1517; Shakespeare born 1564; King James Bible published 1611; Mayflower…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 17,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Sumo wrestling originated in which country?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which team won Super Bowl I?"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "In what year did Roger Federer win his first Wimbledon singles title?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🤼",
+     "img": "sports-d18-q1",
+     "q": "Sumo wrestling originated in which country?",
+     "options": [
+      "China",
+      "Korea",
+      "Mongolia",
+      "Japan"
+     ],
+     "a": 3
+    },
+    {
+     "type": "text",
+     "visual": "🏈",
+     "img": "sports-d18-q2",
+     "q": "Which team won Super Bowl I?",
+     "answers": [
+      "green bay packers",
+      "packers"
+     ],
+     "aliases": [
+      "green bay"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🎾",
+     "img": "sports-d18-q3",
+     "q": "In what year did Roger Federer win his first Wimbledon singles title?",
+     "answers": [
+      "2003"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🤼",
+     "img": "sports-d18-q1",
+     "q": "Sumo wrestling originated in which country?",
+     "options": [
+      "China",
+      "Korea",
+      "Mongolia",
+      "Japan"
+     ],
+     "a": 3
+    },
+    {
+     "type": "text",
+     "visual": "🏈",
+     "img": "sports-d18-q2",
+     "q": "Which team won Super Bowl I?",
+     "answers": [
+      "green bay packers",
+      "packers"
+     ],
+     "aliases": [
+      "green bay"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🎾",
+     "img": "sports-d18-q3",
+     "q": "In what year did Roger Federer win his first Wimbledon singles title?",
+     "answers": [
+      "2003"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Sumo wrestling originated in which country? | typed-answer: Which team won Super Bowl I? | typed-answer: In what year did Roger Federer win his first Wimb…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "oddOneOut",
+   "poolIndex": 1,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Lime",
+      "Lemon",
+      "Grapefruit",
+      "Mango"
+     ],
+     "odd": 3,
+     "why": "Mango isn't a citrus fruit"
+    },
+    {
+     "words": [
+      "Oxygen",
+      "Hydrogen",
+      "Water",
+      "Helium"
+     ],
+     "odd": 2,
+     "why": "Water isn't an element"
+    },
+    {
+     "words": [
+      "Rome",
+      "Athens",
+      "Madrid",
+      "Barcelona"
+     ],
+     "odd": 3,
+     "why": "Barcelona isn't a capital"
+    },
+    {
+     "words": [
+      "Soccer",
+      "Tennis",
+      "Hockey",
+      "Rugby"
+     ],
+     "odd": 1,
+     "why": "Tennis isn't a team sport"
+    },
+    {
+     "words": [
+      "Bat",
+      "Penguin",
+      "Ostrich",
+      "Emu"
+     ],
+     "odd": 0,
+     "why": "Bat isn't a bird (others are flightless birds)"
+    },
+    {
+     "words": [
+      "Tomato",
+      "Cucumber",
+      "Carrot",
+      "Pepper"
+     ],
+     "odd": 2,
+     "why": "Carrot is the only true vegetable (others are botanically fruits)"
+    },
+    {
+     "words": [
+      "Everest",
+      "Kangchenjunga",
+      "Kilimanjaro",
+      "Lhotse"
+     ],
+     "odd": 2,
+     "why": "Kilimanjaro isn't in the Himalayas"
+    },
+    {
+     "words": [
+      "Mozart",
+      "Beethoven",
+      "Picasso",
+      "Bach"
+     ],
+     "odd": 2,
+     "why": "Picasso isn't a composer"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Lime",
+      "Lemon",
+      "Grapefruit",
+      "Mango"
+     ],
+     "odd": 3,
+     "why": "Mango isn't a citrus fruit"
+    },
+    {
+     "words": [
+      "Oxygen",
+      "Hydrogen",
+      "Water",
+      "Helium"
+     ],
+     "odd": 2,
+     "why": "Water isn't an element"
+    },
+    {
+     "words": [
+      "Rome",
+      "Athens",
+      "Madrid",
+      "Barcelona"
+     ],
+     "odd": 3,
+     "why": "Barcelona isn't a capital"
+    },
+    {
+     "words": [
+      "Soccer",
+      "Tennis",
+      "Hockey",
+      "Rugby"
+     ],
+     "odd": 1,
+     "why": "Tennis isn't a team sport"
+    },
+    {
+     "words": [
+      "Bat",
+      "Penguin",
+      "Ostrich",
+      "Emu"
+     ],
+     "odd": 0,
+     "why": "Bat isn't a bird (others are flightless birds)"
+    },
+    {
+     "words": [
+      "Tomato",
+      "Cucumber",
+      "Carrot",
+      "Pepper"
+     ],
+     "odd": 2,
+     "why": "Carrot is the only true vegetable (others are botanically fruits)"
+    },
+    {
+     "words": [
+      "Everest",
+      "Kangchenjunga",
+      "Kilimanjaro",
+      "Lhotse"
+     ],
+     "odd": 2,
+     "why": "Kilimanjaro isn't in the Himalayas"
+    },
+    {
+     "words": [
+      "Mozart",
+      "Beethoven",
+      "Picasso",
+      "Bach"
+     ],
+     "odd": 2,
+     "why": "Picasso isn't a composer"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Mango, Water, Barcelona, Tennis, Bat, Carrot, Kilimanjaro, Picasso (odd ones)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 7,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "What comes next? 2, 6, 12, 20, 30, ___",
+     "answers": [
+      "42"
+     ],
+     "explain": "Differences +4,+6,+8,+10,+12"
+    },
+    {
+     "q": "A bat and a ball cost $1.10 total. The bat costs $1.00 more than the ball. How many cents does the ball cost?",
+     "answers": [
+      "5",
+      "5 cents",
+      "0.05",
+      "$0.05",
+      "five"
+     ],
+     "explain": "Ball 5¢, bat $1.05"
+    }
+   ],
+   "es": [
+    {
+     "q": "What comes next? 2, 6, 12, 20, 30, ___",
+     "answers": [
+      "42"
+     ],
+     "explain": "Differences +4,+6,+8,+10,+12"
+    },
+    {
+     "q": "A bat and a ball cost $1.10 total. The bat costs $1.00 more than the ball. How many cents does the ball cost?",
+     "answers": [
+      "5",
+      "5 cents",
+      "0.05",
+      "$0.05",
+      "five"
+     ],
+     "explain": "Ball 5¢, bat $1.05"
+    }
+   ],
+   "summary": "Brain Teaser pool #7: q: What comes next? 2, 6, 12, 20, 30, ___ | q: A bat and a ball cost $1.10 total. The bat costs $1.00…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Pool indexes match the code as it stood at the end of this day. The Spotlight text was edited in place after the day aired; the archive holds the latest text."
+ ]
+}

@@ -1,0 +1,790 @@
+{
+ "schema": 1,
+ "date": "2026-11-22",
+ "gameNumber": 31,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 59,
+  "history": 59,
+  "sports": 55,
+  "thinkFast": 65,
+  "anagram": 14
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 59,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Cape Canaveral, Florida (the Space Coast rocket launch site)",
+      "lat": 28.46,
+      "lon": -80.53
+     },
+     {
+      "name": "Okavango Delta, Botswana",
+      "lat": -19.4,
+      "lon": 22.9
+     }
+    ],
+    "mc": {
+     "type": "mc",
+     "q": "Which country's flag is this?",
+     "options": [
+      "Nicaragua",
+      "El Salvador",
+      "Haiti",
+      "Costa Rica"
+     ],
+     "a": 3,
+     "explain": "Costa Rica's flag has blue, white, red, white and blue stripes, with the red stripe in the middle twice as wide.",
+     "img": "flag-n22"
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Cabo Cañaveral, Florida (zona de lanzamiento de cohetes)",
+      "lat": 28.46,
+      "lon": -80.53
+     },
+     {
+      "name": "Delta del Okavango, Botsuana",
+      "lat": -19.4,
+      "lon": 22.9
+     }
+    ],
+    "mc": {
+     "type": "mc",
+     "q": "¿De qué país es esta bandera?",
+     "options": [
+      "Nicaragua",
+      "El Salvador",
+      "Haití",
+      "Costa Rica"
+     ],
+     "a": 3,
+     "explain": "La bandera de Costa Rica tiene franjas azul, blanca, roja, blanca y azul, y la roja del centro es el doble de ancha.",
+     "img": "flag-n22"
+    }
+   },
+   "summary": "Cape Canaveral, Florida (the Space Coast rocket launch site) + Okavango Delta, Botswana"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 59,
+   "format": "two-timelines",
+   "theme": "Rivals and showdowns / Pop-culture favorites",
+   "events": [
+    {
+     "emoji": "🐎",
+     "event": "Seabiscuit beats War Admiral in their match race",
+     "year": 1938
+    },
+    {
+     "emoji": "🦸",
+     "event": "Marvel launches the Fantastic Four to compete with DC's Justice League",
+     "year": 1961
+    },
+    {
+     "emoji": "🥤",
+     "event": "Coca-Cola launches New Coke to fight Pepsi's gains",
+     "year": 1985
+    },
+    {
+     "emoji": "💻",
+     "event": "Apple's \"Get a Mac\" ads pit a Mac against a PC",
+     "year": 2006
+    },
+    {
+     "emoji": "💪",
+     "event": "Popeye the Sailor Man first appears in a newspaper comic strip",
+     "year": 1929
+    },
+    {
+     "emoji": "🎨",
+     "event": "Play-Doh goes on sale as a toy",
+     "year": 1956
+    },
+    {
+     "emoji": "🍟",
+     "event": "The Happy Meal goes national in the U.S.",
+     "year": 1979
+    },
+    {
+     "emoji": "📺",
+     "event": "The Teletubbies arrive on TV",
+     "year": 1997
+    },
+    {
+     "emoji": "🕺",
+     "event": "The \"Gangnam Style\" dance craze takes off",
+     "year": 2012
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Rivals and showdowns",
+     "events": [
+      [
+       "🐎",
+       "Seabiscuit beats War Admiral in their match race",
+       1938
+      ],
+      [
+       "🦸",
+       "Marvel launches the Fantastic Four to compete with DC's Justice League",
+       1961
+      ],
+      [
+       "🥤",
+       "Coca-Cola launches New Coke to fight Pepsi's gains",
+       1985
+      ],
+      [
+       "💻",
+       "Apple's \"Get a Mac\" ads pit a Mac against a PC",
+       2006
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Pop-culture favorites",
+     "events": [
+      [
+       "💪",
+       "Popeye the Sailor Man first appears in a newspaper comic strip",
+       1929
+      ],
+      [
+       "🎨",
+       "Play-Doh goes on sale as a toy",
+       1956
+      ],
+      [
+       "🍟",
+       "The Happy Meal goes national in the U.S.",
+       1979
+      ],
+      [
+       "📺",
+       "The Teletubbies arrive on TV",
+       1997
+      ],
+      [
+       "🕺",
+       "The \"Gangnam Style\" dance craze takes off",
+       2012
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Rivales y enfrentamientos",
+     "events": [
+      [
+       "🐎",
+       "Seabiscuit vence a War Admiral en su carrera mano a mano",
+       1938
+      ],
+      [
+       "🦸",
+       "Marvel lanza a los Cuatro Fantásticos para competir con la Liga de la Justicia de DC",
+       1961
+      ],
+      [
+       "🥤",
+       "Coca-Cola lanza la New Coke para frenar el avance de Pepsi",
+       1985
+      ],
+      [
+       "💻",
+       "Los anuncios «Get a Mac» de Apple enfrentan a una Mac contra una PC",
+       2006
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Favoritos de la cultura pop",
+     "events": [
+      [
+       "💪",
+       "Popeye el Marino aparece por primera vez en una tira cómica de periódico",
+       1929
+      ],
+      [
+       "🎨",
+       "Play-Doh sale a la venta como juguete",
+       1956
+      ],
+      [
+       "🍟",
+       "La Cajita Feliz (Happy Meal) llega a todo Estados Unidos",
+       1979
+      ],
+      [
+       "📺",
+       "Los Teletubbies llegan a la televisión",
+       1997
+      ],
+      [
+       "🕺",
+       "Arranca la locura del baile de «Gangnam Style»",
+       2012
+      ]
+     ]
+    }
+   },
+   "summary": "Rivals and showdowns: Seabiscuit beats War Admiral in their match race 1938; Marvel launches the Fantastic Four to compete with DC's Justice League 196… || Pop-culture favorites: Popeye the Sailor Man first appears in a newspaper comic strip 1929; Play-Doh goes on sale as a toy 1956; The Happy Meal goes nat…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 55,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which former NFL tight end won four Super Bowls, three with the Patri…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Michael Strahan"
+    },
+    {
+     "slot": 3,
+     "style": "bracket",
+     "type": "bracket",
+     "kind": null,
+     "subject": "Host Brazil faced Germany. Which team won, 7-1?"
+    }
+   ],
+   "en": [
+    {
+     "type": "text",
+     "q": "Which former NFL tight end won four Super Bowls, three with the Patriots and one with the Buccaneers?",
+     "answers": [
+      "rob gronkowski",
+      "gronkowski",
+      "gronk"
+     ],
+     "explain": "Rob \"Gronk\" Gronkowski won Super Bowls XLIX, LI and LIII with the New England Patriots and Super Bowl LV with the Tampa Bay Buccaneers.",
+     "aliases": [
+      "robert gronkowski",
+      "rob gronkowsky",
+      "gronkowsky",
+      "rob gronkowsi",
+      "rob gronkoski",
+      "gronkowski rob"
+     ],
+     "wrong": [
+      "tony gonzalez",
+      "jason witten"
+     ],
+     "given": [
+      "rob"
+     ],
+     "givenNote": "exact-match only (PR61 `given`): first name, no typo tolerance"
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this football star.",
+     "clues": [
+      "He spent all 15 seasons of his NFL career with one New York team and won a Super Bowl in his final season.",
+      "He was inducted into the Pro Football Hall of Fame in 2014 as one of the great pass rushers.",
+      "After football he became a TV star, co-hosting ABC's Good Morning America."
+     ],
+     "answer": "Michael Strahan",
+     "accept": [
+      "Michael Strahan",
+      "Strahan",
+      "Michael",
+      "Mike Strahan",
+      "Mike",
+      "Michael Strahn",
+      "Michael Strahaan",
+      "Strahn",
+      "Micheal Strahan"
+     ],
+     "explain": "Michael Strahan played 15 NFL seasons for the New York Giants, won Super Bowl XLII in February 2008, entered the Pro Football Hall of Fame in 2014, and later co-hosted Good Morning America and Live! with Kelly and Michael.",
+     "exactOnly": [
+      "Michael",
+      "Mike"
+     ],
+     "es": {
+      "prompt": "Identifica a esta estrella del fútbol americano.",
+      "clues": [
+       "Pasó las 15 temporadas de su carrera en la NFL con un equipo de Nueva York y ganó un Super Bowl en su última temporada.",
+       "Fue incluido en el Salón de la Fama del Fútbol Americano Profesional en 2014 como uno de los grandes especialistas en presionar al mariscal de campo.",
+       "Después de retirarse se convirtió en estrella de la televisión y copresentó Good Morning America, de ABC."
+      ],
+      "explain": "Michael Strahan jugó 15 temporadas en la NFL con los New York Giants, ganó el Super Bowl XLII en febrero de 2008, entró al Salón de la Fama del Fútbol Americano Profesional en 2014 y más tarde copresentó Good Morning America y Live! with Kelly and Michael."
+     }
+    },
+    {
+     "type": "bracket",
+     "round": "2014 FIFA World Cup semifinal (July 8, 2014)",
+     "q": "Host Brazil faced Germany. Which team won, 7-1?",
+     "matchup": [
+      "Germany",
+      "Brazil"
+     ],
+     "a": 0,
+     "explain": "Germany beat host Brazil 7-1 in the 2014 World Cup semifinal in Belo Horizonte, then won the final 1-0 over Argentina."
+    }
+   ],
+   "es": [
+    {
+     "type": "text",
+     "q": "¿Qué ex ala cerrada de la NFL ganó cuatro Super Bowls, tres con los Patriots y uno con los Buccaneers?",
+     "answers": [
+      "rob gronkowski",
+      "gronkowski",
+      "gronk"
+     ],
+     "explain": "Rob \"Gronk\" Gronkowski ganó los Super Bowls XLIX, LI y LIII con los New England Patriots y el Super Bowl LV con los Tampa Bay Buccaneers.",
+     "aliases": [
+      "robert gronkowski",
+      "rob gronkowsky",
+      "gronkowsky",
+      "rob gronkowsi",
+      "rob gronkoski",
+      "gronkowski rob"
+     ],
+     "wrong": [
+      "tony gonzalez",
+      "jason witten"
+     ],
+     "given": [
+      "rob"
+     ],
+     "givenNote": "exact-match only (PR61 `given`): first name, no typo tolerance"
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta estrella del fútbol americano.",
+     "clues": [
+      "Pasó las 15 temporadas de su carrera en la NFL con un equipo de Nueva York y ganó un Super Bowl en su última temporada.",
+      "Fue incluido en el Salón de la Fama del Fútbol Americano Profesional en 2014 como uno de los grandes especialistas en presionar al mariscal de campo.",
+      "Después de retirarse se convirtió en estrella de la televisión y copresentó Good Morning America, de ABC."
+     ],
+     "answer": "Michael Strahan",
+     "accept": [
+      "Michael Strahan",
+      "Strahan",
+      "Michael",
+      "Mike Strahan",
+      "Mike",
+      "Michael Strahn",
+      "Michael Strahaan",
+      "Strahn",
+      "Micheal Strahan"
+     ],
+     "explain": "Michael Strahan jugó 15 temporadas en la NFL con los New York Giants, ganó el Super Bowl XLII en febrero de 2008, entró al Salón de la Fama del Fútbol Americano Profesional en 2014 y más tarde copresentó Good Morning America y Live! with Kelly and Michael.",
+     "exactOnly": [
+      "Michael",
+      "Mike"
+     ],
+     "es": {
+      "prompt": "Identifica a esta estrella del fútbol americano.",
+      "clues": [
+       "Pasó las 15 temporadas de su carrera en la NFL con un equipo de Nueva York y ganó un Super Bowl en su última temporada.",
+       "Fue incluido en el Salón de la Fama del Fútbol Americano Profesional en 2014 como uno de los grandes especialistas en presionar al mariscal de campo.",
+       "Después de retirarse se convirtió en estrella de la televisión y copresentó Good Morning America, de ABC."
+      ],
+      "explain": "Michael Strahan jugó 15 temporadas en la NFL con los New York Giants, ganó el Super Bowl XLII en febrero de 2008, entró al Salón de la Fama del Fútbol Americano Profesional en 2014 y más tarde copresentó Good Morning America y Live! with Kelly and Michael."
+     }
+    },
+    {
+     "type": "bracket",
+     "round": "Semifinal de la Copa del Mundo de la FIFA 2014 (8 de julio de 2014)",
+     "q": "¿Qué equipo ganó 7 a 1?",
+     "matchup": [
+      "Alemania",
+      "Brasil"
+     ],
+     "a": 0,
+     "explain": "Alemania venció 7-1 al anfitrión Brasil en la semifinal de la Copa del Mundo de 2014 en Belo Horizonte y luego ganó la final 1-0 ante Argentina."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "typed-answer: Which former NFL tight end won four Super Bowls,… | reveal-ladder: Michael Strahan | bracket: Host Brazil faced Germany. Which team won, 7-1?"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "anagram",
+   "poolIndex": 14,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "SEARCH",
+    "valid": [
+     "arches",
+     "chares",
+     "chaser",
+     "eschar",
+     "search",
+     "aches",
+     "acres",
+     "cares",
+     "carse",
+     "chare",
+     "chars",
+     "chase",
+     "crash",
+     "escar",
+     "hares",
+     "hears",
+     "races",
+     "reach",
+     "rheas",
+     "scare",
+     "serac",
+     "share",
+     "shear",
+     "aces",
+     "ache",
+     "acre",
+     "arch",
+     "arcs",
+     "ares",
+     "care",
+     "cars",
+     "case",
+     "cash",
+     "char",
+     "each",
+     "ears",
+     "eras",
+     "haes",
+     "hare",
+     "hear",
+     "hers",
+     "race",
+     "rase",
+     "rash",
+     "recs",
+     "resh",
+     "rhea",
+     "scar",
+     "sear",
+     "sera",
+     "shea",
+     "ace",
+     "arc",
+     "are",
+     "ars",
+     "ash",
+     "car",
+     "ear",
+     "era",
+     "ers",
+     "hae",
+     "has",
+     "her",
+     "hes",
+     "rah",
+     "ras",
+     "rec",
+     "res",
+     "sac",
+     "sae",
+     "sea",
+     "sec",
+     "ser",
+     "sha",
+     "she"
+    ],
+    "common": [
+     "arches",
+     "search",
+     "acres",
+     "cares",
+     "chase",
+     "crash",
+     "races",
+     "reach",
+     "scare",
+     "share",
+     "shear",
+     "ache",
+     "acre",
+     "arch",
+     "care",
+     "cars",
+     "case",
+     "cash",
+     "each",
+     "ears",
+     "hare",
+     "hear",
+     "hers",
+     "race",
+     "ace",
+     "arc",
+     "are",
+     "ash",
+     "car",
+     "ear",
+     "era",
+     "has",
+     "her",
+     "sea",
+     "she"
+    ]
+   },
+   "es": {
+    "letters": "SEARCH",
+    "valid": [
+     "arches",
+     "chares",
+     "chaser",
+     "eschar",
+     "search",
+     "aches",
+     "acres",
+     "cares",
+     "carse",
+     "chare",
+     "chars",
+     "chase",
+     "crash",
+     "escar",
+     "hares",
+     "hears",
+     "races",
+     "reach",
+     "rheas",
+     "scare",
+     "serac",
+     "share",
+     "shear",
+     "aces",
+     "ache",
+     "acre",
+     "arch",
+     "arcs",
+     "ares",
+     "care",
+     "cars",
+     "case",
+     "cash",
+     "char",
+     "each",
+     "ears",
+     "eras",
+     "haes",
+     "hare",
+     "hear",
+     "hers",
+     "race",
+     "rase",
+     "rash",
+     "recs",
+     "resh",
+     "rhea",
+     "scar",
+     "sear",
+     "sera",
+     "shea",
+     "ace",
+     "arc",
+     "are",
+     "ars",
+     "ash",
+     "car",
+     "ear",
+     "era",
+     "ers",
+     "hae",
+     "has",
+     "her",
+     "hes",
+     "rah",
+     "ras",
+     "rec",
+     "res",
+     "sac",
+     "sae",
+     "sea",
+     "sec",
+     "ser",
+     "sha",
+     "she"
+    ],
+    "common": [
+     "arches",
+     "search",
+     "acres",
+     "cares",
+     "chase",
+     "crash",
+     "races",
+     "reach",
+     "scare",
+     "share",
+     "shear",
+     "ache",
+     "acre",
+     "arch",
+     "care",
+     "cars",
+     "case",
+     "cash",
+     "each",
+     "ears",
+     "hare",
+     "hear",
+     "hers",
+     "race",
+     "ace",
+     "arc",
+     "are",
+     "ash",
+     "car",
+     "ear",
+     "era",
+     "has",
+     "her",
+     "sea",
+     "she"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters SEARCH"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 65,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "cat": null
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "A truck gets stuck under a low bridge. It's only 2 cm too tall to fit, the driver can't back up, and he has no tools. A kid walking by suggests an easy fix. What is it?",
+     "options": [
+      "Let some air out of the tires",
+      "Push the truck from behind",
+      "Wait for the bridge to be raised",
+      "Take the mirrors off"
+     ],
+     "a": 0,
+     "explain": "Let some air out of the tires. The truck sits a few centimeters lower and can roll under the bridge."
+    },
+    {
+     "kind": "riddle",
+     "q": "What kind of tree can you carry in your hand?",
+     "answers": [
+      "palm",
+      "a palm",
+      "palm tree",
+      "palma",
+      "la palma",
+      "palmera"
+     ],
+     "aliases": [
+      "the palm",
+      "a palm tree",
+      "your palm",
+      "palms",
+      "una palma",
+      "una palmera",
+      "tu palma",
+      "la palmera"
+     ],
+     "wrong": [
+      "pine",
+      "oak",
+      "bonsai",
+      "pino",
+      "roble",
+      "bonsái"
+     ],
+     "explain": "A palm! The palm of your hand shares its name with the palm tree."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "Un camión se queda atorado bajo un puente bajo. Le faltan solo 2 cm para pasar, el chofer no puede dar marcha atrás y no tiene herramientas. Un niño que pasa le sugiere una solución fácil. ¿Cuál es?",
+     "options": [
+      "Desinflar un poco las llantas",
+      "Empujar el camión por detrás",
+      "Esperar a que levanten el puente",
+      "Quitar los espejos"
+     ],
+     "a": 0,
+     "explain": "Desinflar un poco las llantas. El camión baja unos centímetros y puede pasar bajo el puente."
+    },
+    {
+     "kind": "riddle",
+     "q": "¿Qué árbol puedes llevar en la mano?",
+     "answers": [
+      "palm",
+      "a palm",
+      "palm tree",
+      "palma",
+      "la palma",
+      "palmera"
+     ],
+     "aliases": [
+      "the palm",
+      "a palm tree",
+      "your palm",
+      "palms",
+      "una palma",
+      "una palmera",
+      "tu palma",
+      "la palmera"
+     ],
+     "wrong": [
+      "pine",
+      "oak",
+      "bonsai",
+      "pino",
+      "roble",
+      "bonsái"
+     ],
+     "explain": "¡La palma! La palma de la mano se llama igual que la palma, el árbol."
+    }
+   ],
+   "summary": "Brain Teaser pool #65: logic: A truck gets stuck under a low bridge. It's only 2 cm… | riddle: What kind of tree can you carry in your hand?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}
