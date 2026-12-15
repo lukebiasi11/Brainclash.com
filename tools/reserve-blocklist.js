@@ -57,13 +57,16 @@ const groups = [
   { label: "Millie Bobby Brown", why: "dec16-draft", terms: ["millie bobby"] },
   { label: "Hugh Jackman / Wolverine", why: "dec16-draft", terms: ["jackman", "wolverine"] },
   { label: "Jason Momoa / Aquaman", why: "dec16-draft", terms: ["momoa", "aquaman"] },
-  { label: "The echo riddle", why: "dec16-draft", terms: ["speak without a mouth", "hablo sin boca"] }
+  { label: "The echo riddle", why: "dec16-draft", terms: ["speak without a mouth", "hablo sin boca"] },
+  { label: "Louisville and Croatia (Dec 16 pins)", why: "dec16-draft", terms: ["louisville", "dubrovnik", "croatia", "croacia"] }
 ];
 // Places already used (or in the Dec 16 draft / rejected) as World Rush pins: [lat, lon, name]. The fallback skips any pin within 300 km of one.
 const pins = [
   [44.428, -110.5885, "Yellowstone National Park, USA"],
   [-25.3444, 131.0369, "Uluru, Australia"],
-  [-17.9243, 25.8572, "Victoria Falls, Zambia/Zimbabwe"]
+  [-17.9243, 25.8572, "Victoria Falls, Zambia/Zimbabwe"],
+  [38.2527, -85.7585, "Louisville, Kentucky, USA"],
+  [42.6507, 18.0944, "Dubrovnik, Croatia"]
 ];
 // Think Fast part 1 wording already used (normalised by the build).
 const thinkQ = ["I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?"];

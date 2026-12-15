@@ -36,7 +36,7 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 - used: YouTube, the gadgets / tech Time Warp theme, Princess Diana, Facebook launch, first iPhone / iPod, Brexit, COVID, Katrina, bin Laden, ChatGPT, Cubs World Series, Pokémon GO, Deep Blue, Pope Francis, royal weddings, Obama inauguration, Y2K / the millennium, Florida recount, Beijing Olympics, Chilean miners, 2017 eclipse, Brady's seventh Super Bowl, Thai cave rescue
 - rejected: Notre-Dame fire, Queen Elizabeth II's death, memes, Ever Given, Titan submersible, Concorde, Harry & Meghan, Sabrina Carpenter, Victoria Falls
 - never: Berlin Wall, Lehman Brothers, Nelson Mandela
-- Dec 16 draft: Yellowstone, Uluru, euro banknotes and coins, BP spill, Sandy, Ice Bucket Challenge, Biden 2020, Kendrick Lamar, Saquon Barkley, Daniel Radcliffe, Millie Bobby Brown, Hugh Jackman, Jason Momoa, the echo riddle. The Dec 16 draft plays Memory Match, so the fallback pins Dec 16 part 2 to Memory Match (`DRAFT_GAME`) and Dec 17 to 19 can never deal it.
+- Dec 16 draft: Yellowstone, Uluru, euro banknotes and coins, BP spill, Sandy, Ice Bucket Challenge, Biden 2020, Kendrick Lamar, Saquon Barkley, Daniel Radcliffe, Millie Bobby Brown, Hugh Jackman, Jason Momoa, the echo riddle, Louisville and Croatia (the Dec 16 pins, treated as used; a test also checks every reserve pin against every used and pool pin by name and 300 km). The Dec 16 draft plays Memory Match, so the fallback pins Dec 16 part 2 to Memory Match (`DRAFT_GAME`) and Dec 17 to 19 can never deal it.
 
 The emergency reuse days (Dec 9 to Dec 15) are archived live days, so they replay whatever ran on them. Dec 10, Dec 11 and Dec 15 include already-used topics (COVID, bin Laden, Obama, Y2K, Cubs, Beijing, recount, Chilean miners, eclipse, Brady). That path only runs once the reserve is out, so keep the reserve topped up.
 
@@ -60,5 +60,5 @@ Nothing in the reserve is approved. Luke approves item by item on the review Pag
 
 ## Cache tags
 
-The new scripts load with `?v=fb1`. `app.js`, `think-riddle.js`, `memory-match.js`, `reaction-tap.js` and `eagle-eye.js` changed but keep their `dec15a` tags, because older tests pin those exact tags. Bump them
+Every script this change touches or adds (app.js, content*.js, i18n.js, think-riddle.js, memory-match.js, reaction-tap.js, eagle-eye.js, reserve-used.js, reserve.js, fallback-day.js) loads with `?v=fb16a` (bumped from dec15a, dec11h and fb1 so browsers fetch the new JS).
 (and those tests) when this ships so returning browsers do not run a cached old `app.js`.

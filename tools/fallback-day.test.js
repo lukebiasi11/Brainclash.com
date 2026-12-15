@@ -291,6 +291,23 @@ t("Dec 16 to Dec 22 Think Fast part 1: riddle, sequence, guesstimate, riddle, gu
   const items = [].concat(BANK.worldRush, BANK.history, BANK.sports, BANK.think, Object.values(BANK.word));
   t("no reserve item (EN, ES, subjects) touches a blocked topic", items.map(it => [it.id, FD.blockedBy(it)]).filter(x => x[1]), []);
   t("reserve World Rush pins are 300+ km from Yellowstone, Uluru and Victoria Falls", BANK.worldRush.flatMap(x => x.en.pins).filter(p => BL.pins.some(q => FD.hav(p.lat, p.lon, q[0], q[1]) < 300)).map(p => p.name), []);
+  // ---- no reserve or fallback World Rush pin repeats ANY used pin (Luke, Dec 15): by name and by 300 km ----
+  {
+    const usedP = [];
+    Object.keys(O).filter(k => k >= "2026-10-23").forEach(k => { const i = O[k].worldRush; if (Number.isInteger(i) && C.worldRush[i]) C.worldRush[i].pins.forEach(p => usedP.push(p)); });   // every pinned override from Oct 23
+    C.worldRush.forEach(w => (w.pins || []).forEach(p => usedP.push(p)));                                                                                                  // every pool pin (live days are all in the pool)
+    USED.pins.forEach(q => usedP.push({ name: "", lat: q[0], lon: q[1] }));  USED.pinNames.forEach(n => usedP.push({ name: n }));                                                                      // archive + blocklist pins
+    BL.pins.forEach(q => usedP.push({ name: q[2], lat: q[0], lon: q[1] }));                                                                                                  // Dec 16 draft: Yellowstone, Uluru, Louisville KY, Dubrovnik; rejected Victoria Falls
+    const GEN = new Set(["national", "park", "islands", "island", "falls", "canal", "palace", "army", "locks", "grand", "lagoon", "mountains", "great", "rock", "hewn", "churches", "rockhewn", "wall", "reef", "wat", "city", "bay", "lake", "river", "mount", "fjord", "temple", "castle", "bridge", "tower", "desert", "valley", "forest", "beach", "coast", "square"]);
+    const key = n => FD.bnorm(String(n).split(",")[0].replace(/\(.*?\)/g, " ")).split(" ").filter(w => w.length > 3 && !GEN.has(w));
+    const problems = p => { const out = []; const mine = key(p.name); for (const u of usedP) { if (typeof u.lat === "number" && FD.hav(p.lat, p.lon, u.lat, u.lon) < 300) out.push("within 300 km of " + u.name); if (u.name && mine.some(w => key(u.name).indexOf(w) >= 0)) out.push("same place as " + u.name); } return Array.from(new Set(out)); };
+    const rpins = BANK.worldRush.flatMap(x => x.en.pins);
+    t("reserve World Rush: no pin repeats ANY used pin (every override from Oct 23, every pool pin, the archive and the Dec 16 draft incl. Yellowstone, Uluru, Louisville and Dubrovnik), by name or within 300 km", rpins.map(p => [p.name, problems(p)]).filter(x => x[1].length), []);
+    t("the pin check itself catches a repeat by name, a pin 300 km or nearer to a used pin, and the Dec 16 places", [problems({ name: "Yellowstone National Park, Wyoming, USA", lat: 44.4, lon: -110.7 }).length > 0, problems({ name: "Somewhere new", lat: 38.4, lon: -86.5 }).length > 0, problems({ name: "Old Town, Dubrovnik", lat: 42.64, lon: 18.11 }).length > 0, problems({ name: "Uluru, Australia", lat: -25.3, lon: 131 }).length > 0, problems({ name: "Easter Island (Rapa Nui), Chile", lat: -27.12, lon: -109.35 }).length === 0], [true, true, true, true, true]);
+    const wrDates = []; for (let k = FROM; k <= "2026-12-22"; k = addDays(k, 1)) wrDates.push(k);
+    t("every date from Dec 16 to Dec 22 deals a reserve World Rush whose pins pass the used-pin check", wrDates.filter(k => EN.BCDaily.getDailySet(k).worldRush.pins.some(p => problems(p).length)), []);
+    t("no reserve text names Louisville, Dubrovnik or Croatia (Dec 16 places)", BANK.worldRush.concat(BANK.history, BANK.sports, BANK.think).filter(it => /louisville|dubrovnik|croatia|croacia/i.test(JSON.stringify(it))).map(it => it.id), []);
+  }
   t("Dec 16 part 1 is not the echo riddle", /mouth/i.test(JSON.stringify(FD.think(FROM))), false);
   t("Dec 16 part 2 is Memory Match (as in the Dec 16 draft) and Dec 17 to 19 never deal it again", [FD.game(FROM)].concat(["2026-12-17", "2026-12-18", "2026-12-19"].map(d => FD.game(d) === "memory")), ["memory", false, false, false]);
   t("every reserve Time Warp event is 1996 or later, upbeat enough (no deaths, attacks, wars or disasters in the wording)", BANK.history.flatMap(h => h.en.events).filter(e => /\b(dies|death|killed|attack|bomb|war|crash|collapse|disaster|shooting|riot)\b/i.test(e[1])).map(e => e[1]), []);
