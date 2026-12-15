@@ -1525,7 +1525,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-15 DRAFT, pending Luke approval: 2 pins (Great Barrier Reef, Australia easy; Lucerne, Switzerland medium-hard; Luke, Dec 14: Lucerne replaces Victoria Falls). Famous places people enjoy, no capitals, different continents.
+    // 2026-12-15 approved by Luke Dec 14: 2 pins (Great Barrier Reef, Australia easy; Lucerne, Switzerland medium-hard; Luke, Dec 14: Lucerne replaces Victoria Falls). Famous places people enjoy, no capitals, different continents.
     {
       "pins": [
         {
@@ -3217,7 +3217,7 @@ window.CONTENT = {
       "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). U.S. forces captured Saddam Hussein near Tikrit on December 13, 2003 (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Donald Trump was elected president of the United States for the first time on November 8, 2016 (Wikipedia)."
     },
 
-    // 2026-12-15 DRAFT, pending Luke approval: one 5-event timeline, moments the world watched (Bush v. Gore 2000, Beijing Olympics open 2008, Chilean miners rescued 2010, US total solar eclipse 2017, Brady's seventh Super Bowl 2021).
+    // 2026-12-15 approved by Luke Dec 14: one 5-event timeline, moments the world watched (Bush v. Gore 2000, Beijing Olympics open 2008, Chilean miners rescued 2010, US total solar eclipse 2017, Brady's seventh Super Bowl 2021).
     {
       "type": "timeline",
       "theme": "Moments the world watched",
@@ -6240,7 +6240,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-15 DRAFT, pending Luke approval: Spotlight: Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), Lionel Messi milestones in order (order format, 400 max; Luke, Dec 14: no two clue-style questions).
+    // 2026-12-15 approved by Luke Dec 14: Spotlight: Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), Lionel Messi milestones in order (order format, 400 max; Luke, Dec 14: no two clue-style questions).
     [
       {
         "type": "pair",
@@ -6827,7 +6827,7 @@ window.CONTENT = {
         }
       ]
     },
-    // 2026-12-15 DRAFT, pending Luke approval: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). SUN ___ kept; the other two groups are categories (Luke, Dec 14). Parts of a flower: PETAL, STEM, BUD (FLOWER is bait). Things with a dial: COMPASS, RADIO, SAFE (DIAL is bait).
+    // 2026-12-15 approved by Luke Dec 14: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). SUN ___ kept; the other two groups are categories (Luke, Dec 14). Parts of a flower: PETAL, STEM, BUD (FLOWER is bait). Things with a dial: COMPASS, RADIO, SAFE (DIAL is bait).
     {
       "groups": [
         {
@@ -8208,7 +8208,7 @@ window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
 // 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
-// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
+// 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
@@ -8303,7 +8303,7 @@ window.THINK_RIDDLES["2026-12-14"] = {
   "wrong": [],
   "explain": "The future. It is always ahead of you, but it has not happened yet, so you can never see it."
 };
-// 2026-12-15 DRAFT, pending Luke approval: Think Fast part 1 is a GUESSTIMATE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate, Dec 14 riddle), then Path Recall (750).
+// 2026-12-15 approved by Luke Dec 14: Think Fast part 1 is a GUESSTIMATE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate, Dec 14 riddle), then Path Recall (750).
 // Earth's equatorial circumference: about 40,075 km = 24,901 miles (NASA Earth Fact Sheet).
 // Scoring (closeness, partial credit, max 250): full points within ±5% of 24,901 miles; then straight down to 0 at ±60% or more (zeroAt: 60).
 window.THINK_RIDDLES["2026-12-15"] = {
