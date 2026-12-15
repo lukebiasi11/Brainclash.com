@@ -1,0 +1,346 @@
+/* Rule Breaker, Think Fast slot 1 (the logic slot) on 2026-12-17.
+   Luke approved this format. Three rounds (easy, medium, hard): three example
+   pictures that share one hidden rule, then four choices. Exactly one choice
+   follows the rule. One tap each, partial credit per correct round.
+   Slot 1 is 100 + 140 + 160 = 400, the same 400 the thinking puzzle has always
+   been worth. Slot 2 stays the scheduled puzzle at 600. The category stays
+   1,000. dayTotal null keeps the day at 5,000. Past days are not in DAY_SCORE,
+   so they render exactly as before. Saved results are never rewritten.
+   Pictures are drawn as SVG (no image files). Rules are logic only: no numbers,
+   counting, math, or letters. */
+(function (root) {
+  "use strict";
+  const DAY = "2026-12-17";
+  const SHAPES = ["circle", "square", "triangle", "star", "heart"];
+  const COLORS = ["red", "blue", "yellow", "green"];
+  const SIZE_RANK = { sm: 1, md: 2, lg: 3 };
+  const ROUND = { circle: 1, heart: 1 };
+  const CORNERED = { square: 1, triangle: 1, star: 1 };
+  const INK = {
+    red: { fill: "#e10600", stroke: "#9a0400" },
+    blue: { fill: "#1565e0", stroke: "#0c3f96" },
+    yellow: { fill: "#f5c400", stroke: "#8a6d00" },
+    green: { fill: "#1b8a3e", stroke: "#0d5a26" }
+  };
+  const R = { sm: 16, md: 21, lg: 28 };
+  // Slot 1 keeps the classic thinking-puzzle 400. Slot 2 keeps the scheduled 600.
+  const DAY_SCORE = {
+    "2026-12-17": { rounds: [100, 140, 160], slot2: 600, cap: 1000, dayTotal: null }
+  };
+  const TIERS = ["easy", "medium", "hard"];
+  const TIER_EN = { easy: "Easy", medium: "Medium", hard: "Hard" };
+  const TIER_ES = { easy: "Fácil", medium: "Media", hard: "Difícil" };
+  const WORD = {
+    en: {
+      circle: "circle", square: "square", triangle: "triangle", star: "star", heart: "heart",
+      red: "red", blue: "blue", yellow: "yellow", green: "green",
+      sm: "small", md: "medium", lg: "large",
+      filled: "filled", outline: "outline",
+      left: "On the left", right: "On the right", top: "On top", bottom: "On the bottom"
+    },
+    es: {
+      circle: "círculo", square: "cuadrado", triangle: "triángulo", star: "estrella", heart: "corazón",
+      red: "rojo", blue: "azul", yellow: "amarillo", green: "verde",
+      sm: "chico", md: "mediano", lg: "grande",
+      filled: "relleno", outline: "contorno",
+      left: "A la izquierda", right: "A la derecha", top: "Arriba", bottom: "Abajo"
+    }
+  };
+
+  function piece(shape, fill, color, size) { return { shape: shape, fill: !!fill, color: color, size: size }; }
+  function card(layout, a, b) { return { layout: layout, a: a, b: b }; }
+
+  // The three rules. Each predicate is true for every example and for exactly one option.
+  function sameColor(c) { return !!c && c.a.color === c.b.color; }
+  function largerOnBottom(c) {
+    if (!c || c.layout !== "stack") return false;
+    return SIZE_RANK[c.b.size] > SIZE_RANK[c.a.size];
+  }
+  function starWithRound(c) {
+    if (!c) return false;
+    const shapes = [c.a.shape, c.b.shape];
+    const stars = shapes.filter(s => s === "star").length;
+    if (stars !== 1) return false;
+    const other = shapes[0] === "star" ? shapes[1] : shapes[0];
+    return !!ROUND[other];
+  }
+  const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound };
+
+  // Fresh rules (not the ones already played: red on top / blue below, same shape,
+  // top filled / bottom outline, side by side in different colors, cornered left / round right).
+  const ROUNDS = [
+    {
+      id: "same-color", rule: "sameColor", tier: "easy",
+      explain: { en: "Both shapes are the same color.", es: "Las dos figuras son del mismo color." },
+      examples: [
+        card("row", piece("circle", false, "red", "md"), piece("circle", false, "red", "lg")),
+        card("stack", piece("star", true, "blue", "lg"), piece("heart", true, "blue", "sm")),
+        card("row", piece("square", true, "yellow", "sm"), piece("triangle", false, "yellow", "md"))
+      ],
+      options: [
+        card("row", piece("circle", true, "red", "md"), piece("heart", false, "blue", "lg")),
+        card("stack", piece("triangle", false, "yellow", "sm"), piece("triangle", true, "green", "lg")),
+        card("stack", piece("star", true, "green", "lg"), piece("square", false, "green", "sm")),
+        card("row", piece("square", true, "blue", "lg"), piece("star", false, "yellow", "sm"))
+      ],
+      answer: 2
+    },
+    {
+      id: "larger-bottom", rule: "largerOnBottom", tier: "medium",
+      explain: { en: "The larger shape is always on the bottom.", es: "La figura más grande siempre está abajo." },
+      examples: [
+        card("stack", piece("circle", false, "red", "sm"), piece("heart", false, "blue", "lg")),
+        card("stack", piece("square", true, "yellow", "md"), piece("triangle", true, "yellow", "lg")),
+        card("stack", piece("star", false, "green", "sm"), piece("square", true, "red", "lg"))
+      ],
+      options: [
+        card("stack", piece("circle", true, "blue", "sm"), piece("star", false, "green", "lg")),
+        card("stack", piece("heart", true, "red", "lg"), piece("triangle", false, "blue", "sm")),
+        card("stack", piece("square", false, "yellow", "md"), piece("heart", true, "yellow", "md")),
+        card("stack", piece("star", true, "green", "lg"), piece("circle", false, "red", "sm"))
+      ],
+      answer: 0
+    },
+    {
+      id: "star-round", rule: "starWithRound", tier: "hard",
+      explain: { en: "A star is always paired with a round shape.", es: "Una estrella siempre va con una figura redonda." },
+      examples: [
+        card("row", piece("star", true, "red", "md"), piece("circle", false, "blue", "lg")),
+        card("stack", piece("heart", true, "yellow", "lg"), piece("star", false, "green", "sm")),
+        card("row", piece("circle", true, "blue", "md"), piece("star", true, "blue", "md"))
+      ],
+      options: [
+        card("row", piece("star", true, "green", "md"), piece("square", false, "red", "lg")),
+        card("stack", piece("star", false, "yellow", "sm"), piece("heart", true, "red", "lg")),
+        card("stack", piece("triangle", true, "blue", "lg"), piece("star", false, "yellow", "sm")),
+        card("row", piece("square", true, "red", "md"), piece("star", true, "green", "md"))
+      ],
+      answer: 1
+    }
+  ];
+
+  function on(key) { return !!DAY_SCORE[key]; }
+  function specFor(key) { return DAY_SCORE[key] || null; }
+  function plan(key, lang) {
+    const spec = specFor(key);
+    if (!spec) return null;
+    const es = lang === "es";
+    const rounds = ROUNDS.map((r, i) => ({
+      id: r.id, rule: r.rule, tier: r.tier,
+      tierName: es ? TIER_ES[r.tier] : TIER_EN[r.tier],
+      pts: spec.rounds[i],
+      explain: es ? r.explain.es : r.explain.en,
+      explainEn: r.explain.en, explainEs: r.explain.es,
+      examples: r.examples, options: r.options, answer: r.answer
+    }));
+    const slot1 = spec.rounds.reduce((a, b) => a + b, 0);
+    return {
+      key: key, rounds: rounds, slot1: slot1, slot2: spec.slot2,
+      cap: spec.cap, dayTotal: spec.dayTotal || null,
+      tiers: rounds.map(r => r.tier)
+    };
+  }
+  function passes(rule, c) { return !!(RULES[rule] && RULES[rule](c)); }
+  const clampPart = (n, max) => {
+    const v = Math.round(Number(n) || 0);
+    if (!Number.isFinite(v)) return 0;
+    return Math.max(0, Math.min(max, v));
+  };
+  // Round points, then the scheduled slot-2 points. Each part is held inside its own max.
+  function score(key, roundPts, slot2Pts) {
+    const spec = specFor(key);
+    if (!spec) return clampPart(slot2Pts, 1000);
+    const rounds = (roundPts || []).map((n, i) => clampPart(n, spec.rounds[i] || 0));
+    const slot2 = clampPart(slot2Pts, spec.slot2);
+    return Math.min(spec.cap, rounds.reduce((a, b) => a + b, 0) + slot2);
+  }
+  function detail(key, roundPts, slot2Pts) {
+    const spec = specFor(key);
+    if (!spec) return String(clampPart(slot2Pts, 1000));
+    const rounds = spec.rounds.map((max, i) => clampPart((roundPts || [])[i], max));
+    return rounds.concat(clampPart(slot2Pts, spec.slot2)).join("/");
+  }
+  function maxes(key) {
+    const spec = specFor(key);
+    return spec ? spec.rounds.concat([spec.slot2]) : null;
+  }
+
+  function placeName(layout, index, lang) {
+    const w = WORD[lang === "es" ? "es" : "en"];
+    if (layout === "row") return index === 0 ? w.left : w.right;
+    return index === 0 ? w.top : w.bottom;
+  }
+  function pieceLine(layout, index, p, lang) {
+    const w = WORD[lang === "es" ? "es" : "en"];
+    const place = placeName(layout, index, lang);
+    const fill = p.fill ? w.filled : w.outline;
+    if (lang === "es") return place + ": " + w[p.shape] + " " + w[p.color] + " " + w[p.size] + ", " + fill + ".";
+    return place + ": " + w[p.size] + " " + w[p.color] + " " + w[p.shape] + ", " + fill + ".";
+  }
+  function describe(c, lang) {
+    if (!c) return "";
+    return pieceLine(c.layout, 0, c.a, lang) + " " + pieceLine(c.layout, 1, c.b, lang);
+  }
+
+  function starPoints(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + i * Math.PI / 5;
+      const rad = i % 2 ? r * 0.42 : r;
+      pts.push((cx + Math.cos(ang) * rad).toFixed(1) + "," + (cy + Math.sin(ang) * rad).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+  function heartPath(cx, cy, r) {
+    const s = r / 16;
+    const x = cx, y = cy + r * 0.2;
+    return "M " + x + " " + (y + 6 * s) +
+      " C " + x + " " + (y + 2 * s) + ", " + (x - 8 * s) + " " + (y - 2 * s) + ", " + (x - 8 * s) + " " + (y - 8 * s) +
+      " C " + (x - 8 * s) + " " + (y - 14 * s) + ", " + (x - 2 * s) + " " + (y - 14 * s) + ", " + x + " " + (y - 8 * s) +
+      " C " + (x + 2 * s) + " " + (y - 14 * s) + ", " + (x + 8 * s) + " " + (y - 14 * s) + ", " + (x + 8 * s) + " " + (y - 8 * s) +
+      " C " + (x + 8 * s) + " " + (y - 2 * s) + ", " + x + " " + (y + 2 * s) + ", " + x + " " + (y + 6 * s) + " Z";
+  }
+  function drawPiece(doc, p, cx, cy) {
+    const ink = INK[p.color];
+    const r = R[p.size];
+    const NS = "http://www.w3.org/2000/svg";
+    let el;
+    if (p.shape === "circle") el = doc.createElementNS(NS, "circle");
+    else if (p.shape === "square") el = doc.createElementNS(NS, "rect");
+    else if (p.shape === "heart") el = doc.createElementNS(NS, "path");
+    else el = doc.createElementNS(NS, "polygon");
+    if (p.shape === "circle") { el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r); }
+    else if (p.shape === "square") {
+      el.setAttribute("x", cx - r); el.setAttribute("y", cy - r);
+      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", 3);
+    } else if (p.shape === "triangle") {
+      el.setAttribute("points", cx + "," + (cy - r) + " " + (cx + r * 0.96) + "," + (cy + r * 0.78) + " " + (cx - r * 0.96) + "," + (cy + r * 0.78));
+    } else if (p.shape === "star") el.setAttribute("points", starPoints(cx, cy, r));
+    else el.setAttribute("d", heartPath(cx, cy, r));
+    el.setAttribute("fill", p.fill ? ink.fill : "#ffffff");
+    el.setAttribute("stroke", p.fill ? ink.stroke : ink.fill);
+    el.setAttribute("stroke-width", p.fill ? "2.5" : "4");
+    el.setAttribute("stroke-linejoin", "round");
+    return el;
+  }
+  // Neutral generated picture. No image file. Returns null outside a browser.
+  function svg(c) {
+    const doc = root.document;
+    if (!doc || !doc.createElementNS || !c) return null;
+    const NS = "http://www.w3.org/2000/svg";
+    const el = doc.createElementNS(NS, "svg");
+    el.setAttribute("viewBox", "0 0 140 140");
+    el.setAttribute("class", "rb-svg");
+    el.setAttribute("aria-hidden", "true");
+    el.setAttribute("focusable", "false");
+    const spots = c.layout === "row" ? [[38, 70], [102, 70]] : [[70, 36], [70, 104]];
+    el.append(drawPiece(doc, c.a, spots[0][0], spots[0][1]), drawPiece(doc, c.b, spots[1][0], spots[1][1]));
+    return el;
+  }
+
+  function cardKey(c) {
+    const p = x => [x.shape, x.fill ? 1 : 0, x.color, x.size].join(".");
+    return c.layout + "|" + p(c.a) + "|" + p(c.b);
+  }
+  function differentColors(c) { return c.a.color !== c.b.color; }
+  function sameShape(c) { return c.a.shape === c.b.shape; }
+  function bothFilled(c) { return c.a.fill && c.b.fill; }
+  function bothOutline(c) { return !c.a.fill && !c.b.fill; }
+  function exactlyOneOutline(c) { return c.a.fill !== c.b.fill; }
+  function topFilledBottomOutline(c) { return c.layout === "stack" && c.a.fill && !c.b.fill; }
+  function topOutlineBottomFilled(c) { return c.layout === "stack" && !c.a.fill && c.b.fill; }
+  function largerOnTop(c) { return c.layout === "stack" && SIZE_RANK[c.a.size] > SIZE_RANK[c.b.size]; }
+  function sameSize(c) { return c.a.size === c.b.size; }
+  function largerOnLeft(c) { return c.layout === "row" && SIZE_RANK[c.a.size] > SIZE_RANK[c.b.size]; }
+  function largerOnRight(c) { return c.layout === "row" && SIZE_RANK[c.b.size] > SIZE_RANK[c.a.size]; }
+  function stacked(c) { return c.layout === "stack"; }
+  function sideBySide(c) { return c.layout === "row"; }
+  function outlineOnLeft(c) { return c.layout === "row" && !c.a.fill && c.b.fill; }
+  function outlineOnRight(c) { return c.layout === "row" && c.a.fill && !c.b.fill; }
+  function redOnTopBlueBelow(c) { return c.layout === "stack" && c.a.color === "red" && c.b.color === "blue"; }
+  function sideBySideDifferentColors(c) { return c.layout === "row" && c.a.color !== c.b.color; }
+  function corneredLeftRoundRight(c) { return c.layout === "row" && !!CORNERED[c.a.shape] && !!ROUND[c.b.shape]; }
+  function roundLeftCorneredRight(c) { return c.layout === "row" && !!ROUND[c.a.shape] && !!CORNERED[c.b.shape]; }
+  function hasStar(c) { return c.a.shape === "star" || c.b.shape === "star"; }
+  function exactlyOneStar(c) { return [c.a.shape, c.b.shape].filter(s => s === "star").length === 1; }
+  function hasShape(name) { return c => c.a.shape === name || c.b.shape === name; }
+  function hasRound(c) { return !!ROUND[c.a.shape] || !!ROUND[c.b.shape]; }
+  function hasCornered(c) { return !!CORNERED[c.a.shape] || !!CORNERED[c.b.shape]; }
+  function includesColor(name) { return c => c.a.color === name || c.b.color === name; }
+  function bothColor(name) { return c => c.a.color === name && c.b.color === name; }
+
+  const OBVIOUS = {
+    sameColor: sameColor, differentColors: differentColors, sameShape: sameShape, differentShapes: c => !sameShape(c),
+    bothFilled: bothFilled, bothOutline: bothOutline, exactlyOneOutline: exactlyOneOutline,
+    topFilledBottomOutline: topFilledBottomOutline, topOutlineBottomFilled: topOutlineBottomFilled,
+    largerOnBottom: largerOnBottom, largerOnTop: largerOnTop, sameSize: sameSize,
+    largerOnLeft: largerOnLeft, largerOnRight: largerOnRight,
+    stacked: stacked, sideBySide: sideBySide,
+    outlineOnLeft: outlineOnLeft, outlineOnRight: outlineOnRight,
+    redOnTopBlueBelow: redOnTopBlueBelow, sideBySideDifferentColors: sideBySideDifferentColors,
+    corneredLeftRoundRight: corneredLeftRoundRight, roundLeftCorneredRight: roundLeftCorneredRight,
+    hasStar: hasStar, exactlyOneStar: exactlyOneStar, starWithRound: starWithRound,
+    hasCircle: hasShape("circle"), hasHeart: hasShape("heart"), hasSquare: hasShape("square"), hasTriangle: hasShape("triangle"),
+    hasRound: hasRound, hasCornered: hasCornered,
+    includesRed: includesColor("red"), includesBlue: includesColor("blue"), includesYellow: includesColor("yellow"), includesGreen: includesColor("green"),
+    bothRed: bothColor("red"), bothBlue: bothColor("blue"), bothYellow: bothColor("yellow"), bothGreen: bothColor("green")
+  };
+  // Rules Luke already played. None of them may be the hidden rule (true of every example).
+  const BANNED = ["redOnTopBlueBelow", "sameShape", "topFilledBottomOutline", "sideBySideDifferentColors", "corneredLeftRoundRight"];
+
+  function validCard(c) {
+    if (!c || (c.layout !== "row" && c.layout !== "stack")) return false;
+    return [c.a, c.b].every(p => p && SHAPES.indexOf(p.shape) >= 0 && COLORS.indexOf(p.color) >= 0 && SIZE_RANK[p.size] && (p.fill === true || p.fill === false));
+  }
+  function audit() {
+    const problems = [];
+    const bad = msg => problems.push(msg);
+    const spec = DAY_SCORE[DAY];
+    if (!spec || spec.rounds.length !== 3 || spec.rounds.reduce((a, b) => a + b, 0) !== 400 || spec.slot2 !== 600 || spec.cap !== 1000 || spec.dayTotal != null) {
+      bad("day score must be 100+140+160 slot 1, slot 2 600, cap 1000, day total unchanged");
+    }
+    if (ROUNDS.length !== 3) bad("needs 3 rounds");
+    const seen = {};
+    ROUNDS.forEach((r, i) => {
+      const tag = "round " + (i + 1);
+      if (r.tier !== TIERS[i]) bad(tag + " tier");
+      if (!RULES[r.rule]) bad(tag + " missing rule");
+      if (!r.explain || !r.explain.en || !r.explain.es) bad(tag + " needs EN and ES explanation");
+      else if (/\d/.test(r.explain.en + r.explain.es)) bad(tag + " explanation has a digit");
+      if (!Array.isArray(r.examples) || r.examples.length !== 3) bad(tag + " needs 3 examples");
+      if (!Array.isArray(r.options) || r.options.length !== 4) bad(tag + " needs 4 options");
+      if (!Number.isInteger(r.answer) || r.answer < 0 || r.answer > 3) bad(tag + " answer index");
+      const cards = (r.examples || []).concat(r.options || []);
+      cards.forEach((c, j) => { if (!validCard(c)) bad(tag + " card " + j + " is not two simple shapes"); });
+      const keys = cards.map(cardKey);
+      keys.forEach((k, j) => { if (seen[k]) bad(tag + " repeats a picture also used in " + seen[k]); else seen[k] = tag + "#" + j; });
+      const pred = RULES[r.rule];
+      if (pred && r.examples && r.options) {
+        if (!r.examples.every(pred)) bad(tag + " an example breaks the rule");
+        const hits = r.options.filter(pred);
+        if (hits.length !== 1 || !pred(r.options[r.answer])) bad(tag + " must have exactly one matching option");
+        r.options.forEach((o, j) => { if (j !== r.answer && pred(o)) bad(tag + " wrong option " + j + " also matches"); });
+      }
+      BANNED.forEach(name => {
+        if (r.examples && r.examples.every(OBVIOUS[name])) bad(tag + " reuses banned rule " + name);
+      });
+      Object.keys(OBVIOUS).forEach(name => {
+        if (name === r.rule || !r.examples || !r.options) return;
+        const P = OBVIOUS[name];
+        if (!r.examples.every(P)) return;
+        const optHits = r.options.filter(P);
+        if (optHits.length === r.options.length) return; // format of every card in the round
+        if (!(optHits.length === 1 && P(r.options[r.answer]))) bad(tag + " alternative " + name + " fits a wrong option");
+      });
+    });
+    return problems;
+  }
+
+  const api = {
+    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED,
+    on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
+    describe: describe, svg: svg, audit: audit, cardKey: cardKey, WORD: WORD
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.RuleBreaker = api;
+})(typeof window !== "undefined" ? window : globalThis);

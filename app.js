@@ -48,6 +48,10 @@ function eagleDay(key) {
 function riddleDay(key) {
   return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key)));
 }
+// Rule Breaker (2026-12-17): Think Fast slot 1 only. Other days never match.
+function ruleBreakerDay(key) {
+  return !!(key && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key));
+}
 // English name of the game that follows the riddle (pass through tr() to show it).
 function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
 function thinkCatName(key) {
@@ -63,6 +67,7 @@ function catsFor(key) {
     // The label belongs to that stored day. A later slot-5 name must not rename it.
     list[4].name = tr(thinkCatName(key));
     if (riddleDay(key)) list[4].desc = tr(part1Name(key) + " + " + riddleGameName(key));
+    else if (ruleBreakerDay(key)) list[4].desc = tr("Rule Breaker · 3 rounds, then one puzzle");
     else if (memoryMatchDay(key)) list[4].desc = tr("8 pairs · 60 seconds");
     else if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) list[4].desc = tr("8 differences · 45 seconds");
     else if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) list[4].desc = tr("3 rounds · tap before they vanish");
@@ -901,6 +906,7 @@ function introTypeFor(i) {
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
   if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
+  if ((slot === "puzzles" || !slot) && ruleBreakerDay(session.key)) return "think:rule";
   return "think:" + slot;
 }
 const INTRO_CARDS = {
@@ -932,6 +938,15 @@ function riddleIntroInfo(type) {
   return { tag: "One riddle, then a game.",
     rule: tr("Type your answer to the riddle ({0} points, {1} seconds). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
     chips: [tr("Riddle · {0} pts", r), tr(game + " · {0} pts", g)] };
+}
+// Intro card for Rule Breaker. Points come from that day's plan, so the card, the rounds, and the result match.
+function ruleIntroInfo(type) {
+  if (type !== "think:rule" || !ruleBreakerDay(session && session.key)) return null;
+  const p = RuleBreaker.plan(session.key, LANG);
+  const pts = p.rounds.map(r => r.pts);
+  return { tag: "Find the hidden rule.",
+    rule: tr("These three follow a secret rule. Tap the one that does too. Three rounds, worth {0}, {1}, then {2} points. Then one more puzzle for {3} points.", pts[0], pts[1], pts[2], p.slot2),
+    chips: [tr("Rule Breaker · {0} pts", p.slot1), tr("Puzzle · {0} pts", p.slot2)] };
 }
 // Brain Teaser game rules for a riddle day (Dec 11), from the day's own Path Recall and Track the Dot plan.
 function eagleGameRules() {
@@ -984,7 +999,7 @@ function introCard(i, type, mode, go) {
   const c = catsFor(session.key)[i];
   const wg = i === 3 ? wordGameFor(session.day) : null;
   const name = wg ? wg.name : c.name;
-  const info = riddleIntroInfo(type) || INTRO_CARDS[type] || INTRO_CARDS["think:puzzles"];
+  const info = riddleIntroInfo(type) || ruleIntroInfo(type) || INTRO_CARDS[type] || INTRO_CARDS["think:puzzles"];
   const body = screen(c.icon + " " + c.name, wg ? tr("Rotates daily · today's format below") : null);
   const cap = catCapFor(session.key, i);
   const chips = info.chips.map(s => h("span", { class: "wg-chip" }, tr(s)));
@@ -1050,7 +1065,12 @@ function introText(id) {
         : window.Answers && Answers.anagramStrict(session.key)
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points. No penalty for wrong guesses.")
         : tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 25, 5 = 50, 6 = 100. No penalty for wrong guesses.")) },
-    think: riddleDay(session.key)
+    think: ruleBreakerDay(session.key)
+      ? (function () {
+          const p = RuleBreaker.plan(session.key, LANG), pts = p.rounds.map(r => r.pts);
+          return tr("Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Think Fast is still {4} points, and the day is still 5,000.", pts[0], pts[1], pts[2], p.slot2, p.cap);
+        })()
+      : riddleDay(session.key)
       ? riddleIntroText()
       : (memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.hardOn && MemoryMatch.hardOn(session.key))
       ? MemoryMatch.introFor(1000, LANG === "es", session.key)
@@ -3175,6 +3195,7 @@ function runSlot5(kind) {
 }
 function thinkFast() {
   const key = session && session.key;
+  if (ruleBreakerDay(key)) return thinkFastRuleBreaker();
   const ready = slot5Wanted(key);
   if (ready === "memory" && window.MemoryMatch) return thinkFastMemory();
   if (ready === "city" && window.CityStreet) return thinkFastCityStreet();
@@ -3195,7 +3216,102 @@ function thinkFast() {
   }
   return thinkFastPuzzles();
 }
+function thinkFastRuleBreaker() {
+  const plan = RuleBreaker.plan(session.key, LANG);
+  const letters = ["A", "B", "C", "D"];
+  const earned = [];
+  let i = 0;
+  const roundScreen = () => {
+    const round = plan.rounds[i];
+    const tierEn = round.tier === "easy" ? "Easy" : round.tier === "medium" ? "Medium" : "Hard";
+    const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Round {0} of 3 · {1} · {2} pts", i + 1, tr(tierEn), round.pts));
+    body.classList.add("rb-live");
+    const play = h("div", { class: "rb-play" });
+    play.append(h("p", { class: "prompt rb-prompt" }, tr("These three follow a secret rule. Tap the one that does too.")));
+    play.append(h("p", { class: "rb-kicker" }, tr("Examples")));
+    const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
+    round.examples.forEach((card, n) => {
+      const fig = h("figure", { class: "rb-card" });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", tr("Picture {0}", n + 1) + ". " + RuleBreaker.describe(card, LANG));
+      const pic = RuleBreaker.svg(card);
+      if (pic) fig.append(pic);
+      examples.append(fig);
+    });
+    play.append(examples);
+    play.append(h("p", { class: "rb-kicker" }, tr("Choices")));
+    let over = false;
+    const opts = h("div", { class: "rb-options", role: "group", "aria-label": tr("Choices") });
+    const buttons = round.options.map((card, n) => {
+      const btn = h("button", {
+        type: "button", class: "rb-opt", "data-choice": letters[n],
+        "aria-label": tr("Choice {0}", letters[n]) + ". " + RuleBreaker.describe(card, LANG),
+        onclick: () => choose(n)
+      }, h("span", { class: "rb-key", "aria-hidden": "true" }, letters[n]));
+      const pic = RuleBreaker.svg(card);
+      if (pic) btn.append(pic);
+      opts.append(btn);
+      return btn;
+    });
+    play.append(opts);
+    body.append(play);
+    onKey = e => {
+      if (over) return;
+      const k = String(e.key || "").toLowerCase();
+      const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (map[k] == null) return;
+      choose(map[k]);
+    };
+    function choose(n) {
+      if (over || n < 0 || n > 3) return;
+      over = true;
+      onKey = null;
+      const ok = n === round.answer;
+      buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (j === round.answer) b.classList.add("right");
+        else if (j === n) b.classList.add("wrong");
+        b.setAttribute("aria-pressed", j === n ? "true" : "false");
+      });
+      const pts = ok ? round.pts : 0;
+      earned[i] = pts;
+      const soFar = earned.reduce((a, b) => a + b, 0);
+      track(soFar);
+      answerBanner(body, { ok: ok, answer: letters[round.answer], reveal: !ok, pts: ok ? pts : null, extra: round.explain });
+      const last = i >= plan.rounds.length - 1;
+      nextBtn(actionBar(body), last ? tr("Next puzzle →") : tr("Next round →"), () => { if (last) askSlot2(soFar); else { i++; roundScreen(); } });
+    }
+  };
+  const askSlot2 = soFar => {
+    const q = normPuzzle(session.set.thinkFast[1]);
+    const value = plan.slot2;
+    const kind = TF_KIND[q.kind] ? " · " + TF_KIND[q.kind] : "";
+    const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Puzzle {0} of 2{1} · {2} pts · one submission", 2, kind, value));
+    const finish = pts => {
+      const total = soFar + pts;
+      track(total);
+      const detail = RuleBreaker.detail(session.key, earned, pts);
+      setTimeout(() => {
+        if (!body.isConnected) return;
+        catDone(body, total, detail);
+        const card = body.querySelector(".cat-score");
+        if (card) card.after(h("p", { class: "muted tf-split" }, tr("Rule Breaker {0} + puzzle {1}", soFar, pts)));
+      }, 1500);
+    };
+    if (q.type === "emoji" || q.type === "emoji-rebus" || q.kind === "emoji-rebus") emojiQuestion(body, q, value, TBD.think, finish);
+    else if (playNewType(body, q, value, TBD.think, finish, 20)) { /* scheduled pair / reveal / slider keeps its own timer */ }
+    else if (q.type === "guess") guessQuestion(body, q, value, TBD.think, finish);
+    else if (q.type === "mc") {
+      if (typeof q.image === "string" && q.image.trim()) body.append(puzzlePhoto(q.image));
+      const pin = q.kind === "illusion" ? q.options.findIndex(o => /equal|same|igual|mismo/i.test(o)) : -1;
+      mcQuestion(body, q.q, q.options, q.a, value, TBD.think, pts => { if (q.explain) body.append(h("p", { class: "muted tf-explain" }, showText(q.explain))); finish(pts); },
+        q.img || q.kind === "illusion" ? puzzleArt(q.img) : null, pin);
+    } else textQuestion(body, q.q, q.answers, value, TBD.think, finish, q.img ? puzzleArt(q.img) : null, q.answers[0], q.explain, q);
+  };
+  roundScreen();
+}
 function thinkFastPuzzles() {
+  if (ruleBreakerDay(session && session.key)) return thinkFastRuleBreaker();
   const qs = session.set.thinkFast.map(normPuzzle), vals = [400, 600];
   let total = 0, i = 0; const log = [];
   const ask = () => {
@@ -3715,6 +3831,7 @@ function questionMaxes(key, i, set) {
     if (i === 1) { const r = historyPlan(set && set.history); return r.length > 1 ? r.map(x => x.max) : null; }
     if (i === 2) return [250, 350, 400];
     if (i === 4 && riddleDay(key)) return [ThinkRiddle.riddlePts(key), ThinkRiddle.gamePts(key)]; // riddle tile, game tile
+    if (i === 4 && ruleBreakerDay(key) && window.RuleBreaker && RuleBreaker.maxes) return RuleBreaker.maxes(key); // 3 rounds, then the scheduled puzzle
   } catch (e) {}
   return null;
 }
@@ -3732,8 +3849,17 @@ function tileRow(i) {
 // "Riddle 250 + Memory Match 412" for a finished riddle day (saved detail "250/412"); "" for every other run.
 function slot5SplitLine() {
   try {
-    if (!session || !riddleDay(session.key)) return "";
-    const det = (session.details || [])[4], m = typeof det === "string" ? det.match(/^(\d+)\/(\d+)$/) : null;
+    if (!session) return "";
+    const det = (session.details || [])[4];
+    if (ruleBreakerDay(session.key) && typeof det === "string") {
+      const m = det.match(/^(\d+)\/(\d+)\/(\d+)\/(\d+)$/);
+      if (!m) return "";
+      const rb = Number(m[1]) + Number(m[2]) + Number(m[3]), puzzle = Number(m[4]);
+      if (Math.abs(rb + puzzle - session.scores[4]) > 2) return "";
+      return tr("Rule Breaker {0} + puzzle {1}", rb, puzzle);
+    }
+    if (!riddleDay(session.key)) return "";
+    const m = typeof det === "string" ? det.match(/^(\d+)\/(\d+)$/) : null;
     if (!m || Math.abs(Number(m[1]) + Number(m[2]) - session.scores[4]) > 2) return "";
     return riddleSplitText(Number(m[1]), Number(m[2]));
   } catch (e) { return ""; }

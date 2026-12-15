@@ -632,6 +632,23 @@
     "Pair found!": "¡Pareja!",
     "Misses {0} · −{1}": "Fallos {0} · −{1}",
     "Misses {0} · {1} free": "Fallos {0} · {1} gratis",
+    // Rule Breaker (Think Fast slot 1, 2026-12-17). Neutral Latin American Spanish.
+    "Rule Breaker": "Caza la regla",
+    "Rule Breaker · 3 rounds, then one puzzle": "Caza la regla · 3 rondas y luego un acertijo",
+    "Find the hidden rule.": "Encuentra la regla escondida.",
+    "These three follow a secret rule. Tap the one that does too.": "Estas tres siguen una regla secreta. Toca la que también la cumple.",
+    "These three follow a secret rule. Tap the one that does too. Three rounds, worth {0}, {1}, then {2} points. Then one more puzzle for {3} points.": "Estas tres siguen una regla secreta. Toca la que también la cumple. Tres rondas, de {0}, {1} y {2} puntos. Después, un acertijo más de {3} puntos.",
+    "Rule Breaker · {0} pts": "Caza la regla · {0} pts",
+    "Puzzle · {0} pts": "Acertijo · {0} pts",
+    "Rule Breaker is three rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. Easy is {0} points, medium is {1}, and hard is {2}. Then one more puzzle for {3} points. Think Fast is still {4} points, and the day is still 5,000.": "Caza la regla son tres rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que también cumple la regla. Un toque por ronda. La fácil vale {0} puntos, la media {1} y la difícil {2}. Después hay un acertijo más de {3} puntos. Pensar Rápido sigue valiendo {4} puntos, y el día sigue siendo de 5,000.",
+    "Round {0} of 3 · {1} · {2} pts": "Ronda {0} de 3 · {1} · {2} pts",
+    "Examples": "Ejemplos",
+    "Choices": "Opciones",
+    "Picture {0}": "Imagen {0}",
+    "Choice {0}": "Opción {0}",
+    "Next round →": "Siguiente ronda →",
+    "Next puzzle →": "Siguiente acertijo →",
+    "Rule Breaker {0} + puzzle {1}": "Caza la regla {0} + acertijo {1}"
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };
