@@ -868,6 +868,18 @@ window.CONTENT_ES = {
           "name": "Salar de Uyuni, Bolivia"
         }
       ]
+    },
+
+    // 2026-12-15.
+    {
+      "pins": [
+        {
+          "name": "Gran Barrera de Coral, Australia"
+        },
+        {
+          "name": "Lucerna, Suiza"
+        }
+      ]
     }
 
   ], "history": [
@@ -2876,6 +2888,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "La Cámara de Representantes sometió a juicio político al presidente Bill Clinton el 19 de diciembre de 1998 (Cámara de Representantes de EE. UU.). Las fuerzas de EE. UU. capturaron a Saddam Hussein cerca de Tikrit el 13 de diciembre de 2003 (Wikipedia). Michael Jackson murió el 25 de junio de 2009 (Wikipedia). El terremoto y tsunami de Tohoku azotaron Japón el 11 de marzo de 2011 (Wikipedia). Donald Trump fue elegido presidente de Estados Unidos por primera vez el 8 de noviembre de 2016 (Wikipedia)."
+    },
+
+    // 2026-12-15.
+    {
+      "theme": "Momentos que todo el mundo vio",
+      "events": [
+        [
+          null,
+          "La Corte Suprema pone fin al recuento en Florida y decide la elección presidencial entre Bush y Gore",
+          null
+        ],
+        [
+          null,
+          "Los Juegos Olímpicos de Verano de Pekín se inauguran con una espectacular ceremonia",
+          null
+        ],
+        [
+          null,
+          "Rescatan a los 33 mineros chilenos atrapados tras 69 días bajo tierra",
+          null
+        ],
+        [
+          null,
+          "Un eclipse solar total cruza Estados Unidos de Oregón a Carolina del Sur",
+          null
+        ],
+        [
+          null,
+          "Tom Brady gana su séptimo Super Bowl, un récord",
+          null
+        ]
+      ],
+      "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
     }
 
   ], "sports": [
@@ -5221,6 +5266,79 @@ window.CONTENT_ES = {
         ],
         "explain": "Mohamed Salah jugó en El Mokawloon, el Basel, el Chelsea, la Fiorentina (cedido), la Roma y el Liverpool, y es el máximo goleador extranjero de la historia de la Premier League. Firmó con el Trabzonspor el 6 de agosto de 2026 (Reuters; Guinness World Records; Wikipedia)."
       }
+    ],
+
+    // 2026-12-15.
+    [
+      {
+        "prompt": "Homenaje a Liv y Dan: ¡felicidades a los recién casados!",
+        "rounds": [
+          {
+            "q": "¿En qué universidad estudió primero Daniel Kuzemka?",
+            "left": "Clemson",
+            "right": "UNC Charlotte"
+          },
+          {
+            "q": "¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence?",
+            "left": "Sharehouse",
+            "right": "Uptown Social"
+          },
+          {
+            "q": "¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?",
+            "left": "12 de diciembre",
+            "right": "11 de diciembre"
+          }
+        ],
+        "explain": "¡Felicidades a Daniel y Olivia! Daniel estudió primero en Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre."
+      },
+      {
+        "prompt": "Identifica a este cantante por las pistas de su carrera.",
+        "clues": [
+          "Hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en la película Yesterday, de 2019.",
+          "Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −.",
+          "Cantó \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\"."
+        ],
+        "answer": "Ed Sheeran",
+        "accept": [
+          "Ed Sheeran",
+          "Sheeran",
+          "Edward Sheeran",
+          "Ed Sheran",
+          "Ed Shearan",
+          "Ed Sheerin"
+        ],
+        "wrong": [
+          "taylor swift",
+          "justin bieber",
+          "harry styles",
+          "shawn mendes",
+          "bruno mars",
+          "ed",
+          "edward",
+          "george ezra",
+          "sam smith"
+        ],
+        "explain": "Ed Sheeran hizo un cameo en Game of Thrones en 2017 y se interpretó a sí mismo en Yesterday (2019). Cinco de sus álbumes tienen como título símbolos matemáticos: +, ×, ÷, = y −, y entre sus éxitos están \"Shape of You\", \"Thinking Out Loud\" y \"Perfect\" (Wikipedia; Official Charts Company)."
+      },
+      {
+        "type": "order",
+        "kind": "celebrity",
+        "visual": "⚽",
+        "pairScoring": true,
+        "q": "Ordena estos hitos de Lionel Messi, del más antiguo al más reciente.",
+        "items": [
+          "Debuta con el primer equipo del Barcelona",
+          "Gana su primer Balón de Oro",
+          "Gana la Copa América con Argentina",
+          "Capitanea a Argentina hacia el título del Mundial",
+          "Llega al Inter Miami"
+        ],
+        "hint": {
+          "en": "Drag the milestones into order, earliest at the top.",
+          "es": "Arrastra los hitos en orden, el más antiguo arriba."
+        },
+        "explain": "Messi debutó con el primer equipo del Barcelona el 16 de octubre de 2004 y ganó su primer Balón de Oro en diciembre de 2009. Ganó la Copa América con Argentina el 10 de julio de 2021, capitaneó a Argentina hacia el título del Mundial el 18 de diciembre de 2022 y llegó al Inter Miami en julio de 2023 (FC Barcelona; Balón de Oro; FIFA; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6299,7 +6417,37 @@ window.CONTENT_ES = {
   ]
  ],
  "connections": [
-  null,
+  {
+    "groups": [
+      {
+        "name": "Juegos de cartas",
+        "words": [
+          "PÓKER",
+          "RUMMY",
+          "BRIDGE"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Planetas",
+        "words": [
+          "JÚPITER",
+          "VENUS",
+          "SATURNO"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Barras de chocolate",
+        "words": [
+          "SNICKERS",
+          "TWIX",
+          "MILKY WAY"
+        ],
+        "pts": 400
+      }
+    ]
+  },
   null,
   null,
   null,
@@ -6482,6 +6630,37 @@ window.CONTENT_ES = {
           "CUBITO DE HIELO",
           "NIEVE",
           "PALETA HELADA"
+        ],
+        "pts": 400
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "___ + SOL (al final)",
+        "words": [
+          "GIRA",
+          "PARA",
+          "QUITA"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Partes de una flor",
+        "words": [
+          "PÉTALO",
+          "TALLO",
+          "CAPULLO"
+        ],
+        "pts": 300
+      },
+      {
+        "name": "Cosas con dial",
+        "words": [
+          "BRÚJULA",
+          "RADIO",
+          "CAJA FUERTE"
         ],
         "pts": 400
       }
@@ -6855,4 +7034,10 @@ window.THINK_RIDDLES_ES["2026-12-14"] = {
   "aliases": [],
   "wrong": [],
   "explain": "El futuro. Siempre está delante de ti, pero todavía no ha ocurrido, así que nunca puedes verlo."
+};
+window.THINK_RIDDLES_ES["2026-12-15"] = {
+  q: "Estimación: ¿Cuántas millas mide la vuelta a la Tierra por el ecuador?",
+  unit: "millas (mi)",
+  source: "NASA",
+  explain: "La distancia alrededor de la Tierra por el ecuador es de unas 24 901 millas (40 075 km) (Hoja de datos de la Tierra de la NASA)."
 };

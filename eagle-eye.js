@@ -15,6 +15,7 @@
    7 = 450, 8 = 520, 9 = 580, 10 = 630, 11 = 675, 12 = 710, 13 = 735, 14 = 750; failing round 1 = 0.
    2026-12-14: Track the Dot ALONE (750 = 375 + 375, after the Dec 14 riddle; Luke, Dec 13: no Path Recall, it ran Dec 11).
    Two rounds at the hardened Dec 6 difficulty (11 dots at 340 px/s, then 13 dots at 370 px/s). No Path Recall, no Cup Shuffle.
+   2026-12-15 (approved by Luke Dec 14): Path Recall is Simon-style again and is the ONLY interactive game, worth the full 750, after the Dec 15 guesstimate (same plan as Dec 11; it last ran Dec 11, 4 days earlier; Memory Match ran Dec 12, Reaction Tap Dec 13, Track the Dot Dec 14).
    Every other date stays the regular Think Fast puzzles. Tier 1 stays banked.
    Flash Count is not part of this set. Points are a proportional split of the
    Think Fast total (400 + 600), not a separate scale. The day total stays 5,000. */
@@ -104,6 +105,11 @@
     // (repeats allowed freely, never twice in a row). Round k shows and asks for the first k steps (1 ... 14, 14 rounds).
     // Score by the longest path fully cleared, from SIMON_TABLE.
     "2026-12-11": {
+      first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
+    },
+    // 12/15 (approved by Luke Dec 14): same plan as 12/11, Path Recall alone (Simon-style, 14 steps on a 3 x 4 grid, 750 by the table), after a guesstimate.
+    "2026-12-15": {
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     },

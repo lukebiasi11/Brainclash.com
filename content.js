@@ -1523,6 +1523,22 @@ window.CONTENT = {
           "lon": -67.4891
         }
       ]
+    },
+
+    // 2026-12-15 approved by Luke Dec 14: 2 pins (Great Barrier Reef, Australia easy; Lucerne, Switzerland medium-hard; Luke, Dec 14: Lucerne replaces Victoria Falls). Famous places people enjoy, no capitals, different continents.
+    {
+      "pins": [
+        {
+          "name": "Great Barrier Reef, Australia",
+          "lat": -16.756,
+          "lon": 145.972
+        },
+        {
+          "name": "Lucerne, Switzerland",
+          "lat": 47.0502,
+          "lon": 8.3093
+        }
+      ]
     }
 
   ],
@@ -3199,6 +3215,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "The House of Representatives impeached President Bill Clinton on December 19, 1998 (U.S. House of Representatives). U.S. forces captured Saddam Hussein near Tikrit on December 13, 2003 (Wikipedia). Michael Jackson died on June 25, 2009 (Wikipedia). The Tohoku earthquake and tsunami struck Japan on March 11, 2011 (Wikipedia). Donald Trump was elected president of the United States for the first time on November 8, 2016 (Wikipedia)."
+    },
+
+    // 2026-12-15 approved by Luke Dec 14: one 5-event timeline, moments the world watched (Bush v. Gore 2000, Beijing Olympics open 2008, Chilean miners rescued 2010, US total solar eclipse 2017, Brady's seventh Super Bowl 2021).
+    {
+      "type": "timeline",
+      "theme": "Moments the world watched",
+      "events": [
+        [
+          "🗳️",
+          "The Supreme Court ends the Florida recount, settling the Bush-Gore presidential election",
+          2000
+        ],
+        [
+          "🏮",
+          "The Beijing Summer Olympics open with a spectacular ceremony",
+          2008
+        ],
+        [
+          "⛏️",
+          "All 33 trapped Chilean miners are rescued after 69 days underground",
+          2010
+        ],
+        [
+          "🌑",
+          "A total solar eclipse sweeps across the United States from Oregon to South Carolina",
+          2017
+        ],
+        [
+          "🏈",
+          "Tom Brady wins a record seventh Super Bowl",
+          2021
+        ]
+      ],
+      "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
     }
 
   ],
@@ -6188,6 +6238,118 @@ window.CONTENT = {
         ],
         "explain": "Mohamed Salah played for El Mokawloon, Basel, Chelsea, Fiorentina (loan), Roma and Liverpool, and is the Premier League's all-time top foreign scorer. He signed with Trabzonspor on Aug 6, 2026 (Reuters; Guinness World Records; Wikipedia)."
       }
+    ],
+
+    // 2026-12-15 approved by Luke Dec 14: Spotlight: Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" (3 rounds, two-card picks, 250 max), musician reveal ladder (Ed Sheeran), Lionel Messi milestones in order (order format, 400 max; Luke, Dec 14: no two clue-style questions).
+    [
+      {
+        "type": "pair",
+        "kind": "celebrity",
+        "visual": "💍",
+        "prompt": {
+          "en": "Tribute to Liv and Dan: congrats to the newlyweds!",
+          "es": "Homenaje a Liv y Dan: ¡felicidades a los recién casados!"
+        },
+        "rounds": [
+          {
+            "q": {
+              "en": "Which school did Daniel Kuzemka go to for college first?",
+              "es": "¿En qué universidad estudió primero Daniel Kuzemka?"
+            },
+            "left": {
+              "en": "Clemson",
+              "es": "Clemson"
+            },
+            "right": {
+              "en": "UNC Charlotte",
+              "es": "UNC Charlotte"
+            },
+            "correct": "left"
+          },
+          {
+            "q": {
+              "en": "What bar did Daniel Kuzemka and Olivia Lawrence meet at?",
+              "es": "¿En qué bar se conocieron Daniel Kuzemka y Olivia Lawrence?"
+            },
+            "left": {
+              "en": "Sharehouse",
+              "es": "Sharehouse"
+            },
+            "right": {
+              "en": "Uptown Social",
+              "es": "Uptown Social"
+            },
+            "correct": "right"
+          },
+          {
+            "q": {
+              "en": "What day did Daniel Kuzemka and Olivia Lawrence get married?",
+              "es": "¿Qué día se casaron Daniel Kuzemka y Olivia Lawrence?"
+            },
+            "left": {
+              "en": "December 12",
+              "es": "12 de diciembre"
+            },
+            "right": {
+              "en": "December 11",
+              "es": "11 de diciembre"
+            },
+            "correct": "left"
+          }
+        ],
+        "explain": "Congratulations to Daniel and Olivia! Daniel went to Clemson first for college, he and Olivia met at Uptown Social, and they got married on December 12."
+      },
+      {
+        "type": "reveal",
+        "kind": "singer",
+        "visual": "🎤",
+        "prompt": "Name this singer from his career clues.",
+        "clues": [
+          "He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday.",
+          "Five of his albums are titled with math symbols: +, ×, ÷, = and −.",
+          "He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\"."
+        ],
+        "answer": "Ed Sheeran",
+        "accept": [
+          "Ed Sheeran",
+          "Sheeran",
+          "Edward Sheeran",
+          "Ed Sheran",
+          "Ed Shearan",
+          "Ed Sheerin"
+        ],
+        "wrong": [
+          "taylor swift",
+          "justin bieber",
+          "harry styles",
+          "shawn mendes",
+          "bruno mars",
+          "ed",
+          "edward",
+          "george ezra",
+          "sam smith"
+        ],
+        "explain": "Ed Sheeran had a cameo in Game of Thrones in 2017 and played himself in Yesterday (2019). Five of his albums are titled with math symbols: +, ×, ÷, = and −, and his hits include \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\" (Wikipedia; Official Charts Company)."
+      },
+      {
+        "type": "order",
+        "kind": "celebrity",
+        "visual": "⚽",
+        "pairScoring": true,
+        "q": "Put these Lionel Messi milestones in order, earliest first.",
+        "items": [
+          "Makes his Barcelona first-team debut",
+          "Wins his first Ballon d'Or",
+          "Wins the Copa América with Argentina",
+          "Captains Argentina to the World Cup title",
+          "Joins Inter Miami"
+        ],
+        "hint": {
+          "en": "Drag the milestones into order, earliest at the top.",
+          "es": "Arrastra los hitos en orden, el más antiguo arriba."
+        },
+        "explain": "Messi made his Barcelona first-team debut on October 16, 2004, and won his first Ballon d'Or in December 2009. He won the Copa América with Argentina on July 10, 2021, captained Argentina to the World Cup title on December 18, 2022, and joined Inter Miami in July 2023 (FC Barcelona; Ballon d'Or; FIFA; Wikipedia)."
+      }
     ]
 
   ],
@@ -6664,8 +6826,39 @@ window.CONTENT = {
           "pts": 400
         }
       ]
+    },
+    // 2026-12-15 approved by Luke Dec 14: harder Clusters set, pinned for 2026-12-15 only (Luke, Dec 14). SUN ___ kept; the other two groups are categories (Luke, Dec 14). Parts of a flower: PETAL, STEM, BUD (FLOWER is bait). Things with a dial: COMPASS, RADIO, SAFE (DIAL is bait).
+    {
+      "groups": [
+        {
+          "name": "SUN ___",
+          "words": [
+            "FLOWER",
+            "BURN",
+            "DIAL"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "Parts of a flower",
+          "words": [
+            "PETAL",
+            "STEM",
+            "BUD"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "Things with a dial",
+          "words": [
+            "COMPASS",
+            "RADIO",
+            "SAFE"
+          ],
+          "pts": 400
+        }
+      ]
     }
-
   ],
   oddOneOut: [
     [ { words: ["Mercury", "Venus", "Pluto", "Mars"], odd: 2, why: "Pluto isn't a planet (others are planets)" },
@@ -8015,6 +8208,9 @@ window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
 // 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
+// 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
+// Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
+window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -8106,6 +8302,25 @@ window.THINK_RIDDLES["2026-12-14"] = {
   "aliases": [],
   "wrong": [],
   "explain": "The future. It is always ahead of you, but it has not happened yet, so you can never see it."
+};
+// 2026-12-15 approved by Luke Dec 14: Think Fast part 1 is a GUESSTIMATE (rotation: Dec 11 sequence, Dec 12 riddle, Dec 13 guesstimate, Dec 14 riddle), then Path Recall (750).
+// Earth's equatorial circumference: about 40,075 km = 24,901 miles (NASA Earth Fact Sheet).
+// Scoring (closeness, partial credit, max 250): full points within ±5% of 24,901 miles; then straight down to 0 at ±60% or more (zeroAt: 60).
+window.THINK_RIDDLES["2026-12-15"] = {
+  part: "guesstimate",
+  pts: 250,
+  q: "Guesstimate: How many miles is it around the Earth at the equator?",
+  answer: 24901,
+  unit: "miles",
+  min: 0,
+  max: 50000,
+  step: 1,
+  start: 0,
+  typed: true,
+  fullWithinPct: 5,
+  zeroAt: 60,
+  source: "NASA",
+  explain: "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet)."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
