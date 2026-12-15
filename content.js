@@ -6254,7 +6254,7 @@ window.CONTENT = {
           {
             "q": {
               "en": "Which school did Daniel Kuzemka go to for college first?",
-              "es": "¿A qué universidad fue primero Daniel Kuzemka?"
+              "es": "¿En qué universidad estudió primero Daniel Kuzemka?"
             },
             "left": {
               "en": "Clemson",
@@ -8208,7 +8208,7 @@ window.DAY_OVERRIDES["2026-12-13"] = {"worldRush":79,"history":80,"sports":78};
 // 2026-12-14 approved by Luke Dec 13: World (Bali, Salar de Uyuni), Time Warp ("News stories the world followed"), Spotlight (Taylor Swift Which came first?, Zendaya reveal ladder, Mohamed Salah Career Path), Think Fast riddle (the future) + Track the Dot alone (750 = 375 + 375).
 // wordBridge[0] is already the rotation pick for 2026-12-14, so it is deliberately not pinned (same as Dec 12 and Dec 13).
 window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
-// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Ryan Gosling Which came first?, Ed Sheeran reveal ladder, Lionel Messi Career Path).
+// 2026-12-15 DRAFT, pending Luke approval: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ / MOON ___ / STAR ___).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).

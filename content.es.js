@@ -5274,7 +5274,7 @@ window.CONTENT_ES = {
         "prompt": "Homenaje a Dan: ¡felicidades a los recién casados!",
         "rounds": [
           {
-            "q": "¿A qué universidad fue primero Daniel Kuzemka?",
+            "q": "¿En qué universidad estudió primero Daniel Kuzemka?",
             "left": "Clemson",
             "right": "UNC Charlotte"
           },
@@ -5289,7 +5289,7 @@ window.CONTENT_ES = {
             "right": "11 de diciembre"
           }
         ],
-        "explain": "¡Felicidades a Daniel y Olivia! Daniel fue primero a Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre."
+        "explain": "¡Felicidades a Daniel y Olivia! Daniel estudió primero en Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre."
       },
       {
         "prompt": "Identifica a este cantante por las pistas de su carrera.",
@@ -6647,7 +6647,7 @@ window.CONTENT_ES = {
         "pts": 300
       },
       {
-        "name": "Astros",
+        "name": "Cuerpos celestes",
         "words": [
           "SOL",
           "LUNA",
