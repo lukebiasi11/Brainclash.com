@@ -416,6 +416,8 @@ function esMerge(en, es) {
 function esLocalize(set) {
   const E = window.CONTENT_ES; if (typeof LANG === "undefined" || LANG !== "es" || !E) return set;
   for (const name of ES_OK) { const en = set[name], list = C[name], i = Array.isArray(list) ? list.indexOf(en) : -1;
+    // Current-format fallback items (fallback-day.js) carry their Spanish on a hidden __es overlay instead of a CONTENT_ES slot.
+    if (en && typeof en === "object" && en.__es != null) { set[name] = esMerge(en, en.__es); continue; }
     if (i >= 0 && Array.isArray(E[name]) && E[name][i] != null) set[name] = esMerge(en, E[name][i]); }
   return set;
 }
@@ -426,7 +428,7 @@ function daySig(dayKey) {
   const s = baseDailySet(dayKey), parts = [];
   for (const k of ["worldRush", "history", "sports", "wordFlip", "wordBridge", "connections", "oddOneOut", "anagram", "thinkFast"]) {
     const list = k === "anagram" ? window.ANAGRAM_SETS : C[k];
-    parts.push(k + ":" + (Array.isArray(list) ? list.indexOf(s[k]) : -1));
+    parts.push(k + ":" + (s[k] && s[k].__rid ? s[k].__rid : Array.isArray(list) ? list.indexOf(s[k]) : -1));
   }
   parts.push("wg:" + (s.wordGame && s.wordGame.id), "t5:" + thinkCatName(dayKey));
   return keysSig({ s: parts.join("|") });
@@ -448,6 +450,9 @@ function baseDailySet(dayKey) {
       if (Array.isArray(list) && Number.isInteger(idx) && idx >= 0 && idx < list.length) set[key] = list[idx];
     }
   }
+  // Brain Clash never falls back to the old rotation / pool (Luke, Dec 13 and 14): from 2026-12-16 every category a date does not pin is
+  // rebuilt here in the current format from the reserve bank, or from the oldest archived current-format days (fallback-day.js).
+  if (window.FallbackDay && typeof FallbackDay.apply === "function") FallbackDay.apply(dayKey, set, { override: spec, gameId: set.wordGame && set.wordGame.id });
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -3129,10 +3134,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec16a",
-  EagleEye: "eagle-eye.js?v=dec16a",
+  MemoryMatch: "memory-match.js?v=fb16a",
+  EagleEye: "eagle-eye.js?v=fb16a",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec16a"
+  ReactionTap: "reaction-tap.js?v=fb16a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

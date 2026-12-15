@@ -124,6 +124,8 @@
       ]
     }
   };
+  // Current-format fallback (fallback-day.js) can schedule Track the Dot or Path Recall on a date that is not in DAY_SCORE.
+  function specFor(key) { return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null; }
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
   function firstKind(key, spec) {
     if (spec && spec.dotsOnly) return "dots"; // Dec 14: Track the Dot alone
@@ -131,7 +133,7 @@
     return spec && spec.first === "path" ? "path" : "cups";
   }
   function dayPlan(key) {
-    const spec = DAY_SCORE[key];
+    const spec = specFor(key);
     if (!spec) return null;
     const scale = spec.scale == null ? 1 : spec.scale;
     const first = firstKind(key, spec);
@@ -289,7 +291,7 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function on(key) { return !!DAY_SCORE[key]; }
+  function on(key) { return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
     const pts = POINTS.slice();

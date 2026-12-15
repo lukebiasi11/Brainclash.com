@@ -76,7 +76,9 @@
   const INTRO = "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is 100 points. Clear the board to earn up to 200 more for time left. Your first 4 misses are free; after that each miss costs 15. Up to 1,000 points.";
   const INTRO_ES = "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale 100 puntos. Si limpias el tablero, ganas hasta 200 más por el tiempo que te sobre. Tus primeros 4 fallos son gratis; después, cada fallo resta 15. Hasta 1,000 puntos.";
 
-  function on(key) { return DAYS.indexOf(key) >= 0; }
+  // Current-format fallback (fallback-day.js) can schedule Memory Match on a date that is not in DAYS.
+  function fbOn(key) { return !!(root.FallbackDay && typeof root.FallbackDay.game === "function" && root.FallbackDay.game(key) === "memory"); }
+  function on(key) { return DAYS.indexOf(key) >= 0 || fbOn(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function dayPlan(key) {
     if (!on(key)) return null;
