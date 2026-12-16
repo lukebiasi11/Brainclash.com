@@ -161,7 +161,7 @@ t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec14 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec14 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16d on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec16d")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16d")) && app.includes('EagleEye: "eagle-eye.js?v=dec16d"') && app.includes('MemoryMatch: "memory-match.js?v=dec16d"') && app.includes('ReactionTap: "reaction-tap.js?v=dec16d"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16e on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => index.includes(f + "?v=dec16e")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16e")) && app.includes('EagleEye: "eagle-eye.js?v=dec16e"') && app.includes('MemoryMatch: "memory-match.js?v=dec16e"') && app.includes('ReactionTap: "reaction-tap.js?v=dec16e"'), true);
 t("no dec13a tags left", /dec13a/.test(index + admin + app), false);
 // Track the Dot partial credit (Dec 14 only): both dots 375, one dot 150, none 0
 t("dec14 plan carries partial [150]", JSON.stringify(EE.dayPlan(D).partial) + "|" + JSON.stringify(play.partial), "[150]|[150]");

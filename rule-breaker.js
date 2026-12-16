@@ -104,14 +104,14 @@
       id: "outline-more-dots", rule: "outlineHasMoreDots", tier: "medium",
       explain: { en: "The outline shape has more dots inside it than the filled shape.", es: "La figura de contorno tiene más puntos adentro que la figura rellena." },
       examples: [
-        card("row", piece("circle", false, "red", "lg", 0, 3), piece("square", true, "blue", "md", 0, 1)),
-        card("stack", piece("triangle", true, "green", "md", 0, 0), piece("heart", false, "yellow", "lg", 0, 2)),
-        card("row", piece("star", true, "yellow", "lg", 0, 1), piece("circle", false, "blue", "md", 0, 2))
+        card("row", piece("circle", false, "red", "lg", 0, 3), piece("square", true, "blue", "md", 0, 0)),
+        card("stack", piece("triangle", true, "green", "md", 0, 0), piece("heart", false, "yellow", "lg", 0, 3)),
+        card("row", piece("star", true, "yellow", "lg", 0, 1), piece("circle", false, "blue", "md", 0, 3))
       ],
       options: [
-        card("row", piece("square", false, "green", "md", 0, 1), piece("circle", true, "red", "lg", 0, 2)),
-        card("stack", piece("heart", true, "blue", "lg", 0, 1), piece("star", true, "red", "md", 0, 3)),
-        card("row", piece("triangle", true, "yellow", "md", 0, 0), piece("square", false, "blue", "lg", 0, 2)),
+        card("row", piece("square", false, "green", "md", 0, 0), piece("circle", true, "red", "lg", 0, 3)),
+        card("stack", piece("heart", true, "blue", "lg", 0, 0), piece("star", true, "red", "md", 0, 3)),
+        card("row", piece("triangle", true, "yellow", "md", 0, 0), piece("square", false, "blue", "lg", 0, 3)),
         card("stack", piece("circle", false, "red", "lg", 0, 2), piece("triangle", false, "green", "md", 0, 0))
       ],
       answer: 2
@@ -311,7 +311,7 @@
     g.append(el);
     if (dots) {
       const r = R[p.size];
-      const dr = Math.max(2.2, r * 0.13), gap = dr * 2.8;
+      const dr = Math.max(5.2, r * 0.26), gap = dr * 2.2;
       // Dots sit in a row across the middle; on a pointed shape they follow the shape's turn.
       const dy = p.shape === "triangle" ? r * 0.3 : p.shape === "heart" ? -r * 0.15 : 0;
       for (let i = 0; i < dots; i++) {
