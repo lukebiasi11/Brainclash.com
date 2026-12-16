@@ -23,21 +23,24 @@ const starWithRound = c => {
   const shapes = [c.a.shape, c.b.shape];
   return shapes.indexOf("star") >= 0 && shapes.indexOf("circle") >= 0;
 };
-const PRED = { sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, sameDirectionAndSameDots: sameDirectionAndSameDots };
+const topOutlineBottomFilledP = c => c.layout === "stack" && !c.a.fill && c.b.fill;
+const PRED = { topOutlineBottomFilled: topOutlineBottomFilledP, sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, sameDirectionAndSameDots: sameDirectionAndSameDots };
 
 ok("audit is clean", RB.audit().length === 0);
 t("only Dec 16 is scheduled", RB.on(D) && !RB.on("2026-12-17") && !RB.on("2026-12-18") && !RB.on("2026-12-14") && !RB.on("2026-12-15") && !RB.on(null), true);
 const plan = RB.plan(D, "en"), planEs = RB.plan(D, "es");
-t("part 2 is 100+150+200+300=750 over four rounds, no second game, category cap stays inside the 1,000", [plan.rounds.map(r => r.pts).join("+"), plan.slot1, plan.slot2, plan.cap].join("|"), "100+150+200+300|750|0|750");
+t("Rule Breaker alone is 100+150+200+250+300=1000 over five rounds, no second game, no riddle", [plan.rounds.map(r => r.pts).join("+"), plan.slot1, plan.slot2, plan.cap].join("|"), "100+150+200+250+300|1000|0|1000");
 t("day total stays unset", plan.dayTotal, null);
-t("tiers easy, medium, medium-hard, hard", plan.tiers.join(","), "easy,medium,medium-hard,hard");
-t("four rounds", plan.rounds.length, 4);
-t("rules and correct letters", plan.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameDirection:B|outlineHasMoreDots:C|biggerOnTop:A|sameDirectionAndSameDots:D");
+t("tiers easy, medium, medium-hard, medium-hard, hard", plan.tiers.join(","), "easy,medium,medium-hard,medium-hard,hard");
+t("five rounds", plan.rounds.length, 5);
+t("25 seconds per round", RB.ROUND_SECS, 25);
+t("rules and correct letters", plan.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameDirection:B|outlineHasMoreDots:C|biggerOnTop:A|topOutlineBottomFilled:B|sameDirectionAndSameDots:D");
 const letters = plan.rounds.map(r => "ABCD"[r.answer]);
-t("correct letters differ and are not all A", new Set(letters).size === letters.length && letters.some(l => l !== "A"), true);
+t("neighbouring rounds have different correct letters, and not all A", letters.every((l, i) => i === 0 || l !== letters[i - 1]) && letters.some(l => l !== "A"), true);
 
-const easy = plan.rounds[0], mid = plan.rounds[1], mh = plan.rounds[2], hard = plan.rounds[3];
-t("every round has four choices (A-D), including the last", plan.rounds.map(r => r.options.length).join(), "4,4,4,4");
+const easy = plan.rounds[0], mid = plan.rounds[1], mh = plan.rounds[2], mh4 = plan.rounds[3], hard = plan.rounds[4];
+const topOutlineBottomFilled = c => c.layout === "stack" && !c.a.fill && c.b.fill;
+t("every round has four choices (A-D), including the last", plan.rounds.map(r => r.options.length).join(), "4,4,4,4,4");
 t("easy: only pointed shapes, so every shape has a visible direction", [easy, mid, hard].every((r, i) => i === 1 || r.examples.concat(r.options).every(c => POINTED[c.a.shape] && POINTED[c.b.shape])), true);
 t("easy examples point three different ways (right, down, left), so color or shape is not the rule", new Set(easy.examples.map(c => face(c.a))).size, 3);
 t("easy near miss: a wrong option has the same shape twice but points different ways", easy.options.some((c, i) => i !== easy.answer && c.a.shape === c.b.shape && !sameDirection(c)), true);
@@ -54,13 +57,16 @@ t("round 3 (medium-hard): bigger shape on top, size only (no dots, nothing turne
 t("round 3 near misses: bigger on the bottom, side by side, and same size stacked", mh.options.some((c, i) => i !== mh.answer && c.layout === "stack" && !biggerOnTop(c) && c.a.size !== c.b.size) && mh.options.some((c, i) => i !== mh.answer && c.layout === "row") && mh.options.some((c, i) => i !== mh.answer && c.a.size === c.b.size), true);
 t("round 3 rule text EN/ES, answer A (not C or D like its neighbours)", mh.explain + "|" + planEs.rounds[2].explain + "|" + "ABCD"[mh.answer], "The bigger shape is always on top.|La figura más grande siempre está arriba.|A");
 t("round 3 correct answer is not the same letter as round 2 or round 4", mh.answer !== mid.answer && mh.answer !== hard.answer, true);
-t("round 4 is the old round 3 (same direction and same dots), answer D", hard.rule + ":" + "ABCD"[hard.answer], "sameDirectionAndSameDots:D");
+t("round 4 (medium-hard, new): outline on top and filled below, fill only (no dots, nothing turned), answer B, not A or C like its neighbours", mh4.rule === "topOutlineBottomFilled" && mh4.tier === "medium-hard" && mh4.pts === 250 && "ABCD"[mh4.answer] === "B" && mh4.answer !== mh.answer && mh4.answer !== hard.answer && mh4.examples.every(c => c.layout === "stack" && topOutlineBottomFilled(c)) && mh4.options.filter(topOutlineBottomFilled).length === 1 && mh4.examples.concat(mh4.options).every(c => !c.a.dots && !c.b.dots && !c.a.rot && !c.b.rot), true);
+t("round 4 near misses: filled on top with outline below, side by side, and two outlines stacked", mh4.options.some((c, i) => i !== mh4.answer && c.layout === "stack" && c.a.fill && !c.b.fill) && mh4.options.some((c, i) => i !== mh4.answer && c.layout === "row") && mh4.options.some((c, i) => i !== mh4.answer && c.layout === "stack" && !c.a.fill && !c.b.fill), true);
+t("round 4 rule text EN/ES", mh4.explain + "|" + planEs.rounds[3].explain, "The outline shape is on top and the filled shape is on the bottom.|La figura de contorno está arriba y la figura rellena está abajo.");
+t("round 5 is the old hardest round (same direction and same dots), answer D", hard.rule + ":" + "ABCD"[hard.answer], "sameDirectionAndSameDots:D");
 t("directions card example: simple same-color rule, 3 examples, 4 choices, exactly one right (C), EN and ES text", (() => { const d = RB.demo("en"), e = RB.demo("es"); const same = c => c.a.color === c.b.color; return [d.examples.length, d.options.length, d.options.filter(same).length, same(d.options[d.answer]), "ABCD"[d.answer], d.examples.every(same), d.rule, e.rule, d.why, e.why].join("|"); })(), "3|4|1|true|C|true|Both shapes are the same color.|Las dos figuras son del mismo color.|C is right: both shapes are blue, the same color.|La C es correcta: las dos figuras son azules, del mismo color.");
 t("directions card pictures are not reused in any round", (() => { const d = RB.DEMO; const used = new Set(RB.ROUNDS.flatMap(r => r.examples.concat(r.options)).map(RB.cardKey)); return d.examples.concat(d.options).some(c => used.has(RB.cardKey(c))); })(), false);
 t("app shows the directions card before round 1, after the riddle and with skip=part1", /directionsCard\(\);\n}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /rb-howto/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("hard: the answer needs both halves", hard.options.filter(sameDirectionAndSameDots).length === 1 && sameDirectionAndSameDots(hard.options[hard.answer]), true);
 t("hard near misses: one wrong option points the same way but has different dots, and one has the same dots but points differently", hard.options.some((c, i) => i !== hard.answer && sameDirection(c) && (c.a.dots || 0) !== (c.b.dots || 0)) && hard.options.some((c, i) => i !== hard.answer && !sameDirection(c) && (c.a.dots || 0) === (c.b.dots || 0)), true);
-t("hard rule text EN/ES", hard.explain === "Both shapes point the same way and have the same number of dots inside." && planEs.rounds[3].explain === "Las dos figuras apuntan hacia el mismo lado y tienen la misma cantidad de puntos adentro.", true);
+t("hard rule text EN/ES", hard.explain === "Both shapes point the same way and have the same number of dots inside." && planEs.rounds[4].explain === "Las dos figuras apuntan hacia el mismo lado y tienen la misma cantidad de puntos adentro.", true);
 t("a heart's point faces down when it is not turned, a triangle's faces up", RB.describe({ layout: "row", a: { shape: "heart", fill: true, color: "red", size: "md" }, b: { shape: "triangle", fill: true, color: "red", size: "md" } }, "en"), "On the left: medium red heart, filled, pointing down. On the right: medium red triangle, filled, pointing up.");
 t("old rounds are gone (same color, larger on bottom, star with circle)", RB.ROUNDS.some(r => ["sameColor", "largerOnBottom", "starWithRound"].includes(r.rule)), false);
 const starEs = RB.describe({ layout: "row", a: { shape: "star", fill: true, color: "red", size: "md" }, b: { shape: "circle", fill: false, color: "blue", size: "lg" } }, "es");
@@ -78,10 +84,10 @@ plan.rounds.forEach((r, i) => {
 
 // Partial credit: a miss on the medium round still keeps the other two, and part 2 cannot exceed 750.
 t("rounds 1 and 3 only (2 and 4 missed)", RB.score(D, [100, 0, 200, 0], 0), 300);
-t("perfect is 750", RB.score(D, [100, 150, 200, 300], 0), 750);
-t("Rule Breaker cannot exceed 750 even if a second game number is passed", RB.score(D, [100, 150, 200, 300], 900), 750);
-t("a negative round is 0", RB.score(D, [-40, 150, 200, 300], 0), 650);
-t("each round is held inside its own max (100 / 150 / 200 / 300)", RB.score(D, [500, 500, 500, 500], 0), 750);
+t("perfect is 1000", RB.score(D, [100, 150, 200, 250, 300], 0), 1000);
+t("Rule Breaker cannot exceed 1000 even if a second game number is passed", RB.score(D, [100, 150, 200, 250, 300], 900), 1000);
+t("a negative round is 0", RB.score(D, [-40, 150, 200, 250, 300], 0), 900);
+t("each round is held inside its own max (100 / 150 / 200 / 250 / 300)", RB.score(D, [500, 500, 500, 500, 500], 0), 1000);
 t("later rounds are worth more", RB.plan(D, "en").rounds.every((r, i, a) => i === 0 || r.pts > a[i - 1].pts), true);
 
 t("a different day is not rescored as Rule Breaker", RB.score("2026-12-14", [100, 150, 200, 300], 750), 750);
@@ -102,7 +108,7 @@ const strings = [
   "Rule Breaker · {0} pts",
   "Type your answer to the riddle ({0} points, {1} seconds). Then play Rule Breaker for up to {2} points.",
   "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.",
-  "Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. The rounds are worth {0}, {1}, {2} and {3} points.",
+  "Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", "⏱ {0} seconds per round",
   "Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.", "Start →",
   "Round {0} of {1} · {2} · {3} pts",
   "Examples", "Choices", "Picture {0}", "Choice {0}", "Next round →",
@@ -146,11 +152,11 @@ t("Dec 16 header name is Think Fast (riddle then Rule Breaker)", sandbox.DGScore
 t("Dec 18 slot name stays Think Fast", sandbox.DGScore.slot5Name("2026-12-18"), "Think Fast");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const rbCode = app.slice(app.indexOf("function thinkFastRuleBreaker"), app.indexOf("function thinkFastPuzzles"));
-t("the riddle comes first, then Rule Breaker banks its points on top of it, with no Reaction Tap in the flow", /thinkFastPart1\(rplan, earned => runRuleBreaker\(rplan, earned\)\)/.test(rbCode) && /track\(base \+ soFar\)/.test(rbCode) && /ThinkRiddle\.combine\(session\.key, base, g\)/.test(rbCode) && !/Reaction|askPart2/.test(rbCode), true);
+t("no riddle: Think Fast goes straight to Rule Breaker (directions card), with a 25 s timer per round, and no Reaction Tap", !/thinkFastPart1/.test(rbCode) && /return runRuleBreaker\(null, 0\);/.test(rbCode) && /Timer\(RuleBreaker\.ROUND_SECS/.test(rbCode) && !/Reaction|askPart2/.test(rbCode), true);
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 ok("app runs Rule Breaker before the classic pair", /if \(ruleBreakerDay\(key\)\) return thinkFastRuleBreaker\(\)/.test(app) && app.indexOf("function thinkFastRuleBreaker") < app.indexOf("function thinkFastPuzzles"));
-ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec16f") && admin.includes("rule-breaker.js?v=dec16f") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
+ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec16g") && admin.includes("rule-breaker.js?v=dec16g") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
 ok("share maxes use the riddle day split (250 / 750), and Rule Breaker counts as a riddle-day game", /ThinkRiddle\.on\(key\) && \(memoryMatchDay\(key\) \|\| reactionTapDay\(key\) \|\| eagleDay\(key\) \|\| ruleBreakerDay\(key\)\)/.test(app) && /i === 4 && riddleDay\(key\)\) return \[ThinkRiddle\.riddlePts\(key\), ThinkRiddle\.gamePts\(key\)\]/.test(app));
 ok("unmapped keys return false so Enter and Space reach the focused choice", /if \(map\[k\] == null\) return false/.test(app));
 t("Dec 17 word game is still Anagram Rush", B.getDailySet("2026-12-17").wordGame.id, "anag");

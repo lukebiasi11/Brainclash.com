@@ -46,7 +46,7 @@ function eagleDay(key) {
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key)));
 }
 // Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
@@ -1005,11 +1005,11 @@ function eagleGameRules() {
 // Rule Breaker rules for the intro card, from the day's own plan so the points always match.
 function ruleBreakerRules() {
   const pts = RuleBreaker.plan(session.key, LANG).rounds.map(x => x.pts);
-  return tr("Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. The rounds are worth {0}, {1}, {2} and {3} points.", pts[0], pts[1], pts[2], pts[3]);
+  return tr("Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", pts[0], pts[1], pts[2], pts[3], pts[4]);
 }
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
-  if (ruleBreakerDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.", r, THINK_SECS, g) + " " + ruleBreakerRules();
+  if (ruleBreakerDay(session.key)) return ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
     tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
@@ -1141,6 +1141,8 @@ function runNext() {
   if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
+  // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
+  if (i === 4 && ruleBreakerDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -3188,10 +3190,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec16f",
-  EagleEye: "eagle-eye.js?v=dec16f",
+  MemoryMatch: "memory-match.js?v=dec16g",
+  EagleEye: "eagle-eye.js?v=dec16g",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec16f"
+  ReactionTap: "reaction-tap.js?v=dec16g"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -3259,13 +3261,10 @@ function thinkFast() {
   return thinkFastPuzzles();
 }
 function thinkFastRuleBreaker() {
-  const rplan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
-  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to Rule Breaker (no riddle). Inert without ?preview=.
-  if (rplan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runRuleBreaker(rplan, 0);
-  if (rplan) return thinkFastPart1(rplan, earned => runRuleBreaker(rplan, earned));
+  // Dec 16 (Luke, Dec 15, 10:17 PM): no riddle. Rule Breaker alone, 1,000 points, opens on the directions card.
   return runRuleBreaker(null, 0);
 }
-// Rule Breaker alone is part 2 of the riddle day (750 = 100 / 150 / 200 / 300): the riddle's points are banked first, then the four rounds.
+// Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, 25 seconds each). No riddle.
 function runRuleBreaker(rplan, riddleEarned) {
   const plan = RuleBreaker.plan(session.key, LANG);
   const base = rplan ? riddleEarned : 0;
@@ -3273,14 +3272,14 @@ function runRuleBreaker(rplan, riddleEarned) {
   const letters = ["A", "B", "C", "D"];
   const earned = [];
   let i = 0;
-  // Directions card with a worked example, before round 1. Not scored. Shown after the riddle and with skip=part1.
+  // Directions card with a worked example, before round 1. Not scored. Think Fast opens here.
   const directionsCard = () => {
     const d = RuleBreaker.demo(LANG);
     const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Rule Breaker · {0} pts", plan.slot1));
     body.classList.add("rb-live", "rb-howto");
     const play = h("div", { class: "rb-play rb-demo" });
     play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.")));
-    play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1));
+    play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", RuleBreaker.ROUND_SECS || 25)));
     play.append(h("p", { class: "rb-kicker" }, tr("Example: {0}", d.rule)));
     const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
     d.examples.forEach((c, n) => {
@@ -3328,6 +3327,8 @@ function runRuleBreaker(rplan, riddleEarned) {
     play.append(examples);
     play.append(h("p", { class: "rb-kicker" }, tr("Choices")));
     let over = false;
+    // 25-second countdown per round (Luke, Dec 15). Starts when the round appears, i.e. after Start on the directions card.
+    const timer = Timer(RuleBreaker.ROUND_SECS || 25, () => { if (!over) choose(-1, true); }, body);
     const opts = h("div", { class: "rb-options", role: "group", "aria-label": tr("Choices") });
     const buttons = round.options.map((card, n) => {
       const btn = h("button", {
@@ -3352,24 +3353,28 @@ function runRuleBreaker(rplan, riddleEarned) {
       if (map[k] == null) return false;
       choose(map[k]);
     };
-    function choose(n) {
-      if (over || n < 0 || n > 3) return;
+    function choose(n, timedOut) {
+      if (over || (!timedOut && (n < 0 || n > 3))) return;
       over = true;
       onKey = null;
-      const ok = n === round.answer;
+      timer.stop();
+      const ok = !timedOut && n === round.answer;
       buttons.forEach((b, j) => {
         b.disabled = true;
         if (j === round.answer) b.classList.add("right");
-        else if (j === n) b.classList.add("wrong");
-        b.setAttribute("aria-pressed", j === n ? "true" : "false");
+        else if (j === n && !timedOut) b.classList.add("wrong");
+        b.setAttribute("aria-pressed", j === n && !timedOut ? "true" : "false");
       });
       const pts = ok ? round.pts : 0;
       earned[i] = pts;
       const soFar = earned.reduce((a, b) => a + b, 0);
       track(base + soFar);
-      answerBanner(body, { ok: ok, answer: letters[round.answer], reveal: !ok, pts: ok ? pts : null, extra: round.explain });
+      answerBanner(body, { ok: ok, timedOut: !!timedOut, answer: letters[round.answer], reveal: !ok, pts: ok ? pts : null, extra: round.explain });
       const last = i >= plan.rounds.length - 1;
-      nextBtn(actionBar(body), last ? tr("See score") : tr("Next round →"), () => { if (last) finish(body, soFar); else { i++; roundScreen(); } });
+      const advance = () => { if (last) finish(body, soFar); else { i++; roundScreen(); } };
+      nextBtn(actionBar(body), last ? tr("See score") : tr("Next round →"), advance);
+      // Timeout: show the correct answer briefly, then move on by itself.
+      if (timedOut) setTimeout(() => { if (body.isConnected && body.classList.contains("rb-answered")) advance(); }, 2500);
       body.classList.add("rb-answered");
       const pinAnswer = () => {
         const btn = body.querySelector(".action-bar .btn");
@@ -3383,14 +3388,19 @@ function runRuleBreaker(rplan, riddleEarned) {
       setTimeout(pinAnswer, prefersReduce() ? 0 : 280);
     }
   };
-  // Slot score = riddle + Rule Breaker rounds; the saved detail is "250/530" (one tile per part), like the other riddle days.
+  // Slot score = the five Rule Breaker rounds (1,000).
   const finish = (body, game) => {
     const g = Math.max(0, Math.min(plan.slot1, Math.round(game)));
-    if (!rplan) return catDone(body, RuleBreaker.score(session.key, earned, 0), RuleBreaker.detail(session.key, earned, 0));
+    if (!rplan) {
+      catDone(body, RuleBreaker.score(session.key, earned, 0));
+      const c0 = body.querySelector(".cat-score");
+      if (c0) c0.after(h("p", { class: "muted rb-rounds" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + (earned[j] || 0) + "/" + r.pts).join(" · ")));
+      return;
+    }
     catDone(body, ThinkRiddle.combine(session.key, base, g), ThinkRiddle.detail(session.key, base, g));
     const card = body.querySelector(".cat-score");
     if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, g)));
-    // Per-round breakdown (four rounds), shown under the split.
+    // Per-round breakdown (five rounds), shown under the split.
     const split = body.querySelector(".tf-split") || card;
     if (split) split.after(h("p", { class: "muted rb-rounds" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + (earned[j] || 0) + "/" + r.pts).join(" · ")));
   };

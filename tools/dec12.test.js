@@ -106,6 +106,6 @@ t("dec12 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec12 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec12 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/memory-match dec16f on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js"].every(f => index.includes(f + "?v=dec16f")) && ["content.js", "app.js", "memory-match.js"].every(f => admin.includes(f + "?v=dec16f")) && app.includes('MemoryMatch: "memory-match.js?v=dec16f"'), true);
+t("cache tags: content/app/memory-match dec16g on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js"].every(f => index.includes(f + "?v=dec16g")) && ["content.js", "app.js", "memory-match.js"].every(f => admin.includes(f + "?v=dec16g")) && app.includes('MemoryMatch: "memory-match.js?v=dec16g"'), true);
 console.log(fail ? `dec12.test.js: ${fail} failed, ${pass} passed` : `dec12.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;
