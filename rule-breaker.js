@@ -11,7 +11,10 @@
    counting, math, or letters.
    Dec 15, 9:16 PM: Luke asked for harder rounds. The rounds now use orientation
    (which way a triangle, star or heart points) and inner dots, and every round
-   has four choices (A-D). PENDING LUKE'S OK: the three harder rounds. */
+   has four choices (A-D). PENDING LUKE'S OK: the harder rounds.
+   Dec 15, 9:47-9:48 PM: Luke asked for 4 rounds, later rounds worth more:
+   100 / 150 / 200 / 300 = 750. Round 3 is new (bigger shape on top); the old
+   round 3 (same direction and same dots) is now round 4. */
 (function (root) {
   "use strict";
   const DAY = "2026-12-16";
@@ -27,13 +30,13 @@
     green: { fill: "#1b8a3e", stroke: "#0d5a26" }
   };
   const R = { sm: 12, md: 20, lg: 36 };
-  // Rule Breaker is part 2 (750 = 180 / 270 / 300) after the 250 riddle. slot2 is 0: there is no second game.
+  // Rule Breaker is part 2 (750 = 100 / 150 / 200 / 300, four rounds) after the 250 riddle. slot2 is 0: there is no second game.
   const DAY_SCORE = {
-    "2026-12-16": { rounds: [180, 270, 300], slot2: 0, cap: 750, dayTotal: null }
+    "2026-12-16": { rounds: [100, 150, 200, 300], slot2: 0, cap: 750, dayTotal: null }
   };
-  const TIERS = ["easy", "medium", "hard"];
-  const TIER_EN = { easy: "Easy", medium: "Medium", hard: "Hard" };
-  const TIER_ES = { easy: "Fácil", medium: "Media", hard: "Difícil" };
+  const TIERS = ["easy", "medium", "medium-hard", "hard"];
+  const TIER_EN = { easy: "Easy", medium: "Medium", "medium-hard": "Medium-hard", hard: "Hard" };
+  const TIER_ES = { easy: "Fácil", medium: "Media", "medium-hard": "Media-difícil", hard: "Difícil" };
   const WORD = {
     en: {
       circle: "circle", square: "square", triangle: "triangle", star: "star", heart: "heart",
@@ -76,9 +79,11 @@
     const out = c.a.fill ? c.b : c.a, fil = c.a.fill ? c.a : c.b;
     return (out.dots || 0) > (fil.dots || 0);
   }
+  // New round 3 (Luke, Dec 15): size and position, no direction or dots.
+  function biggerOnTop(c) { return !!c && c.layout === "stack" && SIZE_RANK[c.a.size] > SIZE_RANK[c.b.size]; }
   function sameDirectionAndSameDots(c) { return sameDirection(c) && (c.a.dots || 0) === (c.b.dots || 0); }
   const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound,
-    sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, sameDirectionAndSameDots: sameDirectionAndSameDots };
+    sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, sameDirectionAndSameDots: sameDirectionAndSameDots };
 
   // Fresh rules (not the ones already played: red on top / blue below, same shape,
   // top filled / bottom outline, side by side in different colors, cornered left / round right).
@@ -117,6 +122,22 @@
       answer: 2
     },
     {
+      id: "bigger-on-top", rule: "biggerOnTop", tier: "medium-hard",
+      explain: { en: "The bigger shape is always on top.", es: "La figura más grande siempre está arriba." },
+      examples: [
+        card("stack", piece("square", true, "red", "lg"), piece("circle", false, "blue", "sm")),
+        card("stack", piece("circle", false, "green", "lg"), piece("triangle", true, "yellow", "md")),
+        card("stack", piece("square", false, "blue", "md"), piece("square", true, "green", "sm"))
+      ],
+      options: [
+        card("stack", piece("circle", true, "yellow", "lg"), piece("square", false, "red", "md")),
+        card("stack", piece("square", false, "green", "sm"), piece("circle", true, "blue", "lg")),
+        card("row", piece("circle", true, "red", "lg"), piece("square", false, "yellow", "sm")),
+        card("stack", piece("circle", false, "blue", "md"), piece("circle", true, "red", "md"))
+      ],
+      answer: 0
+    },
+    {
       id: "same-direction-same-dots", rule: "sameDirectionAndSameDots", tier: "hard",
       explain: { en: "Both shapes point the same way and have the same number of dots inside.", es: "Las dos figuras apuntan hacia el mismo lado y tienen la misma cantidad de puntos adentro." },
       examples: [
@@ -133,6 +154,29 @@
       answer: 3
     }
   ];
+
+  // Directions card before round 1 (Luke, Dec 15, 9:50 PM): a worked example with a very simple rule.
+  // It is not a round and never scores. Its pictures are not used in any round.
+  const DEMO = {
+    rule: { en: "Both shapes are the same color.", es: "Las dos figuras son del mismo color." },
+    examples: [
+      card("row", piece("circle", true, "red", "md"), piece("square", false, "red", "lg")),
+      card("stack", piece("star", false, "blue", "lg"), piece("heart", true, "blue", "md")),
+      card("row", piece("triangle", true, "green", "md"), piece("circle", true, "green", "sm"))
+    ],
+    options: [
+      card("row", piece("heart", true, "red", "md"), piece("star", false, "blue", "md")),
+      card("stack", piece("square", false, "yellow", "lg"), piece("triangle", true, "green", "md")),
+      card("row", piece("circle", false, "blue", "md"), piece("square", true, "blue", "sm")),
+      card("stack", piece("star", true, "green", "md"), piece("heart", false, "yellow", "lg"))
+    ],
+    answer: 2,
+    why: { en: "C is right: both shapes are blue, the same color.", es: "La C es correcta: las dos figuras son azules, del mismo color." }
+  };
+  function demo(lang) {
+    const es = lang === "es";
+    return { rule: es ? DEMO.rule.es : DEMO.rule.en, why: es ? DEMO.why.es : DEMO.why.en, examples: DEMO.examples, options: DEMO.options, answer: DEMO.answer };
+  }
 
   function on(key) { return !!DAY_SCORE[key]; }
   function specFor(key) { return DAY_SCORE[key] || null; }
@@ -422,10 +466,10 @@
     const problems = [];
     const bad = msg => problems.push(msg);
     const spec = DAY_SCORE[DAY];
-    if (!spec || spec.rounds.length !== 3 || spec.rounds.reduce((a, b) => a + b, 0) !== 750 || spec.slot2 !== 0 || spec.cap !== 750 || spec.dayTotal != null) {
-      bad("day score must be 180+270+300 = 750 (part 2 after the 250 riddle), no second game, day total unchanged");
+    if (!spec || spec.rounds.length !== ROUNDS.length || spec.rounds.reduce((a, b) => a + b, 0) !== 750 || spec.slot2 !== 0 || spec.cap !== 750 || spec.dayTotal != null) {
+      bad("day score must be one value per round, adding to 750 (part 2 after the 250 riddle), no second game, day total unchanged");
     }
-    if (ROUNDS.length !== 3) bad("needs 3 rounds");
+    if (ROUNDS.length < 1) bad("needs at least 1 round");
     const seen = {};
     ROUNDS.forEach((r, i) => {
       const tag = "round " + (i + 1);
@@ -470,7 +514,7 @@
   const api = {
     DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
     on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
-    describe: describe, svg: svg, audit: audit, cardKey: cardKey, WORD: WORD
+    describe: describe, svg: svg, demo: demo, DEMO: DEMO, audit: audit, cardKey: cardKey, WORD: WORD
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.RuleBreaker = api;

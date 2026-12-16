@@ -101,7 +101,7 @@ t("dec15 Q1 explain EN restates the three answers and congratulates", q1.explain
 t("dec15 Q1 explain ES restates the three answers and congratulates", q1e.explain, "¡Felicidades a Daniel y Olivia! Daniel estudió primero en Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre.");
 t("dec15 Q1 max is still 250 with 3 rounds: 3/3 = 250, 2/3 = 167, 1/3 = 83, 0 = 0", [3, 2, 1, 0].map(k => A.pairScore(k, 3, 250)).join(), "250,167,83,0");
 t("dec15 Q1 UI: pairQuestion renders an optional per-round question (r.q) and hides it when absent", /const roundQ = h\("p", \{ class: "pair-q" \}\)/.test(app) && /const rq = r\.q != null \? pairLabel\(r\.q\) : "";/.test(app) && /roundQ\.hidden = !rq;/.test(app) && /body\.append\(meta, roundQ, cards, note\);/.test(app), true);
-t("dec15 Q1 style for the round question exists and the style cache tag is past dec15b", /\.pair-q\{/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && index.includes("style.css?v=dec16e") && admin.includes("style.css?v=dec16e") && !index.includes("style.css?v=dec15b"), true);
+t("dec15 Q1 style for the round question exists and the style cache tag is past dec15b", /\.pair-q\{/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && index.includes("style.css?v=dec16f") && admin.includes("style.css?v=dec16f") && !index.includes("style.css?v=dec15b"), true);
 t("other pair items have no per-round q, so their layout is unchanged", C.sports.filter((_, k) => k !== o.sports).every(d => (Array.isArray(d) ? d : [d]).every(x => !(x && x.type === "pair" && (x.rounds || []).some(r => r && r.q != null)))), true);
 const q2 = sEn[1], q2e = sEs[1];
 t("dec15 Q2 prompt and clue order (EN)", q2.prompt + " || " + q2.clues.join(" || "), "Name this singer from his career clues. || He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday. || Five of his albums are titled with math symbols: +, ×, ÷, = and −. || He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\".");
@@ -210,7 +210,7 @@ t("dec15 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec15 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec15 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16e on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16e")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16e")) && app.includes('EagleEye: "eagle-eye.js?v=dec16e"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16f on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16f")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16f")) && app.includes('EagleEye: "eagle-eye.js?v=dec16f"'), true);
 t("no dec14d tags left", /dec14d/.test(index + admin + app), false);
 console.log(fail ? "dec15.test.js: " + fail + " failed, " + pass + " passed" : "dec15.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

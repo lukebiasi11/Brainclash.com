@@ -12,7 +12,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <title>Brain Clash — Admin preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=dec16e">
+<link rel="stylesheet" href="style.css?v=dec16f">
 <style>
 :root{--o:#E8582A;--y:#F2C230;--c:#FFF6E8;--n:#1F2C7A}
 *{box-sizing:border-box}
@@ -82,23 +82,23 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec7a"></script>
-<script src="content.js?v=dec16e"></script>
+<script src="content.js?v=dec16f"></script>
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec9c"></script>
-<script src="i18n.js?v=dec16e"></script>
+<script src="i18n.js?v=dec16f"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sb2119c"></script>
-<script src="reserve-used.js?v=dec16e"></script>
-<script src="reserve.js?v=dec16e"></script>
-<script src="fallback-day.js?v=dec16e"></script>
-<script src="think-riddle.js?v=dec16e"></script>
-<script src="memory-match.js?v=dec16e"></script>
-<script src="eagle-eye.js?v=dec16e"></script>
-<script src="reaction-tap.js?v=dec16e"></script>
+<script src="reserve-used.js?v=dec16f"></script>
+<script src="reserve.js?v=dec16f"></script>
+<script src="fallback-day.js?v=dec16f"></script>
+<script src="think-riddle.js?v=dec16f"></script>
+<script src="memory-match.js?v=dec16f"></script>
+<script src="eagle-eye.js?v=dec16f"></script>
+<script src="reaction-tap.js?v=dec16f"></script>
 <script src="city-street.js?v=dec8b"></script>
-<script src="rule-breaker.js?v=dec16e"></script>
-<script src="app.js?v=dec16e"></script>
+<script src="rule-breaker.js?v=dec16f"></script>
+<script src="app.js?v=dec16f"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -230,7 +230,7 @@ function listParts(list, tagOf) {
 const SPORT_TAG = { mc: "multiple choice", order: "order", match: "match", bracket: "bracket", guess: "estimate", pair: "pair", reveal: "reveal", slider: "slider" };
 function sportParts(list) { return listParts(list, q => SPORT_TAG[q.type] || "type answer"); }
 function thinkParts(list) { return listParts(list, q => q.kind || q.type || "text"); }
-// Rule Breaker day (Dec 16): part 1 is the riddle (250); part 2 is Rule Breaker alone, three logic rounds (750 = 180 + 270 + 300).
+// Rule Breaker day (Dec 16): part 1 is the riddle (250); part 2 is Rule Breaker alone, four logic rounds (750 = 100 + 150 + 200 + 300).
 function ruleBreakerParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
   const p = window.RuleBreaker.plan(k, es ? "es" : "en");

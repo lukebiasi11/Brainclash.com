@@ -1695,3 +1695,12 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 /* Dec 15 Spotlight Q1 (Tribute to Liv and Dan): optional per-round question under the round counter */
 .pair-q{margin:2px 0 10px;font-weight:700;font-size:19px;line-height:1.25}
 .pair-q[hidden]{display:none}
+
+/* Rule Breaker directions card (worked example) before round 1. */
+.rb-dirs{margin:2px 0 4px;font-size:14px;line-height:1.3;font-weight:700}
+.rb-pts{margin:0 0 4px;font-size:13px;font-weight:800;color:var(--mut)}
+.rb-why{margin:6px 0 0;font-size:13px;line-height:1.3;font-weight:700;color:#0e7a3e}
+.rb-demo .rb-demo-opt{cursor:default}
+.rb-demo .rb-examples .rb-svg{max-height:64px}
+.rb-demo .rb-options .rb-svg{max-height:70px}
+.rb-demo .rb-options{gap:6px}
