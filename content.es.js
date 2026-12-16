@@ -7162,16 +7162,16 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál de estos torneos NO es un Grand Slam de tenis?",
         "why": "Indian Wells es un gran torneo en California, pero no es un Grand Slam; Roland Garros, Wimbledon y el US Open sí lo son"
       },
-      {
+      { // PENDING LUKE'S OK: easier row 5 (Beatles), replaces the Romance-language row
         "words": [
-          "Vasco",
-          "Portugués",
-          "Rumano",
-          "Catalán"
+          "John Lennon",
+          "Paul McCartney",
+          "Mick Jagger",
+          "Ringo Starr"
         ],
-        "odd": 0,
-        "prompt": "¿Cuál de estos NO es una lengua romance?",
-        "why": "El vasco (euskera) es una lengua aislada sin parientes conocidos; el portugués, el rumano y el catalán descienden del latín"
+        "odd": 2,
+        "prompt": "¿Cuál de ellos NO fue miembro de los Beatles?",
+        "why": "Mick Jagger es el cantante de los Rolling Stones; John Lennon, Paul McCartney y Ringo Starr fueron Beatles"
       },
       {
         "words": [
@@ -7184,16 +7184,16 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál de estos países SÍ tiene salida al mar?",
         "why": "Uruguay tiene costa en el Atlántico; Bolivia, Etiopía y Paraguay no tienen costa"
       },
-      {
+      { // PENDING LUKE'S OK: easier row 7 (Disney princesses), replaces the Jupiter-moon row
         "words": [
-          "Ganímedes",
-          "Titán",
-          "Ío",
-          "Europa"
+          "Ariel",
+          "Bella",
+          "Dorothy",
+          "Jasmín"
         ],
-        "odd": 1,
-        "prompt": "¿Cuál de estos NO es una luna de Júpiter?",
-        "why": "Titán es la luna más grande de Saturno; Ganímedes, Ío y Europa son tres de las cuatro grandes lunas galileanas de Júpiter"
+        "odd": 2,
+        "prompt": "¿Cuál de ellas NO es una princesa Disney?",
+        "why": "Dorothy es la protagonista de El mago de Oz; Ariel, Bella y Jasmín son princesas Disney"
       },
       {
         "words": [

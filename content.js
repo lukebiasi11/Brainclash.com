@@ -1541,7 +1541,7 @@ window.CONTENT = {
       ]
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): 2 pins chosen by Luke on Dec 15 (Louisville, Kentucky easy; Plitvice Lakes National Park, Croatia medium-hard; Dubrovnik was already used on Dec 12, Yellowstone already used). Neither pin repeats a used pin. The 300 km spacing is for back-to-back days only (Luke, Dec 15): both pins are 300+ km from the Dec 15 pins (Great Barrier Reef, Lucerne) and from the fallback Dec 17 pins; older pins only need to be a different place.
+    // 2026-12-16 approved by Luke Dec 15: 2 pins chosen by Luke on Dec 15 (Louisville, Kentucky easy; Plitvice Lakes National Park, Croatia medium-hard; Dubrovnik was already used on Dec 12, Yellowstone already used). Neither pin repeats a used pin. The 300 km spacing is for back-to-back days only (Luke, Dec 15): both pins are 300+ km from the Dec 15 pins (Great Barrier Reef, Lucerne) and from the fallback Dec 17 pins; older pins only need to be a different place.
     {
       "pins": [
         {
@@ -3267,7 +3267,7 @@ window.CONTENT = {
       "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
     },
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): one 5-event timeline, stories that took over the headlines (euro cash arrives 2002, Deepwater Horizon 2010, Superstorm Sandy 2012, ALS Ice Bucket Challenge 2014, Biden elected 2020). Replaces the gadgets and apps timeline, already used on a live day.
+    // 2026-12-16 approved by Luke Dec 15: one 5-event timeline, stories that took over the headlines (euro cash arrives 2002, Deepwater Horizon 2010, Superstorm Sandy 2012, ALS Ice Bucket Challenge 2014, Biden elected 2020). Replaces the gadgets and apps timeline, already used on a live day.
     {
       "type": "timeline",
       "theme": "Stories that took over the headlines",
@@ -6402,7 +6402,7 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): Spotlight: Q1 match (film/TV: harder actors to characters, 250), Q2 multiple choice (musician: Kendrick Lamar, which album won the 2018 Pulitzer, 350), Q3 career path (NFL: Saquon Barkley, 400). Three different clue styles.
+    // 2026-12-16 approved by Luke Dec 15: Spotlight: Q1 match (film/TV: harder actors to characters, 250), Q2 multiple choice (musician: Kendrick Lamar, which album won the 2018 Pulitzer, 350), Q3 career path (NFL: Saquon Barkley, 400). Three different clue styles.
     [
       {
         "type": "match",
@@ -7402,7 +7402,8 @@ window.CONTENT = {
       }
     ],
 
-    // 2026-12-16 DRAFT (not yet approved by Luke): new Imposter set (4 medium x 100 + 4 hard x 150), one valid answer per puzzle, pinned for Dec 16 only.
+    // 2026-12-16 approved by Luke Dec 15: new Imposter set (4 medium x 100 + 4 hard x 150), one valid answer per puzzle, pinned for Dec 16 only. Luke locked in Dec 16 on Dec 15.
+    // PENDING LUKE'S OK (not yet approved): row 5 (Beatles: Mick Jagger) and row 7 (Disney princesses: Dorothy), the easier replacements Luke asked for on Dec 15 for the Romance-language and Jupiter-moon rows.
     [
       {
         "words": [
@@ -7448,16 +7449,16 @@ window.CONTENT = {
         "prompt": "Which of these is NOT a Grand Slam tennis tournament?",
         "why": "Indian Wells is a big tournament in California, but it is not a Grand Slam; the French Open, Wimbledon and the US Open are"
       },
-      {
+      { // PENDING LUKE'S OK: easier row 5 (Beatles), replaces the Romance-language row
         "words": [
-          "Basque",
-          "Portuguese",
-          "Romanian",
-          "Catalan"
+          "John Lennon",
+          "Paul McCartney",
+          "Mick Jagger",
+          "Ringo Starr"
         ],
-        "odd": 0,
-        "prompt": "Which of these is NOT a Romance language?",
-        "why": "Basque is a language isolate with no known relatives; Portuguese, Romanian and Catalan all descend from Latin"
+        "odd": 2,
+        "prompt": "Which of these was NOT a member of the Beatles?",
+        "why": "Mick Jagger is the lead singer of the Rolling Stones; John Lennon, Paul McCartney and Ringo Starr were Beatles"
       },
       {
         "words": [
@@ -7470,16 +7471,16 @@ window.CONTENT = {
         "prompt": "Which of these countries is NOT landlocked?",
         "why": "Uruguay has an Atlantic coastline; Bolivia, Ethiopia and Paraguay have no coast"
       },
-      {
+      { // PENDING LUKE'S OK: easier row 7 (Disney princesses), replaces the Jupiter-moon row
         "words": [
-          "Ganymede",
-          "Titan",
-          "Io",
-          "Europa"
+          "Ariel",
+          "Belle",
+          "Dorothy",
+          "Jasmine"
         ],
-        "odd": 1,
-        "prompt": "Which of these is NOT a moon of Jupiter?",
-        "why": "Titan is Saturn's largest moon; Ganymede, Io and Europa are three of Jupiter's four big Galilean moons"
+        "odd": 2,
+        "prompt": "Which of these is NOT a Disney princess?",
+        "why": "Dorothy is the heroine of The Wizard of Oz; Ariel, Belle and Jasmine are Disney princesses"
       },
       {
         "words": [
@@ -8453,7 +8454,7 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
-// 2026-12-16 DRAFT (not yet approved by Luke): World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new harder Imposter set oddOneOut[16]), Think Fast riddle (an echo) + Memory Match (750).
+// 2026-12-16 approved by Luke Dec 15: World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new Imposter set oddOneOut[16]), Think Fast riddle (keyboard) + Rule Breaker (750). Imposter rows 5 (Beatles) and 7 (Disney princesses) are new and pending Luke's OK.
 // Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
 window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
@@ -8567,7 +8568,7 @@ window.THINK_RIDDLES["2026-12-15"] = {
   source: "NASA",
   explain: "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet)."
 };
-// 2026-12-16 DRAFT (not yet approved by Luke): Think Fast part 1 is a RIDDLE (rotation: Dec 13 guesstimate, Dec 14 riddle, Dec 15 guesstimate), then Rule Breaker alone as part 2 (750 = 180 + 270 + 300).
+// 2026-12-16 approved by Luke Dec 15: Think Fast part 1 is a RIDDLE (rotation: Dec 13 guesstimate, Dec 14 riddle, Dec 15 guesstimate), then Rule Breaker alone as part 2 (750 = 180 + 270 + 300).
 // Luke, Dec 15: the echo riddle was used before, so Dec 16 gets a brand-new riddle. Classic folk riddle (keys / space / enter), no known author. Not used anywhere in the archive, the old pool, the reserve, or earlier THINK_RIDDLES.
 // Typed answer, all or nothing (250 or 0). No numbers, nothing to work out on paper.
 window.THINK_RIDDLES["2026-12-16"] = {
