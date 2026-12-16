@@ -7403,7 +7403,8 @@ window.CONTENT = {
     ],
 
     // 2026-12-16 approved by Luke Dec 15: new Imposter set (4 medium x 100 + 4 hard x 150), one valid answer per puzzle, pinned for Dec 16 only. Luke locked in Dec 16 on Dec 15.
-    // PENDING LUKE'S OK (not yet approved): row 5 (Beatles: Mick Jagger) and row 7 (Disney princesses: Dorothy), the easier replacements Luke asked for on Dec 15 for the Romance-language and Jupiter-moon rows.
+    // approved by Luke Dec 15 (9:22 PM, "lock in the seven wonders of the world"): row 3 (New Seven Wonders: Eiffel Tower), the replacement for the bridge row (Hoover Dam) that Luke said was too easy.
+    // Row 5 (Beatles: Mick Jagger) and row 7 (Disney princesses: Dorothy), the easier replacements for the Romance-language and Jupiter-moon rows: approved by Luke Dec 15.
     [
       {
         "words": [
@@ -7427,16 +7428,16 @@ window.CONTENT = {
         "prompt": "Which is NOT the capital of its country?",
         "why": "Istanbul is Türkiye's biggest city, but its capital is Ankara; Ottawa, Canberra and Brasília are national capitals"
       },
-      {
+      { // approved by Luke Dec 15: row 3 (New Seven Wonders), replaces the bridge row (Hoover Dam)
         "words": [
-          "Golden Gate Bridge",
-          "Hoover Dam",
-          "Brooklyn Bridge",
-          "Tower Bridge"
+          "Machu Picchu",
+          "Petra",
+          "Eiffel Tower",
+          "Colosseum"
         ],
-        "odd": 1,
-        "prompt": "Which of these is NOT a bridge?",
-        "why": "The Hoover Dam is a dam on the Colorado River; the Golden Gate, Brooklyn and Tower are bridges"
+        "odd": 2,
+        "prompt": "Which of these is NOT one of the New Seven Wonders of the World?",
+        "why": "The Eiffel Tower is not on the list; Machu Picchu, Petra and the Colosseum were all named New Seven Wonders in 2007, along with the Great Wall, Chichén Itzá, Christ the Redeemer and the Taj Mahal"
       },
       {
         "words": [
@@ -7449,7 +7450,7 @@ window.CONTENT = {
         "prompt": "Which of these is NOT a Grand Slam tennis tournament?",
         "why": "Indian Wells is a big tournament in California, but it is not a Grand Slam; the French Open, Wimbledon and the US Open are"
       },
-      { // PENDING LUKE'S OK: easier row 5 (Beatles), replaces the Romance-language row
+      { // approved by Luke Dec 15: easier row 5 (Beatles), replaces the Romance-language row
         "words": [
           "John Lennon",
           "Paul McCartney",
@@ -7471,7 +7472,7 @@ window.CONTENT = {
         "prompt": "Which of these countries is NOT landlocked?",
         "why": "Uruguay has an Atlantic coastline; Bolivia, Ethiopia and Paraguay have no coast"
       },
-      { // PENDING LUKE'S OK: easier row 7 (Disney princesses), replaces the Jupiter-moon row
+      { // approved by Luke Dec 15: easier row 7 (Disney princesses), replaces the Jupiter-moon row
         "words": [
           "Ariel",
           "Belle",
@@ -8454,7 +8455,7 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
-// 2026-12-16 approved by Luke Dec 15: World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new Imposter set oddOneOut[16]), Think Fast riddle (keyboard) + Rule Breaker (750). Imposter rows 5 (Beatles) and 7 (Disney princesses) are new and pending Luke's OK.
+// 2026-12-16 approved by Luke Dec 15: World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new Imposter set oddOneOut[16]), Think Fast riddle (keyboard) + Rule Breaker (750). Imposter rows 5 (Beatles) and 7 (Disney princesses) are approved by Luke Dec 15; Imposter row 3 (New Seven Wonders) is approved by Luke Dec 15; only the harder Rule Breaker rounds are pending Luke's OK.
 // Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
 window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).

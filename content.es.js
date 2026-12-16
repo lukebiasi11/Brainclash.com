@@ -7140,16 +7140,16 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál NO es la capital de su país?",
         "why": "Estambul es la ciudad más grande de Turquía, pero su capital es Ankara; Ottawa, Canberra y Brasilia son capitales nacionales"
       },
-      {
+      { // approved by Luke Dec 15: row 3 (New Seven Wonders), replaces the bridge row (Hoover Dam)
         "words": [
-          "Puente Golden Gate",
-          "Presa Hoover",
-          "Puente de Brooklyn",
-          "Puente de la Torre"
+          "Machu Picchu",
+          "Petra",
+          "Torre Eiffel",
+          "Coliseo"
         ],
-        "odd": 1,
-        "prompt": "¿Cuál de estos NO es un puente?",
-        "why": "La presa Hoover es una presa sobre el río Colorado; el Golden Gate, el de Brooklyn y el de la Torre son puentes"
+        "odd": 2,
+        "prompt": "¿Cuál de estos NO es una de las Nuevas Siete Maravillas del Mundo?",
+        "why": "La Torre Eiffel no está en la lista; Machu Picchu, Petra y el Coliseo fueron elegidas Nuevas Siete Maravillas en 2007, junto con la Gran Muralla, Chichén Itzá, el Cristo Redentor y el Taj Mahal"
       },
       {
         "words": [
@@ -7162,7 +7162,7 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál de estos torneos NO es un Grand Slam de tenis?",
         "why": "Indian Wells es un gran torneo en California, pero no es un Grand Slam; Roland Garros, Wimbledon y el US Open sí lo son"
       },
-      { // PENDING LUKE'S OK: easier row 5 (Beatles), replaces the Romance-language row
+      { // approved by Luke Dec 15: easier row 5 (Beatles), replaces the Romance-language row
         "words": [
           "John Lennon",
           "Paul McCartney",
@@ -7184,7 +7184,7 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál de estos países SÍ tiene salida al mar?",
         "why": "Uruguay tiene costa en el Atlántico; Bolivia, Etiopía y Paraguay no tienen costa"
       },
-      { // PENDING LUKE'S OK: easier row 7 (Disney princesses), replaces the Jupiter-moon row
+      { // approved by Luke Dec 15: easier row 7 (Disney princesses), replaces the Jupiter-moon row
         "words": [
           "Ariel",
           "Bella",

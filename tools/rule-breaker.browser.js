@@ -139,15 +139,15 @@ const DAY = "2026-12-16";
           await assertPopClear(L + " 390 round 2");
           if (L === "en") {
             const med = await ev(`({ title: document.querySelector(".game-head h2").textContent, sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, score: (document.querySelector(".runtotal b")||{}).textContent })`);
-            check(/Medium/.test(med.sub || "") && /270/.test(med.sub || "") && /larger shape is always on the bottom/.test(med.body || "") && med.score === "450", "medium reveal states the size rule and 450 so far", med);
+            check(/Medium/.test(med.sub || "") && /270/.test(med.sub || "") && /outline shape has more dots/.test(med.body || "") && med.score === "450", "medium reveal states the size rule and 450 so far", med);
             await shot("rule-breaker-en-medium.png");
           }
         } else {
           await ev(`document.querySelector('.rb-opt[data-choice="${choice}"]').click()`);
           await assertPopClear(L + " 390 round 3");
           const hard = await ev(`({ sub: (document.querySelector(".game-head .muted")||{}).textContent, body: document.querySelector(".game-body").textContent, right: document.querySelector(".rb-opt.right") && document.querySelector(".rb-opt.right").getAttribute("data-choice"), score: (document.querySelector(".runtotal b")||{}).textContent })`);
-          check(/300/.test(hard.sub || "") && hard.right === "B" && hard.score === "750", L + " hard reveal answer B", hard.score + " " + hard.right);
-          check(L === "en" ? /star and a circle/.test(hard.body || "") : /estrella y un círculo/.test(hard.body || ""), L + " hard rule", hard.body);
+          check(/300/.test(hard.sub || "") && hard.right === "D" && hard.score === "750", L + " hard reveal answer D", hard.score + " " + hard.right);
+          check(L === "en" ? /point the same way and have the same number of dots/.test(hard.body || "") : /apuntan hacia el mismo lado y tienen la misma cantidad de puntos/.test(hard.body || ""), L + " hard rule", hard.body);
           await shot("rule-breaker-" + L + "-hard.png");
         }
         await clickBtn(".game-body .action-bar .btn.primary, .game-body .btn.primary.big");
@@ -185,8 +185,8 @@ const DAY = "2026-12-16";
     await ev(`document.querySelector('.rb-opt[data-choice="${first}"]').click()`);
     await sleep(400);
     await clickBtn(".game-body .action-bar .btn.primary");
-    const ratios = await ev(`(() => { const r = RuleBreaker.plan("${DAY}","en").rounds[1]; const area = c => RuleBreaker.pieceArea(c.b) / RuleBreaker.pieceArea(c.a); const keep = r.examples.concat([r.options[r.answer]]).map(area); const wrong = r.options.filter((_, i) => i !== r.answer).map(area); return { keep: keep.map(n => Math.round(n * 10) / 10), wrong: wrong.map(n => Math.round(n * 10) / 10) }; })()`);
-    check(ratios && ratios.keep.every(n => n >= 2) && ratios.wrong.every(n => n < 1), "320px medium rendered bottom is at least twice the top, and wrong options are not", ratios);
+    const ratios = await ev(`(() => { const r = RuleBreaker.plan("${DAY}","en").rounds[1]; const ok = c => RuleBreaker.passes("outlineHasMoreDots", c); return { ex: r.examples.map(ok), opts: r.options.map(ok), n: r.options.length }; })()`);
+    check(ratios && ratios.ex.every(Boolean) && ratios.opts.filter(Boolean).length === 1 && ratios.n === 4, "320px medium round: examples follow the dots rule, exactly one of four options does", ratios);
     const medSub = await ev(`(document.querySelector(".game-head .muted")||{}).textContent || ""`);
     check(/Medium/.test(medSub) && /270/.test(medSub), "320px is the medium round", medSub);
     for (const L of ["en", "es"]) {

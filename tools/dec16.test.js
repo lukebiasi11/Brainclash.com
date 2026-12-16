@@ -1,4 +1,4 @@
-/* 2026-12-16 approved by Luke Dec 15 (except Imposter rows 5 and 7, pending Luke's OK): World Rush (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp (Stories that took over the headlines), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
+/* 2026-12-16 approved by Luke Dec 15 (except the harder Rule Breaker rounds, pending Luke's OK): World Rush (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp (Stories that took over the headlines), Spotlight (actors-to-characters match, Kendrick Lamar Which came first?, Saquon Barkley Career Path),
    Word Nerd (new harder Imposter set oddOneOut[16], pinned for Dec 16 only), Think Fast = keyboard riddle (250) + Rule Breaker alone (750 = 180 + 270 + 300).
    All five categories, 5,000 max.  node tools/dec16.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -49,7 +49,7 @@ t("dec16 set carries the pinned content", [set.worldRush === C.worldRush[82], se
 t("dec16 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7) and NOT the rotation Imposter set oddOneOut[0]", [set.worldRush === C.worldRush[7], set.history === C.history[7], set.sports === C.sports[7], set.oddOneOut === C.oddOneOut[0]].join(), "false,false,false,false");
 t("dec16 is labelled approved by Luke Dec 15 in the source, no DRAFT label left", src.includes("2026-12-16 approved by Luke Dec 15") && !src.includes("2026-12-16 DRAFT") && !src.includes("2026-12-16 DRAFT (not yet approved by Luke)"), true);
 const esSrc = fs.readFileSync(path.join(root, "content.es.js"), "utf8");
-t("dec16 Imposter rows 5 and 7 are marked pending Luke OK in EN and ES source comments", [src, esSrc].map(s => (s.match(/PENDING LUKE.S OK: easier row [57]/g) || []).length).join(), "2,2");
+t("dec16 no Imposter row is pending any more (row 3 Seven Wonders, rows 5 and 7 approved by Luke Dec 15)", [src, esSrc].map(s => (s.match(/PENDING LUKE.S OK: (row|easier)/g) || []).length + "/" + (s.match(/approved by Luke Dec 15: (easier )?row [357]/g) || []).length).join(","), "0/3,0/3");
 // ---------- World Rush ----------
 const w = C.worldRush[o.worldRush];
 t("dec16 world pins and coordinates", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join("|"), "Louisville, Kentucky, USA (home of the Kentucky Derby)@38.2561,-85.7514|Plitvice Lakes National Park, Croatia@44.8806,15.6161");
@@ -126,16 +126,19 @@ const od = C.oddOneOut[o.oddOneOut], odEs = setEs.oddOneOut;
   t("dec16 imposter " + i + " has exactly 8 puzzles of 4 distinct words", x.length + "|" + x.every(p => p.words.length === 4 && new Set(p.words).size === 4), "8|true");
   t("dec16 imposter " + i + " odd index 0-3, every set has a why and a prompt", x.every(p => Number.isInteger(p.odd) && p.odd >= 0 && p.odd < 4 && p.why && p.prompt), true);
 });
-t("dec16 imposter EN odd words", od.map(p => p.words[p.odd]).join(", "), "Cornea, Istanbul, Hoover Dam, Indian Wells, Mick Jagger, Uruguay, Dorothy, Singapore");
-t("dec16 imposter ES odd words", odEs.map(p => p.words[p.odd]).join(", "), "Córnea, Estambul, Presa Hoover, Indian Wells, Mick Jagger, Uruguay, Dorothy, Singapur");
-t("dec16 imposter ES keeps the same odd positions", od.map(p => p.odd).join() + "|" + odEs.map(p => p.odd).join(), "2,0,1,3,2,3,2,2|2,0,1,3,2,3,2,2");
+t("dec16 imposter row 3 is the New Seven Wonders row EN", [od[2].words.join(), od[2].odd, od[2].prompt, od[2].why].join(" | "), "Machu Picchu,Petra,Eiffel Tower,Colosseum | 2 | Which of these is NOT one of the New Seven Wonders of the World? | The Eiffel Tower is not on the list; Machu Picchu, Petra and the Colosseum were all named New Seven Wonders in 2007, along with the Great Wall, Chichén Itzá, Christ the Redeemer and the Taj Mahal");
+t("dec16 imposter row 3 is the New Seven Wonders row ES", [odEs[2].words.join(), odEs[2].odd, odEs[2].prompt, odEs[2].why].join(" | "), "Machu Picchu,Petra,Torre Eiffel,Coliseo | 2 | ¿Cuál de estos NO es una de las Nuevas Siete Maravillas del Mundo? | La Torre Eiffel no está en la lista; Machu Picchu, Petra y el Coliseo fueron elegidas Nuevas Siete Maravillas en 2007, junto con la Gran Muralla, Chichén Itzá, el Cristo Redentor y el Taj Mahal");
+t("dec16 imposter: the bridge / Hoover Dam row is gone", /hoover|golden gate|brooklyn bridge|tower bridge|NOT a bridge|NO es un puente|venice|venecia|rialto|ponte vecchio/i.test(JSON.stringify(od) + JSON.stringify(odEs)), false);
+t("dec16 imposter EN odd words", od.map(p => p.words[p.odd]).join(", "), "Cornea, Istanbul, Eiffel Tower, Indian Wells, Mick Jagger, Uruguay, Dorothy, Singapore");
+t("dec16 imposter ES odd words", odEs.map(p => p.words[p.odd]).join(", "), "Córnea, Estambul, Torre Eiffel, Indian Wells, Mick Jagger, Uruguay, Dorothy, Singapur");
+t("dec16 imposter ES keeps the same odd positions", od.map(p => p.odd).join() + "|" + odEs.map(p => p.odd).join(), "2,0,2,3,2,3,2,2|2,0,2,3,2,3,2,2");
 t("dec16 imposter odd positions vary", new Set(od.map(p => p.odd)).size >= 3, true);
-t("dec16 imposter prompts EN", od.map(p => p.prompt).join(" | "), "Which is NOT a bone in the human body? | Which is NOT the capital of its country? | Which of these is NOT a bridge? | Which of these is NOT a Grand Slam tennis tournament? | Which of these was NOT a member of the Beatles? | Which of these countries is NOT landlocked? | Which of these is NOT a Disney princess? | Which of these cities is NOT in the Southern Hemisphere?");
+t("dec16 imposter prompts EN", od.map(p => p.prompt).join(" | "), "Which is NOT a bone in the human body? | Which is NOT the capital of its country? | Which of these is NOT one of the New Seven Wonders of the World? | Which of these is NOT a Grand Slam tennis tournament? | Which of these was NOT a member of the Beatles? | Which of these countries is NOT landlocked? | Which of these is NOT a Disney princess? | Which of these cities is NOT in the Southern Hemisphere?");
 // Exactly one valid answer: check the checkable ones by computation, the rest by explicit membership.
 const cities = { Nairobi: -1.286, Lima: -12.046, Singapore: 1.352, Jakarta: -6.2 };
 t("dec16 imposter hemisphere puzzle: only Singapore has a northern latitude", od[7].words.filter(x => cities[x] > 0).join(), "Singapore");
-const sets = { bones: ["Femur", "Sternum", "Scapula"], capitals: ["Ottawa", "Canberra", "Brasília"], bridges: ["Golden Gate Bridge", "Brooklyn Bridge", "Tower Bridge"], tennis: ["French Open", "Wimbledon", "US Open"], beatles: ["John Lennon", "Paul McCartney", "Ringo Starr"], landlocked: ["Bolivia", "Ethiopia", "Paraguay"], disney: ["Ariel", "Belle", "Jasmine"] };
-t("dec16 imposter: the other three words of each EN puzzle are the stated category", [[0, "bones"], [1, "capitals"], [2, "bridges"], [3, "tennis"], [4, "beatles"], [5, "landlocked"], [6, "disney"]].every(([i, k]) => od[i].words.filter((_, j) => j !== od[i].odd).sort().join() === sets[k].slice().sort().join()), true);
+const sets = { bones: ["Femur", "Sternum", "Scapula"], capitals: ["Ottawa", "Canberra", "Brasília"], wonders: ["Machu Picchu", "Petra", "Colosseum"], tennis: ["French Open", "Wimbledon", "US Open"], beatles: ["John Lennon", "Paul McCartney", "Ringo Starr"], landlocked: ["Bolivia", "Ethiopia", "Paraguay"], disney: ["Ariel", "Belle", "Jasmine"] };
+t("dec16 imposter: the other three words of each EN puzzle are the stated category", [[0, "bones"], [1, "capitals"], [2, "wonders"], [3, "tennis"], [4, "beatles"], [5, "landlocked"], [6, "disney"]].every(([i, k]) => od[i].words.filter((_, j) => j !== od[i].odd).sort().join() === sets[k].slice().sort().join()), true);
 t("dec16 imposter: each 'why' names the odd word", od.every(p => p.why.toLowerCase().includes(p.words[p.odd].toLowerCase().replace("brasília", "brasília"))), true);
 const oldEn = C.oddOneOut.filter((_, i) => i !== o.oddOneOut).flat().map(p => p.words.map(x => x.toLowerCase()));
 t("dec16 imposter puzzles share <2 words with any older EN puzzle", od.filter(p => oldEn.some(q => p.words.filter(x => q.includes(x.toLowerCase())).length >= 2)).map(p => p.words[p.odd]).join(), "");
@@ -169,7 +172,7 @@ t("dec16 Memory Match and Reaction Tap DAYS do not include Dec 16 or Dec 17 (Dec
 const rbp = RB.plan(D, "en"), rbpEs = RB.plan(D, "es");
 t("dec16 Rule Breaker is 180 + 270 + 300 = 750 (three times the 60 / 90 / 100), no second game", [rbp.rounds.map(r => r.pts).join("+"), rbp.slot1, rbp.slot2, rbp.cap, rbp.dayTotal, rbp.tiers.join()].join("|"), "180+270+300|750|0|750||easy,medium,hard");
 t("dec16 Rule Breaker audit is clean (exactly one choice follows each rule)", RB.audit().length, 0);
-t("dec16 Rule Breaker rounds: rules and answers", rbp.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameColor:C|largerOnBottom:A|starWithRound:B");
+t("dec16 Rule Breaker rounds: rules and answers", rbp.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "sameDirection:B|outlineHasMoreDots:C|sameDirectionAndSameDots:D");
 t("dec16 Rule Breaker explanations EN and ES exist and are different", rbp.rounds.every((r, i) => r.explain && rbpEs.rounds[i].explain && r.explain !== rbpEs.rounds[i].explain), true);
 t("dec16 Rule Breaker partial credit (riddle 250 + rounds)", [RB.score(D, [180, 0, 300], 0), RB.score(D, [180, 270, 300], 0), RB.score(D, [0, 0, 0], 0), TR.combine(D, 250, 480), TR.combine(D, 0, 750), TR.combine(D, 250, 750), TR.detail(D, 250, 480)].join("|"), "480|750|0|730|750|1000|250/480");
 const rbCode = app.slice(app.indexOf("function thinkFastRuleBreaker"), app.indexOf("function thinkFastPuzzles"));
@@ -190,7 +193,7 @@ t("dec16 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec16 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec16 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // ---------- Cache tags ----------
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16c on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16c")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16c")) && app.includes('MemoryMatch: "memory-match.js?v=dec16c"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16d on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16d")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16d")) && app.includes('MemoryMatch: "memory-match.js?v=dec16d"'), true);
 t("no dec15a tags left", /dec15a/.test(index + admin + app), false);
 // ---------- Fact Checker fixes (Dec 14 evening) ----------
 t("dec16 ES landlocked prompt is the positive form (no double negative), EN prompt still natural", odEs[5].prompt + " | " + od[5].prompt, "¿Cuál de estos países SÍ tiene salida al mar? | Which of these countries is NOT landlocked?");

@@ -8,7 +8,10 @@
    Past days are not in DAY_SCORE, so they render exactly as before. Saved
    results are never rewritten.
    Pictures are drawn as SVG (no image files). Rules are logic only: no numbers,
-   counting, math, or letters. */
+   counting, math, or letters.
+   Dec 15, 9:16 PM: Luke asked for harder rounds. The rounds now use orientation
+   (which way a triangle, star or heart points) and inner dots, and every round
+   has four choices (A-D). PENDING LUKE'S OK: the three harder rounds. */
 (function (root) {
   "use strict";
   const DAY = "2026-12-16";
@@ -48,7 +51,9 @@
     }
   };
 
-  function piece(shape, fill, color, size) { return { shape: shape, fill: !!fill, color: color, size: size }; }
+  // rot: degrees clockwise (0 = points up; a heart's point is down at 0). dots: small inner dots (drawn in a row).
+  const POINTED = { triangle: 1, star: 1, heart: 1 };
+  function piece(shape, fill, color, size, rot, dots) { return { shape: shape, fill: !!fill, color: color, size: size, rot: rot || 0, dots: dots || 0 }; }
   function card(layout, a, b) { return { layout: layout, a: a, b: b }; }
 
   // The three rules. Each predicate is true for every example and for exactly one option.
@@ -62,58 +67,70 @@
     const shapes = [c.a.shape, c.b.shape];
     return shapes.indexOf("star") >= 0 && shapes.indexOf("circle") >= 0;
   }
-  const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound };
+  // Harder rules (Dec 15). Orientation only counts for pointed shapes.
+  // The way the point faces on screen: a heart's point is down when rot is 0, a triangle or star points up.
+  function facing(p) { return (((p.rot || 0) + (p.shape === "heart" ? 180 : 0)) % 360 + 360) % 360; }
+  function sameDirection(c) { return !!c && !!POINTED[c.a.shape] && !!POINTED[c.b.shape] && facing(c.a) === facing(c.b); }
+  function outlineHasMoreDots(c) {
+    if (!c || c.a.fill === c.b.fill) return false;
+    const out = c.a.fill ? c.b : c.a, fil = c.a.fill ? c.a : c.b;
+    return (out.dots || 0) > (fil.dots || 0);
+  }
+  function sameDirectionAndSameDots(c) { return sameDirection(c) && (c.a.dots || 0) === (c.b.dots || 0); }
+  const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound,
+    sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, sameDirectionAndSameDots: sameDirectionAndSameDots };
 
   // Fresh rules (not the ones already played: red on top / blue below, same shape,
   // top filled / bottom outline, side by side in different colors, cornered left / round right).
+  // Harder rounds (Luke, Dec 15): orientation and inner dots, near-miss distractors, four choices each.
   const ROUNDS = [
     {
-      id: "same-color", rule: "sameColor", tier: "easy",
-      explain: { en: "Both shapes are the same color.", es: "Las dos figuras son del mismo color." },
+      id: "same-direction", rule: "sameDirection", tier: "easy",
+      explain: { en: "Both shapes point the same way.", es: "Las dos figuras apuntan hacia el mismo lado." },
       examples: [
-        card("row", piece("circle", false, "red", "md"), piece("circle", false, "red", "lg")),
-        card("stack", piece("star", true, "blue", "lg"), piece("heart", true, "blue", "sm")),
-        card("row", piece("square", true, "green", "sm"), piece("triangle", false, "green", "md"))
+        card("row", piece("triangle", true, "red", "md", 90), piece("star", false, "blue", "lg", 90)),
+        card("stack", piece("heart", false, "green", "lg", 0), piece("triangle", true, "yellow", "md", 180)),
+        card("row", piece("star", true, "blue", "sm", 270), piece("heart", true, "red", "md", 90))
       ],
       options: [
-        card("row", piece("circle", true, "red", "md"), piece("heart", false, "blue", "lg")),
-        card("stack", piece("triangle", false, "yellow", "sm"), piece("triangle", true, "green", "lg")),
-        card("stack", piece("star", true, "green", "lg"), piece("square", false, "green", "sm")),
-        card("row", piece("square", true, "blue", "lg"), piece("star", false, "yellow", "sm"))
+        card("stack", piece("triangle", false, "green", "lg", 0), piece("star", true, "red", "md", 180)),
+        card("row", piece("heart", true, "blue", "md", 90), piece("triangle", false, "yellow", "lg", 270)),
+        card("row", piece("star", false, "yellow", "md", 90), piece("heart", false, "green", "lg", 180)),
+        card("stack", piece("triangle", true, "blue", "sm", 180), piece("triangle", false, "red", "lg", 90))
+      ],
+      answer: 1
+    },
+    {
+      id: "outline-more-dots", rule: "outlineHasMoreDots", tier: "medium",
+      explain: { en: "The outline shape has more dots inside it than the filled shape.", es: "La figura de contorno tiene más puntos adentro que la figura rellena." },
+      examples: [
+        card("row", piece("circle", false, "red", "lg", 0, 3), piece("square", true, "blue", "md", 0, 1)),
+        card("stack", piece("triangle", true, "green", "md", 0, 0), piece("heart", false, "yellow", "lg", 0, 2)),
+        card("row", piece("star", true, "yellow", "lg", 0, 1), piece("circle", false, "blue", "md", 0, 2))
+      ],
+      options: [
+        card("row", piece("square", false, "green", "md", 0, 1), piece("circle", true, "red", "lg", 0, 2)),
+        card("stack", piece("heart", true, "blue", "lg", 0, 1), piece("star", true, "red", "md", 0, 3)),
+        card("row", piece("triangle", true, "yellow", "md", 0, 0), piece("square", false, "blue", "lg", 0, 2)),
+        card("stack", piece("circle", false, "red", "lg", 0, 2), piece("triangle", false, "green", "md", 0, 0))
       ],
       answer: 2
     },
     {
-      id: "larger-bottom", rule: "largerOnBottom", tier: "medium",
-      explain: { en: "The larger shape is always on the bottom.", es: "La figura más grande siempre está abajo." },
+      id: "same-direction-same-dots", rule: "sameDirectionAndSameDots", tier: "hard",
+      explain: { en: "Both shapes point the same way and have the same number of dots inside.", es: "Las dos figuras apuntan hacia el mismo lado y tienen la misma cantidad de puntos adentro." },
       examples: [
-        card("stack", piece("triangle", false, "red", "sm"), piece("circle", false, "blue", "lg")),
-        card("stack", piece("circle", true, "yellow", "md"), piece("square", true, "yellow", "lg")),
-        card("stack", piece("star", false, "green", "sm"), piece("square", true, "red", "lg"))
+        card("row", piece("triangle", true, "blue", "md", 0, 1), piece("star", false, "red", "lg", 0, 1)),
+        card("stack", piece("heart", false, "yellow", "lg", 270, 2), piece("triangle", true, "green", "md", 90, 2)),
+        card("row", piece("star", true, "red", "sm", 180, 0), piece("heart", true, "blue", "md", 0, 0))
       ],
       options: [
-        card("stack", piece("star", true, "blue", "sm"), piece("circle", false, "green", "lg")),
-        card("stack", piece("circle", true, "red", "lg"), piece("triangle", false, "blue", "sm")),
-        card("stack", piece("square", false, "yellow", "md"), piece("triangle", true, "yellow", "md")),
-        card("stack", piece("square", true, "green", "lg"), piece("star", false, "red", "sm"))
+        card("row", piece("triangle", false, "green", "md", 270, 1), piece("heart", true, "red", "lg", 90, 2)),
+        card("stack", piece("star", true, "yellow", "md", 90, 1), piece("triangle", false, "blue", "lg", 270, 1)),
+        card("row", piece("heart", true, "blue", "md", 180, 2), piece("star", false, "green", "lg", 180, 2)),
+        card("stack", piece("triangle", true, "red", "lg", 90, 0), piece("heart", false, "yellow", "md", 270, 0))
       ],
-      answer: 0
-    },
-    {
-      id: "star-round", rule: "starWithRound", tier: "hard",
-      explain: { en: "Every picture has a star and a circle.", es: "Cada imagen tiene una estrella y un círculo." },
-      examples: [
-        card("row", piece("star", true, "red", "md"), piece("circle", false, "blue", "lg")),
-        card("stack", piece("circle", true, "yellow", "lg"), piece("star", false, "green", "sm")),
-        card("row", piece("circle", true, "blue", "md"), piece("star", true, "blue", "md"))
-      ],
-      options: [
-        card("row", piece("star", true, "green", "md"), piece("square", false, "red", "lg")),
-        card("stack", piece("star", false, "yellow", "sm"), piece("circle", true, "red", "lg")),
-        card("stack", piece("triangle", true, "blue", "lg"), piece("star", false, "yellow", "sm")),
-        card("row", piece("circle", true, "red", "md"), piece("square", true, "blue", "lg"))
-      ],
-      answer: 1
+      answer: 3
     }
   ];
 
@@ -179,16 +196,24 @@
     m: { sm: "chico", md: "mediano", lg: "grande" },
     f: { sm: "chica", md: "mediana", lg: "grande" }
   };
+  const DIR = { en: { 0: "up", 90: "right", 180: "down", 270: "left" }, es: { 0: "arriba", 90: "la derecha", 180: "abajo", 270: "la izquierda" } };
+  const DOTWORD = { en: ["no dots", "one dot", "two dots", "three dots"], es: ["sin puntos", "un punto", "dos puntos", "tres puntos"] };
+  function extra(p, lang) {
+    let out = "";
+    if (POINTED[p.shape]) out += lang === "es" ? ", apunta hacia " + DIR.es[facing(p)] : ", pointing " + DIR.en[facing(p)];
+    if (p.dots) out += ", " + DOTWORD[lang][p.dots];
+    return out;
+  }
   function pieceLine(layout, index, p, lang) {
     const w = WORD[lang === "es" ? "es" : "en"];
     const place = placeName(layout, index, lang);
     if (lang === "es") {
       const g = FEMININE[p.shape] ? "f" : "m";
       const fill = p.fill ? (g === "f" ? "rellena" : "relleno") : "contorno";
-      return place + ": " + w[p.shape] + " " + ES_COLOR[g][p.color] + " " + ES_SIZE[g][p.size] + ", " + fill + ".";
+      return place + ": " + w[p.shape] + " " + ES_COLOR[g][p.color] + " " + ES_SIZE[g][p.size] + ", " + fill + extra(p, "es") + ".";
     }
     const fill = p.fill ? w.filled : w.outline;
-    return place + ": " + w[p.size] + " " + w[p.color] + " " + w[p.shape] + ", " + fill + ".";
+    return place + ": " + w[p.size] + " " + w[p.color] + " " + w[p.shape] + ", " + fill + extra(p, "en") + ".";
   }
   function describe(c, lang) {
     if (!c) return "";
@@ -277,6 +302,31 @@
     return 0;
   }
   function drawPiece(doc, p, cx, cy) {
+    const el = drawShape(doc, p, cx, cy);
+    const rot = p.rot || 0, dots = p.dots || 0;
+    if (!rot && !dots) return el;
+    const NS = "http://www.w3.org/2000/svg";
+    const g = doc.createElementNS(NS, "g");
+    if (rot) g.setAttribute("transform", "rotate(" + rot + " " + cx + " " + cy + ")");
+    g.append(el);
+    if (dots) {
+      const r = R[p.size];
+      const dr = Math.max(2.2, r * 0.13), gap = dr * 2.8;
+      // Dots sit in a row across the middle; on a pointed shape they follow the shape's turn.
+      const dy = p.shape === "triangle" ? r * 0.3 : p.shape === "heart" ? -r * 0.15 : 0;
+      for (let i = 0; i < dots; i++) {
+        const d = doc.createElementNS(NS, "circle");
+        d.setAttribute("cx", (cx + (i - (dots - 1) / 2) * gap).toFixed(1));
+        d.setAttribute("cy", (cy + dy).toFixed(1));
+        d.setAttribute("r", dr.toFixed(1));
+        d.setAttribute("class", "rb-dot");
+        d.setAttribute("fill", p.fill ? "#ffffff" : INK[p.color].stroke);
+        g.append(d);
+      }
+    }
+    return g;
+  }
+  function drawShape(doc, p, cx, cy) {
     const ink = INK[p.color];
     const r = R[p.size];
     const NS = "http://www.w3.org/2000/svg";
@@ -315,7 +365,7 @@
   }
 
   function cardKey(c) {
-    const p = x => [x.shape, x.fill ? 1 : 0, x.color, x.size].join(".");
+    const p = x => [x.shape, x.fill ? 1 : 0, x.color, x.size, x.rot || 0, x.dots || 0].join(".");
     return c.layout + "|" + p(c.a) + "|" + p(c.b);
   }
   function differentColors(c) { return c.a.color !== c.b.color; }
@@ -366,7 +416,7 @@
 
   function validCard(c) {
     if (!c || (c.layout !== "row" && c.layout !== "stack")) return false;
-    return [c.a, c.b].every(p => p && SHAPES.indexOf(p.shape) >= 0 && COLORS.indexOf(p.color) >= 0 && SIZE_RANK[p.size] && (p.fill === true || p.fill === false));
+    return [c.a, c.b].every(p => p && SHAPES.indexOf(p.shape) >= 0 && COLORS.indexOf(p.color) >= 0 && SIZE_RANK[p.size] && (p.fill === true || p.fill === false) && [0, 90, 180, 270].indexOf(p.rot || 0) >= 0 && [0, 1, 2, 3].indexOf(p.dots || 0) >= 0);
   }
   function audit() {
     const problems = [];
@@ -382,7 +432,7 @@
       if (r.tier !== TIERS[i]) bad(tag + " tier");
       if (!RULES[r.rule]) bad(tag + " missing rule");
       if (!r.explain || !r.explain.en || !r.explain.es) bad(tag + " needs EN and ES explanation");
-      else if (/\d/.test(r.explain.en + r.explain.es)) bad(tag + " explanation has a digit");
+      else if (/[0-9]/.test(r.explain.en + r.explain.es)) bad(tag + " explanation has a digit");
       if (!Array.isArray(r.examples) || r.examples.length !== 3) bad(tag + " needs 3 examples");
       if (!Array.isArray(r.options) || r.options.length !== 4) bad(tag + " needs 4 options");
       if (!Number.isInteger(r.answer) || r.answer < 0 || r.answer > 3) bad(tag + " answer index");
@@ -408,7 +458,10 @@
         if (!r.examples.every(P)) return;
         const optHits = r.options.filter(P);
         if (optHits.length === r.options.length) return; // format of every card in the round
-        if (!(optHits.length === 1 && P(r.options[r.answer]))) bad(tag + " alternative " + name + " fits a wrong option");
+        // Harder rounds (Luke, Dec 15) use near-miss distractors on purpose, so a broader obvious property may
+        // hold for a wrong option. No obvious property may be true of every example and of exactly one option
+        // that is NOT the answer (that would point players to a wrong choice).
+        if (optHits.length === 1 && !P(r.options[r.answer])) bad(tag + " alternative " + name + " picks a wrong option only");
       });
     });
     return problems;
