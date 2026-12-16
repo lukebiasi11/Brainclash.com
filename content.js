@@ -1539,6 +1539,22 @@ window.CONTENT = {
           "lon": 8.3093
         }
       ]
+    },
+
+    // 2026-12-16 approved by Luke Dec 15: 2 pins chosen by Luke on Dec 15 (Louisville, Kentucky easy; Plitvice Lakes National Park, Croatia medium-hard; Dubrovnik was already used on Dec 12, Yellowstone already used). Neither pin repeats a used pin. The 300 km spacing is for back-to-back days only (Luke, Dec 15): both pins are 300+ km from the Dec 15 pins (Great Barrier Reef, Lucerne) and from the fallback Dec 17 pins; older pins only need to be a different place.
+    {
+      "pins": [
+        {
+          "name": "Louisville, Kentucky, USA (home of the Kentucky Derby)",
+          "lat": 38.2561,
+          "lon": -85.7514
+        },
+        {
+          "name": "Plitvice Lakes National Park, Croatia",
+          "lat": 44.8806,
+          "lon": 15.6161
+        }
+      ]
     }
 
   ],
@@ -3249,6 +3265,40 @@ window.CONTENT = {
         ]
       ],
       "explain": "The Supreme Court ended the Florida recount in Bush v. Gore on December 12, 2000 (Wikipedia). The Beijing Summer Olympics opened on August 8, 2008 (Olympics.com). The last of the 33 Chilean miners trapped since August 5 was rescued on October 13, 2010, after 69 days underground (Wikipedia). A total solar eclipse swept across the United States from Oregon to South Carolina on August 21, 2017 (NASA). Tom Brady won his seventh Super Bowl, with the Tampa Bay Buccaneers, on February 7, 2021 (NFL)."
+    },
+
+    // 2026-12-16 approved by Luke Dec 15: one 5-event timeline, stories that took over the headlines (euro cash arrives 2002, Deepwater Horizon 2010, Superstorm Sandy 2012, ALS Ice Bucket Challenge 2014, Biden elected 2020). Replaces the gadgets and apps timeline, already used on a live day.
+    {
+      "type": "timeline",
+      "theme": "Stories that took over the headlines",
+      "events": [
+        [
+          "💶",
+          "Euro cash goes into circulation in 12 European countries",
+          2002
+        ],
+        [
+          "🛢️",
+          "The Deepwater Horizon rig explodes, causing the BP oil spill in the Gulf of Mexico",
+          2010
+        ],
+        [
+          "🌀",
+          "Superstorm Sandy slams into the U.S. East Coast",
+          2012
+        ],
+        [
+          "🧊",
+          "The ALS Ice Bucket Challenge takes over social media",
+          2014
+        ],
+        [
+          "🗳️",
+          "Joe Biden is elected U.S. president",
+          2020
+        ]
+      ],
+      "explain": "Euro banknotes and coins entered circulation in 12 European countries on January 1, 2002 (European Central Bank). The Deepwater Horizon rig exploded in the Gulf of Mexico on April 20, 2010, and the BP well was not capped until July 15, 2010 (NOAA). Superstorm Sandy made landfall near Atlantic City, New Jersey, on October 29, 2012 (National Weather Service). The ALS Ice Bucket Challenge took off in July and August 2014, after Pete Frates posted his challenge video on July 31, 2014 (ALS Association). Networks projected Joe Biden the winner of the U.S. presidential election on November 7, 2020, four days after Election Day (Associated Press)."
     }
 
   ],
@@ -6350,6 +6400,106 @@ window.CONTENT = {
         },
         "explain": "Messi made his Barcelona first-team debut on October 16, 2004, and won his first Ballon d'Or in December 2009. He won the Copa América with Argentina on July 10, 2021, captained Argentina to the World Cup title on December 18, 2022, and joined Inter Miami in July 2023 (FC Barcelona; Ballon d'Or; FIFA; Wikipedia)."
       }
+    ],
+
+    // 2026-12-16 approved by Luke Dec 15: Spotlight: Q1 match (film/TV: harder actors to characters, 250), Q2 multiple choice (musician: Kendrick Lamar, which album won the 2018 Pulitzer, 350), Q3 career path (NFL: Saquon Barkley, 400). Three different clue styles.
+    [
+      {
+        "type": "match",
+        "kind": "actor",
+        "visual": "🎬",
+        "q": "Match each actor to the character they're famous for playing.",
+        "left": [
+          "Anya Taylor-Joy",
+          "Jeremy Allen White",
+          "Austin Butler",
+          "Elizabeth Olsen"
+        ],
+        "right": [
+          "Wanda Maximoff",
+          "Elvis Presley",
+          "Beth Harmon",
+          "Carmy Berzatto"
+        ],
+        "pairs": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "hint": {
+          "en": "Tap an actor, then the character they play, to pair them.",
+          "es": "Toca a un actor y luego a su personaje para emparejarlos."
+        },
+        "explain": "Anya Taylor-Joy played chess prodigy Beth Harmon in Netflix's The Queen's Gambit (2020), Jeremy Allen White plays chef Carmen \"Carmy\" Berzatto in FX's The Bear (2022 on), Austin Butler played Elvis Presley in Baz Luhrmann's Elvis (2022), and Elizabeth Olsen plays Wanda Maximoff, the Scarlet Witch, in Marvel's films and in WandaVision (Netflix; FX; Warner Bros.; Marvel Studios; Wikipedia)."
+      },
+      {
+        "type": "mc",
+        "visual": "🎤",
+        "q": "Which Kendrick Lamar album won the 2018 Pulitzer Prize for Music?",
+        "options": [
+          "good kid, m.A.A.d city",
+          "To Pimp a Butterfly",
+          "DAMN.",
+          "Black Panther: The Album"
+        ],
+        "a": 2,
+        "explain": "DAMN. won the Pulitzer Prize for Music, announced April 16, 2018, the first time the prize went to a work outside classical and jazz. good kid, m.A.A.d city (2012) and To Pimp a Butterfly (2015) were hugely acclaimed but did not win it, and Black Panther: The Album (2018) was a soundtrack (Pulitzer Prizes; Wikipedia)."
+      },
+      {
+        "type": "reveal",
+        "kind": "celebrity",
+        "visual": "🏈",
+        "prompt": "Name this NFL star from his career stops, in order.",
+        "clues": [
+          "He starred at Penn State, then went No. 2 overall in the 2018 NFL draft to the New York Giants and was named Offensive Rookie of the Year.",
+          "After six seasons with the Giants, he left as a free agent and signed with the Philadelphia Eagles in March 2024.",
+          "In his first season in Philadelphia he ran for more than 2,000 yards, was named Offensive Player of the Year and won Super Bowl LIX."
+        ],
+        "answer": "Saquon Barkley",
+        "accept": [
+          "Saquon Barkley",
+          "Barkley",
+          "Saquon",
+          "Saquan Barkley",
+          "Saquon Barkly",
+          "Saquon Berkley",
+          "Sacquon Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Barkley Saquon",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
+        ],
+        "exactOnly": [
+          "Saquon",
+          "Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
+        ],
+        "wrong": [
+          "charles barkley",
+          "derrick henry",
+          "christian mccaffrey",
+          "jalen hurts",
+          "barry sanders",
+          "josh jacobs",
+          "eagles",
+          "giants",
+          "saquon williams"
+        ],
+        "explain": "Saquon Barkley starred at Penn State and went No. 2 overall to the New York Giants in the 2018 NFL draft, winning Offensive Rookie of the Year. After six seasons with the Giants he signed with the Philadelphia Eagles in March 2024, ran for 2,005 yards that season, was named Offensive Player of the Year and won Super Bowl LIX in February 2025 (NFL.com; Pro Football Reference; Wikipedia)."
+      }
     ]
 
   ],
@@ -7249,6 +7399,100 @@ window.CONTENT = {
         "odd": 3,
         "prompt": "Botanically speaking, which is NOT a berry?",
         "why": "Botanically, bananas, grapes and blueberries are true berries; a strawberry is not"
+      }
+    ],
+
+    // 2026-12-16 approved by Luke Dec 15: new Imposter set (4 medium x 100 + 4 hard x 150), one valid answer per puzzle, pinned for Dec 16 only. Luke locked in Dec 16 on Dec 15.
+    // approved by Luke Dec 15 (9:22 PM, "lock in the seven wonders of the world"): row 3 (New Seven Wonders: Eiffel Tower), the replacement for the bridge row (Hoover Dam) that Luke said was too easy.
+    // Row 5 (Beatles: Mick Jagger) and row 7 (Disney princesses: Dorothy), the easier replacements for the Romance-language and Jupiter-moon rows: approved by Luke Dec 15.
+    [
+      {
+        "words": [
+          "Femur",
+          "Sternum",
+          "Cornea",
+          "Scapula"
+        ],
+        "odd": 2,
+        "prompt": "Which is NOT a bone in the human body?",
+        "why": "The cornea is the clear tissue at the front of the eye; the femur, sternum and scapula are bones"
+      },
+      {
+        "words": [
+          "Istanbul",
+          "Ottawa",
+          "Canberra",
+          "Brasília"
+        ],
+        "odd": 0,
+        "prompt": "Which is NOT the capital of its country?",
+        "why": "Istanbul is Türkiye's biggest city, but its capital is Ankara; Ottawa, Canberra and Brasília are national capitals"
+      },
+      { // approved by Luke Dec 15: row 3 (New Seven Wonders), replaces the bridge row (Hoover Dam)
+        "words": [
+          "Machu Picchu",
+          "Petra",
+          "Eiffel Tower",
+          "Colosseum"
+        ],
+        "odd": 2,
+        "prompt": "Which of these is NOT one of the New Seven Wonders of the World?",
+        "why": "The Eiffel Tower is not on the list; Machu Picchu, Petra and the Colosseum were all named New Seven Wonders in 2007, along with the Great Wall, Chichén Itzá, Christ the Redeemer and the Taj Mahal"
+      },
+      {
+        "words": [
+          "French Open",
+          "Wimbledon",
+          "US Open",
+          "Indian Wells"
+        ],
+        "odd": 3,
+        "prompt": "Which of these is NOT a Grand Slam tennis tournament?",
+        "why": "Indian Wells is a big tournament in California, but it is not a Grand Slam; the French Open, Wimbledon and the US Open are"
+      },
+      { // approved by Luke Dec 15: easier row 5 (Beatles), replaces the Romance-language row
+        "words": [
+          "John Lennon",
+          "Paul McCartney",
+          "Mick Jagger",
+          "Ringo Starr"
+        ],
+        "odd": 2,
+        "prompt": "Which of these was NOT a member of the Beatles?",
+        "why": "Mick Jagger is the lead singer of the Rolling Stones; John Lennon, Paul McCartney and Ringo Starr were Beatles"
+      },
+      {
+        "words": [
+          "Bolivia",
+          "Ethiopia",
+          "Paraguay",
+          "Uruguay"
+        ],
+        "odd": 3,
+        "prompt": "Which of these countries is NOT landlocked?",
+        "why": "Uruguay has an Atlantic coastline; Bolivia, Ethiopia and Paraguay have no coast"
+      },
+      { // approved by Luke Dec 15: easier row 7 (Disney princesses), replaces the Jupiter-moon row
+        "words": [
+          "Ariel",
+          "Belle",
+          "Dorothy",
+          "Jasmine"
+        ],
+        "odd": 2,
+        "prompt": "Which of these is NOT a Disney princess?",
+        "why": "Dorothy is the heroine of The Wizard of Oz; Ariel, Belle and Jasmine are Disney princesses"
+      },
+      {
+        "words": [
+          "Nairobi",
+          "Lima",
+          "Singapore",
+          "Jakarta"
+        ],
+        "odd": 2,
+        "prompt": "Which of these cities is NOT in the Southern Hemisphere?",
+        "why": "Singapore is about 1.3° north of the equator; Nairobi, Lima and Jakarta are all south of it"
       }
     ]
 
@@ -8211,6 +8455,9 @@ window.DAY_OVERRIDES["2026-12-14"] = {"worldRush":80,"history":81,"sports":79};
 // 2026-12-15 approved by Luke Dec 14: World (Great Barrier Reef, Lucerne), Time Warp ("Moments the world watched"), Spotlight (Q1 "Tribute to Liv and Dan: congrats to the newlyweds!" 3-round two-card picks, Ed Sheeran reveal ladder, Lionel Messi milestones in order), Word Nerd (new harder Clusters set connections[17]: SUN ___ kept, plus categories Parts of a flower and Things with a dial).
 // Word Nerd: Luke (Dec 14) found the rotation pick Clusters connections[0] way too easy, so 2026-12-15 pins the new harder set connections[17]. The pin keeps 17 out of the rotation pool, so other dates are not shifted.
 window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"connections":17};
+// 2026-12-16 approved by Luke Dec 15: World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new Imposter set oddOneOut[16]), Think Fast riddle (keyboard) + Rule Breaker (750). Imposter rows 5 (Beatles) and 7 (Disney princesses) are approved by Luke Dec 15; Imposter row 3 (New Seven Wonders) is approved by Luke Dec 15; only the harder Rule Breaker rounds are pending Luke's OK.
+// Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
+window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -8321,6 +8568,17 @@ window.THINK_RIDDLES["2026-12-15"] = {
   zeroAt: 60,
   source: "NASA",
   explain: "The distance around the Earth at the equator is about 24,901 miles (40,075 km) (NASA Earth Fact Sheet)."
+};
+// 2026-12-16 approved by Luke Dec 15: Think Fast part 1 is a RIDDLE (rotation: Dec 13 guesstimate, Dec 14 riddle, Dec 15 guesstimate), then Rule Breaker alone as part 2 (750 = 180 + 270 + 300).
+// Luke, Dec 15: the echo riddle was used before, so Dec 16 gets a brand-new riddle. Classic folk riddle (keys / space / enter), no known author. Not used anywhere in the archive, the old pool, the reserve, or earlier THINK_RIDDLES.
+// Typed answer, all or nothing (250 or 0). No numbers, nothing to work out on paper.
+window.THINK_RIDDLES["2026-12-16"] = {
+  pts: 250,
+  q: "I have keys but open no locks. I have a space but no room. You can press enter, but you can never go inside. What am I?",
+  answers: ["keyboard", "a keyboard", "the keyboard", "my keyboard", "computer keyboard", "a computer keyboard", "keyboards", "laptop keyboard", "a laptop keyboard"],
+  aliases: [],
+  wrong: ["piano", "a piano", "computer", "a computer", "laptop", "a laptop", "typewriter", "a typewriter", "keychain", "a keychain", "keypad", "a keypad"],
+  explain: "A keyboard. Its keys open no locks, its space bar is a space with no room, and you can press Enter but never walk in."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

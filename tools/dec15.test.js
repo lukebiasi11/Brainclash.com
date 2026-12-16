@@ -36,7 +36,7 @@ const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap,
 // Overrides and alignment
 t("dec15 overrides (connections[17] pinned: the new harder set for Dec 15 only)", JSON.stringify(o), JSON.stringify({ worldRush: 81, history: 82, sports: 80, connections: 17 }));
 t("dec14/13/12/11 overrides unchanged", [O["2026-12-14"], O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":80,"history":81,"sports":79}', '{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "82,83,81|82,83,81");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "83,84,82|83,84,82");
 const set = B.getDailySet(D);
 t("dec15 set carries the pinned content", [set.worldRush === C.worldRush[81], set.history === C.history[82], set.sports === C.sports[80]].join(), "true,true,true");
 t("dec15 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7)", [set.worldRush === C.worldRush[7], set.history === C.history[7], set.sports === C.sports[7]].join(), "false,false,false");
@@ -56,11 +56,9 @@ const others = [];
 C.worldRush.forEach((x, i) => { if (i !== o.worldRush) x.pins.forEach(p => others.push(p)); });
 const drafts = fs.readFileSync(path.join(root, "drafts.js"), "utf8");
 const nearKm = p => Math.round(Math.min(...others.map(q => hav(p.lat, p.lon, q.lat, q.lon))));
-t("dec15 pin 1 (Great Barrier Reef) is 300+ km from every other pin", nearKm(w.pins[0]) > 300, true);
-t("dec15 pin 2 (Lucerne) nearest other pins: report only", true, true);
-console.log("Lucerne nearest pins:", others.map(q => [Math.round(hav(w.pins[1].lat, w.pins[1].lon, q.lat, q.lon)), q.name]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x.join(" km ")).join("; "));
-t("dec15 Lucerne is 300+ km from every pin on the recent days Dec 11-14 (worldRush 77-80)", [77, 78, 79, 80].every(i => C.worldRush[i].pins.every(q => hav(w.pins[1].lat, w.pins[1].lon, q.lat, q.lon) > 300)), true);
-t("dec15 Lucerne is within 300 km of Munich (Dec 10 pin, worldRush 76) - known, see report", C.worldRush[76].pins.some(q => hav(w.pins[1].lat, w.pins[1].lon, q.lat, q.lon) < 300), true);
+const dayPins = k => ((C.worldRush[O[k].worldRush] || {}).pins || []);
+t("dec15 pins are 300+ km from the pins of the day before (Dec 14) and the day after (Dec 16); older pins only need to be a different place", [dayPins("2026-12-14"), dayPins("2026-12-16")].every(l => l.length === 2 && l.every(q => w.pins.every(p => hav(p.lat, p.lon, q.lat, q.lon) >= 300))), true);
+t("dec15 no pin repeats any other pin in the pool (not within 25 km)", w.pins.every(p => others.every(q => hav(p.lat, p.lon, q.lat, q.lon) >= 25)), true);
 t("dec15 pins never used before as a pin (name check)", others.some(p => /barrier reef|lucerne|luzern/i.test(p.name)) || /barrier reef|lucerne|luzern/i.test(drafts), false);
 t("dec15 pins are far apart on different continents (Australia, Europe)", hav(w.pins[0].lat, w.pins[0].lon, w.pins[1].lat, w.pins[1].lon) > 5000 && w.pins[0].lon > 100 && w.pins[1].lon > 0 && w.pins[1].lon < 40, true);
 t("dec15 pins are places people enjoy, not capitals", w.pins.every(p => !/Canberra|Lusaka|Harare|Bern/i.test(p.name)), true);
@@ -103,7 +101,7 @@ t("dec15 Q1 explain EN restates the three answers and congratulates", q1.explain
 t("dec15 Q1 explain ES restates the three answers and congratulates", q1e.explain, "¡Felicidades a Daniel y Olivia! Daniel estudió primero en Clemson, él y Olivia se conocieron en Uptown Social y se casaron el 12 de diciembre.");
 t("dec15 Q1 max is still 250 with 3 rounds: 3/3 = 250, 2/3 = 167, 1/3 = 83, 0 = 0", [3, 2, 1, 0].map(k => A.pairScore(k, 3, 250)).join(), "250,167,83,0");
 t("dec15 Q1 UI: pairQuestion renders an optional per-round question (r.q) and hides it when absent", /const roundQ = h\("p", \{ class: "pair-q" \}\)/.test(app) && /const rq = r\.q != null \? pairLabel\(r\.q\) : "";/.test(app) && /roundQ\.hidden = !rq;/.test(app) && /body\.append\(meta, roundQ, cards, note\);/.test(app), true);
-t("dec15 Q1 style for the round question exists and the style cache tag is bumped to dec15b", /\.pair-q\{/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && index.includes("style.css?v=dec15b") && admin.includes("style.css?v=dec15b"), true);
+t("dec15 Q1 style for the round question exists and the style cache tag is past dec15b", /\.pair-q\{/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && index.includes("style.css?v=dec16g") && admin.includes("style.css?v=dec16g") && !index.includes("style.css?v=dec15b"), true);
 t("other pair items have no per-round q, so their layout is unchanged", C.sports.filter((_, k) => k !== o.sports).every(d => (Array.isArray(d) ? d : [d]).every(x => !(x && x.type === "pair" && (x.rounds || []).some(r => r && r.q != null)))), true);
 const q2 = sEn[1], q2e = sEs[1];
 t("dec15 Q2 prompt and clue order (EN)", q2.prompt + " || " + q2.clues.join(" || "), "Name this singer from his career clues. || He had a cameo in Game of Thrones in 2017 and played himself in the 2019 movie Yesterday. || Five of his albums are titled with math symbols: +, ×, ÷, = and −. || He sang \"Shape of You\", \"Thinking Out Loud\" and \"Perfect\".");
@@ -205,14 +203,14 @@ t("earlier days unchanged: Track the Dot Dec 14, Reaction Tap Dec 13, Memory Mat
 t("earlier days unchanged: part types Dec 11-14", ["2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"].map(k => TR.partType(k)).join(), "sequence,riddle,guesstimate,riddle");
 t("earlier days unchanged: Dec 14 content", [B.getDailySet("2026-12-14").worldRush.pins[0].name, B.getDailySet("2026-12-14").history.theme, B.getDailySet("2026-12-14").wordGame.id].join("|"), "Bali, Indonesia|News stories the world followed|bridge");
 t("earlier days unchanged: Dec 13 content", [B.getDailySet("2026-12-13").worldRush.pins[0].name, B.getDailySet("2026-12-13").history.theme, B.getDailySet("2026-12-13").wordGame.id].join("|"), "Great Wall of China (Badaling), China|Toy crazes|flip");
-t("dec16+ keep their rotation picks (Dec 16 Imposter 0, Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-16").oddOneOut === C.oddOneOut[0], B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-19").wordGame.id].join(), "true,true,bridge");
+t("dec17+ keep their rotation picks (Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-19").wordGame.id].join(), "true,bridge");
 // Five categories and 5,000 max
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
 t("dec15 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec15 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec15 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye fb16a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=fb16a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=fb16a")) && app.includes('EagleEye: "eagle-eye.js?v=fb16a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye dec16g on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=dec16g")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=dec16g")) && app.includes('EagleEye: "eagle-eye.js?v=dec16g"'), true);
 t("no dec14d tags left", /dec14d/.test(index + admin + app), false);
 console.log(fail ? "dec15.test.js: " + fail + " failed, " + pass + " passed" : "dec15.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

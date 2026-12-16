@@ -23,7 +23,7 @@ function sandbox(opts) {
     get(k, def) { if (opts.blocked) return def; try { return JSON.parse(mem[k]) ?? def; } catch (e) { return def; } },
     set(k, v) { if (opts.blocked) return; mem[k] = JSON.stringify(v); }
   };
-  const ctx = vm.createContext({ store, location: { search: opts.search || "" }, window: Object.assign({}, opts.win || {}), session: opts.session || { key: "2026-12-04", day: 100, practice: true }, wordGameFor: () => ({ id: opts.wg || "flip" }), slot5Wanted: () => opts.slot5 === undefined ? null : opts.slot5, riddleDay: () => !!opts.riddle });
+  const ctx = vm.createContext({ store, location: { search: opts.search || "" }, window: Object.assign({}, opts.win || {}), session: opts.session || { key: "2026-12-04", day: 100, practice: true }, wordGameFor: () => ({ id: opts.wg || "flip" }), slot5Wanted: () => opts.slot5 === undefined ? null : opts.slot5, riddleDay: () => !!opts.riddle, ruleBreakerDay: () => !!opts.ruleBreaker });
   const api = vm.runInContext(app.slice(start, end) + "\n;({ introSeen, introMarkSeen, introMode, introTypeFor, introSeenMap })", ctx);
   return { api, mem };
 }
@@ -56,6 +56,7 @@ function sandbox(opts) {
   t("a riddle day has its own Think Fast intro type; plain Memory Match keeps think:memory", ty(4, { slot5: "memory", riddle: true }) === "think:riddle-memory" && ty(4, { slot5: "memory" }) === "think:memory");
   t("each Word Nerd game is its own type", ["flip", "bridge", "conn", "odd", "anag"].every(id => ty(3, { wg: id }) === "word:" + id));
   t("each slot-5 game is its own type", ["memory", "city", "tap", "eagle"].every(k => ty(4, { slot5: k }) === "think:" + k) && ty(4, { slot5: null }) === "think:puzzles");
+  t("Rule Breaker follows a riddle (think:riddle-rule) and other puzzle days stay think:puzzles", ty(4, { slot5: null, riddle: true, ruleBreaker: true }) === "think:riddle-rule" && ty(4, { slot5: null }) === "think:puzzles");
   t("Path Recall days use think:path", ty(4, { slot5: "eagle", session: { key: "2026-12-06", day: 100 } }) === "think:path");
   t("Cup Shuffle days stay think:eagle", ty(4, { slot5: "eagle", session: { key: "2026-12-02", day: 100 } }) === "think:eagle");
   t("EagleEye.firstName wins over the date fallback", ty(4, { slot5: "eagle", session: { key: "2026-12-06", day: 100 }, win: { EagleEye: { firstName: () => "Cup Shuffle" } } }) === "think:eagle");
@@ -79,12 +80,12 @@ t("catIntro routes legacy runs to the old screen", /function catIntro\(i, start\
 t("a seen type skips straight to the game behind a tap shield", /if \(mode === "once" && introSeen\(type\)\) \{ tapShield\(500\); return go\(\); \}/.test(app));
 t("Start and Skip are armed after 700 ms (double-tap NEXT cannot skip the card)", /nextBtn\(bar, tr\("Start \{0\}", name\), finish, 700\)/.test(app) && /performance\.now\(\) - born < 700/.test(app) && /armMs \|\| 300/.test(app));
 t("the seen flag is written only when the card is dismissed in once mode", /const finish = \(\) => \{ if \(done\) return; done = true; if \(mode === "once"\) introMarkSeen\(type\); go\(\); \}/.test(app));
-t("slot-5 envs pass skipHowto (4 games)", (app.match(/skipHowto: introNoHowto/g) || []).length === 4);
+t("slot-5 envs pass skipHowto (the 4 part-2 games; Rule Breaker has its own screens)", (app.match(/skipHowto: introNoHowto/g) || []).length === 4);
 ["eagle-eye.js", "reaction-tap.js", "city-street.js"].forEach(f => t(f + " skips its own rules screen when told", /env && env\.skipHowto/.test(read(f))));
 t("memory-match has no second rules screen to skip", !/skipHowto/.test(read("memory-match.js")));
 t("Reduce Motion: opacity-only fade for the card", /@media \(prefers-reduced-motion:reduce\)\{\.intro1__ic,\.intro1__name,\.intro1__tag,\.intro1__rule,\.intro1__chips\{animation:intro1-fade \.25s ease-out both!important\}\}/.test(css));
 t("tap shield covers the screen and ignores touches", /\.tap-shield\{position:fixed;inset:0;z-index:5000/.test(css) && /function tapShield/.test(app));
-t("cache key is dec8b on app, content, i18n, city-street and style; reaction-tap stays dec7a; eagle-eye stays int3c", index.includes("app.js?v=fb16a") && admin.includes("app.js?v=fb16a") && ["i18n.js"].every(f => index.includes(f + "?v=fb16a") && admin.includes(f + "?v=fb16a")) && index.includes("style.css?v=dec15b") && index.includes("reaction-tap.js?v=fb16a") && admin.includes("reaction-tap.js?v=fb16a") && ["eagle-eye.js"].every(f => index.includes(f + "?v=fb16a") && admin.includes(f + "?v=fb16a")) && index.includes("city-street.js?v=dec8b") && index.includes("memory-match.js?v=fb16a") && index.includes("content.js?v=fb16a"));
+t("cache key is dec8b on app, content, i18n, city-street and style; reaction-tap stays dec7a; eagle-eye stays int3c", index.includes("app.js?v=dec16g") && admin.includes("app.js?v=dec16g") && ["i18n.js"].every(f => index.includes(f + "?v=dec16g") && admin.includes(f + "?v=dec16g")) && index.includes("style.css?v=dec16g") && index.includes("reaction-tap.js?v=dec16g") && admin.includes("reaction-tap.js?v=dec16g") && ["eagle-eye.js"].every(f => index.includes(f + "?v=dec16g") && admin.includes(f + "?v=dec16g")) && index.includes("city-street.js?v=dec8b") && index.includes("memory-match.js?v=dec16g") && index.includes("content.js?v=dec16g"));
 t("old keys are gone", !/v=int3a/.test(index) && !/v=int3a/.test(admin) && !/v=int3b/.test(index) && !/v=int3b/.test(admin) && !/v=stk3b/.test(index) && !/v=stk3b/.test(admin) && !/style\.css\?v=int3c/.test(index) && !/app\.js\?v=int3c/.test(index) && !/i18n\.js\?v=int3c/.test(index) && !/style\.css\?v=d6cl1/.test(index) && !/app\.js\?v=d6cl1/.test(index) && !/i18n\.js\?v=d6cl1/.test(index) && !/style\.css\?v=d6pr6/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6cl1/.test(index) && !/eagle-eye\.js\?v=rm1a/.test(index));
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all passed");

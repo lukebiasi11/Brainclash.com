@@ -48,8 +48,12 @@ function eagleDay(key) {
 function riddleDay(key) {
   return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key)));
 }
+// Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
+function ruleBreakerDay(key) {
+  return !!(key && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key));
+}
 // English name of the game that follows the riddle (pass through tr() to show it).
-function riddleGameName(key) { return memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
+function riddleGameName(key) { return ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
@@ -491,9 +495,52 @@ function scorePop(gain) {
   const b = document.querySelector(".runtotal b"); if (!b) return;
   b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
   const chip = b.closest ? (b.closest(".runtotal") || b) : b;
-  const r = chip.getBoundingClientRect(), p = h("span", { class: "pts-pop", "aria-hidden": "true" }, "+" + fmt(gain));
-  p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (r.bottom + 2) + "px";
-  document.body.append(p); setTimeout(() => p.remove(), 900);
+  const r = chip.getBoundingClientRect();
+  const p = h("span", { class: "pts-pop", "aria-hidden": "true" }, "+" + fmt(gain));
+  if (document.querySelector(".game-body.rb-live")) placeRulePop(p, r);
+  else { p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (r.bottom + 2) + "px"; document.body.append(p); }
+  setTimeout(() => p.remove(), 900);
+}
+// Rule Breaker: the shared pop drops onto the directions, and lifting it covers the score.
+// Sit it in a clear gap, fading in place, so it never crosses the score, BETA, or other text.
+function placeRulePop(p, score) {
+  p.classList.add("pts-side");
+  p.style.left = "0px"; p.style.top = "0px"; p.style.visibility = "hidden";
+  document.body.append(p);
+  const w = p.offsetWidth || 48, h = p.offsetHeight || 28;
+  const boxes = [];
+  const add = (b, pad) => {
+    if (!b || b.width <= 0 || b.height <= 0) return;
+    const n = pad || 0;
+    boxes.push({ left: b.left - n, top: b.top - n, right: b.right + n, bottom: b.bottom + n });
+  };
+  // The whole top bar and the practice/date row, not only their glyphs.
+  document.querySelectorAll(".top, .game-head .crumb").forEach(el => {
+    const b = el.getBoundingClientRect();
+    boxes.push({ left: 0, top: b.top - 2, right: innerWidth, bottom: b.bottom + 2 });
+  });
+  document.querySelectorAll(".beta, .runtotal").forEach(el => add(el.getBoundingClientRect(), 3));
+  document.querySelectorAll(".game-head h2, .game-head .muted, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      for (const box of range.getClientRects()) add(box, 4);
+    } catch (e) {}
+  });
+  const clear = (x, y) => {
+    if (x < 4 || y < 4 || x + w > innerWidth - 4 || y + h > innerHeight - 4) return false;
+    return !boxes.some(b => x < b.right && x + w > b.left && y < b.bottom && y + h > b.top);
+  };
+  // The empty header space under the score. Never fall back onto the practice line.
+  const spots = [
+    [score.right - w, score.bottom + 6],
+    [Math.max(4, score.left), score.bottom + 6]
+  ];
+  const spot = spots.find(s => clear(s[0], s[1]));
+  if (!spot) { p.remove(); return; }
+  p.style.left = spot[0] + "px";
+  p.style.top = spot[1] + "px";
+  p.style.visibility = "";
 }
 const flashBody = cls => { document.body.classList.remove("flash-good", "flash-bad"); void document.body.offsetWidth; document.body.classList.add(cls); setTimeout(() => document.body.classList.remove(cls), 600); };
 // Header "Total" follows points as they are earned (committed categories + the current one so far).
@@ -507,7 +554,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
-  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key))) return 1000;
+  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key))) return 1000;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -902,6 +949,7 @@ function introTypeFor(i) {
   if (i === 2) return "sports";
   if (i === 3) return "word:" + wordGameFor(session.day).id;
   const slot = slot5Wanted(session.key) || "puzzles";
+  if (ruleBreakerDay(session.key) && riddleDay(session.key)) return "think:riddle-rule";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
@@ -926,7 +974,7 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle") || !riddleDay(session && session.key)) return null;
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule") || !riddleDay(session && session.key)) return null;
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
   if (part1Type(session.key) === "sequence") return { tag: "One number sequence, then a game.",
     rule: tr("Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
@@ -954,8 +1002,14 @@ function eagleGameRules() {
     tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), pts[0], tr(how[0]), tr(how[1]),
     tr("Track the Dot"), pts[3] + pts[4], tr("Follow the orange dots."), tr("Tap them when they stop."));
 }
+// Rule Breaker rules for the intro card, from the day's own plan so the points always match.
+function ruleBreakerRules() {
+  const pts = RuleBreaker.plan(session.key, LANG).rounds.map(x => x.pts);
+  return tr("Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", pts[0], pts[1], pts[2], pts[3], pts[4]);
+}
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (ruleBreakerDay(session.key)) return ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
     tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
@@ -1087,6 +1141,8 @@ function runNext() {
   if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
+  // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
+  if (i === 4 && ruleBreakerDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -3134,10 +3190,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=fb16a",
-  EagleEye: "eagle-eye.js?v=fb16a",
+  MemoryMatch: "memory-match.js?v=dec16g",
+  EagleEye: "eagle-eye.js?v=dec16g",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=fb16a"
+  ReactionTap: "reaction-tap.js?v=dec16g"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -3183,6 +3239,7 @@ function runSlot5(kind) {
 }
 function thinkFast() {
   const key = session && session.key;
+  if (ruleBreakerDay(key)) return thinkFastRuleBreaker();
   const ready = slot5Wanted(key);
   if (ready === "memory" && window.MemoryMatch) return thinkFastMemory();
   if (ready === "city" && window.CityStreet) return thinkFastCityStreet();
@@ -3202,6 +3259,152 @@ function thinkFast() {
     });
   }
   return thinkFastPuzzles();
+}
+function thinkFastRuleBreaker() {
+  // Dec 16 (Luke, Dec 15, 10:17 PM): no riddle. Rule Breaker alone, 1,000 points, opens on the directions card.
+  return runRuleBreaker(null, 0);
+}
+// Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, 25 seconds each). No riddle.
+function runRuleBreaker(rplan, riddleEarned) {
+  const plan = RuleBreaker.plan(session.key, LANG);
+  const base = rplan ? riddleEarned : 0;
+  slotBank = base;
+  const letters = ["A", "B", "C", "D"];
+  const earned = [];
+  let i = 0;
+  // Directions card with a worked example, before round 1. Not scored. Think Fast opens here.
+  const directionsCard = () => {
+    const d = RuleBreaker.demo(LANG);
+    const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Rule Breaker · {0} pts", plan.slot1));
+    body.classList.add("rb-live", "rb-howto");
+    const play = h("div", { class: "rb-play rb-demo" });
+    play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.")));
+    play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", RuleBreaker.ROUND_SECS || 25)));
+    play.append(h("p", { class: "rb-kicker" }, tr("Example: {0}", d.rule)));
+    const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
+    d.examples.forEach((c, n) => {
+      const fig = h("figure", { class: "rb-card" });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", tr("Picture {0}", n + 1) + ". " + RuleBreaker.describe(c, LANG));
+      const pic = RuleBreaker.svg(c);
+      if (pic) fig.append(pic);
+      examples.append(fig);
+    });
+    play.append(examples);
+    play.append(h("p", { class: "rb-kicker" }, tr("Choices")));
+    const opts = h("div", { class: "rb-options", role: "group", "aria-label": tr("Choices") });
+    d.options.forEach((c, n) => {
+      const cell = h("div", { class: "rb-opt rb-demo-opt" + (n === d.answer ? " right" : ""), "data-choice": letters[n], role: "img",
+        "aria-label": tr("Choice {0}", letters[n]) + (n === d.answer ? ". " + tr("Correct") : "") + ". " + RuleBreaker.describe(c, LANG) },
+        h("span", { class: "rb-key", "aria-hidden": "true" }, letters[n] + (n === d.answer ? " ✓" : "")));
+      const pic = RuleBreaker.svg(c);
+      if (pic) cell.append(pic);
+      opts.append(cell);
+    });
+    play.append(opts);
+    play.append(h("p", { class: "rb-why" }, d.why));
+    body.append(play);
+    nextBtn(actionBar(body), tr("Start →"), () => roundScreen());
+    setTimeout(scheduleFit, 300);
+  };
+  const roundScreen = () => {
+    const round = plan.rounds[i];
+    const tierEn = round.tier === "easy" ? "Easy" : round.tier === "medium" ? "Medium" : round.tier === "medium-hard" ? "Medium-hard" : "Hard";
+    const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Round {0} of {1} · {2} · {3} pts", i + 1, plan.rounds.length, tr(tierEn), round.pts));
+    body.classList.add("rb-live");
+    const play = h("div", { class: "rb-play" });
+    play.append(h("p", { class: "prompt rb-prompt" }, tr("These three follow a secret rule. Tap the one that does too.")));
+    play.append(h("p", { class: "rb-kicker" }, tr("Examples")));
+    const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
+    round.examples.forEach((card, n) => {
+      const fig = h("figure", { class: "rb-card" });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", tr("Picture {0}", n + 1) + ". " + RuleBreaker.describe(card, LANG));
+      const pic = RuleBreaker.svg(card);
+      if (pic) fig.append(pic);
+      examples.append(fig);
+    });
+    play.append(examples);
+    play.append(h("p", { class: "rb-kicker" }, tr("Choices")));
+    let over = false;
+    // 25-second countdown per round (Luke, Dec 15). Starts when the round appears, i.e. after Start on the directions card.
+    const timer = Timer(RuleBreaker.ROUND_SECS || 25, () => { if (!over) choose(-1, true); }, body);
+    const opts = h("div", { class: "rb-options", role: "group", "aria-label": tr("Choices") });
+    const buttons = round.options.map((card, n) => {
+      const btn = h("button", {
+        type: "button", class: "rb-opt", "data-choice": letters[n],
+        "aria-label": tr("Choice {0}", letters[n]) + ". " + RuleBreaker.describe(card, LANG),
+        onclick: () => choose(n)
+      }, h("span", { class: "rb-key", "aria-hidden": "true" }, letters[n]));
+      const pic = RuleBreaker.svg(card);
+      if (pic) btn.append(pic);
+      opts.append(btn);
+      return btn;
+    });
+    play.append(opts);
+    play.append(h("p", { class: "kbd-tip rb-keys" }, tr("⌨️ A–D or 1–4 · Enter or Space")));
+    body.append(play);
+    onKey = e => {
+      if (over) return false;
+      const k = String(e.key || "").toLowerCase();
+      const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      // Unmapped keys (Enter, Space) must reach the focused button. Returning
+      // anything else makes the global listener call preventDefault.
+      if (map[k] == null) return false;
+      choose(map[k]);
+    };
+    function choose(n, timedOut) {
+      if (over || (!timedOut && (n < 0 || n > 3))) return;
+      over = true;
+      onKey = null;
+      timer.stop();
+      const ok = !timedOut && n === round.answer;
+      buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (j === round.answer) b.classList.add("right");
+        else if (j === n && !timedOut) b.classList.add("wrong");
+        b.setAttribute("aria-pressed", j === n && !timedOut ? "true" : "false");
+      });
+      const pts = ok ? round.pts : 0;
+      earned[i] = pts;
+      const soFar = earned.reduce((a, b) => a + b, 0);
+      track(base + soFar);
+      answerBanner(body, { ok: ok, timedOut: !!timedOut, answer: letters[round.answer], reveal: !ok, pts: ok ? pts : null, extra: round.explain });
+      const last = i >= plan.rounds.length - 1;
+      const advance = () => { if (last) finish(body, soFar); else { i++; roundScreen(); } };
+      nextBtn(actionBar(body), last ? tr("See score") : tr("Next round →"), advance);
+      // Timeout: show the correct answer briefly, then move on by itself.
+      if (timedOut) setTimeout(() => { if (body.isConnected && body.classList.contains("rb-answered")) advance(); }, 2500);
+      body.classList.add("rb-answered");
+      const pinAnswer = () => {
+        const btn = body.querySelector(".action-bar .btn");
+        if (!btn) return;
+        const view = window.visualViewport ? window.visualViewport.height : innerHeight;
+        const over = btn.getBoundingClientRect().bottom - view;
+        if (over > 1) body.scrollTop += over + 12;
+      };
+      pinAnswer();
+      requestAnimationFrame(pinAnswer);
+      setTimeout(pinAnswer, prefersReduce() ? 0 : 280);
+    }
+  };
+  // Slot score = the five Rule Breaker rounds (1,000).
+  const finish = (body, game) => {
+    const g = Math.max(0, Math.min(plan.slot1, Math.round(game)));
+    if (!rplan) {
+      catDone(body, RuleBreaker.score(session.key, earned, 0));
+      const c0 = body.querySelector(".cat-score");
+      if (c0) c0.after(h("p", { class: "muted rb-rounds" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + (earned[j] || 0) + "/" + r.pts).join(" · ")));
+      return;
+    }
+    catDone(body, ThinkRiddle.combine(session.key, base, g), ThinkRiddle.detail(session.key, base, g));
+    const card = body.querySelector(".cat-score");
+    if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, g)));
+    // Per-round breakdown (five rounds), shown under the split.
+    const split = body.querySelector(".tf-split") || card;
+    if (split) split.after(h("p", { class: "muted rb-rounds" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + (earned[j] || 0) + "/" + r.pts).join(" · ")));
+  };
+  directionsCard();
 }
 function thinkFastPuzzles() {
   const qs = session.set.thinkFast.map(normPuzzle), vals = [400, 600];

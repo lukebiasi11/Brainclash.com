@@ -880,6 +880,18 @@ window.CONTENT_ES = {
           "name": "Lucerna, Suiza"
         }
       ]
+    },
+
+    // 2026-12-16.
+    {
+      "pins": [
+        {
+          "name": "Louisville, Kentucky, EE. UU. (sede del Derby de Kentucky)"
+        },
+        {
+          "name": "Parque Nacional de los Lagos de Plitvice, Croacia"
+        }
+      ]
     }
 
   ], "history": [
@@ -2921,6 +2933,39 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "La Corte Suprema puso fin al recuento de Florida en Bush contra Gore el 12 de diciembre de 2000 (Wikipedia). Los Juegos Olímpicos de Pekín se inauguraron el 8 de agosto de 2008 (Olympics.com). El último de los 33 mineros chilenos atrapados desde el 5 de agosto fue rescatado el 13 de octubre de 2010, tras 69 días bajo tierra (Wikipedia). Un eclipse solar total cruzó Estados Unidos de Oregón a Carolina del Sur el 21 de agosto de 2017 (NASA). Tom Brady ganó su séptimo Super Bowl, con los Tampa Bay Buccaneers, el 7 de febrero de 2021 (NFL)."
+    },
+
+    // 2026-12-16.
+    {
+      "theme": "Historias que dominaron los titulares",
+      "events": [
+        [
+          null,
+          "El efectivo en euros entra en circulación en 12 países europeos",
+          null
+        ],
+        [
+          null,
+          "La plataforma Deepwater Horizon explota y provoca el derrame de petróleo de BP en el golfo de México",
+          null
+        ],
+        [
+          null,
+          "La supertormenta Sandy golpea la costa este de Estados Unidos",
+          null
+        ],
+        [
+          null,
+          "El desafío del balde de agua helada contra la ELA arrasa en las redes sociales",
+          null
+        ],
+        [
+          null,
+          "Joe Biden es elegido presidente de Estados Unidos",
+          null
+        ]
+      ],
+      "explain": "Los billetes y monedas de euro entraron en circulación en 12 países europeos el 1 de enero de 2002 (Banco Central Europeo). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El desafío del balde de agua helada contra la ELA se volvió viral en julio y agosto de 2014, después de que Pete Frates publicara su video del desafío el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
     }
 
   ], "sports": [
@@ -5339,6 +5384,91 @@ window.CONTENT_ES = {
         },
         "explain": "Messi debutó con el primer equipo del Barcelona el 16 de octubre de 2004 y ganó su primer Balón de Oro en diciembre de 2009. Ganó la Copa América con Argentina el 10 de julio de 2021, capitaneó a Argentina hacia el título del Mundial el 18 de diciembre de 2022 y llegó al Inter Miami en julio de 2023 (FC Barcelona; Balón de Oro; FIFA; Wikipedia)."
       }
+    ],
+
+    // 2026-12-16.
+    [
+      {
+        "q": "Relaciona a cada actor con el personaje por el que es famoso.",
+        "left": [
+          "Anya Taylor-Joy",
+          "Jeremy Allen White",
+          "Austin Butler",
+          "Elizabeth Olsen"
+        ],
+        "right": [
+          "Wanda Maximoff",
+          "Elvis Presley",
+          "Beth Harmon",
+          "Carmy Berzatto"
+        ],
+        "hint": {
+          "en": "Tap an actor, then the character they play, to pair them.",
+          "es": "Toca a un actor y luego a su personaje para emparejarlos."
+        },
+        "explain": "Anya Taylor-Joy interpretó a la prodigio del ajedrez Beth Harmon en Gambito de dama (The Queen's Gambit), de Netflix (2020); Jeremy Allen White interpreta al chef Carmen «Carmy» Berzatto en The Bear, de FX (desde 2022); Austin Butler interpretó a Elvis Presley en Elvis, de Baz Luhrmann (2022); y Elizabeth Olsen interpreta a Wanda Maximoff, la Bruja Escarlata, en las películas de Marvel y en WandaVision (Netflix; FX; Warner Bros.; Marvel Studios; Wikipedia)."
+      },
+      {
+        "q": "¿Qué álbum de Kendrick Lamar ganó el Premio Pulitzer de Música de 2018?",
+        "options": [
+          "good kid, m.A.A.d city",
+          "To Pimp a Butterfly",
+          "DAMN.",
+          "Black Panther: The Album"
+        ],
+        "explain": "DAMN. ganó el Premio Pulitzer de Música, anunciado el 16 de abril de 2018, la primera vez que el premio fue a una obra ajena a la música clásica y al jazz. good kid, m.A.A.d city (2012) y To Pimp a Butterfly (2015) fueron muy elogiados pero no lo ganaron, y Black Panther: The Album (2018) era una banda sonora (Pulitzer Prizes; Wikipedia)."
+      },
+      {
+        "prompt": "Identifica a esta estrella de la NFL por las etapas de su carrera, en orden.",
+        "clues": [
+          "Brilló en Penn State y fue el número 2 del draft de la NFL de 2018, elegido por los New York Giants, y ganó el premio al Novato Ofensivo del Año.",
+          "Tras seis temporadas con los Giants, se fue como agente libre y firmó con los Philadelphia Eagles en marzo de 2024.",
+          "En su primera temporada en Filadelfia corrió más de 2.000 yardas, fue nombrado Jugador Ofensivo del Año y ganó el Super Bowl LIX."
+        ],
+        "answer": "Saquon Barkley",
+        "accept": [
+          "Saquon Barkley",
+          "Barkley",
+          "Saquon",
+          "Saquan Barkley",
+          "Saquon Barkly",
+          "Saquon Berkley",
+          "Sacquon Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Barkley Saquon",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
+        ],
+        "exactOnly": [
+          "Saquon",
+          "Barkley",
+          "Barkly",
+          "Barkely",
+          "Barkeley",
+          "Barklay",
+          "Berkley",
+          "Saquan",
+          "Sacquon",
+          "Saqon"
+        ],
+        "wrong": [
+          "charles barkley",
+          "derrick henry",
+          "christian mccaffrey",
+          "jalen hurts",
+          "barry sanders",
+          "josh jacobs",
+          "eagles",
+          "giants",
+          "saquon williams"
+        ],
+        "explain": "Saquon Barkley brilló en Penn State y fue el número 2 del draft de 2018, elegido por los New York Giants; ganó el premio al Novato Ofensivo del Año. Tras seis temporadas con los Giants firmó con los Philadelphia Eagles en marzo de 2024, corrió 2.005 yardas esa temporada, fue nombrado Jugador Ofensivo del Año y ganó el Super Bowl LIX en febrero de 2025 (NFL.com; Pro Football Reference; Wikipedia)."
+      }
     ]
 
   ], "thinkFast": [
@@ -6984,6 +7114,98 @@ window.CONTENT_ES = {
         "prompt": "Botánicamente hablando, ¿cuál NO es una baya?",
         "why": "Botánicamente, el plátano, la uva y el arándano son bayas verdaderas; la fresa no lo es"
       }
+    ],
+
+    // 2026-12-16.
+    [
+      {
+        "words": [
+          "Fémur",
+          "Esternón",
+          "Córnea",
+          "Escápula"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál NO es un hueso del cuerpo humano?",
+        "why": "La córnea es el tejido transparente de la parte delantera del ojo; el fémur, el esternón y la escápula son huesos"
+      },
+      {
+        "words": [
+          "Estambul",
+          "Ottawa",
+          "Canberra",
+          "Brasilia"
+        ],
+        "odd": 0,
+        "prompt": "¿Cuál NO es la capital de su país?",
+        "why": "Estambul es la ciudad más grande de Turquía, pero su capital es Ankara; Ottawa, Canberra y Brasilia son capitales nacionales"
+      },
+      { // approved by Luke Dec 15: row 3 (New Seven Wonders), replaces the bridge row (Hoover Dam)
+        "words": [
+          "Machu Picchu",
+          "Petra",
+          "Torre Eiffel",
+          "Coliseo"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál de estos NO es una de las Nuevas Siete Maravillas del Mundo?",
+        "why": "La Torre Eiffel no está en la lista; Machu Picchu, Petra y el Coliseo fueron elegidas Nuevas Siete Maravillas en 2007, junto con la Gran Muralla, Chichén Itzá, el Cristo Redentor y el Taj Mahal"
+      },
+      {
+        "words": [
+          "Roland Garros",
+          "Wimbledon",
+          "US Open",
+          "Indian Wells"
+        ],
+        "odd": 3,
+        "prompt": "¿Cuál de estos torneos NO es un Grand Slam de tenis?",
+        "why": "Indian Wells es un gran torneo en California, pero no es un Grand Slam; Roland Garros, Wimbledon y el US Open sí lo son"
+      },
+      { // approved by Luke Dec 15: easier row 5 (Beatles), replaces the Romance-language row
+        "words": [
+          "John Lennon",
+          "Paul McCartney",
+          "Mick Jagger",
+          "Ringo Starr"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál de ellos NO fue miembro de los Beatles?",
+        "why": "Mick Jagger es el cantante de los Rolling Stones; John Lennon, Paul McCartney y Ringo Starr fueron Beatles"
+      },
+      {
+        "words": [
+          "Bolivia",
+          "Etiopía",
+          "Paraguay",
+          "Uruguay"
+        ],
+        "odd": 3,
+        "prompt": "¿Cuál de estos países SÍ tiene salida al mar?",
+        "why": "Uruguay tiene costa en el Atlántico; Bolivia, Etiopía y Paraguay no tienen costa"
+      },
+      { // approved by Luke Dec 15: easier row 7 (Disney princesses), replaces the Jupiter-moon row
+        "words": [
+          "Ariel",
+          "Bella",
+          "Dorothy",
+          "Jasmín"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál de ellas NO es una princesa Disney?",
+        "why": "Dorothy es la protagonista de El mago de Oz; Ariel, Bella y Jasmín son princesas Disney"
+      },
+      {
+        "words": [
+          "Nairobi",
+          "Lima",
+          "Singapur",
+          "Yakarta"
+        ],
+        "odd": 2,
+        "prompt": "¿Cuál de estas ciudades NO está en el hemisferio sur?",
+        "why": "Singapur está a unos 1,3° al norte del ecuador; Nairobi, Lima y Yakarta están al sur"
+      }
     ]
  ]
 };
@@ -7040,4 +7262,11 @@ window.THINK_RIDDLES_ES["2026-12-15"] = {
   unit: "millas (mi)",
   source: "NASA",
   explain: "La distancia alrededor de la Tierra por el ecuador es de unas 24 901 millas (40 075 km) (Hoja de datos de la Tierra de la NASA)."
+};
+window.THINK_RIDDLES_ES["2026-12-16"] = {
+  q: "Tengo teclas, pero no abro ninguna cerradura. Tengo un espacio, pero no una habitación. Puedes darme Enter, pero nunca podrás entrar en mí. ¿Qué soy?",
+  answers: ["teclado", "el teclado", "un teclado", "mi teclado", "teclado de computadora", "el teclado de computadora", "un teclado de computadora", "teclado de la computadora", "teclado de laptop", "teclado de la laptop", "un teclado de laptop", "teclado de computadora portátil", "teclado de la computadora portátil", "teclado de la compu", "teclado de pc", "teclado de la pc", "teclado de ordenador", "teclados", "keyboard", "a keyboard", "the keyboard"],
+  aliases: [],
+  wrong: ["piano", "un piano", "computadora", "una computadora", "laptop", "una laptop", "computador", "ordenador", "portátil", "máquina de escribir", "una máquina de escribir", "llavero", "un llavero"],
+  explain: "El teclado. Sus teclas no abren ninguna cerradura, su barra espaciadora es un espacio sin habitación, y puedes presionar Enter pero nunca entrar."
 };

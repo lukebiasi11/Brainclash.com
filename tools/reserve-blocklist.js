@@ -60,7 +60,7 @@ const groups = [
   { label: "The echo riddle", why: "dec16-draft", terms: ["speak without a mouth", "hablo sin boca"] },
   { label: "Louisville and Croatia (Dec 16 pins)", why: "dec16-draft", terms: ["louisville", "dubrovnik", "croatia", "croacia"] }
 ];
-// Places already used (or in the Dec 16 draft / rejected) as World Rush pins: [lat, lon, name]. The fallback skips any pin within 300 km of one.
+// Places already used (or in the Dec 16 draft / rejected) as World Rush pins: [lat, lon, name]. The fallback skips any pin within 25 km of one (the same site). There is no wider distance rule against old pins.
 const pins = [
   [44.428, -110.5885, "Yellowstone National Park, USA"],
   [-25.3444, 131.0369, "Uluru, Australia"],

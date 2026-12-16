@@ -633,6 +633,31 @@
     "Pair found!": "¡Pareja!",
     "Misses {0} · −{1}": "Fallos {0} · −{1}",
     "Misses {0} · {1} free": "Fallos {0} · {1} gratis",
+    // Rule Breaker (Think Fast part 2 after the riddle, 2026-12-16). Neutral Latin American Spanish.
+    "Rule Breaker": "Caza la regla",
+    "Riddle + Rule Breaker": "Adivinanza + Caza la regla",
+    "Type your answer to the riddle ({0} points, {1} seconds). Then play Rule Breaker for up to {2} points.": "Escribe tu respuesta a la adivinanza ({0} puntos, {1} segundos). Luego juega Caza la regla por hasta {2} puntos.",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Caza la regla, por hasta {2} puntos.",
+    "Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.": "Caza la regla son cinco rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que sigue la regla. Un solo toque cada una, 25 segundos por ronda. Las rondas valen {0}, {1}, {2}, {3} y {4} puntos.",
+    "⏱ {0} seconds per round": "⏱ {0} segundos por ronda", "Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. The rounds are worth {0}, {1}, {2} and {3} points.": "Caza la regla son cuatro rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que también cumple la regla. Un toque por ronda. Las rondas valen {0}, {1}, {2} y {3} puntos.",
+    "Medium-hard": "Media-difícil",
+    "Round {0}": "Ronda {0}",
+    "Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.": "Cada ronda muestra 3 ejemplos que siguen una regla secreta. Elige la única opción que sigue la misma regla. Las rondas posteriores valen más.",
+    "Example: {0}": "Ejemplo: {0}",
+    "Start →": "Empezar →",
+    "Round {0} of {1} · {2} · {3} pts": "Ronda {0} de {1} · {2} · {3} pts",
+    "Riddle {0} + Rule Breaker {1}": "Adivinanza {0} + Caza la regla {1}",
+    "Find the hidden rule.": "Encuentra la regla escondida.",
+    "These three follow a secret rule. Tap the one that does too.": "Estas tres siguen una regla secreta. Toca la que también la cumple.",
+    "Rule Breaker · {0} pts": "Caza la regla · {0} pts",
+    "Round {0} of 3 · {1} · {2} pts": "Ronda {0} de 3 · {1} · {2} pts",
+    "⌨️ A–D or 1–4 · Enter or Space": "⌨️ A–D o 1–4 · Enter o Espacio",
+    "Examples": "Ejemplos",
+    "Choices": "Opciones",
+    "Picture {0}": "Imagen {0}",
+    "Choice {0}": "Opción {0}",
+    "Next round →": "Siguiente ronda →",
+    "Next puzzle →": "Siguiente acertijo →"
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };

@@ -12,7 +12,7 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 
 | Category | Fallback day |
 |---|---|
-| World Rush | 2 pins: one easy and one medium-hard famous sight, 300+ km from every used pin |
+| World Rush | 2 pins: one easy and one medium-hard famous sight; never a used place (same name, or within 25 km of a used pin), and 300+ km from the pins of the day before and the day after |
 | Time Warp | one timeline of 5 huge, familiar events (1996 or later, years 2+ apart) |
 | Spotlight | 3 questions (250 / 350 / 400) in 3 DIFFERENT clue styles (sports, film/TV, music) |
 | Word Nerd | the fixed 5-game cycle (Unscramble, Word Bridge, Clusters, Imposter, Anagram Rush) |
@@ -22,8 +22,8 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 
 1. **The reserve bank** (`reserve.js`, source `tools/reserve-source.js`): new current-format items kept apart from the old pools, EN + ES, every item `"approved": false`.
    The item for a date is picked by date alone (days since Dec 16), so pinning one date never shifts another. Anything the archive says was used (`reserve-used.js`:
-   pins, Time Warp events, Spotlight subjects, Word Nerd sets, Think Fast questions) is skipped, and a pin within 300 km of a used pin is skipped.
-   The reserve is **7 complete days** (Dec 16 to Dec 22: World Rush, Time Warp, Spotlight, Think Fast part 1) plus the first Word Nerd cycle and a second Imposter and Anagram Rush set (`RESERVE_BANK.word2`, played on Dec 21 and Dec 22), so a week passes before any archived day is reused. Part 1 types rotate riddle, sequence, guesstimate, riddle, guesstimate, riddle, sequence.
+   pins, Time Warp events, Spotlight subjects, Word Nerd sets, Think Fast questions) is skipped, and a pin that repeats a used place (same name, or within 25 km of a used pin) is skipped. The only distance rule is between back-to-back days: a day's pins are 300+ km from the pins of the day before and the day after (a test checks every date).
+   The reserve is **7 complete days** (World Rush, Time Warp, Spotlight, Think Fast part 1). Reserve day 1 belongs to Dec 16, which PR #227 pins (riddle + Rule Breaker), so it is never dealt; Dec 17 to Dec 22 play reserve days 2 to 7 plus the first Word Nerd cycle and a second Imposter and Anagram Rush set (`RESERVE_BANK.word2`, played on Dec 21 and Dec 22), so a week passes before any archived day is reused. From Dec 17 the part 1 types run sequence, guesstimate, riddle, guesstimate, riddle, sequence, then the archive reuse (part 1 never has the same type as the day before, and Dec 16 is a riddle).
 2. **When a category's reserve runs out**, the day reuses the OLDEST current-format archived days (Dec 9 on: `FallbackDay.REUSE_DAYS`), in order, then repeats. Word Nerd reuses the
    archived set for that game (`RESERVE_REUSE.word`). The old pool is never read, and a test enforces it with the reserve emptied.
 3. **Think Fast recency**: part 1 never has the same type as yesterday, a number sequence never has another in the 4 days before it, and part 2 is the first game in a date-rotated
@@ -36,7 +36,7 @@ from Oct 23 to Dec 15 resolves to, taken from main before this change).
 - used: YouTube, the gadgets / tech Time Warp theme, Princess Diana, Facebook launch, first iPhone / iPod, Brexit, COVID, Katrina, bin Laden, ChatGPT, Cubs World Series, Pokémon GO, Deep Blue, Pope Francis, royal weddings, Obama inauguration, Y2K / the millennium, Florida recount, Beijing Olympics, Chilean miners, 2017 eclipse, Brady's seventh Super Bowl, Thai cave rescue
 - rejected: Notre-Dame fire, Queen Elizabeth II's death, memes, Ever Given, Titan submersible, Concorde, Harry & Meghan, Sabrina Carpenter, Victoria Falls
 - never: Berlin Wall, Lehman Brothers, Nelson Mandela
-- Dec 16 draft: Yellowstone, Uluru, euro banknotes and coins, BP spill, Sandy, Ice Bucket Challenge, Biden 2020, Kendrick Lamar, Saquon Barkley, Daniel Radcliffe, Millie Bobby Brown, Hugh Jackman, Jason Momoa, the echo riddle, Louisville and Croatia (the Dec 16 pins, treated as used; a test also checks every reserve pin against every used and pool pin by name and 300 km). The Dec 16 draft plays Memory Match, so the fallback pins Dec 16 part 2 to Memory Match (`DRAFT_GAME`) and Dec 17 to 19 can never deal it.
+- Dec 16 draft: Yellowstone, Uluru, euro banknotes and coins, BP spill, Sandy, Ice Bucket Challenge, Biden 2020, Kendrick Lamar, Saquon Barkley, Daniel Radcliffe, Millie Bobby Brown, Hugh Jackman, Jason Momoa, the echo riddle, Louisville and Croatia (the Dec 16 pins, treated as used; a test also checks every reserve pin against every used and pool pin by name and within 25 km). Dec 16 is pinned (riddle + Rule Breaker 750, no Reaction Tap or Memory Match), so the fallback never builds it. With nothing pinned for Dec 17 the fallback deals Dec 17 a number sequence + Reaction Tap, Dec 18 a guesstimate + Track the Dot, Dec 19 a riddle + Path Recall and Dec 20 a guesstimate + Memory Match. Pin Dec 17 to override any of it.
 
 The emergency reuse days (Dec 9 to Dec 15) are archived live days, so they replay whatever ran on them. Dec 10, Dec 11 and Dec 15 include already-used topics (COVID, bin Laden, Obama, Y2K, Cubs, Beijing, recount, Chilean miners, eclipse, Brady). That path only runs once the reserve is out, so keep the reserve topped up.
 
@@ -51,7 +51,7 @@ Rebuilds `reserve.js` from `tools/reserve-source.js` and `reserve-used.js` from 
 ## Tests
 
 `node tools/fallback-day.test.js`: reserve content rules (including a brute-force proof that each Clusters set has exactly one solution in EN and ES, and the original content checker), every
-date from Dec 16, 2026 to Dec 31, 2027, ES, the reserve-empty case, used-item skipping, the Rule Breaker interplay and the main-vs-branch hash check.
+date from Dec 17, 2026 (Dec 16 is pinned) to Dec 31, 2027, ES, the reserve-empty case, used-item skipping, the Rule Breaker interplay and the main-vs-branch hash check.
 `node tools/schedule-dump.js --root DIR` prints what every date resolves to (used for the main-vs-branch diff).
 
 ## Approving reserve content
