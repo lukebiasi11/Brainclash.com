@@ -6,7 +6,7 @@ Last updated in the site config: 2026-11-22. The public board stays off until LE
 
 ## English
 
-Last updated: November 30, 2026
+Last updated: December 17, 2026
 
 If this changes, we'll update this notice and the date above.
 
@@ -26,7 +26,11 @@ If you skip the nickname, your score and rank may still appear on the public dai
 
 Our hosting providers (GitHub Pages and Supabase) receive technical data such as your IP address to deliver the site.
 
-We don't sell or share this data, and there are no ads or third-party analytics.
+We don't sell or share this data, and there are no ads.
+
+We use GoatCounter, a privacy-friendly analytics service, to count visits and a few gameplay events: starting the daily game, finishing each category, finishing the daily game, and tapping Share, Copy or Post to X. This helps us see how many people play and where they stop.
+
+GoatCounter doesn't use cookies or advertising trackers. These counts are aggregate only: we don't send your nickname, scores, random ID or any other personal data with them, and they aren't linked to you.
 
 The site doesn't respond differently to Do Not Track signals.
 
@@ -58,7 +62,7 @@ Contact: [thedailydosetrivia@gmail.com](mailto:thedailydosetrivia@gmail.com)
 
 ## Español (Latinoamérica)
 
-Última actualización: 30 de noviembre de 2026
+Última actualización: 17 de diciembre de 2026
 
 Si esto cambia, vamos a actualizar este aviso y la fecha de arriba.
 
@@ -78,7 +82,11 @@ Si no agregas un apodo, tu puntaje y tu lugar pueden aparecer en la clasificaci�
 
 Nuestros proveedores de alojamiento (GitHub Pages y Supabase) reciben datos técnicos, como tu dirección IP, para entregar el sitio.
 
-No vendemos ni compartimos estos datos, y no hay anuncios ni analítica de terceros.
+No vendemos ni compartimos estos datos, y no hay anuncios.
+
+Usamos GoatCounter, un servicio de analítica que respeta la privacidad, para contar las visitas y algunos eventos del juego: empezar el juego del día, terminar cada categoría, terminar el juego del día y tocar Compartir, Copiar o Publicar en X. Esto nos ayuda a ver cuántas personas juegan y dónde dejan de jugar.
+
+GoatCounter no usa cookies ni rastreadores publicitarios. Estos conteos son solo agregados: no enviamos con ellos tu apodo, tus puntajes, tu identificador al azar ni ningún otro dato personal, y no están vinculados a ti.
 
 El sitio no responde de forma distinta a las señales de No rastrear.
 

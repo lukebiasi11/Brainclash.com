@@ -65,12 +65,25 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <link rel="stylesheet" href="style.css?v=sweep3">
 <link rel="stylesheet" href="xmas.css?v=xmas2">
 <script src="xmas.js?v=xmas2"></script>
+<!-- GoatCounter: cookie-free, aggregate analytics. Loaded only on the public site, so githack previews,
+     local copies and automated tests never send hits. GoatCounter skips localhost/file:// by itself. -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (h !== "dailydosetrivia.com" && h !== "www.dailydosetrivia.com" && h !== "lukebiasi11.github.io") return;
+  if (/[?&](preview|tester|dgtest)(=|&|$)/.test(location.search)) return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://dailydosetrivia.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <div class="bg-wrap" aria-hidden="true"><div class="bg-grid"></div></div>
 <nav class="top"><a class="brand" href="#" onclick="return false"><span class="bolt">⚡</span>DAILY<b>DOSE</b></a><span class="beta">BETA</span></nav>
 <main id="app"></main>
-<footer class="site-footer"><span>Map data: Natural Earth. Imagery: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).</span> <span>Not affiliated with or endorsed by any league, team, or player. Team names are trademarks of their owners.</span> <span><a href="privacy.html?v=dec1a" data-privacy>Privacy</a></span></footer>
+<footer class="site-footer"><span>Map data: Natural Earth. Imagery: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).</span> <span>Not affiliated with or endorsed by any league, team, or player. Team names are trademarks of their owners.</span> <span><a href="privacy.html?v=gc1" data-privacy>Privacy</a></span></footer>
 <noscript>Daily Dose needs JavaScript.</noscript>
 <script src="vendor/d3-array-shim.js"></script>
 <script src="vendor/d3-geo/d3-geo.min.js"></script>
@@ -84,7 +97,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="assets/hist-photos.js"></script>
 <script src="answers.js?v=dec9c"></script>
-<script src="i18n.js?v=nopic1"></script>
+<script src="i18n.js?v=gc1"></script>
 <script src="graph-history.js?v=g2local1"></script>
 <script src="field-config.js?v=sweep3"></script>
 <script src="field-compare.js?v=d5pt5"></script>
@@ -102,7 +115,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <script src="city-street.js?v=dec8b"></script>
 <script src="rule-breaker.js?v=nopic1"></script>
 <script src="xmas-fx.js?v=xmas2"></script>
-<script src="app.js?v=sweep3"></script>
+<script src="app.js?v=gc1"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="has-fallback.js?v=sweep3"></script>
 </body>
