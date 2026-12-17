@@ -62,6 +62,23 @@
     "No toques los círculos rojos. Restan puntos."
   ];
   const INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points. Up to 1,000 points.";
+  // Drifting targets (opt-in per day; Dec 18, 2026 demo):
+  // Round 1 stays static (0 px/s). Round 2 drifts smoothly across the board (95 px/s).
+  // Round 3 speeds up (165 px/s; red decoys 175 px/s aimed across blue target paths).
+  // Drift stays active under prefers-reduced-motion so gameplay and scoring stay fair; toasts still respect it.
+  const DRIFT = {
+    arcade: {
+      id: "arcade",
+      speeds: [0, 95, 165],
+      decoySpeeds: [0, 95, 175],
+      crossDecoys: [false, false, true],
+      touchSlop: 8
+    }
+  };
+  const DAY_DRIFT = {
+    "2026-12-18": "arcade"
+  };
+  const DRIFT_INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. In rounds 2 and 3 they start drifting, and red decoys cross their path: tapping red costs points. Up to 1,000 points.";
 
   // Current-format fallback (fallback-day.js) can schedule Reaction Tap on a date that is not in DAYS.
   function fbOn(key) { return !!(root.FallbackDay && typeof root.FallbackDay.game === "function" && root.FallbackDay.game(key) === "reaction"); }
@@ -96,6 +113,47 @@
   }
   function hitSize(size) {
     return Math.max(MIN_TOUCH, Number(size) || 0);
+  }
+  function driftFor(key) {
+    const id = DAY_DRIFT[key];
+    return id ? (DRIFT[id] || null) : null;
+  }
+  function driftOn(key) { return !!driftFor(key); }
+  function introFor(key) { return driftOn(key) ? DRIFT_INTRO : INTRO; }
+  function driftSpeedFor(index, kind, drift) {
+    if (!drift) return 0;
+    const arr = kind === "bad" ? drift.decoySpeeds : drift.speeds;
+    return Number(arr && arr[index]) || 0;
+  }
+  function hitSizeFor(circle, drift) {
+    const base = hitSize(circle && circle.size);
+    if (drift && circle && circle.kind === "good" && (Number(circle.speed) || 0) > 0) {
+      return base + (Number(drift.touchSlop) || 0);
+    }
+    return base;
+  }
+  // Elastic reflection along one axis, closed-form in elapsed seconds so motion is frame-rate independent
+  // and circles never drift outside [min, max].
+  function bounceAxis(p0, v, dtSec, min, max) {
+    const clamped = Math.max(min, Math.min(max, p0));
+    const span = max - min;
+    if (span <= 0 || !v || dtSec <= 0) return clamped;
+    const period = 2 * span;
+    let m = (((clamped - min) + v * dtSec) % period + period) % period;
+    if (m > span) m = period - m;
+    return min + m;
+  }
+  function posAt(circle, ageMs, width, height, pad) {
+    const dt = Math.max(0, Number(ageMs) || 0) / 1000;
+    const r = pad != null ? pad : (circle.r != null ? circle.r : (Number(circle.size) || 0) / 2);
+    const minX = Math.min(r, width / 2);
+    const maxX = Math.max(minX, width - minX);
+    const minY = Math.min(r, height / 2);
+    const maxY = Math.max(minY, height - minY);
+    return {
+      x: bounceAxis(circle.x, circle.vx || 0, dt, minX, maxX),
+      y: bounceAxis(circle.y, circle.vy || 0, dt, minY, maxY)
+    };
   }
   function playFor(key) {
     const plan = dayPlan(key);
@@ -136,7 +194,7 @@
   }
   function rngFor(seed, name) { return mulberry32(xmur3(String(seed) + "|" + name)()); }
 
-  function planRound(seed, index, width, height, timing) {
+  function planRound(seed, index, width, height, timing, drift) {
     const spec = ROUNDS[index];
     if (!spec) return null;
     const usedTiming = timing || TIMING.standard;
@@ -179,7 +237,95 @@
         x: best.x, y: best.y
       });
     });
-    return { index: index, spec: spec, width: w, height: h, life: life, every: every, timing: usedTiming.id, circles: placed };
+    if (drift) {
+      const drng = rngFor(seed, "drift" + index);
+      const blueSpeed = driftSpeedFor(index, "good", drift);
+      const decoySpeed = driftSpeedFor(index, "bad", drift);
+      const cross = !!(drift.crossDecoys && drift.crossDecoys[index]);
+      const bluePad = (hitSize(spec.size) + (blueSpeed > 0 ? (Number(drift.touchSlop) || 0) : 0)) / 2;
+      const decoyPad = hitSize(spec.size) / 2;
+      // Assign straight-line velocities to all blue targets first (and to red decoys if not crossing).
+      for (let i = 0; i < placed.length; i++) {
+        const c = placed[i];
+        const spd = c.kind === "bad" ? decoySpeed : blueSpeed;
+        if (spd <= 0) {
+          c.vx = 0; c.vy = 0; c.speed = 0;
+        } else if (c.kind === "good" || !cross) {
+          const ang = drng() * Math.PI * 2;
+          c.vx = Math.cos(ang) * spd;
+          c.vy = Math.sin(ang) * spd;
+          c.speed = spd;
+          // Ensure initial spawn stays inside the hit-box bounce margin.
+          const pad = c.kind === "good" ? bluePad : decoyPad;
+          c.x = Math.max(Math.min(pad, w / 2), Math.min(Math.max(Math.min(pad, w / 2), w - pad), c.x));
+          c.y = Math.max(Math.min(pad, h / 2), Math.min(Math.max(Math.min(pad, h / 2), h - pad), c.y));
+        }
+      }
+      // Round 3 arcade twist: aim each red decoy across the path of an overlapping blue target.
+      if (cross && decoySpeed > 0) {
+        for (let i = 0; i < placed.length; i++) {
+          const d = placed[i];
+          if (d.kind !== "bad") continue;
+          let targetIdx = -1;
+          let bestScore = Infinity;
+          for (let j = 0; j < placed.length; j++) {
+            const b = placed[j];
+            if (b.kind !== "good") continue;
+            const ovStart = Math.max(d.at, b.at);
+            const ovEnd = Math.min(d.at + d.life, b.at + b.life);
+            if (ovEnd <= ovStart) continue;
+            // Prefer an upcoming blue target so the red decoy sweeps across its path as it appears.
+            const upcoming = b.at > d.at ? 0 : 10000;
+            const gap = Math.abs(b.at - d.at);
+            if (upcoming + gap < bestScore) { bestScore = upcoming + gap; targetIdx = j; }
+          }
+          if (targetIdx >= 0) {
+            const b = placed[targetIdx];
+            const ovStart = Math.max(d.at, b.at);
+            const ovEnd = Math.min(d.at + d.life, b.at + b.life);
+            const tCross = (ovStart + ovEnd) / 2;
+            const bp = posAt(b, tCross - b.at, w, h, bluePad);
+            const travel = decoySpeed * Math.max(0.08, (tCross - d.at) / 1000);
+            const bAng = Math.atan2(b.vy || 0, b.vx || 1);
+            const minX = Math.min(decoyPad, w / 2), maxX = Math.max(minX, w - minX);
+            const minY = Math.min(decoyPad, h / 2), maxY = Math.max(minY, h - minY);
+            let chosen = null;
+            for (let attempt = 0; attempt < 24; attempt++) {
+              const side = attempt % 2 === 0 ? 1 : -1;
+              const crossAng = bAng + side * (Math.PI / 3 + drng() * (Math.PI / 3));
+              const sx = bp.x - Math.cos(crossAng) * travel;
+              const sy = bp.y - Math.sin(crossAng) * travel;
+              if (sx < minX || sx > maxX || sy < minY || sy > maxY) continue;
+              let clashes = false;
+              for (let p = 0; p < placed.length; p++) {
+                if (p === i) continue;
+                const other = placed[p];
+                if (d.at < other.at || d.at >= other.at + other.life) continue;
+                const op = posAt(other, d.at - other.at, w, h, other.kind === "good" ? bluePad : decoyPad);
+                if (Math.hypot(op.x - sx, op.y - sy) < decoyPad + (other.kind === "good" ? bluePad : decoyPad) + 8) {
+                  clashes = true; break;
+                }
+              }
+              if (!clashes) { chosen = { x: sx, y: sy }; break; }
+            }
+            if (chosen) { d.x = chosen.x; d.y = chosen.y; }
+            const dx = bp.x - d.x, dy = bp.y - d.y;
+            const dist = Math.hypot(dx, dy);
+            const ang = dist > 1 ? Math.atan2(dy, dx) : drng() * Math.PI * 2;
+            d.vx = Math.cos(ang) * decoySpeed;
+            d.vy = Math.sin(ang) * decoySpeed;
+            d.speed = decoySpeed;
+            d.crosses = targetIdx;
+          } else {
+            const ang = drng() * Math.PI * 2;
+            d.vx = Math.cos(ang) * decoySpeed;
+            d.vy = Math.sin(ang) * decoySpeed;
+            d.speed = decoySpeed;
+          }
+        }
+      }
+    }
+    return { index: index, spec: spec, width: w, height: h, life: life, every: every, timing: usedTiming.id, drift: drift ? drift.id : null, circles: placed };
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -316,7 +462,8 @@
     await new Promise(r => nextFrame(() => nextFrame(r)));
     const width = arena.clientWidth || arena.getBoundingClientRect().width || 340;
     const height = arena.clientHeight || arena.getBoundingClientRect().height || 280;
-    const plan = planRound(seed, index, width, height, timingFor(env && env.day));
+    const drift = driftFor(env && env.day);
+    const plan = planRound(seed, index, width, height, timingFor(env && env.day), drift);
     // Re-measured every frame: rotating the phone or the address bar resizing the arena moves
     // the circles with it, so none end up clipped outside the arena.
     let curW = width, curH = height;
@@ -327,6 +474,8 @@
     arena.setAttribute("data-rt-round", String(index + 1));
     arena.setAttribute("data-rt-targets", String(spec.targets));
     arena.setAttribute("data-rt-decoys", String(spec.decoys));
+    arena.setAttribute("data-rt-drift", drift ? drift.id : "");
+    arena.setAttribute("data-rt-speed", String(driftSpeedFor(index, "good", drift)));
     let hits = 0;
     let reds = 0;
     const live = [];
@@ -343,18 +492,25 @@
       for (let i = 0; i < soFar.length; i++) sum += Number(soFar[i]) || 0;
       env.onRound(sum);
     }
-    function place(dot, remain) {
-      const hit = hitSize(dot.size);
+    function place(dot, remain, age) {
+      const hit = hitSizeFor(dot, drift);
       const vis = visualSize(dot.size, remain);
       const half = hit / 2;
-      const x = Math.max(half, Math.min(curW - half, dot.x * (curW / plan.width)));
-      const y = Math.max(half, Math.min(curH - half, dot.y * (curH / plan.height)));
-      // The button stays at full size so the tap target does not shrink.
-      // Only the inner disc shrinks, down to 35% like the practice Page.
+      const p = dot.speed > 0 ? posAt(dot, age || 0, plan.width, plan.height, half) : dot;
+      const x = Math.max(half, Math.min(curW - half, p.x * (curW / plan.width)));
+      const y = Math.max(half, Math.min(curH - half, p.y * (curH / plan.height)));
+      // The button stays at full size (+ small touch slop on drifting blue targets) so the tap target
+      // stays fair on 360-375px phones. Only the inner disc shrinks, down to 35% like the practice Page.
       dot.el.style.width = hit + "px";
       dot.el.style.height = hit + "px";
-      dot.el.style.left = (x - hit / 2) + "px";
-      dot.el.style.top = (y - hit / 2) + "px";
+      if (dot.speed > 0) {
+        dot.el.style.left = "0px";
+        dot.el.style.top = "0px";
+        dot.el.style.transform = "translate3d(" + (x - half).toFixed(2) + "px," + (y - half).toFixed(2) + "px,0)";
+      } else {
+        dot.el.style.left = (x - half) + "px";
+        dot.el.style.top = (y - half) + "px";
+      }
       if (dot.vis) {
         dot.vis.style.width = vis + "px";
         dot.vis.style.height = vis + "px";
@@ -372,9 +528,11 @@
       setTimeout(() => { if (dot.el.parentNode) dot.el.remove(); }, 120);
     }
 
+    let stopped = false;
     await new Promise(res => {
+      const done = () => { if (stopped) return; stopped = true; if (frame && typeof cancelAnimationFrame === "function") try { cancelAnimationFrame(frame); } catch (e) {} res(); };
       const step = () => {
-        if (!connected(arena)) { res(); return; }
+        if (stopped || !connected(arena)) { done(); return; }
         if (clock.paused()) { frame = nextFrame(step); return; }
         const t = clock.now() - started;
         measure();
@@ -391,8 +549,9 @@
           // A circle drawn late (slow phone, busy frame) still gets its whole lifetime on screen.
           const bornAt = Math.max(c.at, t);
           if (bornAt + c.life + 40 > finishAt) finishAt = bornAt + c.life + 40;
-          const dot = { el: el, vis: vis, x: c.x, y: c.y, size: c.size, at: bornAt, life: c.life, kind: c.kind, done: false };
-          place(dot, 1);
+          const dot = { el: el, vis: vis, x: c.x, y: c.y, vx: c.vx || 0, vy: c.vy || 0, speed: c.speed || 0, r: c.r, size: c.size, at: bornAt, life: c.life, kind: c.kind, done: false };
+          if (dot.speed > 0) el.style.willChange = "transform";
+          place(dot, 1, 0);
           const off = bindTap(el, ev => {
             if (ev && ev.preventDefault) ev.preventDefault();
             if (ev && ev.stopPropagation) ev.stopPropagation();
@@ -413,9 +572,9 @@
           const age = t - dot.at;
           const remain = age >= dot.life ? 0 : 1 - age / dot.life;
           if (remain <= 0) { dot.done = true; if (dot.off) dot.off(); dot.el.remove(); }
-          else place(dot, remain);
+          else place(dot, remain, age);
         }
-        if (t >= finishAt && spawned >= plan.circles.length) { res(); return; }
+        if (t >= finishAt && spawned >= plan.circles.length) { done(); return; }
         frame = nextFrame(step);
       };
       frame = nextFrame(step);
@@ -479,9 +638,12 @@
     DAY: DAY, DAYS: DAYS, ROUNDS: ROUNDS, MIN_TOUCH: MIN_TOUCH,
     LEAD_MS: LEAD_MS, VIS_MIN: VIS_MIN, VIS_FLOOR: VIS_FLOOR,
     TIMING: TIMING, DAY_TIMING: DAY_TIMING,
+    DRIFT: DRIFT, DAY_DRIFT: DAY_DRIFT, DRIFT_INTRO: DRIFT_INTRO,
     HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, scaleOf: scaleOf, roundPts: roundPts,
-    timingFor: timingFor, lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize,
+    timingFor: timingFor, driftFor: driftFor, driftOn: driftOn, driftSpeedFor: driftSpeedFor, introFor: introFor,
+    lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize, hitSizeFor: hitSizeFor,
+    bounceAxis: bounceAxis, posAt: posAt,
     scoreRound: scoreRound, scoreTotal: scoreTotal,
     rngFor: rngFor, planRound: planRound, makeClock: makeClock, run: run
   };
