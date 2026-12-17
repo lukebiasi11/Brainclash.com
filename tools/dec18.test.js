@@ -87,6 +87,7 @@ t("dec18 Q1 reveal ladder: Ja Morant, 3 clues, name not in the clues or prompt",
   const rp = A.splitAccept(rq.accept);
   const rO = { aliases: rp.aliases, given: [].concat(rp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: rq.person, wrong: rq.wrong };
   ["Ja Morant", "ja morant", "Morant", "Jah Morant", "Jay Morant", "Ja Morrant", "Ja Morante"].forEach(x => t("dec18 " + lang + " Morant accepts " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), true));
+  ["orant", "morannt", "morent"].forEach(x => t("dec18 " + lang + " Morant accepts misspelling " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), true));
   ["Ja", "ja", "Zion Williamson", "LaMelo Ball", ""].forEach(x => t("dec18 " + lang + " Morant rejects " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), false));
 });
 t("dec18 Q2 match: Succession Roy family, 4 actors, pairs valid", [/^The Roy family of Succession/.test(sp[1].q), sp[1].left.join("/"), sp[1].right.join("/"), sp[1].pairs.slice().sort().join(), sp[1].left.map((l, i) => l + "=" + sp[1].right[sp[1].pairs[i]]).join(", ")].join(" | "), "true | Brian Cox/Jeremy Strong/Kieran Culkin/Sarah Snook | Roman Roy/Shiv Roy/Logan Roy/Kendall Roy | 0,1,2,3 | Brian Cox=Logan Roy, Jeremy Strong=Kendall Roy, Kieran Culkin=Roman Roy, Sarah Snook=Shiv Roy");
@@ -99,7 +100,7 @@ t("dec18 Spotlight subjects (Ja Morant, Succession Roy family, SZA) never used b
 // ---------- Word Nerd ----------
 t("dec18 Word Nerd is Unscramble with the new set 15", [set.wordGame.id, set.wordFlip.map(x => x[0]).join(",")].join(" | "), "flip | ROCKET,HONEST,TIMID,PIANO,CANYON,RAPID");
 t("dec18 Unscramble ES set", setEs.wordFlip.map(x => x[0]).join(","), "COHETE,HONESTO,TÍMIDO,PIANO,CAÑÓN,VELOZ");
-t("dec18 Unscramble hint types match the Dec 13 pattern (definition, synonym, antonym, riddle, definition, synonym)", [set.wordFlip.map(x => x[1]).join(), setEs.wordFlip.map(x => x[1]).join()].join(" | "), "definition,synonym,antonym,riddle,definition,synonym | definition,synonym,antonym,riddle,definition,synonym");
+t("dec18 Unscramble hint types match the Dec 13 pattern (definition, synonym, antonym, riddle, definition, synonym)", [set.wordFlip.map(x => x[1]).join(), setEs.wordFlip.map(x => x[1]).join()].join(" | "), "definition,synonym,antonym,definition,definition,synonym | definition,synonym,antonym,definition,definition,synonym");
 t("Word Nerd cycle Dec 13-19: flip, bridge, conn, odd, anag, flip, bridge", ["2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"].map(k => B.getDailySet(k).wordGame.id).join(), "flip,bridge,conn,odd,anag,flip,bridge");
 const usedWords = new Set();
 C.wordFlip.forEach((s, i) => { if (i !== 15) s.forEach(x => usedWords.add(x[0])); });

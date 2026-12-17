@@ -5642,7 +5642,7 @@ window.CONTENT_ES = {
      {
       "prompt": "Identifica a esta estrella de la NBA por las pistas de su carrera.",
       "clues": [
-       "Jugó básquetbol universitario en Murray State, donde fue nombrado Jugador del Año de la Ohio Valley Conference dos veces.",
+       "Jugó básquetbol universitario en Murray State, donde fue nombrado Jugador del Año de la Ohio Valley Conference en 2019.",
        "Los Memphis Grizzlies lo eligieron en el segundo lugar del draft de la NBA de 2019, y ganó el premio al Novato del Año en 2020.",
        "Este base de grandes clavadas ganó el premio al Jugador Más Mejorado en 2022 y fue elegido para el Juego de Estrellas ese año y el siguiente."
       ],
@@ -5659,7 +5659,10 @@ window.CONTENT_ES = {
        "Jay Morant",
        "Morante",
        "Morrant",
-       "Morantt"
+       "Morantt",
+       "orant",
+       "morannt",
+       "morent"
       ],
       "exactOnly": [
        "Morant",
@@ -5679,7 +5682,7 @@ window.CONTENT_ES = {
        "memphis",
        "grizzlies"
       ],
-      "explain": "Ja Morant jugó en Murray State, donde fue Jugador del Año de la Ohio Valley Conference en 2018 y 2019, y los Memphis Grizzlies lo eligieron en el segundo lugar del draft de 2019. Fue nombrado Novato del Año en 2020 y Jugador Más Mejorado en 2022, y fue All-Star en 2022 y 2023 (NBA.com; Murray State Athletics; Wikipedia)."
+      "explain": "Ja Morant jugó en Murray State, donde fue Jugador del Año de la Ohio Valley Conference en 2019, y los Memphis Grizzlies lo eligieron en el segundo lugar del draft de 2019. Fue nombrado Novato del Año en 2020 y Jugador Más Mejorado en 2022, y fue All-Star en 2022 y 2023 (NBA.com; Murray State Athletics; Wikipedia)."
      },
      {
       "q": "La familia Roy de Succession: relaciona a cada actor con el personaje que interpreta.",
@@ -6787,7 +6790,7 @@ window.CONTENT_ES = {
    ]
   ],
   // 2026-12-18 (draft): Unscramble set 15.
-  [["COHETE","definition","Vehículo que despega hacia el espacio"],["HONESTO","synonym","Sincero, que dice la verdad"],["TÍMIDO","antonym","Lo contrario de valiente"],["PIANO","riddle","Tengo teclas, pero no puedo abrir cerraduras"],["CAÑÓN","definition","Valle profundo y estrecho, de paredes empinadas"],["VELOZ","synonym","Rápido, ligero"]]
+  [["COHETE","definition","Vehículo que despega hacia el espacio"],["HONESTO","synonym","Sincero, que dice la verdad"],["TÍMIDO","antonym","Lo contrario de audaz"],["PIANO","definition","Instrumento grande con teclas blancas y negras"],["CAÑÓN","definition","Valle profundo y estrecho, de paredes empinadas"],["VELOZ","synonym","Muy rápido"]]
  ],
  "connections": [
   {

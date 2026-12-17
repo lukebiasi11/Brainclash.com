@@ -6692,7 +6692,7 @@ window.CONTENT = {
       "visual": "🏀",
       "prompt": "Name this NBA star from his career clues.",
       "clues": [
-       "He played college basketball at Murray State, where he was named Ohio Valley Conference Player of the Year twice.",
+       "He played college basketball at Murray State, where he was named Ohio Valley Conference Player of the Year in 2019.",
        "The Memphis Grizzlies picked him second overall in the 2019 NBA draft, and he won Rookie of the Year in 2020.",
        "This high-flying point guard won Most Improved Player in 2022 and made the All-Star team that year and the next."
       ],
@@ -6710,7 +6710,10 @@ window.CONTENT = {
        "Morante",
        "Morrant",
        "Morantt",
-       "Ja Morant "
+       "Ja Morant ",
+       "orant",
+       "morannt",
+       "morent"
       ],
       "exactOnly": [
        "Morant",
@@ -6729,7 +6732,7 @@ window.CONTENT = {
        "kobe bryant",
        "memphis"
       ],
-      "explain": "Ja Morant played at Murray State, winning Ohio Valley Conference Player of the Year in 2018 and 2019, and the Memphis Grizzlies drafted him second overall in 2019. He was named Rookie of the Year in 2020 and Most Improved Player in 2022, and he was an All-Star in 2022 and 2023 (NBA.com; Murray State Athletics; Wikipedia)."
+      "explain": "Ja Morant played at Murray State, winning Ohio Valley Conference Player of the Year in 2019, and the Memphis Grizzlies drafted him second overall in 2019. He was named Rookie of the Year in 2020 and Most Improved Player in 2022, and he was an All-Star in 2022 and 2023 (NBA.com; Murray State Athletics; Wikipedia)."
      },
      {
       "type": "match",
@@ -6943,8 +6946,8 @@ window.CONTENT = {
      ],
      [
       "PIANO",
-      "riddle",
-      "I have keys but cannot open locks"
+      "definition",
+      "A large instrument with black and white keys"
      ],
      [
       "CANYON",
