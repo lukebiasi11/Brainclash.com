@@ -892,8 +892,20 @@ window.CONTENT_ES = {
           "name": "Parque Nacional de los Lagos de Plitvice, Croacia"
         }
       ]
-    }
+    },
 
+
+    // 2026-12-17 (draft).
+{
+      "pins": [
+        {
+          "name": "Gran Cañón, Arizona, EE. UU."
+        },
+        {
+          "name": "Stonehenge, Inglaterra"
+        }
+      ]
+    }
   ], "history": [
   null,
   null,
@@ -2966,8 +2978,41 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Los billetes y monedas de euro entraron en circulación en 12 países europeos el 1 de enero de 2002 (Banco Central Europeo). La plataforma Deepwater Horizon explotó en el golfo de México el 20 de abril de 2010 y el pozo de BP no se selló hasta el 15 de julio de 2010 (NOAA). La supertormenta Sandy tocó tierra cerca de Atlantic City, Nueva Jersey, el 29 de octubre de 2012 (Servicio Meteorológico Nacional). El desafío del balde de agua helada contra la ELA se volvió viral en julio y agosto de 2014, después de que Pete Frates publicara su video del desafío el 31 de julio de 2014 (ALS Association). Las cadenas proyectaron a Joe Biden como ganador de las elecciones presidenciales de EE. UU. el 7 de noviembre de 2020, cuatro días después del día de las elecciones (Associated Press)."
-    }
+    },
 
+
+    // 2026-12-17 (draft).
+{
+      "theme": "Estrenos, campeones y finales de la pantalla grande",
+      "events": [
+        [
+          null,
+          "Survivor se estrena en CBS y da inicio al auge de la telerrealidad",
+          null
+        ],
+        [
+          null,
+          "Spider-Man llega a los cines, con Tobey Maguire como el superhéroe lanzatelarañas",
+          null
+        ],
+        [
+          null,
+          "Los Juegos Olímpicos de Londres se inauguran con una ceremonia espectacular",
+          null
+        ],
+        [
+          null,
+          "Avengers: Endgame llega a los cines y rompe el récord de taquilla del fin de semana de estreno",
+          null
+        ],
+        [
+          null,
+          "Argentina vence a Francia en penales y gana el Mundial, y Lionel Messi levanta la copa",
+          null
+        ]
+      ],
+      "explain": "Survivor se estrenó en CBS el 31 de mayo de 2000 (CBS; Wikipedia). Spider-Man, con Tobey Maguire, se estrenó en los cines de EE. UU. el 3 de mayo de 2002 (Sony Pictures; Box Office Mojo; Wikipedia). Los Juegos Olímpicos de Londres 2012 se inauguraron con la ceremonia de apertura en el Estadio Olímpico el 27 de julio de 2012 (Londres 2012; Wikipedia). Avengers: Endgame se estrenó en EE. UU. el 26 de abril de 2019 y estableció un récord mundial de taquilla de unos 1.200 millones de dólares en su primer fin de semana (Marvel Studios; Box Office Mojo). Argentina venció a Francia 4-2 en penales tras un empate 3-3 en la final del Mundial en Lusail el 18 de diciembre de 2022, y Lionel Messi levantó la copa (FIFA; Wikipedia)."
+    }
   ], "sports": [
   null,
   null,
@@ -5469,8 +5514,77 @@ window.CONTENT_ES = {
         ],
         "explain": "Saquon Barkley brilló en Penn State y fue el número 2 del draft de 2018, elegido por los New York Giants; ganó el premio al Novato Ofensivo del Año. Tras seis temporadas con los Giants firmó con los Philadelphia Eagles en marzo de 2024, corrió 2.005 yardas esa temporada, fue nombrado Jugador Ofensivo del Año y ganó el Super Bowl LIX en febrero de 2025 (NFL.com; Pro Football Reference; Wikipedia)."
       }
-    ]
+    ],
 
+
+    // 2026-12-17 (draft).
+[
+      {
+        "q": "¿En qué universidad jugó Stephen Curry antes de que los Golden State Warriors lo eligieran en el draft de 2009?",
+        "options": [
+          "Duke",
+          "Davidson",
+          "North Carolina",
+          "Kentucky"
+        ],
+        "explain": "Stephen Curry jugó con los Davidson Wildcats de 2006 a 2009, a los que llevó a los Elite Eight del torneo de la NCAA de 2008, y los Golden State Warriors lo eligieron en el séptimo lugar del draft de la NBA de 2009 (Davidson College Athletics; NBA.com; Wikipedia)."
+      },
+      {
+        "prompt": "Identifica a esta actriz por las pistas de su carrera.",
+        "clues": [
+          "Interpretó a Mia Thermopolis en El diario de la princesa.",
+          "Interpretó a Andy Sachs en El diablo viste a la moda.",
+          "Interpretó a Selina Kyle en The Dark Knight Rises y ganó un Óscar por su papel de Fantine en Los miserables."
+        ],
+        "answer": "Anne Hathaway",
+        "accept": [
+          "Anne Hathaway",
+          "Hathaway",
+          "Anne Hathway",
+          "Anne Hathaaway",
+          "Anne Hathawey",
+          "Hathway"
+        ],
+        "exactOnly": [
+          "Hathaway",
+          "Hathway"
+        ],
+        "wrong": [
+          "anne hathaway shakespeare",
+          "anne",
+          "emily blunt",
+          "natalie portman",
+          "scarlett johansson",
+          "amanda seyfried",
+          "meryl streep",
+          "anne hathway shakespeare",
+          "mia thermopolis",
+          "andy sachs",
+          "selina kyle",
+          "catwoman",
+          "fantine",
+          "jennifer lawrence"
+        ],
+        "explain": "Anne Hathaway interpretó a Mia Thermopolis en El diario de la princesa (2001) y a Andy Sachs en El diablo viste a la moda (2006), interpretó a Selina Kyle en The Dark Knight Rises (2012), y ganó el Óscar a la mejor actriz de reparto por su papel de Fantine en Los miserables (2012) (Wikipedia; Academia de Artes y Ciencias Cinematográficas)."
+      },
+      {
+        "type": "order",
+        "kind": "singer",
+        "visual": "🎤",
+        "pairScoring": true,
+        "q": "Ordena estos álbumes de Billie Eilish por fecha de lanzamiento, del más antiguo al más reciente.",
+        "items": [
+          "When We All Fall Asleep, Where Do We Go?",
+          "Happier Than Ever",
+          "Hit Me Hard and Soft"
+        ],
+        "hint": {
+          "en": "Drag the albums into release order, earliest at the top.",
+          "es": "Arrastra los álbumes en orden de lanzamiento, el más antiguo arriba."
+        },
+        "explain": "When We All Fall Asleep, Where Do We Go? salió el 29 de marzo de 2019, Happier Than Ever el 30 de julio de 2021 y Hit Me Hard and Soft el 17 de mayo de 2024 (discografía de Billie Eilish; Wikipedia; Billboard)."
+      }
+    ]
   ], "thinkFast": [
   null,
   null,
@@ -7270,3 +7384,9 @@ window.THINK_RIDDLES_ES["2026-12-16"] = {
   wrong: ["piano", "un piano", "computadora", "una computadora", "laptop", "una laptop", "computador", "ordenador", "portátil", "máquina de escribir", "una máquina de escribir", "llavero", "un llavero"],
   explain: "El teclado. Sus teclas no abren ninguna cerradura, su barra espaciadora es un espacio sin habitación, y puedes presionar Enter pero nunca entrar."
 };
+// 2026-12-17 (Luke, Dec 16 9:44 PM): Think Fast is ONLY Memory Match, worth 1,000, so Dec 17 has no part 1. The number sequence below is kept here, unused, for a later day.
+// window.THINK_RIDDLES_ES["2026-12-17"] = {
+//   q: "¿Qué número sigue en esta secuencia?",
+//   aliases: ["treinta y ocho"],
+//   explain: "38. Las diferencias entre los números son los números impares: +3, +5, +7, +9, así que la siguiente diferencia es +11 y 27 + 11 = 38."
+// };

@@ -144,7 +144,7 @@ const B = sandbox.BCDaily, C = sandbox.CONTENT;
 const set = B.getDailySet(D);
 const TRs = sandbox.ThinkRiddle;
 t("Dec 16 is a riddle day: part 1 riddle 250, part 2 Rule Breaker 750, combine to 1,000", [TRs.on(D), TRs.partType(D), TRs.riddlePts(D), TRs.gamePts(D), TRs.combine(D, 250, 750), TRs.combine(D, 0, 750), TRs.combine(D, 250, 0), TRs.detail(D, 250, 480)].join(), "true,riddle,250,750,1000,750,250,250/480");
-t("Dec 16 has no Reaction Tap, Memory Match, Path Recall or Track the Dot, and nothing is pinned to Dec 17", [sandbox.ReactionTap.on(D), sandbox.MemoryMatch.on(D), sandbox.EagleEye.on(D), sandbox.CityStreet.on(D), sandbox.ReactionTap.on("2026-12-17"), sandbox.MemoryMatch.on("2026-12-17"), !!sandbox.DAY_OVERRIDES["2026-12-17"], !!sandbox.THINK_RIDDLES["2026-12-17"], sandbox.RuleBreaker.on("2026-12-17")].join(), "false,false,false,false,false,false,false,false,false");
+t("Dec 16 has no Reaction Tap, Memory Match, Path Recall or Track the Dot, and nothing is pinned to Dec 17", [sandbox.ReactionTap.on(D), sandbox.MemoryMatch.on(D), sandbox.EagleEye.on(D), sandbox.CityStreet.on(D), sandbox.ReactionTap.on("2026-12-17"), sandbox.MemoryMatch.on("2026-12-17"), !!sandbox.DAY_OVERRIDES["2026-12-17"], !sandbox.THINK_RIDDLES["2026-12-17"], sandbox.RuleBreaker.on("2026-12-17")].join(), "false,false,false,false,false,true,true,true,false");
 t("Dec 15 and Dec 17 are not Rule Breaker days", sandbox.RuleBreaker.on("2026-12-15") || sandbox.RuleBreaker.on("2026-12-17"), false);
 t("Dec 14 stays the riddle day", sandbox.ThinkRiddle.on("2026-12-14") && sandbox.ThinkRiddle.partType("2026-12-14") === "riddle" && sandbox.EagleEye.dotsOnly("2026-12-14"), true);
 t("Dec 16 category cap stays 1,000 and the day stays 5,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
@@ -156,7 +156,7 @@ t("no riddle: Think Fast goes straight to Rule Breaker (directions card), with a
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 ok("app runs Rule Breaker before the classic pair", /if \(ruleBreakerDay\(key\)\) return thinkFastRuleBreaker\(\)/.test(app) && app.indexOf("function thinkFastRuleBreaker") < app.indexOf("function thinkFastPuzzles"));
-ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec16g") && admin.includes("rule-breaker.js?v=dec16g") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
+ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec17a") && admin.includes("rule-breaker.js?v=dec17a") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
 ok("share maxes use the riddle day split (250 / 750), and Rule Breaker counts as a riddle-day game", /ThinkRiddle\.on\(key\) && \(memoryMatchDay\(key\) \|\| reactionTapDay\(key\) \|\| eagleDay\(key\) \|\| ruleBreakerDay\(key\)\)/.test(app) && /i === 4 && riddleDay\(key\)\) return \[ThinkRiddle\.riddlePts\(key\), ThinkRiddle\.gamePts\(key\)\]/.test(app));
 ok("unmapped keys return false so Enter and Space reach the focused choice", /if \(map\[k\] == null\) return false/.test(app));
 t("Dec 17 word game is still Anagram Rush", B.getDailySet("2026-12-17").wordGame.id, "anag");

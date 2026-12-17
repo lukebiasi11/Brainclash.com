@@ -1142,7 +1142,8 @@ function runNext() {
   fieldNotePlay();
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
-  if (i === 4 && ruleBreakerDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
+  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -2869,7 +2870,9 @@ function anagramRush() {
   let letters = shuffle(set.letters.split(""), rng(session.day)), built = [], found = [], raw = 0, over = false;
   const scoreEl = h("div", { class: "raw" }), cur = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), list = h("div", { class: "found" });
   const form = h("p", { class: "kbd-tip" }, tr("⌨️ Type letters · Enter to submit · Backspace to delete · Space to shuffle"));
-  const ctrls = h("div", { class: "row" }, h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { letters = shuffleFreeTiles(letters, built); draw(); } }, tr("🔀 Shuffle")), h("button", { class: "btn", onclick: () => { built = []; draw(); } }, tr("Clear")), h("button", { class: "btn primary", onclick: () => tryWord(built.map(k => letters[k]).join("")) }, tr("Submit word")));
+  // Undo (Luke, Dec 16 9:42 PM, for Dec 17): removes the last letter of the current word and puts its tile back; disabled while the word is empty.
+  const undoBtn = h("button", { class: "btn undo-btn", type: "button", onclick: () => { if (over || !built.length) return; built.pop(); draw(); } }, tr("↩ Undo"));
+  const ctrls = h("div", { class: "row anag-ctrls" }, h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { letters = shuffleFreeTiles(letters, built); draw(); } }, tr("🔀 Shuffle")), undoBtn, h("button", { class: "btn", onclick: () => { built = []; draw(); } }, tr("Clear")), h("button", { class: "btn primary", onclick: () => tryWord(built.map(k => letters[k]).join("")) }, tr("Submit word")));
   body.append(scoreEl, cur, tiles, ctrls, form, list);
   // Update in place (no innerHTML rebuild on each key/submit) so Enter never re-creates the screen or moves focus.
   const slotEls = Array.from({ length: 6 }, () => h("span", { class: "slot" }));
@@ -2884,6 +2887,7 @@ function anagramRush() {
     slotEls.forEach((el, k) => { const on = built[k] != null; el.className = "slot" + (on ? " on" : ""); el.textContent = on ? letters[built[k]] : ""; });
     if (tileEls.length !== letters.length || tileEls.some((b, k) => b.textContent !== letters[k])) buildTiles();
     tileEls.forEach((b, k) => { b.disabled = built.includes(k); });
+    undoBtn.disabled = built.length === 0;
     while (shownFound < found.length) { const w = found[found.length - 1 - shownFound]; list.prepend(h("span", { class: "chip" }, w.toUpperCase() + " +" + ptsOf(w))); shownFound++; }
   };
   // Fixed-height feedback line: text changes in place, no element insert/remove, no full-screen flash (layout never shifts).
@@ -3103,7 +3107,26 @@ function thinkFastMemory() {
   // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to Memory Match (no part 1). Inert without ?preview=.
   if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runMemoryGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runMemoryGame(plan, earned));
+  // Dec 17 (Luke, Dec 16 9:44 PM): Think Fast is only Memory Match (1,000). It opens on the Memory Match
+  // directions card, and Start goes straight into the game, like the Dec 16 Rule Breaker directions card.
+  if (memoryDirectionsDay(session && session.key)) return memoryDirectionsCard(() => runMemoryGame(null, 0));
   return runMemoryGame(null, 0);
+}
+// Days whose Think Fast is Memory Match alone and opens on its directions card.
+function memoryDirectionsDay(key) { return key === "2026-12-17"; }
+function memoryDirectionsCard(start) {
+  const es = LANG === "es";
+  const MM = window.MemoryMatch;
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Memory Match · {0} pts", 1000));
+  const card = h("div", { class: "mm-intro mm-directions" });
+  if (MM && MM.PEEK_LINE) {
+    card.append(h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
+      h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es && MM.PEEK_LINE_ES ? MM.PEEK_LINE_ES : tr(MM.PEEK_LINE))));
+  }
+  card.append(h("p", { class: "muted" }, MM && MM.introFor ? MM.introFor(1000, es, session && session.key) : ""));
+  body.append(card);
+  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
 // Riddle half of a riddle day: one typed answer, same 45 s clock and Skip as the other Think Fast text questions.
 // All or nothing (plan.riddlePts or 0). Its points are banked in the slot partial before the game starts.
@@ -3190,10 +3213,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec16g",
-  EagleEye: "eagle-eye.js?v=dec16g",
+  MemoryMatch: "memory-match.js?v=dec17a",
+  EagleEye: "eagle-eye.js?v=dec17a",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec16g"
+  ReactionTap: "reaction-tap.js?v=dec17a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

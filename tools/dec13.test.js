@@ -34,7 +34,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs
 t("dec13 overrides (wordFlip deliberately unpinned: pinning it would shift Dec 18+ Unscramble days)", JSON.stringify(o), JSON.stringify({ worldRush: 79, history: 80, sports: 78 }));
 t("dec12/11/10/9/8 overrides unchanged", [O["2026-12-12"], O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "83,84,82|83,84,82");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "84,85,83|84,85,83");
 t("dec13 is marked approved, no DRAFT label left", src.includes("// 2026-12-13 approved (Luke)") && !src.includes("2026-12-13 DRAFT"), true);
 const set = B.getDailySet(D);
 t("dec13 set carries the pinned content", [set.worldRush === C.worldRush[79], set.history === C.history[80], set.sports === C.sports[78]].join(), "true,true,true");
@@ -141,7 +141,7 @@ t("dec13 Reaction Tap perfect total = 750", RT.scoreTotal([0, 1, 2].map(i => RT.
 t("dec13 timing is standard (same as Dec 10)", JSON.stringify(RT.timingFor ? RT.timingFor(D) : RT.TIMING_FOR_DAY ? RT.TIMING_FOR_DAY(D) : "n/a") === JSON.stringify(RT.timingFor ? RT.timingFor("2026-12-10") : RT.TIMING_FOR_DAY ? RT.TIMING_FOR_DAY("2026-12-10") : "n/a"), true);
 t("earlier days unchanged: Reaction Tap Dec 3/7/10 yes; Dec 11/12 no", ["2026-12-03", "2026-12-07", "2026-12-10", "2026-12-11", "2026-12-12"].map(k => RT.on(k)).join(), "true,true,true,false,false");
 t("earlier days unchanged: part types Dec 9-12", ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"].map(k => TR.partType(k)).join(), "riddle,guesstimate,sequence,riddle");
-t("earlier days unchanged: Memory Match days", MM.DAYS.join(), "2026-12-01,2026-12-05,2026-12-09,2026-12-12");
+t("earlier days unchanged: Memory Match days", MM.DAYS.join(), "2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17");
 t("dec13 slot 5 name", sandbox.DGScore.slot5Name(D), "Think Fast");
 // Dec 12 and earlier content is untouched
 const s12 = B.getDailySet("2026-12-12");
@@ -154,7 +154,7 @@ t("dec13 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec13 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec13 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match dec16g on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec16g")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec16g")) && app.includes('MemoryMatch: "memory-match.js?v=dec16g"') && app.includes('ReactionTap: "reaction-tap.js?v=dec16g"'), true);
+t("cache tags: content/app/reaction-tap/memory-match dec17a on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec17a")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec17a")) && app.includes('MemoryMatch: "memory-match.js?v=dec17a"') && app.includes('ReactionTap: "reaction-tap.js?v=dec17a"'), true);
 t("no dec12a tags left", /dec12a/.test(index + admin + app), false);
 console.log(fail ? "dec13.test.js: " + fail + " failed, " + pass + " passed" : "dec13.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;
