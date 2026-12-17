@@ -1,5 +1,7 @@
 (() => {
 "use strict";
+// Older browsers (Chrome < 86, Safari < 14) lack Element.replaceChildren, which some word games use.
+if (typeof Element !== "undefined" && !Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...nodes) { while (this.firstChild) this.removeChild(this.firstChild); if (nodes.length) this.append(...nodes); };
 // ======================= SETTINGS YOU MAY CHANGE =======================
 // RESET_TIMEZONE: the ONE time zone where everyone's Gauntlet resets at midnight.
 // Any IANA zone name works ("America/New_York", "UTC", ...). Daylight saving is
@@ -280,6 +282,8 @@ function reloadIfNewDayIdle() {
 }
 window.addEventListener("pageshow", e => { if (e && e.persisted) reloadIfNewDayIdle() || syncClock(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reloadIfNewDayIdle() || syncClock(); });
+// Coming back online re-runs the trusted-time / fresh-build check that failed while offline.
+window.addEventListener("online", () => { serverCheck = null; serverCheckAt = 0; reloadIfNewDayIdle() || syncClock(); });
 window.addEventListener("beforeunload", e => { if (session && session.inProgress != null) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("keydown", e => {
   if (!onKey || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -763,7 +767,8 @@ function nextBtn(parent, label, fn, armMs) { if (document.body.classList.contain
 const actionBar = body => { const bar = h("div", { class: "action-bar" }); body.append(bar); return bar; };
 // Visible Skip control for every play screen — lives in the action bar so it stays above the browser chrome.
 // Unicode-safe \b\w title case: "maría" -> "María" (\b\w treated í as a word break -> "MaríA"). ASCII output unchanged.
-const titleCase = s => String(s).replace(/(?<![\p{L}\p{N}_])\p{L}/gu, c => c.toUpperCase());
+// No regex lookbehind here: Safari before 16.4 (iOS 16.3 and older) cannot parse it, and one bad regex stops all of app.js.
+const titleCase = s => String(s).replace(/(^|[^\p{L}\p{N}_])(\p{L})/gu, (m, pre, c) => pre + c.toUpperCase());
 function skipBtn(onSkip, label) {
   return h("button", { class: "btn skip-btn", type: "button", "aria-label": tr("Skip"), onclick: e => { e.preventDefault(); onSkip(); } }, label || tr("Skip"));
 }

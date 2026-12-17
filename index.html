@@ -8,6 +8,36 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Keep the designed colors: stops Chrome's "auto dark mode for web contents" from recoloring the game. -->
+<meta name="color-scheme" content="only light">
+<script>
+/* Boot guard: if the game never draws (a script failed to load or could not run, e.g. a very old browser
+   or a broken cache), show a Reload card instead of a blank page. It never reloads by itself. */
+(function () {
+  var shown = false;
+  function blank() { var a = document.getElementById("app"); return !!a && !a.children.length; }
+  function check() {
+    if (shown || window.BC_NO_BOOT || !blank()) return;
+    shown = true;
+    var es = false; try { es = localStorage.getItem("bc-lang") === "es"; } catch (e) {}
+    var a = document.getElementById("app"), box = document.createElement("div"), p1 = document.createElement("p"), p2 = document.createElement("p"), b = document.createElement("button");
+    box.className = "boot-guard"; box.setAttribute("role", "alert");
+    box.style.cssText = "max-width:420px;margin:48px auto;padding:24px;border-radius:18px;background:#fff;color:#1a1a2e;text-align:center;font:16px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.15)";
+    p1.style.cssText = "font-weight:800;font-size:20px;margin:0 0 8px";
+    p1.textContent = es ? "Daily Dose no cargó bien." : "Daily Dose didn't load right.";
+    p2.style.cssText = "margin:0 0 18px";
+    p2.textContent = es ? "Toca Recargar para intentarlo de nuevo. Si sigue pasando, actualiza tu navegador o abre dailydosetrivia.com en Safari o Chrome." : "Tap Reload to try again. If it keeps happening, update your browser or open dailydosetrivia.com in Safari or Chrome.";
+    b.type = "button"; b.textContent = es ? "Recargar" : "Reload";
+    b.style.cssText = "font:800 18px system-ui,-apple-system,sans-serif;padding:12px 28px;border:0;border-radius:12px;background:#E8582A;color:#fff;cursor:pointer";
+    b.onclick = function () { try { location.replace(location.pathname + "?_fresh=boot" + Date.now().toString(36) + location.hash); } catch (e) { location.reload(); } };
+    box.appendChild(p1); box.appendChild(p2); box.appendChild(b); a.appendChild(box);
+  }
+  function later(ms) { setTimeout(check, ms); }
+  window.addEventListener("error", function () { later(2500); }, true);
+  window.addEventListener("load", function () { later(4000); });
+  document.addEventListener("DOMContentLoaded", function () { later(15000); });
+})();
+</script>
 <meta name="theme-color" content="#E8582A">
 <title>Daily Dose — the daily brain challenge</title>
 <meta name="description" content="A new 5-round brain challenge every midnight ET. Map pins, history, sports, words and logic. Same questions for everyone. One shot a day.">
@@ -32,7 +62,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=nopic1">
+<link rel="stylesheet" href="style.css?v=sweep1">
 <link rel="stylesheet" href="xmas.css?v=xmas2">
 <script src="xmas.js?v=xmas2"></script>
 </head>
@@ -72,7 +102,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <script src="city-street.js?v=dec8b"></script>
 <script src="rule-breaker.js?v=nopic1"></script>
 <script src="xmas-fx.js?v=xmas2"></script>
-<script src="app.js?v=nopic1"></script>
+<script src="app.js?v=sweep1"></script>
 <script src="feedback.js?v=mm1b"></script>
 </body>
 </html>
