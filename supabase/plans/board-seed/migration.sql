@@ -216,6 +216,7 @@ declare
   i int;
   v_try int;
   v_order int[] := array[4,1,5,3,2];
+  v_wr_cap constant int := 965;   -- Luke, Dec 17 2026: filler bots never score 1,000 on World Rush
 begin
   if p_total is null or p_total < 0 or p_total > 5000 then
     return null;
@@ -225,7 +226,7 @@ begin
     v_sum := w[1]+w[2]+w[3]+w[4]+w[5];
     s := array[0,0,0,0,0];
     for i in 1..5 loop
-      s[i] := least(1000, greatest(0, round(p_total * w[i] / v_sum)::int));
+      s[i] := least(case when i = 1 then v_wr_cap else 1000 end, greatest(0, round(p_total * w[i] / v_sum)::int));
     end loop;
     s[2] := least(1000, (round(s[2] / 100.0) * 100)::int);                 -- Time Warp moves in 100s
     s[3] := (select m from unnest(v_mvp) m order by abs(m - s[3]), random() limit 1);  -- MVP clue values
@@ -234,7 +235,7 @@ begin
     foreach i in array array[4,1,5] loop
       exit when v_res = 0;
       if v_res > 0 then
-        v_room := least(v_res, 1000 - s[i]);
+        v_room := least(v_res, (case when i = 1 then v_wr_cap else 1000 end) - s[i]);
       else
         v_room := greatest(v_res, -s[i]);
       end if;

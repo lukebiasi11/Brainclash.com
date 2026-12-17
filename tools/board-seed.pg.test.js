@@ -43,6 +43,10 @@ const dist = q("select count(*)||'/'||round((count(*) filter (where total < 3000
 t("about 70-75% of filler totals are under 3,000", dist[1] >= 0.66 && dist[1] <= 0.8, dist);
 t("a few very low, none at or above 4,000", dist[2] >= 20 && dist[3] <= 3950 && dist[4] >= 300, dist);
 q("delete from private.board_post where seeded and day_key >= '2030-01-01'; delete from private.board_seed_day where day_key >= '2030-01-01'");
+// Luke, Dec 17 2026: filler bots never score 1,000 on World Rush (scores[1] capped at 965).
+t("filler World Rush never above 965", q("select count(*) from private.board_post where seeded and scores[1] > 965") === "0",
+  q("select max(scores[1]) from private.board_post where seeded"));
+t("split never returns World Rush above 965, even for top totals", q("select count(*) from generate_series(1, 20000) g cross join lateral (select private.board_seed_split(3950 - (g % 3000)) s) x where s is null or s[1] > 965 or s[1]+s[2]+s[3]+s[4]+s[5] <> 3950 - (g % 3000)") === "0");
 t("Time Warp moves in 100s", q("select count(*) from private.board_post where seeded and scores[2] % 100 <> 0") === "0");
 t("no repeated name today", q(`select count(*) from (select lower(display_name) from private.board_post where day_key='${day}' group by 1 having count(*) > 1) x`) === "0");
 t("never a real player's name", q("select count(*) from private.board_post where seeded and lower(display_name) = 'megan ross'") === "0");
