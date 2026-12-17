@@ -75,7 +75,7 @@ const index = read("index.html"), admin = read("admin.html");
 t("index loads xmas.css after style.css", index.indexOf('href="style.css') < index.indexOf('href="xmas.css'));
 t("gate script is in <head> before first paint", index.indexOf("xmas.js") > 0 && index.indexOf("xmas.js") < index.indexOf("</head>"));
 t("fx script loads before app.js", index.indexOf("xmas-fx.js") > 0 && index.indexOf("xmas-fx.js") < index.indexOf("app.js?v="));
-t("cache keys bumped together (xmas files xmas2; app.js moved on to lay9a with the Dec 9 layout/null fix)", index.includes("app.js?v=sweep2") && admin.includes("app.js?v=sweep2") && index.includes("xmas.css?v=xmas2") && index.includes("xmas.js?v=xmas2") && index.includes("xmas-fx.js?v=xmas2"));
+t("cache keys bumped together (xmas files xmas2; app.js moved on to lay9a with the Dec 9 layout/null fix)", index.includes("app.js?v=sweep3") && admin.includes("app.js?v=sweep3") && index.includes("xmas.css?v=xmas2") && index.includes("xmas.js?v=xmas2") && index.includes("xmas-fx.js?v=xmas2"));
 t("admin page is not themed", !/xmas/.test(admin.replace(/app\.js\?v=(xmas2|nopic1)/g, "")));
 
 // ---- CSS scoping: nothing leaks when html.xmas is absent ----
@@ -92,7 +92,7 @@ const sel = [];
     i = j;
   }
 })(body);
-const unscoped = sel.filter(s => !/^(html\.xmas|html\.xm-scrolled|html\[data-xm-scene|html\.xmas-still|\.xm-|#xm-|#app:has\(> \.cta\) > \.xm-peek|html \.xm-orn-layer)/.test(s));
+const unscoped = sel.filter(s => !/^(html\.xmas|html\.xm-scrolled|html\[data-xm-scene|html\.xmas-still|\.xm-|#xm-|#app:has\(> \.cta\) > \.xm-peek|#app\.hx-cta > \.xm-peek|html \.xm-orn-layer)/.test(s));
 t("every selector is scoped to the holiday theme", unscoped.length === 0, unscoped);
 t("keyframes are namespaced xm-/bc-", [...body.matchAll(/@keyframes\s+([\w-]+)/g)].every(m => /^xm-/.test(m[1])));
 

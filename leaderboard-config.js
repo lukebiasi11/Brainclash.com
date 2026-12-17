@@ -10,7 +10,7 @@
       const doc = root.document;
       if (!doc || !doc.createElement || !doc.head) { root.__bcSupabaseLoad = null; reject(new Error("sdk")); return; }
       const s = doc.createElement("script");
-      s.src = "vendor/supabase.js?v=sb2119b";
+      s.src = "vendor/supabase.js?v=sweep3";
       s.async = true;
       s.onload = () => (root.supabase && typeof root.supabase.createClient === "function") ? resolve(root.supabase) : reject(new Error("sdk"));
       s.onerror = () => { root.__bcSupabaseLoad = null; reject(new Error("sdk")); };

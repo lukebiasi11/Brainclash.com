@@ -121,3 +121,8 @@ html.xmas .cat-score{padding-bottom:50px}
 html.xmas-still .xm-deco *,html.xmas-still .xm-orn-layer *,html.xmas-still [class*="xm-"],html.xmas-still .intro::before,html.xmas-still .intro::after,html.xmas-still .wg-intro::before,html.xmas-still .wg-intro::after{animation:none!important}
 html.xmas-still .xm-sleigh,html.xmas-still #xm-snow{display:none!important}
 html.xmas-still .xm-peek-deer{transform:none}
+
+/* :has() fallback classes inside media queries (has-fallback.js) */
+@media (max-width:480px),(max-height:520px){
+  #app.hx-cta > .xm-peek{order:7}
+}
