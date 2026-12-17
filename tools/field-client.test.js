@@ -298,7 +298,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=dec1a") && indexHtml.includes("field-compare.js?v=d5pt5") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=sweep3") && indexHtml.includes("field-compare.js?v=d5pt5") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
   ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
@@ -500,7 +500,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   t("both sessions keep their own ids", seenIds.map(s => s.which + ":" + s.storageKey + ":" + s.id), ["field:sb-field-auth:" + fieldId, "board:sb-board-auth:" + boardId]);
   ok("stored sessions were not rewritten", bag["sb-field-auth"].includes(fieldId) && bag["sb-board-auth"].includes(boardId));
   ok("configs do not load supabase from jsdelivr", !fs.readFileSync(path.join(root, "field-config.js"), "utf8").includes("jsdelivr") && !fs.readFileSync(path.join(root, "leaderboard-config.js"), "utf8").includes("+esm") && !fs.readFileSync(path.join(root, "leaderboard.js"), "utf8").includes("jsdelivr"));
-  ok("supabase is loaded lazily", fs.readFileSync(path.join(root, "field-config.js"), "utf8").includes('s.src = "vendor/supabase.js?v=sb2119b"') && fs.readFileSync(path.join(root, "vendor/supabase.LICENSE"), "utf8").includes("Copyright (c) 2020 Supabase") && fs.readFileSync(path.join(root, "credits.html"), "utf8").includes("vendor/supabase.LICENSE"));
+  ok("supabase is loaded lazily", fs.readFileSync(path.join(root, "field-config.js"), "utf8").includes('s.src = "vendor/supabase.js?v=sweep3"') && fs.readFileSync(path.join(root, "vendor/supabase.LICENSE"), "utf8").includes("Copyright (c) 2020 Supabase") && fs.readFileSync(path.join(root, "credits.html"), "utf8").includes("vendor/supabase.LICENSE"));
   ok("leaderboard prefers createClient", /storageKey: "sb-board-auth"/.test(fs.readFileSync(path.join(root, "leaderboard.js"), "utf8")) && /storageKey: "sb-field-auth"/.test(fs.readFileSync(path.join(root, "field-compare.js"), "utf8")));
 
   console.log(bad ? bad + " failures" : "field-client.test.js: all pass");

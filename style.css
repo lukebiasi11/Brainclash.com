@@ -1556,6 +1556,90 @@ html.cs-lock,body.cs-lock{overflow:hidden;overscroll-behavior:none}
 @keyframes ms-fade{from{opacity:0}to{opacity:1}}
 @media (max-height:700px){.result-modal .streak-block{margin:4px auto 0}.result-modal .streak-block__n{font-size:20px}.result-modal .streak-block__flame,.result-modal .flame--lg{width:30px;height:38px}.result-modal .streak-block__ms{font-size:14px;margin-top:2px}.result-modal .next-clash{margin-top:2px;font-size:13px}}
 
+/* ===== :has() fallback classes (set by has-fallback.js only in browsers without :has(); same declarations as the :has() rules above) ===== */
+.path .step .ic.hx-icofb::before{content:none}
+#app.hx-path{display:flex;flex-direction:column}
+.hero .tag.hx-nob{text-decoration:underline 2px #F2C230;text-underline-offset:4px;text-decoration-skip-ink:auto}
+.hero .tag.hx-nob{text-decoration:underline 5px #F2C230;text-underline-offset:1px;text-decoration-skip-ink:none;animation:bc-ul-flicker 4s infinite}
+.hero .tag.hx-nob{text-decoration:underline 3px #F2C230;text-underline-offset:3px;text-decoration-skip-ink:none;animation:bc-ul-flicker 4s infinite;
+  -webkit-text-stroke:0}
+.hero.hx-clashart::after{display:none}
+.hero .tag.hx-nob{text-decoration:none!important;animation:none}
+body.hx-homehero nav.top .brand{visibility:hidden;pointer-events:none}
+body.hx-homehero nav.top{justify-content:flex-end}
+body.in-game .game-body>.row.hx-skip{flex-wrap:nowrap;gap:6px}
+body.in-game .game-body>.row.hx-skip .btn{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
+body.hx-mm .top .bolt,body.hx-mm .top .bolt *,body.hx-mm .brand::after,body.hx-mm .logo::after{animation:none!important}
+@media (max-width:600px){
+  body.in-game .game-body.hx-match-reveal{overflow-y:auto;overflow-x:hidden}
+  body.in-game .game-body.hx-match-reveal > *{zoom:1 !important;flex-shrink:0}
+  body.in-game .game-body.hx-match-reveal .match-chip{font-size:10.5px;padding:3px 6px;gap:4px}
+  body.in-game .game-body.hx-match-reveal .match-chip .match-label{line-height:1.15}
+  body.in-game .game-body.hx-match-reveal .match-num{width:18px;height:18px;font-size:10px}
+}
+
+/* :has() fallback classes inside media queries (has-fallback.js) */
+@media (max-width: 480px), (max-height: 520px) {
+  #app.hx-cta > .hero{ order: 1; }
+  #app.hx-cta > .path{ order: 3; }
+  #app.hx-cta > .cta{ order: 4; display: flex; flex-direction: column; align-items: stretch; }
+  #app.hx-cta > .btn.ghost{ order: 6; }
+  /* How it works sits under Play, fully below the first phone screen. */ #app.hx-cta > .rules{ order: 8; margin-top: 56px; }
+  #app.hx-cta > .day-board{ order: 7; }
+  #app.hx-cta .board-ask{ order: 4; }
+  #app.hx-cta > .cta .btn.primary.big{ order: 0; }
+  #app.hx-cta > .cta > p:first-child{ order: 1; }
+  #app.hx-cta > .cta #countdown{ order: 2; }
+  #app.hx-cta > .cta .score-graph{ order: 3; }
+  #app.hx-cta > .cta .my-stats{ order: 4; }
+}
+@media (max-width: 480px), (max-height: 520px) {
+  body.hx-homehero nav.top{ min-height: 44px; padding: 0 10px 0 2px; align-items: center; }
+  body.hx-homehero nav.top .brand{ display: none; }
+  /* Language sits in the header edge: words only, 44px hit target, no center card. */ #app.hx-cta > .lang-toggle{
+    position: absolute; top: 0; left: 2px; z-index: 6; margin: 0; width: auto;
+    border: 0; box-shadow: none; background: transparent; gap: 0;
+  }
+  #app.hx-cta .lang-btn{
+    min-width: 44px; min-height: 44px; padding: 12px 7px 8px; font-size: 13px; font-weight: 800;
+    line-height: 1; background: transparent; color: var(--ink-bc); box-shadow: none;
+  }
+  #app.hx-cta .lang-btn.on{
+    background: transparent; color: var(--ink-bc);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  }
+  #app.hx-cta .lang-btn:focus-visible{ outline: 2px solid var(--ink-bc); outline-offset: -4px; }
+  #app.hx-cta > .cta > p:first-child{ margin: 2px 0 0; font-size: 12.5px; line-height: 1.2; }
+}
+@media (width: 375px) and (height: 667px) {
+  body.in-game .game-body.hx-slider-explain .slider-photo{ max-height: 78px; }
+  body.in-game .game-body.hx-slider-explain{ padding-bottom: 20px; }
+}
+@media (width: 375px) and (height: 667px) {
+  body.in-game .game-body.hx-order-reveal .order-wrap, body.in-game .game-body.hx-order-reveal .order-list{
+    overflow: visible;
+    flex: 0 0 auto;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+  }
+  body.in-game .game-body.hx-order-reveal .order-chip{ flex: 0 0 auto; }
+  body.in-game.hx-page-scroll{
+    height: auto;
+    min-height: var(--app-h);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body.in-game.hx-page-scroll main{ overflow: visible; flex: none; height: auto; }
+}
+@media (max-width:600px){
+  body.in-game .game-body.hx-match-reveal{overflow-y:auto;overflow-x:hidden}
+  body.in-game .game-body.hx-match-reveal > *{zoom:1 !important;flex-shrink:0}
+  body.in-game .game-body.hx-match-reveal .match-chip{font-size:10.5px;padding:3px 6px;gap:4px}
+  body.in-game .game-body.hx-match-reveal .match-chip .match-label{line-height:1.15}
+  body.in-game .game-body.hx-match-reveal .match-num{width:18px;height:18px;font-size:10px}
+}
+
 /* Memory Match, slot-5 4x4 card flip (2026-12-01). The grid is sized in JS to fit under the HUD, so phones never scroll. */
 body.in-game .game-body>.mm-play{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .mm-play{display:flex;flex-direction:column;margin-top:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -1714,3 +1798,19 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
 @media (max-height:700px){body.in-game .prompt.nopic-q{margin:16px 0 14px}}
 @media (max-height:600px){body.in-game .prompt.nopic-q{margin:10px 0 10px}}
+
+/* ===== Landscape phones: World Rush side-by-side (Dec 17 device sweep 3) =====
+   Short landscape screens stacked the header, prompt, globe and Lock in, which left the globe ~140px tall.
+   Here the globe takes the right column at (almost) full height; the header, prompt and Lock in move to the left.
+   Only short landscape viewports are affected; portrait phones and desktop are unchanged. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+  body.in-game main#app.wr-app{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:14px;align-content:stretch;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  body.in-game main#app.wr-app>.game-head{grid-column:1;grid-row:1;min-width:0;padding-bottom:4px}
+  body.in-game main#app.wr-app>.wr-body{display:contents}
+  body.in-game main#app.wr-app .wr-prompt{grid-column:1;grid-row:2;align-self:center;margin:4px 0;min-width:0}
+  body.in-game main#app.wr-app .map-wrap{grid-column:2;grid-row:1 / span 3;min-height:0;min-width:0;align-self:stretch}
+  body.in-game main#app.wr-app .action-bar{grid-column:1;grid-row:3;min-width:0;flex-wrap:wrap}
+  body.in-game main#app.wr-app .action-bar>.fb{flex:1 1 100%}
+  body.in-game main#app.wr-app .action-bar>.btn{flex:1 1 100%}
+}
+

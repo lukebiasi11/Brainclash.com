@@ -634,7 +634,7 @@ function Timer(seconds, onEnd, parent) {
 function screen(title, sub) {
   onKey = null; clearScreenTimers();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  app.innerHTML = ""; app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
+  app.innerHTML = ""; app.classList.remove("enter", "wr-app"); void app.offsetWidth; app.classList.add("enter");
   const cat = session && catsFor(session.key)[session.scores.length];
   const head = h("header", { class: "game-head" },
     h("div", { class: "crumb" }, session.practice ? tr("Practice") : "Daily Dose", " · ", session.key === "demo" ? ((session.demoAt || 0) + 1) + "/" + ((window.TYPE_DEMO || []).length || 1) : (session.scores.length + 1) + "/5"),
@@ -1500,6 +1500,7 @@ function worldRush() {
       : tr("Pin {0} of {1} · up to {2} pts", step + 1, pins.length, plan.each);
     const body = screen("🌎 " + tr("World Rush"), sub);
     body.classList.add("wr-body");
+    app.classList.add("wr-app"); // landscape-phone layout hook (CSS only acts on short landscape screens)
     body.append(h("p", { class: "prompt wr-prompt" }, tr("Where is "), h("b", { class: "hl" }, target.name), tr("?")));
     const mapEl = h("div", { class: "lmap" });
     const zhint = h("div", { class: "map-hint", "aria-hidden": "true" }, tr("Spin to put the ✛ on your guess, then Lock in"));
