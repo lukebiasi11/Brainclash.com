@@ -49,6 +49,7 @@
     "2026-12-07": "standard",
     "2026-12-10": "standard", // riddle day: Reaction Tap is worth the slot minus the riddle (750), see env.gamePts
     "2026-12-13": "standard" // guesstimate day: Reaction Tap is worth the slot minus the guesstimate (750), see env.gamePts
+    ,"2026-12-18": "standard" // DRAFT: Reaction Tap alone, worth the full 1,000 (no part 1), like Dec 17 Memory Match
     // Example for a later date: "2026-12-06": "gentle"
   };
   const DAYS = Object.keys(DAY_TIMING);

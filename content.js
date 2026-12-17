@@ -1572,6 +1572,23 @@ window.CONTENT = {
           "lon": -1.8262
         }
       ]
+    },
+
+
+    // 2026-12-18 DRAFT (not yet approved by Luke): 2 pins (Pyramids of Giza, Egypt easy; Mount Everest, Nepal/China medium-hard). Neither repeats a used pin. Both are 300+ km from the Dec 17 pins (Grand Canyon, Stonehenge).
+{
+     "pins": [
+      {
+       "name": "Pyramids of Giza, Egypt",
+       "lat": 29.9792,
+       "lon": 31.1342
+      },
+      {
+       "name": "Mount Everest, Nepal/China",
+       "lat": 27.9881,
+       "lon": 86.925
+      }
+     ]
     }
   ],
   // ---------- 2. HISTORY TIMELINE ----------
@@ -3350,6 +3367,41 @@ window.CONTENT = {
         ]
       ],
       "explain": "Survivor premiered on CBS on May 31, 2000 (CBS; Wikipedia). Spider-Man, starring Tobey Maguire, opened in US theaters on May 3, 2002 (Sony Pictures; Box Office Mojo; Wikipedia). The London 2012 Summer Olympics opened with the opening ceremony at the Olympic Stadium on July 27, 2012 (London 2012; Wikipedia). Avengers: Endgame opened in the US on April 26, 2019 and set a global opening weekend record of about $1.2 billion (Marvel Studios; Box Office Mojo). Argentina beat France 4-2 on penalties after a 3-3 draw in the World Cup final in Lusail on December 18, 2022, and Lionel Messi lifted the trophy (FIFA; Wikipedia)."
+    },
+
+
+    // 2026-12-18 DRAFT (not yet approved by Luke): one 5-event timeline, premieres, disasters and farewells (The Phantom Menace 1999, Columbia disaster 2003, Haiti earthquake 2010, MH370 vanishes 2014, Kobe Bryant dies 2020). None used before; one sports-related event (Kobe).
+{
+     "type": "timeline",
+     "theme": "Premieres, disasters and farewells",
+     "events": [
+      [
+       "⭐",
+       "Star Wars: Episode I – The Phantom Menace hits theaters, bringing Star Wars back after 16 years",
+       1999
+      ],
+      [
+       "🚀",
+       "The space shuttle Columbia breaks apart during reentry, and all seven astronauts aboard are lost",
+       2003
+      ],
+      [
+       "⛰️",
+       "A devastating earthquake strikes Haiti, killing more than 200,000 people",
+       2010
+      ],
+      [
+       "✈️",
+       "Malaysia Airlines Flight MH370 vanishes on a flight from Kuala Lumpur to Beijing",
+       2014
+      ],
+      [
+       "🚁",
+       "Basketball legend Kobe Bryant dies in a helicopter crash with his daughter Gianna and seven others",
+       2020
+      ]
+     ],
+     "explain": "Star Wars: Episode I – The Phantom Menace opened in US theaters on May 19, 1999, the first Star Wars film since Return of the Jedi in 1983 (Lucasfilm; Box Office Mojo; Wikipedia). The space shuttle Columbia broke apart over Texas during reentry on February 1, 2003, and all seven crew members died (NASA). The magnitude 7.0 earthquake struck Haiti on January 12, 2010; the Haitian government estimated about 230,000 deaths (USGS; United Nations). Malaysia Airlines Flight MH370 disappeared on March 8, 2014, while flying from Kuala Lumpur to Beijing with 239 people aboard, and the main wreckage has never been found (Malaysian Ministry of Transport; Wikipedia). Kobe Bryant, his 13-year-old daughter Gianna and seven others died when their helicopter crashed in Calabasas, California, on January 26, 2020 (NTSB; Wikipedia)."
     }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -6629,6 +6681,98 @@ window.CONTENT = {
         },
         "explain": "When We All Fall Asleep, Where Do We Go? came out on March 29, 2019, Happier Than Ever on July 30, 2021, and Hit Me Hard and Soft on May 17, 2024 (Billie Eilish discography; Wikipedia; Billboard)."
       }
+    ],
+
+
+    // 2026-12-18 DRAFT (not yet approved by Luke): Spotlight: Q1 reveal ladder (sports: Ja Morant, 250), Q2 match (film/TV: the Roy family of Succession, harder actor-to-character pairs, 350), Q3 multiple choice (music: SZA, the 2022 album SOS, 400). Three different clue styles; no "Which came first?".
+[
+     {
+      "type": "reveal",
+      "kind": "celebrity",
+      "visual": "🏀",
+      "prompt": "Name this NBA star from his career clues.",
+      "clues": [
+       "He played college basketball at Murray State, where he was named Ohio Valley Conference Player of the Year twice.",
+       "The Memphis Grizzlies picked him second overall in the 2019 NBA draft, and he won Rookie of the Year in 2020.",
+       "This high-flying point guard won Most Improved Player in 2022 and made the All-Star team that year and the next."
+      ],
+      "answer": "Ja Morant",
+      "accept": [
+       "Ja Morant",
+       "Morant",
+       "Ja Morante",
+       "Ja Morrant",
+       "Ja Morantt",
+       "Ja Morent",
+       "Ja Morannt",
+       "Jah Morant",
+       "Jay Morant",
+       "Morante",
+       "Morrant",
+       "Morantt",
+       "Ja Morant "
+      ],
+      "exactOnly": [
+       "Morant",
+       "Morante",
+       "Morrant",
+       "Morantt"
+      ],
+      "wrong": [
+       "ja",
+              "zion williamson",
+       "lamelo ball",
+       "trae young",
+       "anthony edwards",
+       "derrick rose",
+       "de'aaron fox",
+       "kobe bryant",
+       "memphis"
+      ],
+      "explain": "Ja Morant played at Murray State, winning Ohio Valley Conference Player of the Year in 2018 and 2019, and the Memphis Grizzlies drafted him second overall in 2019. He was named Rookie of the Year in 2020 and Most Improved Player in 2022, and he was an All-Star in 2022 and 2023 (NBA.com; Murray State Athletics; Wikipedia)."
+     },
+     {
+      "type": "match",
+      "kind": "actor",
+      "visual": "🎬",
+      "q": "The Roy family of Succession: match each actor to the character they play.",
+      "left": [
+       "Brian Cox",
+       "Jeremy Strong",
+       "Kieran Culkin",
+       "Sarah Snook"
+      ],
+      "right": [
+       "Roman Roy",
+       "Shiv Roy",
+       "Logan Roy",
+       "Kendall Roy"
+      ],
+      "pairs": [
+       2,
+       3,
+       0,
+       1
+      ],
+      "hint": {
+       "en": "Tap an actor, then the character they play, to pair them.",
+       "es": "Toca a un actor y luego a su personaje para emparejarlos."
+      },
+      "explain": "In HBO's Succession (2018-2023), Brian Cox plays the family patriarch Logan Roy, Jeremy Strong plays his son Kendall, Kieran Culkin plays his son Roman, and Sarah Snook plays his daughter Siobhan \"Shiv\" Roy (HBO; Wikipedia)."
+     },
+     {
+      "type": "mc",
+      "visual": "🎤",
+      "q": "Which singer released the 2022 album SOS, featuring the hits \"Kill Bill\" and \"Good Days\"?",
+      "options": [
+       "Doja Cat",
+       "SZA",
+       "Summer Walker",
+       "H.E.R."
+      ],
+      "a": 1,
+      "explain": "SZA released SOS on December 9, 2022. It debuted at No. 1 on the Billboard 200 and includes \"Kill Bill\" and \"Good Days\" (RCA Records; Billboard; Wikipedia)."
+     }
     ]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
@@ -6779,6 +6923,39 @@ window.CONTENT = {
         "definition",
         "Injury to skin, often on fingers and toes, caused by freezing cold."
       ]
+    ],
+    // 2026-12-18 DRAFT (not yet approved by Luke): Unscramble set 15 (Dec 18 is the Unscramble day of the 5-day cycle). Fresh words, none used before.
+[
+     [
+      "ROCKET",
+      "definition",
+      "A vehicle that blasts off into space"
+     ],
+     [
+      "HONEST",
+      "synonym",
+      "Truthful, sincere"
+     ],
+     [
+      "TIMID",
+      "antonym",
+      "Opposite of bold"
+     ],
+     [
+      "PIANO",
+      "riddle",
+      "I have keys but cannot open locks"
+     ],
+     [
+      "CANYON",
+      "definition",
+      "A deep valley with steep sides"
+     ],
+     [
+      "RAPID",
+      "synonym",
+      "Fast, speedy"
+     ]
     ]
   ],
   wordBridge: [
@@ -8589,6 +8766,9 @@ window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"o
 // 2026-12-17 DRAFT (not yet approved by Luke): World (Grand Canyon, Arizona; Stonehenge, England), Time Warp ("Premieres, champions and big-screen finales"), Spotlight (Q1 Stephen Curry multiple choice, Q2 Anne Hathaway reveal ladder, Q3 Billie Eilish albums in order), Word Nerd Anagram Rush (HUNTER, appended as anagram set 17, a copy of set 11 so pinning it does not shift the rotation for other dates; HUNTER was never played as Anagram Rush before), Think Fast number sequence (3, 6, 11, 18, 27 -> 38; 250) + Memory Match (750; scheduled in memory-match.js).
 // Word Nerd: Dec 17 is the Anagram Rush day of the fixed 5-day cycle (Dec 13 Unscramble, Dec 14 Word Bridge, Dec 15 Clusters, Dec 16 Imposter). Without the pin the fallback would deal the reserve set STREAK. Set 17 is an appended copy of set 11 (HUNTER), pinned here, so no existing index leaves the rotation.
 window.DAY_OVERRIDES["2026-12-17"] = {"worldRush":83,"history":84,"sports":82,"anagram":17};
+// 2026-12-18 DRAFT (not yet approved by Luke): World (Pyramids of Giza, Egypt; Mount Everest, Nepal/China), Time Warp ("Final voyages, rescues and farewells"), Spotlight (Q1 Ja Morant reveal ladder, Q2 Succession Roy family actor-to-character match, Q3 SZA SOS multiple choice).
+// Word Nerd: Dec 18 is the Unscramble day of the fixed 5-day cycle (Dec 13 Unscramble, Dec 17 Anagram Rush). Without the pin the fallback would deal the reserve set (BLANKET...). Set 15 is a new appended set, pinned here, so no existing index leaves the rotation.
+window.DAY_OVERRIDES["2026-12-18"] = {"worldRush":84,"history":85,"sports":83,"wordFlip":15};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

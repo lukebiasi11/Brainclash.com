@@ -1152,7 +1152,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -3082,10 +3082,23 @@ function thinkFastCityStreet() {
 function thinkFastReaction() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
   if (plan) return thinkFastPart1(plan, earned => runReactionGame(plan, earned));
+  // Dec 18 draft: Think Fast is only Reaction Tap (1,000). It opens on the Reaction Tap directions card, and Start goes
+  // straight into the game, like the Dec 17 Memory Match directions card.
+  if (reactionDirectionsDay(session && session.key)) return reactionDirectionsCard(() => runReactionGame(null, 0, true));
   return runReactionGame(null, 0);
 }
+// Days whose Think Fast is Reaction Tap alone and opens on its directions card.
+function reactionDirectionsDay(key) { return key === "2026-12-18"; }
+function reactionDirectionsCard(start) {
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
+  const card = h("div", { class: "mm-intro mm-directions rt-directions" });
+  card.append(h("p", { class: "muted" }, tr(ReactionTap.INTRO)));
+  body.append(card);
+  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
+}
 // Reaction Tap alone (1,000), or after the riddle on a riddle day (gamePts, e.g. 750; the riddle's points are banked first).
-function runReactionGame(plan, riddleEarned) {
+function runReactionGame(plan, riddleEarned, skipHowto) {
   const seed = "reaction|" + session.key;
   const base = plan ? riddleEarned : 0;
   slotBank = base;
@@ -3097,7 +3110,7 @@ function runReactionGame(plan, riddleEarned) {
     day: session.key,
     gamePts: plan ? plan.gamePts : undefined,
     tr: tr,
-    skipHowto: introNoHowto,
+    skipHowto: introNoHowto || !!skipHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
