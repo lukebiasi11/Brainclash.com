@@ -1709,3 +1709,8 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 .row.anag-ctrls{flex-wrap:nowrap;gap:6px}
 .row.anag-ctrls .btn{min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
 @media (max-width:400px){.row.anag-ctrls .btn{font-size:12px;padding-left:2px;padding-right:2px;letter-spacing:0;line-height:1.1;white-space:normal}}
+
+/* Spotlight questions with no real picture (Luke, Dec 16): no emoji picture card / black divider line; give the question room instead. */
+body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
+@media (max-height:700px){body.in-game .prompt.nopic-q{margin:16px 0 14px}}
+@media (max-height:600px){body.in-game .prompt.nopic-q{margin:10px 0 10px}}
