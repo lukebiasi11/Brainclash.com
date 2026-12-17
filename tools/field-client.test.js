@@ -30,7 +30,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   ok("live key is present", /publishableKey:\s*"sb_publishable_[^"]+"/.test(cfgSrc));
   ok("live project url", cfgSrc.includes('url: "https://xhgrcbsshhpvmfwzjtmp.supabase.co"'));
   ok("live function path", fcSrc.includes('"/functions/v1/field-compare/"'));
-  ok("notice date is the go-live day", cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-30"') && !cfgSrc.includes("GO_LIVE_DATE_TBD") && !cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-09"'));
+  ok("notice date is the Phase 0 update day (Dec 18)", cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-12-18"') && !cfgSrc.includes("GO_LIVE_DATE_TBD") && !cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-09"'));
   ok("off mode is an override", global.FIELD_COMPARE_ENABLED === false);
 
   FC.onPlay(liveSession({ scores: [] }));
@@ -298,7 +298,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=sweep3") && indexHtml.includes("field-compare.js?v=d5pt5") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=phase0a") && indexHtml.includes("field-compare.js?v=d5pt5") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
   ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");

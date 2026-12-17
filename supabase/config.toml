@@ -381,6 +381,12 @@ verify_jwt = false
 [functions.leaderboard]
 verify_jwt = false
 
+# Phase 0 social (DRAFT, not deployed). No login: usage counts and challenge links carry no account.
+# sendBeacon and simple CORS requests cannot send an Authorization header, so platform JWT checks stay off.
+# The handler allowlists origins, caps bodies at 1 KB, and SOCIAL_PUBLIC defaults off.
+[functions.social]
+verify_jwt = false
+
 # Experimental features may be deprecated any time
 [experimental]
 # Configures Postgres storage engine to use OrioleDB (S3)
