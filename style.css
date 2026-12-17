@@ -1704,3 +1704,8 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 .rb-demo .rb-examples .rb-svg{max-height:64px}
 .rb-demo .rb-options .rb-svg{max-height:70px}
 .rb-demo .rb-options{gap:6px}
+
+/* Anagram Rush Undo (Dec 17): four controls share one row; tighten padding on narrow phones so they fit at 360px. */
+.row.anag-ctrls{flex-wrap:nowrap;gap:6px}
+.row.anag-ctrls .btn{min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
+@media (max-width:400px){.row.anag-ctrls .btn{font-size:12px;padding-left:2px;padding-right:2px;letter-spacing:0;line-height:1.1;white-space:normal}}

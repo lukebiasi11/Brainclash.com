@@ -2992,7 +2992,7 @@ window.CONTENT_ES = {
         ],
         [
           null,
-          "Brasil vence a Alemania y gana el Mundial de Japón y Corea del Sur",
+          "Spider-Man llega a los cines, con Tobey Maguire como el superhéroe lanzatelarañas",
           null
         ],
         [
@@ -3011,7 +3011,7 @@ window.CONTENT_ES = {
           null
         ]
       ],
-      "explain": "Survivor se estrenó en CBS el 31 de mayo de 2000 (CBS; Wikipedia). Brasil venció 2-0 a Alemania en la final del Mundial en Yokohama el 30 de junio de 2002, con dos goles de Ronaldo (FIFA; Wikipedia). Los Juegos Olímpicos de Londres 2012 se inauguraron con la ceremonia de apertura en el Estadio Olímpico el 27 de julio de 2012 (Londres 2012; Wikipedia). Avengers: Endgame se estrenó en EE. UU. el 26 de abril de 2019 y estableció un récord mundial de taquilla de unos 1.200 millones de dólares en su primer fin de semana (Marvel Studios; Box Office Mojo). Argentina venció a Francia 4-2 en penales tras un empate 3-3 en la final del Mundial en Lusail el 18 de diciembre de 2022, y Lionel Messi levantó la copa (FIFA; Wikipedia)."
+      "explain": "Survivor se estrenó en CBS el 31 de mayo de 2000 (CBS; Wikipedia). Spider-Man, con Tobey Maguire, se estrenó en los cines de EE. UU. el 3 de mayo de 2002 (Sony Pictures; Box Office Mojo; Wikipedia). Los Juegos Olímpicos de Londres 2012 se inauguraron con la ceremonia de apertura en el Estadio Olímpico el 27 de julio de 2012 (Londres 2012; Wikipedia). Avengers: Endgame se estrenó en EE. UU. el 26 de abril de 2019 y estableció un récord mundial de taquilla de unos 1.200 millones de dólares en su primer fin de semana (Marvel Studios; Box Office Mojo). Argentina venció a Francia 4-2 en penales tras un empate 3-3 en la final del Mundial en Lusail el 18 de diciembre de 2022, y Lionel Messi levantó la copa (FIFA; Wikipedia)."
     }
   ], "sports": [
   null,
@@ -5532,37 +5532,40 @@ window.CONTENT_ES = {
       {
         "prompt": "Identifica a esta actriz por las pistas de su carrera.",
         "clues": [
-          "Interpretó a una estudiante estadounidense en duelo que cae en una siniestra comuna sueca en la película de terror Midsommar, de 2019.",
-          "Interpretó a Amy, la obstinada hermana menor de la familia March, en Mujercitas (Little Women), de Greta Gerwig, de 2019.",
-          "Interpreta a Yelena Belova, la asesina entrenada en la Habitación Roja, en Black Widow y Thunderbolts* de Marvel."
+          "Interpretó a Mia Thermopolis en El diario de la princesa.",
+          "Interpretó a Andy Sachs en El diablo viste a la moda.",
+          "Interpretó a Selina Kyle en The Dark Knight Rises y ganó un Óscar por su papel de Fantine en Los miserables."
         ],
-        "answer": "Florence Pugh",
+        "answer": "Anne Hathaway",
         "accept": [
-          "Florence Pugh",
-          "Pugh",
-          "Florence Pew",
-          "Florence Puw",
-          "Florence Puge",
-          "Florence Pughh",
-          "Pughe"
+          "Anne Hathaway",
+          "Hathaway",
+          "Anne Hathway",
+          "Anne Hathaaway",
+          "Anne Hathawey",
+          "Hathway"
         ],
         "exactOnly": [
-          "Pugh",
-          "Pughe"
+          "Hathaway",
+          "Hathway"
         ],
         "wrong": [
+          "anne hathaway shakespeare",
+          "anne",
+          "emily blunt",
+          "natalie portman",
           "scarlett johansson",
-          "saoirse ronan",
-          "emma watson",
-          "florence welch",
-          "margot robbie",
-          "florence",
-          "amy march",
-          "yelena belova",
-          "jennifer lawrence",
-          "anya taylor-joy"
+          "amanda seyfried",
+          "meryl streep",
+          "anne hathway shakespeare",
+          "mia thermopolis",
+          "andy sachs",
+          "selina kyle",
+          "catwoman",
+          "fantine",
+          "jennifer lawrence"
         ],
-        "explain": "Florence Pugh interpretó a Dani Ardor en Midsommar (2019), de Ari Aster, a Amy March en Mujercitas (2019), de Greta Gerwig, y a Yelena Belova en Black Widow (2021) y Thunderbolts* (2025) de Marvel (Wikipedia; Marvel Studios; A24)."
+        "explain": "Anne Hathaway interpretó a Mia Thermopolis en El diario de la princesa (2001) y a Andy Sachs en El diablo viste a la moda (2006), interpretó a Selina Kyle en The Dark Knight Rises (2012), y ganó el Óscar a la mejor actriz de reparto por su papel de Fantine en Los miserables (2012) (Wikipedia; Academia de Artes y Ciencias Cinematográficas)."
       },
       {
         "type": "order",
@@ -7381,8 +7384,9 @@ window.THINK_RIDDLES_ES["2026-12-16"] = {
   wrong: ["piano", "un piano", "computadora", "una computadora", "laptop", "una laptop", "computador", "ordenador", "portátil", "máquina de escribir", "una máquina de escribir", "llavero", "un llavero"],
   explain: "El teclado. Sus teclas no abren ninguna cerradura, su barra espaciadora es un espacio sin habitación, y puedes presionar Enter pero nunca entrar."
 };
-window.THINK_RIDDLES_ES["2026-12-17"] = {
-  q: "¿Qué número sigue en esta secuencia?",
-  aliases: ["treinta y ocho"],
-  explain: "38. Las diferencias entre los números son los números impares: +3, +5, +7, +9, así que la siguiente diferencia es +11 y 27 + 11 = 38."
-};
+// 2026-12-17 (Luke, Dec 16 9:44 PM): Think Fast is ONLY Memory Match, worth 1,000, so Dec 17 has no part 1. The number sequence below is kept here, unused, for a later day.
+// window.THINK_RIDDLES_ES["2026-12-17"] = {
+//   q: "¿Qué número sigue en esta secuencia?",
+//   aliases: ["treinta y ocho"],
+//   explain: "38. Las diferencias entre los números son los números impares: +3, +5, +7, +9, así que la siguiente diferencia es +11 y 27 + 11 = 38."
+// };

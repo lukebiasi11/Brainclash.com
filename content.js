@@ -3318,7 +3318,7 @@ window.CONTENT = {
     },
 
 
-    // 2026-12-17 DRAFT (not yet approved by Luke): one 5-event timeline, premieres, champions and big-screen finales (Survivor premieres 2000, Brazil wins the World Cup 2002, London Olympics open 2012, Avengers: Endgame 2019, Argentina wins the World Cup 2022). None used before.
+    // 2026-12-17 DRAFT (not yet approved by Luke): one 5-event timeline, premieres, champions and big-screen finales (Survivor premieres 2000, Spider-Man hits theaters 2002, London Olympics open 2012, Avengers: Endgame 2019, Argentina wins the World Cup 2022). None used before.
 {
       "type": "timeline",
       "theme": "Premieres, champions and big-screen finales",
@@ -3329,8 +3329,8 @@ window.CONTENT = {
           2000
         ],
         [
-          "⚽",
-          "Brazil beats Germany to win the World Cup in Japan and South Korea",
+          "🕷️",
+          "Spider-Man hits theaters, starring Tobey Maguire as the web-slinging superhero",
           2002
         ],
         [
@@ -3349,7 +3349,7 @@ window.CONTENT = {
           2022
         ]
       ],
-      "explain": "Survivor premiered on CBS on May 31, 2000 (CBS; Wikipedia). Brazil beat Germany 2-0 in the World Cup final in Yokohama on June 30, 2002, with two goals from Ronaldo (FIFA; Wikipedia). The London 2012 Summer Olympics opened with the opening ceremony at the Olympic Stadium on July 27, 2012 (London 2012; Wikipedia). Avengers: Endgame opened in the US on April 26, 2019 and set a global opening weekend record of about $1.2 billion (Marvel Studios; Box Office Mojo). Argentina beat France 4-2 on penalties after a 3-3 draw in the World Cup final in Lusail on December 18, 2022, and Lionel Messi lifted the trophy (FIFA; Wikipedia)."
+      "explain": "Survivor premiered on CBS on May 31, 2000 (CBS; Wikipedia). Spider-Man, starring Tobey Maguire, opened in US theaters on May 3, 2002 (Sony Pictures; Box Office Mojo; Wikipedia). The London 2012 Summer Olympics opened with the opening ceremony at the Olympic Stadium on July 27, 2012 (London 2012; Wikipedia). Avengers: Endgame opened in the US on April 26, 2019 and set a global opening weekend record of about $1.2 billion (Marvel Studios; Box Office Mojo). Argentina beat France 4-2 on penalties after a 3-3 draw in the World Cup final in Lusail on December 18, 2022, and Lionel Messi lifted the trophy (FIFA; Wikipedia)."
     }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -6553,7 +6553,7 @@ window.CONTENT = {
     ],
 
 
-    // 2026-12-17 DRAFT (not yet approved by Luke): Spotlight: Q1 multiple choice (sports: Stephen Curry, which college, 250), Q2 reveal ladder (film/TV: Florence Pugh, 350), Q3 order (music: Billie Eilish albums by release, 400). Three different clue styles; no "Which came first?" (used Dec 14 and Dec 15).
+    // 2026-12-17 DRAFT (not yet approved by Luke): Spotlight: Q1 multiple choice (sports: Stephen Curry, which college, 250), Q2 reveal ladder (film/TV: Anne Hathaway, 350), Q3 order (music: Billie Eilish albums by release, 400). Three different clue styles; no "Which came first?" (used Dec 14 and Dec 15).
 [
       {
         "type": "mc",
@@ -6574,37 +6574,40 @@ window.CONTENT = {
         "visual": "🎬",
         "prompt": "Name this actress from her career clues.",
         "clues": [
-          "She played a grieving American student drawn into a sinister Swedish commune in the 2019 horror film Midsommar.",
-          "She played the headstrong youngest March sister, Amy, in Greta Gerwig's 2019 Little Women.",
-          "She plays Yelena Belova, the assassin trained in the Red Room, in Marvel's Black Widow and Thunderbolts*."
+          "She played Mia Thermopolis in The Princess Diaries.",
+          "She played Andy Sachs in The Devil Wears Prada.",
+          "She played Selina Kyle in The Dark Knight Rises and won an Oscar as Fantine in Les Misérables."
         ],
-        "answer": "Florence Pugh",
+        "answer": "Anne Hathaway",
         "accept": [
-          "Florence Pugh",
-          "Pugh",
-          "Florence Pew",
-          "Florence Puw",
-          "Florence Puge",
-          "Florence Pughh",
-          "Pughe"
+          "Anne Hathaway",
+          "Hathaway",
+          "Anne Hathway",
+          "Anne Hathaaway",
+          "Anne Hathawey",
+          "Hathway"
         ],
         "exactOnly": [
-          "Pugh",
-          "Pughe"
+          "Hathaway",
+          "Hathway"
         ],
         "wrong": [
+          "anne hathaway shakespeare",
+          "anne",
+          "emily blunt",
+          "natalie portman",
           "scarlett johansson",
-          "saoirse ronan",
-          "emma watson",
-          "florence welch",
-          "margot robbie",
-          "florence",
-          "amy march",
-          "yelena belova",
-          "jennifer lawrence",
-          "anya taylor-joy"
+          "amanda seyfried",
+          "meryl streep",
+          "anne hathway shakespeare",
+          "mia thermopolis",
+          "andy sachs",
+          "selina kyle",
+          "catwoman",
+          "fantine",
+          "jennifer lawrence"
         ],
-        "explain": "Florence Pugh played Dani Ardor in Ari Aster's Midsommar (2019), Amy March in Greta Gerwig's Little Women (2019), and Yelena Belova in Marvel's Black Widow (2021) and Thunderbolts* (2025) (Wikipedia; Marvel Studios; A24)."
+        "explain": "Anne Hathaway played Mia Thermopolis in The Princess Diaries (2001) and Andy Sachs in The Devil Wears Prada (2006), played Selina Kyle in The Dark Knight Rises (2012), and won the Oscar for Best Supporting Actress as Fantine in Les Misérables (2012) (Wikipedia; Academy of Motion Picture Arts and Sciences)."
       },
       {
         "type": "order",
@@ -8580,7 +8583,7 @@ window.DAY_OVERRIDES["2026-12-15"] = {"worldRush":81,"history":82,"sports":80,"c
 // 2026-12-16 approved by Luke Dec 15: World (Louisville, Kentucky; Plitvice Lakes, Croatia), Time Warp ("Stories that took over the headlines"), Spotlight (Q1 harder actors-to-characters match, Q2 Kendrick Lamar multiple choice, Q3 Saquon Barkley Career Path), Word Nerd (new Imposter set oddOneOut[16]), Think Fast riddle (keyboard) + Rule Breaker (750). Imposter rows 5 (Beatles) and 7 (Disney princesses) are approved by Luke Dec 15; Imposter row 3 (New Seven Wonders) is approved by Luke Dec 15; only the harder Rule Breaker rounds are pending Luke's OK.
 // Word Nerd: Dec 16 is the Imposter day of the fixed 5-day cycle. The rotation pick oddOneOut[0] is replaced by the new harder set oddOneOut[16], pinned for 2026-12-16 only (the pin keeps 16 out of the rotation pool, so other dates are not shifted).
 window.DAY_OVERRIDES["2026-12-16"] = {"worldRush":82,"history":83,"sports":81,"oddOneOut":16};
-// 2026-12-17 DRAFT (not yet approved by Luke): World (Grand Canyon, Arizona; Stonehenge, England), Time Warp ("Premieres, champions and big-screen finales"), Spotlight (Q1 Stephen Curry multiple choice, Q2 Florence Pugh reveal ladder, Q3 Billie Eilish albums in order), Word Nerd Anagram Rush (HUNTER, appended as anagram set 17, a copy of set 11 so pinning it does not shift the rotation for other dates; HUNTER was never played as Anagram Rush before), Think Fast number sequence (3, 6, 11, 18, 27 -> 38; 250) + Memory Match (750; scheduled in memory-match.js).
+// 2026-12-17 DRAFT (not yet approved by Luke): World (Grand Canyon, Arizona; Stonehenge, England), Time Warp ("Premieres, champions and big-screen finales"), Spotlight (Q1 Stephen Curry multiple choice, Q2 Anne Hathaway reveal ladder, Q3 Billie Eilish albums in order), Word Nerd Anagram Rush (HUNTER, appended as anagram set 17, a copy of set 11 so pinning it does not shift the rotation for other dates; HUNTER was never played as Anagram Rush before), Think Fast number sequence (3, 6, 11, 18, 27 -> 38; 250) + Memory Match (750; scheduled in memory-match.js).
 // Word Nerd: Dec 17 is the Anagram Rush day of the fixed 5-day cycle (Dec 13 Unscramble, Dec 14 Word Bridge, Dec 15 Clusters, Dec 16 Imposter). Without the pin the fallback would deal the reserve set STREAK. Set 17 is an appended copy of set 11 (HUNTER), pinned here, so no existing index leaves the rotation.
 window.DAY_OVERRIDES["2026-12-17"] = {"worldRush":83,"history":84,"sports":82,"anagram":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
@@ -8707,16 +8710,17 @@ window.THINK_RIDDLES["2026-12-16"] = {
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
-// 2026-12-17 DRAFT (not yet approved by Luke): Think Fast part 1 is a NUMBER SEQUENCE (Dec 16 was a riddle, so a different type), then Memory Match (750).
-// 3, 6, 11, 18, 27, ? : the gaps between the numbers are the odd numbers (+3, +5, +7, +9), so the next gap is +11 and the answer is 38.
-// The only earlier number sequence day is Dec 11 (1, 2, 6, 15, 31 -> 56), six days before. Never played before (it is only the unused fallback candidate).
-// Scoring: exact number only, all or nothing (250 or 0). The player types the next number.
-window.THINK_RIDDLES["2026-12-17"] = {
-  part: "sequence",
-  pts: 250,
-  q: "What number comes next in this sequence?",
-  seq: [3, 6, 11, 18, 27],
-  answers: ["38"],
-  aliases: ["thirty eight", "thirty-eight"],
-  explain: "38. The gaps between the numbers are the odd numbers: +3, +5, +7, +9, so the next gap is +11 and 27 + 11 = 38."
-};
+// 2026-12-17 (Luke, Dec 16 9:44 PM): Think Fast is ONLY Memory Match, worth 1,000, so Dec 17 has no part 1. The number sequence below is kept here, unused, for a later day.
+// // 2026-12-17 DRAFT (not yet approved by Luke): Think Fast part 1 is a NUMBER SEQUENCE (Dec 16 was a riddle, so a different type), then Memory Match (750).
+// // 3, 6, 11, 18, 27, ? : the gaps between the numbers are the odd numbers (+3, +5, +7, +9), so the next gap is +11 and the answer is 38.
+// // The only earlier number sequence day is Dec 11 (1, 2, 6, 15, 31 -> 56), six days before. Never played before (it is only the unused fallback candidate).
+// // Scoring: exact number only, all or nothing (250 or 0). The player types the next number.
+// window.THINK_RIDDLES["2026-12-17"] = {
+//   part: "sequence",
+//   pts: 250,
+//   q: "What number comes next in this sequence?",
+//   seq: [3, 6, 11, 18, 27],
+//   answers: ["38"],
+//   aliases: ["thirty eight", "thirty-eight"],
+//   explain: "38. The gaps between the numbers are the odd numbers: +3, +5, +7, +9, so the next gap is +11 and 27 + 11 = 38."
+// };

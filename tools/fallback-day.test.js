@@ -238,7 +238,7 @@ t("Dec 17 to Dec 23 Think Fast part 1: sequence, guesstimate, riddle, guesstimat
   const Cs = sb.CONTENT, Os = sb.DAY_OVERRIDES, R = sb.RESERVE_REUSE;
   const a = d => new Set(R.days.map(x => Os[x][d]).filter(Number.isInteger));
   const aw = a("worldRush"), ah = a("history"), as = a("sports");
-  let badDays = [], prevPart = "sequence", types = [];   // Dec 17 (pinned draft) is a number sequence; Dec 16 (pinned) was a riddle
+  let badDays = [], prevPart = null, types = [];   // Dec 17 (pinned draft) is Memory Match alone with no part 1 (Luke, Dec 16 9:44 PM); Dec 16 (pinned) was a riddle
   for (const d of dates) {
     const s = sb.BCDaily.getDailySet(d), p = sb.ThinkRiddle.plan(d, "en");
     const good = aw.has(Cs.worldRush.indexOf(s.worldRush)) && ah.has(Cs.history.indexOf(s.history)) && as.has(Cs.sports.indexOf(s.sports)) && s.thinkFast.length === 0
