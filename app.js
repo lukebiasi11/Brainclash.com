@@ -300,11 +300,13 @@ function countUp(el, to, ms = 900, onDone) {
   const v = Number.isFinite(n) ? n : 0;
   if (el && el.setAttribute) el.setAttribute("data-score", String(v));
   const skip = !ms || prefersReduce() || window.BC_NO_BOOT;
-  const done = () => { if (el) el.textContent = fmt(v); if (onDone) onDone(); };
+  let finished = false;
+  const done = () => { if (finished) return; finished = true; if (el) el.textContent = fmt(v); if (onDone) onDone(); };
   if (!el) { if (onDone) onDone(); return 0; }
   if (skip) { done(); return 0; }
   const t0 = performance.now();
   const step = t => {
+    if (finished) return;
     const k = Math.min(1, (t - t0) / ms);
     const eased = 1 - Math.pow(1 - k, 3);
     el.textContent = fmt(Math.round(v * eased));
@@ -313,6 +315,8 @@ function countUp(el, to, ms = 900, onDone) {
   };
   el.textContent = fmt(0);
   requestAnimationFrame(step);
+  // If animation frames stall (starved or paused WebView, very slow phone), the exact score still lands on time.
+  setTimeout(done, ms + 400);
   return ms;
 }
 function burst(x, y, n = 18) {
