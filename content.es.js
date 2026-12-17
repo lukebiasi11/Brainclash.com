@@ -5685,24 +5685,24 @@ window.CONTENT_ES = {
       "explain": "Ja Morant jugó en Murray State, donde fue Jugador del Año de la Ohio Valley Conference en 2019, y los Memphis Grizzlies lo eligieron en el segundo lugar del draft de 2019. Fue nombrado Novato del Año en 2020 y Jugador Más Mejorado en 2022, y fue All-Star en 2022 y 2023 (NBA.com; Murray State Athletics; Wikipedia)."
      },
      {
-      "q": "La familia Roy de Succession: relaciona a cada actor con el personaje que interpreta.",
+      "q": "Íconos de la pantalla grande: relaciona a cada actor con el personaje que interpreta.",
       "left": [
-       "Brian Cox",
-       "Jeremy Strong",
-       "Kieran Culkin",
-       "Sarah Snook"
+       "Johnny Depp",
+       "Jim Carrey",
+       "Harrison Ford",
+       "George Clooney"
       ],
       "right": [
-       "Roman Roy",
-       "Shiv Roy",
-       "Logan Roy",
-       "Kendall Roy"
+       "El Grinch",
+       "Danny Ocean",
+       "Willy Wonka",
+       "Han Solo"
       ],
       "hint": {
        "en": "Tap an actor, then the character they play, to pair them.",
        "es": "Toca a un actor y luego a su personaje para emparejarlos."
       },
-      "explain": "En la serie Succession de HBO (2018-2023), Brian Cox interpreta al patriarca de la familia, Logan Roy; Jeremy Strong interpreta a su hijo Kendall; Kieran Culkin interpreta a su hijo Roman, y Sarah Snook interpreta a su hija Siobhan \"Shiv\" Roy (HBO; Wikipedia)."
+      "explain": "Johnny Depp interpretó a Willy Wonka en Charlie y la fábrica de chocolate (2005). Jim Carrey interpretó al Grinch en El Grinch (2000). Harrison Ford interpretó a Han Solo en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. George Clooney interpretó a Danny Ocean en Ocean's Eleven (2001) y sus secuelas (Warner Bros.; Universal Pictures; Lucasfilm; Wikipedia)."
      },
      {
       "q": "¿Qué cantante lanzó en 2022 el álbum SOS, que incluye los éxitos \"Kill Bill\" y \"Good Days\"?",
@@ -6790,7 +6790,7 @@ window.CONTENT_ES = {
    ]
   ],
   // 2026-12-18 (draft): Unscramble set 15.
-  [["COHETE","definition","Vehículo que despega hacia el espacio"],["HONESTO","synonym","Sincero, que dice la verdad"],["TÍMIDO","antonym","Lo contrario de audaz"],["PIANO","definition","Instrumento grande con teclas blancas y negras"],["CAÑÓN","definition","Valle profundo y estrecho, de paredes empinadas"],["VELOZ","synonym","Muy rápido"]]
+  [["COHETE","riddle","Deja una estela de fuego al despegar"],["HONESTO","riddle","No maquilla los hechos"],["TÍMIDO","riddle","Se queda atrás, sin dar el primer paso"],["PIANO","riddle","Ochenta y ocho piezas en blanco y negro"],["CAÑÓN","riddle","Tallado durante millones de años"],["VELOZ","riddle","Parpadeas y ya pasó"]]
  ],
  "connections": [
   {

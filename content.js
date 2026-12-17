@@ -6738,30 +6738,30 @@ window.CONTENT = {
       "type": "match",
       "kind": "actor",
       "visual": "🎬",
-      "q": "The Roy family of Succession: match each actor to the character they play.",
+      "q": "Big-screen icons: match each actor to the character they play.",
       "left": [
-       "Brian Cox",
-       "Jeremy Strong",
-       "Kieran Culkin",
-       "Sarah Snook"
+       "Johnny Depp",
+       "Jim Carrey",
+       "Harrison Ford",
+       "George Clooney"
       ],
       "right": [
-       "Roman Roy",
-       "Shiv Roy",
-       "Logan Roy",
-       "Kendall Roy"
+       "The Grinch",
+       "Danny Ocean",
+       "Willy Wonka",
+       "Han Solo"
       ],
       "pairs": [
        2,
-       3,
        0,
+       3,
        1
       ],
       "hint": {
        "en": "Tap an actor, then the character they play, to pair them.",
        "es": "Toca a un actor y luego a su personaje para emparejarlos."
       },
-      "explain": "In HBO's Succession (2018-2023), Brian Cox plays the family patriarch Logan Roy, Jeremy Strong plays his son Kendall, Kieran Culkin plays his son Roman, and Sarah Snook plays his daughter Siobhan \"Shiv\" Roy (HBO; Wikipedia)."
+      "explain": "Johnny Depp played Willy Wonka in Charlie and the Chocolate Factory (2005). Jim Carrey played the Grinch in How the Grinch Stole Christmas (2000). Harrison Ford played Han Solo in the Star Wars films, starting with the original Star Wars in 1977. George Clooney played Danny Ocean in Ocean's Eleven (2001) and its sequels (Warner Bros.; Universal Pictures; Lucasfilm; Wikipedia)."
      },
      {
       "type": "mc",
@@ -6931,33 +6931,33 @@ window.CONTENT = {
 [
      [
       "ROCKET",
-      "definition",
-      "A vehicle that blasts off into space"
+      "riddle",
+      "Leaves a fiery trail on the pad"
      ],
      [
       "HONEST",
-      "synonym",
-      "Truthful, sincere"
+      "riddle",
+      "Doesn't fudge the numbers"
      ],
      [
       "TIMID",
-      "antonym",
-      "Opposite of bold"
+      "riddle",
+      "Hangs back at the edge of the room"
      ],
      [
       "PIANO",
-      "definition",
-      "A large instrument with black and white keys"
+      "riddle",
+      "Eighty-eight choices, black and white"
      ],
      [
       "CANYON",
-      "definition",
-      "A deep valley with steep sides"
+      "riddle",
+      "Carved out over millions of years"
      ],
      [
       "RAPID",
-      "synonym",
-      "Fast, speedy"
+      "riddle",
+      "Blink and it's gone"
      ]
     ]
   ],
