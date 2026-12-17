@@ -30,7 +30,7 @@ window.BCGlobeGL = function (el, overlay, onReady) {
   const cv = document.createElement("canvas"); cv.className = "globe-gl"; cv.setAttribute("aria-hidden", "true");
   let gl = null; try { gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) {}
   if (!gl) return null;
-  const der = !!gl.getExtension("OES_standard_derivatives");
+  let der = !!gl.getExtension("OES_standard_derivatives");
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = (der ? "#extension GL_OES_standard_derivatives : enable\n" : "") + `precision highp float;
 uniform sampler2D t;uniform vec2 res;uniform vec3 c;uniform vec2 ll;uniform sampler2D rt;uniform vec4 rb;uniform float ron;
@@ -49,13 +49,20 @@ col*=(.72+.28*pow(z,.6));
 float a=clamp((1.-sqrt(r2))*c.z+.5,0.,1.);gl_FragColor=vec4(col*a,a);}`;
   const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
   const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return null;
-  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-  gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const ap = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(pr, n), uRes = U("res"), uC = U("c"), uLL = U("ll"), uRT = U("rt"), uRB = U("rb"), uRon = U("ron"); gl.uniform1i(U("t"), 0); gl.uniform1i(uRT, 1);
-  let api_stats; const tex = gl.createTexture(); let ready = false, big = false, W = 1, H = 1, dpr = 1;
+  let pr, uRes, uC, uLL, uRT, uRB, uRon;
+  // Builds the program, buffers and uniform locations. Also re-run after a WebGL context restore (Dec 16 fix).
+  function setupGL() {
+    const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return false;
+    pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const ap = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n); uRes = U("res"); uC = U("c"); uLL = U("ll"); uRT = U("rt"); uRB = U("rb"); uRon = U("ron"); gl.uniform1i(U("t"), 0); gl.uniform1i(uRT, 1);
+    return true;
+  }
+  if (!setupGL()) return null;
+  let api_stats, tex = gl.createTexture(); let ready = false, big = false, W = 1, H = 1, dpr = 1;
   function load(src, cb) {
     const img = new Image(); img.onload = () => {
       gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -66,17 +73,18 @@ float a=clamp((1.-sqrt(r2))*c.z+.5,0.,1.);gl_FragColor=vec4(col*a,a);}`;
       else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       const ext = gl.getExtension("EXT_texture_filter_anisotropic"); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
       ready = true; cb && cb(); onReady();
-    }; img.onerror = () => { if (!ready) api.failed = true; onReady(); }; img.src = src;
+    }; img.onerror = () => { if (!ready || restoring) api.failed = true; restoring = false; onReady(); }; img.src = src;
   }
   load("assets/earth-2048.jpg");
   // ---- Deep-zoom sharpening: stream NASA GIBS Blue Marble: Next Generation (500 m, public domain) tiles for the visible area only.
   // Same tiles worldwide (nothing answer-specific). Missing/failed tiles fall back to the base texture.
   const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/default/2004-07-01/500m/";
-  const rtex = gl.createTexture(), rc = document.createElement("canvas"), rx = rc.getContext("2d");
+  let rtex = gl.createTexture(); const rc = document.createElement("canvas"), rx = rc.getContext("2d");
   const maxDim = Math.min(3072, gl.getParameter(gl.MAX_TEXTURE_SIZE)); let reg = null, dirty = false; const cache = new Map();
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, rtex);
+  function setupRegionTex() { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, rtex);
   [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
-  gl.activeTexture(gl.TEXTURE0);
+  gl.activeTexture(gl.TEXTURE0); }
+  setupRegionTex();
   api_stats = { tiles: 0, bytes: 0 };
   let fetchT = 0; // only download once the view settles (no wasted tiles while zooming through levels)
   function tile(L, row, col, fetch) {
@@ -139,5 +147,18 @@ float a=clamp((1.-sqrt(r2))*c.z+.5,0.,1.);gl_FragColor=vec4(col*a,a);}`;
   };
   el._gl = api;
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); onReady(); });
+  // Dec 16 fix: after the GPU drops the context (backgrounded tab, memory pressure, GPU reset) and the browser restores it,
+  // every GL object (program, buffers, textures) is gone. Before, the globe then drew nothing and stayed dark with only faint
+  // outlines, because the 2D overlay still treated the imagery layer as ready. Rebuild everything and reload the imagery;
+  // until the texture is back the flat vector globe shows. If the rebuild fails, stay on the flat globe.
+  let restoring = false;
+  cv.addEventListener("webglcontextrestored", () => {
+    ready = false; restoring = true; reg = null; dirty = false;
+    der = !!gl.getExtension("OES_standard_derivatives"); // extensions must be re-enabled on the restored context
+    let ok = false; try { ok = setupGL(); } catch (e) { ok = false; }
+    if (!ok) { restoring = false; api.failed = true; onReady(); return; }
+    tex = gl.createTexture(); rtex = gl.createTexture(); setupRegionTex();
+    load(big ? "assets/earth-4096.jpg" : "assets/earth-2048.jpg", () => { restoring = false; });
+  });
   return api;
 };
