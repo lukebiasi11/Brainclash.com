@@ -1541,9 +1541,13 @@ function worldRush() {
   };
   doPin();
 }
+// Spotlight decorative emoji "picture" (Luke, Dec 16): a plain emoji string is not a real picture, so skip the
+// cream picture card and its dark offset shadow (the black line above the question) and space the question better.
+const decoVisual = v => typeof v === "string" && v.trim() !== "";
 function mcQuestion(body, q, options, answer, value, seconds, done, visual, pinLast) {
+  const noPic = decoVisual(visual); if (noPic) visual = null;
   if (visual) body.append(visual instanceof Node && visual.classList && visual.classList.contains("tf-svg") ? visual : h("div", { class: "visual" }, visual));
-  body.append(h("p", { class: "prompt" }, showText(q)));
+  body.append(h("p", { class: "prompt" + (noPic ? " nopic-q" : "") }, showText(q)));
   let over = false;
   // order[pos] = original index. pinLast (optional index, e.g. an illusion's "They're equal") stays last, the rest seeded-shuffled.
   let order = seededOrder(options.length, session.key + "|" + qText(q));
@@ -2591,8 +2595,9 @@ function sports() {
   ask();
 }
 function textQuestion(body, q, answers, value, seconds, done, visual, display, explain, src, tq) {
+  const noPic = decoVisual(visual); if (noPic) visual = null;
   if (visual) body.append(visual instanceof Node && visual.classList && (visual.classList.contains("tf-svg") || visual.classList.contains("ct-clues") || visual.classList.contains("seq-strip")) ? visual : h("div", { class: "visual" }, visual));
-  body.append(h("p", { class: "prompt" }, showText(q)));
+  body.append(h("p", { class: "prompt" + (noPic ? " nopic-q" : "") }, showText(q)));
   let over = false;
   const input = h("input", { class: "txt", placeholder: tr("Type your answer"), autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
   if (tq && tq.numeric) input.setAttribute("inputmode", "numeric"); // number-sequence part 1 (Dec 11): number pad on phones
@@ -3213,10 +3218,10 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec17a",
-  EagleEye: "eagle-eye.js?v=dec17a",
+  MemoryMatch: "memory-match.js?v=nopic1",
+  EagleEye: "eagle-eye.js?v=nopic1",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec17a"
+  ReactionTap: "reaction-tap.js?v=nopic1"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
