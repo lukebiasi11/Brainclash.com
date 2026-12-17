@@ -33,7 +33,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs
 t("dec12 overrides (anagram deliberately unpinned: rotation already schedules WINTER)", JSON.stringify(o), JSON.stringify({ worldRush: 78, history: 79, sports: 77 }));
 t("dec11/10/9/8 overrides unchanged", [O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "83,84,82|83,84,82");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "84,85,83|84,85,83");
 t("dec12 is marked approved (live), no DRAFT label left", src.includes("// 2026-12-12 approved (live)") && !src.includes("2026-12-12 DRAFT (not approved)"), true);
 const set = B.getDailySet(D);
 t("dec12 set carries the pinned content", [set.worldRush === C.worldRush[78], set.history === C.history[79], set.sports === C.sports[77]].join(), "true,true,true");
@@ -89,7 +89,7 @@ t("dec12 ES riddle q", rdEs.q, "Cuanto más hay de mí, menos ves. ¿Qué soy?")
 t("dec12 riddle all-or-nothing 250 or 0", [TR.riddleScore(D, true), TR.riddleScore(D, false)].join(), "250,0");
 t("dec11/10/9 part types unchanged", [TR.partType("2026-12-11"), TR.partType("2026-12-10"), TR.partType("2026-12-09")].join(), "sequence,guesstimate,riddle");
 // Memory Match
-t("dec12 Memory Match is scheduled; Dec 10/11 not", [MM.on(D), MM.on("2026-12-10"), MM.on("2026-12-11"), MM.DAYS.join()].join("|"), "true|false|false|2026-12-01,2026-12-05,2026-12-09,2026-12-12");
+t("dec12 Memory Match is scheduled; Dec 10/11 not", [MM.on(D), MM.on("2026-12-10"), MM.on("2026-12-11"), MM.DAYS.join()].join("|"), "true|false|false|2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17");
 t("dec12 hard scoring (2 free misses, -100 each, no time bonus, pair = cap/8)", [MM.hardOn(D), MM.scoreOf(8, 2, 30000, true, 750, D), MM.scoreOf(8, 3, 30000, true, 750, D), MM.scoreOf(8, 5, 0, true, 750, D), MM.scoreOf(4, 0, 0, false, 750, D)].join(), "true,750,650,450,375");
 const deal12 = MM.deal(MM.seedFor(D)), deal9 = MM.deal(MM.seedFor("2026-12-09"));
 t("dec12 board: 16 cards, 8 pairs", deal12.length === 16 && new Set(deal12.map(c => c.id || c)).size === 8, true);

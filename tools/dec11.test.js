@@ -31,7 +31,7 @@ t("dec11 overrides", JSON.stringify(o), JSON.stringify({ worldRush: 77, history:
 t("dec10 overrides unchanged", JSON.stringify(O["2026-12-10"]), JSON.stringify({ worldRush: 76, history: 77, sports: 75, connections: 16 }));
 t("dec9 overrides unchanged", JSON.stringify(O["2026-12-09"]), JSON.stringify({ worldRush: 75, history: 76, sports: 74, wordBridge: 15 }));
 t("dec8 overrides unchanged", JSON.stringify(O["2026-12-08"]), JSON.stringify({ worldRush: 74, history: 75, sports: 73, wordFlip: 14 }));
-t("lists are one longer in EN and ES (index alignment)", [C.worldRush.length, C.history.length, C.sports.length, C.oddOneOut.length, E.worldRush.length, E.history.length, E.sports.length, E.oddOneOut.length].join(), "83,84,82,17,83,84,82,17");
+t("lists are one longer in EN and ES (index alignment)", [C.worldRush.length, C.history.length, C.sports.length, C.oddOneOut.length, E.worldRush.length, E.history.length, E.sports.length, E.oddOneOut.length].join(), "84,85,83,17,84,85,83,17");
 t("stale DRAFT (not approved) labels are gone for Dec 8, 9 and 10", /20(26)-12-(08|09|10) DRAFT \(not approved\)/.test(src.replace(/2026/g, "2026")), false);
 t("dec8/9/10 comments say approved (live)", ["08", "09", "10"].every(d => src.includes("// 2026-12-" + d + " approved (live)")), true);
 t("dec11 is marked approved (live)", src.includes("// 2026-12-11 approved (live)") && !src.includes("// 2026-12-11 DRAFT (not approved)"), true);

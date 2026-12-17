@@ -12,7 +12,7 @@ let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
 // Schedule
-t(MM.DAYS.join(",") === "2026-12-01,2026-12-05,2026-12-09,2026-12-12" && !MM.on("2026-12-16") && MM.on("2026-12-01") && MM.on("2026-12-05") && MM.on("2026-12-09") && MM.on("2026-12-12") && !MM.on("2026-11-30") && !MM.on("2026-12-02") && !MM.on("2026-12-04") && !MM.on("2026-12-06") && !MM.on("2026-12-08") && !MM.on("2026-12-10"), "only 2026-12-01, 2026-12-05, 2026-12-09, 2026-12-12 and 2026-12-16 run Memory Match");
+t(MM.DAYS.join(",") === "2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17" && MM.on("2026-12-17") && !MM.on("2026-12-16") && MM.on("2026-12-01") && MM.on("2026-12-05") && MM.on("2026-12-09") && MM.on("2026-12-12") && !MM.on("2026-11-30") && !MM.on("2026-12-02") && !MM.on("2026-12-04") && !MM.on("2026-12-06") && !MM.on("2026-12-08") && !MM.on("2026-12-10"), "only 2026-12-01, 2026-12-05, 2026-12-09, 2026-12-12 and 2026-12-17 (draft) run Memory Match");
 t(MM.onEpoch(Date.UTC(2026, 11, 1) / 864e5) && !MM.onEpoch(Date.UTC(2026, 10, 30) / 864e5), "onEpoch matches the date");
 t(CS.on("2026-11-30") && !CS.on("2026-12-01"), "11/30 stays City Street");
 t(MM.dayPlan("2026-12-01").cap === 1000 && MM.dayPlan("2026-12-01").dayTotal === null && MM.dayPlan("2026-12-05").cap === 1000 && MM.dayPlan("2026-12-09").cap === 1000 && MM.dayPlan("2026-12-02") === null && MM.dayPlan("2026-12-06") === null, "cap 1,000, no day-total override");
