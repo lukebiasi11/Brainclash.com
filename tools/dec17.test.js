@@ -90,9 +90,17 @@ t("dec17 timeline explanation gives the Spider-Man US release date and no Brazil
 });
 const pastSpot = JSON.stringify(C.sports.filter((_, i) => i !== o.sports)) + JSON.stringify(E.sports.filter((_, i) => i !== o.sports));
 t("dec17 Anne Hathaway was never a Spotlight answer before", /hathaway/i.test(pastSpot), false);
-t("dec17 Q2 ES clues match Luke's order, and neither explanation mentions the 2011 Oscars co-hosting", [spEs[1].clues.join(" || "), /Franco|Academy Awards|Premios Óscar|Oscars/i.test(sp[1].explain + spEs[1].explain)].join(" | "), "Interpretó a Mia Thermopolis en El diario de la princesa. || Interpretó a Andy Sachs en El diablo viste a la moda. || Interpretó a Selina Kyle en The Dark Knight Rises y ganó un Óscar por su papel de Fantine en Los miserables. | false");
+t("dec17 Q2 ES clues match Luke's order, and neither explanation mentions the 2011 Oscars co-hosting", [spEs[1].clues.join(" || "), /Franco|Academy Awards|Premios Óscar|Oscars/i.test(sp[1].explain + spEs[1].explain)].join(" | "), "Interpretó a Mia Thermopolis en El diario de la princesa. || Interpretó a Andy Sachs en El diablo viste a la moda. || Interpretó a Selina Kyle en Batman: El caballero de la noche asciende y ganó un Óscar por su papel de Fantine en Los miserables. | false");
 t("dec17 Q3 order: Billie Eilish albums, pairScoring", [sp[2].q, sp[2].items.join(" / "), sp[2].pairScoring].join(" | "), "Put these Billie Eilish albums in order of release, earliest first. | When We All Fall Asleep, Where Do We Go? / Happier Than Ever / Hit Me Hard and Soft | true");
 t("dec17 spotlight ES present", [/^¿En qué universidad jugó Stephen Curry/.test(spEs[0].q), spEs[0].options[1], /^Identifica a esta actriz/.test(spEs[1].prompt), spEs[1].clues.length, /^Ordena estos álbumes de Billie Eilish/.test(spEs[2].q), !/anne|hathaway/i.test(spEs[1].clues.join(" ")), spEs[1].answer === "Anne Hathaway", /Spider-Man/.test(setEs.history.events[1][1]), !/brasil/i.test(JSON.stringify(setEs.history))].join(), "true,Davidson,true,3,true,true,true,true,true");
+// Dec 17 fix: Hathaway misspellings accepted with the live reveal grading options (person not set), EN and ES; LatAm Spanish title.
+[["en", sp[1]], ["es", spEs[1]]].forEach(([lang, rq]) => {
+  const hp = A.splitAccept(rq.accept);
+  const hO = { aliases: hp.aliases, given: [].concat(hp.given, rq.given || [], rq.exactOnly || []), exactOnly: rq.exactOnly, q: rq.prompt, person: rq.person, wrong: rq.wrong };
+  ["athaway", "hatheway", "ahathaway", "anne hatheway", "Anne Hatheway"].forEach(x => t("dec17 " + lang + " Hathaway accepts misspelling " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], hO), true));
+  ["Anne", "Florence Pugh", "Emily Blunt"].forEach(x => t("dec17 " + lang + " Hathaway still rejects " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], hO), false));
+});
+t("dec17 Q2 ES clue 3 and explanation use the LatAm title Batman: El caballero de la noche asciende", [spEs[1].clues[2].includes("Batman: El caballero de la noche asciende"), spEs[1].explain.includes("Batman: El caballero de la noche asciende"), /Dark Knight Rises/.test(spEs[1].clues.join(" ") + spEs[1].explain)].join(), "true,true,false");
 t("dec17 spotlight subjects not Sabrina Carpenter", /sabrina/i.test(JSON.stringify(sp)), false);
 
 // ---------- Word Nerd ----------
