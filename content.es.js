@@ -5702,7 +5702,7 @@ window.CONTENT_ES = {
        "en": "Tap an actor, then the character they play, to pair them.",
        "es": "Toca a un actor y luego a su personaje para emparejarlos."
       },
-      "explain": "Johnny Depp interpretó a Willy Wonka en Charlie y la fábrica de chocolate (2005). Jim Carrey interpretó al Grinch en El Grinch (2000). Harrison Ford interpretó a Han Solo en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. George Clooney interpretó a Danny Ocean en Ocean's Eleven (2001) y sus secuelas (Warner Bros.; Universal Pictures; Lucasfilm; Wikipedia)."
+      "explain": "Johnny Depp interpretó a Willy Wonka en Charlie y la fábrica de chocolate (2005). Jim Carrey interpretó al Grinch en El Grinch (2000). Harrison Ford interpretó a Han Solo en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. George Clooney interpretó a Danny Ocean en La gran estafa (Ocean's Eleven, 2001) y sus secuelas (Warner Bros.; Universal Pictures; Lucasfilm; Wikipedia)."
      },
      {
       "q": "¿Qué cantante lanzó en 2022 el álbum SOS, que incluye los éxitos \"Kill Bill\" y \"Good Days\"?",
