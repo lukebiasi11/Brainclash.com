@@ -12,7 +12,7 @@ If this changes, we'll update this notice and the date above.
 
 Daily Dose can compare your score with other people who finished the same daily game. There is no account. This browser gets a random ID that isn't tied to your name or email. You can add an optional nickname to a public daily leaderboard. Daily Dose does not ask for your email.
 
-When the daily comparison is on, finishing a daily game automatically sends your scores. Practice games don't send anything.
+When the daily comparison is on, finishing a daily game automatically sends your scores. Practice games don't send scores.
 
 What is sent: the five category scores, the day, and the time of the request, with that random ID.
 
@@ -26,11 +26,11 @@ If you skip the nickname, your score and rank may still appear on the public dai
 
 Our hosting providers (GitHub Pages and Supabase) receive technical data such as your IP address to deliver the site.
 
-We don't sell or share this data, and there are no ads.
+We don't sell this data, and there are no ads.
 
 We use GoatCounter, a privacy-friendly analytics service, to count visits and a few gameplay events: starting the daily game, finishing each category, finishing the daily game, and tapping Share, Copy or Post to X. This helps us see how many people play and where they stop.
 
-GoatCounter doesn't use cookies or advertising trackers. These counts are aggregate only: we don't send your nickname, scores, random ID or any other personal data with them, and they aren't linked to you.
+GoatCounter doesn't use cookies or advertising trackers, and we don't send your nickname, scores or random ID with these counts. Like any web service, GoatCounter receives standard request data (such as your IP address, browser details, referrer and screen width) to count visits, estimate country and see device types. It uses a temporary in-memory session hash for up to 8 hours, doesn't store IP addresses, and keeps only aggregate counts that aren't linked to you.
 
 The site doesn't respond differently to Do Not Track signals.
 
@@ -68,7 +68,7 @@ Si esto cambia, vamos a actualizar este aviso y la fecha de arriba.
 
 Daily Dose puede comparar tu puntaje con el de otras personas que terminaron el mismo juego del día. No hay cuenta. Este navegador recibe un identificador al azar que no está ligado a tu nombre ni a tu correo. Puedes agregar un apodo opcional a una clasificación pública del día. Daily Dose no pide tu correo.
 
-Cuando la comparación diaria está activada, terminar el juego del día envía tus puntajes automáticamente. Las prácticas no envían nada.
+Cuando la comparación diaria está activada, terminar el juego del día envía tus puntajes automáticamente. Los juegos de práctica no envían puntajes.
 
 Qué se envía: los cinco puntajes por categoría, el día y la hora de la solicitud, junto con ese identificador.
 
@@ -82,11 +82,11 @@ Si no agregas un apodo, tu puntaje y tu lugar pueden aparecer en la clasificaci�
 
 Nuestros proveedores de alojamiento (GitHub Pages y Supabase) reciben datos técnicos, como tu dirección IP, para entregar el sitio.
 
-No vendemos ni compartimos estos datos, y no hay anuncios.
+No vendemos estos datos, y no hay anuncios.
 
 Usamos GoatCounter, un servicio de analítica que respeta la privacidad, para contar las visitas y algunos eventos del juego: empezar el juego del día, terminar cada categoría, terminar el juego del día y tocar Compartir, Copiar o Publicar en X. Esto nos ayuda a ver cuántas personas juegan y dónde dejan de jugar.
 
-GoatCounter no usa cookies ni rastreadores publicitarios. Estos conteos son solo agregados: no enviamos con ellos tu apodo, tus puntajes, tu identificador al azar ni ningún otro dato personal, y no están vinculados a ti.
+GoatCounter no usa cookies ni rastreadores publicitarios, y no enviamos tu apodo, tus puntajes ni tu identificador al azar con estos conteos. Como cualquier servicio web, GoatCounter recibe datos técnicos básicos de tu navegador (como tu dirección IP, datos del navegador, la página de origen y el ancho de pantalla) para contar visitas, estimar el país y ver tipos de dispositivo. Usa un código temporal en memoria hasta por 8 horas, no guarda direcciones IP y solo conserva conteos agregados que no están vinculados a ti.
 
 El sitio no responde de forma distinta a las señales de No rastrear.
 

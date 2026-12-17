@@ -4,9 +4,11 @@
 // Silent when GoatCounter isn't loaded (previews, local copies, blockers) and never throws.
 const GC_CATS = ["world-rush", "time-warp", "spotlight", "word-nerd", "think-fast"];
 const GC_SKIP = /[?&](preview|tester|dgtest)(=|&|$)/.test(location.search);
+// Devices flagged under 13 (DailyBoard flag "bc-board-eligible" = "no") and sticky testers ("bc-board-tester" = "1") send no events.
+function gcOptedOut() { try { return localStorage.getItem("bc-board-eligible") === "no" || localStorage.getItem("bc-board-tester") === "1"; } catch (e) { return false; } }
 function gcEvent(name, title) {
   try {
-    if (GC_SKIP || typeof name !== "string" || !name) return;
+    if (GC_SKIP || typeof name !== "string" || !name || gcOptedOut()) return;
     const gc = window.goatcounter;
     if (!gc || typeof gc.count !== "function") return;
     gc.count({ path: name, title: typeof title === "string" && title ? title : name, event: true });
@@ -4048,7 +4050,7 @@ function refreshShareUi() {
 // Copy with fallbacks: Clipboard API, then execCommand, then select the text on screen so it can be copied by hand.
 async function copyShare(btn) {
   const p = shareParts();
-  if (!(btn && btn.dataset && btn.dataset.action === "share-results")) gcEvent("copy_click"); // the Share button's copy fallback isn't a Copy tap
+  if (gcDaily() && !(btn && btn.dataset && btn.dataset.action === "share-results")) gcEvent("copy_click"); // the Share button's copy fallback isn't a Copy tap
   const orig = btn.dataset.label || btn.textContent;
   btn.dataset.label = orig;
   let ok = false;
@@ -4079,7 +4081,7 @@ function selectNode(node) {
 // Share sheet where the browser has one, otherwise copy. Never silent: if neither works the text is selected for the player.
 async function doShare(btn) {
   const p = shareParts();
-  gcEvent("share_click");
+  if (gcDaily()) gcEvent("share_click");
   const pre = document.querySelector("pre.share");
   if (pre) pre.textContent = p.full;
   if (typeof navigator.share === "function") {
@@ -5082,7 +5084,7 @@ function results() {
     slot5SplitLine() ? h("p", { class: "muted center tf-split", "data-slot5-split": "1" }, tr("Think Fast") + ": " + slot5SplitLine()) : "",
     // Share sits right under the score, above the leaderboard and graphs.
     h("div", { class: "row share-row", "data-share-row": "1" },
-      h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => gcEvent("post_x_click") }, tr("Post to X")),
+      h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => { if (gcDaily()) gcEvent("post_x_click"); } }, tr("Post to X")),
       h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
       canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
     h("pre", { class: "share" }, share.full),

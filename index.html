@@ -72,6 +72,8 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
   var h = location.hostname;
   if (h !== "dailydosetrivia.com" && h !== "www.dailydosetrivia.com" && h !== "lukebiasi11.github.io") return;
   if (/[?&](preview|tester|dgtest)(=|&|$)/.test(location.search)) return;
+  // Never load GoatCounter on a device flagged under 13 ("bc-board-eligible" = "no") or a sticky tester ("bc-board-tester" = "1").
+  try { if (localStorage.getItem("bc-board-eligible") === "no" || localStorage.getItem("bc-board-tester") === "1") return; } catch (e) {}
   var s = document.createElement("script");
   s.async = true; s.src = "https://gc.zgo.at/count.js";
   s.setAttribute("data-goatcounter", "https://dailydosetrivia.goatcounter.com/count");
@@ -99,7 +101,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <script src="answers.js?v=dec9c"></script>
 <script src="i18n.js?v=gc1"></script>
 <script src="graph-history.js?v=g2local1"></script>
-<script src="field-config.js?v=sweep3"></script>
+<script src="field-config.js?v=gc1"></script>
 <script src="field-compare.js?v=d5pt5"></script>
 <script src="demo-types.js?v=fmt25e"></script>
 <script src="name-filter.js?v=lb13"></script>
