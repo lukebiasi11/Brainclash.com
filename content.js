@@ -6585,7 +6585,10 @@ window.CONTENT = {
           "Anne Hathway",
           "Anne Hathaaway",
           "Anne Hathawey",
-          "Hathway"
+          "Hathway",
+          "athaway",
+          "hatheway",
+          "ahathaway"
         ],
         "exactOnly": [
           "Hathaway",

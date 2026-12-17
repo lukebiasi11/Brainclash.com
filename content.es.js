@@ -5534,7 +5534,7 @@ window.CONTENT_ES = {
         "clues": [
           "Interpretó a Mia Thermopolis en El diario de la princesa.",
           "Interpretó a Andy Sachs en El diablo viste a la moda.",
-          "Interpretó a Selina Kyle en The Dark Knight Rises y ganó un Óscar por su papel de Fantine en Los miserables."
+          "Interpretó a Selina Kyle en Batman: El caballero de la noche asciende y ganó un Óscar por su papel de Fantine en Los miserables."
         ],
         "answer": "Anne Hathaway",
         "accept": [
@@ -5543,7 +5543,10 @@ window.CONTENT_ES = {
           "Anne Hathway",
           "Anne Hathaaway",
           "Anne Hathawey",
-          "Hathway"
+          "Hathway",
+          "athaway",
+          "hatheway",
+          "ahathaway"
         ],
         "exactOnly": [
           "Hathaway",
@@ -5565,7 +5568,7 @@ window.CONTENT_ES = {
           "fantine",
           "jennifer lawrence"
         ],
-        "explain": "Anne Hathaway interpretó a Mia Thermopolis en El diario de la princesa (2001) y a Andy Sachs en El diablo viste a la moda (2006), interpretó a Selina Kyle en The Dark Knight Rises (2012), y ganó el Óscar a la mejor actriz de reparto por su papel de Fantine en Los miserables (2012) (Wikipedia; Academia de Artes y Ciencias Cinematográficas)."
+        "explain": "Anne Hathaway interpretó a Mia Thermopolis en El diario de la princesa (2001) y a Andy Sachs en El diablo viste a la moda (2006), interpretó a Selina Kyle en Batman: El caballero de la noche asciende (2012), y ganó el Óscar a la mejor actriz de reparto por su papel de Fantine en Los miserables (2012) (Wikipedia; Academia de Artes y Ciencias Cinematográficas)."
       },
       {
         "type": "order",
