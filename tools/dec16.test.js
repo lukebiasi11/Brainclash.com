@@ -193,7 +193,7 @@ t("dec16 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec16 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec16 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // ---------- Cache tags ----------
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=nopic1")) && ["content.js", "app.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=nopic1")) && app.includes('MemoryMatch: "memory-match.js?v=nopic1"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js", "i18n.js"].every(f => index.includes(f + "?v=nopic1")) && index.includes("app.js?v=sweep1") && ["content.js", "memory-match.js", "reaction-tap.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=nopic1")) && admin.includes("app.js?v=sweep1") && app.includes('MemoryMatch: "memory-match.js?v=nopic1"'), true);
 t("no dec15a tags left", /dec15a/.test(index + admin + app), false);
 // ---------- Fact Checker fixes (Dec 14 evening) ----------
 t("dec16 ES landlocked prompt is the positive form (no double negative), EN prompt still natural", odEs[5].prompt + " | " + od[5].prompt, "¿Cuál de estos países SÍ tiene salida al mar? | Which of these countries is NOT landlocked?");

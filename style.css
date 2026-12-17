@@ -385,7 +385,7 @@ body.in-game .game-body>[data-fitz]{transform-origin:top center}
    on game screens it flexes into the space left over and is capped by max-height, never stretched on one axis. */
 .tf-svg{display:flex;justify-content:center;align-items:center;color:var(--txt);margin:4px 0;max-height:300px}
 .tf-svg svg{display:block;width:auto;height:100%;max-width:100%;max-height:300px;aspect-ratio:360/300}
-body.in-game .game-body>.tf-svg{flex:1 1 0;min-height:96px;max-height:min(300px,40svh)}
+body.in-game .game-body>.tf-svg{flex:1 1 0;min-height:96px;max-height:min(300px,40vh);max-height:min(300px,40svh)}
 body.in-game .game-body>.tf-svg svg{max-height:100%}
 .tf-svg--missing{min-height:96px;border:2px dashed var(--line);border-radius:var(--r-md);color:var(--mut);font-weight:700}
 .guess-field{flex:1 1 160px;display:flex;align-items:center;gap:8px;min-width:0}.guess-field .txt{flex:1;min-width:0}
@@ -697,7 +697,7 @@ body{background:transparent}
              url(assets/brain-clash-fighter-right.webp) right center/44% auto no-repeat;
   filter:drop-shadow(1px 0 0 #120B2E) drop-shadow(-1px 0 0 #120B2E) drop-shadow(0 1px 0 #120B2E) drop-shadow(0 -1px 0 #120B2E) drop-shadow(3px 4px 0 rgba(18,11,46,.35));
   animation:bc-wob 2s ease-in-out infinite}
-.hero.small::after,.hero:has(.clash-art)::after{display:none}
+.hero.small::after{display:none}.hero:has(.clash-art)::after{display:none}
 @keyframes bc-wob{50%{transform:scale(1.04) rotate(-1deg)}}
 .clash-art{position:relative;display:flex;align-items:center;justify-content:center;width:min(340px,88%);margin:14px auto 4px;animation:bc-wob 2s ease-in-out infinite}
 .clash-art img{display:block;height:auto}
@@ -708,7 +708,7 @@ body{background:transparent}
 .hero .tag b,.hero .tag .n{-webkit-text-stroke:1.5px var(--ink-bc);text-shadow:none}
 @supports not (paint-order:stroke){.hero .tag b,.hero .tag .n{-webkit-text-stroke:0;text-shadow:1px 0 0 var(--ink-bc),-1px 0 0 var(--ink-bc),0 1px 0 var(--ink-bc),0 -1px 0 var(--ink-bc)}}
 /* 1:44pm: no fallback underline: plain-string tagline is plain ink text */
-.hero .tag,.hero .tag:not(:has(b)){text-decoration:none!important;animation:none}
+.hero .tag{text-decoration:none!important;animation:none}.hero .tag:not(:has(b)){text-decoration:none!important;animation:none}
 /* 1:47pm: tagline 16.5px; numbers inherit (em) so they scale with it */
 .hero .tag{font-size:16.5px}
 .hero .tag b,.hero .tag .n{font-size:1em}
@@ -844,8 +844,8 @@ body.in-game .cat-score .quip{flex-basis:100%;margin:4px auto 0;font-size:15px}
 @media (max-height:700px){body.in-game .cat-score .quip{font-size:14px;margin-top:2px}}
 .result-modal__card .result-modal__quip{margin:4px auto 10px}
 /* MVP picture questions (Tester, 393x852): the art frame crowded the heading. Cap the frame and give the heading room. */
-body.in-game .game-body>.tf-svg.sports-chart{flex:0 1 auto;max-height:min(220px,27svh);margin:2px 0 16px}
-body.in-game .game-body>.tf-svg.sports-chart img{max-height:min(212px,26svh)}
+body.in-game .game-body>.tf-svg.sports-chart{flex:0 1 auto;max-height:min(220px,27vh);max-height:min(220px,27svh);margin:2px 0 16px}
+body.in-game .game-body>.tf-svg.sports-chart img{max-height:min(212px,26vh);max-height:min(212px,26svh)}
 body.in-game .game-body>.tf-svg.sports-chart + .prompt{margin-top:0}
 @media (max-height:700px){body.in-game .game-body>.tf-svg.sports-chart{margin-bottom:10px}}
 /* Sports "common-teammate": 5 player clues as a compact 2-column list (fits 375x548 without scroll). */
@@ -1429,7 +1429,7 @@ body.rv-compact.in-game .game-body.reveal-play > form.answer .btn{flex:0 0 auto;
   box-shadow:0 4px 6px rgba(0,0,0,.35)}
 .ee-pick{z-index:1;border-radius:50%;border:4px solid #1F9D55;pointer-events:none}
 .ee-pick.bad{border-color:#D7263D}
-.ee-arena{display:block;width:100%;height:auto;margin-top:8px;border-radius:18px;touch-action:manipulation;cursor:pointer;max-height:46svh;
+.ee-arena{display:block;width:100%;height:auto;margin-top:8px;border-radius:18px;touch-action:manipulation;cursor:pointer;max-height:46vh;max-height:46svh;
   background:radial-gradient(120% 90% at 50% 20%,#2e4a86 0%,#1d3263 50%,#121f40 100%)}
 .ee-ring{fill:none;stroke:#E85A2B;stroke-width:4;opacity:0}
 .ee-ring.on{opacity:1}
