@@ -1802,8 +1802,9 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
 /* ===== Landscape phones: World Rush side-by-side (Dec 17 device sweep 3) =====
    Short landscape screens stacked the header, prompt, globe and Lock in, which left the globe ~140px tall.
    Here the globe takes the right column at (almost) full height; the header, prompt and Lock in move to the left.
-   Only short landscape viewports are affected; portrait phones and desktop are unchanged. */
-@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+   Only sideways touch phones are affected (pointer: coarse), so a short desktop browser window keeps the normal layout.
+   Portrait phones, tablets and desktop are unchanged. (Luke, Dec 17: only when the phone is turned sideways.)*/
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (pointer: coarse) {
   body.in-game main#app.wr-app{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:14px;align-content:stretch;padding-bottom:max(6px,env(safe-area-inset-bottom))}
   body.in-game main#app.wr-app>.game-head{grid-column:1;grid-row:1;min-width:0;padding-bottom:4px}
   body.in-game main#app.wr-app>.wr-body{display:contents}
