@@ -30,7 +30,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   ok("live key is present", /publishableKey:\s*"sb_publishable_[^"]+"/.test(cfgSrc));
   ok("live project url", cfgSrc.includes('url: "https://xhgrcbsshhpvmfwzjtmp.supabase.co"'));
   ok("live function path", fcSrc.includes('"/functions/v1/field-compare/"'));
-  ok("notice date is the go-live day", cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-30"') && !cfgSrc.includes("GO_LIVE_DATE_TBD") && !cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-09"'));
+  ok("notice date is the go-live day", cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-12-17"') && !cfgSrc.includes("GO_LIVE_DATE_TBD") && !cfgSrc.includes('NOTICE_LAST_UPDATED: "2026-11-09"'));
   ok("off mode is an override", global.FIELD_COMPARE_ENABLED === false);
 
   FC.onPlay(liveSession({ scores: [] }));
@@ -252,10 +252,10 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const i18n = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
   const enBits = [
     "This browser gets a random ID that isn't tied to your name or email.",
-    "When the daily comparison is on, finishing a daily game automatically sends your scores. Practice games don't send anything.",
+    "When the daily comparison is on, finishing a daily game automatically sends your scores. Practice games don't send scores.",
     "What is sent: the five category scores, the day, and the time of the request, with that random ID.",
     "Our hosting providers (GitHub Pages and Supabase) receive technical data such as your IP address to deliver the site.",
-    "We don't sell or share this data, and there are no ads or third-party analytics.",
+    "We don't sell this data, and there are no ads.",
     "The site doesn't respond differently to Do Not Track signals.",
     "Scores are kept indefinitely, as a combined daily total and under that random ID.",
     "Rate-limit records and request metadata are deleted after 7 days.",
@@ -271,9 +271,9 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   ];
   const esBits = [
     "un identificador al azar que no está ligado a tu nombre ni a tu correo",
-    "Cuando la comparación diaria está activada, terminar el juego del día envía tus puntajes automáticamente. Las prácticas no envían nada.",
+    "Cuando la comparación diaria está activada, terminar el juego del día envía tus puntajes automáticamente. Los juegos de práctica no envían puntajes.",
     "Nuestros proveedores de alojamiento (GitHub Pages y Supabase) reciben datos técnicos, como tu dirección IP, para entregar el sitio.",
-    "No vendemos ni compartimos estos datos, y no hay anuncios ni analítica de terceros.",
+    "No vendemos estos datos, y no hay anuncios.",
     "El sitio no responde de forma distinta a las señales de No rastrear.",
     "Los puntajes se guardan de forma indefinida, como un total combinado del día y bajo ese identificador.",
     "Los registros de límite de solicitudes y los datos técnicos de la solicitud se borran a los 7 días.",
@@ -298,11 +298,11 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   const adminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok("admin does not load the field client", !/field-compare|field-config/.test(adminHtml));
-  ok("index loads the field client", indexHtml.includes("field-config.js?v=sweep3") && indexHtml.includes("field-compare.js?v=d5pt5") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
-  ok("footer reaches the notice", indexHtml.includes("privacy.html?v=dec1a"));
+  ok("index loads the field client", indexHtml.includes("field-config.js?v=gc1") && indexHtml.includes("field-compare.js?v=d5pt5") && !indexHtml.includes("<script src=\"vendor/supabase.js"));
+  ok("footer reaches the notice", indexHtml.includes("privacy.html?v=gc1"));
   ok("rankings line stays off the notice", !notice.includes("Rankings are for fun") && !fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes("Rankings are for fun"));
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  ok("g1 links the same notice", app.includes('href: "privacy.html?v=dec1a"'));
+  ok("g1 links the same notice", app.includes('href: "privacy.html?v=gc1"'));
   ok("empty snapshot names the status", app.includes('tr("Loading…")') && app.includes('tr("No other results yet")'));
   ok("run start is wired", /function runNext\(\) \{[\s\S]{0,220}fieldNotePlay\(/.test(app));
   ok("finish is wired", /session\.scores\.length >= 5 && !agePending\(\)\) fieldNoteFinish\(/.test(app));
