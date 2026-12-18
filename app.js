@@ -1,5 +1,20 @@
 (() => {
 "use strict";
+// GoatCounter events (cookie-free, aggregate). Sends only a fixed event name: never nicknames, scores or IDs.
+// Silent when GoatCounter isn't loaded (previews, local copies, blockers) and never throws.
+const GC_CATS = ["world-rush", "time-warp", "spotlight", "word-nerd", "think-fast"];
+const GC_SKIP = /[?&](preview|tester|dgtest)(=|&|$)/.test(location.search);
+// Devices flagged under 13 (DailyBoard flag "bc-board-eligible" = "no") and sticky testers ("bc-board-tester" = "1") send no events.
+function gcOptedOut() { try { return localStorage.getItem("bc-board-eligible") === "no" || localStorage.getItem("bc-board-tester") === "1"; } catch (e) { return false; } }
+function gcEvent(name, title) {
+  try {
+    if (GC_SKIP || typeof name !== "string" || !name || gcOptedOut()) return;
+    const gc = window.goatcounter;
+    if (!gc || typeof gc.count !== "function") return;
+    gc.count({ path: name, title: typeof title === "string" && title ? title : name, event: true });
+  } catch (e) {}
+}
+function gcDaily() { try { return !!session && !session.practice && !PREVIEW_KEY; } catch (e) { return false; } }
 // Older browsers (Chrome < 86, Safari < 14) lack Element.replaceChildren, which some word games use.
 if (typeof Element !== "undefined" && !Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...nodes) { while (this.firstChild) this.removeChild(this.firstChild); if (nodes.length) this.append(...nodes); };
 // ======================= SETTINGS YOU MAY CHANGE =======================
@@ -340,6 +355,7 @@ function loadToday() {
   }
   if (s && s.inProgress != null) {
     if (s.inProgress === s.scores.length && s.scores.length < 5) { s.scores.push(Math.round(Math.max(0, Math.min(1000, s.partialCat === s.inProgress ? s.partial || 0 : 0)))); s.details.push("left mid-category");
+      try { if (!s.practice) { const gi = s.scores.length; gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi)); if (gi >= 5) gcEvent("game_finish"); } } catch (e) {}
       const c = catsFor(s.key)[s.scores.length - 1]; toast(tr("{0} was locked in at {1} pts — you left mid-round, so it can't be replayed.", c ? c.name : tr("That category"), fmt(s.scores[s.scores.length - 1]))); }
     delete s.inProgress; delete s.partial; delete s.partialCat; store.set("dg-" + s.key, s);
   }
@@ -924,6 +940,11 @@ function commitCat(score, detail) {
   session.details.push(detail || "");
   delete session.inProgress; delete session.partial; delete session.partialCat;
   save(); session.lastCat = session.scores[session.scores.length - 1]; liveTotal(); session.lastCat = null;
+  if (gcDaily()) {
+    const gi = session.scores.length;
+    gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi));
+    if (gi >= 5) gcEvent("game_finish");
+  }
   if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
@@ -1149,6 +1170,7 @@ function runNext() {
   const i = session.scores.length;
   if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
+  if (i === 0 && session.inProgress == null && gcDaily() && !session.gcStarted) { session.gcStarted = true; save(); gcEvent("game_start"); } // once per daily run
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
@@ -3546,7 +3568,7 @@ function g1Axes(mode) {
   const label = (mode === "total" ? tr("Score range") + ", " + tr("Number of completed games") : tr("Category") + ", " + tr("Score")) + ". " + tr("No scores are plotted while collection is off.");
   return svgEl("svg", { viewBox: "0 0 " + W + " " + Ht, class: "g1-axes", role: "img", "aria-label": label }, nodes);
 }
-function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=dec1a" }, tr("Privacy"))); }
+function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=gc1" }, tr("Privacy"))); }
 function g1Date(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key || "")) return "";
   const [y, m, d] = key.split("-").map(Number);
@@ -4041,6 +4063,7 @@ function refreshShareUi() {
 // Copy with fallbacks: Clipboard API, then execCommand, then select the text on screen so it can be copied by hand.
 async function copyShare(btn) {
   const p = shareParts();
+  if (gcDaily() && !(btn && btn.dataset && btn.dataset.action === "share-results")) gcEvent("copy_click"); // the Share button's copy fallback isn't a Copy tap
   const orig = btn.dataset.label || btn.textContent;
   btn.dataset.label = orig;
   let ok = false;
@@ -4071,6 +4094,7 @@ function selectNode(node) {
 // Share sheet where the browser has one, otherwise copy. Never silent: if neither works the text is selected for the player.
 async function doShare(btn) {
   const p = shareParts();
+  if (gcDaily()) gcEvent("share_click");
   const pre = document.querySelector("pre.share");
   if (pre) pre.textContent = p.full;
   if (typeof navigator.share === "function") {
@@ -5073,7 +5097,7 @@ function results() {
     slot5SplitLine() ? h("p", { class: "muted center tf-split", "data-slot5-split": "1" }, tr("Think Fast") + ": " + slot5SplitLine()) : "",
     // Share sits right under the score, above the leaderboard and graphs.
     h("div", { class: "row share-row", "data-share-row": "1" },
-      h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener" }, tr("Post to X")),
+      h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => { if (gcDaily()) gcEvent("post_x_click"); } }, tr("Post to X")),
       h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
       canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
     h("pre", { class: "share" }, share.full),
