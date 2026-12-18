@@ -1127,7 +1127,7 @@ function introText(id) {
       : (window.CityStreet && CityStreet.on(session.key))
       ? tr(CityStreet.introFor ? CityStreet.introFor(session.key) : CityStreet.INTRO)
       : (window.ReactionTap && ReactionTap.on(session.key))
-      ? tr(ReactionTap.INTRO)
+      ? tr(ReactionTap.introFor ? ReactionTap.introFor(session.key) : ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
       ? ((EagleEye.soloPath && EagleEye.soloPath(session.key)) || (EagleEye.dotsOnly && EagleEye.dotsOnly(session.key)) ? eagleGameRules() : tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
         tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
@@ -3092,7 +3092,7 @@ function reactionDirectionsDay(key) { return key === "2026-12-18"; }
 function reactionDirectionsCard(start) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
   const card = h("div", { class: "mm-intro mm-directions rt-directions" });
-  card.append(h("p", { class: "muted" }, tr(ReactionTap.INTRO)));
+  card.append(h("p", { class: "muted" }, tr(ReactionTap.introFor ? ReactionTap.introFor(session && session.key) : ReactionTap.INTRO)));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);

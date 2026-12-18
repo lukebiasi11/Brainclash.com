@@ -124,6 +124,7 @@ t("dec18 Think Fast is Reaction Tap alone, opened by its directions card; Think 
 t("dec17 Memory Match directions card unchanged", [/function memoryDirectionsDay\(key\) \{ return key === "2026-12-17"; \}/.test(app), MM.on("2026-12-17")].join(), "true,true");
 t("Reaction Tap days before Dec 18 are unchanged (Dec 10, Dec 13 still Reaction Tap; Dec 16, Dec 17 not)", [RT.on("2026-12-10"), RT.on("2026-12-13"), RT.on("2026-12-16"), RT.on("2026-12-17")].join(), "true,true,false,false");
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest && sandbox.DGTest.cap ? sandbox.DGTest.cap(D, i) : 1000;
+t("dec18 Reaction Tap drift: enabled only on 2026-12-18, round 1 static, round 3 faster than round 2, directions mention drifting", [RT.driftOn(D), RT.driftOn("2026-12-13"), RT.driftSpeedFor(0, "good", RT.driftFor(D)), RT.driftSpeedFor(2, "good", RT.driftFor(D)) > RT.driftSpeedFor(1, "good", RT.driftFor(D)), RT.introFor(D) === RT.DRIFT_INTRO].join(), "true,false,0,true,true");
 t("dec18 day max is 5,000", day, 5000);
 if (fail) process.exitCode = 1;
 console.log("dec18.test.js: " + (fail ? fail + " failed, " : "all pass (") + pass + (fail ? " passed" : ")"));
