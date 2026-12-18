@@ -864,6 +864,7 @@ function home() {
         h("span", { class: "nm" }, h("b", {}, c.name), h("small", c.id === "word" ? { class: "sub-wrap" } : {}, c.id === "word" ? c.sub + tr(" · Today: ") + wg.name : c.sub)),
         h("span", { class: "pts" }, sc != null ? fmt(sc) : state === "locked" ? "🔒" : (catCapFor(todayKey(), i) === 1000 ? "1,000" : fmt(catCapFor(todayKey(), i)))));
     })),
+    challengeBanner(),
     done
       ? h("div", { class: "cta" }, streakChip(), h("p", {}, tr("You've finished today's Clash: "), h("b", {}, fmt(s.scores.reduce((a, b) => a + b, 0)) + " / " + dayTotalLabel(s.key || todayKey()))),
           h("button", { class: "btn primary big", "data-action": "view-results", onclick: () => { session = newSession(false); results(); } }, tr("View results")),
@@ -3568,7 +3569,7 @@ function g1Axes(mode) {
   const label = (mode === "total" ? tr("Score range") + ", " + tr("Number of completed games") : tr("Category") + ", " + tr("Score")) + ". " + tr("No scores are plotted while collection is off.");
   return svgEl("svg", { viewBox: "0 0 " + W + " " + Ht, class: "g1-axes", role: "img", "aria-label": label }, nodes);
 }
-function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=gc1" }, tr("Privacy"))); }
+function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=phase0a" }, tr("Privacy"))); }
 function g1Date(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key || "")) return "";
   const [y, m, d] = key.split("-").map(Number);
@@ -4022,12 +4023,15 @@ function slot5SplitLine() {
     return riddleSplitText(Number(m[1]), Number(m[2]));
   } catch (e) { return ""; }
 }
-let topPctNow = null, topPctKey = null; // "Top X% today" for the share text; set when the board answers with 10+ real finishers
+let topPctNow = null, topPctKey = null; // "Better than X% today" for the share text; set when the board answers with 10+ real finishers
+// Phase 0: "Better than X%" = real players ranked below you, out of the other real players (seeded filler rows never count).
+// Needs 10+ real finishers, never shows for last place (Dec 5 rule), and never claims 0% or 100%.
 function topPercentOf(got) {
   if (!got || got.realRank == null || got.realTotal == null) return null;
   const rank = Number(got.realRank), total = Number(got.realTotal);
-  if (!(total >= 10) || !(rank >= 1) || rank >= total) return null; // Dec 5: last place never brags "Top 100%"
-  return Math.max(1, Math.min(99, Math.ceil(rank / total * 100)));
+  if (!(total >= 10) || !(rank >= 1) || rank >= total) return null;
+  const pct = Math.floor((total - rank) / (total - 1) * 100);
+  return pct >= 1 ? Math.min(99, pct) : null;
 }
 function loadTopPercent(done) {
   if (session && session.practice) return;
@@ -4047,11 +4051,142 @@ function shareParts() {
     if (st && st.streak >= 2) head += " 🔥" + st.streak;
   }
   const rows = session.scores.map((x, i) => CATS[i].icon + " " + tileRow(i));
-  const line = fmt(tot) + "/" + dayTotalLabel(session.key) + (!session.practice && topPctNow != null && topPctKey === session.key ? " · " + tr("Top {0}% today", topPctNow) : "");
-  const text = [head].concat(rows, [line]).join("\n");
-  return { text: text, url: SHARE_URL, full: text + "\n" + SHARE_URL };
+  const line = fmt(tot) + "/" + dayTotalLabel(session.key) + (betterPctReady() ? " · " + tr("Better than {0}% today", topPctNow) : "");
+  const link = challengeLink();
+  const text = [head].concat(rows, [line], link ? [tr("Beat my score:")] : []).join("\n");
+  const url = link || SHARE_URL;
+  return { text: text, url: url, full: text + "\n" + url };
 }
 const shareText = () => shareParts().full;
+const betterPctReady = () => !!(session && !session.practice && topPctNow != null && topPctKey === session.key);
+
+// ---- Phase 0: no-account challenge links (?c=) (social.js; analytics handled by GoatCounter) ----
+// Everything here is optional. If social.js is missing, blocked, offline or switched off, the classic screens render unchanged.
+let shareCode = null, shareCodeKey = null;
+const SOC = () => (window.BCChallenge && typeof window.BCChallenge.active === "function" ? window.BCChallenge : null);
+// Practice, dated previews and tester runs never create links (mock previews excepted).
+function socialQuiet(s) {
+  try {
+    if (s && s.practice) return true;
+    if (typeof PREVIEW_KEY !== "undefined" && PREVIEW_KEY) return true;
+    const mock = !!(SOC() && SOC().mockMode());
+    if (!mock && window.DailyBoard && DailyBoard.isTester && DailyBoard.isTester(s || null)) return true;
+  } catch (e) {}
+  return false;
+}
+function challengeLink() {
+  const C = SOC();
+  return C && session && !session.practice && shareCode && shareCodeKey === session.key ? C.linkFor(shareCode) : "";
+}
+function myBoardName() {
+  try {
+    const B = window.DailyBoard;
+    if (!B || (B.readFlag && B.readFlag() === "no")) return ""; // under 13: never attach a name
+    return (B.readName && B.readName()) || "";
+  } catch (e) { return ""; }
+}
+// This player's challenge code for the finished day. Created once on the results screen, cached per day.
+function ensureMyCode() {
+  try {
+    const C = SOC();
+    if (!C || !C.enabled() || !session || session.practice || socialQuiet(session) || !session.scores || session.scores.length !== 5) return Promise.resolve(null);
+    if (shareCode && shareCodeKey === session.key) return Promise.resolve(shareCode);
+    const key = session.key;
+    return C.mine(key, session.scores, myBoardName()).then(code => {
+      if (code && session && session.key === key) { shareCode = code; shareCodeKey = key; refreshShareUi(); }
+      return code;
+    }, () => null);
+  } catch (e) { return Promise.resolve(null); }
+}
+function activeChallengeFor(s) {
+  try { const C = SOC(), c = C && C.active(); return c && !c.dismissed && s && !s.practice && c.day === s.key && s.scores && s.scores.length === 5 ? c : null; } catch (e) { return null; }
+}
+function copyPlain(text) {
+  return (async () => {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:0;top:0;opacity:0;font-size:16px";
+      document.body.append(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = !!document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  })();
+}
+// Home: "Challenge from Luke / Beat 3,850 on Clash #56", right above Start the Clash.
+function challengeBanner() {
+  try {
+    const C = SOC(), c = C && C.active();
+    if (!c || c.dismissed) return "";
+    const today = todayKey(), n = gameNumber(dayOfKey(c.day)), past = c.day !== today;
+    const s = loadToday(), done = !!(s && s.scores && s.scores.length === 5);
+    const parts = (past ? tr("{0} on Clash #{1}", "\u0000", n) : tr("Beat {0} on Clash #{1}", "\u0000", n)).split("\u0000");
+    const note = past ? tr("That Clash is over. Play today's and send yours back.") : done ? tr("You already played today. Tap View results for the head-to-head.") : "";
+    const box = h("div", { class: "ch-chal ch-card", "data-challenge-banner": "1", role: "note" },
+      h("div", { class: "ch-top" }, h("span", { "aria-hidden": "true" }, "⚔️"), h("span", {}, c.name ? tr("Challenge from {0}", c.name) : tr("Challenge from a friend"))),
+      h("div", { class: "ch-sub" }, parts[0], h("b", {}, fmt(c.score)), parts[1] || ""),
+      note ? h("div", { class: "ch-note" }, note) : null,
+      h("button", { type: "button", class: "ch-dismiss", "data-action": "challenge-dismiss", onclick: () => { try { C.dismiss(); } catch (e) {} box.remove(); } }, tr("Play without challenge")));
+    return box;
+  } catch (e) { return ""; }
+}
+function paintChallengeBanner() {
+  try {
+    if (session || !$("#countdown") || $("[data-challenge-banner]")) return;
+    const cta = $(".cta"), b = challengeBanner();
+    if (cta && b && cta.parentNode) cta.parentNode.insertBefore(b, cta);
+  } catch (e) {}
+}
+function sendBackText(cmp) {
+  const n = gameNumber(dayOfKey(session.key)), me = fmt(cmp.mine), them = fmt(cmp.theirs);
+  if (cmp.winner === "me") return tr("Got you today — {0} to {1} on Clash #{2}. Your move", me, them, n);
+  if (cmp.winner === "them") return tr("You got me — {0} to {1} on Clash #{2}. Rematch tomorrow?", them, me, n);
+  return tr("Dead heat — {0} each on Clash #{1}. Tiebreaker tomorrow?", me, n);
+}
+function sendBackLink() { return challengeLink() || SHARE_URL; }
+async function sendItBack(btn, cmp) {
+  if (gcDaily()) gcEvent("share_click");
+  ensureMyCode();
+  const full = sendBackText(cmp) + "\n" + sendBackLink();
+  if (typeof navigator.share === "function") {
+    try { await navigator.share({ text: full }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  const orig = btn.dataset.label || btn.textContent; btn.dataset.label = orig;
+  if (await copyPlain(full)) { btn.textContent = tr("Copied!"); setTimeout(() => { btn.textContent = orig; }, 2000); return; }
+  const prev = $("[data-sendback-bubble]"); if (prev) selectNode(prev);
+  btn.textContent = tr("Select and copy"); setTimeout(() => { btn.textContent = orig; }, 2500);
+}
+// Results with an active challenge for this day: the head-to-head card replaces the big score box.
+function challengeResults() {
+  try {
+    const C = SOC(), c = activeChallengeFor(session);
+    if (!C || !c) return null;
+    const cmp = C.compare(session.scores, c);
+    if (!cmp) return null;
+    const nm = c.name || tr("your friend"), Nm = c.name || tr("Your friend");
+    const cats = catsFor(session.key), n = gameNumber(dayOfKey(session.key));
+    const title = cmp.winner === "me" ? tr("You beat {0} by {1} pts!", nm, fmt(cmp.margin)) : cmp.winner === "them" ? tr("{0} beat you by {1} pts", Nm, fmt(cmp.margin)) : tr("Dead heat with {0}!", nm);
+    const sideCls = w => cmp.winner === "tie" ? "tie" : cmp.winner === w ? "win" : "lose";
+    const card = h("div", { class: "ch-h2h ch-card", "data-challenge-card": "1", "data-winner": cmp.winner },
+      h("div", { class: "ch-kicker" }, "⚔️ " + tr("Head-to-head · Clash #{0}", n)),
+      h("div", { class: "ch-title" }, title),
+      h("div", { class: "ch-vs" },
+        h("div", { class: "ch-side " + sideCls("me") }, h("small", {}, tr("You")), h("b", { id: "finalnum", "data-score": String(cmp.mine) }, fmt(cmp.mine))),
+        h("div", { class: "ch-mid", "aria-hidden": "true" }, "VS"),
+        h("div", { class: "ch-side " + sideCls("them") }, h("small", {}, Nm), h("b", {}, fmt(cmp.theirs)))));
+    const cell = (v, w, me) => h("span", { class: "ch-sc" + (w === "tie" ? " t" : (me ? w === "me" : w === "them") ? " w" : "") }, fmt(v));
+    const table = h("div", { class: "ch-cats ch-card", "data-challenge-cats": "1" },
+      h("div", { class: "ch-hd" }, h("span", {}, tr("Category")), h("span", {}, tr("You")), h("span", { class: "ch-them" }, Nm)),
+      cmp.rows.map((r, i) => h("div", { class: "ch-rw" },
+        h("span", { class: "ch-nm" }, h("span", { class: "ch-ic", "aria-hidden": "true" }, ic(cats[i] && cats[i].icon, cats[i] && cats[i].img)), (cats[i] && cats[i].name) || ""),
+        cell(r.mine, r.win, true), cell(r.theirs, r.win, false))));
+    const send = h("div", { class: "ch-send" }, h("button", { class: "btn", type: "button", "data-action": "send-it-back", onclick: e => sendItBack(e.currentTarget, cmp) }, "↩️ " + tr("Send it back")));
+    const preview = h("div", { class: "ch-msg ch-card ch-sendback" },
+      h("div", { class: "ch-kicker" }, h("span", {}, tr("Send it back preview")), h("span", {}, tr("Goes to {0}", Nm))),
+      h("div", { class: "ch-bubble", "data-sendback-bubble": "1" }, h("div", {}, sendBackText(cmp)), h("div", {}, h("span", { class: "ch-lnk", "data-sendback-link": "1" }, sendBackLink().replace(/^https:\/\//, "")))));
+    return { c: c, cmp: cmp, card: card, rest: [table, send, preview] };
+  } catch (e) { return null; }
+}
+function betterBadge() { return betterPctReady() ? h("div", { class: "ch-better", "data-better": "1" }, tr("Better than {0}% today", topPctNow)) : null; }
 const xIntentUrl = p => "https://x.com/intent/post?text=" + encodeURIComponent(p.text) + "&url=" + encodeURIComponent(p.url);
 function refreshShareUi() {
   const p = shareParts();
@@ -4059,6 +4194,12 @@ function refreshShareUi() {
   if (pre) pre.textContent = p.full;
   const x = document.querySelector("[data-action=share-x]");
   if (x) x.href = xIntentUrl(p);
+  try {
+    const fin = document.querySelector(".final");
+    if (fin && !fin.querySelector("[data-better]")) { const b = betterBadge(); if (b) { const q = fin.querySelector(".quip"); if (q && q.parentNode === fin) fin.insertBefore(b, q.nextSibling); else fin.append(b); } }
+    const sl = document.querySelector("[data-sendback-link]");
+    if (sl) sl.textContent = sendBackLink().replace(/^https:\/\//, "");
+  } catch (e) {}
 }
 // Copy with fallbacks: Clipboard API, then execCommand, then select the text on screen so it can be copied by hand.
 async function copyShare(btn) {
@@ -4942,7 +5083,7 @@ const ROAST_TEMPLATES = [
   "If this were only {best}, you'd be on the podium.",
   "{score} points and a {streak}-day streak. That is a habit now.",
   "Day {streak}: {best} remembers you. {worst} does not.",
-  "Top {pct}% today. The rest say hi."
+  "Better than {pct}% today. The rest say hi."
 ];
 function roastContext(tot) {
   const scores = (session && session.scores) || [];
@@ -5060,6 +5201,7 @@ function resultsPopup() {
   const close = () => { m.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => doShare(shareBtn) }, tr("📤 Share result"));
+  ensureMyCode();
   const streak = streakBlock("popup");
   const m = h("div", { class: "result-modal", role: "dialog", "aria-modal": "true", "aria-label": tr("Clash complete") },
     h("div", { class: "result-modal__card" },
@@ -5088,19 +5230,25 @@ function results() {
   app.classList.remove("enter");
   app.innerHTML = ""; window.scrollTo(0, 0);
   loadTopPercent(refreshShareUi);
+  if (!session.practice) ensureMyCode();
   const share = shareParts();
-  const canShareSheet = typeof navigator.share === "function";
   const streak = streakBlock("results");
+  const chal = challengeResults();
   app.append(
     h("div", { class: "hero small" }, h("div", { class: "logo" }, "DAILY", h("span", {}, "DOSE")), h("p", { class: "tag" }, session.practice && !(streakEvent && streakEvent.preview) ? tr("Practice run complete") : tr("Today's Clash complete"))),
-    h("div", { class: "final" }, h("small", {}, tr("Final score")), h("b", { id: "finalnum", "data-score": String(tot) }, fmt(tot)), h("small", {}, "/ " + dayTotalLabel(session.key)), h("p", { class: "quip" }, snarkLine(tot)), streak),
+    chal ? chal.card : h("div", { class: "final" }, h("small", {}, tr("Final score")), h("b", { id: "finalnum", "data-score": String(tot) }, fmt(tot)), h("small", {}, "/ " + dayTotalLabel(session.key)), h("p", { class: "quip" }, snarkLine(tot)), betterBadge(), streak),
+    chal && streak ? streak : "",
     slot5SplitLine() ? h("p", { class: "muted center tf-split", "data-slot5-split": "1" }, tr("Think Fast") + ": " + slot5SplitLine()) : "",
-    // Share sits right under the score, above the leaderboard and graphs.
-    h("div", { class: "row share-row", "data-share-row": "1" },
-      h("a", { class: "btn primary", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => { if (gcDaily()) gcEvent("post_x_click"); } }, tr("Post to X")),
-      h("button", { class: "btn", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy")),
-      canShareSheet ? h("button", { class: "btn", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("More")) : null),
-    h("pre", { class: "share" }, share.full),
+    // Share sits right under the score, above the leaderboard and graphs. With an active challenge the head-to-head
+    // table and Send it back take its place.
+    ...(chal ? chal.rest : [
+      h("div", { class: "row share-row", "data-share-row": "1" },
+        h("button", { class: "btn primary ch-challenge", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("Challenge a friend")),
+        h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => { if (gcDaily()) gcEvent("post_x_click"); } }, tr("Post to X")),
+        h("button", { class: "btn ch-sec", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy"))),
+      h("div", { class: "share-card ch-msg ch-card" },
+        h("div", { class: "ch-kicker" }, h("span", {}, tr("Message preview")), h("span", {}, tr("What your friend gets"))),
+        h("pre", { class: "share ch-bubble" }, share.full))]),
     ((!session.practice && window.DailyBoard && DailyBoard.nameBar) ? DailyBoard.nameBar({ placement: "results", refresh: results, session: session }) : "") || "", // "" not null: append(null) renders the text "null" (practice runs, and nameBar itself returns null when there is no name bar to show)
     bcGraphs(),
     h("div", { class: "row center" },
@@ -5110,7 +5258,7 @@ function results() {
   syncTop5();
   clearRunFx();
   if (streak) startNextClash();
-  playResultsMoment($("#finalnum"), app.querySelector(".final .quip"), tot, null, $(".final"));
+  playResultsMoment($("#finalnum"), chal ? null : app.querySelector(".final .quip"), tot, null, chal ? chal.card : $(".final"));
 }
 
 document.addEventListener("click", e => { if (e.target.closest(".brand")) { if (!session || session.inProgress == null || confirm(tr("Leave this game? Progress in the current category is lost."))) home(); } });
@@ -5250,6 +5398,13 @@ else if (FORMAT_PREVIEW) {
     results();
   } else runNext();
 } else home();
+// Phase 0: pick up a ?c= challenge. Never blocks or throws; home repaints the banner when it arrives.
+if (!window.BC_NO_BOOT && !PREVIEW_KEY && !FORMAT_PREVIEW && !SLOT_PREVIEW && !DEMO_PREVIEW) {
+  try {
+    const C = SOC(), tk = todayKey();
+    if (C) C.load(tk).then(c => { if (c) paintChallengeBanner(); }, () => {});
+  } catch (e) {}
+}
 // Dev/test only (inert unless the URL has ?dgtest): jump straight to a category / word-game format for layout tests.
 if (/[?&]dgtest\b/.test(location.search)) var DGTest = window.DGTest = Object.freeze({
   // Day args accept a date key "2026-11-01", an epoch day number, or "today"; all resolve via getDailySet(key)
