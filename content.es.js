@@ -5784,14 +5784,14 @@ window.CONTENT_ES = {
       "explain": "Eddie Murphy le da voz a Burro en las películas de Shrek. James Woods le da voz a Hades en Hércules (1997). Patrick Warburton le da voz a Kronk en Las locuras del emperador (2000). Robin Williams le da voz al Genio en Aladdín (1992) (DreamWorks Animation; Disney; Wikipedia)."
      },
      {
-      "q": "¿Cuál es el apodo del golfista Phil Mickelson?",
+      "q": "¿Qué major nunca ganó Phil Mickelson?",
       "options": [
-       "The Golden Bear",
-       "Lefty",
-       "The Shark",
-       "The Big Easy"
+       "El Masters",
+       "El Campeonato de la PGA",
+       "The Open Championship",
+       "El Abierto de Estados Unidos"
       ],
-      "explain": "Phil Mickelson es apodado Lefty porque juega a la zurda. The Golden Bear es Jack Nicklaus, The Shark es Greg Norman y The Big Easy es Ernie Els (PGA Tour; Wikipedia)."
+      "explain": "Phil Mickelson ganó el Masters, el Campeonato de la PGA y The Open Championship, pero nunca el Abierto de Estados Unidos, a pesar de varios segundos lugares (PGA Tour; USGA; Wikipedia)."
      },
      {
       "prompt": "Identifica a esta estrella del rock por las pistas de su carrera.",
