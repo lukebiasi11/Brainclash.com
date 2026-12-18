@@ -33,7 +33,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs
 t("dec12 overrides (anagram deliberately unpinned: rotation already schedules WINTER)", JSON.stringify(o), JSON.stringify({ worldRush: 78, history: 79, sports: 77 }));
 t("dec11/10/9/8 overrides unchanged", [O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "84,85,83|84,85,83");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "85,86,84|85,86,84");
 t("dec12 is marked approved (live), no DRAFT label left", src.includes("// 2026-12-12 approved (live)") && !src.includes("2026-12-12 DRAFT (not approved)"), true);
 const set = B.getDailySet(D);
 t("dec12 set carries the pinned content", [set.worldRush === C.worldRush[78], set.history === C.history[79], set.sports === C.sports[77]].join(), "true,true,true");

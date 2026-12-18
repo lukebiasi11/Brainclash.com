@@ -11,7 +11,7 @@ const root = path.join(__dirname, "..");
 let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
-t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13" && RT.on("2026-11-29") && RT.on("2026-12-03") && RT.on("2026-12-07") && !RT.on("2026-12-17") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02") && !RT.on("2026-12-06") && !RT.on("2026-12-16") && !RT.on("2026-12-18"), "2026-11-29, 2026-12-03, 2026-12-07 and 2026-12-17 run Reaction Tap");
+t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13,2026-12-18" && RT.on("2026-11-29") && RT.on("2026-12-03") && RT.on("2026-12-07") && !RT.on("2026-12-17") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02") && !RT.on("2026-12-06") && !RT.on("2026-12-16") && RT.on("2026-12-18"), "2026-11-29, 2026-12-03, 2026-12-07 and 2026-12-18 (draft) run Reaction Tap");
 t(EE.on("2026-11-26") && EE.on("2026-11-27") && EE.on("2026-11-28") && !EE.on("2026-11-29"), "11/26-11/28 stay on Eagle Eye and 11/29 does not");
 ["2026-11-26", "2026-11-27", "2026-11-28"].forEach(d => t(!RT.on(d) && EE.playFor(d) && EE.playFor(d).cap === 1000, d + " Brain Teaser is unchanged"));
 const plan = RT.dayPlan("2026-11-29");
@@ -198,6 +198,43 @@ const lb = lbSandbox.DailyBoard;
 t(lb.fifthName("2026-11-29") === "Think Fast", "11/29 board tab is Think Fast");
 t(lb.fifthName("2026-11-30") === "Think Fast", "11/30 board tab is Think Fast");
 t(lb.fifthName("2026-11-28") === "Think Fast" && lb.fifthName("2026-11-22") === "Think Fast", "board tabs use Think Fast for slot 5");
+
+
+// Drifting targets (2026-12-18 demo only; earlier days unchanged)
+t(RT.driftOn("2026-12-18") === true && RT.driftFor("2026-12-18") && RT.driftFor("2026-12-18").id === "arcade", "12/18 enables arcade drifting targets");
+["2026-11-29", "2026-12-03", "2026-12-07", "2026-12-10", "2026-12-13"].forEach(d => {
+  t(RT.driftOn(d) === false && RT.driftFor(d) === null, d + " has no drift");
+  t(RT.introFor(d) === RT.INTRO, d + " keeps the classic Reaction Tap intro");
+  const a = RT.planRound("reaction|" + d, 1, 340, 380, RT.timingFor(d));
+  const b = RT.planRound("reaction|" + d, 1, 340, 380, RT.timingFor(d), RT.driftFor(d));
+  t(b.drift === null && JSON.stringify(a.circles) === JSON.stringify(b.circles), d + " planRound is unchanged");
+});
+t(RT.introFor("2026-12-18") === RT.DRIFT_INTRO && /drifting/i.test(RT.DRIFT_INTRO), "12/18 uses the drifting targets intro");
+const i18nSrc = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
+t(i18nSrc.includes(RT.DRIFT_INTRO) && i18nSrc.includes("En las rondas 2 y 3 empiezan a moverse"), "12/18 drifting intro has EN and LatAm ES text in i18n.js");
+const d18 = RT.driftFor("2026-12-18");
+const r1d = RT.planRound("reaction|2026-12-18", 0, 340, 380, RT.timingFor("2026-12-18"), d18);
+const r2d = RT.planRound("reaction|2026-12-18", 1, 340, 380, RT.timingFor("2026-12-18"), d18);
+const r3d = RT.planRound("reaction|2026-12-18", 2, 340, 380, RT.timingFor("2026-12-18"), d18);
+t(r1d.circles.every(c => c.speed === 0 && c.vx === 0 && c.vy === 0), "12/18 round 1 stays completely static");
+t(r2d.circles.every(c => c.speed === d18.speeds[1] && Math.hypot(c.vx, c.vy) > 90), "12/18 round 2 circles drift at round 2 speed");
+t(d18.speeds[2] > d18.speeds[1] && d18.decoySpeeds[2] > d18.decoySpeeds[1], "12/18 round 3 drifts faster than round 2");
+t(r3d.circles.filter(c => c.kind === "good").every(c => c.speed === d18.speeds[2]), "12/18 round 3 blue targets use round 3 speed");
+const r3Reds = r3d.circles.filter(c => c.kind === "bad");
+t(r3Reds.length === 4 && r3Reds.every(c => c.speed === d18.decoySpeeds[2] && typeof c.crosses === "number" && r3d.circles[c.crosses].kind === "good"), "12/18 round 3 red decoys cross overlapping blue target paths");
+let inBounds = true;
+[r1d, r2d, r3d].forEach(rp => {
+  rp.circles.forEach(c => {
+    const pad = RT.hitSizeFor(c, d18) / 2;
+    for (let ms = 0; ms <= c.life; ms += 50) {
+      const p = RT.posAt(c, ms, rp.width, rp.height, pad);
+      if (p.x < pad - 0.01 || p.x > rp.width - pad + 0.01 || p.y < pad - 0.01 || p.y > rp.height - pad + 0.01) inBounds = false;
+    }
+  });
+});
+t(inBounds, "all drifting circles bounce and stay strictly inside arena bounds for their entire lifetime");
+t(RT.hitSizeFor(r2d.circles.find(c => c.kind === "good"), d18) === 48 + d18.touchSlop && RT.hitSizeFor(r2d.circles.find(c => c.kind === "bad"), d18) === 48, "drifting blue targets get touch-slop while red decoys stay tight");
+t(RT.scoreTotal([RT.scoreRound(12, 12, 0, 250), RT.scoreRound(14, 14, 0, 375), RT.scoreRound(16, 16, 0, 375)]) === 1000, "drifting targets scoring cap stays 1,000");
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

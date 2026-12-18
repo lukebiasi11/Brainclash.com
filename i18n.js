@@ -68,6 +68,7 @@
     "City Street · +{0}": "Calle de la Ciudad · +{0}",
     "3 rounds · tap before they vanish": "3 rondas · toca antes de que desaparezcan",
     "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points. Up to 1,000 points.": "Tres rondas. Aparecen círculos que se encogen hasta desaparecer. Toca cada círculo azul antes de que se esfume. Algunos círculos rojos son señuelos: si tocas uno, pierdes puntos. Hasta 1,000 puntos.",
+    "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. In rounds 2 and 3 they start drifting, and red decoys cross their path: tapping red costs points. Up to 1,000 points.": "Tres rondas. Aparecen círculos que se encogen hasta desaparecer. Toca cada círculo azul antes de que se esfume. En las rondas 2 y 3 empiezan a moverse, y los círculos rojos se cruzan en su camino: si tocas uno rojo, pierdes puntos. Hasta 1,000 puntos.",
     "Tap each blue circle before it shrinks away.": "Toca cada círculo azul antes de que se encoja.",
     "Leave the red circles alone. They cost points.": "No toques los círculos rojos. Restan puntos.",
     "Tap the blue circles.": "Toca los círculos azules.",
