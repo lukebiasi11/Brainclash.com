@@ -1815,3 +1815,8 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
   body.in-game main#app.wr-app .action-bar>.btn{flex:1 1 100%}
 }
 
+/* Dec 17 (Luke): the home logo's drop shadow touched "5 categories. 1 shot a day."
+   Phone rules had set this margin to 0, 4, or 12px. 24px clears the shadow on short phones, tall phones, and desktop.
+   .hero.small (the in-game logo) is not matched. */
+.hero:not(.small) .logo{margin-bottom:24px}
+
