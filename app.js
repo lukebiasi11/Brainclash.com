@@ -2678,11 +2678,14 @@ function wordFlip() {
   const hintEl = h("div", { class: "hint" }), slots = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), prog = h("div", { class: "prog" });
   const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built.pop(); draw(); } }, tr("↩ Undo")), h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built = []; draw(); } }, tr("Clear")), h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { if (busy) return; clearFlipVerdict(); letters = shuffleFreeTiles(letters, built); draw(); } }, tr("Shuffle")));
   // Skip is mid-screen in its own row so Undo/Clear/Shuffle still fit at 375px (especially in Spanish).
-  // A skip is a miss: 0 points, the word does not return, and the 60s clock keeps running.
+  // A skip is not a miss and does not reveal the word. The word goes to the end of the queue and
+  // can still be solved for its normal points. It is a miss only if it is still unanswered when
+  // the clock runs out (end() treats a missing results entry as a miss).
   const skipRow = h("div", { class: "row flip-skip-row" }, skipBtn(() => skipWord()));
+  const skipNote = h("p", { class: "skip-note" }, tr("Skipped words come back at the end if time remains."));
   const results = [];
   let queue = list.slice(0, 6).map((_, k) => k), cur = 0;
-  body.append(prog, hintEl, slots, tiles, ctrls, skipRow);
+  body.append(prog, hintEl, slots, tiles, ctrls, skipRow, skipNote);
   let letters = [];
   const val = k => k < 4 ? 150 : 200;
   const clearFlipVerdict = () => { body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); slots.classList.remove("right", "wrong"); };
@@ -2709,24 +2712,18 @@ function wordFlip() {
     else { slots.classList.add("shake", "wrong"); answerBanner(body, { ok: false, reveal: false, quiet: true }); setTimeout(() => { slots.classList.remove("shake"); busy = false; if (over) return; built = []; draw(); }, 400); }
   };
   const advance = () => { if (over) return; queue.shift(); if (!queue.length) end(); else load(); };
+  // One tap skips one word. The lock does not stop the clock or block the next word once it lifts.
+  let skipLock = false;
   const skipWord = () => {
-    if (over || busy) return;
-    busy = true;
-    const w = list[i][0];
-    results[i] = false;
+    if (over || busy || skipLock) return;
+    skipLock = true;
     clearFlipVerdict();
-    slots.classList.add("wrong");
-    answerBanner(body, { ok: false, answer: w, skipped: true, reveal: true, quiet: true, pts: 0 });
-    setTimeout(() => {
-      if (!body.isConnected) return;
-      slots.classList.remove("wrong");
-      busy = false;
-      if (over) return;
-      advance();
-    }, 350);
+    queue.push(queue.shift());
+    load();
+    setTimeout(() => { skipLock = false; }, 300);
   };
   const end = () => {
-    if (over) return; over = true; timer.stop(); clearFlipVerdict(); skipRow.remove(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
+    if (over) return; over = true; timer.stop(); clearFlipVerdict(); skipRow.remove(); skipNote.remove(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
     body.append(h("ul", { class: "review" }, list.map(([w], k) => h("li", { class: results[k] ? "ok" : "no" }, (results[k] ? "✓ " : "✗ ") + w))));
     catDone(body, total, "flip");
   };
@@ -2806,9 +2803,12 @@ function connections() {
   const ctrls = h("div", { class: "pill-row" },
     h("button", { class: "pill-btn", type: "button", onclick: () => { words = shuffle(words); draw(); } }, h("span", { "aria-hidden": "true" }, "⇄"), " " + tr("Shuffle")),
     h("button", { class: "pill-btn", type: "button", onclick: () => { sel = []; draw(); } }, h("span", { "aria-hidden": "true" }, "✕"), tr(" Deselect")));
-  body.append(info, solved, grid, ctrls);
+  // Clusters is one board, not a queue. Skip must not end the round, spend a try, or reveal a group.
+  // Unfound groups stay solvable for their normal points until the clock runs out (or three wrong guesses).
+  const skipNote = h("p", { class: "skip-note" }, tr("Unsolved groups stay on the board while time remains."));
+  body.append(info, solved, grid, ctrls, skipNote);
   const subBar = actionBar(body);
-  subBar.append(h("button", { class: "btn primary big", id: "csub", onclick: () => submit() }, tr("Submit")), skipBtn(() => end()));
+  subBar.append(h("button", { class: "btn primary big", id: "csub", onclick: () => submit() }, tr("Submit")), skipBtn(() => { if (over) return; sel = []; draw(); }));
   // Incremental updates: solved groups are appended once (their animation plays once);
   // selecting a word only toggles that tile's class; the grid is rebuilt only when words change.
   const shown = new Set(); let gridKey = "";
@@ -2843,7 +2843,7 @@ function connections() {
     setTimeout(() => { if (f.isConnected) f.remove(); }, 1200);
   };
   const end = () => {
-    if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove();
+    if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove(); skipNote.remove();
     found = found.concat(set.groups.filter(g => !found.includes(g)).map(g => Object.assign({}, g, { pts: 0 })));
     draw();
     catDone(body, total, "conn");
@@ -2859,36 +2859,43 @@ function oddOneOut() {
   const val = k => k < 4 ? 100 : 150;
   const prog = h("div", { class: "prog" }), opts = h("div", { class: "options two" });
   const promptEl = h("p", { class: "prompt" }, tr("Which one doesn't belong?"));
-  body.append(prog, promptEl, opts);
-  const oddBar = actionBar(body); oddBar.append(skipBtn(() => pickIt(-1)));
+  const skipNote = h("p", { class: "skip-note" }, tr("Skipped puzzles come back at the end if time remains."));
+  body.append(prog, promptEl, opts, skipNote);
+  const oddBar = actionBar(body); oddBar.append(skipBtn(() => skipOdd()));
+  let queue = list.slice(0, 8).map((_, k) => k);
   let drawnAt = 0, revealing = false;
   const draw = () => {
     drawnAt = performance.now();
     revealing = false;
+    i = queue[0];
     body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove());
     oddBar.querySelectorAll("button").forEach(b => { b.disabled = false; });
-    prog.textContent = tr("Puzzle {0}/8 · {1} · {2} pts · Score {3}/1,000 pts", i + 1, tr(i < 4 ? tr("Medium") : tr("Hard")), val(i), fmt(total));
+    prog.textContent = tr("Puzzle {0}/8 · {1} · {2} pts · Score {3}/1,000 pts", i + 1, tr(i < 4 ? tr("Medium") : tr("Hard")), val(i), fmt(total)) + (queue.length < 8 ? tr(" · {0} left", queue.length) : "");
     promptEl.textContent = showText(list[i].prompt) || tr("Which one doesn't belong?");
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); // no carried-over highlight
     opts.innerHTML = ""; seededOrder(list[i].words.length, session.key + "|odd|" + list[i].words.join(",")).forEach(k => { const w = list[i].words[k]; opts.append(h("button", { class: "opt", "data-i": String(k), onclick: () => pickIt(k) }, w)); });
   };
   // The 60s clock is not paused. The short hold only keeps the green/red boxes and the banner on screen.
-  const showOdd = (picked, ok, skipped) => {
+  const showOdd = (picked, ok) => {
     revealing = true;
     const puzzle = list[i];
     oddBar.querySelectorAll("button").forEach(b => { b.disabled = true; });
     [...opts.children].forEach(b => {
       const idx = +b.dataset.i;
       if (idx === puzzle.odd) paintChoice(b, true);
-      else if (!skipped && idx === picked) paintChoice(b, false);
+      else if (idx === picked) paintChoice(b, false);
       else b.disabled = true;
     });
-    answerBanner(body, { ok: !!ok && !skipped, answer: puzzle.words[puzzle.odd], skipped, reveal: true, quiet: true, pts: ok && !skipped ? val(i) : 0 });
-    setTimeout(() => { if (!body.isConnected || over) return; i++; if (i >= 8) end(); else draw(); }, 450);
+    answerBanner(body, { ok: !!ok, answer: puzzle.words[puzzle.odd], reveal: true, quiet: true, pts: ok ? val(i) : 0 });
+    setTimeout(() => { if (!body.isConnected || over) return; adv(); }, 450);
   };
-  const pickIt = k => { if (over || revealing || performance.now() - drawnAt < 300) return; if (k < 0) { res.push(false); showOdd(null, false, true); return; } const ok = k === list[i].odd; res.push(ok); if (ok) { total += val(i); track(total); } showOdd(k, ok, false); };
+  const adv = () => { if (over) return; queue.shift(); if (!queue.length) end(); else draw(); };
+  // Skip does not reveal the odd word and does not spend the puzzle. A later correct tap still scores.
+  // res[i] stays false only if the puzzle is still unanswered when the clock runs out.
+  const skipOdd = () => { if (over || revealing || performance.now() - drawnAt < 300) return; res[i] = false; queue.push(queue.shift()); draw(); };
+  const pickIt = k => { if (over || revealing || performance.now() - drawnAt < 300) return; if (k < 0) return skipOdd(); const ok = k === list[i].odd; res[i] = ok; if (ok) { total += val(i); track(total); } showOdd(k, ok); };
   const end = () => {
-    if (over) return; over = true; timer.stop(); body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); opts.remove(); oddBar.remove(); prog.remove(); body.querySelector(".prompt").remove();
+    if (over) return; over = true; timer.stop(); body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); opts.remove(); oddBar.remove(); skipNote.remove(); prog.remove(); body.querySelector(".prompt").remove();
     body.append(h("ul", { class: "review" }, list.map((p, k) => h("li", { class: res[k] ? "ok" : "no" }, `${res[k] ? "✓" : res[k] === false ? "✗" : "–"} ${p.words.join(" · ")} — ${p.why}`))));
     catDone(body, total, "odd");
   };
