@@ -113,6 +113,11 @@
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     },
+    // 12/19 DRAFT (Luke, Dec 18): Think Fast is Path Recall alone, worth the full 1,000, with no towel riddle. Same Simon plan as 12/15, table scaled to 1,000.
+    "2026-12-19": {
+      first: "path", path: 1000, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [1000], score: "table" }
+    },
     // 12/14: Track the Dot alone (dotsOnly), 750 = 375 + 375, after the Dec 14 riddle. Difficulty = the hardened 12/06 Track the Dot.
     "2026-12-14": {
       first: "dots", dotsOnly: true, path: 0, track: [375, 375], scale: 1, dayTotal: null, tier: 2,
@@ -259,7 +264,13 @@
     return { state: taps.length >= want.length ? "done" : "more", correct: taps.length };
   }
   // Points for the longest path fully cleared: `cleared` squares (0 when round 1 was failed).
-  function simonTableScore(cleared) { return SIMON_TABLE[Math.max(0, Math.min(SIMON_TABLE.length - 1, cleared | 0))] || 0; }
+  function simonTableScore(cleared, max) {
+    const raw = SIMON_TABLE[Math.max(0, Math.min(SIMON_TABLE.length - 1, cleared | 0))] || 0;
+    const cap = (max == null || !isFinite(max)) ? 750 : Number(max);
+    if (cap === 750) return raw;
+    if ((cleared | 0) >= 14) return cap;
+    return Math.round(raw * cap / 750);
+  }
   // Points for finishing `done` rounds: the first `done` values of the one value list (a round is worth the value of its new square).
   function scoreSimon(vals, done) {
     const list = Array.isArray(vals[0]) ? vals[0] : vals;
@@ -668,8 +679,8 @@
       const more = node("p", "ee-sub pr-howto");
       more.textContent = play.path.score === "table"
         ? (play.path.start === 1
-          ? env.tr("Round 1 shows 1 square, round 2 shows 2, and so on up to {0} squares ({1} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: 1 square = {2} points, up to {3} for all {0}.", String(play.path.len), String(play.path.rounds), String(simonTableScore(1)), String(play.path.total))
-          : env.tr("Round 1 shows the first {0} squares, round 2 the first {1}, and so on up to {2} squares ({3} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: {4} squares = {5} points, up to {6} for all {2}.", String(play.path.start), String(play.path.start + 1), String(play.path.len), String(play.path.rounds), String(play.path.start), String(simonTableScore(play.path.start)), String(play.path.total)))
+          ? env.tr("Round 1 shows 1 square, round 2 shows 2, and so on up to {0} squares ({1} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: 1 square = {2} points, up to {3} for all {0}.", String(play.path.len), String(play.path.rounds), String(simonTableScore(1, play.path.total)), String(play.path.total))
+          : env.tr("Round 1 shows the first {0} squares, round 2 the first {1}, and so on up to {2} squares ({3} rounds). The squares can jump anywhere, and a square can light up again later. Tap the whole path each round. Your score depends on the longest path you clear: {4} squares = {5} points, up to {6} for all {2}.", String(play.path.start), String(play.path.start + 1), String(play.path.len), String(play.path.rounds), String(play.path.start), String(simonTableScore(play.path.start, play.path.total)), String(play.path.total)))
         : env.tr("Round 1 shows the first {0} squares, round 2 the first {1}, and so on up to {2} squares ({3} rounds). The squares can jump anywhere on the grid. Tap the whole path each round. Every round you finish scores.", String(play.path.start), String(play.path.start + 1), String(play.path.len), String(play.path.rounds));
       body.append(more);
     } else if (kind === "path") {
@@ -1100,10 +1111,10 @@
       } else {
         done = round;
         dbg.rounds.push(taps.slice());
-        if (env.onRound) env.onRound(P.score === "table" ? simonTableScore(S + done - 1) : scoreSimon(P.vals, done));
+        if (env.onRound) env.onRound(P.score === "table" ? simonTableScore(S + done - 1, P.total) : scoreSimon(P.vals, done));
         if (round < N) {
           st.className = "ee-status ok";
-          st.textContent = env.tr("Round {0} done! +{1}", String(round), String(P.score === "table" ? simonTableScore(S + round - 1) : scoreSimon(P.vals, round)));
+          st.textContent = env.tr("Round {0} done! +{1}", String(round), String(P.score === "table" ? simonTableScore(S + round - 1, P.total) : scoreSimon(P.vals, round)));
           sub.textContent = "";
           await sleep(900);
         }
@@ -1123,7 +1134,7 @@
       });
     }
     const cleared = done > 0 ? S + done - 1 : 0;
-    const pts = Math.min(P.total, P.score === "table" ? simonTableScore(cleared) : scoreSimon(P.vals, done));
+    const pts = Math.min(P.total, P.score === "table" ? simonTableScore(cleared, P.total) : scoreSimon(P.vals, done));
     if (done >= N) revealPath(N, P.len);
     dbg.done = done; dbg.cleared = cleared; dbg.pts = pts;
     setPhase("path-simon-reveal");

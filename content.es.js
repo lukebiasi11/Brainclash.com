@@ -918,6 +918,18 @@ window.CONTENT_ES = {
        "name": "Monte Everest, Nepal/China"
       }
      ]
+    },
+
+    // 2026-12-19 (draft).
+{
+     "pins": [
+      {
+       "name": "Canal de Panamá (esclusas de Miraflores), Panamá"
+      },
+      {
+       "name": "Ejército de Terracota, Xi'an, China"
+      }
+     ]
     }
   ], "history": [
   null,
@@ -3059,6 +3071,39 @@ window.CONTENT_ES = {
       ]
      ],
      "explain": "Star Wars: Episodio I – La amenaza fantasma se estrenó en los cines de EE. UU. el 19 de mayo de 1999, la primera película de Star Wars desde El regreso del Jedi en 1983 (Lucasfilm; Box Office Mojo; Wikipedia). El transbordador espacial Columbia se desintegró sobre Texas durante el reingreso el 1 de febrero de 2003, y murieron los siete miembros de la tripulación (NASA). El terremoto de magnitud 7.0 golpeó Haití el 12 de enero de 2010; el gobierno haitiano estimó unas 230,000 muertes (USGS; Naciones Unidas). El vuelo MH370 de Malaysia Airlines desapareció el 8 de marzo de 2014, cuando volaba de Kuala Lumpur a Pekín con 239 personas a bordo, y nunca se encontraron los restos principales (Ministerio de Transporte de Malasia; Wikipedia). Kobe Bryant, su hija Gianna de 13 años y otras siete personas murieron cuando su helicóptero se estrelló en Calabasas, California, el 26 de enero de 2020 (NTSB; Wikipedia)."
+    },
+
+    // 2026-12-19 (draft).
+{
+     "theme": "Momentos de la tele de los que todos hablaron",
+     "events": [
+      [
+       null,
+       "Who Wants to Be a Millionaire se estrena en ABC y se convierte en un éxito en horario estelar",
+       null
+      ],
+      [
+       null,
+       "Oprah Winfrey regala un auto nuevo a cada persona del público de su estudio",
+       null
+      ],
+      [
+       null,
+       "Betty White presenta Saturday Night Live a los 88 años",
+       null
+      ],
+      [
+       null,
+       "Ellen DeGeneres se toma una selfie con estrellas en los Óscar que rompe el récord de retuits",
+       null
+      ],
+      [
+       null,
+       "The Last Dance, una serie documental sobre los Chicago Bulls de Michael Jordan, se estrena en ESPN",
+       null
+      ]
+     ],
+     "explain": "Who Wants to Be a Millionaire se estrenó en ABC el 16 de agosto de 1999 (ABC; Wikipedia). El 13 de septiembre de 2004, Oprah Winfrey regaló un Pontiac G6 nuevo a cada una de las 276 personas del público de su estudio (The Oprah Winfrey Show; Autoweek). Betty White presentó Saturday Night Live el 8 de mayo de 2010, a los 88 años (NBC; Wikipedia). Ellen DeGeneres se tomó su selfie de los Óscar el 2 de marzo de 2014 y fue la publicación más retuiteada de Twitter hasta ese momento (ABC; Wikipedia). The Last Dance se estrenó en ESPN el 19 de abril de 2020 (ESPN; Wikipedia)."
     }
   ], "sports": [
   null,
@@ -5713,6 +5758,53 @@ window.CONTENT_ES = {
        "H.E.R."
       ],
       "explain": "SZA lanzó SOS el 9 de diciembre de 2022. Debutó en el número 1 del Billboard 200 e incluye \"Kill Bill\" y \"Good Days\" (RCA Records; Billboard; Wikipedia)."
+     }
+    ],
+
+    // 2026-12-19 (draft).
+[
+     {
+      "q": "Relaciona a cada actor con el personaje animado al que le da voz.",
+      "left": [
+       "Eddie Murphy",
+       "James Woods",
+       "Patrick Warburton",
+       "Robin Williams"
+      ],
+      "right": [
+       "Hades",
+       "el Genio",
+       "Burro",
+       "Kronk"
+      ],
+      "hint": {
+       "en": "Tap an actor, then the character they voice, to pair them.",
+       "es": "Toca a un actor y luego al personaje al que le da voz para emparejarlos."
+      },
+      "explain": "Eddie Murphy le da voz a Burro en las películas de Shrek. James Woods le da voz a Hades en Hércules (1997). Patrick Warburton le da voz a Kronk en Las locuras del emperador (2000). Robin Williams le da voz al Genio en Aladdín (1992) (DreamWorks Animation; Disney; Wikipedia)."
+     },
+     {
+      "q": "Ordena estas victorias de majors de Phil Mickelson, de la más antigua a la más reciente.",
+      "items": [
+       "Vence a Ernie Els y gana el Masters (2004)",
+       "Gana el Campeonato de la PGA en Baltusrol (2005)",
+       "Gana el Open Championship en Muirfield (2013)",
+       "Gana el Campeonato de la PGA en Kiawah Island (2021)"
+      ],
+      "hint": {
+       "en": "Drag the items into order, earliest at the top.",
+       "es": "Arrastra los elementos en orden, el más antiguo arriba."
+      },
+      "explain": "Phil Mickelson venció a Ernie Els en un desempate y ganó el Masters el 11 de abril de 2004. Ganó el Campeonato de la PGA en Baltusrol el 14 de agosto de 2005, el Open Championship en Muirfield el 21 de julio de 2013 y el Campeonato de la PGA en Kiawah Island el 23 de mayo de 2021 (Masters Tournament; PGA of America; The R&A; Wikipedia)."
+     },
+     {
+      "prompt": "Identifica a esta estrella del rock por las pistas de su carrera.",
+      "clues": [
+       "Su álbum Born to Run de 1975 lo convirtió en estrella, y su álbum Born in the U.S.A. de 1984 produjo siete sencillos en el Top 10, un récord compartido.",
+       "Apodado \"The Boss\", dirige la E Street Band y ha presentado un exitoso espectáculo en solitario en Broadway.",
+       "Es un famoso cantante de rock de Nueva Jersey, y uno de sus mayores éxitos es \"Born in the U.S.A.\""
+      ],
+      "explain": "El álbum Born to Run de 1975 convirtió a Bruce Springsteen en estrella, y Born in the U.S.A. (1984) produjo siete sencillos en el Top 10, un récord compartido. Es apodado \"The Boss\", dirige la E Street Band y ha presentado Springsteen on Broadway. Es un famoso cantante de rock de Nueva Jersey, y \"Born in the U.S.A.\" es uno de sus mayores éxitos (Wikipedia; Billboard)."
      }
     ]
   ], "thinkFast": [
