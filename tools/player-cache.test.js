@@ -9,8 +9,8 @@ const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP_V = "dec18b";
-const CONTENT_V = "dec19a";
-const ES_CONTENT_V = "dec19a";
+const CONTENT_V = "dec19b";
+const ES_CONTENT_V = "dec19b";
 const ANSWERS_V = "dec9c";
 const V = CONTENT_V;
 let bad = 0;

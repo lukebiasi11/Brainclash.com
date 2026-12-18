@@ -82,7 +82,7 @@ t("dec19 Q3 keeps the existing Springsteen accepted spellings", sp[2].accept.joi
 });
 
 // ---------- Word Nerd ----------
-t("dec19 Word Nerd is Word Bridge with the locked six puzzles stored [left, right, answer]", [set.wordGame.id, set.wordBridge.map(p => p[0] + " ? " + p[1] + " = " + p[2]).join(" | ")].join(" || "), "bridge || BACK ? YARD = BONE | SNOW ? HOLE = MAN | GOLD ? FIELD = MINE | TEA ? HOLE = POT | ARM ? MAN = CHAIR | RIVER ? ROLL = BANK");
+t("dec19 Word Nerd is Word Bridge with the six puzzles stored [left, right, answer]; ARM/CHAIR replaced by DEAD/LINE (Luke, Dec 18 5:10 PM ET)", [set.wordGame.id, set.wordBridge.map(p => p[0] + " ? " + p[1] + " = " + p[2]).join(" | "), /ARM|CHAIR/.test(JSON.stringify(set.wordBridge))].join(" || "), "bridge || BACK ? YARD = BONE | SNOW ? HOLE = MAN | GOLD ? FIELD = MINE | TEA ? HOLE = POT | DEAD ? MAN = LINE | RIVER ? ROLL = BANK || false");
 t("dec19 Word Bridge is not the old reserve set (wrong order) and not old pool wordBridge[1]", [JSON.stringify(set.wordBridge) === JSON.stringify(sandbox.RESERVE_BANK.word.bridge.en), set.wordBridge === C.wordBridge[1]].join(), "false,false");
 t("dec19 ES day serves the same English Word Bridge set", JSON.stringify(setEs.wordBridge) === JSON.stringify(set.wordBridge), true);
 t("Word Nerd skip-return stays: skipped Word Bridge puzzles come back at the end if time remains", /Skipped puzzles come back at the end if time remains/.test(app) && /queue\.push\(queue\.shift\(\)\)/.test(app), true);

@@ -7229,13 +7229,14 @@ window.CONTENT = {
       ["GINGER", "WINNER", "BREAD"]
     ],
 
-    // 2026-12-19 DRAFT Word Bridge, LOCKED by Luke. Stored as [left, right, answer] and shown as LEFT ? RIGHT. The old reserve set was stored in the wrong order and is not used.
+    // 2026-12-19 DRAFT Word Bridge. Stored as [left, right, answer] and shown as LEFT ? RIGHT. The old reserve set was stored in the wrong order and is not used.
+    // Luke, Dec 18 5:10 PM ET: replace ARM ? MAN = CHAIR with DEAD ? MAN = LINE (deadline, lineman). The other five stay as locked.
     [
       ["BACK", "YARD", "BONE"],
       ["SNOW", "HOLE", "MAN"],
       ["GOLD", "FIELD", "MINE"],
       ["TEA", "HOLE", "POT"],
-      ["ARM", "MAN", "CHAIR"],
+      ["DEAD", "MAN", "LINE"],
       ["RIVER", "ROLL", "BANK"]
     ]
   ],
