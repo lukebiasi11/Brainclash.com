@@ -1,12 +1,12 @@
--- Phase 0 social: first-party usage counts and no-account challenge links (?c=).
--- DRAFT, NOT APPLIED. Needs Luke's OK, the privacy notice update, and Lawyer review first.
+-- Phase 0 social: no-account challenge links (?c=).
+-- DRAFT, NOT APPLIED. Needs Luke's OK and Lawyer review of the privacy notice update first.
+-- Analytics are handled by GoatCounter (#239); this migration adds only challenge links + rate limits.
 -- Conventions match the board/field migrations:
 --   * every new table is in schema private, RLS enabled, no policies (deny-all for anon/authenticated);
 --   * anon and authenticated get no table, sequence, or function privilege;
---   * one new login role, social_runtime (noinherit, no password in git), may execute only the
+--   * one new login role, social_runtime (noinherit, no password in git), may execute only the three
 --     security-definer entry points the "social" Edge Function calls;
 --   * security definer functions pin search_path = ''.
--- Usage counts are daily totals only: no device ID, IP, user agent, or per-player row is stored.
 begin;
 
 do $$
@@ -20,17 +20,6 @@ end $$;
 
 create schema if not exists private;
 grant usage on schema private to social_runtime;
-
--- Daily counters. detail is a short fixed label such as 'copy' or 'd1', never free text from a player.
-create table if not exists private.usage_daily (
-  day_key date not null,
-  event text not null check (event in ('finish', 'share', 'challenge_open', 'challenge_finish', 'return')),
-  detail text not null default '' check (detail ~ '^[a-z0-9_]{0,16}$'),
-  n bigint not null default 0 check (n >= 0),
-  updated_at timestamptz not null default now(),
-  primary key (day_key, event, detail)
-);
-alter table private.usage_daily enable row level security;
 
 -- One challenge per browser per New York day. challenger is a random per-browser ID used only for
 -- dedupe and rate limits; challenge_get never returns it.
@@ -61,7 +50,7 @@ create table if not exists private.social_rate (
 );
 alter table private.social_rate enable row level security;
 
-revoke all on private.usage_daily, private.challenges, private.social_rate from public, anon, authenticated;
+revoke all on private.challenges, private.social_rate from public, anon, authenticated;
 
 create or replace function private.social_bump(p_bucket text, p_window interval, p_max int)
 returns boolean
@@ -90,27 +79,6 @@ set search_path = ''
 as $$
   select p_day is not null
      and p_day between (timezone('America/New_York', now()))::date - 1 and (timezone('America/New_York', now()))::date + 1;
-$$;
-
-create or replace function private.usage_record(p_event text, p_day date, p_detail text)
-returns jsonb
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  v_detail text := coalesce(p_detail, '');
-begin
-  if p_event is null or p_event not in ('finish', 'share', 'challenge_open', 'challenge_finish', 'return') then
-    return jsonb_build_object('ok', false, 'error', 'invalid_input');
-  end if;
-  if not private.social_day_ok(p_day) then return jsonb_build_object('ok', false, 'error', 'invalid_input'); end if;
-  if v_detail !~ '^[a-z0-9_]{0,16}$' then v_detail := ''; end if;
-  if not private.social_bump('usage', interval '1 minute', 3000) then return jsonb_build_object('ok', false, 'error', 'rate_limited'); end if;
-  insert into private.usage_daily (day_key, event, detail, n) values (p_day, p_event, v_detail, 1)
-  on conflict (day_key, event, detail) do update set n = private.usage_daily.n + 1, updated_at = now();
-  return jsonb_build_object('ok', true);
-end;
 $$;
 
 create or replace function private.challenge_new_code()
@@ -206,7 +174,7 @@ begin
 end;
 $$;
 
--- Retention: challenge links expire after 30 days; rate windows after 1 day. Counters hold no personal data.
+-- Retention: challenge links expire after 30 days; rate windows after 1 day.
 create or replace function private.retain_social()
 returns int
 language plpgsql
@@ -226,12 +194,10 @@ $$;
 revoke all on function private.social_bump(text, interval, int) from public, anon, authenticated;
 revoke all on function private.social_day_ok(date) from public, anon, authenticated;
 revoke all on function private.challenge_new_code() from public, anon, authenticated;
-revoke all on function private.usage_record(text, date, text) from public, anon, authenticated;
 revoke all on function private.challenge_create(text, date, text, int[]) from public, anon, authenticated;
 revoke all on function private.challenge_get(text) from public, anon, authenticated;
 revoke all on function private.retain_social() from public, anon, authenticated;
 
-grant execute on function private.usage_record(text, date, text) to social_runtime;
 grant execute on function private.challenge_create(text, date, text, int[]) to social_runtime;
 grant execute on function private.challenge_get(text) to social_runtime;
 grant execute on function private.retain_social() to social_runtime;

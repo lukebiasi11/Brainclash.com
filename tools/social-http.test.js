@@ -1,4 +1,4 @@
-// node tools/social-http.test.js — social Edge Function handler only. No hosted project.
+// node tools/social-http.test.js — social Edge Function handler only (challenge routes; no /event). No hosted project.
 const path = require("path");
 const { pathToFileURL } = require("url");
 let bad = 0;
@@ -10,33 +10,26 @@ const req = (p, { method = "POST", body, headers = {}, search = "" } = {}) => ne
   const calls = [];
   const db = { async call(name, args) {
     calls.push({ name, args });
-    if (name === "usage_record") return { ok: true };
     if (name === "challenge_create") return { ok: true, code: "AB3X7K9" };
     if (name === "challenge_get") return args[0] === "AB3X7K9" ? { ok: true, day: "2026-12-18", name: "Luke", score: 3850, scores: [820, 760, 700, 810, 760], challenger: "leak", created_at: "leak" } : { ok: false, error: "not_found" };
     return { ok: false };
   } };
   const on = createSocialHandler({ socialPublic: "on", allowedOrigins: PUBLIC_ORIGINS, db });
   const off = createSocialHandler({ socialPublic: "off", allowedOrigins: PUBLIC_ORIGINS, db });
-  const ev = { event: "finish", day: "2026-12-18", detail: "solo" };
-  const c0 = await off(req("/social/event", { body: ev }));
+  const bodyOk = { day: "2026-12-18", scores: [820, 760, 700, 810, 760], name: "Luke", challenger: "a".repeat(32) };
+  const c0 = await off(req("/social/challenge", { body: bodyOk }));
   t("off by default: 503 social_off, no db call", c0.status === 503 && (await c0.json()).error === "social_off" && calls.length === 0);
-  t("foreign origin denied", (await on(req("/social/event", { body: ev, headers: { origin: "https://evil.example" } }))).status === 403 && calls.length === 0);
+  t("foreign origin denied", (await on(req("/social/challenge", { body: bodyOk, headers: { origin: "https://evil.example" } }))).status === 403 && calls.length === 0);
   const pre = await on(req("/social/challenge", { method: "OPTIONS" }));
   t("preflight answers with CORS for the site", pre.status === 204 && pre.headers.get("access-control-allow-origin") === origin);
-  const e1 = await on(req("/social/event", { body: ev }));
-  t("event recorded from a text/plain beacon", e1.status === 200 && calls[0].name === "usage_record" && JSON.stringify(calls[0].args) === JSON.stringify(["finish", "2026-12-18", "solo"]));
-  calls.length = 0;
-  await on(req("/social/event", { body: { event: "share", day: "2026-12-18", detail: "Luke Biasi" } }));
-  t("free-text detail is dropped before the database", calls[0].args[2] === "");
-  calls.length = 0;
-  t("unknown event rejected", (await on(req("/social/event", { body: { event: "pageview", day: "2026-12-18" } }))).status === 400 && calls.length === 0);
-  t("bad day rejected", (await on(req("/social/event", { body: { event: "finish", day: "2026-02-30" } }))).status === 400 && calls.length === 0);
-  t("oversized body rejected", (await on(req("/social/event", { body: "x".repeat(2000) }))).status === 413);
-  t("bad json rejected", (await on(req("/social/event", { body: "{nope" }))).status === 400);
-  const mk = await on(req("/social/challenge", { body: { day: "2026-12-18", scores: [820, 760, 700, 810, 760], name: "Luke", challenger: "a".repeat(32) } }));
+  t("/event route removed (GoatCounter handles analytics): 405", (await on(req("/social/event", { body: { event: "finish", day: "2026-12-18" } }))).status === 405 && calls.length === 0);
+  t("oversized body rejected", (await on(req("/social/challenge", { body: "x".repeat(2000) }))).status === 413);
+  t("bad json rejected", (await on(req("/social/challenge", { body: "{nope" }))).status === 400);
+  const mk = await on(req("/social/challenge", { body: bodyOk }));
   t("create returns only a code", mk.status === 200 && JSON.stringify(await mk.json()) === JSON.stringify({ ok: true, code: "AB3X7K9" }));
   calls.length = 0;
   t("create rejects a 1001 score", (await on(req("/social/challenge", { body: { day: "2026-12-18", scores: [1001, 0, 0, 0, 0], challenger: "a".repeat(32) } }))).status === 400 && calls.length === 0);
+  t("create rejects a bad day", (await on(req("/social/challenge", { body: { day: "2026-02-30", scores: [1, 1, 1, 1, 1], challenger: "a".repeat(32) } }))).status === 400 && calls.length === 0);
   t("create rejects a missing challenger", (await on(req("/social/challenge", { body: { day: "2026-12-18", scores: [1, 1, 1, 1, 1] } }))).status === 400 && calls.length === 0);
   t("create rejects a non-string name", (await on(req("/social/challenge", { body: { day: "2026-12-18", scores: [1, 1, 1, 1, 1], name: 5, challenger: "a".repeat(32) } }))).status === 400 && calls.length === 0);
   const g = await on(req("/social/challenge", { method: "GET", search: "?c=ab3x7k9" }));
@@ -46,11 +39,11 @@ const req = (p, { method = "POST", body, headers = {}, search = "" } = {}) => ne
   t("malformed code 404 without a db call", (calls.length = 0, (await on(req("/social/challenge", { method: "GET", search: "?c=%27drop" }))).status === 404 && calls.length === 0));
   const down = createSocialHandler({ socialPublic: "on", allowedOrigins: PUBLIC_ORIGINS, db: { async call() { throw new Error("postgres://user:pw@host failed"); } } });
   const origErr = console.error; let logged = ""; console.error = m => { logged += m; };
-  const d = await down(req("/social/event", { body: ev }));
+  const d = await down(req("/social/challenge", { body: bodyOk }));
   console.error = origErr;
   t("db down is a quiet 503 and the log is redacted", d.status === 503 && !/pw@host/.test(logged));
   const lim = createSocialHandler({ socialPublic: "on", allowedOrigins: PUBLIC_ORIGINS, db: { async call() { return { ok: false, error: "rate_limited" }; } } });
-  t("rate limited is 429", (await lim(req("/social/event", { body: ev }))).status === 429);
+  t("rate limited is 429", (await lim(req("/social/challenge", { body: bodyOk }))).status === 429);
   console.log(bad ? bad + " failed" : "all social http checks passed");
   process.exit(bad ? 1 : 0);
 })();

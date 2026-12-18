@@ -1,5 +1,20 @@
 (() => {
 "use strict";
+// GoatCounter events (cookie-free, aggregate). Sends only a fixed event name: never nicknames, scores or IDs.
+// Silent when GoatCounter isn't loaded (previews, local copies, blockers) and never throws.
+const GC_CATS = ["world-rush", "time-warp", "spotlight", "word-nerd", "think-fast"];
+const GC_SKIP = /[?&](preview|tester|dgtest)(=|&|$)/.test(location.search);
+// Devices flagged under 13 (DailyBoard flag "bc-board-eligible" = "no") and sticky testers ("bc-board-tester" = "1") send no events.
+function gcOptedOut() { try { return localStorage.getItem("bc-board-eligible") === "no" || localStorage.getItem("bc-board-tester") === "1"; } catch (e) { return false; } }
+function gcEvent(name, title) {
+  try {
+    if (GC_SKIP || typeof name !== "string" || !name || gcOptedOut()) return;
+    const gc = window.goatcounter;
+    if (!gc || typeof gc.count !== "function") return;
+    gc.count({ path: name, title: typeof title === "string" && title ? title : name, event: true });
+  } catch (e) {}
+}
+function gcDaily() { try { return !!session && !session.practice && !PREVIEW_KEY; } catch (e) { return false; } }
 // Older browsers (Chrome < 86, Safari < 14) lack Element.replaceChildren, which some word games use.
 if (typeof Element !== "undefined" && !Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...nodes) { while (this.firstChild) this.removeChild(this.firstChild); if (nodes.length) this.append(...nodes); };
 // ======================= SETTINGS YOU MAY CHANGE =======================
@@ -340,6 +355,7 @@ function loadToday() {
   }
   if (s && s.inProgress != null) {
     if (s.inProgress === s.scores.length && s.scores.length < 5) { s.scores.push(Math.round(Math.max(0, Math.min(1000, s.partialCat === s.inProgress ? s.partial || 0 : 0)))); s.details.push("left mid-category");
+      try { if (!s.practice) { const gi = s.scores.length; gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi)); if (gi >= 5) gcEvent("game_finish"); } } catch (e) {}
       const c = catsFor(s.key)[s.scores.length - 1]; toast(tr("{0} was locked in at {1} pts — you left mid-round, so it can't be replayed.", c ? c.name : tr("That category"), fmt(s.scores[s.scores.length - 1]))); }
     delete s.inProgress; delete s.partial; delete s.partialCat; store.set("dg-" + s.key, s);
   }
@@ -925,6 +941,11 @@ function commitCat(score, detail) {
   session.details.push(detail || "");
   delete session.inProgress; delete session.partial; delete session.partialCat;
   save(); session.lastCat = session.scores[session.scores.length - 1]; liveTotal(); session.lastCat = null;
+  if (gcDaily()) {
+    const gi = session.scores.length;
+    gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi));
+    if (gi >= 5) gcEvent("game_finish");
+  }
   if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
@@ -1128,7 +1149,7 @@ function introText(id) {
       : (window.CityStreet && CityStreet.on(session.key))
       ? tr(CityStreet.introFor ? CityStreet.introFor(session.key) : CityStreet.INTRO)
       : (window.ReactionTap && ReactionTap.on(session.key))
-      ? tr(ReactionTap.INTRO)
+      ? tr(ReactionTap.introFor ? ReactionTap.introFor(session.key) : ReactionTap.INTRO)
       : (window.EagleEye && EagleEye.on(session.key))
       ? ((EagleEye.soloPath && EagleEye.soloPath(session.key)) || (EagleEye.dotsOnly && EagleEye.dotsOnly(session.key)) ? eagleGameRules() : tr("Puzzle 1, {0}, is worth {1} points. {2} {3} Puzzle 2, {4}, is worth {5} points. {6} {7}",
         tr(EagleEye.firstName ? EagleEye.firstName(session.key) : "Cup Shuffle"), EagleEye.roundPoints(session.key)[0],
@@ -1150,10 +1171,11 @@ function runNext() {
   const i = session.scores.length;
   if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
+  if (i === 0 && session.inProgress == null && gcDaily() && !session.gcStarted) { session.gcStarted = true; save(); gcEvent("game_start"); } // once per daily run
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -3083,10 +3105,23 @@ function thinkFastCityStreet() {
 function thinkFastReaction() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
   if (plan) return thinkFastPart1(plan, earned => runReactionGame(plan, earned));
+  // Dec 18 draft: Think Fast is only Reaction Tap (1,000). It opens on the Reaction Tap directions card, and Start goes
+  // straight into the game, like the Dec 17 Memory Match directions card.
+  if (reactionDirectionsDay(session && session.key)) return reactionDirectionsCard(() => runReactionGame(null, 0, true));
   return runReactionGame(null, 0);
 }
+// Days whose Think Fast is Reaction Tap alone and opens on its directions card.
+function reactionDirectionsDay(key) { return key === "2026-12-18"; }
+function reactionDirectionsCard(start) {
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
+  const card = h("div", { class: "mm-intro mm-directions rt-directions" });
+  card.append(h("p", { class: "muted" }, tr(ReactionTap.introFor ? ReactionTap.introFor(session && session.key) : ReactionTap.INTRO)));
+  body.append(card);
+  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
+}
 // Reaction Tap alone (1,000), or after the riddle on a riddle day (gamePts, e.g. 750; the riddle's points are banked first).
-function runReactionGame(plan, riddleEarned) {
+function runReactionGame(plan, riddleEarned, skipHowto) {
   const seed = "reaction|" + session.key;
   const base = plan ? riddleEarned : 0;
   slotBank = base;
@@ -3098,7 +3133,7 @@ function runReactionGame(plan, riddleEarned) {
     day: session.key,
     gamePts: plan ? plan.gamePts : undefined,
     tr: tr,
-    skipHowto: introNoHowto,
+    skipHowto: introNoHowto || !!skipHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
@@ -3232,7 +3267,7 @@ const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=nopic1",
   EagleEye: "eagle-eye.js?v=nopic1",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=nopic1"
+  ReactionTap: "reaction-tap.js?v=dec18a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -3534,7 +3569,7 @@ function g1Axes(mode) {
   const label = (mode === "total" ? tr("Score range") + ", " + tr("Number of completed games") : tr("Category") + ", " + tr("Score")) + ". " + tr("No scores are plotted while collection is off.");
   return svgEl("svg", { viewBox: "0 0 " + W + " " + Ht, class: "g1-axes", role: "img", "aria-label": label }, nodes);
 }
-function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=dec1a" }, tr("Privacy"))); }
+function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=phase0a" }, tr("Privacy"))); }
 function g1Date(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key || "")) return "";
   const [y, m, d] = key.split("-").map(Number);
@@ -4025,12 +4060,11 @@ function shareParts() {
 const shareText = () => shareParts().full;
 const betterPctReady = () => !!(session && !session.practice && topPctNow != null && topPctKey === session.key);
 
-// ---- Phase 0: no-account challenge links (?c=) and first-party usage counts (social.js) ----
+// ---- Phase 0: no-account challenge links (?c=) (social.js; analytics handled by GoatCounter) ----
 // Everything here is optional. If social.js is missing, blocked, offline or switched off, the classic screens render unchanged.
 let shareCode = null, shareCodeKey = null;
 const SOC = () => (window.BCChallenge && typeof window.BCChallenge.active === "function" ? window.BCChallenge : null);
-const ANA = () => (window.BCAnalytics && typeof window.BCAnalytics.once === "function" ? window.BCAnalytics : null);
-// Practice, dated previews and tester runs never count and never create links (mock previews excepted).
+// Practice, dated previews and tester runs never create links (mock previews excepted).
 function socialQuiet(s) {
   try {
     if (s && s.practice) return true;
@@ -4040,8 +4074,6 @@ function socialQuiet(s) {
   } catch (e) {}
   return false;
 }
-function socialTrack(ev, day, detail, key) { try { const A = ANA(); if (A && !socialQuiet(session)) A.once(ev, day, detail, key); } catch (e) {} }
-function shareTracked(ch) { if (session && !session.practice) socialTrack("share", session.key, ch, ch); }
 function challengeLink() {
   const C = SOC();
   return C && session && !session.practice && shareCode && shareCodeKey === session.key ? C.linkFor(shareCode) : "";
@@ -4112,7 +4144,7 @@ function sendBackText(cmp) {
 }
 function sendBackLink() { return challengeLink() || SHARE_URL; }
 async function sendItBack(btn, cmp) {
-  shareTracked("sendback");
+  if (gcDaily()) gcEvent("share_click");
   ensureMyCode();
   const full = sendBackText(cmp) + "\n" + sendBackLink();
   if (typeof navigator.share === "function") {
@@ -4172,6 +4204,7 @@ function refreshShareUi() {
 // Copy with fallbacks: Clipboard API, then execCommand, then select the text on screen so it can be copied by hand.
 async function copyShare(btn) {
   const p = shareParts();
+  if (gcDaily() && !(btn && btn.dataset && btn.dataset.action === "share-results")) gcEvent("copy_click"); // the Share button's copy fallback isn't a Copy tap
   const orig = btn.dataset.label || btn.textContent;
   btn.dataset.label = orig;
   let ok = false;
@@ -4202,6 +4235,7 @@ function selectNode(node) {
 // Share sheet where the browser has one, otherwise copy. Never silent: if neither works the text is selected for the player.
 async function doShare(btn) {
   const p = shareParts();
+  if (gcDaily()) gcEvent("share_click");
   const pre = document.querySelector("pre.share");
   if (pre) pre.textContent = p.full;
   if (typeof navigator.share === "function") {
@@ -5166,7 +5200,7 @@ function resultsPopup() {
   const num = h("b", { class: "result-modal__score", "data-score": String(tot) }, fmt(tot));
   const close = () => { m.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
-  const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => { shareTracked("sheet"); doShare(shareBtn); } }, tr("📤 Share result"));
+  const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => doShare(shareBtn) }, tr("📤 Share result"));
   ensureMyCode();
   const streak = streakBlock("popup");
   const m = h("div", { class: "result-modal", role: "dialog", "aria-modal": "true", "aria-label": tr("Clash complete") },
@@ -5196,12 +5230,7 @@ function results() {
   app.classList.remove("enter");
   app.innerHTML = ""; window.scrollTo(0, 0);
   loadTopPercent(refreshShareUi);
-  if (!session.practice) {
-    const chal0 = activeChallengeFor(session);
-    socialTrack("finish", session.key, chal0 ? "challenge" : "solo");
-    if (chal0) { const cm = SOC().compare(session.scores, chal0); if (cm) socialTrack("challenge_finish", session.key, cm.winner === "me" ? "win" : cm.winner === "them" ? "lose" : "tie", chal0.code); }
-    ensureMyCode();
-  }
+  if (!session.practice) ensureMyCode();
   const share = shareParts();
   const streak = streakBlock("results");
   const chal = challengeResults();
@@ -5214,9 +5243,9 @@ function results() {
     // table and Send it back take its place.
     ...(chal ? chal.rest : [
       h("div", { class: "row share-row", "data-share-row": "1" },
-        h("button", { class: "btn primary ch-challenge", type: "button", "data-action": "share-results", onclick: e => { shareTracked("sheet"); doShare(e.currentTarget); } }, tr("Challenge a friend")),
-        h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => shareTracked("x") }, tr("Post to X")),
-        h("button", { class: "btn ch-sec", type: "button", "data-action": "share-copy", onclick: e => { shareTracked("copy"); copyShare(e.currentTarget); } }, tr("Copy"))),
+        h("button", { class: "btn primary ch-challenge", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("Challenge a friend")),
+        h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => { if (gcDaily()) gcEvent("post_x_click"); } }, tr("Post to X")),
+        h("button", { class: "btn ch-sec", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy"))),
       h("div", { class: "share-card ch-msg ch-card" },
         h("div", { class: "ch-kicker" }, h("span", {}, tr("Message preview")), h("span", {}, tr("What your friend gets"))),
         h("pre", { class: "share ch-bubble" }, share.full))]),
@@ -5369,11 +5398,10 @@ else if (FORMAT_PREVIEW) {
     results();
   } else runNext();
 } else home();
-// Phase 0: count a return visit and pick up a ?c= challenge. Never blocks or throws; home repaints the banner when it arrives.
+// Phase 0: pick up a ?c= challenge. Never blocks or throws; home repaints the banner when it arrives.
 if (!window.BC_NO_BOOT && !PREVIEW_KEY && !FORMAT_PREVIEW && !SLOT_PREVIEW && !DEMO_PREVIEW) {
   try {
-    const A = ANA(), C = SOC(), tk = todayKey();
-    if (A && !socialQuiet(null)) A.noteVisit(tk);
+    const C = SOC(), tk = todayKey();
     if (C) C.load(tk).then(c => { if (c) paintChallengeBanner(); }, () => {});
   } catch (e) {}
 }

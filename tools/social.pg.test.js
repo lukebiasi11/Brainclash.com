@@ -1,5 +1,6 @@
 // Local Postgres only (sudo -u postgres psql). No Supabase project, secret, or network.
-// Applies every migration, then the Phase 0 social plan, and checks the deny-all posture and the four entry points.
+// Applies every migration, then the Phase 0 social plan (challenge links only; GoatCounter handles analytics),
+// and checks the deny-all posture and the three entry points.
 const { execFileSync } = require("child_process");
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -19,13 +20,14 @@ psql(db, ["-q", "-f", plan]); // idempotent re-run
 const today = "(timezone('America/New_York', now()))::date";
 const A = "'" + "a".repeat(32) + "'", B = "'" + "b".repeat(32) + "'";
 
-t("RLS on for the three new tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('usage_daily','challenges','social_rate') and c.relrowsecurity") === "3");
-t("no policies on the new tables", q("select count(*) from pg_policies where schemaname='private' and tablename in ('usage_daily','challenges','social_rate')") === "0");
+t("RLS on for the two new tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('challenges','social_rate') and c.relrowsecurity") === "2");
+t("no duplicate usage_daily table (GoatCounter handles analytics)", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname='usage_daily'") === "0");
+t("no policies on the new tables", q("select count(*) from pg_policies where schemaname='private' and tablename in ('challenges','social_rate')") === "0");
 for (const role of ["anon", "authenticated"]) {
-  t(role + " has no table privilege on the new tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('usage_daily','challenges','social_rate') and has_table_privilege('" + role + "', c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')") === "0");
-  t(role + " cannot execute any new function", q("select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' and p.proname in ('social_bump','social_day_ok','challenge_new_code','usage_record','challenge_create','challenge_get','retain_social') and has_function_privilege('" + role + "', p.oid, 'EXECUTE')") === "0");
+  t(role + " has no table privilege on the new tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('challenges','social_rate') and has_table_privilege('" + role + "', c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')") === "0");
+  t(role + " cannot execute any new function", q("select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' and p.proname in ('social_bump','social_day_ok','challenge_new_code','challenge_create','challenge_get','retain_social') and has_function_privilege('" + role + "', p.oid, 'EXECUTE')") === "0");
 }
-t("social_runtime executes exactly the four security-definer entry points", q("select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' and p.prosecdef and has_function_privilege('social_runtime', p.oid, 'EXECUTE')") === "challenge_create,challenge_get,retain_social,usage_record");
+t("social_runtime executes exactly the three security-definer entry points", q("select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' and p.prosecdef and has_function_privilege('social_runtime', p.oid, 'EXECUTE')") === "challenge_create,challenge_get,retain_social");
 t("social_runtime has no direct table privilege", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relkind='r' and has_table_privilege('social_runtime', c.oid, 'SELECT,INSERT,UPDATE,DELETE')") === "0");
 t("social_runtime is noinherit and cannot bypass RLS", q("select rolinherit::text || ',' || rolbypassrls::text from pg_roles where rolname='social_runtime'") === "false,false");
 
@@ -52,15 +54,11 @@ const D1 = "'" + "e".repeat(32) + "'";
 for (let i = 0; i < 21; i++) limited = j("select private.challenge_create(" + D1 + ", " + today + ", null, '{1,1,1,1,1}')::text");
 t("per-browser rate limit after 20 creates an hour", limited.error === "rate_limited", JSON.stringify(limited));
 
-t("usage_record counts", j("select private.usage_record('share', " + today + ", 'copy')::text").ok === true && j("select private.usage_record('share', " + today + ", 'copy')::text").ok === true && q("select n from private.usage_daily where event='share' and detail='copy'") === "2");
-t("unknown event rejected", j("select private.usage_record('pageview', " + today + ", '')::text").error === "invalid_input");
-t("free-text detail is dropped to ''", j("select private.usage_record('finish', " + today + ", 'Luke Biasi')::text").ok && q("select count(*) from private.usage_daily where event='finish' and detail=''") === "1");
-t("usage_daily has no id or ip column", q("select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_schema='private' and table_name='usage_daily'") === "day_key,event,detail,n,updated_at");
 q("update private.challenges set created_at = now() - interval '31 days' where code = '" + blank.code + "'");
 t("expired challenge is hidden", j("select private.challenge_get('" + blank.code + "')::text").error === "not_found");
 t("retention removes expired challenges", q("select private.retain_social()") === "1");
 psql(db, ["-q", "-f", path.join(root, "supabase/plans/phase0-social/rollback.sql")]);
-t("rollback removes the tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('usage_daily','challenges','social_rate')") === "0");
+t("rollback removes the tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('challenges','social_rate')") === "0");
 t("rollback leaves board tables", q("select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname='board_post'") === "1");
 psql("postgres", ["-q", "-c", "drop database if exists " + db]);
 console.log(bad ? bad + " failed" : "all social pg checks passed");

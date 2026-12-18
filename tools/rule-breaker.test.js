@@ -149,7 +149,7 @@ t("Dec 15 and Dec 17 are not Rule Breaker days", sandbox.RuleBreaker.on("2026-12
 t("Dec 14 stays the riddle day", sandbox.ThinkRiddle.on("2026-12-14") && sandbox.ThinkRiddle.partType("2026-12-14") === "riddle" && sandbox.EagleEye.dotsOnly("2026-12-14"), true);
 t("Dec 16 category cap stays 1,000 and the day stays 5,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("Dec 16 header name is Think Fast (riddle then Rule Breaker)", sandbox.DGScore.slot5Name(D), "Think Fast");
-t("Dec 18 slot name stays Think Fast", sandbox.DGScore.slot5Name("2026-12-18"), "Think Fast");
+t("Dec 18 slot name is Reaction Tap (Dec 18 draft: Reaction Tap alone, like Dec 17 Memory Match)", sandbox.DGScore.slot5Name("2026-12-18"), "Reaction Tap");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const rbCode = app.slice(app.indexOf("function thinkFastRuleBreaker"), app.indexOf("function thinkFastPuzzles"));
 t("no riddle: Think Fast goes straight to Rule Breaker (directions card), with a 25 s timer per round, and no Reaction Tap", !/thinkFastPart1/.test(rbCode) && /return runRuleBreaker\(null, 0\);/.test(rbCode) && /Timer\(RuleBreaker\.ROUND_SECS/.test(rbCode) && !/Reaction|askPart2/.test(rbCode), true);

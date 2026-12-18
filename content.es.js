@@ -905,6 +905,19 @@ window.CONTENT_ES = {
           "name": "Stonehenge, Inglaterra"
         }
       ]
+    },
+
+
+    // 2026-12-18 (draft).
+{
+     "pins": [
+      {
+       "name": "Pirámides de Guiza, Egipto"
+      },
+      {
+       "name": "Monte Everest, Nepal/China"
+      }
+     ]
     }
   ], "history": [
   null,
@@ -3012,6 +3025,40 @@ window.CONTENT_ES = {
         ]
       ],
       "explain": "Survivor se estrenó en CBS el 31 de mayo de 2000 (CBS; Wikipedia). Spider-Man, con Tobey Maguire, se estrenó en los cines de EE. UU. el 3 de mayo de 2002 (Sony Pictures; Box Office Mojo; Wikipedia). Los Juegos Olímpicos de Londres 2012 se inauguraron con la ceremonia de apertura en el Estadio Olímpico el 27 de julio de 2012 (Londres 2012; Wikipedia). Avengers: Endgame se estrenó en EE. UU. el 26 de abril de 2019 y estableció un récord mundial de taquilla de unos 1.200 millones de dólares en su primer fin de semana (Marvel Studios; Box Office Mojo). Argentina venció a Francia 4-2 en penales tras un empate 3-3 en la final del Mundial en Lusail el 18 de diciembre de 2022, y Lionel Messi levantó la copa (FIFA; Wikipedia)."
+    },
+
+
+    // 2026-12-18 (draft).
+{
+     "theme": "Estrenos, desastres y despedidas",
+     "events": [
+      [
+       null,
+       "Star Wars: Episodio I – La amenaza fantasma llega a los cines y trae de vuelta Star Wars después de 16 años",
+       null
+      ],
+      [
+       null,
+       "El transbordador espacial Columbia se desintegra durante el reingreso y mueren los siete astronautas a bordo",
+       null
+      ],
+      [
+       null,
+       "Un devastador terremoto golpea Haití y causa la muerte de más de 200,000 personas",
+       null
+      ],
+      [
+       null,
+       "El vuelo MH370 de Malaysia Airlines desaparece en un viaje de Kuala Lumpur a Pekín",
+       null
+      ],
+      [
+       null,
+       "La leyenda del básquetbol Kobe Bryant muere en un accidente de helicóptero junto a su hija Gianna y otras siete personas",
+       null
+      ]
+     ],
+     "explain": "Star Wars: Episodio I – La amenaza fantasma se estrenó en los cines de EE. UU. el 19 de mayo de 1999, la primera película de Star Wars desde El regreso del Jedi en 1983 (Lucasfilm; Box Office Mojo; Wikipedia). El transbordador espacial Columbia se desintegró sobre Texas durante el reingreso el 1 de febrero de 2003, y murieron los siete miembros de la tripulación (NASA). El terremoto de magnitud 7.0 golpeó Haití el 12 de enero de 2010; el gobierno haitiano estimó unas 230,000 muertes (USGS; Naciones Unidas). El vuelo MH370 de Malaysia Airlines desapareció el 8 de marzo de 2014, cuando volaba de Kuala Lumpur a Pekín con 239 personas a bordo, y nunca se encontraron los restos principales (Ministerio de Transporte de Malasia; Wikipedia). Kobe Bryant, su hija Gianna de 13 años y otras siete personas murieron cuando su helicóptero se estrelló en Calabasas, California, el 26 de enero de 2020 (NTSB; Wikipedia)."
     }
   ], "sports": [
   null,
@@ -5587,6 +5634,86 @@ window.CONTENT_ES = {
         },
         "explain": "When We All Fall Asleep, Where Do We Go? salió el 29 de marzo de 2019, Happier Than Ever el 30 de julio de 2021 y Hit Me Hard and Soft el 17 de mayo de 2024 (discografía de Billie Eilish; Wikipedia; Billboard)."
       }
+    ],
+
+
+    // 2026-12-18 (draft).
+[
+     {
+      "prompt": "Identifica a esta estrella de la NBA por las pistas de su carrera.",
+      "clues": [
+       "Jugó básquetbol universitario en Murray State, donde fue nombrado Jugador del Año de la Ohio Valley Conference en 2019.",
+       "Los Memphis Grizzlies lo eligieron en el segundo lugar del draft de la NBA de 2019, y ganó el premio al Novato del Año en 2020.",
+       "Este base de grandes clavadas ganó el premio al Jugador Más Mejorado en 2022 y fue elegido para el Juego de Estrellas ese año y el siguiente."
+      ],
+      "answer": "Ja Morant",
+      "accept": [
+       "Ja Morant",
+       "Morant",
+       "Ja Morante",
+       "Ja Morrant",
+       "Ja Morantt",
+       "Ja Morent",
+       "Ja Morannt",
+       "Jah Morant",
+       "Jay Morant",
+       "Morante",
+       "Morrant",
+       "Morantt",
+       "orant",
+       "morannt",
+       "morent"
+      ],
+      "exactOnly": [
+       "Morant",
+       "Morante",
+       "Morrant",
+       "Morantt"
+      ],
+      "wrong": [
+       "ja",
+       "zion williamson",
+       "lamelo ball",
+       "trae young",
+       "anthony edwards",
+       "derrick rose",
+       "de'aaron fox",
+       "kobe bryant",
+       "memphis",
+       "grizzlies"
+      ],
+      "explain": "Ja Morant jugó en Murray State, donde fue Jugador del Año de la Ohio Valley Conference en 2019, y los Memphis Grizzlies lo eligieron en el segundo lugar del draft de 2019. Fue nombrado Novato del Año en 2020 y Jugador Más Mejorado en 2022, y fue All-Star en 2022 y 2023 (NBA.com; Murray State Athletics; Wikipedia)."
+     },
+     {
+      "q": "Íconos de la pantalla grande: relaciona a cada actor con el personaje que interpreta.",
+      "left": [
+       "Johnny Depp",
+       "Jim Carrey",
+       "Harrison Ford",
+       "George Clooney"
+      ],
+      "right": [
+       "El Grinch",
+       "Danny Ocean",
+       "Willy Wonka",
+       "Han Solo"
+      ],
+      "hint": {
+       "en": "Tap an actor, then the character they play, to pair them.",
+       "es": "Toca a un actor y luego a su personaje para emparejarlos."
+      },
+      "explain": "Johnny Depp interpretó a Willy Wonka en Charlie y la fábrica de chocolate (2005). Jim Carrey interpretó al Grinch en El Grinch (2000). Harrison Ford interpretó a Han Solo en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. George Clooney interpretó a Danny Ocean en La gran estafa (Ocean's Eleven, 2001) y sus secuelas (Warner Bros.; Universal Pictures; Lucasfilm; Wikipedia)."
+     },
+     {
+      "q": "¿Qué cantante lanzó en 2022 el álbum SOS, que incluye los éxitos \"Kill Bill\" y \"Good Days\"?",
+      "options": [
+       "Doja Cat",
+       "SZA",
+       "Summer Walker",
+       "H.E.R."
+      ],
+      "explain": "SZA lanzó SOS el 9 de diciembre de 2022. Debutó en el número 1 del Billboard 200 e incluye \"Kill Bill\" y \"Good Days\" (RCA Records; Billboard; Wikipedia)."
+     }
     ]
   ], "thinkFast": [
   null,
@@ -6661,7 +6788,9 @@ window.CONTENT_ES = {
     "definition",
     "Capa fina de hielo que cubre el pasto y los vidrios en las mañanas muy frías."
    ]
-  ]
+  ],
+  // 2026-12-18 (draft): Unscramble set 15.
+  [["COHETE","riddle","Deja una estela de fuego al despegar"],["HONESTO","riddle","No maquilla los hechos"],["TÍMIDO","riddle","Se queda atrás, sin dar el primer paso"],["PIANO","riddle","Ochenta y ocho piezas en blanco y negro"],["CAÑÓN","riddle","Tallado durante millones de años"],["VELOZ","riddle","Parpadeas y ya pasó"]]
  ],
  "connections": [
   {

@@ -12,7 +12,7 @@ board_seed_viewer, board_term, day_agg, dedup, field_gate, rate_window, runs, te
 | Check | Result |
 |---|---|
 | relrowsecurity on all 17 | **true on all 17** (relforcerowsecurity false, as usual; the table owner postgres bypasses) |
-| RLS policies on private tables | **0 policies** on every table → deny-all for every non-owner role |
+| RLS policies on private tables | **0 policies** on every table -> deny-all for every non-owner role |
 | anon table privileges (any of SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER) | **0 of 18 relations** |
 | authenticated table privileges | **0 of 18 relations** |
 | Column-level grants to anon/authenticated/PUBLIC | **none** |
@@ -30,6 +30,7 @@ board_seed_viewer, board_term, day_agg, dedup, field_gate, rate_window, runs, te
 3. **Info:** service_role keeps BYPASSRLS (platform default). No Edge Function uses the service-role key; each uses its own noinherit login role.
 
 ## What the Phase 0 plan adds (supabase/plans/phase0-social, not applied)
-- private.usage_daily, private.challenges, private.social_rate: RLS on, no policies, revoke all from public/anon/authenticated.
-- New login role social_runtime (noinherit, no password in git) with USAGE on private and EXECUTE on only usage_record, challenge_create, challenge_get, retain_social. No table privileges.
+Analytics are handled by GoatCounter (#239), so no usage-count table is added.
+- private.challenges, private.social_rate: RLS on, no policies, revoke all from public/anon/authenticated.
+- New login role social_runtime (noinherit, no password in git) with USAGE on private and EXECUTE on only challenge_create, challenge_get, retain_social. No table privileges.
 - tools/social.pg.test.js checks all of this against a local Postgres with every migration applied.

@@ -1,10 +1,9 @@
-/* Phase 0 social layer: privacy-safe usage counts (BCAnalytics) and no-account challenge links (BCChallenge).
+/* Phase 0 challenge links (BCChallenge).
    Everything here is fire-and-forget. Any failure (offline, blocked, storage off, in-app browser) returns quietly
-   and the game plays exactly as before. Usage counts carry no ID: only {event, day, detail}, and the server keeps
-   daily totals, never a row per player. */
+   and the game plays exactly as before. Analytics are handled separately by GoatCounter. */
 (function (root, factory) {
   const api = factory(root);
-  root.BCSocial = api; root.BCAnalytics = api.analytics; root.BCChallenge = api.challenge;
+  root.BCSocial = api; root.BCChallenge = api.challenge;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis, function (root) {
   "use strict";
@@ -13,13 +12,6 @@
   const CODE = /^[0-9A-HJKMNP-TV-Z]{7}$/;
   const DEMO = /^demo(?:-(win|lose|old|missing))?$/;
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
-  const EVENTS = {
-    finish: /^(solo|challenge)$/,
-    share: /^(x|copy|sheet|sendback)$/,
-    challenge_open: /^(today|past|missing)$/,
-    challenge_finish: /^(win|lose|tie)$/,
-    "return": /^(d1|d2_6|d7_29|d30p)$/
-  };
   const cfg = () => root.BC_SOCIAL || {};
   function search() { try { return String((root.location && root.location.search) || ""); } catch (e) { return ""; } }
 
@@ -38,6 +30,18 @@
     try { const s = root[area]; if (s) s.removeItem(k); } catch (e) {}
   }
   function jget(area, k) { try { const v = sget(area, k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } }
+  function dayNum(key) { const p = key.split("-").map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
+  function prune(todayKey) {
+    try {
+      const s = root.localStorage; if (!s) return;
+      const cut = dayNum(todayKey) - 14, drop = [];
+      for (let i = 0; i < s.length; i++) {
+        const k = s.key(i), m = k && /^dg-chal-mine:(\d{4}-\d{2}-\d{2})/.exec(k);
+        if (m && dayNum(m[1]) < cut) drop.push(k);
+      }
+      drop.forEach(k => s.removeItem(k));
+    } catch (e) {}
+  }
 
   // ---- ?c= parsing ----
   function rawParam(s) {
@@ -45,7 +49,7 @@
     if (!m) return null;
     try { return decodeURIComponent(m[1].replace(/\+/g, " ")).trim(); } catch (e) { return null; }
   }
-  // "ab3-x7k9q" -> "AB3X7K9" style normalising: case-insensitive, I/L read as 1, O as 0, dashes and spaces ignored.
+  // "ab3-x7k9" -> "AB3X7K9" style normalising: case-insensitive, I/L read as 1, O as 0, dashes and spaces ignored.
   function parseCode(s) {
     const v = rawParam(s);
     if (!v || v.length > 24) return null;
@@ -87,7 +91,7 @@
     return { code: code, day: b.day, name: cleanName(b.name), scores: scores, score: total };
   }
 
-  // ---- demo challenges for previews: ?c=demo (Luke 3,850 today), demo-win (easy to beat), demo-lose (near perfect), demo-old (yesterday), demo-missing (not found) ----
+  // ---- demo challenges for previews: ?c=demo (Luke 3,850 today), demo-win, demo-lose, demo-old (yesterday), demo-missing ----
   function prevDay(key) { const p = key.split("-").map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2] - 1)); return d.toISOString().slice(0, 10); }
   function demoChallenge(code, todayKey) {
     const kind = (code.split("-")[1] || "");
@@ -103,74 +107,6 @@
     let ctrl = null; try { ctrl = typeof AbortController !== "undefined" ? new AbortController() : null; } catch (e) {}
     const t = setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) {} }, ms);
     return root.fetch(url, Object.assign({}, init, ctrl ? { signal: ctrl.signal } : {})).then(r => { clearTimeout(t); return r; }, e => { clearTimeout(t); throw e; });
-  }
-
-  // ================= analytics =================
-  let blocked = false;
-  const sent = []; // last few events, for previews and tests (mock mode never touches the network)
-  function analyticsOn() { return !blocked && (cfg().ANALYTICS_ENABLED === true || mockMode()); }
-  function beacon(body) {
-    const url = endpoint(); if (!url) return false;
-    try {
-      if (root.navigator && typeof root.navigator.sendBeacon === "function") {
-        const blob = typeof Blob !== "undefined" ? new Blob([body], { type: "text/plain" }) : body;
-        if (root.navigator.sendBeacon(url + "/event", blob)) return true;
-      }
-    } catch (e) {}
-    try {
-      timeoutFetch(url + "/event", { method: "POST", body: body, headers: { "Content-Type": "text/plain" }, keepalive: true, credentials: "omit", mode: "cors" }, 4000).catch(() => {});
-      return true;
-    } catch (e) { return false; }
-  }
-  function track(event, day, detail) {
-    try {
-      if (!Object.prototype.hasOwnProperty.call(EVENTS, event) || typeof day !== "string" || !DAY.test(day)) return false;
-      if (!analyticsOn()) return false;
-      const d = typeof detail === "string" && EVENTS[event].test(detail) ? detail : "";
-      const ev = { event: event, day: day, detail: d };
-      sent.push(ev); if (sent.length > 50) sent.shift();
-      if (mockMode()) { try { (root.__bcEvents = root.__bcEvents || []).push(ev); } catch (e) {} return true; }
-      return beacon(JSON.stringify(ev));
-    } catch (e) { return false; }
-  }
-  // Counted at most once per browser per day (and per key, e.g. a challenge code).
-  function once(event, day, detail, key) {
-    try {
-      if (!analyticsOn()) return false;
-      const k = "dg-ev:" + day + ":" + event + (key ? ":" + key : "");
-      if (sget("localStorage", k)) return false;
-      const ok = track(event, day, detail);
-      if (ok) sset("localStorage", k, "1");
-      return ok;
-    } catch (e) { return false; }
-  }
-  function dayNum(key) { const p = key.split("-").map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
-  function gapBucket(gap) { return gap <= 1 ? "d1" : gap <= 6 ? "d2_6" : gap <= 29 ? "d7_29" : "d30p"; }
-  // "return" = this browser was here on an earlier day. Only the gap bucket is sent, never the dates themselves.
-  function noteVisit(todayKey) {
-    try {
-      if (typeof todayKey !== "string" || !DAY.test(todayKey)) return null;
-      const last = sget("localStorage", "dg-last-visit");
-      let bucket = null;
-      if (last && DAY.test(last) && last < todayKey) {
-        bucket = gapBucket(dayNum(todayKey) - dayNum(last));
-        once("return", todayKey, bucket);
-      }
-      if (!last || last < todayKey) sset("localStorage", "dg-last-visit", todayKey);
-      prune(todayKey);
-      return bucket;
-    } catch (e) { return null; }
-  }
-  function prune(todayKey) {
-    try {
-      const s = root.localStorage; if (!s) return;
-      const cut = dayNum(todayKey) - 14, drop = [];
-      for (let i = 0; i < s.length; i++) {
-        const k = s.key(i), m = k && /^dg-(?:ev|chal-mine):(\d{4}-\d{2}-\d{2})/.exec(k);
-        if (m && dayNum(m[1]) < cut) drop.push(k);
-      }
-      drop.forEach(k => s.removeItem(k));
-    } catch (e) {}
   }
 
   // ================= challenge =================
@@ -209,14 +145,14 @@
   // Reads ?c=, fetches it, remembers it for this tab. Resolves to the challenge or null. Never throws.
   async function load(todayKey) {
     try {
+      if (typeof todayKey === "string" && DAY.test(todayKey)) prune(todayKey);
       const code = parseCode();
       if (!code) return active();
       const prev = active();
       if (prev && prev.code === code) return prev;
       const got = await fetchChallenge(code, todayKey);
-      if (!got) { once("challenge_open", todayKey, "missing", code); return null; }
+      if (!got) return null;
       setActive(got);
-      once("challenge_open", todayKey, got.day === todayKey ? "today" : "past", code);
       return active();
     } catch (e) { return null; }
   }
@@ -254,7 +190,6 @@
   }
 
   return {
-    analytics: { track: track, once: once, noteVisit: noteVisit, gapBucket: gapBucket, enabled: analyticsOn, block(v) { blocked = v !== false; }, sent: sent, EVENTS: Object.keys(EVENTS) },
     challenge: { parseCode: parseCode, mockMode: mockMode, enabled: challengeOn, load: load, active: active, setActive: setActive, dismiss: dismiss, fetch: fetchChallenge, mine: mine, linkFor: linkFor, compare: compare, cleanName: cleanName, CODE: CODE, randomCode: randomCode }
   };
 });

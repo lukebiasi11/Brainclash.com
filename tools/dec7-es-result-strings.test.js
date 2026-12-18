@@ -32,6 +32,7 @@ t("cache tags: app, i18n and style are dec8b", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
   return index.includes("app.js?v=phase0a") && admin.includes("app.js?v=phase0a") && index.includes("i18n.js?v=phase0a") && admin.includes("i18n.js?v=phase0a") && index.includes("style.css?v=phase0a") && !index.includes("app.js?v=dec7e") && !index.includes("i18n.js?v=dec7e") && !index.includes("style.css?v=dec7c");
+
 })());
 console.log(fail ? "FAILED " + fail : "all " + pass + " passed");
 process.exit(fail ? 1 : 0);

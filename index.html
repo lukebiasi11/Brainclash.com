@@ -65,12 +65,27 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <link rel="stylesheet" href="style.css?v=phase0a">
 <link rel="stylesheet" href="xmas.css?v=xmas2">
 <script src="xmas.js?v=xmas2"></script>
+<!-- GoatCounter: cookie-free, aggregate analytics. Loaded only on the public site, so githack previews,
+     local copies and automated tests never send hits. GoatCounter skips localhost/file:// by itself. -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (h !== "dailydosetrivia.com" && h !== "www.dailydosetrivia.com" && h !== "lukebiasi11.github.io") return;
+  if (/[?&](preview|tester|dgtest)(=|&|$)/.test(location.search)) return;
+  // Never load GoatCounter on a device flagged under 13 ("bc-board-eligible" = "no") or a sticky tester ("bc-board-tester" = "1").
+  try { if (localStorage.getItem("bc-board-eligible") === "no" || localStorage.getItem("bc-board-tester") === "1") return; } catch (e) {}
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://dailydosetrivia.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <div class="bg-wrap" aria-hidden="true"><div class="bg-grid"></div></div>
 <nav class="top"><a class="brand" href="#" onclick="return false"><span class="bolt">⚡</span>DAILY<b>DOSE</b></a><span class="beta">BETA</span></nav>
 <main id="app"></main>
-<footer class="site-footer"><span>Map data: Natural Earth. Imagery: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).</span> <span>Not affiliated with or endorsed by any league, team, or player. Team names are trademarks of their owners.</span> <span><a href="privacy.html?v=dec1a" data-privacy>Privacy</a></span></footer>
+<footer class="site-footer"><span>Map data: Natural Earth. Imagery: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).</span> <span>Not affiliated with or endorsed by any league, team, or player. Team names are trademarks of their owners.</span> <span><a href="privacy.html?v=phase0a" data-privacy>Privacy</a></span></footer>
 <noscript>Daily Dose needs JavaScript.</noscript>
 <script src="vendor/d3-array-shim.js"></script>
 <script src="vendor/d3-geo/d3-geo.min.js"></script>
@@ -79,8 +94,8 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <script src="map.js?v=nov3k"></script>
 <script src="globe-gl.js?v=glr1"></script>
 <script src="anagrams.js?v=dec7a"></script>
-<script src="content.js?v=nopic1"></script>
-<script src="content.es.js?v=nopic1"></script>
+<script src="content.js?v=dec18a"></script>
+<script src="content.es.js?v=dec18a"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="assets/hist-photos.js"></script>
 <script src="answers.js?v=dec9c"></script>
@@ -98,7 +113,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <script src="think-riddle.js?v=nopic1"></script>
 <script src="memory-match.js?v=nopic1"></script>
 <script src="eagle-eye.js?v=nopic1"></script>
-<script src="reaction-tap.js?v=nopic1"></script>
+<script src="reaction-tap.js?v=dec18a"></script>
 <script src="city-street.js?v=dec8b"></script>
 <script src="rule-breaker.js?v=nopic1"></script>
 <script src="xmas-fx.js?v=phase0a"></script>

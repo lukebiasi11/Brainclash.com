@@ -1,8 +1,7 @@
-/* Phase 0 social function (DRAFT, not deployed).
-   POST /event      {event, day, detail}            -> daily counter +1 (no ID, IP, or user agent is stored)
+/* Phase 0 social function: no-account challenge links (DRAFT, not deployed).
    POST /challenge  {day, scores, name, challenger} -> {ok, code}
    GET  /challenge?c=CODE                           -> {ok, day, name, score, scores}  (never the challenger ID)
-   Bodies may be text/plain so the browser sends a simple CORS request (no preflight) and sendBeacon works.
+   Bodies may be text/plain so the browser sends a simple CORS request (no preflight).
    SOCIAL_PUBLIC must be the string "on". Anything else keeps every route closed. */
 import { reportDbFailure } from "./db-log.js";
 
@@ -10,13 +9,6 @@ const MAX_BODY = 1024;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const CODE = /^[0-9A-HJKMNP-TV-Z]{7}$/;
 const CHALLENGER = /^[0-9a-f]{32}$/;
-const EVENTS = {
-  finish: /^(solo|challenge)$/,
-  share: /^(x|copy|sheet|sendback)$/,
-  challenge_open: /^(today|past|missing)$/,
-  challenge_finish: /^(win|lose|tie)$/,
-  "return": /^(d1|d2_6|d7_29|d30p)$/
-};
 
 export const PUBLIC_ORIGINS = [
   "https://lukebiasi11.github.io",
@@ -76,7 +68,6 @@ async function callDb(db, name, args) {
 }
 
 function opOf(pathname, method) {
-  if (pathname.endsWith("/event") && method === "POST") return "event";
   if (pathname.endsWith("/challenge") && method === "POST") return "create";
   if (pathname.endsWith("/challenge") && method === "GET") return "get";
   return "";
@@ -110,15 +101,6 @@ export function createSocialHandler(options = {}) {
     const raw = await readBody(request);
     if (raw.error) return json(raw.error === "body_too_large" ? 413 : 400, { ok: false, error: raw.error }, headers);
     const body = raw.body;
-    if (op === "event") {
-      const ev = typeof body.event === "string" && Object.prototype.hasOwnProperty.call(EVENTS, body.event) ? body.event : "";
-      if (!ev || !validDay(body.day)) return json(400, { ok: false, error: "invalid_input" }, headers);
-      const detail = typeof body.detail === "string" && EVENTS[ev].test(body.detail) ? body.detail : "";
-      const rec = await callDb(db, "usage_record", [ev, body.day, detail]);
-      if (rec.kind === "down") return json(503, { ok: false, error: "db_unavailable" }, headers);
-      if (rec.kind === "limited") return json(429, { ok: false, error: "rate_limited" }, headers);
-      return json(rec.result.ok === true ? 200 : 400, rec.result.ok === true ? { ok: true } : { ok: false, error: "invalid_input" }, headers);
-    }
     const scores = validScores(body.scores);
     const name = cleanName(body.name);
     if (!validDay(body.day) || !scores || name === undefined || typeof body.challenger !== "string" || !CHALLENGER.test(body.challenger)) {
