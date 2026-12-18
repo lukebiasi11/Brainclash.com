@@ -5784,18 +5784,14 @@ window.CONTENT_ES = {
       "explain": "Eddie Murphy le da voz a Burro en las películas de Shrek. James Woods le da voz a Hades en Hércules (1997). Patrick Warburton le da voz a Kronk en Las locuras del emperador (2000). Robin Williams le da voz al Genio en Aladdín (1992) (DreamWorks Animation; Disney; Wikipedia)."
      },
      {
-      "q": "Ordena estas victorias de majors de Phil Mickelson, de la más antigua a la más reciente.",
-      "items": [
-       "Vence a Ernie Els y gana el Masters (2004)",
-       "Gana el Campeonato de la PGA en Baltusrol (2005)",
-       "Gana el Open Championship en Muirfield (2013)",
-       "Gana el Campeonato de la PGA en Kiawah Island (2021)"
+      "q": "¿Cuál es el apodo del golfista Phil Mickelson?",
+      "options": [
+       "The Golden Bear",
+       "Lefty",
+       "The Shark",
+       "The Big Easy"
       ],
-      "hint": {
-       "en": "Drag the items into order, earliest at the top.",
-       "es": "Arrastra los elementos en orden, el más antiguo arriba."
-      },
-      "explain": "Phil Mickelson venció a Ernie Els en un desempate y ganó el Masters el 11 de abril de 2004. Ganó el Campeonato de la PGA en Baltusrol el 14 de agosto de 2005, el Open Championship en Muirfield el 21 de julio de 2013 y el Campeonato de la PGA en Kiawah Island el 23 de mayo de 2021 (Masters Tournament; PGA of America; The R&A; Wikipedia)."
+      "explain": "Phil Mickelson es apodado Lefty porque juega a la zurda. The Golden Bear es Jack Nicklaus, The Shark es Greg Norman y The Big Easy es Ernie Els (PGA Tour; Wikipedia)."
      },
      {
       "prompt": "Identifica a esta estrella del rock por las pistas de su carrera.",

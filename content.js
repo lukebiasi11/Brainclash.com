@@ -6828,7 +6828,7 @@ window.CONTENT = {
      }
     ],
 
-    // 2026-12-19 DRAFT (not yet approved by Luke): Spotlight Q1 harder actor-to-character match (Eddie Murphy / Donkey, James Woods / Hades, Patrick Warburton / Kronk, Robin Williams / the Genie; not locked), Q2 Phil Mickelson major wins in order (not locked), Q3 Bruce Springsteen career clues LOCKED by Luke (birthplace clue removed).
+    // 2026-12-19 DRAFT (not yet approved by Luke): Spotlight Q1 harder actor-to-character match (Eddie Murphy / Donkey, James Woods / Hades, Patrick Warburton / Kronk, Robin Williams / the Genie; not locked), Q2 Phil Mickelson nickname multiple choice (Luke, Dec 18 5:16 PM ET: replace the order question), Q3 Bruce Springsteen career clues LOCKED by Luke (birthplace clue removed).
 [
      {
       "type": "match",
@@ -6860,22 +6860,18 @@ window.CONTENT = {
       "explain": "Eddie Murphy voices Donkey in the Shrek films. James Woods voices Hades in Hercules (1997). Patrick Warburton voices Kronk in The Emperor's New Groove (2000). Robin Williams voices the Genie in Aladdin (1992) (DreamWorks Animation; Disney; Wikipedia)."
      },
      {
-      "type": "order",
+      "type": "mc",
       "kind": "celebrity",
       "visual": "⛳",
-      "pairScoring": true,
-      "q": "Put these Phil Mickelson major wins in order, earliest first.",
-      "items": [
-       "Beats Ernie Els to win the Masters (2004)",
-       "Wins the PGA Championship at Baltusrol (2005)",
-       "Wins the Open Championship at Muirfield (2013)",
-       "Wins the PGA Championship at Kiawah Island (2021)"
+      "q": "What is golfer Phil Mickelson's nickname?",
+      "options": [
+       "The Golden Bear",
+       "Lefty",
+       "The Shark",
+       "The Big Easy"
       ],
-      "hint": {
-       "en": "Drag the items into order, earliest at the top.",
-       "es": "Arrastra los elementos en orden, el más antiguo arriba."
-      },
-      "explain": "Phil Mickelson beat Ernie Els in a playoff to win the Masters on April 11, 2004. He won the PGA Championship at Baltusrol on August 14, 2005, the Open Championship at Muirfield on July 21, 2013, and the PGA Championship at Kiawah Island on May 23, 2021 (Masters Tournament; PGA of America; The R&A; Wikipedia)."
+      "a": 1,
+      "explain": "Phil Mickelson is nicknamed Lefty because he plays left-handed. The Golden Bear is Jack Nicklaus, The Shark is Greg Norman, and The Big Easy is Ernie Els (PGA Tour; Wikipedia)."
      },
      {
       "type": "reveal",
@@ -8920,7 +8916,7 @@ window.DAY_OVERRIDES["2026-12-17"] = {"worldRush":83,"history":84,"sports":82,"a
 // 2026-12-18 DRAFT (not yet approved by Luke): World (Pyramids of Giza, Egypt; Mount Everest, Nepal/China), Time Warp ("Final voyages, rescues and farewells"), Spotlight (Q1 Ja Morant reveal ladder, Q2 Succession Roy family actor-to-character match, Q3 SZA SOS multiple choice).
 // Word Nerd: Dec 18 is the Unscramble day of the fixed 5-day cycle (Dec 13 Unscramble, Dec 17 Anagram Rush). Without the pin the fallback would deal the reserve set (BLANKET...). Set 15 is a new appended set, pinned here, so no existing index leaves the rotation.
 window.DAY_OVERRIDES["2026-12-18"] = {"worldRush":84,"history":85,"sports":83,"wordFlip":15};
-// 2026-12-19 DRAFT (not yet approved by Luke): World (Panama Canal / Miraflores Locks; Terracotta Army, Xi'an), Time Warp ("TV moments everyone talked about"), Spotlight (Q1 actor-to-character match with Eddie Murphy as Donkey, Q2 Phil Mickelson major wins in order, Q3 Bruce Springsteen career clues, LOCKED), Word Nerd Word Bridge (LOCKED six puzzles). Think Fast is Path Recall alone (1,000; scheduled in eagle-eye.js), no towel riddle. Sunday 2026-12-20 is not pinned.
+// 2026-12-19 DRAFT (not yet approved by Luke): World (Panama Canal / Miraflores Locks; Terracotta Army, Xi'an), Time Warp ("TV moments everyone talked about"), Spotlight (Q1 actor-to-character match with Eddie Murphy as Donkey, Q2 Phil Mickelson nickname multiple choice, Q3 Bruce Springsteen career clues, LOCKED), Word Nerd Word Bridge (DEAD ? MAN = LINE replacement). Think Fast is Path Recall alone (1,000; scheduled in eagle-eye.js), no towel riddle. Sunday 2026-12-20 is not pinned.
 window.DAY_OVERRIDES["2026-12-19"] = {"worldRush":85,"history":86,"sports":84,"wordBridge":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

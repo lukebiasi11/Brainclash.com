@@ -1,7 +1,7 @@
 /* 2026-12-19 DRAFT (not yet approved by Luke; per-item OK needed before anything is published):
    World Rush (Panama Canal / Miraflores Locks, Panama; Terracotta Army, Xi'an, China) and Time Warp ("TV moments everyone talked about")
    are the unchanged current-format fallback. Spotlight: Q1 harder actor-to-character match (Eddie Murphy / Donkey; not locked),
-   Q2 Phil Mickelson major wins in order (not locked), Q3 Bruce Springsteen career clues (LOCKED). Word Nerd Word Bridge (LOCKED six puzzles).
+   Q2 Phil Mickelson nickname multiple choice (Luke, Dec 18 5:16 PM ET), Q3 Bruce Springsteen career clues (LOCKED). Word Nerd Word Bridge (DEAD ? MAN = LINE).
    Think Fast: Path Recall alone, 1,000, no towel riddle (not explicitly locked). Sunday 2026-12-20 is not pinned.
    All five categories, 5,000 max.  node tools/dec19.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm"), A = require("../answers.js");
@@ -67,11 +67,11 @@ t("dec19 timeline ES", [setEs.history.theme, setEs.history.events.length, setEs.
 
 // ---------- Spotlight ----------
 const sp = set.sports, spEs = setEs.sports;
-t("dec19 spotlight: 3 questions, 3 different styles (match, order, reveal)", [sp.length, sp.map(q => q.type).join()].join(" | "), "3 | match,order,reveal");
+t("dec19 spotlight: 3 questions, 3 different styles (match, mc, reveal); the Mickelson order question is gone", [sp.length, sp.map(q => q.type).join(), sp.some(q => q.type === "order")].join(" | "), "3 | match,mc,reveal | false");
 t("dec19 Q1 match pairs, no Jeremy Irons or Scar", [sp[0].left.join("/"), sp[0].left.map((l, i) => l + "=" + sp[0].right[sp[0].pairs[i]]).join(", "), /Jeremy Irons|\bScar\b/.test(JSON.stringify(sp[0]) + JSON.stringify(spEs[0]))].join(" | "), "Eddie Murphy/James Woods/Patrick Warburton/Robin Williams | Eddie Murphy=Donkey, James Woods=Hades, Patrick Warburton=Kronk, Robin Williams=the Genie | false");
 t("dec19 Q1 ES", [/^Relaciona a cada actor/.test(spEs[0].q), spEs[0].right.join("/")].join(" | "), "true | Hades/el Genio/Burro/Kronk");
-t("dec19 Q2 Mickelson order, earliest first, no first/second labels", [sp[1].q, sp[1].items.join(" | "), /first|second/i.test(sp[1].items.join(" ")), /Scheffler/.test(JSON.stringify(sp[1]))].join(" || "), "Put these Phil Mickelson major wins in order, earliest first. || Beats Ernie Els to win the Masters (2004) | Wins the PGA Championship at Baltusrol (2005) | Wins the Open Championship at Muirfield (2013) | Wins the PGA Championship at Kiawah Island (2021) || false || false");
-t("dec19 Q2 ES", [/^Ordena estas victorias de majors de Phil Mickelson/.test(spEs[1].q), spEs[1].items.length].join(" | "), "true | 4");
+t("dec19 Q2 Mickelson nickname multiple choice, Lefty, no years in the options", [sp[1].type, sp[1].q, sp[1].options.join("/"), sp[1].options[sp[1].a], /\d{4}/.test(sp[1].options.join(" ")), /order|items|pairScoring/.test(JSON.stringify(sp[1]))].join(" | "), "mc | What is golfer Phil Mickelson's nickname? | The Golden Bear/Lefty/The Shark/The Big Easy | Lefty | false | false");
+t("dec19 Q2 ES", [spEs[1].q, spEs[1].options.join("/"), spEs[1].options[sp[1].a], /zurda|Lefty/.test(spEs[1].explain)].join(" | "), "¿Cuál es el apodo del golfista Phil Mickelson? | The Golden Bear/Lefty/The Shark/The Big Easy | Lefty | true");
 t("dec19 Q3 Springsteen clues LOCKED, birthplace clue gone", [sp[2].answer, sp[2].clues.join(" | "), /Long Branch|Freehold|was born|Nació/i.test(sp[2].clues.join(" ") + " " + spEs[2].clues.join(" "))].join(" || "), "Bruce Springsteen || His 1975 album Born to Run made him a star, and his 1984 album Born in the U.S.A. produced a record-tying seven Top 10 singles. | Nicknamed \"The Boss\", he leads the E Street Band and has played a hit solo show on Broadway. | He's a famous New Jersey rock singer, and one of his biggest hits is \"Born in the U.S.A.\" || false");
 t("dec19 Q3 keeps the existing Springsteen accepted spellings", sp[2].accept.join("|"), "Bruce Springsteen|Springsteen|Bruce|Bruce Springstein|Bruce Springsteene|Bruce Springsten|Bruce Springstine|Bruce Springsteem");
 [["en", sp[2]], ["es", spEs[2]]].forEach(([lang, rq]) => {
