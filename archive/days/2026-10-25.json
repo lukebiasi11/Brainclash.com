@@ -1,0 +1,550 @@
+{
+ "schema": 1,
+ "date": "2026-10-25",
+ "gameNumber": 3,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 15,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Stockholm, Sweden",
+      "lat": 59.33,
+      "lon": 18.07
+     },
+     {
+      "name": "Bogotá, Colombia",
+      "lat": 4.71,
+      "lon": -74.07
+     }
+    ],
+    "mc": {
+     "q": "Angel Falls, the world's tallest uninterrupted waterfall, is in which country?",
+     "options": [
+      "Brazil",
+      "Colombia",
+      "Guyana",
+      "Venezuela"
+     ],
+     "a": 3
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Stockholm, Sweden",
+      "lat": 59.33,
+      "lon": 18.07
+     },
+     {
+      "name": "Bogotá, Colombia",
+      "lat": 4.71,
+      "lon": -74.07
+     }
+    ],
+    "mc": {
+     "q": "Angel Falls, the world's tallest uninterrupted waterfall, is in which country?",
+     "options": [
+      "Brazil",
+      "Colombia",
+      "Guyana",
+      "Venezuela"
+     ],
+     "a": 3
+    }
+   },
+   "summary": "Stockholm, Sweden + Bogotá, Colombia"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 15,
+   "format": "two-timelines",
+   "theme": "Communication / Medieval",
+   "events": [
+    {
+     "emoji": "📟",
+     "event": "Morse sends \"What hath God wrought\"",
+     "year": 1844
+    },
+    {
+     "emoji": "🔌",
+     "event": "First transatlantic telegraph cable",
+     "year": 1858
+    },
+    {
+     "emoji": "📡",
+     "event": "Marconi's transatlantic radio signal",
+     "year": 1901
+    },
+    {
+     "emoji": "📱",
+     "event": "First handheld mobile phone call",
+     "year": 1973
+    },
+    {
+     "emoji": "🛡️",
+     "event": "Viking raid on Lindisfarne",
+     "year": 793
+    },
+    {
+     "emoji": "✝️",
+     "event": "First Crusade begins",
+     "year": 1096
+    },
+    {
+     "emoji": "🏹",
+     "event": "Hundred Years' War begins",
+     "year": 1337
+    },
+    {
+     "emoji": "🔥",
+     "event": "Joan of Arc executed",
+     "year": 1431
+    },
+    {
+     "emoji": "🗺️",
+     "event": "Treaty of Tordesillas",
+     "year": 1494
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Communication",
+     "events": [
+      [
+       "📟",
+       "Morse sends \"What hath God wrought\"",
+       1844,
+       "hist-d16-r1-e1"
+      ],
+      [
+       "🔌",
+       "First transatlantic telegraph cable",
+       1858,
+       "hist-d16-r1-e2"
+      ],
+      [
+       "📡",
+       "Marconi's transatlantic radio signal",
+       1901,
+       "hist-d16-r1-e3"
+      ],
+      [
+       "📱",
+       "First handheld mobile phone call",
+       1973,
+       "hist-d16-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Medieval",
+     "events": [
+      [
+       "🛡️",
+       "Viking raid on Lindisfarne",
+       793,
+       "hist-d16-r2-e1"
+      ],
+      [
+       "✝️",
+       "First Crusade begins",
+       1096,
+       "hist-d16-r2-e2"
+      ],
+      [
+       "🏹",
+       "Hundred Years' War begins",
+       1337,
+       "hist-d16-r2-e3"
+      ],
+      [
+       "🔥",
+       "Joan of Arc executed",
+       1431,
+       "hist-d16-r2-e4"
+      ],
+      [
+       "🗺️",
+       "Treaty of Tordesillas",
+       1494,
+       "hist-d16-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Communication",
+     "events": [
+      [
+       "📟",
+       "Morse sends \"What hath God wrought\"",
+       1844,
+       "hist-d16-r1-e1"
+      ],
+      [
+       "🔌",
+       "First transatlantic telegraph cable",
+       1858,
+       "hist-d16-r1-e2"
+      ],
+      [
+       "📡",
+       "Marconi's transatlantic radio signal",
+       1901,
+       "hist-d16-r1-e3"
+      ],
+      [
+       "📱",
+       "First handheld mobile phone call",
+       1973,
+       "hist-d16-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Medieval",
+     "events": [
+      [
+       "🛡️",
+       "Viking raid on Lindisfarne",
+       793,
+       "hist-d16-r2-e1"
+      ],
+      [
+       "✝️",
+       "First Crusade begins",
+       1096,
+       "hist-d16-r2-e2"
+      ],
+      [
+       "🏹",
+       "Hundred Years' War begins",
+       1337,
+       "hist-d16-r2-e3"
+      ],
+      [
+       "🔥",
+       "Joan of Arc executed",
+       1431,
+       "hist-d16-r2-e4"
+      ],
+      [
+       "🗺️",
+       "Treaty of Tordesillas",
+       1494,
+       "hist-d16-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Communication: Morse sends \"What hath God wrought\" 1844; First transatlantic telegraph cable 1858; Marconi's transatlantic radio signal 1901; Fi… || Medieval: Viking raid on Lindisfarne 793; First Crusade begins 1096; Hundred Years' War begins 1337; Joan of Arc executed 1431; Treaty of T…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 15,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "The Stanley Cup is awarded in which sport?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Fill in the blank: Lou Gehrig's nickname was \"The Iron ___\"."
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which player won the \"Golden Slam\" (all four majors plus Olympic gold…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏆",
+     "img": "sports-d16-q1",
+     "q": "The Stanley Cup is awarded in which sport?",
+     "options": [
+      "Ice hockey",
+      "Basketball",
+      "Baseball",
+      "American football"
+     ],
+     "a": 0
+    },
+    {
+     "type": "text",
+     "visual": "⚾",
+     "img": "sports-d16-q2",
+     "q": "Fill in the blank: Lou Gehrig's nickname was \"The Iron ___\".",
+     "answers": [
+      "horse"
+     ],
+     "wrong": [
+      "house"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🎾",
+     "img": "sports-d16-q3",
+     "q": "Which player won the \"Golden Slam\" (all four majors plus Olympic gold) in 1988?",
+     "answers": [
+      "steffi graf",
+      "graf"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏆",
+     "img": "sports-d16-q1",
+     "q": "The Stanley Cup is awarded in which sport?",
+     "options": [
+      "Ice hockey",
+      "Basketball",
+      "Baseball",
+      "American football"
+     ],
+     "a": 0
+    },
+    {
+     "type": "text",
+     "visual": "⚾",
+     "img": "sports-d16-q2",
+     "q": "Fill in the blank: Lou Gehrig's nickname was \"The Iron ___\".",
+     "answers": [
+      "horse"
+     ],
+     "wrong": [
+      "house"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🎾",
+     "img": "sports-d16-q3",
+     "q": "Which player won the \"Golden Slam\" (all four majors plus Olympic gold) in 1988?",
+     "answers": [
+      "steffi graf",
+      "graf"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: The Stanley Cup is awarded in which sport? | typed-answer: Fill in the blank: Lou Gehrig's nickname was \"The… | typed-answer: Which player won the \"Golden Slam\" (all four majo…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordBridge",
+   "poolIndex": 1,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "BIRTH",
+     "LIGHT",
+     "DAY"
+    ],
+    [
+     "RAIN",
+     "STRING",
+     "BOW"
+    ],
+    [
+     "SNOW",
+     "PARK",
+     "BALL"
+    ],
+    [
+     "KEY",
+     "BOOK",
+     "NOTE"
+    ],
+    [
+     "DOOR",
+     "HOP",
+     "BELL"
+    ],
+    [
+     "HEART",
+     "THROUGH",
+     "BREAK"
+    ]
+   ],
+   "es": [
+    [
+     "BIRTH",
+     "LIGHT",
+     "DAY"
+    ],
+    [
+     "RAIN",
+     "STRING",
+     "BOW"
+    ],
+    [
+     "SNOW",
+     "PARK",
+     "BALL"
+    ],
+    [
+     "KEY",
+     "BOOK",
+     "NOTE"
+    ],
+    [
+     "DOOR",
+     "HOP",
+     "BELL"
+    ],
+    [
+     "HEART",
+     "THROUGH",
+     "BREAK"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: BIRTH-LIGHT-DAY, RAIN-STRING-BOW, SNOW-PARK-BALL, KEY-BOOK-NOTE, DOOR-HOP-BELL, HEART-THROUGH-BREAK"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 5,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Alex is Blair's brother. Blair is Casey's sister. Casey is Drew's father. How is Alex related to Drew?",
+     "answers": [
+      "uncle",
+      "his uncle",
+      "drews uncle",
+      "an uncle"
+     ],
+     "aliases": [
+      "paternal uncle",
+      "her uncle",
+      "their uncle"
+     ],
+     "wrong": [
+      "father",
+      "brother",
+      "cousin",
+      "grandfather",
+      "aunt"
+     ],
+     "noSurname": true,
+     "explain": "Alex, Blair and Casey are siblings, and Casey is Drew's father, so Alex (a brother) is Drew's uncle"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "What goes up but never comes down?",
+     "answers": [
+      "age",
+      "your age",
+      "my age"
+     ],
+     "aliases": [
+      "ones age",
+      "a persons age",
+      "getting older",
+      "years"
+     ],
+     "explain": "Your age"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Alex is Blair's brother. Blair is Casey's sister. Casey is Drew's father. How is Alex related to Drew?",
+     "answers": [
+      "uncle",
+      "his uncle",
+      "drews uncle",
+      "an uncle"
+     ],
+     "aliases": [
+      "paternal uncle",
+      "her uncle",
+      "their uncle"
+     ],
+     "wrong": [
+      "father",
+      "brother",
+      "cousin",
+      "grandfather",
+      "aunt"
+     ],
+     "noSurname": true,
+     "explain": "Alex, Blair and Casey are siblings, and Casey is Drew's father, so Alex (a brother) is Drew's uncle"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "What goes up but never comes down?",
+     "answers": [
+      "age",
+      "your age",
+      "my age"
+     ],
+     "aliases": [
+      "ones age",
+      "a persons age",
+      "getting older",
+      "years"
+     ],
+     "explain": "Your age"
+    }
+   ],
+   "summary": "Brain Teaser pool #5: logic: Alex is Blair's brother. Blair is Casey's sister. Case… | riddle: What goes up but never comes down?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "medium",
+ "notes": [
+  "Launch week before the first commit in this repo (2026-10-27): resolved from the FROZEN as-played schedule in app.js and the current text of those pool entries; the as-aired text could not be diffed against history."
+ ]
+}

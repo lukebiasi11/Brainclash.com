@@ -1,0 +1,720 @@
+{
+ "schema": 1,
+ "date": "2026-11-07",
+ "gameNumber": 16,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 38,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Tirana, Albania",
+      "lat": 41.33,
+      "lon": 19.82
+     },
+     {
+      "name": "Honolulu, Hawaii, USA",
+      "lat": 21.3069,
+      "lon": -157.8583
+     }
+    ],
+    "mc": {
+     "q": "The Pyramids of Giza are in which country?",
+     "options": [
+      "Egypt",
+      "Mexico",
+      "Greece",
+      "India"
+     ],
+     "a": 0
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Tirana, Albania",
+      "lat": 41.33,
+      "lon": 19.82
+     },
+     {
+      "name": "Honolulu, Hawái, EE. UU.",
+      "lat": 21.3069,
+      "lon": -157.8583
+     }
+    ],
+    "mc": {
+     "q": "¿En qué país están las Pirámides de Giza?",
+     "options": [
+      "Egipto",
+      "México",
+      "Grecia",
+      "India"
+     ],
+     "a": 0
+    }
+   },
+   "summary": "Tirana, Albania + Honolulu, Hawaii, USA"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 38,
+   "format": "two-timelines",
+   "theme": "Landmarks / Tech milestones",
+   "events": [
+    {
+     "emoji": "🕰️",
+     "event": "Big Ben's clock tower completed",
+     "year": 1859
+    },
+    {
+     "emoji": "🎬",
+     "event": "Hollywood Sign put up",
+     "year": 1923
+    },
+    {
+     "emoji": "🗼",
+     "event": "Seattle's Space Needle opens",
+     "year": 1962
+    },
+    {
+     "emoji": "🎡",
+     "event": "London Eye opens",
+     "year": 2000
+    },
+    {
+     "emoji": "🖊️",
+     "event": "Bíró patents the ballpoint pen",
+     "year": 1938
+    },
+    {
+     "emoji": "📷",
+     "event": "First Polaroid instant camera sold",
+     "year": 1948
+    },
+    {
+     "emoji": "🏷️",
+     "event": "First barcode scanned at a checkout",
+     "year": 1974
+    },
+    {
+     "emoji": "🪙",
+     "event": "Bitcoin launched",
+     "year": 2009
+    },
+    {
+     "emoji": "🤖",
+     "event": "ChatGPT released",
+     "year": 2022
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Landmarks",
+     "events": [
+      [
+       "🕰️",
+       "Big Ben's clock tower completed",
+       1859
+      ],
+      [
+       "🎬",
+       "Hollywood Sign put up",
+       1923
+      ],
+      [
+       "🗼",
+       "Seattle's Space Needle opens",
+       1962
+      ],
+      [
+       "🎡",
+       "London Eye opens",
+       2000
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Tech milestones",
+     "events": [
+      [
+       "🖊️",
+       "Bíró patents the ballpoint pen",
+       1938
+      ],
+      [
+       "📷",
+       "First Polaroid instant camera sold",
+       1948
+      ],
+      [
+       "🏷️",
+       "First barcode scanned at a checkout",
+       1974
+      ],
+      [
+       "🪙",
+       "Bitcoin launched",
+       2009
+      ],
+      [
+       "🤖",
+       "ChatGPT released",
+       2022
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Lugares emblemáticos",
+     "events": [
+      [
+       "🕰️",
+       "Se termina la torre del reloj del Big Ben",
+       1859
+      ],
+      [
+       "🎬",
+       "Se instala el letrero de Hollywood",
+       1923
+      ],
+      [
+       "🗼",
+       "Abre la Space Needle de Seattle",
+       1962
+      ],
+      [
+       "🎡",
+       "Abre el London Eye",
+       2000
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Hitos de la tecnología",
+     "events": [
+      [
+       "🖊️",
+       "Bíró patenta el bolígrafo",
+       1938
+      ],
+      [
+       "📷",
+       "Se vende la primera cámara instantánea Polaroid",
+       1948
+      ],
+      [
+       "🏷️",
+       "Se escanea el primer código de barras en una caja",
+       1974
+      ],
+      [
+       "🪙",
+       "Nace el bitcoin",
+       2009
+      ],
+      [
+       "🤖",
+       "Se lanza ChatGPT",
+       2022
+      ]
+     ]
+    }
+   },
+   "summary": "Landmarks: Big Ben's clock tower completed 1859; Hollywood Sign put up 1923; Seattle's Space Needle opens 1962; London Eye opens 2000 || Tech milestones: Bíró patents the ballpoint pen 1938; First Polaroid instant camera sold 1948; First barcode scanned at a checkout 1974; Bitcoin l…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 38,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "In tennis, what is a 40–40 score called?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "color-swatch",
+     "subject": "Blue and orange: the NHL team from Alberta's capital. Name the team."
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "common-teammate",
+     "subject": "Name the one player who was a teammate (same team, same season) of al…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "In tennis, what is a 40–40 score called?",
+     "options": [
+      "Love",
+      "Deuce",
+      "Advantage",
+      "Match point"
+     ],
+     "a": 1,
+     "explain": "A 40–40 score is called deuce."
+    },
+    {
+     "type": "text",
+     "kind": "color-swatch",
+     "visual": true,
+     "img": "sports-m01-d7-q2",
+     "q": "Blue and orange: the NHL team from Alberta's capital. Name the team.",
+     "answers": [
+      "oilers",
+      "edmonton oilers"
+     ],
+     "aliases": [
+      "oiler"
+     ],
+     "wrong": [
+      "edmonton",
+      "flames",
+      "calgary flames"
+     ],
+     "explain": "The Edmonton Oilers."
+    },
+    {
+     "type": "text",
+     "kind": "common-teammate",
+     "person": true,
+     "q": "Name the one player who was a teammate (same team, same season) of all five of these players.",
+     "clues": [
+      "Kobe Bryant",
+      "Dwyane Wade",
+      "Steve Nash",
+      "LeBron James",
+      "Kevin Garnett"
+     ],
+     "answers": [
+      "shaquille o'neal",
+      "shaq",
+      "shaquille oneal",
+      "o'neal",
+      "oneal",
+      "shaquille",
+      "shaquille o neal"
+     ],
+     "wrong": [
+      "neal"
+     ],
+     "explain": "Bryant—Lakers; Wade—Heat; Nash—Suns; James—Cavaliers; Garnett—Celtics."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "En el tenis, ¿cómo se llama un marcador de 40–40?",
+     "options": [
+      "Cero",
+      "Iguales",
+      "Ventaja",
+      "Punto de partido"
+     ],
+     "a": 1,
+     "explain": "Un marcador de 40–40 se llama iguales."
+    },
+    {
+     "type": "text",
+     "kind": "color-swatch",
+     "visual": true,
+     "img": "sports-m01-d7-q2",
+     "q": "Azul y naranja: el equipo de la NHL de la capital de Alberta. ¿Cómo se llama el equipo?",
+     "answers": [
+      "oilers",
+      "edmonton oilers",
+      "oilers de edmonton"
+     ],
+     "aliases": [
+      "oiler",
+      "petroleros"
+     ],
+     "wrong": [
+      "edmonton",
+      "flames",
+      "calgary flames",
+      "azul",
+      "naranja",
+      "azul y naranja"
+     ],
+     "explain": "Los Edmonton Oilers."
+    },
+    {
+     "type": "text",
+     "kind": "common-teammate",
+     "person": true,
+     "q": "Nombra al único jugador que fue compañero de equipo (mismo equipo, misma temporada) de estos cinco jugadores.",
+     "clues": [
+      "Kobe Bryant",
+      "Dwyane Wade",
+      "Steve Nash",
+      "LeBron James",
+      "Kevin Garnett"
+     ],
+     "answers": [
+      "shaquille o'neal",
+      "shaq",
+      "shaquille oneal",
+      "o'neal",
+      "oneal",
+      "shaquille",
+      "shaquille o neal"
+     ],
+     "wrong": [
+      "neal"
+     ],
+     "explain": "Bryant—Lakers; Wade—Heat; Nash—Suns; James—Cavaliers; Garnett—Celtics."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: In tennis, what is a 40–40 score called? | typed-answer: Blue and orange: the NHL team from Alberta's capi… | typed-answer: Name the one player who was a teammate (same team…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "anagram",
+   "poolIndex": 8,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "TRAVEL",
+    "valid": [
+     "travel",
+     "varlet",
+     "alert",
+     "alter",
+     "artel",
+     "avert",
+     "later",
+     "laver",
+     "ratel",
+     "ravel",
+     "taler",
+     "trave",
+     "valet",
+     "velar",
+     "aver",
+     "earl",
+     "late",
+     "lave",
+     "lear",
+     "leva",
+     "rale",
+     "rate",
+     "rave",
+     "real",
+     "tael",
+     "tale",
+     "tare",
+     "teal",
+     "tear",
+     "tela",
+     "vale",
+     "veal",
+     "vela",
+     "vera",
+     "vert",
+     "ale",
+     "alt",
+     "are",
+     "art",
+     "ate",
+     "ave",
+     "ear",
+     "eat",
+     "era",
+     "eta",
+     "lar",
+     "lat",
+     "lav",
+     "lea",
+     "let",
+     "lev",
+     "rat",
+     "ret",
+     "rev",
+     "tae",
+     "tar",
+     "tav",
+     "tea",
+     "tel",
+     "var",
+     "vat",
+     "vet"
+    ],
+    "common": [
+     "travel",
+     "alert",
+     "alter",
+     "later",
+     "earl",
+     "late",
+     "rate",
+     "real",
+     "tale",
+     "tear",
+     "are",
+     "art",
+     "ate",
+     "ave",
+     "ear",
+     "eat",
+     "era",
+     "let",
+     "rat",
+     "tar",
+     "tea",
+     "vat"
+    ]
+   },
+   "es": {
+    "letters": "TRAVEL",
+    "valid": [
+     "travel",
+     "varlet",
+     "alert",
+     "alter",
+     "artel",
+     "avert",
+     "later",
+     "laver",
+     "ratel",
+     "ravel",
+     "taler",
+     "trave",
+     "valet",
+     "velar",
+     "aver",
+     "earl",
+     "late",
+     "lave",
+     "lear",
+     "leva",
+     "rale",
+     "rate",
+     "rave",
+     "real",
+     "tael",
+     "tale",
+     "tare",
+     "teal",
+     "tear",
+     "tela",
+     "vale",
+     "veal",
+     "vela",
+     "vera",
+     "vert",
+     "ale",
+     "alt",
+     "are",
+     "art",
+     "ate",
+     "ave",
+     "ear",
+     "eat",
+     "era",
+     "eta",
+     "lar",
+     "lat",
+     "lav",
+     "lea",
+     "let",
+     "lev",
+     "rat",
+     "ret",
+     "rev",
+     "tae",
+     "tar",
+     "tav",
+     "tea",
+     "tel",
+     "var",
+     "vat",
+     "vet"
+    ],
+    "common": [
+     "travel",
+     "alert",
+     "alter",
+     "later",
+     "earl",
+     "late",
+     "rate",
+     "real",
+     "tale",
+     "tear",
+     "are",
+     "art",
+     "ate",
+     "ave",
+     "ear",
+     "eat",
+     "era",
+     "let",
+     "rat",
+     "tar",
+     "tea",
+     "vat"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters TRAVEL"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 47,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "You have 9 coins that look the same, but one is lighter. Using a balance scale, what is the fewest weighings that always finds the light coin?",
+     "answers": [
+      "2",
+      "two"
+     ],
+     "aliases": [
+      "2 weighings",
+      "two weighings",
+      "2 times",
+      "twice"
+     ],
+     "wrong": [
+      "3",
+      "1",
+      "4",
+      "8"
+     ],
+     "explain": "Weigh 3 against 3. The lighter side holds it, or it is in the 3 left off. Then weigh 1 against 1 from that group the same way"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "I have a ring but no finger, and I can call but I have no voice. What am I?",
+     "answers": [
+      "phone",
+      "a phone",
+      "telephone",
+      "a telephone"
+     ],
+     "aliases": [
+      "phones",
+      "the phone",
+      "cell phone",
+      "cellphone",
+      "mobile phone",
+      "mobile",
+      "smartphone"
+     ],
+     "explain": "A phone"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "Tienes 9 monedas que se ven iguales, pero una pesa menos. Con una balanza de platillos, ¿cuál es el menor número de pesadas que siempre encuentra la moneda ligera?",
+     "answers": [
+      "2",
+      "two",
+      "dos"
+     ],
+     "aliases": [
+      "2 weighings",
+      "two weighings",
+      "2 times",
+      "twice",
+      "2 pesadas",
+      "dos pesadas",
+      "2 veces",
+      "dos veces"
+     ],
+     "wrong": [
+      "3",
+      "1",
+      "4",
+      "8",
+      "tres",
+      "una",
+      "cuatro",
+      "ocho"
+     ],
+     "explain": "Pesa 3 contra 3. La moneda está en el lado más ligero o en las 3 que quedaron fuera. Luego pesa 1 contra 1 de ese grupo de la misma forma"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "Sueno pero no soy campana, llamo pero no tengo voz y quepo en tu bolsillo. ¿Qué soy?",
+     "answers": [
+      "teléfono",
+      "telefono",
+      "phone",
+      "a phone",
+      "telephone",
+      "a telephone"
+     ],
+     "aliases": [
+      "el teléfono",
+      "un teléfono",
+      "celular",
+      "el celular",
+      "un celular",
+      "móvil",
+      "movil",
+      "teléfonos",
+      "phones",
+      "the phone",
+      "cell phone",
+      "cellphone",
+      "mobile phone",
+      "mobile",
+      "smartphone"
+     ],
+     "explain": "Un teléfono"
+    }
+   ],
+   "summary": "Brain Teaser pool #47: logic: You have 9 coins that look the same, but one is lighte… | riddle: I have a ring but no finger, and I can call but I have…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

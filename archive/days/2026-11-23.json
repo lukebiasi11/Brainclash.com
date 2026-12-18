@@ -1,0 +1,709 @@
+{
+ "schema": 1,
+ "date": "2026-11-23",
+ "gameNumber": 32,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 60,
+  "history": 60,
+  "sports": 59,
+  "thinkFast": 63,
+  "wordFlip": 12
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 60,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Zion National Park, Utah, USA",
+      "lat": 37.3,
+      "lon": -113
+     },
+     {
+      "name": "Glacier National Park, Montana, USA",
+      "lat": 48.76,
+      "lon": -113.79
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which is HIGHER above sea level?",
+      "es": "¿Cuál está a MAYOR altitud?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Aspen, Colorado (mountain ski town)",
+        "es": "Aspen, Colorado (pueblo de esquí en la montaña)"
+       },
+       "right": {
+        "en": "Houston, Texas",
+        "es": "Houston, Texas"
+       },
+       "correct": "left",
+       "note": "Aspen sits just below 8,000 ft (about 2,400 m). Houston is only about 50 ft (15 m) above sea level."
+      },
+      {
+       "left": {
+        "en": "Tibet",
+        "es": "El Tíbet"
+       },
+       "right": {
+        "en": "The Bahamas",
+        "es": "Las Bahamas"
+       },
+       "correct": "left",
+       "note": "Tibet averages about 4,380 m, the highest region on Earth. The Bahamas' HIGHEST point is just 64 m."
+      },
+      {
+       "left": {
+        "en": "Lake Tahoe (California-Nevada)",
+        "es": "El lago Tahoe (California-Nevada)"
+       },
+       "right": {
+        "en": "The beaches of Acapulco (Mexico)",
+        "es": "Las playas de Acapulco (México)"
+       },
+       "correct": "left",
+       "note": "Lake Tahoe lies at 1,897 m in the Sierra Nevada. Acapulco's beaches are at sea level."
+      },
+      {
+       "left": {
+        "en": "Dallas, Texas",
+        "es": "Dallas, Texas"
+       },
+       "right": {
+        "en": "Mount Sinai (Egypt)",
+        "es": "El monte Sinaí (Egipto)"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Mount Sinai, traditionally said to be where Moses received the Ten Commandments, is 2,285 m. Dallas is about 130–170 m.",
+        "es": "El monte Sinaí, donde según la tradición Moisés recibió los Diez Mandamientos, mide 2,285 m. Dallas está a unos 130–170 m."
+       }
+      },
+      {
+       "left": {
+        "en": "Malibu, California (beach city)",
+        "es": "Malibú, California (ciudad de playa)"
+       },
+       "right": {
+        "en": "K2 (world's 2nd-highest mountain)",
+        "es": "El K2 (la 2.ª montaña más alta del mundo)"
+       },
+       "correct": "right",
+       "note": "K2 is 8,611 m, second only to Everest. Malibu's beaches are at sea level."
+      }
+     ],
+     "explain": "Elevations from Wikipedia: Aspen ~2,400 m; Houston ~15 m; Tibet average 4,380 m; Bahamas highest point 64 m; Lake Tahoe 1,897 m; Acapulco beaches 0 m; Mount Sinai 2,285 m; Dallas about 130–170 m; K2 8,611 m; Malibu beaches 0 m."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Zion National Park, Utah, USA",
+      "lat": 37.3,
+      "lon": -113
+     },
+     {
+      "name": "Glacier National Park, Montana, USA",
+      "lat": 48.76,
+      "lon": -113.79
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál está a MAYOR altitud?",
+     "rounds": [
+      {
+       "left": "Aspen, Colorado (pueblo de esquí en la montaña)",
+       "right": "Houston, Texas",
+       "correct": "left",
+       "note": "Aspen sits just below 8,000 ft (about 2,400 m). Houston is only about 50 ft (15 m) above sea level."
+      },
+      {
+       "left": "El Tíbet",
+       "right": "Las Bahamas",
+       "correct": "left",
+       "note": "Tibet averages about 4,380 m, the highest region on Earth. The Bahamas' HIGHEST point is just 64 m."
+      },
+      {
+       "left": "El lago Tahoe (California-Nevada)",
+       "right": "Las playas de Acapulco (México)",
+       "correct": "left",
+       "note": "Lake Tahoe lies at 1,897 m in the Sierra Nevada. Acapulco's beaches are at sea level."
+      },
+      {
+       "left": "Dallas, Texas",
+       "right": "El monte Sinaí (Egipto)",
+       "correct": "right",
+       "note": {
+        "en": "Mount Sinai, traditionally said to be where Moses received the Ten Commandments, is 2,285 m. Dallas is about 130–170 m.",
+        "es": "El monte Sinaí, donde según la tradición Moisés recibió los Diez Mandamientos, mide 2,285 m. Dallas está a unos 130–170 m."
+       }
+      },
+      {
+       "left": "Malibú, California (ciudad de playa)",
+       "right": "El K2 (la 2.ª montaña más alta del mundo)",
+       "correct": "right",
+       "note": "K2 is 8,611 m, second only to Everest. Malibu's beaches are at sea level."
+      }
+     ],
+     "explain": "Elevations from Wikipedia: Aspen ~2,400 m; Houston ~15 m; Tibet average 4,380 m; Bahamas highest point 64 m; Lake Tahoe 1,897 m; Acapulco beaches 0 m; Mount Sinai 2,285 m; Dallas about 130–170 m; K2 8,611 m; Malibu beaches 0 m."
+    }
+   },
+   "summary": "Zion National Park, Utah, USA + Glacier National Park, Montana, USA"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 60,
+   "format": "two-timelines",
+   "theme": "Games and sports / History's big moments",
+   "events": [
+    {
+     "emoji": "🏀",
+     "event": "James Naismith invents basketball",
+     "year": 1891
+    },
+    {
+     "emoji": "🤹",
+     "event": "The team that becomes the Harlem Globetrotters starts playing in Chicago",
+     "year": 1926
+    },
+    {
+     "emoji": "🏟️",
+     "event": "The NBA is born as the Basketball Association of America",
+     "year": 1946
+    },
+    {
+     "emoji": "🛹",
+     "event": "ESPN holds the first X Games, then called the Extreme Games",
+     "year": 1995
+    },
+    {
+     "emoji": "🏇",
+     "event": "Paul Revere makes his famous midnight ride",
+     "year": 1775
+    },
+    {
+     "emoji": "🎩",
+     "event": "Charlie Chaplin's 'Little Tramp' first appears on movie screens",
+     "year": 1914
+    },
+    {
+     "emoji": "🕊️",
+     "event": "The United Nations is founded",
+     "year": 1945
+    },
+    {
+     "emoji": "🇩🇪",
+     "event": "Germany reunifies",
+     "year": 1990
+    },
+    {
+     "emoji": "⛪",
+     "event": "Pope Francis becomes the first pope from the Americas",
+     "year": 2013
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Games and sports",
+     "events": [
+      [
+       "🏀",
+       "James Naismith invents basketball",
+       1891
+      ],
+      [
+       "🤹",
+       "The team that becomes the Harlem Globetrotters starts playing in Chicago",
+       1926
+      ],
+      [
+       "🏟️",
+       "The NBA is born as the Basketball Association of America",
+       1946
+      ],
+      [
+       "🛹",
+       "ESPN holds the first X Games, then called the Extreme Games",
+       1995
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "History's big moments",
+     "events": [
+      [
+       "🏇",
+       "Paul Revere makes his famous midnight ride",
+       1775
+      ],
+      [
+       "🎩",
+       "Charlie Chaplin's 'Little Tramp' first appears on movie screens",
+       1914
+      ],
+      [
+       "🕊️",
+       "The United Nations is founded",
+       1945
+      ],
+      [
+       "🇩🇪",
+       "Germany reunifies",
+       1990
+      ],
+      [
+       "⛪",
+       "Pope Francis becomes the first pope from the Americas",
+       2013
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Juegos y deportes",
+     "events": [
+      [
+       "🏀",
+       "James Naismith inventa el básquetbol",
+       1891
+      ],
+      [
+       "🤹",
+       "El equipo que luego será los Harlem Globetrotters empieza a jugar en Chicago",
+       1926
+      ],
+      [
+       "🏟️",
+       "Nace la NBA, entonces llamada Basketball Association of America",
+       1946
+      ],
+      [
+       "🛹",
+       "ESPN celebra los primeros X Games, entonces llamados Extreme Games",
+       1995
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Grandes momentos de la historia",
+     "events": [
+      [
+       "🏇",
+       "Paul Revere hace su famosa cabalgata de medianoche",
+       1775
+      ],
+      [
+       "🎩",
+       "El vagabundo de Charlie Chaplin aparece por primera vez en el cine",
+       1914
+      ],
+      [
+       "🕊️",
+       "Se funda la Organización de las Naciones Unidas",
+       1945
+      ],
+      [
+       "🇩🇪",
+       "Alemania se reunifica",
+       1990
+      ],
+      [
+       "⛪",
+       "Francisco se convierte en el primer papa del continente americano",
+       2013
+      ]
+     ]
+    }
+   },
+   "summary": "Games and sports: James Naismith invents basketball 1891; The team that becomes the Harlem Globetrotters starts playing in Chicago 1926; The NBA is… || History's big moments: Paul Revere makes his famous midnight ride 1775; Charlie Chaplin's 'Little Tramp' first appears on movie screens 1914; The United…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 59,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which college football program's teams are nicknamed the 'Fighting Ir…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Tim Tebow"
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Put these Heisman Trophy winners in order, earliest first."
+    }
+   ],
+   "en": [
+    {
+     "type": "text",
+     "q": "Which college football program's teams are nicknamed the 'Fighting Irish'?",
+     "answers": [
+      "notre dame",
+      "notre-dame",
+      "university of notre dame"
+     ],
+     "aliases": [
+      "notre dame fighting irish",
+      "the university of notre dame",
+      "notredame",
+      "notre dam",
+      "notre damn",
+      "notre damme",
+      "norte dame",
+      "notre dame university",
+      "u of notre dame",
+      "universidad de notre dame",
+      "nd"
+     ],
+     "exactOnly": [
+      "nd"
+     ],
+     "wrong": [
+      "boston college",
+      "penn state",
+      "michigan state",
+      "irish",
+      "notre",
+      "fighting irish",
+      "the fighting irish"
+     ],
+     "explain": "Notre Dame. The school officially claims 11 national championships, and NBC has televised their home games since 1991."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this college football legend.",
+     "clues": [
+      "A home-schooled Florida quarterback, he was a first-round pick (25th overall) of the Denver Broncos in the 2010 NFL draft.",
+      "He won two national titles at Florida (2006 and 2008).",
+      "In 2007 he became the first underclassman to win the Heisman Trophy."
+     ],
+     "answer": "Tim Tebow",
+     "accept": [
+      "Tim Tebow",
+      "Tebow",
+      "Tim",
+      "Timothy Tebow",
+      "Timmy Tebow",
+      "Tim Tebo",
+      "Tebo"
+     ],
+     "explain": "Tebow won the 2007 Heisman Trophy (first underclassman to do so), two BCS titles at Florida (2006, 2008), and was the 25th overall pick of the 2010 NFL draft by the Denver Broncos.",
+     "exactOnly": [
+      "Tim"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put these Heisman Trophy winners in order, earliest first.",
+     "items": [
+      "Cam Newton",
+      "Johnny Manziel",
+      "Derrick Henry",
+      "Lamar Jackson"
+     ],
+     "explain": "Newton 2010 (Auburn), Manziel 2012 (Texas A&M), Henry 2015 (Alabama), Jackson 2016 (Louisville).",
+     "hint": {
+      "en": "Drag the Heisman winners into order, earliest win at the top.",
+      "es": "Arrastra a los ganadores del Heisman en orden, el primero arriba."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "text",
+     "q": "¿Qué programa de futbol americano universitario tiene equipos apodados los 'Fighting Irish' (Irlandeses Combatientes)?",
+     "answers": [
+      "notre dame",
+      "notre-dame",
+      "university of notre dame"
+     ],
+     "aliases": [
+      "notre dame fighting irish",
+      "the university of notre dame",
+      "notredame",
+      "notre dam",
+      "notre damn",
+      "notre damme",
+      "norte dame",
+      "notre dame university",
+      "u of notre dame",
+      "universidad de notre dame",
+      "nd"
+     ],
+     "exactOnly": [
+      "nd"
+     ],
+     "wrong": [
+      "boston college",
+      "penn state",
+      "michigan state",
+      "irish",
+      "notre",
+      "fighting irish",
+      "the fighting irish",
+      "irlandeses",
+      "irlandeses combatientes",
+      "los irlandeses combatientes"
+     ],
+     "explain": "Notre Dame. La universidad reconoce oficialmente 11 campeonatos nacionales y NBC transmite sus partidos de local desde 1991."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this college football legend.",
+     "clues": [
+      "A home-schooled Florida quarterback, he was a first-round pick (25th overall) of the Denver Broncos in the 2010 NFL draft.",
+      "He won two national titles at Florida (2006 and 2008).",
+      "In 2007 he became the first underclassman to win the Heisman Trophy."
+     ],
+     "answer": "Tim Tebow",
+     "accept": [
+      "Tim Tebow",
+      "Tebow",
+      "Tim",
+      "Timothy Tebow",
+      "Timmy Tebow",
+      "Tim Tebo",
+      "Tebo"
+     ],
+     "explain": "Tebow won the 2007 Heisman Trophy (first underclassman to do so), two BCS titles at Florida (2006, 2008), and was the 25th overall pick of the 2010 NFL draft by the Denver Broncos.",
+     "exactOnly": [
+      "Tim"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put these Heisman Trophy winners in order, earliest first.",
+     "items": [
+      "Cam Newton",
+      "Johnny Manziel",
+      "Derrick Henry",
+      "Lamar Jackson"
+     ],
+     "explain": "Newton 2010 (Auburn), Manziel 2012 (Texas A&M), Henry 2015 (Alabama), Jackson 2016 (Louisville).",
+     "hint": "Arrastra a los ganadores del Heisman en orden, el primero arriba."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "typed-answer: Which college football program's teams are nickna… | reveal-ladder: Tim Tebow | team-path-order: Put these Heisman Trophy winners in order, earlie…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordFlip",
+   "poolIndex": 12,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "BUFFALO",
+     "definition",
+     "A large shaggy grazing animal of the plains"
+    ],
+    [
+     "VINTAGE",
+     "synonym",
+     "Classic, retro, from a past era"
+    ],
+    [
+     "NECKLACE",
+     "definition",
+     "Jewelry worn around the throat"
+    ],
+    [
+     "WILDLIFE",
+     "definition",
+     "Animals living freely in nature"
+    ],
+    [
+     "WAREHOUSE",
+     "definition",
+     "A big building for storing goods"
+    ],
+    [
+     "ASTRONAUT",
+     "riddle",
+     "I wear a suit with a bubble helmet and float around outside the Earth"
+    ]
+   ],
+   "es": [
+    [
+     "BUFFALO",
+     "definition",
+     "A large shaggy grazing animal of the plains"
+    ],
+    [
+     "VINTAGE",
+     "synonym",
+     "Classic, retro, from a past era"
+    ],
+    [
+     "NECKLACE",
+     "definition",
+     "Jewelry worn around the throat"
+    ],
+    [
+     "WILDLIFE",
+     "definition",
+     "Animals living freely in nature"
+    ],
+    [
+     "WAREHOUSE",
+     "definition",
+     "A big building for storing goods"
+    ],
+    [
+     "ASTRONAUT",
+     "riddle",
+     "I wear a suit with a bubble helmet and float around outside the Earth"
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: BUFFALO, VINTAGE, NECKLACE, WILDLIFE, WAREHOUSE, ASTRONAUT"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 63,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "cat": null
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "PICTURE: an equation built from matchsticks reads 5 + 7 = 2. Move exactly ONE matchstick to make the equation true. What does it say now?",
+     "options": [
+      "9 − 7 = 2",
+      "5 + 7 = 12",
+      "3 + 7 = 10",
+      "6 + 1 = 7"
+     ],
+     "a": 0,
+     "explain": "Take the upright stick out of the '+' (it becomes '−') and add it to the top right of the 5, which turns it into a 9: 9 − 7 = 2.",
+     "image": "assets/tf-n23-sticks.jpg"
+    },
+    {
+     "kind": "riddle",
+     "q": "Sailors throw me out when they need me and pull me back in when they don't. What am I?",
+     "answers": [
+      "anchor",
+      "an anchor",
+      "ancla",
+      "el ancla",
+      "un ancla"
+     ],
+     "aliases": [
+      "the anchor",
+      "boat anchor",
+      "ship anchor",
+      "anchors",
+      "anclas",
+      "el ancla del barco"
+     ],
+     "wrong": [
+      "net",
+      "fishing net",
+      "sail",
+      "rope",
+      "red",
+      "red de pesca",
+      "cuerda"
+     ],
+     "explain": "An anchor. It goes overboard when the boat needs to stay put and comes back up when it's time to sail."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "IMAGEN: una ecuación hecha con cerillos dice 5 + 7 = 2. Mueve exactamente UN cerillo para que la ecuación sea correcta. ¿Qué dice ahora?",
+     "options": [
+      "9 − 7 = 2",
+      "5 + 7 = 12",
+      "3 + 7 = 10",
+      "6 + 1 = 7"
+     ],
+     "a": 0,
+     "explain": "Quita el cerillo vertical del '+' (se convierte en '−') y ponlo arriba a la derecha del 5, que así se vuelve un 9: 9 − 7 = 2.",
+     "image": "assets/tf-n23-sticks.jpg"
+    },
+    {
+     "kind": "riddle",
+     "q": "Los marineros me echan al agua cuando me necesitan y me suben cuando ya no. ¿Qué soy?",
+     "answers": [
+      "anchor",
+      "an anchor",
+      "ancla",
+      "el ancla",
+      "un ancla"
+     ],
+     "aliases": [
+      "the anchor",
+      "boat anchor",
+      "ship anchor",
+      "anchors",
+      "anclas",
+      "el ancla del barco"
+     ],
+     "wrong": [
+      "net",
+      "fishing net",
+      "sail",
+      "rope",
+      "red",
+      "red de pesca",
+      "cuerda"
+     ],
+     "explain": "Un ancla. Se echa al agua cuando el barco necesita quedarse quieto y se sube cuando es hora de navegar."
+    }
+   ],
+   "summary": "Brain Teaser pool #63: logic: PICTURE: an equation built from matchsticks reads 5 +… | riddle: Sailors throw me out when they need me and pull me bac…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

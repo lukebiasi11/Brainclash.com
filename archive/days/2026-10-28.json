@@ -1,0 +1,636 @@
+{
+ "schema": 1,
+ "date": "2026-10-28",
+ "gameNumber": 6,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 0,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Tbilisi, Georgia",
+      "lat": 41.72,
+      "lon": 44.79
+     },
+     {
+      "name": "Asunción, Paraguay",
+      "lat": -25.28,
+      "lon": -57.63
+     }
+    ],
+    "mc": {
+     "q": "The historic city of Timbuktu is in which country?",
+     "options": [
+      "Niger",
+      "Mali",
+      "Mauritania",
+      "Chad"
+     ],
+     "a": 1
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Tbilisi, Georgia",
+      "lat": 41.72,
+      "lon": 44.79
+     },
+     {
+      "name": "Asunción, Paraguay",
+      "lat": -25.28,
+      "lon": -57.63
+     }
+    ],
+    "mc": {
+     "q": "The historic city of Timbuktu is in which country?",
+     "options": [
+      "Niger",
+      "Mali",
+      "Mauritania",
+      "Chad"
+     ],
+     "a": 1
+    }
+   },
+   "summary": "Tbilisi, Georgia + Asunción, Paraguay"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 0,
+   "format": "two-timelines",
+   "theme": "Modern inventions / World history",
+   "events": [
+    {
+     "emoji": "📞",
+     "event": "Telephone patented",
+     "year": 1876
+    },
+    {
+     "emoji": "💡",
+     "event": "Edison's light bulb",
+     "year": 1879
+    },
+    {
+     "emoji": "✈️",
+     "event": "Wright brothers' first flight",
+     "year": 1903
+    },
+    {
+     "emoji": "📺",
+     "event": "First TV demonstration",
+     "year": 1926
+    },
+    {
+     "emoji": "🐀",
+     "event": "Black Death reaches Europe",
+     "year": 1347
+    },
+    {
+     "emoji": "⛵",
+     "event": "Columbus reaches the Americas",
+     "year": 1492
+    },
+    {
+     "emoji": "🇺🇸",
+     "event": "Declaration of Independence",
+     "year": 1776
+    },
+    {
+     "emoji": "🗼",
+     "event": "Eiffel Tower completed",
+     "year": 1889
+    },
+    {
+     "emoji": "🌕",
+     "event": "Apollo 11 Moon landing",
+     "year": 1969
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Modern inventions",
+     "events": [
+      [
+       "📞",
+       "Telephone patented",
+       1876,
+       "hist-d1-r1-e1"
+      ],
+      [
+       "💡",
+       "Edison's light bulb",
+       1879,
+       "hist-d1-r1-e2"
+      ],
+      [
+       "✈️",
+       "Wright brothers' first flight",
+       1903,
+       "hist-d1-r1-e3"
+      ],
+      [
+       "📺",
+       "First TV demonstration",
+       1926,
+       "hist-d1-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "World history",
+     "events": [
+      [
+       "🐀",
+       "Black Death reaches Europe",
+       1347,
+       "hist-d1-r2-e1"
+      ],
+      [
+       "⛵",
+       "Columbus reaches the Americas",
+       1492,
+       "hist-d1-r2-e2"
+      ],
+      [
+       "🇺🇸",
+       "Declaration of Independence",
+       1776,
+       "hist-d1-r2-e3"
+      ],
+      [
+       "🗼",
+       "Eiffel Tower completed",
+       1889,
+       "hist-d1-r2-e4"
+      ],
+      [
+       "🌕",
+       "Apollo 11 Moon landing",
+       1969,
+       "hist-d1-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Modern inventions",
+     "events": [
+      [
+       "📞",
+       "Telephone patented",
+       1876,
+       "hist-d1-r1-e1"
+      ],
+      [
+       "💡",
+       "Edison's light bulb",
+       1879,
+       "hist-d1-r1-e2"
+      ],
+      [
+       "✈️",
+       "Wright brothers' first flight",
+       1903,
+       "hist-d1-r1-e3"
+      ],
+      [
+       "📺",
+       "First TV demonstration",
+       1926,
+       "hist-d1-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "World history",
+     "events": [
+      [
+       "🐀",
+       "Black Death reaches Europe",
+       1347,
+       "hist-d1-r2-e1"
+      ],
+      [
+       "⛵",
+       "Columbus reaches the Americas",
+       1492,
+       "hist-d1-r2-e2"
+      ],
+      [
+       "🇺🇸",
+       "Declaration of Independence",
+       1776,
+       "hist-d1-r2-e3"
+      ],
+      [
+       "🗼",
+       "Eiffel Tower completed",
+       1889,
+       "hist-d1-r2-e4"
+      ],
+      [
+       "🌕",
+       "Apollo 11 Moon landing",
+       1969,
+       "hist-d1-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Modern inventions: Telephone patented 1876; Edison's light bulb 1879; Wright brothers' first flight 1903; First TV demonstration 1926 || World history: Black Death reaches Europe 1347; Columbus reaches the Americas 1492; Declaration of Independence 1776; Eiffel Tower completed 188…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 0,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which team won Super Bowl LVIII (Feb 2024)?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Silhouette clue: NBA forward, 6'9\", taken No. 1 overall in the 2003 d…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Who holds MLB's career home run record (762)?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏈",
+     "img": "sports-d1-q1",
+     "q": "Which team won Super Bowl LVIII (Feb 2024)?",
+     "options": [
+      "San Francisco 49ers",
+      "Kansas City Chiefs",
+      "Philadelphia Eagles",
+      "Buffalo Bills"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "🏀👤",
+     "img": "sports-d1-q2",
+     "q": "Silhouette clue: NBA forward, 6'9\", taken No. 1 overall in the 2003 draft straight out of high school in Akron, Ohio. Who is it?",
+     "answers": [
+      "lebron",
+      "lebron james",
+      "james"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "⚾",
+     "img": "sports-d1-q3",
+     "q": "Who holds MLB's career home run record (762)?",
+     "answers": [
+      "barry bonds",
+      "bonds"
+     ],
+     "wrong": [
+      "bobby bonds"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏈",
+     "img": "sports-d1-q1",
+     "q": "Which team won Super Bowl LVIII (Feb 2024)?",
+     "options": [
+      "San Francisco 49ers",
+      "Kansas City Chiefs",
+      "Philadelphia Eagles",
+      "Buffalo Bills"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "🏀👤",
+     "img": "sports-d1-q2",
+     "q": "Silhouette clue: NBA forward, 6'9\", taken No. 1 overall in the 2003 draft straight out of high school in Akron, Ohio. Who is it?",
+     "answers": [
+      "lebron",
+      "lebron james",
+      "james"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "⚾",
+     "img": "sports-d1-q3",
+     "q": "Who holds MLB's career home run record (762)?",
+     "answers": [
+      "barry bonds",
+      "bonds"
+     ],
+     "wrong": [
+      "bobby bonds"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which team won Super Bowl LVIII (Feb 2024)? | typed-answer: Silhouette clue: NBA forward, 6'9\", taken No. 1 o… | typed-answer: Who holds MLB's career home run record (762)?"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "anagram",
+   "poolIndex": 3,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "SILVER",
+    "valid": [
+     "ervils",
+     "livers",
+     "livres",
+     "silver",
+     "sliver",
+     "ervil",
+     "evils",
+     "liers",
+     "liver",
+     "lives",
+     "livre",
+     "riels",
+     "riles",
+     "rives",
+     "siver",
+     "slier",
+     "veils",
+     "viers",
+     "viler",
+     "vires",
+     "virls",
+     "evil",
+     "ires",
+     "isle",
+     "leis",
+     "lier",
+     "lies",
+     "lire",
+     "live",
+     "reis",
+     "revs",
+     "riel",
+     "rile",
+     "rise",
+     "rive",
+     "sire",
+     "veil",
+     "vier",
+     "vies",
+     "vile",
+     "virl",
+     "vise",
+     "els",
+     "ers",
+     "ire",
+     "lei",
+     "lev",
+     "lie",
+     "lis",
+     "rei",
+     "res",
+     "rev",
+     "sei",
+     "sel",
+     "ser",
+     "sir",
+     "sri",
+     "vie",
+     "vis"
+    ],
+    "common": [
+     "silver",
+     "sliver",
+     "livers",
+     "liver",
+     "lives",
+     "evils",
+     "veils",
+     "riles",
+     "evil",
+     "isle",
+     "lies",
+     "live",
+     "rise",
+     "sire",
+     "veil",
+     "vile",
+     "rile",
+     "vise",
+     "ire",
+     "lie",
+     "sir",
+     "vie"
+    ]
+   },
+   "es": {
+    "letters": "SILVER",
+    "valid": [
+     "ervils",
+     "livers",
+     "livres",
+     "silver",
+     "sliver",
+     "ervil",
+     "evils",
+     "liers",
+     "liver",
+     "lives",
+     "livre",
+     "riels",
+     "riles",
+     "rives",
+     "siver",
+     "slier",
+     "veils",
+     "viers",
+     "viler",
+     "vires",
+     "virls",
+     "evil",
+     "ires",
+     "isle",
+     "leis",
+     "lier",
+     "lies",
+     "lire",
+     "live",
+     "reis",
+     "revs",
+     "riel",
+     "rile",
+     "rise",
+     "rive",
+     "sire",
+     "veil",
+     "vier",
+     "vies",
+     "vile",
+     "virl",
+     "vise",
+     "els",
+     "ers",
+     "ire",
+     "lei",
+     "lev",
+     "lie",
+     "lis",
+     "rei",
+     "res",
+     "rev",
+     "sei",
+     "sel",
+     "ser",
+     "sir",
+     "sri",
+     "vie",
+     "vis"
+    ],
+    "common": [
+     "silver",
+     "sliver",
+     "livers",
+     "liver",
+     "lives",
+     "evils",
+     "veils",
+     "riles",
+     "evil",
+     "isle",
+     "lies",
+     "live",
+     "rise",
+     "sire",
+     "veil",
+     "vile",
+     "rile",
+     "vise",
+     "ire",
+     "lie",
+     "sir",
+     "vie"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters SILVER"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 0,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "math",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "guess",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "It takes 6 minutes to saw a log into 3 pieces. At the same rate, how many minutes does it take to saw a log into 6 pieces?",
+     "answers": [
+      "15",
+      "15 minutes"
+     ],
+     "aliases": [
+      "15 min",
+      "15 mins",
+      "fifteen minutes"
+     ],
+     "wrong": [
+      "12"
+     ],
+     "explain": "3 pieces = 2 cuts, so 3 min per cut. 6 pieces = 5 cuts = 15 min"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many bones are in a typical adult human skeleton?",
+     "answer": 206,
+     "unit": "bones",
+     "explain": "A typical adult has 206 bones; babies start with around 270 that fuse over time (Britannica: britannica.com/science/human-skeleton)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "It takes 6 minutes to saw a log into 3 pieces. At the same rate, how many minutes does it take to saw a log into 6 pieces?",
+     "answers": [
+      "15",
+      "15 minutes"
+     ],
+     "aliases": [
+      "15 min",
+      "15 mins",
+      "fifteen minutes"
+     ],
+     "wrong": [
+      "12"
+     ],
+     "explain": "3 pieces = 2 cuts, so 3 min per cut. 6 pieces = 5 cuts = 15 min"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many bones are in a typical adult human skeleton?",
+     "answer": 206,
+     "unit": "bones",
+     "explain": "A typical adult has 206 bones; babies start with around 270 that fuse over time (Britannica: britannica.com/science/human-skeleton)"
+    }
+   ],
+   "summary": "Brain Teaser pool #0: math: It takes 6 minutes to saw a log into 3 pieces. At the… | guesstimate: Guesstimate: how many bones are in a typical adult hum…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Pool indexes match the code as it stood at the end of this day. The Spotlight text was edited in place after the day aired; the archive holds the latest text."
+ ]
+}

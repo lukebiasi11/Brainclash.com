@@ -1,0 +1,538 @@
+{
+ "schema": 1,
+ "date": "2026-11-04",
+ "gameNumber": 13,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 35,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Las Vegas, Nevada, USA",
+      "lat": 36.17,
+      "lon": -115.14
+     },
+     {
+      "name": "Vientiane, Laos",
+      "lat": 17.98,
+      "lon": 102.63
+     }
+    ],
+    "mc": {
+     "q": "The Golden Gate Bridge is in which US city?",
+     "options": [
+      "San Francisco",
+      "Seattle",
+      "Los Angeles",
+      "San Diego"
+     ],
+     "a": 0
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Las Vegas, Nevada, EE. UU.",
+      "lat": 36.17,
+      "lon": -115.14
+     },
+     {
+      "name": "Vientián, Laos",
+      "lat": 17.98,
+      "lon": 102.63
+     }
+    ],
+    "mc": {
+     "q": "¿En qué ciudad de Estados Unidos está el Puente Golden Gate?",
+     "options": [
+      "San Francisco",
+      "Seattle",
+      "Los Ángeles",
+      "San Diego"
+     ],
+     "a": 0
+    }
+   },
+   "summary": "Las Vegas, Nevada, USA + Vientiane, Laos"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 35,
+   "format": "two-timelines",
+   "theme": "Space age / Shots that shook the world",
+   "events": [
+    {
+     "emoji": "🚀",
+     "event": "Apollo 13's \"Houston, we've had a problem\"",
+     "year": 1970
+    },
+    {
+     "emoji": "☄️",
+     "event": "Challenger disaster",
+     "year": 1986
+    },
+    {
+     "emoji": "🛰️",
+     "event": "First crew moves into the ISS",
+     "year": 2000
+    },
+    {
+     "emoji": "🔴",
+     "event": "Curiosity rover lands on Mars",
+     "year": 2012
+    },
+    {
+     "emoji": "🎩",
+     "event": "Abraham Lincoln assassinated",
+     "year": 1865
+    },
+    {
+     "emoji": "🔫",
+     "event": "Archduke Franz Ferdinand assassinated",
+     "year": 1914
+    },
+    {
+     "emoji": "🇺🇸",
+     "event": "John F. Kennedy assassinated",
+     "year": 1963
+    },
+    {
+     "emoji": "🎶",
+     "event": "John Lennon killed in New York",
+     "year": 1980
+    },
+    {
+     "emoji": "🕊️",
+     "event": "Yitzhak Rabin assassinated",
+     "year": 1995
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Space age",
+     "events": [
+      [
+       "🚀",
+       "Apollo 13's \"Houston, we've had a problem\"",
+       1970
+      ],
+      [
+       "☄️",
+       "Challenger disaster",
+       1986
+      ],
+      [
+       "🛰️",
+       "First crew moves into the ISS",
+       2000
+      ],
+      [
+       "🔴",
+       "Curiosity rover lands on Mars",
+       2012
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Shots that shook the world",
+     "events": [
+      [
+       "🎩",
+       "Abraham Lincoln assassinated",
+       1865
+      ],
+      [
+       "🔫",
+       "Archduke Franz Ferdinand assassinated",
+       1914
+      ],
+      [
+       "🇺🇸",
+       "John F. Kennedy assassinated",
+       1963
+      ],
+      [
+       "🎶",
+       "John Lennon killed in New York",
+       1980
+      ],
+      [
+       "🕊️",
+       "Yitzhak Rabin assassinated",
+       1995
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "La era espacial",
+     "events": [
+      [
+       "🚀",
+       "Apolo 13: \"Houston, hemos tenido un problema\"",
+       1970
+      ],
+      [
+       "☄️",
+       "Desastre del Challenger",
+       1986
+      ],
+      [
+       "🛰️",
+       "Llega la primera tripulación a la EEI",
+       2000
+      ],
+      [
+       "🔴",
+       "El róver Curiosity aterriza en Marte",
+       2012
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Disparos que sacudieron al mundo",
+     "events": [
+      [
+       "🎩",
+       "Asesinan a Abraham Lincoln",
+       1865
+      ],
+      [
+       "🔫",
+       "Asesinan al archiduque Francisco Fernando",
+       1914
+      ],
+      [
+       "🇺🇸",
+       "Asesinan a John F. Kennedy",
+       1963
+      ],
+      [
+       "🎶",
+       "Asesinan a John Lennon en Nueva York",
+       1980
+      ],
+      [
+       "🕊️",
+       "Asesinan a Isaac Rabin",
+       1995
+      ]
+     ]
+    }
+   },
+   "summary": "Space age: Apollo 13's \"Houston, we've had a problem\" 1970; Challenger disaster 1986; First crew moves into the ISS 2000; Curiosity rover la… || Shots that shook the world: Abraham Lincoln assassinated 1865; Archduke Franz Ferdinand assassinated 1914; John F. Kennedy assassinated 1963; John Lennon kil…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 35,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": "which-first",
+     "subject": "Which happened first?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "jersey-number",
+     "subject": "No. 7 — Denver Broncos quarterback famous for \"The Drive\" against Cle…"
+    },
+    {
+     "slot": 3,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": "higher-lower",
+     "subject": "Who won more NBA championships as a player?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "kind": "which-first",
+     "q": "Which happened first?",
+     "options": [
+      "Monday Night Football debuts on TV",
+      "Derek Jeter plays his final game"
+     ],
+     "a": 0,
+     "explain": "Monday Night Football began on ABC in 1970; Jeter retired in 2014."
+    },
+    {
+     "type": "text",
+     "kind": "jersey-number",
+     "visual": true,
+     "img": "sports-m01-d4-q2",
+     "q": "No. 7 — Denver Broncos quarterback famous for \"The Drive\" against Cleveland. Who?",
+     "answers": [
+      "john elway",
+      "elway"
+     ],
+     "aliases": [
+      "jon elway"
+     ],
+     "wrong": [
+      "john",
+      "broncos",
+      "denver"
+     ],
+     "explain": "John Elway; Denver retired his No. 7 in 1999."
+    },
+    {
+     "type": "mc",
+     "kind": "higher-lower",
+     "q": "Who won more NBA championships as a player?",
+     "options": [
+      "Magic Johnson",
+      "Larry Bird"
+     ],
+     "a": 0,
+     "explain": "Magic won five with the Lakers; Bird won three with the Celtics."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "kind": "which-first",
+     "q": "¿Qué pasó primero?",
+     "options": [
+      "Debuta Monday Night Football en la TV",
+      "Derek Jeter juega su último partido"
+     ],
+     "a": 0,
+     "explain": "Monday Night Football empezó en ABC en 1970; Jeter se retiró en 2014."
+    },
+    {
+     "type": "text",
+     "kind": "jersey-number",
+     "visual": true,
+     "img": "sports-m01-d4-q2",
+     "q": "N.º 7 — mariscal de campo de los Denver Broncos famoso por \"The Drive\" contra Cleveland. ¿Quién es?",
+     "answers": [
+      "john elway",
+      "elway"
+     ],
+     "aliases": [
+      "jon elway"
+     ],
+     "wrong": [
+      "john",
+      "broncos",
+      "denver"
+     ],
+     "explain": "John Elway; Denver retiró su n.º 7 en 1999."
+    },
+    {
+     "type": "mc",
+     "kind": "higher-lower",
+     "q": "¿Quién ganó más campeonatos de la NBA como jugador?",
+     "options": [
+      "Magic Johnson",
+      "Larry Bird"
+     ],
+     "a": 0,
+     "explain": "Magic ganó cinco con los Lakers; Bird ganó tres con los Celtics."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which happened first? | typed-answer: No. 7 — Denver Broncos quarterback famous for \"Th… | multiple-choice: Who won more NBA championships as a player?"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordBridge",
+   "poolIndex": 9,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "BIRD",
+     "TUB",
+     "BATH"
+    ],
+    [
+     "PINE",
+     "SAUCE",
+     "APPLE"
+    ],
+    [
+     "SCARE",
+     "BAR",
+     "CROW"
+    ],
+    [
+     "TOWN",
+     "SCHOOL",
+     "HOME"
+    ],
+    [
+     "SOUND",
+     "SUIT",
+     "TRACK"
+    ],
+    [
+     "NECK",
+     "BREAKER",
+     "TIE"
+    ]
+   ],
+   "es": [
+    [
+     "BIRD",
+     "TUB",
+     "BATH"
+    ],
+    [
+     "PINE",
+     "SAUCE",
+     "APPLE"
+    ],
+    [
+     "SCARE",
+     "BAR",
+     "CROW"
+    ],
+    [
+     "TOWN",
+     "SCHOOL",
+     "HOME"
+    ],
+    [
+     "SOUND",
+     "SUIT",
+     "TRACK"
+    ],
+    [
+     "NECK",
+     "BREAKER",
+     "TIE"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: BIRD-TUB-BATH, PINE-SAUCE-APPLE, SCARE-BAR-CROW, TOWN-SCHOOL-HOME, SOUND-SUIT-TRACK, NECK-BREAKER-TIE"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 44,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "In a family, each girl has as many brothers as sisters, but each boy has twice as many sisters as brothers. How many children are in the family?",
+     "answers": [
+      "7",
+      "seven"
+     ],
+     "aliases": [
+      "7 children",
+      "seven children",
+      "7 kids",
+      "seven kids"
+     ],
+     "wrong": [
+      "4",
+      "3",
+      "6"
+     ],
+     "explain": "4 girls and 3 boys. A girl sees 3 brothers and 3 sisters; a boy sees 4 sisters and 2 brothers"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "tf-w2-d4-fun",
+     "q": "Which orange dot is bigger?",
+     "options": [
+      "The left dot",
+      "The right dot",
+      "They are exactly the same size"
+     ],
+     "a": 1,
+     "explain": "The right dot is about 12% wider. A tight ring makes the left dot look bigger, and a wide ring makes the right one look smaller (Delboeuf illusion)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "logic",
+     "q": "En una familia, cada niña tiene tantos hermanos como hermanas, pero cada niño tiene el doble de hermanas que de hermanos. ¿Cuántos hijos hay en la familia?",
+     "answers": [
+      "7",
+      "seven",
+      "siete"
+     ],
+     "aliases": [
+      "7 children",
+      "seven children",
+      "7 kids",
+      "seven kids",
+      "7 hijos",
+      "siete hijos",
+      "7 niños",
+      "siete niños"
+     ],
+     "wrong": [
+      "4",
+      "3",
+      "6",
+      "cuatro",
+      "tres",
+      "seis"
+     ],
+     "explain": "4 niñas y 3 niños. Una niña ve 3 hermanos y 3 hermanas; un niño ve 4 hermanas y 2 hermanos"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "tf-w2-d4-fun",
+     "q": "¿Qué punto naranja es más grande?",
+     "options": [
+      "El punto de la izquierda",
+      "El punto de la derecha",
+      "Son exactamente del mismo tamaño"
+     ],
+     "a": 1,
+     "explain": "El punto de la derecha es cerca de 12% más ancho. Un anillo ajustado hace que el de la izquierda parezca más grande, y un anillo amplio hace que el de la derecha parezca más pequeño (ilusión de Delboeuf)"
+    }
+   ],
+   "summary": "Brain Teaser pool #44: logic: In a family, each girl has as many brothers as sisters… | illusion: Which orange dot is bigger?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

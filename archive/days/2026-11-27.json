@@ -1,0 +1,594 @@
+{
+ "schema": 1,
+ "date": "2026-11-27",
+ "gameNumber": 36,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 63,
+  "history": 64,
+  "sports": 62
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 63,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Niagara Falls, USA/Canada",
+      "lat": 43.08,
+      "lon": -79.07
+     },
+     {
+      "name": "Phuket, Thailand",
+      "lat": 7.88,
+      "lon": 98.39
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Cataratas del Niágara, EE. UU./Canadá",
+      "lat": 43.08,
+      "lon": -79.07
+     },
+     {
+      "name": "Phuket, Tailandia",
+      "lat": 7.88,
+      "lon": 98.39
+     }
+    ]
+   },
+   "summary": "Niagara Falls, USA/Canada + Phuket, Thailand"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 64,
+   "format": "timeline-5",
+   "theme": "Viral videos to chart-toppers",
+   "events": [
+    {
+     "emoji": "👶",
+     "event": "The \"Charlie Bit My Finger\" video is posted online",
+     "year": 2007
+    },
+    {
+     "emoji": "💜",
+     "event": "Justin Bieber releases \"Baby\"",
+     "year": 2010
+    },
+    {
+     "emoji": "🐤",
+     "event": "Flappy Bird is pulled from app stores at the height of its popularity",
+     "year": 2014
+    },
+    {
+     "emoji": "🌀",
+     "event": "Fidget spinners become the must-have toy craze",
+     "year": 2017
+    },
+    {
+     "emoji": "🚗",
+     "event": "Olivia Rodrigo releases \"drivers license\"",
+     "year": 2021
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Viral videos to chart-toppers",
+    "events": [
+     [
+      "👶",
+      "The \"Charlie Bit My Finger\" video is posted online",
+      2007
+     ],
+     [
+      "💜",
+      "Justin Bieber releases \"Baby\"",
+      2010
+     ],
+     [
+      "🐤",
+      "Flappy Bird is pulled from app stores at the height of its popularity",
+      2014
+     ],
+     [
+      "🌀",
+      "Fidget spinners become the must-have toy craze",
+      2017
+     ],
+     [
+      "🚗",
+      "Olivia Rodrigo releases \"drivers license\"",
+      2021
+     ]
+    ],
+    "explain": "\"Charlie Bit My Finger\" was posted in 2007; \"Baby\" came out Jan 18, 2010; Flappy Bird was removed Feb 10, 2014; fidget spinners took off in spring 2017; \"drivers license\" was released Jan 8, 2021."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De videos virales a éxitos musicales",
+    "events": [
+     [
+      "👶",
+      "Se publica en internet el video \"Charlie Bit My Finger\" (Charlie me mordió el dedo)",
+      2007
+     ],
+     [
+      "💜",
+      "Justin Bieber lanza \"Baby\"",
+      2010
+     ],
+     [
+      "🐤",
+      "Flappy Bird es retirado de las tiendas de apps en su mejor momento",
+      2014
+     ],
+     [
+      "🌀",
+      "Los fidget spinners se vuelven el juguete de moda que todos quieren",
+      2017
+     ],
+     [
+      "🚗",
+      "Olivia Rodrigo lanza \"drivers license\"",
+      2021
+     ]
+    ],
+    "explain": "\"Charlie Bit My Finger\" se publicó en 2007; \"Baby\" salió el 18 de enero de 2010; Flappy Bird fue retirado el 10 de febrero de 2014; los fidget spinners se pusieron de moda en la primavera de 2017; \"drivers license\" salió el 8 de enero de 2021."
+   },
+   "summary": "Viral videos to chart-toppers: The \"Charlie Bit My Finger\" video is posted online 2007; Justin Bieber releases \"Baby\" 2010; Flappy Bird is pulled from app stores at the height of its popularity 2014; Fidget spinners become the must-have toy craze 2017; Olivia Rodrigo releases \"drivers lice…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 62,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which pop star calls her fans her \"Little Monsters\"?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which Iowa star became NCAA Division I basketball's all-time leading…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Conor McGregor"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which pop star calls her fans her \"Little Monsters\"?",
+     "options": [
+      "Billie Eilish",
+      "Lady Gaga",
+      "Selena Gomez",
+      "Harry Styles"
+     ],
+     "a": 1,
+     "explain": "Lady Gaga calls her fans \"Little Monsters\", and they call her \"Mother Monster\"."
+    },
+    {
+     "type": "text",
+     "q": "Which Iowa star became NCAA Division I basketball's all-time leading scorer in 2024?",
+     "answers": [
+      "caitlin clark",
+      "clark"
+     ],
+     "aliases": [
+      "caitlyn clark",
+      "katelyn clark",
+      "kaitlin clark",
+      "kaitlyn clark",
+      "caitlin clarke",
+      "caitlyn clarke",
+      "catlin clark",
+      "caitlin clerk",
+      "katie clark",
+      "kaitlin clarke",
+      "caitlin elizabeth clark",
+      "clarke"
+     ],
+     "wrong": [
+      "angel reese",
+      "paige bueckers",
+      "aja wilson",
+      "sabrina ionescu"
+     ],
+     "noFirstName": true,
+     "explain": "Caitlin Clark passed Pete Maravich in March 2024 to become NCAA Division I's all-time leading scorer."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this combat-sports superstar.",
+     "clues": [
+      "He is an Irish mixed-martial-arts star who became one of the world's biggest combat-sports celebrities.",
+      "He held titles in two weight classes at the same time and became the biggest pay-per-view star in MMA history.",
+      "His nickname is \"The Notorious.\""
+     ],
+     "answer": "Conor McGregor",
+     "accept": [
+      "Conor McGregor",
+      "Connor McGregor",
+      "Conor MacGregor",
+      "Connor MacGregor",
+      "McGregor",
+      "MacGregor",
+      "Conor McGreggor",
+      "Connor McGreggor",
+      "Conor McGregar",
+      "Conner McGregor",
+      "Conor McGregory"
+     ],
+     "noFirstName": true,
+     "explain": "Conor McGregor, nicknamed \"The Notorious,\" held titles in two weight classes at the same time and became the biggest pay-per-view star in MMA history."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué estrella del pop llama a sus fans sus \"Little Monsters\" (Pequeños Monstruos)?",
+     "options": [
+      "Billie Eilish",
+      "Lady Gaga",
+      "Selena Gomez",
+      "Harry Styles"
+     ],
+     "a": 1,
+     "explain": "Lady Gaga llama a sus fans \"Little Monsters\" y ellos la llaman \"Mother Monster\"."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué estrella de Iowa se convirtió en 2024 en la máxima anotadora de todos los tiempos del baloncesto de la División I de la NCAA?",
+     "answers": [
+      "caitlin clark",
+      "clark"
+     ],
+     "aliases": [
+      "caitlyn clark",
+      "katelyn clark",
+      "kaitlin clark",
+      "kaitlyn clark",
+      "caitlin clarke",
+      "caitlyn clarke",
+      "catlin clark",
+      "caitlin clerk",
+      "katie clark",
+      "kaitlin clarke",
+      "caitlin elizabeth clark",
+      "clarke"
+     ],
+     "wrong": [
+      "angel reese",
+      "paige bueckers",
+      "aja wilson",
+      "sabrina ionescu"
+     ],
+     "noFirstName": true,
+     "explain": "Caitlin Clark superó a Pete Maravich en marzo de 2024 y se convirtió en la máxima anotadora de todos los tiempos de la División I de la NCAA."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta superestrella de los deportes de combate.",
+     "clues": [
+      "Es una estrella irlandesa de las artes marciales mixtas que se convirtió en una de las mayores celebridades del combate en el mundo.",
+      "Tuvo títulos en dos categorías de peso al mismo tiempo y se convirtió en la mayor estrella de pago por evento en la historia de las MMA.",
+      "Su apodo es \"The Notorious\"."
+     ],
+     "answer": "Conor McGregor",
+     "accept": [
+      "Conor McGregor",
+      "Connor McGregor",
+      "Conor MacGregor",
+      "Connor MacGregor",
+      "McGregor",
+      "MacGregor",
+      "Conor McGreggor",
+      "Connor McGreggor",
+      "Conor McGregar",
+      "Conner McGregor",
+      "Conor McGregory"
+     ],
+     "noFirstName": true,
+     "explain": "Conor McGregor, apodado \"The Notorious\", tuvo títulos en dos categorías de peso al mismo tiempo y se convirtió en la mayor estrella de pago por evento en la historia de las MMA."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which pop star calls her fans her \"Little Monster… | typed-answer: Which Iowa star became NCAA Division I basketball… | reveal-ladder: Conor McGregor"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "fresh-queue",
+   "poolList": "anagram",
+   "poolIndex": 4,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "FOREST",
+    "valid": [
+     "fetors",
+     "forest",
+     "fortes",
+     "foster",
+     "softer",
+     "fetor",
+     "fores",
+     "forte",
+     "forts",
+     "frets",
+     "froes",
+     "frost",
+     "ofter",
+     "roset",
+     "rotes",
+     "store",
+     "tores",
+     "torse",
+     "efts",
+     "eros",
+     "erst",
+     "fets",
+     "foes",
+     "fore",
+     "fort",
+     "fret",
+     "froe",
+     "ores",
+     "orts",
+     "refs",
+     "reft",
+     "rest",
+     "rets",
+     "roes",
+     "rose",
+     "rote",
+     "rots",
+     "serf",
+     "soft",
+     "sore",
+     "sort",
+     "toes",
+     "tore",
+     "tors",
+     "tref",
+     "efs",
+     "eft",
+     "ers",
+     "fer",
+     "fet",
+     "foe",
+     "for",
+     "fro",
+     "oes",
+     "oft",
+     "ore",
+     "ors",
+     "ort",
+     "ose",
+     "ref",
+     "res",
+     "ret",
+     "roe",
+     "rot",
+     "ser",
+     "set",
+     "sot",
+     "toe",
+     "tor"
+    ],
+    "common": [
+     "forest",
+     "foster",
+     "softer",
+     "fetor",
+     "forte",
+     "forts",
+     "frets",
+     "frost",
+     "store",
+     "fore",
+     "fort",
+     "fret",
+     "foes",
+     "rest",
+     "rose",
+     "rote",
+     "rots",
+     "serf",
+     "soft",
+     "sore",
+     "sort",
+     "toes",
+     "tore",
+     "for",
+     "foe",
+     "oft",
+     "ore",
+     "rot",
+     "set",
+     "toe",
+     "ref"
+    ]
+   },
+   "es": {
+    "letters": "FOREST",
+    "valid": [
+     "fetors",
+     "forest",
+     "fortes",
+     "foster",
+     "softer",
+     "fetor",
+     "fores",
+     "forte",
+     "forts",
+     "frets",
+     "froes",
+     "frost",
+     "ofter",
+     "roset",
+     "rotes",
+     "store",
+     "tores",
+     "torse",
+     "efts",
+     "eros",
+     "erst",
+     "fets",
+     "foes",
+     "fore",
+     "fort",
+     "fret",
+     "froe",
+     "ores",
+     "orts",
+     "refs",
+     "reft",
+     "rest",
+     "rets",
+     "roes",
+     "rose",
+     "rote",
+     "rots",
+     "serf",
+     "soft",
+     "sore",
+     "sort",
+     "toes",
+     "tore",
+     "tors",
+     "tref",
+     "efs",
+     "eft",
+     "ers",
+     "fer",
+     "fet",
+     "foe",
+     "for",
+     "fro",
+     "oes",
+     "oft",
+     "ore",
+     "ors",
+     "ort",
+     "ose",
+     "ref",
+     "res",
+     "ret",
+     "roe",
+     "rot",
+     "ser",
+     "set",
+     "sot",
+     "toe",
+     "tor"
+    ],
+    "common": [
+     "forest",
+     "foster",
+     "softer",
+     "fetor",
+     "forte",
+     "forts",
+     "frets",
+     "frost",
+     "store",
+     "fore",
+     "fort",
+     "fret",
+     "foes",
+     "rest",
+     "rose",
+     "rote",
+     "rots",
+     "serf",
+     "soft",
+     "sore",
+     "sort",
+     "toes",
+     "tore",
+     "for",
+     "foe",
+     "oft",
+     "ore",
+     "rot",
+     "set",
+     "toe",
+     "ref"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters FOREST"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Cup Shuffle + Track the Dot",
+    "points": 1000,
+    "plan": {
+     "first": "cups",
+     "firstPts": 375,
+     "path": 0,
+     "pathPlay": null,
+     "cups": 375,
+     "track": [
+      250,
+      375
+     ],
+     "cap": 1000,
+     "scale": 1,
+     "dayTotal": null,
+     "tier": 2,
+     "n": 3,
+     "moves": 16,
+     "ms": 260,
+     "feints": null,
+     "trackPlay": [
+      {
+       "dots": 7,
+       "targets": 1,
+       "speed": 240,
+       "secs": 5.5
+      },
+      {
+       "dots": 8,
+       "targets": 2,
+       "speed": 230,
+       "secs": 6
+      }
+     ],
+     "noTrack": false,
+     "dotsOnly": false,
+     "partial": null
+    }
+   },
+   "summary": "Cup Shuffle + Track the Dot (1,000)",
+   "slotName": "Brain Teaser"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

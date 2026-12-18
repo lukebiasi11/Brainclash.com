@@ -1,0 +1,456 @@
+{
+ "schema": 1,
+ "date": "2026-11-25",
+ "gameNumber": 34,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 61,
+  "history": 62,
+  "sports": 60
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 61,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Hudson Bay, Canada",
+      "lat": 60,
+      "lon": -85
+     },
+     {
+      "name": "Mont-Saint-Michel, France",
+      "lat": 48.64,
+      "lon": -1.51
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Bahía de Hudson, Canadá",
+      "lat": 60,
+      "lon": -85
+     },
+     {
+      "name": "Mont-Saint-Michel, Francia",
+      "lat": 48.64,
+      "lon": -1.51
+     }
+    ]
+   },
+   "summary": "Hudson Bay, Canada + Mont-Saint-Michel, France"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 62,
+   "format": "timeline-5",
+   "theme": "Hits everyone remembers",
+   "events": [
+    {
+     "emoji": "🎒",
+     "event": "High School Musical premieres on TV",
+     "year": 2006
+    },
+    {
+     "emoji": "⚽",
+     "event": "Shakira's \"Waka Waka\" becomes the official World Cup song",
+     "year": 2010
+    },
+    {
+     "emoji": "🕺",
+     "event": "The \"Harlem Shake\" dance video craze goes viral",
+     "year": 2013
+    },
+    {
+     "emoji": "🎶",
+     "event": "Luis Fonsi and Daddy Yankee release \"Despacito\"",
+     "year": 2017
+    },
+    {
+     "emoji": "🦑",
+     "event": "Squid Game premieres and becomes a worldwide hit",
+     "year": 2021
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Hits everyone remembers",
+    "events": [
+     [
+      "🎒",
+      "High School Musical premieres on TV",
+      2006
+     ],
+     [
+      "⚽",
+      "Shakira's \"Waka Waka\" becomes the official World Cup song",
+      2010
+     ],
+     [
+      "🕺",
+      "The \"Harlem Shake\" dance video craze goes viral",
+      2013
+     ],
+     [
+      "🎶",
+      "Luis Fonsi and Daddy Yankee release \"Despacito\"",
+      2017
+     ],
+     [
+      "🦑",
+      "Squid Game premieres and becomes a worldwide hit",
+      2021
+     ]
+    ],
+    "explain": "High School Musical aired Jan 20, 2006; \"Waka Waka\" was released May 7, 2010 for the 2010 World Cup; the Harlem Shake went viral in Feb 2013; \"Despacito\" came out Jan 13, 2017; Squid Game premiered Sept 17, 2021."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Éxitos que todos recuerdan",
+    "events": [
+     [
+      "🎒",
+      "Se estrena en televisión High School Musical",
+      2006
+     ],
+     [
+      "⚽",
+      "\"Waka Waka\" de Shakira se convierte en la canción oficial del Mundial",
+      2010
+     ],
+     [
+      "🕺",
+      "Se vuelve viral la moda de los videos de baile del \"Harlem Shake\"",
+      2013
+     ],
+     [
+      "🎶",
+      "Luis Fonsi y Daddy Yankee lanzan \"Despacito\"",
+      2017
+     ],
+     [
+      "🦑",
+      "Se estrena El juego del calamar y se vuelve un éxito mundial",
+      2021
+     ]
+    ],
+    "explain": "High School Musical se estrenó el 20 de enero de 2006; \"Waka Waka\" salió el 7 de mayo de 2010 para el Mundial de 2010; el Harlem Shake se hizo viral en febrero de 2013; \"Despacito\" salió el 13 de enero de 2017; El juego del calamar se estrenó el 17 de septiembre de 2021."
+   },
+   "summary": "Hits everyone remembers: High School Musical premieres on TV 2006; Shakira's \"Waka Waka\" becomes the official World Cup song 2010; The \"Harlem Shake\" dance video craze goes viral 2013; Luis Fonsi and Daddy Yankee release \"Despacito\" 2017; Squid Game premieres and becomes a worldwide…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 60,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which superstar singer's fans call themselves the \"BeyHive\"?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which NBA star holds the record for the most three-pointers made in a…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Canelo Álvarez"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which superstar singer's fans call themselves the \"BeyHive\"?",
+     "options": [
+      "Adele",
+      "Dua Lipa",
+      "Beyoncé",
+      "Ariana Grande"
+     ],
+     "a": 2,
+     "explain": "Beyoncé's fan base is known as the BeyHive."
+    },
+    {
+     "type": "text",
+     "q": "Which NBA star holds the record for the most three-pointers made in a career?",
+     "answers": [
+      "stephen curry",
+      "steph curry",
+      "curry"
+     ],
+     "aliases": [
+      "stephan curry",
+      "stefan curry",
+      "steven curry",
+      "stephen currie",
+      "steph currie",
+      "stef curry",
+      "steph cury",
+      "stephen cury",
+      "wardell stephen curry",
+      "chef curry"
+     ],
+     "wrong": [
+      "ray allen",
+      "reggie miller",
+      "klay thompson",
+      "seth curry",
+      "dell curry"
+     ],
+     "explain": "Stephen Curry passed Ray Allen in December 2021 to become the NBA's all-time leader in three-pointers made."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this boxing superstar.",
+     "clues": [
+      "Born in Mexico in 1990, he has won world titles in four weight classes.",
+      "In 2021 he became the first undisputed super middleweight champion in boxing history.",
+      "His nickname comes from the Spanish for cinnamon, a nod to his red hair."
+     ],
+     "answer": "Canelo Álvarez",
+     "accept": [
+      "Canelo Álvarez",
+      "Canelo Alvarez",
+      "Canelo",
+      "Saúl Álvarez",
+      "Saul Alvarez",
+      "Saúl Canelo Álvarez",
+      "Saul Canelo Alvarez",
+      "Alvarez",
+      "Álvarez",
+      "Canelo Alvares",
+      "Canello Alvarez",
+      "Canelo Alvarz",
+      "Saul Alvares"
+     ],
+     "explain": "Saúl \"Canelo\" Álvarez has held world titles in four weight classes and in 2021 became the first undisputed super middleweight champion."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Los fans de qué superestrella de la música se hacen llamar la \"BeyHive\"?",
+     "options": [
+      "Adele",
+      "Dua Lipa",
+      "Beyoncé",
+      "Ariana Grande"
+     ],
+     "a": 2,
+     "explain": "Los fans de Beyoncé se conocen como la BeyHive."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué estrella de la NBA tiene el récord de más triples anotados en su carrera?",
+     "answers": [
+      "stephen curry",
+      "steph curry",
+      "curry"
+     ],
+     "aliases": [
+      "stephan curry",
+      "stefan curry",
+      "steven curry",
+      "stephen currie",
+      "steph currie",
+      "stef curry",
+      "steph cury",
+      "stephen cury",
+      "wardell stephen curry",
+      "chef curry"
+     ],
+     "wrong": [
+      "ray allen",
+      "reggie miller",
+      "klay thompson",
+      "seth curry",
+      "dell curry"
+     ],
+     "explain": "Stephen Curry superó a Ray Allen en diciembre de 2021 y se convirtió en el líder histórico de la NBA en triples anotados."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta superestrella del boxeo.",
+     "clues": [
+      "Nació en México en 1990 y ha ganado títulos mundiales en cuatro categorías de peso.",
+      "En 2021 se convirtió en el primer campeón indiscutido de peso supermediano de la historia del boxeo.",
+      "Su famoso apodo viene de \"canela\", por su cabello rojizo."
+     ],
+     "answer": "Canelo Álvarez",
+     "accept": [
+      "Canelo Álvarez",
+      "Canelo Alvarez",
+      "Canelo",
+      "Saúl Álvarez",
+      "Saul Alvarez",
+      "Saúl Canelo Álvarez",
+      "Saul Canelo Alvarez",
+      "Alvarez",
+      "Álvarez",
+      "Canelo Alvares",
+      "Canello Alvarez",
+      "Canelo Alvarz",
+      "Saul Alvares"
+     ],
+     "explain": "Saúl \"Canelo\" Álvarez ha sido campeón mundial en cuatro categorías y en 2021 se convirtió en el primer campeón indiscutido de peso supermediano."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which superstar singer's fans call themselves the… | typed-answer: Which NBA star holds the record for the most thre… | reveal-ladder: Canelo Álvarez"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "fresh-queue",
+   "poolList": "connections",
+   "poolIndex": 4,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Musical instruments",
+      "words": [
+       "TRUMPET",
+       "HARP",
+       "DRUM"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Pasta shapes",
+      "words": [
+       "PENNE",
+       "FUSILLI",
+       "ORZO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Greek letters",
+      "words": [
+       "DELTA",
+       "SIGMA",
+       "OMEGA"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Musical instruments",
+      "words": [
+       "TRUMPET",
+       "HARP",
+       "DRUM"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Pasta shapes",
+      "words": [
+       "PENNE",
+       "FUSILLI",
+       "ORZO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Greek letters",
+      "words": [
+       "DELTA",
+       "SIGMA",
+       "OMEGA"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Musical instruments (TRUMPET/HARP/DRUM); Pasta shapes (PENNE/FUSILLI/ORZO); Greek letters (DELTA/SIGMA/OMEGA)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "fresh-queue",
+   "poolList": "thinkFast",
+   "poolIndex": 26,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "What is the sum of the interior angles of a hexagon, in degrees?",
+     "answers": [
+      "720",
+      "720 degrees"
+     ],
+     "explain": "(6 − 2) × 180"
+    },
+    {
+     "q": "A doctor gives you 3 pills and says to take one every half hour, starting now. How many minutes until all are taken?",
+     "answers": [
+      "60",
+      "60 minutes",
+      "sixty"
+     ],
+     "explain": "Pills at 0, 30 and 60 minutes"
+    }
+   ],
+   "es": [
+    {
+     "q": "What is the sum of the interior angles of a hexagon, in degrees?",
+     "answers": [
+      "720",
+      "720 degrees"
+     ],
+     "explain": "(6 − 2) × 180"
+    },
+    {
+     "q": "A doctor gives you 3 pills and says to take one every half hour, starting now. How many minutes until all are taken?",
+     "answers": [
+      "60",
+      "60 minutes",
+      "sixty"
+     ],
+     "explain": "Pills at 0, 30 and 60 minutes"
+    }
+   ],
+   "summary": "Brain Teaser pool #26: q: What is the sum of the interior angles of a hexagon, i… | q: A doctor gives you 3 pills and says to take one every…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

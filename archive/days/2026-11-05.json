@@ -1,0 +1,590 @@
+{
+ "schema": 1,
+ "date": "2026-11-05",
+ "gameNumber": 14,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 36,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Yerevan, Armenia",
+      "lat": 40.18,
+      "lon": 44.51
+     },
+     {
+      "name": "Seattle, Washington, USA",
+      "lat": 47.61,
+      "lon": -122.33
+     }
+    ],
+    "mc": {
+     "q": "Which country is shaped like a boot?",
+     "options": [
+      "Spain",
+      "Greece",
+      "Italy",
+      "Portugal"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Ereván, Armenia",
+      "lat": 40.18,
+      "lon": 44.51
+     },
+     {
+      "name": "Seattle, Washington, EE. UU.",
+      "lat": 47.61,
+      "lon": -122.33
+     }
+    ],
+    "mc": {
+     "q": "¿Qué país tiene forma de bota?",
+     "options": [
+      "España",
+      "Grecia",
+      "Italia",
+      "Portugal"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Yerevan, Armenia + Seattle, Washington, USA"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 36,
+   "format": "two-timelines",
+   "theme": "Disney movies / Art moments",
+   "events": [
+    {
+     "emoji": "👠",
+     "event": "Disney's Cinderella released",
+     "year": 1950
+    },
+    {
+     "emoji": "☂️",
+     "event": "Mary Poppins released",
+     "year": 1964
+    },
+    {
+     "emoji": "🧞",
+     "event": "Disney's Aladdin released",
+     "year": 1992
+    },
+    {
+     "emoji": "❄️",
+     "event": "Frozen released",
+     "year": 2013
+    },
+    {
+     "emoji": "🍞",
+     "event": "Leonardo finishes The Last Supper",
+     "year": 1498
+    },
+    {
+     "emoji": "🌙",
+     "event": "Rembrandt paints The Night Watch",
+     "year": 1642
+    },
+    {
+     "emoji": "👨‍🌾",
+     "event": "Grant Wood paints American Gothic",
+     "year": 1930
+    },
+    {
+     "emoji": "🥫",
+     "event": "Warhol shows his Campbell's Soup Cans",
+     "year": 1962
+    },
+    {
+     "emoji": "🖌️",
+     "event": "Bob Ross's The Joy of Painting premieres",
+     "year": 1983
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Disney movies",
+     "events": [
+      [
+       "👠",
+       "Disney's Cinderella released",
+       1950
+      ],
+      [
+       "☂️",
+       "Mary Poppins released",
+       1964
+      ],
+      [
+       "🧞",
+       "Disney's Aladdin released",
+       1992
+      ],
+      [
+       "❄️",
+       "Frozen released",
+       2013
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Art moments",
+     "events": [
+      [
+       "🍞",
+       "Leonardo finishes The Last Supper",
+       1498
+      ],
+      [
+       "🌙",
+       "Rembrandt paints The Night Watch",
+       1642
+      ],
+      [
+       "👨‍🌾",
+       "Grant Wood paints American Gothic",
+       1930
+      ],
+      [
+       "🥫",
+       "Warhol shows his Campbell's Soup Cans",
+       1962
+      ],
+      [
+       "🖌️",
+       "Bob Ross's The Joy of Painting premieres",
+       1983
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Películas de Disney",
+     "events": [
+      [
+       "👠",
+       "Se estrena La Cenicienta de Disney",
+       1950
+      ],
+      [
+       "☂️",
+       "Se estrena Mary Poppins",
+       1964
+      ],
+      [
+       "🧞",
+       "Se estrena Aladdín de Disney",
+       1992
+      ],
+      [
+       "❄️",
+       "Se estrena Frozen",
+       2013
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Momentos del arte",
+     "events": [
+      [
+       "🍞",
+       "Leonardo termina La última cena",
+       1498
+      ],
+      [
+       "🌙",
+       "Rembrandt pinta La ronda de noche",
+       1642
+      ],
+      [
+       "👨‍🌾",
+       "Grant Wood pinta Gótico americano",
+       1930
+      ],
+      [
+       "🥫",
+       "Warhol expone sus Latas de sopa Campbell",
+       1962
+      ],
+      [
+       "🖌️",
+       "Se estrena El placer de pintar de Bob Ross",
+       1983
+      ]
+     ]
+    }
+   },
+   "summary": "Disney movies: Disney's Cinderella released 1950; Mary Poppins released 1964; Disney's Aladdin released 1992; Frozen released 2013 || Art moments: Leonardo finishes The Last Supper 1498; Rembrandt paints The Night Watch 1642; Grant Wood paints American Gothic 1930; Warhol sho…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 36,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "fill",
+     "subject": "In ten-pin bowling, what is a perfect game score?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "stat-chart",
+     "subject": "This bar shows 714 career home runs, the MLB record until 1974, set b…"
+    },
+    {
+     "slot": 3,
+     "style": "bracket",
+     "type": "bracket",
+     "kind": "bracket",
+     "subject": "A last-second field goal went wide right. Who won Super Bowl XXV?"
+    }
+   ],
+   "en": [
+    {
+     "type": "text",
+     "kind": "fill",
+     "q": "In ten-pin bowling, what is a perfect game score?",
+     "answers": [
+      "300",
+      "three hundred"
+     ],
+     "aliases": [
+      "300 points",
+      "300 pins"
+     ],
+     "wrong": [
+      "200",
+      "100",
+      "250",
+      "1000"
+     ],
+     "explain": "Twelve strikes in a row = 300."
+    },
+    {
+     "type": "text",
+     "kind": "stat-chart",
+     "visual": true,
+     "img": "sports-m01-d5-q2",
+     "q": "This bar shows 714 career home runs, the MLB record until 1974, set by the Red Sox-turned-Yankees slugger. Who?",
+     "answers": [
+      "babe ruth",
+      "ruth"
+     ],
+     "aliases": [
+      "george herman ruth",
+      "the babe",
+      "babe"
+     ],
+     "wrong": [
+      "hank aaron",
+      "aaron",
+      "barry bonds"
+     ],
+     "explain": "Babe Ruth hit 714 home runs (1914–1935); Hank Aaron passed him in 1974."
+    },
+    {
+     "type": "bracket",
+     "kind": "bracket",
+     "round": "Super Bowl XXV (January 1991)",
+     "q": "A last-second field goal went wide right. Who won Super Bowl XXV?",
+     "matchup": [
+      "Bills",
+      "Giants"
+     ],
+     "a": 1,
+     "explain": "The New York Giants beat the Buffalo Bills 20–19."
+    }
+   ],
+   "es": [
+    {
+     "type": "text",
+     "kind": "fill",
+     "q": "En el boliche (bolos de diez pinos), ¿cuál es la puntuación de un juego perfecto?",
+     "answers": [
+      "300",
+      "three hundred",
+      "trescientos"
+     ],
+     "aliases": [
+      "300 points",
+      "300 pins",
+      "300 puntos",
+      "300 pinos",
+      "trescientos puntos",
+      "300 bolos"
+     ],
+     "wrong": [
+      "200",
+      "100",
+      "250",
+      "1000",
+      "doscientos",
+      "cien",
+      "mil"
+     ],
+     "explain": "Doce chuzas (strikes) seguidas = 300."
+    },
+    {
+     "type": "text",
+     "kind": "stat-chart",
+     "visual": true,
+     "img": "sports-m01-d5-q2",
+     "q": "Esta barra muestra 714 jonrones en la carrera, el récord de MLB hasta 1974, del cañonero que pasó de los Medias Rojas a los Yankees. ¿Quién es?",
+     "answers": [
+      "babe ruth",
+      "ruth"
+     ],
+     "aliases": [
+      "george herman ruth",
+      "the babe",
+      "babe",
+      "el bambino",
+      "bambino"
+     ],
+     "wrong": [
+      "hank aaron",
+      "aaron",
+      "barry bonds"
+     ],
+     "explain": "Babe Ruth conectó 714 jonrones (1914–1935); Hank Aaron lo superó en 1974."
+    },
+    {
+     "type": "bracket",
+     "kind": "bracket",
+     "round": "Super Bowl XXV (enero de 1991)",
+     "q": "Un gol de campo en el último segundo se fue desviado a la derecha. ¿Quién ganó el Super Bowl XXV?",
+     "matchup": [
+      "Bills",
+      "Giants"
+     ],
+     "a": 1,
+     "explain": "Los New York Giants vencieron 20–19 a los Buffalo Bills."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "typed-answer: In ten-pin bowling, what is a perfect game score? | typed-answer: This bar shows 714 career home runs, the MLB reco… | bracket: A last-second field goal went wide right. Who won…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "connections",
+   "poolIndex": 9,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Ocean animals",
+      "words": [
+       "SHARK",
+       "SEAL",
+       "WALRUS"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "NBA team names",
+      "words": [
+       "HEAT",
+       "MAGIC",
+       "JAZZ"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___fish",
+      "words": [
+       "STAR",
+       "SWORD",
+       "GOLD"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Animales del mar",
+      "words": [
+       "TIBURÓN",
+       "FOCA",
+       "MORSA"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Equipos de la NBA",
+      "words": [
+       "HEAT",
+       "MAGIC",
+       "JAZZ"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Pez ___",
+      "words": [
+       "ESPADA",
+       "PAYASO",
+       "GLOBO"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Ocean animals (SHARK/SEAL/WALRUS); NBA team names (HEAT/MAGIC/JAZZ); ___fish (STAR/SWORD/GOLD)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 45,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "math",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "Half of a number is 8 more than a quarter of it. What is the number?",
+     "answers": [
+      "32",
+      "thirty two"
+     ],
+     "aliases": [
+      "thirtytwo",
+      "thirty-two"
+     ],
+     "wrong": [
+      "16",
+      "8",
+      "24"
+     ],
+     "explain": "Half minus a quarter is a quarter, so a quarter is 8 and the number is 32. Check: 16 = 8 + 8"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "I have hands but I can't clap, and a face but I can't smile. What am I?",
+     "answers": [
+      "clock",
+      "a clock"
+     ],
+     "aliases": [
+      "clocks",
+      "the clock",
+      "watch",
+      "a watch",
+      "wristwatch",
+      "wall clock",
+      "alarm clock",
+      "clock face"
+     ],
+     "wrong": [
+      "lock",
+      "cloak"
+     ],
+     "explain": "A clock (a watch works too)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "La mitad de un número es 8 más que la cuarta parte del mismo número. ¿Cuál es el número?",
+     "answers": [
+      "32",
+      "thirty two",
+      "treinta y dos"
+     ],
+     "aliases": [
+      "thirtytwo",
+      "thirty-two"
+     ],
+     "wrong": [
+      "16",
+      "8",
+      "24",
+      "dieciséis",
+      "ocho"
+     ],
+     "explain": "La mitad menos la cuarta parte es una cuarta parte, así que la cuarta parte es 8 y el número es 32. Comprobación: 16 = 8 + 8"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "Tengo manecillas pero no puedo aplaudir, y cara pero no puedo sonreír. ¿Qué soy?",
+     "answers": [
+      "reloj",
+      "un reloj",
+      "el reloj",
+      "clock",
+      "a clock"
+     ],
+     "aliases": [
+      "relojes",
+      "reloj de pared",
+      "reloj de pulsera",
+      "despertador",
+      "clocks",
+      "the clock",
+      "watch",
+      "a watch",
+      "wristwatch",
+      "wall clock",
+      "alarm clock",
+      "clock face"
+     ],
+     "wrong": [
+      "lock",
+      "cloak",
+      "rojo",
+      "reja"
+     ],
+     "explain": "Un reloj (también vale reloj de pulsera)"
+    }
+   ],
+   "summary": "Brain Teaser pool #45: math: Half of a number is 8 more than a quarter of it. What… | riddle: I have hands but I can't clap, and a face but I can't…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

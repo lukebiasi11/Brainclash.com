@@ -1,0 +1,635 @@
+{
+ "schema": 1,
+ "date": "2026-11-06",
+ "gameNumber": 15,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 37,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Skopje, North Macedonia",
+      "lat": 42,
+      "lon": 21.43
+     },
+     {
+      "name": "La Paz, Bolivia",
+      "lat": -16.5,
+      "lon": -68.13
+     }
+    ],
+    "mc": {
+     "q": "The Matterhorn straddles the border of Switzerland and which country?",
+     "options": [
+      "Austria",
+      "France",
+      "Italy",
+      "Germany"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Skopie, Macedonia del Norte",
+      "lat": 42,
+      "lon": 21.43
+     },
+     {
+      "name": "La Paz, Bolivia",
+      "lat": -16.5,
+      "lon": -68.13
+     }
+    ],
+    "mc": {
+     "q": "El Cervino (Matterhorn) está en la frontera entre Suiza y ¿qué otro país?",
+     "options": [
+      "Austria",
+      "Francia",
+      "Italia",
+      "Alemania"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Skopje, North Macedonia + La Paz, Bolivia"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 37,
+   "format": "two-timelines",
+   "theme": "Modern America / War and peace",
+   "events": [
+    {
+     "emoji": "🚫",
+     "event": "Prohibition begins",
+     "year": 1920
+    },
+    {
+     "emoji": "🚌",
+     "event": "Rosa Parks arrested in Montgomery",
+     "year": 1955
+    },
+    {
+     "emoji": "✋",
+     "event": "Nixon resigns the presidency",
+     "year": 1974
+    },
+    {
+     "emoji": "🏙️",
+     "event": "September 11 attacks",
+     "year": 2001
+    },
+    {
+     "emoji": "🕊️",
+     "event": "American Civil War ends",
+     "year": 1865
+    },
+    {
+     "emoji": "🎖️",
+     "event": "World War I ends",
+     "year": 1918
+    },
+    {
+     "emoji": "⚔️",
+     "event": "World War II begins in Europe",
+     "year": 1939
+    },
+    {
+     "emoji": "🇫🇰",
+     "event": "Falklands War",
+     "year": 1982
+    },
+    {
+     "emoji": "🏜️",
+     "event": "Iraq War begins",
+     "year": 2003
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Modern America",
+     "events": [
+      [
+       "🚫",
+       "Prohibition begins",
+       1920
+      ],
+      [
+       "🚌",
+       "Rosa Parks arrested in Montgomery",
+       1955
+      ],
+      [
+       "✋",
+       "Nixon resigns the presidency",
+       1974
+      ],
+      [
+       "🏙️",
+       "September 11 attacks",
+       2001
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "War and peace",
+     "events": [
+      [
+       "🕊️",
+       "American Civil War ends",
+       1865
+      ],
+      [
+       "🎖️",
+       "World War I ends",
+       1918
+      ],
+      [
+       "⚔️",
+       "World War II begins in Europe",
+       1939
+      ],
+      [
+       "🇫🇰",
+       "Falklands War",
+       1982
+      ],
+      [
+       "🏜️",
+       "Iraq War begins",
+       2003
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Estados Unidos moderno",
+     "events": [
+      [
+       "🚫",
+       "Comienza la Ley Seca",
+       1920
+      ],
+      [
+       "🚌",
+       "Arrestan a Rosa Parks en Montgomery",
+       1955
+      ],
+      [
+       "✋",
+       "Nixon renuncia a la presidencia",
+       1974
+      ],
+      [
+       "🏙️",
+       "Atentados del 11 de septiembre",
+       2001
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Guerra y paz",
+     "events": [
+      [
+       "🕊️",
+       "Termina la Guerra Civil de EE. UU.",
+       1865
+      ],
+      [
+       "🎖️",
+       "Termina la Primera Guerra Mundial",
+       1918
+      ],
+      [
+       "⚔️",
+       "Empieza la Segunda Guerra Mundial en Europa",
+       1939
+      ],
+      [
+       "🇫🇰",
+       "Guerra de las Malvinas",
+       1982
+      ],
+      [
+       "🏜️",
+       "Empieza la Guerra de Irak",
+       2003
+      ]
+     ]
+    }
+   },
+   "summary": "Modern America: Prohibition begins 1920; Rosa Parks arrested in Montgomery 1955; Nixon resigns the presidency 1974; September 11 attacks 2001 || War and peace: American Civil War ends 1865; World War I ends 1918; World War II begins in Europe 1939; Falklands War 1982; Iraq War begins 2003"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 37,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "guess",
+     "type": "guess",
+     "kind": "year-guess",
+     "subject": "In what year did Atlanta host the Summer Olympics?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "moment",
+     "subject": "Diagram: 1988 World Series Game 1, bottom of the 9th — a limping Dodg…"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each legend to their record."
+    }
+   ],
+   "en": [
+    {
+     "type": "guess",
+     "kind": "year-guess",
+     "q": "In what year did Atlanta host the Summer Olympics?",
+     "answer": 1996,
+     "unit": "year",
+     "exactYear": true,
+     "explain": "Atlanta 1996, the Centennial Olympic Games."
+    },
+    {
+     "type": "text",
+     "kind": "moment",
+     "visual": true,
+     "img": "sports-m01-d6-q2",
+     "q": "Diagram: 1988 World Series Game 1, bottom of the 9th — a limping Dodgers pinch-hitter's ball arcs over the right-field wall. Who hit it?",
+     "answers": [
+      "kirk gibson",
+      "gibson"
+     ],
+     "aliases": [
+      "kurt gibson"
+     ],
+     "wrong": [
+      "kirk"
+     ],
+     "explain": "Kirk Gibson's walk-off homer in Game 1 (October 15, 1988)."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Match each legend to their record.",
+     "left": [
+      "Jerry Rice",
+      "Martina Navratilova",
+      "Ted Williams",
+      "Kobe Bryant"
+     ],
+     "right": [
+      "81 points in one game",
+      "Nine Wimbledon singles titles",
+      ".406 batting average in 1941",
+      "Most career receiving yards"
+     ],
+     "pairs": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "explain": "Rice 22,895 receiving yards; Navratilova nine Wimbledon singles titles; Williams .406 (1941); Kobe 81 points (2006)."
+    }
+   ],
+   "es": [
+    {
+     "type": "guess",
+     "kind": "year-guess",
+     "q": "¿En qué año fue Atlanta sede de los Juegos Olímpicos de verano?",
+     "answer": 1996,
+     "unit": "año",
+     "exactYear": true,
+     "explain": "Atlanta 1996, los Juegos Olímpicos del Centenario."
+    },
+    {
+     "type": "text",
+     "kind": "moment",
+     "visual": true,
+     "img": "sports-m01-d6-q2",
+     "q": "Diagrama: Serie Mundial de 1988, Juego 1, parte baja de la 9.ª — un bateador emergente de los Dodgers, cojeando, manda la pelota por encima de la barda del jardín derecho. ¿Quién la bateó?",
+     "answers": [
+      "kirk gibson",
+      "gibson"
+     ],
+     "aliases": [
+      "kurt gibson"
+     ],
+     "wrong": [
+      "kirk"
+     ],
+     "explain": "El jonrón para dejar en el terreno de Kirk Gibson en el Juego 1 (15 de octubre de 1988)."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Relaciona a cada leyenda con su récord.",
+     "left": [
+      "Jerry Rice",
+      "Martina Navratilova",
+      "Ted Williams",
+      "Kobe Bryant"
+     ],
+     "right": [
+      "81 puntos en un partido",
+      "Nueve títulos de Wimbledon en individuales",
+      "Promedio de bateo de .406 en 1941",
+      "Más yardas recibidas en su carrera"
+     ],
+     "pairs": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "explain": "Rice, 22,895 yardas recibidas; Navratilova, nueve títulos de Wimbledon; Williams, .406 (1941); Kobe, 81 puntos (2006)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "guess: In what year did Atlanta host the Summer Olympics? | typed-answer: Diagram: 1988 World Series Game 1, bottom of the… | match: Match each legend to their record."
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "oddOneOut",
+   "poolIndex": 10,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Lettuce",
+      "Walnut",
+      "Spinach",
+      "Kale"
+     ],
+     "odd": 1,
+     "why": "Walnut is a nut (others are leafy greens)"
+    },
+    {
+     "words": [
+      "Montreal",
+      "Seattle",
+      "Miami",
+      "Denver"
+     ],
+     "odd": 0,
+     "why": "Montreal is in Canada (others are U.S. cities)"
+    },
+    {
+     "words": [
+      "Yangtze",
+      "Rockies",
+      "Mekong",
+      "Ganges"
+     ],
+     "odd": 1,
+     "why": "The Rockies are mountains (others are rivers)"
+    },
+    {
+     "words": [
+      "Spring",
+      "Summer",
+      "Winter",
+      "Monday"
+     ],
+     "odd": 3,
+     "why": "Monday is a day (others are seasons)"
+    },
+    {
+     "words": [
+      "Tolkien",
+      "Dickens",
+      "Mozart",
+      "Orwell"
+     ],
+     "odd": 2,
+     "why": "Mozart was a composer (others are novelists)"
+    },
+    {
+     "words": [
+      "Brass",
+      "Zinc",
+      "Nickel",
+      "Tin"
+     ],
+     "odd": 0,
+     "why": "Brass is an alloy (others are chemical elements)"
+    },
+    {
+     "words": [
+      "Lima",
+      "Havana",
+      "Quito",
+      "Bogotá"
+     ],
+     "odd": 1,
+     "why": "Havana isn't in South America (others are South American capitals)"
+    },
+    {
+     "words": [
+      "Waltz",
+      "Foxtrot",
+      "Rumba",
+      "Sonnet"
+     ],
+     "odd": 3,
+     "why": "Sonnet is a poem (others are dances)"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Lechuga",
+      "Nuez",
+      "Espinaca",
+      "Acelga"
+     ],
+     "odd": 1,
+     "why": "La nuez es un fruto seco (las demás son verduras de hoja)"
+    },
+    {
+     "words": [
+      "Monterrey",
+      "Guadalajara",
+      "Medellín",
+      "Puebla"
+     ],
+     "odd": 2,
+     "why": "Medellín está en Colombia (las demás, en México)"
+    },
+    {
+     "words": [
+      "Amazonas",
+      "Andes",
+      "Paraná",
+      "Magdalena"
+     ],
+     "odd": 1,
+     "why": "Los Andes son montañas (los demás son ríos)"
+    },
+    {
+     "words": [
+      "Navidad",
+      "Año Nuevo",
+      "Día de Muertos",
+      "Septiembre"
+     ],
+     "odd": 3,
+     "why": "Septiembre es un mes (los demás son celebraciones)"
+    },
+    {
+     "words": [
+      "Borges",
+      "García Márquez",
+      "Mozart",
+      "Neruda"
+     ],
+     "odd": 2,
+     "why": "Mozart fue compositor (los demás son escritores)"
+    },
+    {
+     "words": [
+      "Bronce",
+      "Zinc",
+      "Hierro",
+      "Cobre"
+     ],
+     "odd": 0,
+     "why": "El bronce es una aleación (los demás son elementos químicos)"
+    },
+    {
+     "words": [
+      "Lima",
+      "La Habana",
+      "Quito",
+      "Bogotá"
+     ],
+     "odd": 1,
+     "why": "La Habana está en una isla del Caribe (las demás son capitales sudamericanas)"
+    },
+    {
+     "words": [
+      "Salsa",
+      "Merengue",
+      "Soneto",
+      "Bachata"
+     ],
+     "odd": 2,
+     "why": "El soneto es un poema (los demás son bailes)"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Walnut, Montreal, Rockies, Monday, Mozart, Brass, Havana, Sonnet (odd ones)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 46,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "sequence",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "guess",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What comes next? 1, 2, 3, 6, 11, 20, ___",
+     "answers": [
+      "37",
+      "thirty seven"
+     ],
+     "aliases": [
+      "thirtyseven",
+      "thirty-seven"
+     ],
+     "wrong": [
+      "31",
+      "33",
+      "39"
+     ],
+     "explain": "Each term is the sum of the three before it: 6 + 11 + 20 = 37"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: add up the days in every month that has 31 days. What is the total?",
+     "answer": 217,
+     "unit": "days",
+     "explain": "Seven months have 31 days (Jan, Mar, May, Jul, Aug, Oct, Dec): 7 × 31 = 217"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "¿Qué sigue? 1, 2, 3, 6, 11, 20, ___",
+     "answers": [
+      "37",
+      "thirty seven",
+      "treinta y siete"
+     ],
+     "aliases": [
+      "thirtyseven",
+      "thirty-seven"
+     ],
+     "wrong": [
+      "31",
+      "33",
+      "39"
+     ],
+     "explain": "Cada término es la suma de los tres anteriores: 6 + 11 + 20 = 37"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Calcula a ojo: suma los días de todos los meses que tienen 31 días. ¿Cuál es el total?",
+     "answer": 217,
+     "unit": "días",
+     "explain": "Siete meses tienen 31 días (ene, mar, may, jul, ago, oct, dic): 7 × 31 = 217"
+    }
+   ],
+   "summary": "Brain Teaser pool #46: sequence: What comes next? 1, 2, 3, 6, 11, 20, ___ | guesstimate: Guesstimate: add up the days in every month that has 3…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

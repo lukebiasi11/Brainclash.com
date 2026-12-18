@@ -1,0 +1,413 @@
+{
+ "schema": 1,
+ "date": "2026-12-03",
+ "gameNumber": 42,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 69,
+  "history": 70,
+  "sports": 68,
+  "wordFlip": 13
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 69,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Sahara Desert, Africa",
+      "lat": 23.4,
+      "lon": 12.9
+     },
+     {
+      "name": "Minneapolis, Minnesota",
+      "lat": 44.978,
+      "lon": -93.265
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Desierto del Sahara, África",
+      "lat": 23.4,
+      "lon": 12.9
+     },
+     {
+      "name": "Minneapolis, Minnesota",
+      "lat": 44.978,
+      "lon": -93.265
+     }
+    ]
+   },
+   "summary": "Sahara Desert, Africa + Minneapolis, Minnesota"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 70,
+   "format": "timeline-5",
+   "theme": "Holiday screen favorites",
+   "events": [
+    {
+     "emoji": "🔔",
+     "event": "It's a Wonderful Life hits theaters",
+     "year": 1946
+    },
+    {
+     "emoji": "🧣",
+     "event": "A Christmas Story hits theaters",
+     "year": 1983
+    },
+    {
+     "emoji": "🎁",
+     "event": "Mariah Carey releases \"All I Want for Christmas Is You\"",
+     "year": 1994
+    },
+    {
+     "emoji": "💚",
+     "event": "How the Grinch Stole Christmas hits theaters",
+     "year": 2000
+    },
+    {
+     "emoji": "🧝",
+     "event": "Elf hits theaters",
+     "year": 2003
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Holiday screen favorites",
+    "events": [
+     [
+      "🔔",
+      "It's a Wonderful Life hits theaters",
+      1946
+     ],
+     [
+      "🧣",
+      "A Christmas Story hits theaters",
+      1983
+     ],
+     [
+      "🎁",
+      "Mariah Carey releases \"All I Want for Christmas Is You\"",
+      1994
+     ],
+     [
+      "💚",
+      "How the Grinch Stole Christmas hits theaters",
+      2000
+     ],
+     [
+      "🧝",
+      "Elf hits theaters",
+      2003
+     ]
+    ],
+    "explain": "It's a Wonderful Life premiered in New York on Dec 20, 1946 (AFI Catalog; Library of Congress). A Christmas Story opened in the US on Nov 18, 1983 (Warner Bros.; AFI Catalog). Mariah Carey released \"All I Want for Christmas Is You\" as a single on Oct 29, 1994, from the album Merry Christmas (Grammy.com). How the Grinch Stole Christmas, starring Jim Carrey, opened in the US on Nov 17, 2000 (Box Office Mojo). Elf, starring Will Ferrell, opened in the US on Nov 7, 2003 (Warner Bros.; AFI Catalog)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Favoritos navideños en pantalla",
+    "events": [
+     [
+      "🔔",
+      "It's a Wonderful Life llega a los cines",
+      1946
+     ],
+     [
+      "🧣",
+      "A Christmas Story llega a los cines",
+      1983
+     ],
+     [
+      "🎁",
+      "Mariah Carey lanza \"All I Want for Christmas Is You\"",
+      1994
+     ],
+     [
+      "💚",
+      "How the Grinch Stole Christmas llega a los cines",
+      2000
+     ],
+     [
+      "🧝",
+      "Elf llega a los cines",
+      2003
+     ]
+    ],
+    "explain": "It's a Wonderful Life se estrenó en Nueva York el 20 de diciembre de 1946 (catálogo AFI; Biblioteca del Congreso). A Christmas Story se estrenó en EE. UU. el 18 de noviembre de 1983 (Warner Bros.; catálogo AFI). Mariah Carey lanzó \"All I Want for Christmas Is You\" como sencillo el 29 de octubre de 1994, del álbum Merry Christmas (Grammy.com). How the Grinch Stole Christmas, con Jim Carrey, se estrenó en EE. UU. el 17 de noviembre de 2000 (Box Office Mojo). Elf, con Will Ferrell, se estrenó en EE. UU. el 7 de noviembre de 2003 (Warner Bros.; catálogo AFI)."
+   },
+   "summary": "Holiday screen favorites: It's a Wonderful Life hits theaters 1946; A Christmas Story hits theaters 1983; Mariah Carey releases \"All I Want for Christmas Is You\" 1994; How the Grinch Stole Christmas hits theaters 2000; Elf hits theaters 2003"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 68,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which actor plays the armored bounty hunter in The Mandalorian and Jo…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which Denver Nuggets center was named NBA Finals MVP when the team wo…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Elton John"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which actor plays the armored bounty hunter in The Mandalorian and Joel in The Last of Us?",
+     "options": [
+      "Pedro Pascal",
+      "Oscar Isaac",
+      "Diego Luna",
+      "Gael García Bernal"
+     ],
+     "a": 0,
+     "explain": "Pedro Pascal stars as Din Djarin in The Mandalorian and as Joel Miller in The Last of Us (Lucasfilm/Disney; HBO)."
+    },
+    {
+     "type": "text",
+     "q": "Which Denver Nuggets center was named NBA Finals MVP when the team won its first championship in 2023?",
+     "answers": [
+      "nikola jokic",
+      "jokic"
+     ],
+     "aliases": [
+      "nikola jokić",
+      "nicola jokic",
+      "nikolas jokic",
+      "nikola jokic",
+      "jokić"
+     ],
+     "wrong": [
+      "nikola",
+      "joel embiid",
+      "embiid",
+      "luka doncic",
+      "doncic",
+      "jamal murray",
+      "denver",
+      "nuggets"
+     ],
+     "explain": "Nikola Jokić led the Denver Nuggets to their first NBA title in 2023 and won the Bill Russell NBA Finals MVP Award (NBA.com). His regular-season MVP awards came in 2020-21, 2021-22, and 2023-24, not in 2022-23, when Joel Embiid won (NBA.com)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this musician.",
+     "clues": [
+      "He is a British singer and pianist famous for hits like \"Rocket Man\" and \"Tiny Dancer.\"",
+      "He was knighted in 1998, and his remake of \"Candle in the Wind\" was performed at Princess Diana's funeral.",
+      "His first name is Elton."
+     ],
+     "answer": "Elton John",
+     "accept": [
+      "Elton John",
+      "Elton",
+      "Sir Elton John",
+      "Sir Elton",
+      "Eltonjon"
+     ],
+     "wrong": [
+      "john",
+      "elton james",
+      "billy joel",
+      "rod stewart",
+      "rocket man",
+      "reginald dwight"
+     ],
+     "explain": "Elton John, born Reginald Dwight, is the British singer-pianist behind \"Rocket Man\" and \"Tiny Dancer.\" He was knighted on Feb 24, 1998, and performed \"Candle in the Wind 1997\" at Princess Diana's funeral (BBC; Kennedy Center)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué actor interpreta al cazarrecompensas con armadura en The Mandalorian y a Joel en The Last of Us?",
+     "options": [
+      "Pedro Pascal",
+      "Oscar Isaac",
+      "Diego Luna",
+      "Gael García Bernal"
+     ],
+     "a": 0,
+     "explain": "Pedro Pascal interpreta a Din Djarin en The Mandalorian y a Joel Miller en The Last of Us (Lucasfilm/Disney; HBO)."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué pívot de los Denver Nuggets fue el MVP de las Finales de la NBA cuando el equipo ganó su primer campeonato en 2023?",
+     "answers": [
+      "nikola jokic",
+      "jokic"
+     ],
+     "aliases": [
+      "nikola jokić",
+      "nicola jokic",
+      "nikolas jokic",
+      "jokić",
+      "jokić"
+     ],
+     "wrong": [
+      "nikola",
+      "joel embiid",
+      "embiid",
+      "luka doncic",
+      "doncic",
+      "jamal murray",
+      "denver",
+      "nuggets"
+     ],
+     "explain": "Nikola Jokić llevó a los Denver Nuggets a su primer título de la NBA en 2023 y ganó el MVP de las Finales Bill Russell (NBA.com). Sus premios de MVP de temporada regular fueron en 2020-21, 2021-22 y 2023-24, no en 2022-23, cuando ganó Joel Embiid (NBA.com)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a este músico.",
+     "clues": [
+      "Es un cantante y pianista británico, famoso por éxitos como \"Rocket Man\" y \"Tiny Dancer\".",
+      "Fue nombrado caballero en 1998, y su nueva versión de \"Candle in the Wind\" se interpretó en el funeral de la princesa Diana.",
+      "Su nombre de pila es Elton."
+     ],
+     "answer": "Elton John",
+     "accept": [
+      "Elton John",
+      "Elton",
+      "Sir Elton John",
+      "Sir Elton",
+      "Eltonjon"
+     ],
+     "wrong": [
+      "john",
+      "billy joel",
+      "rod stewart",
+      "rocket man",
+      "reginald dwight",
+      "reginald dwight"
+     ],
+     "explain": "Elton John, nacido Reginald Dwight, es el cantante y pianista británico de \"Rocket Man\" y \"Tiny Dancer\". Fue nombrado caballero el 24 de febrero de 1998 e interpretó \"Candle in the Wind 1997\" en el funeral de la princesa Diana (BBC; Kennedy Center)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which actor plays the armored bounty hunter in Th… | typed-answer: Which Denver Nuggets center was named NBA Finals… | reveal-ladder: Elton John"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordFlip",
+   "poolIndex": 13,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "HORIZON",
+     "riddle",
+     "The more you chase me, the farther I run, though I am always in sight."
+    ],
+    [
+     "CANDLE",
+     "definition",
+     "The power of this wax light was once the standard unit for measuring brightness."
+    ],
+    [
+     "LOYAL",
+     "antonym",
+     "Opposite of fickle."
+    ],
+    [
+     "CRYSTAL",
+     "definition",
+     "A solid whose atoms line up in a repeating lattice, such as quartz or salt."
+    ],
+    [
+     "HARVEST",
+     "riddle",
+     "A September full moon takes my name, because farmers once worked by its light."
+    ],
+    [
+     "LIGHTHOUSE",
+     "definition",
+     "The Pharos of Alexandria, one of the Seven Wonders, was the most famous one."
+    ]
+   ],
+   "es": [
+    [
+     "REGALO",
+     "riddle",
+     "Me envuelven para esconderme y me rompen el papel para descubrirme."
+    ],
+    [
+     "NIEVE",
+     "definition",
+     "Cristales de hielo de seis puntas que caen en copos cuando hace mucho frío."
+    ],
+    [
+     "ESTRELLA",
+     "definition",
+     "Esfera de gas que brilla por fusión nuclear; la más cercana a la Tierra es el Sol."
+    ],
+    [
+     "MONTAÑA",
+     "riddle",
+     "Tengo falda y pie, pero no camino; el Everest es la más alta de todas."
+    ],
+    [
+     "VENTANA",
+     "definition",
+     "Su nombre viene de «viento»: abertura en la pared que deja pasar luz y aire."
+    ],
+    [
+     "AMISTAD",
+     "synonym",
+     "Camaradería, compañerismo."
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: HORIZON, CANDLE, LOYAL, CRYSTAL, HARVEST, LIGHTHOUSE"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Reaction Tap",
+    "points": 1000,
+    "plan": {
+     "rounds": [
+      250,
+      375,
+      375
+     ],
+     "cap": 1000,
+     "dayTotal": null,
+     "hard": true
+    }
+   },
+   "summary": "Reaction Tap (1,000)",
+   "slotName": "Reaction Tap"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

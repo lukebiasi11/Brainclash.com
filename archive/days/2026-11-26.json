@@ -1,0 +1,511 @@
+{
+ "schema": 1,
+ "date": "2026-11-26",
+ "gameNumber": 35,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 62,
+  "history": 63,
+  "sports": 61
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 62,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Mount Rushmore, South Dakota, USA",
+      "lat": 43.88,
+      "lon": -103.46
+     },
+     {
+      "name": "Cliffs of Moher, Ireland",
+      "lat": 52.97,
+      "lon": -9.43
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Monte Rushmore, Dakota del Sur, EE. UU.",
+      "lat": 43.88,
+      "lon": -103.46
+     },
+     {
+      "name": "Acantilados de Moher, Irlanda",
+      "lat": 52.97,
+      "lon": -9.43
+     }
+    ]
+   },
+   "summary": "Mount Rushmore, South Dakota, USA + Cliffs of Moher, Ireland"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 63,
+   "format": "timeline-5",
+   "theme": "Games, movies and a mega hit",
+   "events": [
+    {
+     "emoji": "🎸",
+     "event": "The first Guitar Hero video game comes out",
+     "year": 2005
+    },
+    {
+     "emoji": "🐼",
+     "event": "Kung Fu Panda hits movie theaters",
+     "year": 2008
+    },
+    {
+     "emoji": "🍬",
+     "event": "Candy Crush Saga is released",
+     "year": 2012
+    },
+    {
+     "emoji": "🚛",
+     "event": "Mad Max: Fury Road hits theaters",
+     "year": 2015
+    },
+    {
+     "emoji": "🤠",
+     "event": "\"Old Town Road\" breaks the US chart record for most weeks at No. 1",
+     "year": 2019
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Games, movies and a mega hit",
+    "events": [
+     [
+      "🎸",
+      "The first Guitar Hero video game comes out",
+      2005
+     ],
+     [
+      "🐼",
+      "Kung Fu Panda hits movie theaters",
+      2008
+     ],
+     [
+      "🍬",
+      "Candy Crush Saga is released",
+      2012
+     ],
+     [
+      "🚛",
+      "Mad Max: Fury Road hits theaters",
+      2015
+     ],
+     [
+      "🤠",
+      "\"Old Town Road\" breaks the US chart record for most weeks at No. 1",
+      2019
+     ]
+    ],
+    "explain": "Guitar Hero came out Nov 2005; Kung Fu Panda opened June 2008; Candy Crush Saga launched April 12, 2012; Mad Max: Fury Road opened in the United States on May 15, 2015; \"Old Town Road\" spent a then-record 19 weeks at No. 1 on the Billboard Hot 100 in 2019."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Juegos, películas y un megaéxito",
+    "events": [
+     [
+      "🎸",
+      "Sale el primer videojuego de Guitar Hero",
+      2005
+     ],
+     [
+      "🐼",
+      "Llega a los cines Kung Fu Panda",
+      2008
+     ],
+     [
+      "🍬",
+      "Se lanza Candy Crush Saga",
+      2012
+     ],
+     [
+      "🚛",
+      "Llega a los cines Mad Max: Furia en el camino",
+      2015
+     ],
+     [
+      "🤠",
+      "\"Old Town Road\" rompe el récord de más semanas en el No. 1 en las listas de EE. UU.",
+      2019
+     ]
+    ],
+    "explain": "Guitar Hero salió en noviembre de 2005; Kung Fu Panda se estrenó en junio de 2008; Candy Crush Saga se lanzó el 12 de abril de 2012; Mad Max: Furia en el camino se estrenó en Estados Unidos el 15 de mayo de 2015; \"Old Town Road\" pasó un entonces récord de 19 semanas en el No. 1 del Billboard Hot 100 en 2019."
+   },
+   "summary": "Games, movies and a mega hit: The first Guitar Hero video game comes out 2005; Kung Fu Panda hits movie theaters 2008; Candy Crush Saga is released 2012; Mad Max: Fury Road hits theaters 2015; \"Old Town Road\" breaks the US chart record for most weeks at No. 1 2019"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 61,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which NBA star is famous for his huge beard and the nickname \"The Bea…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which fiery British chef hosts Hell's Kitchen and is famous for yelli…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "John Cena"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which NBA star is famous for his huge beard and the nickname \"The Beard\"?",
+     "options": [
+      "James Harden",
+      "Kyrie Irving",
+      "Chris Paul",
+      "Russell Westbrook"
+     ],
+     "a": 0,
+     "explain": "James Harden started growing his trademark beard in 2009, and it became so famous that \"The Beard\" became his nickname."
+    },
+    {
+     "type": "text",
+     "q": "Which fiery British chef hosts Hell's Kitchen and is famous for yelling at contestants?",
+     "answers": [
+      "gordon ramsay",
+      "ramsay"
+     ],
+     "aliases": [
+      "gordon ramsey",
+      "ramsey",
+      "gordan ramsay",
+      "gordon ramsy",
+      "gordon ramzay",
+      "chef ramsay",
+      "chef gordon ramsay",
+      "gordon james ramsay"
+     ],
+     "wrong": [
+      "jamie oliver",
+      "wolfgang puck",
+      "bobby flay",
+      "guy fieri"
+     ],
+     "explain": "Gordon Ramsay has hosted Hell's Kitchen and MasterChef and is known for his fiery temper in the kitchen."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this wrestling and movie star.",
+     "clues": [
+      "He became one of WWE's biggest stars in the 2000s and 2010s.",
+      "He has granted more Make-A-Wish wishes than any other celebrity.",
+      "His catchphrase is \"You can't see me!\", and he played Peacemaker on TV."
+     ],
+     "answer": "John Cena",
+     "accept": [
+      "John Cena",
+      "Cena",
+      "John Felix Anthony Cena",
+      "Jon Cena",
+      "John Sena",
+      "John Cenna",
+      "Jhon Cena"
+     ],
+     "explain": "John Cena is a WWE legend, the record holder for Make-A-Wish wishes granted, and the star of the TV series Peacemaker."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué estrella de la NBA es famosa por su enorme barba y el apodo de \"The Beard\" (La Barba)?",
+     "options": [
+      "James Harden",
+      "Kyrie Irving",
+      "Chris Paul",
+      "Russell Westbrook"
+     ],
+     "a": 0,
+     "explain": "James Harden empezó a dejarse su famosa barba en 2009, y se hizo tan conocida que \"The Beard\" se volvió su apodo."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué explosivo chef británico conduce Hell's Kitchen y es famoso por gritarles a los concursantes?",
+     "answers": [
+      "gordon ramsay",
+      "ramsay"
+     ],
+     "aliases": [
+      "gordon ramsey",
+      "ramsey",
+      "gordan ramsay",
+      "gordon ramsy",
+      "gordon ramzay",
+      "chef ramsay",
+      "chef gordon ramsay",
+      "gordon james ramsay"
+     ],
+     "wrong": [
+      "jamie oliver",
+      "wolfgang puck",
+      "bobby flay",
+      "guy fieri"
+     ],
+     "explain": "Gordon Ramsay ha conducido Hell's Kitchen y MasterChef, y es conocido por su carácter explosivo en la cocina."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta estrella de la lucha libre y del cine.",
+     "clues": [
+      "Se convirtió en una de las mayores estrellas de la WWE en los años 2000 y 2010.",
+      "Ha cumplido más deseos de Make-A-Wish que cualquier otra celebridad.",
+      "Su frase famosa es \"You can't see me!\" (¡No me puedes ver!) e interpretó a Peacemaker en televisión."
+     ],
+     "answer": "John Cena",
+     "accept": [
+      "John Cena",
+      "Cena",
+      "John Felix Anthony Cena",
+      "Jon Cena",
+      "John Sena",
+      "John Cenna",
+      "Jhon Cena"
+     ],
+     "explain": "John Cena es una leyenda de la WWE, tiene el récord de deseos cumplidos para Make-A-Wish y protagonizó la serie Peacemaker."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which NBA star is famous for his huge beard and t… | typed-answer: Which fiery British chef hosts Hell's Kitchen and… | reveal-ladder: John Cena"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "fresh-queue",
+   "poolList": "oddOneOut",
+   "poolIndex": 4,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Spoon",
+      "Wrench",
+      "Screwdriver",
+      "Hammer"
+     ],
+     "odd": 0,
+     "why": "Spoon isn't a tool (it's cutlery)"
+    },
+    {
+     "words": [
+      "Rose",
+      "Tulip",
+      "Oak",
+      "Daisy"
+     ],
+     "odd": 2,
+     "why": "Oak is a tree, not a flower"
+    },
+    {
+     "words": [
+      "Piano",
+      "Organ",
+      "Harpsichord",
+      "Violin"
+     ],
+     "odd": 3,
+     "why": "Violin has no keyboard"
+    },
+    {
+     "words": [
+      "Arctic",
+      "Indian",
+      "Pacific",
+      "Mediterranean"
+     ],
+     "odd": 3,
+     "why": "Mediterranean is a sea, not an ocean"
+    },
+    {
+     "words": [
+      "Argon",
+      "Neon",
+      "Oxygen",
+      "Helium"
+     ],
+     "odd": 2,
+     "why": "Oxygen isn't a noble gas"
+    },
+    {
+     "words": [
+      "HTML",
+      "Java",
+      "Ruby",
+      "Python"
+     ],
+     "odd": 0,
+     "why": "HTML is a markup language (others are programming languages)"
+    },
+    {
+     "words": [
+      "Femur",
+      "Tibia",
+      "Biceps",
+      "Humerus"
+     ],
+     "odd": 2,
+     "why": "Biceps is a muscle (others are bones)"
+    },
+    {
+     "words": [
+      "Everest",
+      "Vesuvius",
+      "Kilimanjaro",
+      "Denali"
+     ],
+     "odd": 1,
+     "why": "Vesuvius isn't a continent's highest peak"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Spoon",
+      "Wrench",
+      "Screwdriver",
+      "Hammer"
+     ],
+     "odd": 0,
+     "why": "Spoon isn't a tool (it's cutlery)"
+    },
+    {
+     "words": [
+      "Rose",
+      "Tulip",
+      "Oak",
+      "Daisy"
+     ],
+     "odd": 2,
+     "why": "Oak is a tree, not a flower"
+    },
+    {
+     "words": [
+      "Piano",
+      "Organ",
+      "Harpsichord",
+      "Violin"
+     ],
+     "odd": 3,
+     "why": "Violin has no keyboard"
+    },
+    {
+     "words": [
+      "Arctic",
+      "Indian",
+      "Pacific",
+      "Mediterranean"
+     ],
+     "odd": 3,
+     "why": "Mediterranean is a sea, not an ocean"
+    },
+    {
+     "words": [
+      "Argon",
+      "Neon",
+      "Oxygen",
+      "Helium"
+     ],
+     "odd": 2,
+     "why": "Oxygen isn't a noble gas"
+    },
+    {
+     "words": [
+      "HTML",
+      "Java",
+      "Ruby",
+      "Python"
+     ],
+     "odd": 0,
+     "why": "HTML is a markup language (others are programming languages)"
+    },
+    {
+     "words": [
+      "Femur",
+      "Tibia",
+      "Biceps",
+      "Humerus"
+     ],
+     "odd": 2,
+     "why": "Biceps is a muscle (others are bones)"
+    },
+    {
+     "words": [
+      "Everest",
+      "Vesuvius",
+      "Kilimanjaro",
+      "Denali"
+     ],
+     "odd": 1,
+     "why": "Vesuvius isn't a continent's highest peak"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Spoon, Oak, Violin, Mediterranean, Oxygen, HTML, Biceps, Vesuvius (odd ones)"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Cup Shuffle + Track the Dot",
+    "points": 1000,
+    "plan": {
+     "first": "cups",
+     "firstPts": 375,
+     "path": 0,
+     "pathPlay": null,
+     "cups": 375,
+     "track": [
+      250,
+      375
+     ],
+     "cap": 1000,
+     "scale": 1,
+     "dayTotal": null,
+     "tier": 2,
+     "n": null,
+     "moves": null,
+     "ms": null,
+     "feints": null,
+     "trackPlay": null,
+     "noTrack": false,
+     "dotsOnly": false,
+     "partial": null
+    }
+   },
+   "summary": "Cup Shuffle + Track the Dot (1,000)",
+   "slotName": "Brain Teaser"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

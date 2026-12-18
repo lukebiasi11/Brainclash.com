@@ -1,0 +1,516 @@
+{
+ "schema": 1,
+ "date": "2026-10-26",
+ "gameNumber": 4,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 16,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Addis Ababa, Ethiopia",
+      "lat": 9.03,
+      "lon": 38.74
+     },
+     {
+      "name": "Chicago, USA",
+      "lat": 41.88,
+      "lon": -87.63
+     }
+    ],
+    "mc": {
+     "q": "What is the seat of Switzerland's federal government?",
+     "options": [
+      "Bern",
+      "Geneva",
+      "Zurich",
+      "Basel"
+     ],
+     "a": 0
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Addis Ababa, Ethiopia",
+      "lat": 9.03,
+      "lon": 38.74
+     },
+     {
+      "name": "Chicago, USA",
+      "lat": 41.88,
+      "lon": -87.63
+     }
+    ],
+    "mc": {
+     "q": "What is the seat of Switzerland's federal government?",
+     "options": [
+      "Bern",
+      "Geneva",
+      "Zurich",
+      "Basel"
+     ],
+     "a": 0
+    }
+   },
+   "summary": "Addis Ababa, Ethiopia + Chicago, USA"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 16,
+   "format": "two-timelines",
+   "theme": "Sports moments / Cold War",
+   "events": [
+    {
+     "emoji": "⚾",
+     "event": "Babe Ruth hits 60 home runs",
+     "year": 1927
+    },
+    {
+     "emoji": "🥇",
+     "event": "Jesse Owens wins 4 golds in Berlin",
+     "year": 1936
+    },
+    {
+     "emoji": "🧢",
+     "event": "Jackie Robinson's MLB debut",
+     "year": 1947
+    },
+    {
+     "emoji": "⏱️",
+     "event": "Bannister's four-minute mile",
+     "year": 1954
+    },
+    {
+     "emoji": "🤝",
+     "event": "NATO founded",
+     "year": 1949
+    },
+    {
+     "emoji": "🇰🇷",
+     "event": "Korean War begins",
+     "year": 1950
+    },
+    {
+     "emoji": "🏖️",
+     "event": "Bay of Pigs invasion",
+     "year": 1961
+    },
+    {
+     "emoji": "🇨🇳",
+     "event": "Nixon visits China",
+     "year": 1972
+    },
+    {
+     "emoji": "🚩",
+     "event": "Soviet Union dissolves",
+     "year": 1991
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Sports moments",
+     "events": [
+      [
+       "⚾",
+       "Babe Ruth hits 60 home runs",
+       1927,
+       "hist-d17-r1-e1"
+      ],
+      [
+       "🥇",
+       "Jesse Owens wins 4 golds in Berlin",
+       1936,
+       "hist-d17-r1-e2"
+      ],
+      [
+       "🧢",
+       "Jackie Robinson's MLB debut",
+       1947,
+       "hist-d17-r1-e3"
+      ],
+      [
+       "⏱️",
+       "Bannister's four-minute mile",
+       1954,
+       "hist-d17-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Cold War",
+     "events": [
+      [
+       "🤝",
+       "NATO founded",
+       1949,
+       "hist-d17-r2-e1"
+      ],
+      [
+       "🇰🇷",
+       "Korean War begins",
+       1950,
+       "hist-d17-r2-e2"
+      ],
+      [
+       "🏖️",
+       "Bay of Pigs invasion",
+       1961,
+       "hist-d17-r2-e3"
+      ],
+      [
+       "🇨🇳",
+       "Nixon visits China",
+       1972,
+       "hist-d17-r2-e4"
+      ],
+      [
+       "🚩",
+       "Soviet Union dissolves",
+       1991,
+       "hist-d17-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Sports moments",
+     "events": [
+      [
+       "⚾",
+       "Babe Ruth hits 60 home runs",
+       1927,
+       "hist-d17-r1-e1"
+      ],
+      [
+       "🥇",
+       "Jesse Owens wins 4 golds in Berlin",
+       1936,
+       "hist-d17-r1-e2"
+      ],
+      [
+       "🧢",
+       "Jackie Robinson's MLB debut",
+       1947,
+       "hist-d17-r1-e3"
+      ],
+      [
+       "⏱️",
+       "Bannister's four-minute mile",
+       1954,
+       "hist-d17-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Cold War",
+     "events": [
+      [
+       "🤝",
+       "NATO founded",
+       1949,
+       "hist-d17-r2-e1"
+      ],
+      [
+       "🇰🇷",
+       "Korean War begins",
+       1950,
+       "hist-d17-r2-e2"
+      ],
+      [
+       "🏖️",
+       "Bay of Pigs invasion",
+       1961,
+       "hist-d17-r2-e3"
+      ],
+      [
+       "🇨🇳",
+       "Nixon visits China",
+       1972,
+       "hist-d17-r2-e4"
+      ],
+      [
+       "🚩",
+       "Soviet Union dissolves",
+       1991,
+       "hist-d17-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Sports moments: Babe Ruth hits 60 home runs 1927; Jesse Owens wins 4 golds in Berlin 1936; Jackie Robinson's MLB debut 1947; Bannister's four-min… || Cold War: NATO founded 1949; Korean War begins 1950; Bay of Pigs invasion 1961; Nixon visits China 1972; Soviet Union dissolves 1991"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 16,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "How long is a marathon?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Logo clue: MLB team with a pair of socks in its logo, plays at Fenway…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Who won the first-ever NBA MVP award (1955–56 season)?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏃",
+     "img": "sports-d17-q1",
+     "q": "How long is a marathon?",
+     "options": [
+      "13.1 miles",
+      "26.2 miles",
+      "30 miles",
+      "42.2 miles"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d17-q2",
+     "q": "Logo clue: MLB team with a pair of socks in its logo, plays at Fenway Park.",
+     "answers": [
+      "boston red sox",
+      "red sox"
+     ],
+     "aliases": [
+      "red socks",
+      "boston red socks",
+      "redsocks",
+      "boston"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🏀",
+     "img": "sports-d17-q3",
+     "q": "Who won the first-ever NBA MVP award (1955–56 season)?",
+     "answers": [
+      "bob pettit",
+      "pettit"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏃",
+     "img": "sports-d17-q1",
+     "q": "How long is a marathon?",
+     "options": [
+      "13.1 miles",
+      "26.2 miles",
+      "30 miles",
+      "42.2 miles"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d17-q2",
+     "q": "Logo clue: MLB team with a pair of socks in its logo, plays at Fenway Park.",
+     "answers": [
+      "boston red sox",
+      "red sox"
+     ],
+     "aliases": [
+      "red socks",
+      "boston red socks",
+      "redsocks",
+      "boston"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🏀",
+     "img": "sports-d17-q3",
+     "q": "Who won the first-ever NBA MVP award (1955–56 season)?",
+     "answers": [
+      "bob pettit",
+      "pettit"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: How long is a marathon? | typed-answer: Logo clue: MLB team with a pair of socks in its l… | typed-answer: Who won the first-ever NBA MVP award (1955–56 sea…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "connections",
+   "poolIndex": 1,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Shades of blue",
+      "words": [
+       "NAVY",
+       "TEAL",
+       "COBALT"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Coffee drinks",
+      "words": [
+       "LATTE",
+       "MOCHA",
+       "CORTADO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ ball",
+      "words": [
+       "FOOT",
+       "BASKET",
+       "SNOW"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Shades of blue",
+      "words": [
+       "NAVY",
+       "TEAL",
+       "COBALT"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Coffee drinks",
+      "words": [
+       "LATTE",
+       "MOCHA",
+       "CORTADO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ ball",
+      "words": [
+       "FOOT",
+       "BASKET",
+       "SNOW"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Shades of blue (NAVY/TEAL/COBALT); Coffee drinks (LATTE/MOCHA/CORTADO); ___ ball (FOOT/BASKET/SNOW)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 6,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "math",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "guess",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "Divide 30 by one half, then add 10. What do you get?",
+     "answers": [
+      "70",
+      "seventy"
+     ],
+     "wrong": [
+      "25"
+     ],
+     "explain": "30 ÷ ½ = 60 (not 15), and 60 + 10 = 70"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many keys (white + black) are on a standard modern piano?",
+     "answer": 88,
+     "unit": "keys",
+     "explain": "52 white + 36 black = 88 (Steinway: steinway.com)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "Divide 30 by one half, then add 10. What do you get?",
+     "answers": [
+      "70",
+      "seventy"
+     ],
+     "wrong": [
+      "25"
+     ],
+     "explain": "30 ÷ ½ = 60 (not 15), and 60 + 10 = 70"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many keys (white + black) are on a standard modern piano?",
+     "answer": 88,
+     "unit": "keys",
+     "explain": "52 white + 36 black = 88 (Steinway: steinway.com)"
+    }
+   ],
+   "summary": "Brain Teaser pool #6: math: Divide 30 by one half, then add 10. What do you get? | guesstimate: Guesstimate: how many keys (white + black) are on a st…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "medium",
+ "notes": [
+  "Launch week before the first commit in this repo (2026-10-27): resolved from the FROZEN as-played schedule in app.js and the current text of those pool entries; the as-aired text could not be diffed against history."
+ ]
+}

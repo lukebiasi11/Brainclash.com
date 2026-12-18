@@ -1,0 +1,868 @@
+{
+ "schema": 1,
+ "date": "2026-11-16",
+ "gameNumber": 25,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 49,
+  "history": 49,
+  "sports": 49,
+  "thinkFast": 51,
+  "oddOneOut": 11
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 49,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Angkor Wat, Cambodia",
+      "lat": 13.41,
+      "lon": 103.87
+     },
+     {
+      "name": "Nairobi, Kenya",
+      "lat": -1.29,
+      "lon": 36.82
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which has more people?",
+      "es": "¿Cuál tiene más habitantes?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "India",
+        "es": "India"
+       },
+       "right": {
+        "en": "The United States",
+        "es": "Estados Unidos"
+       },
+       "correct": "left",
+       "note": {
+        "en": "India: about 1.4 billion. US: about 342 million (2025 estimate).",
+        "es": "India: unos 1.400 millones. EE. UU.: unos 342 millones (estimación de 2025)."
+       }
+      },
+      {
+       "left": {
+        "en": "Mexico",
+        "es": "México"
+       },
+       "right": {
+        "en": "Brazil",
+        "es": "Brasil"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Brazil: over 214 million. Mexico: about 131 million (2025).",
+        "es": "Brasil: más de 214 millones. México: unos 131 millones (2025)."
+       }
+      },
+      {
+       "left": {
+        "en": "Australia",
+        "es": "Australia"
+       },
+       "right": {
+        "en": "Canada",
+        "es": "Canadá"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Canada: over 41 million. Australia: about 29 million.",
+        "es": "Canadá: más de 41 millones. Australia: unos 29 millones."
+       }
+      },
+      {
+       "left": {
+        "en": "Japan",
+        "es": "Japón"
+       },
+       "right": {
+        "en": "Germany",
+        "es": "Alemania"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Japan: about 123 million. Germany: over 83 million.",
+        "es": "Japón: unos 123 millones. Alemania: más de 83 millones."
+       }
+      },
+      {
+       "left": {
+        "en": "The United Kingdom",
+        "es": "Reino Unido"
+       },
+       "right": {
+        "en": "Ethiopia",
+        "es": "Etiopía"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Ethiopia: about 138 million. UK: about 69 million.",
+        "es": "Etiopía: unos 138 millones. Reino Unido: unos 69 millones."
+       }
+      }
+     ],
+     "explain": "Latest Wikipedia country figures (2025-2026 estimates; India per UN estimates)."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Angkor Wat, Camboya",
+      "lat": 13.41,
+      "lon": 103.87
+     },
+     {
+      "name": "Nairobi, Kenia",
+      "lat": -1.29,
+      "lon": 36.82
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál tiene más habitantes?",
+     "rounds": [
+      {
+       "left": "India",
+       "right": "Estados Unidos",
+       "correct": "left",
+       "note": "India: unos 1.400 millones. EE. UU.: unos 342 millones (estimación de 2025)."
+      },
+      {
+       "left": "México",
+       "right": "Brasil",
+       "correct": "right",
+       "note": "Brasil: más de 214 millones. México: unos 131 millones (2025)."
+      },
+      {
+       "left": "Australia",
+       "right": "Canadá",
+       "correct": "right",
+       "note": "Canadá: más de 41 millones. Australia: unos 29 millones."
+      },
+      {
+       "left": "Japón",
+       "right": "Alemania",
+       "correct": "left",
+       "note": "Japón: unos 123 millones. Alemania: más de 83 millones."
+      },
+      {
+       "left": "Reino Unido",
+       "right": "Etiopía",
+       "correct": "right",
+       "note": "Etiopía: unos 138 millones. Reino Unido: unos 69 millones."
+      }
+     ],
+     "explain": "Cifras más recientes de Wikipedia (estimaciones de 2025-2026; India según estimaciones de la ONU)."
+    }
+   },
+   "summary": "Angkor Wat, Cambodia + Nairobi, Kenya"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 49,
+   "format": "two-timelines",
+   "theme": "American milestones / American snapshots",
+   "events": [
+    {
+     "emoji": "🌭",
+     "event": "Nathan's Famous opens as a hot dog stand on Coney Island",
+     "year": 1916
+    },
+    {
+     "emoji": "🏫",
+     "event": "The Little Rock Nine enroll at Central High School",
+     "year": 1957
+    },
+    {
+     "emoji": "📼",
+     "event": "The first Blockbuster Video store opens in Dallas",
+     "year": 1985
+    },
+    {
+     "emoji": "📱",
+     "event": "Apple introduces the first iPad",
+     "year": 2010
+    },
+    {
+     "emoji": "📖",
+     "event": "Mark Twain publishes The Adventures of Tom Sawyer",
+     "year": 1876
+    },
+    {
+     "emoji": "⛏️",
+     "event": "Gold is discovered in the Klondike",
+     "year": 1896
+    },
+    {
+     "emoji": "🤧",
+     "event": "Kleenex is first sold, as a cold-cream remover",
+     "year": 1924
+    },
+    {
+     "emoji": "⚖️",
+     "event": "Supreme Court rules segregated public schools unconstitutional",
+     "year": 1954
+    },
+    {
+     "emoji": "🧸",
+     "event": "Tickle Me Elmo becomes the must-have holiday toy",
+     "year": 1996
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "American milestones",
+     "events": [
+      [
+       "🌭",
+       "Nathan's Famous opens as a hot dog stand on Coney Island",
+       1916
+      ],
+      [
+       "🏫",
+       "The Little Rock Nine enroll at Central High School",
+       1957
+      ],
+      [
+       "📼",
+       "The first Blockbuster Video store opens in Dallas",
+       1985
+      ],
+      [
+       "📱",
+       "Apple introduces the first iPad",
+       2010
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "American snapshots",
+     "events": [
+      [
+       "📖",
+       "Mark Twain publishes The Adventures of Tom Sawyer",
+       1876
+      ],
+      [
+       "⛏️",
+       "Gold is discovered in the Klondike",
+       1896
+      ],
+      [
+       "🤧",
+       "Kleenex is first sold, as a cold-cream remover",
+       1924
+      ],
+      [
+       "⚖️",
+       "Supreme Court rules segregated public schools unconstitutional",
+       1954
+      ],
+      [
+       "🧸",
+       "Tickle Me Elmo becomes the must-have holiday toy",
+       1996
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Hitos de Estados Unidos",
+     "events": [
+      [
+       "🌭",
+       "Nathan's Famous abre como puesto de hot dogs en Coney Island",
+       1916
+      ],
+      [
+       "🏫",
+       "Los Nueve de Little Rock ingresan a la Escuela Secundaria Central de Little Rock",
+       1957
+      ],
+      [
+       "📼",
+       "Abre en Dallas la primera tienda de Blockbuster Video",
+       1985
+      ],
+      [
+       "📱",
+       "Apple presenta el primer iPad",
+       2010
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Instantáneas de Estados Unidos",
+     "events": [
+      [
+       "📖",
+       "Mark Twain publica Las aventuras de Tom Sawyer",
+       1876
+      ],
+      [
+       "⛏️",
+       "Se descubre oro en el Klondike",
+       1896
+      ],
+      [
+       "🤧",
+       "Kleenex sale a la venta por primera vez, como desmaquillante",
+       1924
+      ],
+      [
+       "⚖️",
+       "La Corte Suprema declara inconstitucionales las escuelas públicas segregadas",
+       1954
+      ],
+      [
+       "🧸",
+       "Tickle Me Elmo se vuelve el juguete más buscado de las fiestas",
+       1996
+      ]
+     ]
+    }
+   },
+   "summary": "American milestones: Nathan's Famous opens as a hot dog stand on Coney Island 1916; The Little Rock Nine enroll at Central High School 1957; The first… || American snapshots: Mark Twain publishes The Adventures of Tom Sawyer 1876; Gold is discovered in the Klondike 1896; Kleenex is first sold, as a cold…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 49,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "either-or-pair",
+     "type": "pair",
+     "kind": null,
+     "subject": "Over or Under? Pick the true side.: The Montreal Canadiens have won OVER 20 Stanley Cups"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Alex Ovechkin"
+    },
+    {
+     "slot": 3,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "What is the name of the machine that resurfaces the ice between perio…"
+    }
+   ],
+   "en": [
+    {
+     "visual": "🏒",
+     "type": "pair",
+     "prompt": {
+      "en": "Over or Under? Pick the true side.",
+      "es": "¿Más de o menos de? Elige la verdadera."
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "The Montreal Canadiens have won OVER 20 Stanley Cups",
+        "es": "Los Montreal Canadiens han ganado MÁS DE 20 Copas Stanley"
+       },
+       "right": {
+        "en": "The Montreal Canadiens have won UNDER 20 Stanley Cups",
+        "es": "Los Montreal Canadiens han ganado MENOS DE 20 Copas Stanley"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Montreal has won 24 Cups, the most of any franchise.",
+        "es": "Montreal ha ganado 24 Copas, más que cualquier otra franquicia."
+       }
+      },
+      {
+       "left": {
+        "en": "Wayne Gretzky scored OVER 800 career NHL goals",
+        "es": "Wayne Gretzky anotó MÁS DE 800 goles en su carrera en la NHL"
+       },
+       "right": {
+        "en": "Wayne Gretzky scored UNDER 800 career NHL goals",
+        "es": "Wayne Gretzky anotó MENOS DE 800 goles en su carrera en la NHL"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Gretzky scored 894 goals.",
+        "es": "Gretzky anotó 894 goles."
+       }
+      },
+      {
+       "left": {
+        "en": "The Detroit Red Wings have won OVER 12 Stanley Cups",
+        "es": "Los Detroit Red Wings han ganado MÁS DE 12 Copas Stanley"
+       },
+       "right": {
+        "en": "The Detroit Red Wings have won UNDER 12 Stanley Cups",
+        "es": "Los Detroit Red Wings han ganado MENOS DE 12 Copas Stanley"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Detroit has won 11 Cups.",
+        "es": "Detroit ha ganado 11 Copas."
+       }
+      },
+      {
+       "left": {
+        "en": "Mario Lemieux scored OVER 700 career NHL goals",
+        "es": "Mario Lemieux anotó MÁS DE 700 goles en su carrera en la NHL"
+       },
+       "right": {
+        "en": "Mario Lemieux scored UNDER 700 career NHL goals",
+        "es": "Mario Lemieux anotó MENOS DE 700 goles en su carrera en la NHL"
+       },
+       "correct": "right",
+       "note": {
+        "en": "Lemieux retired with 690 goals.",
+        "es": "Lemieux se retiró con 690 goles."
+       }
+      },
+      {
+       "left": {
+        "en": "Wayne Gretzky had OVER 200 points in 1985-86",
+        "es": "Wayne Gretzky tuvo MÁS DE 200 puntos en 1985-86"
+       },
+       "right": {
+        "en": "Wayne Gretzky had UNDER 200 points in 1985-86",
+        "es": "Wayne Gretzky tuvo MENOS DE 200 puntos en 1985-86"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Gretzky set the single-season record with 215 points.",
+        "es": "Gretzky impuso el récord de una temporada con 215 puntos."
+       }
+      }
+     ],
+     "explain": "All figures for retired players or franchise history; Red Wings count verified at source."
+    },
+    {
+     "type": "reveal",
+     "visual": "🏒",
+     "prompt": "Name this hockey star.",
+     "clues": [
+      "Born in Moscow, he was the first overall pick in the 2004 NHL Draft.",
+      "He won the Stanley Cup and the Conn Smythe Trophy with the Washington Capitals in 2018.",
+      "In April 2025 he passed Wayne Gretzky's all-time NHL career record of 894 goals."
+     ],
+     "answer": "Alex Ovechkin",
+     "accept": [
+      "Alex Ovechkin",
+      "Alexander Ovechkin",
+      "Ovechkin",
+      "Alex",
+      "Alexander",
+      "Ovi",
+      "Alex Ovechkine",
+      "Alexander Ovechkine",
+      "Alex Ovetchkin",
+      "Alex Ovechkn",
+      "Alex Ovechkinn",
+      "Aleksandr Ovechkin",
+      "Ovechkin Alex"
+     ],
+     "exactOnly": [
+      "Alex",
+      "Alexander",
+      "Ovi"
+     ],
+     "hint": {
+      "en": "Hint: the Washington Capitals' goal-scoring star.",
+      "es": "Pista: la estrella goleadora de los Washington Capitals."
+     },
+     "explain": "Alex Ovechkin was the first overall pick in 2004, won the 2018 Stanley Cup and Conn Smythe Trophy with the Capitals, and passed Wayne Gretzky's career goals record in April 2025."
+    },
+    {
+     "type": "mc",
+     "visual": "🏒",
+     "q": "What is the name of the machine that resurfaces the ice between periods?",
+     "options": [
+      "Zamboni",
+      "Snowcat",
+      "Iceliner",
+      "Glidemaster"
+     ],
+     "a": 0,
+     "hint": {
+      "en": "Hint: it is named after the man who invented it in 1949.",
+      "es": "Pista: lleva el nombre del hombre que la inventó en 1949."
+     },
+     "explain": "The Zamboni, invented by Frank Zamboni in 1949, is the machine that cleans and resurfaces the ice at rinks. Snowcat is a snow-grooming vehicle, and Iceliner and Glidemaster are invented names, not ice-resurfacer brands."
+    }
+   ],
+   "es": [
+    {
+     "visual": "🏒",
+     "type": "pair",
+     "prompt": "¿Más de o menos de? Elige la verdadera.",
+     "rounds": [
+      {
+       "left": "Los Montreal Canadiens han ganado MÁS DE 20 Copas Stanley",
+       "right": "Los Montreal Canadiens han ganado MENOS DE 20 Copas Stanley",
+       "correct": "left",
+       "note": "Montreal ha ganado 24 Copas, más que cualquier otra franquicia."
+      },
+      {
+       "left": "Wayne Gretzky anotó MÁS DE 800 goles en su carrera en la NHL",
+       "right": "Wayne Gretzky anotó MENOS DE 800 goles en su carrera en la NHL",
+       "correct": "left",
+       "note": "Gretzky anotó 894 goles."
+      },
+      {
+       "left": "Los Detroit Red Wings han ganado MÁS DE 12 Copas Stanley",
+       "right": "Los Detroit Red Wings han ganado MENOS DE 12 Copas Stanley",
+       "correct": "right",
+       "note": "Detroit ha ganado 11 Copas."
+      },
+      {
+       "left": "Mario Lemieux anotó MÁS DE 700 goles en su carrera en la NHL",
+       "right": "Mario Lemieux anotó MENOS DE 700 goles en su carrera en la NHL",
+       "correct": "right",
+       "note": "Lemieux se retiró con 690 goles."
+      },
+      {
+       "left": "Wayne Gretzky tuvo MÁS DE 200 puntos en 1985-86",
+       "right": "Wayne Gretzky tuvo MENOS DE 200 puntos en 1985-86",
+       "correct": "left",
+       "note": "Gretzky impuso el récord de una temporada con 215 puntos."
+      }
+     ],
+     "explain": "Todas las cifras son de jugadores retirados o de la historia de la franquicia."
+    },
+    {
+     "type": "reveal",
+     "visual": "🏒",
+     "prompt": "Nombra a esta estrella del hockey.",
+     "clues": [
+      "Nacido en Moscú, fue la primera selección global del Draft de la NHL de 2004.",
+      "Ganó la Copa Stanley y el Trofeo Conn Smythe con los Washington Capitals en 2018.",
+      "En abril de 2025 superó el récord histórico de Wayne Gretzky de 894 goles en la NHL."
+     ],
+     "answer": "Alex Ovechkin",
+     "accept": [
+      "Alex Ovechkin",
+      "Alexander Ovechkin",
+      "Ovechkin",
+      "Alex",
+      "Alexander",
+      "Ovi",
+      "Alex Ovechkine",
+      "Alexander Ovechkine",
+      "Alex Ovetchkin",
+      "Alex Ovechkn",
+      "Alex Ovechkinn",
+      "Aleksandr Ovechkin",
+      "Ovechkin Alex"
+     ],
+     "exactOnly": [
+      "Alex",
+      "Alexander",
+      "Ovi"
+     ],
+     "hint": "Pista: la estrella goleadora de los Washington Capitals.",
+     "explain": "Alex Ovechkin fue la primera selección de 2004, ganó la Copa Stanley de 2018 y el Trofeo Conn Smythe con los Capitals, y superó el récord de goles de Wayne Gretzky en abril de 2025."
+    },
+    {
+     "type": "mc",
+     "visual": "🏒",
+     "q": "¿Cómo se llama la máquina que repara el hielo entre los periodos?",
+     "options": [
+      "Zamboni",
+      "Snowcat",
+      "Iceliner",
+      "Glidemaster"
+     ],
+     "a": 0,
+     "hint": "Pista: lleva el nombre del hombre que la inventó en 1949.",
+     "explain": "La Zamboni, inventada por Frank Zamboni en 1949, es la máquina que limpia y repara el hielo de las pistas. El snowcat es un vehículo para aplanar nieve, e Iceliner y Glidemaster son nombres inventados, no marcas de máquinas para el hielo."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "either-or-pair: Over or Under? Pick the true side.: The Montreal… | reveal-ladder: Alex Ovechkin | multiple-choice: What is the name of the machine that resurfaces t…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "oddOneOut",
+   "poolIndex": 11,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Poodle",
+      "Beagle",
+      "Siamese",
+      "Husky"
+     ],
+     "odd": 2,
+     "why": "Siamese is a cat breed; the others are dog breeds"
+    },
+    {
+     "words": [
+      "Beetle",
+      "Spider",
+      "Scorpion",
+      "Tick"
+     ],
+     "odd": 0,
+     "why": "A beetle has six legs (an insect); the others have eight (arachnids)"
+    },
+    {
+     "words": [
+      "Tricycle",
+      "Bicycle",
+      "Moped",
+      "Motorcycle"
+     ],
+     "odd": 0,
+     "why": "A tricycle has three wheels; the others have two",
+     "prompt": "Count the wheels. Which one doesn't belong?"
+    },
+    {
+     "words": [
+      "Elbow",
+      "Rib",
+      "Knee",
+      "Wrist"
+     ],
+     "odd": 1,
+     "why": "A rib is a bone; the others are joints"
+    },
+    {
+     "words": [
+      "Equilateral",
+      "Isosceles",
+      "Scalene",
+      "Parallelogram"
+     ],
+     "odd": 3,
+     "why": "A parallelogram has four sides; the others are types of triangle"
+    },
+    {
+     "words": [
+      "Furlong",
+      "Watt",
+      "Volt",
+      "Ohm"
+     ],
+     "odd": 0,
+     "why": "A furlong isn't an SI unit; watt, volt and ohm are all SI units named after scientists"
+    },
+    {
+     "words": [
+      "Erie",
+      "Superior",
+      "Huron",
+      "Titicaca"
+     ],
+     "odd": 3,
+     "why": "Lake Titicaca is in South America; the others are Great Lakes"
+    },
+    {
+     "words": [
+      "Planck",
+      "Newton",
+      "Einstein",
+      "Bohr"
+     ],
+     "odd": 1,
+     "why": "Newton lived before the Nobel Prizes began (1901); the others won the Nobel Prize in Physics"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Caniche",
+      "Beagle",
+      "Siamés",
+      "Husky"
+     ],
+     "odd": 2,
+     "why": "El siamés es una raza de gato; los demás son razas de perro"
+    },
+    {
+     "words": [
+      "Escarabajo",
+      "Araña",
+      "Escorpión",
+      "Garrapata"
+     ],
+     "odd": 0,
+     "why": "El escarabajo tiene seis patas (es un insecto); los demás tienen ocho (arácnidos)"
+    },
+    {
+     "words": [
+      "Triciclo",
+      "Bicicleta",
+      "Ciclomotor",
+      "Motocicleta"
+     ],
+     "odd": 0,
+     "why": "El triciclo tiene tres ruedas; los demás tienen dos",
+     "prompt": "Cuenta las ruedas. ¿Cuál no encaja?"
+    },
+    {
+     "words": [
+      "Codo",
+      "Costilla",
+      "Rodilla",
+      "Muñeca"
+     ],
+     "odd": 1,
+     "why": "La costilla es un hueso; los demás son articulaciones"
+    },
+    {
+     "words": [
+      "Equilátero",
+      "Isósceles",
+      "Escaleno",
+      "Paralelogramo"
+     ],
+     "odd": 3,
+     "why": "El paralelogramo tiene cuatro lados; los demás son tipos de triángulo"
+    },
+    {
+     "words": [
+      "Furlong",
+      "Vatio",
+      "Voltio",
+      "Ohmio"
+     ],
+     "odd": 0,
+     "why": "El furlong no es una unidad del SI; el vatio, el voltio y el ohmio sí lo son y llevan el nombre de científicos"
+    },
+    {
+     "words": [
+      "Erie",
+      "Superior",
+      "Hurón",
+      "Titicaca"
+     ],
+     "odd": 3,
+     "why": "El lago Titicaca está en Sudamérica; los demás son Grandes Lagos"
+    },
+    {
+     "words": [
+      "Planck",
+      "Newton",
+      "Einstein",
+      "Bohr"
+     ],
+     "odd": 1,
+     "why": "Newton vivió antes de que existieran los Premios Nobel (1901); los demás ganaron el Nobel de Física"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Siamese, Beetle, Tricycle, Rib, Parallelogram, Furlong, Titicaca, Newton (odd ones)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 51,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "cat": "thinking"
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "type": "mc",
+     "kind": "logic",
+     "q": "Which number is the odd one out?",
+     "options": [
+      "64",
+      "27",
+      "125",
+      "36",
+      "8"
+     ],
+     "a": 3,
+     "explain": "64, 27, 125 and 8 are perfect cubes (4×4×4, 3×3×3, 5×5×5, 2×2×2). 36 is not a cube."
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-09",
+     "q": "Are the gray lines between the rows of tiles straight and parallel, or do they slope?",
+     "options": [
+      "They slope toward each other in wedges",
+      "They are all perfectly straight and parallel",
+      "They bend into curves"
+     ],
+     "a": 1,
+     "explain": "Every gray line is perfectly horizontal and parallel. The shifted rows of tiles make them look tilted (café wall illusion)."
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "type": "mc",
+     "kind": "logic",
+     "q": "¿Qué número es el que no encaja?",
+     "options": [
+      "64",
+      "27",
+      "125",
+      "36",
+      "8"
+     ],
+     "a": 3,
+     "explain": "64, 27, 125 y 8 son cubos perfectos (4×4×4, 3×3×3, 5×5×5, 2×2×2). 36 no es un cubo."
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-09",
+     "q": "¿Las líneas grises entre las filas de baldosas son rectas y paralelas, o se inclinan?",
+     "options": [
+      "Se inclinan una hacia la otra en cuñas",
+      "Son todas perfectamente rectas y paralelas",
+      "Se curvan"
+     ],
+     "a": 1,
+     "explain": "Cada línea gris es perfectamente horizontal y paralela. Las filas de baldosas desplazadas las hacen ver inclinadas (ilusión de la pared del café)."
+    }
+   ],
+   "summary": "Brain Teaser pool #51: logic: Which number is the odd one out? | illusion: Are the gray lines between the rows of tiles straight…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

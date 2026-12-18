@@ -1,0 +1,514 @@
+{
+ "schema": 1,
+ "date": "2026-10-29",
+ "gameNumber": 7,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 1,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Tashkent, Uzbekistan",
+      "lat": 41.31,
+      "lon": 69.28
+     },
+     {
+      "name": "Lusaka, Zambia",
+      "lat": -15.42,
+      "lon": 28.28
+     }
+    ],
+    "mc": {
+     "q": "The Bosphorus strait runs through which city?",
+     "options": [
+      "Athens",
+      "Istanbul",
+      "Cairo",
+      "Odesa"
+     ],
+     "a": 1
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Tashkent, Uzbekistan",
+      "lat": 41.31,
+      "lon": 69.28
+     },
+     {
+      "name": "Lusaka, Zambia",
+      "lat": -15.42,
+      "lon": 28.28
+     }
+    ],
+    "mc": {
+     "q": "The Bosphorus strait runs through which city?",
+     "options": [
+      "Athens",
+      "Istanbul",
+      "Cairo",
+      "Odesa"
+     ],
+     "a": 1
+    }
+   },
+   "summary": "Tashkent, Uzbekistan + Lusaka, Zambia"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 1,
+   "format": "two-timelines",
+   "theme": "Brands / Wars & revolutions",
+   "events": [
+    {
+     "emoji": "🥤",
+     "event": "Coca-Cola invented",
+     "year": 1886
+    },
+    {
+     "emoji": "🍔",
+     "event": "McDonald brothers open their first restaurant",
+     "year": 1940
+    },
+    {
+     "emoji": "🍎",
+     "event": "Apple founded",
+     "year": 1976
+    },
+    {
+     "emoji": "🔎",
+     "event": "Google founded",
+     "year": 1998
+    },
+    {
+     "emoji": "⚔️",
+     "event": "Battle of Hastings",
+     "year": 1066
+    },
+    {
+     "emoji": "📜",
+     "event": "Magna Carta signed",
+     "year": 1215
+    },
+    {
+     "emoji": "🔫",
+     "event": "American Revolution begins",
+     "year": 1775
+    },
+    {
+     "emoji": "🥖",
+     "event": "Storming of the Bastille",
+     "year": 1789
+    },
+    {
+     "emoji": "🎖️",
+     "event": "World War I begins",
+     "year": 1914
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Brands",
+     "events": [
+      [
+       "🥤",
+       "Coca-Cola invented",
+       1886,
+       "hist-d2-r1-e1"
+      ],
+      [
+       "🍔",
+       "McDonald brothers open their first restaurant",
+       1940,
+       "hist-d2-r1-e2"
+      ],
+      [
+       "🍎",
+       "Apple founded",
+       1976,
+       "hist-d2-r1-e3"
+      ],
+      [
+       "🔎",
+       "Google founded",
+       1998,
+       "hist-d2-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Wars & revolutions",
+     "events": [
+      [
+       "⚔️",
+       "Battle of Hastings",
+       1066,
+       "hist-d2-r2-e1"
+      ],
+      [
+       "📜",
+       "Magna Carta signed",
+       1215,
+       "hist-d2-r2-e2"
+      ],
+      [
+       "🔫",
+       "American Revolution begins",
+       1775,
+       "hist-d2-r2-e3"
+      ],
+      [
+       "🥖",
+       "Storming of the Bastille",
+       1789,
+       "hist-d2-r2-e4"
+      ],
+      [
+       "🎖️",
+       "World War I begins",
+       1914,
+       "hist-d2-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Brands",
+     "events": [
+      [
+       "🥤",
+       "Coca-Cola invented",
+       1886,
+       "hist-d2-r1-e1"
+      ],
+      [
+       "🍔",
+       "McDonald brothers open their first restaurant",
+       1940,
+       "hist-d2-r1-e2"
+      ],
+      [
+       "🍎",
+       "Apple founded",
+       1976,
+       "hist-d2-r1-e3"
+      ],
+      [
+       "🔎",
+       "Google founded",
+       1998,
+       "hist-d2-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Wars & revolutions",
+     "events": [
+      [
+       "⚔️",
+       "Battle of Hastings",
+       1066,
+       "hist-d2-r2-e1"
+      ],
+      [
+       "📜",
+       "Magna Carta signed",
+       1215,
+       "hist-d2-r2-e2"
+      ],
+      [
+       "🔫",
+       "American Revolution begins",
+       1775,
+       "hist-d2-r2-e3"
+      ],
+      [
+       "🥖",
+       "Storming of the Bastille",
+       1789,
+       "hist-d2-r2-e4"
+      ],
+      [
+       "🎖️",
+       "World War I begins",
+       1914,
+       "hist-d2-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Brands: Coca-Cola invented 1886; McDonald brothers open their first restaurant 1940; Apple founded 1976; Google founded 1998 || Wars & revolutions: Battle of Hastings 1066; Magna Carta signed 1215; American Revolution begins 1775; Storming of the Bastille 1789; World War I beg…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 1,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which country won the 2022 FIFA World Cup?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Logo clue: NFL team, star on the helmet, plays in Arlington, TX."
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which man has won the most Grand Slam singles titles (24)?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "⚽",
+     "img": "sports-d2-q1",
+     "q": "Which country won the 2022 FIFA World Cup?",
+     "options": [
+      "France",
+      "Brazil",
+      "Argentina",
+      "Croatia"
+     ],
+     "a": 2
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d2-q2",
+     "q": "Logo clue: NFL team, star on the helmet, plays in Arlington, TX.",
+     "answers": [
+      "dallas cowboys",
+      "cowboys"
+     ],
+     "aliases": [
+      "dallas"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🎾",
+     "img": "sports-d2-q3",
+     "q": "Which man has won the most Grand Slam singles titles (24)?",
+     "answers": [
+      "novak djokovic",
+      "djokovic"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "⚽",
+     "img": "sports-d2-q1",
+     "q": "Which country won the 2022 FIFA World Cup?",
+     "options": [
+      "France",
+      "Brazil",
+      "Argentina",
+      "Croatia"
+     ],
+     "a": 2
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d2-q2",
+     "q": "Logo clue: NFL team, star on the helmet, plays in Arlington, TX.",
+     "answers": [
+      "dallas cowboys",
+      "cowboys"
+     ],
+     "aliases": [
+      "dallas"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🎾",
+     "img": "sports-d2-q3",
+     "q": "Which man has won the most Grand Slam singles titles (24)?",
+     "answers": [
+      "novak djokovic",
+      "djokovic"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which country won the 2022 FIFA World Cup? | typed-answer: Logo clue: NFL team, star on the helmet, plays in… | typed-answer: Which man has won the most Grand Slam singles tit…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordFlip",
+   "poolIndex": 2,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "TICKET",
+     "definition",
+     "Paper pass that gets you into a show or onto a train"
+    ],
+    [
+     "GENTLE",
+     "synonym",
+     "Mild, tender"
+    ],
+    [
+     "HIDDEN",
+     "antonym",
+     "Opposite of visible"
+    ],
+    [
+     "BUTTON",
+     "riddle",
+     "I have holes, yet I keep your shirt closed"
+    ],
+    [
+     "KITCHEN",
+     "definition",
+     "Room where meals are cooked"
+    ],
+    [
+     "FREEDOM",
+     "synonym",
+     "Liberty, independence"
+    ]
+   ],
+   "es": [
+    [
+     "TICKET",
+     "definition",
+     "Paper pass that gets you into a show or onto a train"
+    ],
+    [
+     "GENTLE",
+     "synonym",
+     "Mild, tender"
+    ],
+    [
+     "HIDDEN",
+     "antonym",
+     "Opposite of visible"
+    ],
+    [
+     "BUTTON",
+     "riddle",
+     "I have holes, yet I keep your shirt closed"
+    ],
+    [
+     "KITCHEN",
+     "definition",
+     "Room where meals are cooked"
+    ],
+    [
+     "FREEDOM",
+     "synonym",
+     "Liberty, independence"
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: TICKET, GENTLE, HIDDEN, BUTTON, KITCHEN, FREEDOM"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 1,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "sequence",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What comes next? 1, 2, 5, 14, 41, ___",
+     "answers": [
+      "122"
+     ],
+     "explain": "Each term is 3× the previous minus 1: 41 × 3 − 1 = 122"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-01",
+     "q": "Which horizontal line is longer?",
+     "options": [
+      "The top line",
+      "The bottom line",
+      "They are exactly the same length"
+     ],
+     "a": 2,
+     "explain": "Both lines are exactly the same length. The arrow ends trick your eye (Müller-Lyer illusion)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What comes next? 1, 2, 5, 14, 41, ___",
+     "answers": [
+      "122"
+     ],
+     "explain": "Each term is 3× the previous minus 1: 41 × 3 − 1 = 122"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-01",
+     "q": "Which horizontal line is longer?",
+     "options": [
+      "The top line",
+      "The bottom line",
+      "They are exactly the same length"
+     ],
+     "a": 2,
+     "explain": "Both lines are exactly the same length. The arrow ends trick your eye (Müller-Lyer illusion)"
+    }
+   ],
+   "summary": "Brain Teaser pool #1: sequence: What comes next? 1, 2, 5, 14, 41, ___ | illusion: Which horizontal line is longer?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Pool indexes match the code as it stood at the end of this day. The Spotlight text was edited in place after the day aired; the archive holds the latest text."
+ ]
+}

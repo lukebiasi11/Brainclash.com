@@ -1,0 +1,645 @@
+{
+ "schema": 1,
+ "date": "2026-11-20",
+ "gameNumber": 29,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 53,
+  "history": 53,
+  "sports": 58,
+  "thinkFast": 60,
+  "connections": 13
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 53,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Torres del Paine, Chile",
+      "lat": -50.94,
+      "lon": -73.41
+     },
+     {
+      "name": "Redwood National Park, California, USA",
+      "lat": 41.3,
+      "lon": -124
+     }
+    ],
+    "mc": {
+     "type": "mc",
+     "q": "Which country's flag is this?",
+     "options": [
+      "Greece",
+      "Finland",
+      "Israel",
+      "Uruguay"
+     ],
+     "a": 0,
+     "explain": "Greece's flag has nine blue and white stripes and a white cross on a blue canton.",
+     "img": "flag-n20"
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Torres del Paine, Chile",
+      "lat": -50.94,
+      "lon": -73.41
+     },
+     {
+      "name": "Redwood National Park, California, USA",
+      "lat": 41.3,
+      "lon": -124
+     }
+    ],
+    "mc": {
+     "type": "mc",
+     "q": "Which country's flag is this?",
+     "options": [
+      "Greece",
+      "Finland",
+      "Israel",
+      "Uruguay"
+     ],
+     "a": 0,
+     "explain": "Greece's flag has nine blue and white stripes and a white cross on a blue canton.",
+     "img": "flag-n20"
+    }
+   },
+   "summary": "Torres del Paine, Chile + Redwood National Park, California, USA"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 53,
+   "format": "two-timelines",
+   "theme": "Snacks and sips / Famous openings",
+   "events": [
+    {
+     "emoji": "🍪",
+     "event": "Oreo cookies are introduced",
+     "year": 1912
+    },
+    {
+     "emoji": "🍰",
+     "event": "Twinkies are introduced",
+     "year": 1930
+    },
+    {
+     "emoji": "🍔",
+     "event": "The Big Mac is introduced",
+     "year": 1967
+    },
+    {
+     "emoji": "🎃",
+     "event": "Starbucks starts selling the Pumpkin Spice Latte",
+     "year": 2003
+    },
+    {
+     "emoji": "🏡",
+     "event": "John Adams becomes the first president to live in the White House",
+     "year": 1800
+    },
+    {
+     "emoji": "🗼",
+     "event": "The capstone is placed atop the Washington Monument",
+     "year": 1884
+    },
+    {
+     "emoji": "🏛️",
+     "event": "The Lincoln Memorial is dedicated",
+     "year": 1922
+    },
+    {
+     "emoji": "🌉",
+     "event": "The Sydney Harbour Bridge opens",
+     "year": 1932
+    },
+    {
+     "emoji": "🏞️",
+     "event": "The Three Gorges Dam wall is completed",
+     "year": 2006
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Snacks and sips",
+     "events": [
+      [
+       "🍪",
+       "Oreo cookies are introduced",
+       1912
+      ],
+      [
+       "🍰",
+       "Twinkies are introduced",
+       1930
+      ],
+      [
+       "🍔",
+       "The Big Mac is introduced",
+       1967
+      ],
+      [
+       "🎃",
+       "Starbucks starts selling the Pumpkin Spice Latte",
+       2003
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Famous openings",
+     "events": [
+      [
+       "🏡",
+       "John Adams becomes the first president to live in the White House",
+       1800
+      ],
+      [
+       "🗼",
+       "The capstone is placed atop the Washington Monument",
+       1884
+      ],
+      [
+       "🏛️",
+       "The Lincoln Memorial is dedicated",
+       1922
+      ],
+      [
+       "🌉",
+       "The Sydney Harbour Bridge opens",
+       1932
+      ],
+      [
+       "🏞️",
+       "The Three Gorges Dam wall is completed",
+       2006
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Botanas y bebidas",
+     "events": [
+      [
+       "🍪",
+       "Se presentan las galletas Oreo",
+       1912
+      ],
+      [
+       "🍰",
+       "Se presentan los Twinkies",
+       1930
+      ],
+      [
+       "🍔",
+       "Se presenta la Big Mac",
+       1967
+      ],
+      [
+       "🎃",
+       "Starbucks comienza a vender el Pumpkin Spice Latte",
+       2003
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Inauguraciones famosas",
+     "events": [
+      [
+       "🏡",
+       "John Adams se convierte en el primer presidente en vivir en la Casa Blanca",
+       1800
+      ],
+      [
+       "🗼",
+       "Colocan el remate en la cima del Monumento a Washington",
+       1884
+      ],
+      [
+       "🏛️",
+       "Se inaugura el Monumento a Lincoln",
+       1922
+      ],
+      [
+       "🌉",
+       "Se inaugura el puente de la bahía de Sídney",
+       1932
+      ],
+      [
+       "🏞️",
+       "Se completa el muro de la presa de las Tres Gargantas",
+       2006
+      ]
+     ]
+    }
+   },
+   "summary": "Snacks and sips: Oreo cookies are introduced 1912; Twinkies are introduced 1930; The Big Mac is introduced 1967; Starbucks starts selling the Pump… || Famous openings: John Adams becomes the first president to live in the White House 1800; The capstone is placed atop the Washington Monument 1884;…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 58,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "either-or-pair",
+     "type": "pair",
+     "kind": null,
+     "subject": "Which came first?: Evel Knievel tries to jump a canyon on a rocket-powered motorcycle"
+    },
+    {
+     "slot": 2,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which fast-growing paddle sport is played with a hollow plastic ball…"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each star to her or his sport."
+    }
+   ],
+   "en": [
+    {
+     "type": "pair",
+     "prompt": {
+      "en": "Which came first?",
+      "es": "¿Cuál ocurrió primero?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "Evel Knievel tries to jump a canyon on a rocket-powered motorcycle",
+        "es": "Evel Knievel intenta saltar un cañón en una motocicleta impulsada por cohete"
+       },
+       "right": {
+        "en": "Luka Dončić is traded in a shock NBA blockbuster deal",
+        "es": "Luka Dončić es traspasado en un sorpresivo cambio bomba de la NBA"
+       },
+       "correct": "left",
+       "note": "Knievel's Snake River Canyon jump: 1974. Dončić trade: 2025."
+      },
+      {
+       "left": {
+        "en": "Ronda Rousey becomes the UFC's first women's champion",
+        "es": "Ronda Rousey se convierte en la primera campeona femenina de la UFC"
+       },
+       "right": {
+        "en": "Doug Flutie throws his famous last-second 'Hail Mary' touchdown pass",
+        "es": "Doug Flutie lanza su famoso pase de touchdown 'Hail Mary' en el último segundo"
+       },
+       "correct": "right",
+       "note": "Flutie's Hail Mary: 1984. Rousey: 2012."
+      },
+      {
+       "left": {
+        "en": "Ronaldinho wins the Ballon d'Or",
+        "es": "Ronaldinho gana el Balón de Oro"
+       },
+       "right": {
+        "en": "Erling Haaland breaks the Premier League single-season scoring record",
+        "es": "Erling Haaland rompe el récord de goles en una sola temporada de la Premier League"
+       },
+       "correct": "left",
+       "note": {
+        "en": "Ronaldinho: 2005. Haaland: record broken May 2023.",
+        "es": "Ronaldinho: 2005. Haaland: récord roto en mayo de 2023."
+       }
+      },
+      {
+       "left": {
+        "en": "Neymar makes his world-record €222 million transfer",
+        "es": "Neymar protagoniza su fichaje récord mundial de 222 millones de euros"
+       },
+       "right": {
+        "en": "Sugar Ray Leonard upsets 'Marvelous' Marvin Hagler",
+        "es": "Sugar Ray Leonard vence por sorpresa a 'Marvelous' Marvin Hagler"
+       },
+       "correct": "right",
+       "note": "Leonard vs. Hagler: 1987. Neymar: 2017."
+      },
+      {
+       "left": {
+        "en": "Jeremy Lin's 'Linsanity' takes over the NBA",
+        "es": "La 'Linsanity' de Jeremy Lin se apodera de la NBA"
+       },
+       "right": {
+        "en": "Max Verstappen wins his first F1 world title",
+        "es": "Max Verstappen gana su primer campeonato mundial de F1"
+       },
+       "correct": "left",
+       "note": "Linsanity: February 2012. Verstappen: 2021."
+      }
+     ],
+     "explain": "Big sports moments, one year each: Knievel's canyon jump 1974, Flutie's Hail Mary 1984, Leonard over Hagler 1987, Ronaldinho's Ballon d'Or 2005, Linsanity 2012, Rousey 2012, Neymar 2017, Verstappen 2021, Haaland 2023, Dončić trade 2025."
+    },
+    {
+     "type": "mc",
+     "q": "Which fast-growing paddle sport is played with a hollow plastic ball full of holes, hit over a low net?",
+     "options": [
+      "Racquetball",
+      "Pickleball",
+      "Cornhole",
+      "Wiffle ball"
+     ],
+     "a": 1,
+     "explain": "Pickleball. Players use solid paddles and a perforated plastic ball over a net about 34 inches (86 cm) high. It was invented in 1965.",
+     "es": {
+      "q": "¿Qué deporte de paleta, cada vez más popular, se juega con una pelota de plástico hueca llena de agujeros que se golpea por encima de una red baja?",
+      "options": [
+       "Ráquetbol",
+       "Pickleball",
+       "Cornhole",
+       "Wiffle ball"
+      ],
+      "explain": "El pickleball. Se juega con paletas sólidas y una pelota de plástico perforada sobre una red de unos 86 cm de alto. Se inventó en 1965."
+     }
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Match each star to her or his sport.",
+     "left": [
+      "Megan Rapinoe",
+      "Jeff Gordon",
+      "Andy Roddick",
+      "Manny Pacquiao"
+     ],
+     "right": [
+      "Boxing",
+      "Soccer",
+      "Tennis",
+      "Auto racing"
+     ],
+     "pairs": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "explain": "Rapinoe: soccer (2019 Women's World Cup Golden Ball and Golden Boot). Gordon: NASCAR auto racing (four Cup Series titles). Roddick: tennis (2003 US Open champion). Pacquiao: boxing (world titles in eight weight divisions).",
+     "hint": {
+      "en": "Tap a star, then the sport, to pair them.",
+      "es": "Toca a una estrella y luego el deporte para emparejarlos."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "pair",
+     "prompt": "¿Cuál ocurrió primero?",
+     "rounds": [
+      {
+       "left": "Evel Knievel intenta saltar un cañón en una motocicleta impulsada por cohete",
+       "right": "Luka Dončić es traspasado en un sorpresivo cambio bomba de la NBA",
+       "correct": "left",
+       "note": "Knievel's Snake River Canyon jump: 1974. Dončić trade: 2025."
+      },
+      {
+       "left": "Ronda Rousey se convierte en la primera campeona femenina de la UFC",
+       "right": "Doug Flutie lanza su famoso pase de touchdown 'Hail Mary' en el último segundo",
+       "correct": "right",
+       "note": "Flutie's Hail Mary: 1984. Rousey: 2012."
+      },
+      {
+       "left": "Ronaldinho gana el Balón de Oro",
+       "right": "Erling Haaland rompe el récord de goles en una sola temporada de la Premier League",
+       "correct": "left",
+       "note": "Ronaldinho: 2005. Haaland: récord roto en mayo de 2023."
+      },
+      {
+       "left": "Neymar protagoniza su fichaje récord mundial de 222 millones de euros",
+       "right": "Sugar Ray Leonard vence por sorpresa a 'Marvelous' Marvin Hagler",
+       "correct": "right",
+       "note": "Leonard vs. Hagler: 1987. Neymar: 2017."
+      },
+      {
+       "left": "La 'Linsanity' de Jeremy Lin se apodera de la NBA",
+       "right": "Max Verstappen gana su primer campeonato mundial de F1",
+       "correct": "left",
+       "note": "Linsanity: February 2012. Verstappen: 2021."
+      }
+     ],
+     "explain": "Big sports moments, one year each: Knievel's canyon jump 1974, Flutie's Hail Mary 1984, Leonard over Hagler 1987, Ronaldinho's Ballon d'Or 2005, Linsanity 2012, Rousey 2012, Neymar 2017, Verstappen 2021, Haaland 2023, Dončić trade 2025."
+    },
+    {
+     "type": "mc",
+     "q": "¿Qué deporte de paleta, cada vez más popular, se juega con una pelota de plástico hueca llena de agujeros que se golpea por encima de una red baja?",
+     "options": [
+      "Ráquetbol",
+      "Pickleball",
+      "Cornhole",
+      "Wiffle ball"
+     ],
+     "a": 1,
+     "explain": "El pickleball. Se juega con paletas sólidas y una pelota de plástico perforada sobre una red de unos 86 cm de alto. Se inventó en 1965.",
+     "es": {
+      "q": "¿Qué deporte de paleta, cada vez más popular, se juega con una pelota de plástico hueca llena de agujeros que se golpea por encima de una red baja?",
+      "options": [
+       "Ráquetbol",
+       "Pickleball",
+       "Cornhole",
+       "Wiffle ball"
+      ],
+      "explain": "El pickleball. Se juega con paletas sólidas y una pelota de plástico perforada sobre una red de unos 86 cm de alto. Se inventó en 1965."
+     }
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Relaciona a cada estrella con su deporte.",
+     "left": [
+      "Megan Rapinoe",
+      "Jeff Gordon",
+      "Andy Roddick",
+      "Manny Pacquiao"
+     ],
+     "right": [
+      "Boxeo",
+      "Fútbol",
+      "Tenis",
+      "Automovilismo"
+     ],
+     "pairs": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "explain": "Rapinoe: fútbol (Balón de Oro y Bota de Oro del Mundial Femenino 2019). Gordon: automovilismo en NASCAR (cuatro títulos de la Copa). Roddick: tenis (campeón del US Open 2003). Pacquiao: boxeo (títulos mundiales en ocho divisiones de peso).",
+     "hint": "Toca a una estrella y luego el deporte para emparejarlos."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "either-or-pair: Which came first?: Evel Knievel tries to jump a c… | multiple-choice: Which fast-growing paddle sport is played with a… | match: Match each star to her or his sport."
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "connections",
+   "poolIndex": 13,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Cartoon chasers",
+      "words": [
+       "TOM",
+       "SYLVESTER",
+       "COYOTE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Their prey",
+      "words": [
+       "JERRY",
+       "TWEETY",
+       "ROADRUNNER"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Other cartoon birds",
+      "words": [
+       "DONALD",
+       "ZAZU",
+       "SCROOGE"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Perseguidores de caricatura",
+      "words": [
+       "TOM",
+       "SILVESTRE",
+       "COYOTE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Sus presas",
+      "words": [
+       "JERRY",
+       "PIOLÍN",
+       "CORRECAMINOS"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Otras aves de caricatura",
+      "words": [
+       "PATO DONALD",
+       "ZAZU",
+       "RICO MCPATO"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Cartoon chasers (TOM/SYLVESTER/COYOTE); Their prey (JERRY/TWEETY/ROADRUNNER); Other cartoon birds (DONALD/ZAZU/SCROOGE)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 60,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "cat": null
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "Four friends ran a race with no ties. Omar beat Leo. Leo beat Ana. Nina crossed the line right after Omar. Who finished third?",
+     "options": [
+      "Omar",
+      "Nina",
+      "Leo",
+      "Ana"
+     ],
+     "a": 2,
+     "explain": "Omar beat Leo, and Leo beat Ana, so the order is Omar, then Leo, then Ana. Nina came right after Omar, which puts her ahead of Leo: Omar, Nina, Leo, Ana. Leo was third."
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "img": "illusion-08",
+     "q": "Which gray square is darker?",
+     "options": [
+      "The left square",
+      "The right square",
+      "They are exactly the same shade"
+     ],
+     "a": 2,
+     "explain": "Both squares are exactly the same gray. The dark and light backgrounds change how you see them (simultaneous contrast)."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "Cuatro amigos corrieron una carrera sin empates. Omar le ganó a Leo. Leo le ganó a Ana. Nina cruzó la meta justo después de Omar. ¿Quién llegó en tercer lugar?",
+     "options": [
+      "Omar",
+      "Nina",
+      "Leo",
+      "Ana"
+     ],
+     "a": 2,
+     "explain": "Omar le ganó a Leo y Leo le ganó a Ana, así que el orden es Omar, luego Leo, luego Ana. Nina llegó justo después de Omar, así que va antes que Leo: Omar, Nina, Leo, Ana. Leo llegó tercero."
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "img": "illusion-08",
+     "q": "Which gray square is darker?",
+     "options": [
+      "The left square",
+      "The right square",
+      "They are exactly the same shade"
+     ],
+     "a": 2,
+     "explain": "Both squares are exactly the same gray. The dark and light backgrounds change how you see them (simultaneous contrast)."
+    }
+   ],
+   "summary": "Brain Teaser pool #60: logic: Four friends ran a race with no ties. Omar beat Leo. L… | illusion: Which gray square is darker?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

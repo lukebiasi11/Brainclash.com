@@ -1,0 +1,552 @@
+{
+ "schema": 1,
+ "date": "2026-10-24",
+ "gameNumber": 2,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 14,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Athens, Greece",
+      "lat": 37.98,
+      "lon": 23.73
+     },
+     {
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "mc": {
+     "q": "The Atacama Desert lies mostly in which country?",
+     "options": [
+      "Chile",
+      "Peru",
+      "Argentina",
+      "Bolivia"
+     ],
+     "a": 0
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Athens, Greece",
+      "lat": 37.98,
+      "lon": 23.73
+     },
+     {
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "mc": {
+     "q": "The Atacama Desert lies mostly in which country?",
+     "options": [
+      "Chile",
+      "Peru",
+      "Argentina",
+      "Bolivia"
+     ],
+     "a": 0
+    }
+   },
+   "summary": "Athens, Greece + Singapore"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 14,
+   "format": "two-timelines",
+   "theme": "Disasters / Women's history",
+   "events": [
+    {
+     "emoji": "🔥",
+     "event": "Great Fire of London",
+     "year": 1666
+    },
+    {
+     "emoji": "🌋",
+     "event": "Krakatoa erupts",
+     "year": 1883
+    },
+    {
+     "emoji": "🏚️",
+     "event": "San Francisco earthquake",
+     "year": 1906
+    },
+    {
+     "emoji": "🎈",
+     "event": "Hindenburg disaster",
+     "year": 1937
+    },
+    {
+     "emoji": "📜",
+     "event": "Seneca Falls Convention",
+     "year": 1848
+    },
+    {
+     "emoji": "🗳️",
+     "event": "New Zealand grants women the vote",
+     "year": 1893
+    },
+    {
+     "emoji": "✈️",
+     "event": "Amelia Earhart flies solo across the Atlantic",
+     "year": 1932
+    },
+    {
+     "emoji": "🚀",
+     "event": "Valentina Tereshkova goes to space",
+     "year": 1963
+    },
+    {
+     "emoji": "🇬🇧",
+     "event": "Margaret Thatcher becomes UK PM",
+     "year": 1979
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Disasters",
+     "events": [
+      [
+       "🔥",
+       "Great Fire of London",
+       1666,
+       "hist-d15-r1-e1"
+      ],
+      [
+       "🌋",
+       "Krakatoa erupts",
+       1883,
+       "hist-d15-r1-e2"
+      ],
+      [
+       "🏚️",
+       "San Francisco earthquake",
+       1906,
+       "hist-d15-r1-e3"
+      ],
+      [
+       "🎈",
+       "Hindenburg disaster",
+       1937,
+       "hist-d15-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Women's history",
+     "events": [
+      [
+       "📜",
+       "Seneca Falls Convention",
+       1848,
+       "hist-d15-r2-e1"
+      ],
+      [
+       "🗳️",
+       "New Zealand grants women the vote",
+       1893,
+       "hist-d15-r2-e2"
+      ],
+      [
+       "✈️",
+       "Amelia Earhart flies solo across the Atlantic",
+       1932,
+       "hist-d15-r2-e3"
+      ],
+      [
+       "🚀",
+       "Valentina Tereshkova goes to space",
+       1963,
+       "hist-d15-r2-e4"
+      ],
+      [
+       "🇬🇧",
+       "Margaret Thatcher becomes UK PM",
+       1979,
+       "hist-d15-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Disasters",
+     "events": [
+      [
+       "🔥",
+       "Great Fire of London",
+       1666,
+       "hist-d15-r1-e1"
+      ],
+      [
+       "🌋",
+       "Krakatoa erupts",
+       1883,
+       "hist-d15-r1-e2"
+      ],
+      [
+       "🏚️",
+       "San Francisco earthquake",
+       1906,
+       "hist-d15-r1-e3"
+      ],
+      [
+       "🎈",
+       "Hindenburg disaster",
+       1937,
+       "hist-d15-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Women's history",
+     "events": [
+      [
+       "📜",
+       "Seneca Falls Convention",
+       1848,
+       "hist-d15-r2-e1"
+      ],
+      [
+       "🗳️",
+       "New Zealand grants women the vote",
+       1893,
+       "hist-d15-r2-e2"
+      ],
+      [
+       "✈️",
+       "Amelia Earhart flies solo across the Atlantic",
+       1932,
+       "hist-d15-r2-e3"
+      ],
+      [
+       "🚀",
+       "Valentina Tereshkova goes to space",
+       1963,
+       "hist-d15-r2-e4"
+      ],
+      [
+       "🇬🇧",
+       "Margaret Thatcher becomes UK PM",
+       1979,
+       "hist-d15-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Disasters: Great Fire of London 1666; Krakatoa erupts 1883; San Francisco earthquake 1906; Hindenburg disaster 1937 || Women's history: Seneca Falls Convention 1848; New Zealand grants women the vote 1893; Amelia Earhart flies solo across the Atlantic 1932; Valenti…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 14,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "In the NBA, a made shot from beyond the arc is worth how many points?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Silhouette clue: Lakers/Bucks center famous for the \"skyhook\", born L…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which country won the first FIFA Women's World Cup in 1991?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏀",
+     "img": "sports-d15-q1",
+     "q": "In the NBA, a made shot from beyond the arc is worth how many points?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2
+    },
+    {
+     "type": "text",
+     "visual": "🏀👤",
+     "img": "sports-d15-q2",
+     "q": "Silhouette clue: Lakers/Bucks center famous for the \"skyhook\", born Lew Alcindor.",
+     "answers": [
+      "kareem abdul-jabbar",
+      "kareem abdul jabbar",
+      "kareem",
+      "abdul-jabbar"
+     ],
+     "aliases": [
+      "lew alcindor"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "⚽",
+     "img": "sports-d15-q3",
+     "q": "Which country won the first FIFA Women's World Cup in 1991?",
+     "answers": [
+      "united states",
+      "usa",
+      "us",
+      "united states of america"
+     ],
+     "aliases": [
+      "america",
+      "uswnt"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏀",
+     "img": "sports-d15-q1",
+     "q": "In the NBA, a made shot from beyond the arc is worth how many points?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2
+    },
+    {
+     "type": "text",
+     "visual": "🏀👤",
+     "img": "sports-d15-q2",
+     "q": "Silhouette clue: Lakers/Bucks center famous for the \"skyhook\", born Lew Alcindor.",
+     "answers": [
+      "kareem abdul-jabbar",
+      "kareem abdul jabbar",
+      "kareem",
+      "abdul-jabbar"
+     ],
+     "aliases": [
+      "lew alcindor"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "⚽",
+     "img": "sports-d15-q3",
+     "q": "Which country won the first FIFA Women's World Cup in 1991?",
+     "answers": [
+      "united states",
+      "usa",
+      "us",
+      "united states of america"
+     ],
+     "aliases": [
+      "america",
+      "uswnt"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: In the NBA, a made shot from beyond the arc is wo… | typed-answer: Silhouette clue: Lakers/Bucks center famous for t… | typed-answer: Which country won the first FIFA Women's World Cu…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordFlip",
+   "poolIndex": 1,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "PLANET",
+     "definition",
+     "A large body orbiting a star"
+    ],
+    [
+     "ANCIENT",
+     "antonym",
+     "Opposite of modern"
+    ],
+    [
+     "MIRROR",
+     "riddle",
+     "I show you yourself but I'm not alive"
+    ],
+    [
+     "HARBOR",
+     "definition",
+     "A sheltered place for ships"
+    ],
+    [
+     "GENUINE",
+     "synonym",
+     "Authentic, real"
+    ],
+    [
+     "WHISPER",
+     "antonym",
+     "Opposite of shout"
+    ]
+   ],
+   "es": [
+    [
+     "PLANET",
+     "definition",
+     "A large body orbiting a star"
+    ],
+    [
+     "ANCIENT",
+     "antonym",
+     "Opposite of modern"
+    ],
+    [
+     "MIRROR",
+     "riddle",
+     "I show you yourself but I'm not alive"
+    ],
+    [
+     "HARBOR",
+     "definition",
+     "A sheltered place for ships"
+    ],
+    [
+     "GENUINE",
+     "synonym",
+     "Authentic, real"
+    ],
+    [
+     "WHISPER",
+     "antonym",
+     "Opposite of shout"
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: PLANET, ANCIENT, MIRROR, HARBOR, GENUINE, WHISPER"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 4,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "sequence",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What letter comes next? O, T, T, F, F, S, S, E, ___",
+     "answers": [
+      "n"
+     ],
+     "aliases": [
+      "nine",
+      "n for nine",
+      "letter n"
+     ],
+     "textOnly": true,
+     "wrong": [
+      "t",
+      "e",
+      "s"
+     ],
+     "explain": "First letters of One, Two, Three … Eight, then Nine"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-03",
+     "q": "Which orange centre circle is bigger?",
+     "options": [
+      "The left one",
+      "The right one",
+      "They are exactly the same size"
+     ],
+     "a": 2,
+     "explain": "Both orange circles are identical. The surrounding circles make one look bigger (Ebbinghaus illusion)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What letter comes next? O, T, T, F, F, S, S, E, ___",
+     "answers": [
+      "n"
+     ],
+     "aliases": [
+      "nine",
+      "n for nine",
+      "letter n"
+     ],
+     "textOnly": true,
+     "wrong": [
+      "t",
+      "e",
+      "s"
+     ],
+     "explain": "First letters of One, Two, Three … Eight, then Nine"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-03",
+     "q": "Which orange centre circle is bigger?",
+     "options": [
+      "The left one",
+      "The right one",
+      "They are exactly the same size"
+     ],
+     "a": 2,
+     "explain": "Both orange circles are identical. The surrounding circles make one look bigger (Ebbinghaus illusion)"
+    }
+   ],
+   "summary": "Brain Teaser pool #4: sequence: What letter comes next? O, T, T, F, F, S, S, E, ___ | illusion: Which orange centre circle is bigger?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "medium",
+ "notes": [
+  "Launch week before the first commit in this repo (2026-10-27): resolved from the FROZEN as-played schedule in app.js and the current text of those pool entries; the as-aired text could not be diffed against history."
+ ]
+}
