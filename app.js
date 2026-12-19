@@ -1284,9 +1284,9 @@ function globeMap(el, onPick) {
   const TAP_PX = 7;
   cv.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    // A new primary touch/pen with pointers still tracked means an earlier finger's up/cancel never arrived
+    // A new primary pointer with pointers still tracked means an earlier finger's up/cancel never arrived
     // (e.g. after a double-tap). Drop the stale ones so this drag is not treated as a pinch and the globe can move.
-    if (e.isPrimary && e.pointerType !== "mouse" && pts.size) { for (const id of [...pts.keys()]) { try { if (cv.hasPointerCapture(id)) cv.releasePointerCapture(id); } catch {} } pts.clear(); start = last = null; pinch0 = 0; }
+    if (e.isPrimary && pts.size) { for (const id of [...pts.keys()]) { try { if (cv.hasPointerCapture(id)) cv.releasePointerCapture(id); } catch {} } pts.clear(); start = last = null; pinch0 = 0; }
     try { cv.setPointerCapture(e.pointerId); } catch {}
     pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1) wasSpinning = !!anim && !locked; // a tap on a still-coasting globe just stops it (no stray pin)
