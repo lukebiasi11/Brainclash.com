@@ -664,7 +664,23 @@
     "Picture {0}": "Imagen {0}",
     "Choice {0}": "Opción {0}",
     "Next round →": "Siguiente ronda →",
-    "Next puzzle →": "Siguiente acertijo →"
+    "Next puzzle →": "Siguiente acertijo →",
+    // Slice It (Think Fast part 2, 2026-12-20 draft). Neutral Latin American Spanish.
+    "Slice It": "Córtalo",
+    "Riddle + Slice It": "Adivinanza + Córtalo",
+    "Confirm": "Confirmar",
+    "Drag a line across the shape to split it into two equal halves. You can move the line as many times as you want. Lifting your finger does not lock it in.": "Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes mover la línea todas las veces que quieras. Soltar el dedo no la confirma.",
+    "Place the line, adjust it, then tap Confirm.": "Coloca la línea, ajústala y luego toca Confirmar.",
+    "Adjust the line if you want, then tap Confirm.": "Ajusta la línea si quieres y luego toca Confirmar.",
+    "Shape to split": "Figura para partir",
+    "Score {0} / {1}": "Puntaje {0} / {1}",
+    "No split.": "Sin corte.",
+    "Nearly perfect split!": "¡Corte casi perfecto!",
+    "Close. Partial points for getting near 50/50.": "Cerca. Puntos parciales por acercarte a 50/50.",
+    "Too uneven for points. Full points need each half within 2% of 50.": "Demasiado desigual para sumar puntos. Los puntos completos piden cada mitad a menos de 2% de 50.",
+    "That line did not split the shape.": "Esa línea no partió la figura.",
+    "Three rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1} and {2} points.": "Tres rondas. Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes ajustar la línea después de soltar el dedo. El corte cuenta solo cuando tocas Confirmar. Las rondas valen {0}, {1} y {2} puntos.",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos."
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };

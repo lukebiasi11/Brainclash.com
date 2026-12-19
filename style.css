@@ -1840,3 +1840,13 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
 .tw-answer-row.is-wrong .tw-answer-mark{color:var(--red,#ff4d6d)}
 .tw-answer-sum{margin:2px 0 4px;text-align:center;font-size:14px;font-weight:700;opacity:.85}
 body.in-game .game-body.tw-done > .tw-answer,body.in-game .game-body.tw-done > .tw-answer-sum,body.in-game .game-body.tw-done > .fb{zoom:1 !important}
+.si-play{width:100%;max-width:420px;margin:0 auto}
+.si-prompt{font-size:clamp(14px,3.8vw,17px);line-height:1.3;margin:0 0 6px}
+.si-hud{margin:0 0 6px;text-align:center;font-weight:800;font-size:13px}
+.si-svg{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;background:#f3f0ff;touch-action:none;cursor:crosshair}
+.si-hint{margin:8px 0 0;text-align:center;font-size:13px}
+.si-result{margin-top:8px;border-radius:12px;padding:8px 10px;font-weight:800;text-align:center}
+.si-result.good{background:#dcfce7;color:#166534}
+.si-result.mid{background:#fef3c7;color:#92400e}
+.si-result.bad{background:#fee2e2;color:#991b1b}
+.si-confirm{min-height:44px}

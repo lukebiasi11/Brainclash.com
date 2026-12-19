@@ -1605,6 +1605,22 @@ window.CONTENT = {
        "lon": 25.8572
       }
      ]
+    },
+
+    // 2026-12-20 DRAFT (not yet approved by Luke): 2 pins from the current-format reserve day (Galápagos Islands, Ecuador; Rock-hewn churches of Lalibela, Ethiopia). Left as the reserve day has them.
+{
+     "pins": [
+      {
+       "name": "Galápagos Islands, Ecuador",
+       "lat": -0.6255,
+       "lon": -90.3679
+      },
+      {
+       "name": "Rock-hewn churches of Lalibela, Ethiopia",
+       "lat": 12.0317,
+       "lon": 39.0411
+      }
+     ]
     }
   ],
   // ---------- 2. HISTORY TIMELINE ----------
@@ -3452,6 +3468,40 @@ window.CONTENT = {
       ]
      ],
      "explain": "Who Wants to Be a Millionaire premiered on ABC on August 16, 1999 (ABC; Wikipedia). On September 13, 2004, Oprah Winfrey gave a new Pontiac G6 to each of the 276 people in her studio audience (The Oprah Winfrey Show; Autoweek). Betty White hosted Saturday Night Live on May 8, 2010, at age 88 (NBC; Wikipedia). Ellen DeGeneres took her Oscars selfie on March 2, 2014, and it became the most retweeted post on Twitter at the time (ABC; Wikipedia). The Last Dance premiered on ESPN on April 19, 2020 (ESPN; Wikipedia)."
+    },
+
+    // 2026-12-20 DRAFT: Time Warp, theme "Moments everyone talked about". Luke, Dec 19 6:29 PM: not all sports. 6:33 PM: Time Warp is good but change out David Bowie dies. 6:37 PM: lock in the TikTok merging. TikTok merges with Musical.ly on August 2, 2018 (TikTok Newsroom; TechCrunch; Reuters). Other events kept: Hudson landing Jan 15, 2009; Instagram launch Oct 6, 2010; Oscars slap March 27, 2022; Barbie and Oppenheimer July 21, 2023. Note: 2009/2010 and 2022/2023 are only one year apart. The rest of Sunday stays a draft.
+{
+     "type": "timeline",
+     "theme": "Moments everyone talked about",
+     "events": [
+      [
+       "✈️",
+       "Captain Chesley \"Sully\" Sullenberger lands US Airways Flight 1549 on the Hudson River",
+       2009
+      ],
+      [
+       "📸",
+       "Instagram launches",
+       2010
+      ],
+      [
+       "🎵",
+       "TikTok merges with Musical.ly and takes off in the U.S.",
+       2018
+      ],
+      [
+       "🏆",
+       "Will Smith slaps Chris Rock onstage at the Oscars",
+       2022
+      ],
+      [
+       "🎬",
+       "Barbie opens in theaters on the same day as Oppenheimer",
+       2023
+      ]
+     ],
+     "explain": "US Airways Flight 1549 landed on the Hudson River on January 15, 2009, and all 155 people on board survived (NTSB; Wikipedia). Instagram launched on October 6, 2010 (Instagram; TechCrunch). On August 2, 2018, Musical.ly merged into TikTok, and the combined app took off in the United States (TikTok Newsroom; TechCrunch; Reuters). Will Smith slapped Chris Rock onstage at the Oscars on March 27, 2022 (Academy of Motion Picture Arts and Sciences; Wikipedia). Barbie and Oppenheimer both opened in theaters on July 21, 2023 (Warner Bros.; Universal Pictures; Box Office Mojo)."
     }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -6909,6 +6959,91 @@ window.CONTENT = {
       ],
       "explain": "Bruce Springsteen's 1975 album Born to Run made him a star, and Born in the U.S.A. (1984) produced a record-tying seven Top 10 singles. He is nicknamed \"The Boss\", leads the E Street Band and has performed Springsteen on Broadway. He is a famous New Jersey rock singer, and \"Born in the U.S.A.\" is one of his biggest hits (Wikipedia; Billboard)."
      }
+    ],
+
+    // 2026-12-20: Spotlight Q1 Fleetwood Mac Rumours multiple choice, locked in by Luke Dec 19 6:37 PM. Replaces Coldplay and Linkin Park. No years in the choices. Q2 Jimmy Butler career clues and Q3 Matthew McConaughey career clues stay as the reserve day has them and are still draft. Both Q2 and Q3 use career clues.
+[
+     {
+      "type": "mc",
+      "visual": "🎵",
+      "q": "Which Fleetwood Mac album includes the songs \"Dreams,\" \"Go Your Own Way,\" and \"Don't Stop\"?",
+      "options": [
+       "Rumours",
+       "Tusk",
+       "Mirage",
+       "Tango in the Night"
+      ],
+      "a": 0,
+      "explain": "Rumours, released in 1977, includes \"Dreams,\" \"Go Your Own Way,\" and \"Don't Stop.\" Tusk, Mirage, and Tango in the Night are later Fleetwood Mac albums (Warner Bros.; Wikipedia)."
+     },
+     {
+      "type": "reveal",
+      "kind": "celebrity",
+      "visual": "🏀",
+      "prompt": "Name this NBA star from his career stops, in order.",
+      "clues": [
+       "He played at Marquette and was the 30th pick of the 2011 NBA Draft, taken by the Chicago Bulls.",
+       "He won Most Improved Player in 2015, then played for the Minnesota Timberwolves and the Philadelphia 76ers.",
+       "He led the Miami Heat to the NBA Finals in 2020 and 2023, and the Golden State Warriors traded for him in 2025."
+      ],
+      "answer": "Jimmy Butler",
+      "accept": [
+       "Jimmy Butler",
+       "Butler",
+       "Jimmy",
+       "Jimmy Buttler",
+       "Jimmy Butlar",
+       "Jimmy Butler III",
+       "Jimmy Buttlers"
+      ],
+      "exactOnly": [
+       "Jimmy"
+      ],
+      "wrong": [
+       "jayson tatum",
+       "bam adebayo",
+       "devin booker",
+       "kyle lowry",
+       "dwyane wade",
+       "kawhi leonard",
+       "paul george",
+       "karl-anthony towns"
+      ],
+      "explain": "Jimmy Butler was the 30th pick of the 2011 NBA Draft out of Marquette (Chicago Bulls), won Most Improved Player in 2015, played for the Timberwolves and the 76ers, led the Heat to the NBA Finals in 2020 and 2023, and was traded to the Golden State Warriors in February 2025 (NBA.com; Wikipedia)."
+     },
+     {
+      "type": "reveal",
+      "kind": "actor",
+      "visual": "🎬",
+      "prompt": "Name this actor from his career clues.",
+      "clues": [
+       "He first became famous for the line \"Alright, alright, alright\" in the 1993 film Dazed and Confused.",
+       "He won the Best Actor Oscar for playing Ron Woodroof in Dallas Buyers Club.",
+       "He starred in the space epic Interstellar and in the first season of the HBO series True Detective."
+      ],
+      "answer": "Matthew McConaughey",
+      "accept": [
+       "Matthew McConaughey",
+       "McConaughey",
+       "Matthew McConaughy",
+       "Matthew Mcconaughey",
+       "Matthew McConnaughey",
+       "Matthew McConaghey",
+       "Matthew Mcconaughy",
+       "Matthew McConnaughy"
+      ],
+      "wrong": [
+       "brad pitt",
+       "ryan gosling",
+       "christian bale",
+       "leonardo dicaprio",
+       "matthew perry",
+       "woody harrelson",
+       "jared leto",
+       "owen wilson"
+      ],
+      "explain": "Matthew McConaughey said \"Alright, alright, alright\" in his first film, Dazed and Confused (1993), won the Oscar for Best Actor for Dallas Buyers Club at the March 2, 2014 ceremony, and starred in Interstellar (2014) and the first season of True Detective (2014) (Academy of Motion Picture Arts and Sciences; HBO; Wikipedia)."
+     }
     ]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
@@ -7456,6 +7591,38 @@ window.CONTENT = {
             "COMPASS",
             "RADIO",
             "SAFE"
+          ],
+          "pts": 400
+        }
+      ]
+    },
+    // 2026-12-20 DRAFT (not yet approved by Luke): Clusters from the current-format reserve day (Spreads; In the night sky; Add FISH to make a sea creature). Left as the reserve day has them.
+    {
+      "groups": [
+        {
+          "name": "Spreads",
+          "words": [
+            "HUMMUS",
+            "JAM",
+            "PESTO"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "In the night sky",
+          "words": [
+            "COMET",
+            "NEBULA",
+            "STAR"
+          ],
+          "pts": 300
+        },
+        {
+          "name": "Add FISH to make a sea creature",
+          "words": [
+            "CAT",
+            "SWORD",
+            "JELLY"
           ],
           "pts": 400
         }
@@ -8918,6 +9085,8 @@ window.DAY_OVERRIDES["2026-12-17"] = {"worldRush":83,"history":84,"sports":82,"a
 window.DAY_OVERRIDES["2026-12-18"] = {"worldRush":84,"history":85,"sports":83,"wordFlip":15};
 // 2026-12-19 approved by Luke (Dec 19): World (Panama Canal / Miraflores Locks; Victoria Falls, Zambia/Zimbabwe), Time Warp ("TV moments everyone talked about"), Spotlight (Q1 actor-to-character match with Eddie Murphy as Donkey, Q2 Phil Mickelson major he never won, multiple choice, Q3 Bruce Springsteen career clues), Word Nerd Word Bridge (ICE ? SODA = CREAM). Think Fast is the Empire State Building guesstimate (250, THINK_RIDDLES) + Simon-style Path Recall (750; scheduled in eagle-eye.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin. Sunday 2026-12-20 is not pinned.
 window.DAY_OVERRIDES["2026-12-19"] = {"worldRush":85,"history":86,"sports":84,"wordBridge":16};
+// 2026-12-20 DRAFT (not yet approved by Luke): World (Galápagos Islands; Lalibela), Time Warp ("Moments everyone talked about": Hudson landing 2009, Instagram 2010, TikTok/Musical.ly 2018, Oscars slap 2022, Barbie/Oppenheimer 2023), Spotlight (Q1 Fleetwood Mac Rumours multiple choice, Q2 Jimmy Butler career clues, Q3 Matthew McConaughey career clues), Word Nerd Clusters (Spreads / night sky / FISH). Think Fast is the towel riddle (250) + Slice It (750; scheduled in slice-it.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin.
+window.DAY_OVERRIDES["2026-12-20"] = {"worldRush":86,"history":87,"sports":85,"connections":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -9057,6 +9226,15 @@ window.THINK_RIDDLES["2026-12-19"] = {
   zeroAt: 60,
   source: "Empire State Building",
   explain: "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)."
+};
+// 2026-12-20 DRAFT (not yet approved by Luke): Think Fast part 1 is the towel riddle (250). Luke, Dec 18: take out the riddle and do riddle and guesstimate on Sunday. The riddle moved to Sunday is "What gets wetter the more it dries?" Answer: a towel. Not played on a live daily (it sits only in the old Think Fast pool and the unused reserve). The hole riddle is not used. Part 2 is Slice It (750), not Memory Match. Slice It is itself a visual guesstimate, so the Gateway Arch guesstimate is not added.
+window.THINK_RIDDLES["2026-12-20"] = {
+  pts: 250,
+  q: "What gets wetter the more it dries?",
+  answers: ["a towel", "towel", "the towel", "towels"],
+  aliases: ["bath towel", "a bath towel", "dish towel", "tea towel", "hand towel", "beach towel", "a towle"],
+  wrong: [],
+  explain: "A towel. The more it dries you, the wetter it gets."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};
