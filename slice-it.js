@@ -1,32 +1,43 @@
-/* Slice It, Think Fast part 2 on 2026-12-20 (draft).
+/* Slice It, Think Fast part 2 on 2026-12-20.
    Interactive visual guesstimate: drag a straight line across an odd shape to split
-   its area into two equal halves. Three escalating rounds, 180 + 270 + 300 = 750.
+   its area into two equal halves. Four escalating rounds, 150 + 175 + 200 + 225 = 750.
+   A directions card with a worked example comes before round 1.
 
    INTERACTION (Luke, Dec 19, 6:32 PM ET):
    The player places and adjusts the line as many times as they want, including
    after lifting a finger. Releasing a finger or mouse does NOT submit the cut.
    The cut counts only when the player clicks the Confirm button.
+   After Confirm, the answer is locked and the Confirm button leaves the screen.
+   Slice It has no Skip button.
 
    SCORING (same curve as the Dec 17 Slice It demo):
      deviation = |one half's share − 50|
      deviation ≤ 2  → full points for the round
      2 < deviation ≤ 8 → round(roundPts × (8 − deviation) / 6)
      deviation > 8  → 0
-   A skip or a line that does not split the shape scores 0 for that round. */
+   A line that does not split the shape scores 0 for that round. */
 (function (root) {
   "use strict";
   const DAYS = ["2026-12-20"];
   const NAME = "Slice It";
-  const PTS = [180, 270, 300];
+  const PTS = [150, 175, 200, 225];
   const CAP = 750;
-  const LEVELS = ["Easy", "Medium", "Hard"];
-  const LEVELS_ES = ["Fácil", "Media", "Difícil"];
-  // Prototype shapes: an L-block, a stepped wedge, a lopsided polygon.
+  const LEVELS = ["Easy", "Medium", "Hard", "Expert"];
+  const LEVELS_ES = ["Fácil", "Media", "Difícil", "Experta"];
+  // Harder than the first draft: notched, uneven, and not mirror-symmetric.
+  // Each still has straight cuts that split the area in half.
   const SHAPES = [
-    [[0, 0], [6, 0], [6, 2], [2.5, 2], [2.5, 5], [0, 5]],
-    [[0, 0], [7, 0], [7, 1.6], [4.6, 1.6], [4.6, 4.2], [2.2, 4.2], [2.2, 2.6], [0, 2.6]],
-    [[0, 1], [2, 0], [5.5, 0.6], [6.2, 2.4], [4.4, 2.2], [4.8, 4], [3, 5.2], [1.2, 4.4], [2.2, 3], [0.4, 2.8]]
+    [[0.3, 0.5], [5.6, 0.3], [6.5, 1.6], [4.6, 2.1], [3.2, 1.5], [3.5, 3.4], [5.8, 3.9], [4.4, 5.5], [1.1, 5.1], [0.2, 3.3], [1.7, 2.5], [0.4, 1.7]],
+    [[0.5, 1.4], [2.0, 0.2], [4.8, 0.5], [6.7, 1.9], [5.6, 3.1], [6.5, 4.7], [3.6, 5.5], [2.4, 4.1], [3.3, 3.0], [1.1, 3.3], [0.2, 2.4]],
+    [[0.2, 2.2], [2.2, 0.2], [3.8, 1.5], [6.6, 0.5], [6.1, 2.4], [4.6, 2.0], [5.5, 4.5], [3.1, 5.5], [1.5, 4.1], [2.7, 3.1], [0.3, 3.6]],
+    [[0.4, 4.9], [0.5, 2.4], [1.7, 2.8], [2.1, 0.3], [3.5, 1.9], [5.1, 0.2], [5.3, 2.5], [6.6, 1.5], [6.3, 4.0], [4.5, 5.3], [2.7, 4.3], [1.5, 5.5]]
   ];
+  // Worked example only. Not one of the four scored shapes.
+  const EXAMPLE = {
+    poly: [[0.6, 1.5], [3.0, 0.4], [5.4, 1.3], [4.9, 3.8], [2.2, 4.4], [0.4, 3.0]],
+    a: [0.2, 2.4],
+    b: [5.8, 2.4]
+  };
   const W = 100, H = 78, SC = 11, OX = 10, OY = 8;
   const MIN_LEN = 0.4;
 
@@ -105,6 +116,18 @@
     Object.keys(attrs || {}).forEach(k => el.setAttribute(k, attrs[k]));
     return el;
   }
+  function pathOf(pts) { return pts.map(q => toSvg(q).join(",")).join(" "); }
+
+  function paintExample(svg, tr) {
+    const split = splitOf(EXAMPLE.poly, EXAMPLE.a, EXAMPLE.b);
+    svg.append(svgEl("polygon", { points: pathOf(split.h1), fill: "#3b82f6", stroke: "#1d4ed8", "stroke-width": "0.8", "stroke-linejoin": "round" }));
+    svg.append(svgEl("polygon", { points: pathOf(split.h2), fill: "#f59e0b", stroke: "#b45309", "stroke-width": "0.8", "stroke-linejoin": "round" }));
+    const ext = extend(EXAMPLE.a, EXAMPLE.b);
+    const p0 = toSvg(ext[0]), p1 = toSvg(ext[1]);
+    svg.append(svgEl("line", { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: "#1a1033", "stroke-width": "1.4", "stroke-linecap": "round" }));
+    const r1 = Math.round(split.p1), r2 = 100 - r1;
+    svg.setAttribute("aria-label", tr("Example: a line splits the shape into {0}% and {1}%.", r1, r2));
+  }
 
   function play(env) {
     const tr = env.tr || (s => s);
@@ -113,9 +136,9 @@
     const cap = Number(env.gamePts) > 0 ? Math.round(env.gamePts) : CAP;
     const scale = cap / CAP;
     const roundPts = PTS.map(p => Math.round(p * scale));
-    // Keep the three rounds adding up to the day's part-2 cap.
     const drift = cap - roundPts.reduce((a, b) => a + b, 0);
-    roundPts[2] += drift;
+    roundPts[roundPts.length - 1] += drift;
+    const rounds = SHAPES.length;
 
     return new Promise(resolve => {
       let round = 0, total = 0;
@@ -127,9 +150,29 @@
         resolve(g);
       };
 
+      const directionsScreen = () => {
+        const body = env.screen("🧠 " + tr("Think Fast"), tr("Slice It · {0} pts", cap));
+        body.classList.add("si-live", "si-howto");
+        const card = node("div", "si-directions");
+        card.append(node("p", "si-dir-title", tr("How to play")));
+        const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "si-svg si-example", role: "img" });
+        paintExample(svg, tr);
+        card.append(svg);
+        const split = splitOf(EXAMPLE.poly, EXAMPLE.a, EXAMPLE.b);
+        card.append(node("p", "si-example-cap", tr("Example: this line splits the shape into {0}% and {1}%.", Math.round(split.p1), 100 - Math.round(split.p1))));
+        card.append(node("p", "si-dir-line", tr("Drag one straight line across the shape.")));
+        card.append(node("p", "si-dir-line", tr("Adjust the line as often as you like. Lifting your finger does not lock it in.")));
+        card.append(node("p", "si-dir-line", tr("Tap Confirm to lock the cut.")));
+        card.append(node("p", "si-dir-pts", tr("Four rounds, worth {0}, {1}, {2} and {3} points.", roundPts[0], roundPts[1], roundPts[2], roundPts[3])));
+        body.append(card);
+        const bar = env.actionBar(body);
+        env.nextBtn(bar, tr("Start →"), () => { round = 0; roundScreen(); });
+        if (env.scheduleFit) setTimeout(env.scheduleFit, 200);
+      };
+
       const roundScreen = () => {
         const poly = SHAPES[round];
-        const body = env.screen("🧠 " + tr("Think Fast"), tr("Round {0} of {1} · {2} · {3} pts", round + 1, 3, tr(levels[round]), roundPts[round]));
+        const body = env.screen("🧠 " + tr("Think Fast"), tr("Round {0} of {1} · {2} · {3} pts", round + 1, rounds, tr(levels[round]), roundPts[round]));
         body.classList.add("si-live");
         const playBox = node("div", "si-play");
         playBox.append(node("p", "prompt si-prompt", tr("Drag a line across the shape to split it into two equal halves. You can move the line as many times as you want. Lifting your finger does not lock it in.")));
@@ -152,12 +195,11 @@
 
         const paint = () => {
           while (svg.firstChild) svg.removeChild(svg.firstChild);
-          const path = pts => pts.map(q => toSvg(q).join(",")).join(" ");
           if (!locked) {
-            svg.append(svgEl("polygon", { points: path(poly), fill: "#7c5cbf", stroke: "#4c2d91", "stroke-width": "1.2", "stroke-linejoin": "round" }));
+            svg.append(svgEl("polygon", { points: pathOf(poly), fill: "#7c5cbf", stroke: "#4c2d91", "stroke-width": "1.2", "stroke-linejoin": "round" }));
           } else {
-            svg.append(svgEl("polygon", { points: path(locked.h1), fill: "#3b82f6", stroke: "#1d4ed8", "stroke-width": "0.8", "stroke-linejoin": "round" }));
-            svg.append(svgEl("polygon", { points: path(locked.h2), fill: "#f59e0b", stroke: "#b45309", "stroke-width": "0.8", "stroke-linejoin": "round" }));
+            svg.append(svgEl("polygon", { points: pathOf(locked.h1), fill: "#3b82f6", stroke: "#1d4ed8", "stroke-width": "0.8", "stroke-linejoin": "round" }));
+            svg.append(svgEl("polygon", { points: pathOf(locked.h2), fill: "#f59e0b", stroke: "#b45309", "stroke-width": "0.8", "stroke-linejoin": "round" }));
           }
           if (a && b && Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.05) {
             const ext = extend(a, b);
@@ -235,11 +277,11 @@
         svg.addEventListener("pointerup", onUp);
         svg.addEventListener("pointercancel", onUp);
 
-        const showResult = (cut, skipped) => {
+        const showResult = cut => {
           confirmed = true;
           locked = cut && cut.split ? cut.split : null;
           paint();
-          const pts = skipped || !cut ? 0 : cut.pts;
+          const pts = !cut ? 0 : cut.pts;
           earned[round] = pts;
           total += pts;
           if (env.onRound) env.onRound(total);
@@ -248,15 +290,18 @@
           const r1 = cut && cut.p1 != null ? Math.round(cut.p1) : null;
           const r2 = r1 == null ? null : 100 - r1;
           const splitTxt = r1 == null ? tr("No split.") : (r1 + "% / " + r2 + "%");
-          const why = skipped ? tr("Skipped.")
-            : !cut || !cut.split ? tr("That line did not split the shape.")
+          const why = !cut || !cut.split ? tr("That line did not split the shape.")
             : cut.ok === true ? tr("Nearly perfect split!")
             : cut.ok === "partial" ? tr("Close. Partial points for getting near 50/50.")
             : tr("Too uneven for points. Full points need each half within 2% of 50.");
           result.textContent = "+" + pts + " · " + splitTxt + " · " + why;
           hint.textContent = "";
+          hud.textContent = tr("Round {0}", round + 1) + " · " + tr(levels[round]) + " · " + roundPts[round] + " · " + tr("Score {0} / {1}", total, cap);
+          // The cut is locked. Confirm leaves the screen; only Next / See score stays.
+          body.querySelectorAll(".si-confirm, .skip-btn").forEach(btn => btn.remove());
+          body.querySelectorAll(".action-bar").forEach(old => { if (!old.querySelector("button")) old.remove(); });
           const bar = env.actionBar(body);
-          const last = round >= 2;
+          const last = round >= rounds - 1;
           env.nextBtn(bar, last ? tr("See score") : tr("Next round →"), () => {
             if (last) finishAll(body);
             else { round++; roundScreen(); }
@@ -268,11 +313,7 @@
           if (confirmed) return;
           const split = splitOf(poly, a, b);
           if (!split) return;
-          showResult(scoreCut(poly, a, b, roundPts[round]), false);
-        };
-        const skip = () => {
-          if (confirmed) return;
-          showResult(null, true);
+          showResult(scoreCut(poly, a, b, roundPts[round]));
         };
 
         const bar = env.actionBar(body);
@@ -281,13 +322,6 @@
         confirmBtn.disabled = true;
         confirmBtn.addEventListener("click", confirm);
         bar.append(confirmBtn);
-        if (env.skipBtn) bar.append(env.skipBtn(skip));
-        else {
-          const sk = node("button", "btn skip-btn", tr("Skip"));
-          sk.type = "button";
-          sk.addEventListener("click", skip);
-          bar.append(sk);
-        }
 
         paint();
         if (env.scheduleFit) setTimeout(env.scheduleFit, 200);
@@ -296,13 +330,14 @@
         body._slice = {
           get line() { return a && b ? { a: a.slice(), b: b.slice() } : null; },
           get confirmed() { return confirmed; },
+          get round() { return round; },
           setLine(na, nb) { a = na; b = nb; paint(); confirmBtnState(); },
           release() { onUp({ preventDefault() {} }); },
           confirm: confirm
         };
       };
 
-      roundScreen();
+      directionsScreen();
     });
   }
 
@@ -312,7 +347,7 @@
   }
 
   const api = {
-    DAYS: DAYS, NAME: NAME, PTS: PTS, CAP: CAP, SHAPES: SHAPES, MIN_LEN: MIN_LEN,
+    DAYS: DAYS, NAME: NAME, PTS: PTS, CAP: CAP, SHAPES: SHAPES, EXAMPLE: EXAMPLE, MIN_LEN: MIN_LEN,
     on: on, polyArea: polyArea, clipHalf: clipHalf, splitOf: splitOf, scoreSplit: scoreSplit, scoreCut: scoreCut,
     pointerUpKeepsOpen: pointerUpKeepsOpen, run: run
   };

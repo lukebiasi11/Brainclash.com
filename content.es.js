@@ -7725,7 +7725,7 @@ window.THINK_RIDDLES_ES["2026-12-19"] = {
   source: "Empire State Building",
   explain: "El Empire State Building mide 1 454 pies (443,2 metros) hasta la punta de su pararrayos (1 250 pies hasta el techo) (Empire State Building; CTBUH; Wikipedia)."
 };
-// 2026-12-20 (draft): Think Fast part 1, map riddle (250), then Slice It (750).
+// 2026-12-20 locked by Luke (Dec 19, 6:46 PM): Think Fast part 1, map riddle (250), then Slice It (750).
 window.THINK_RIDDLES_ES["2026-12-20"] = {
   q: "Tengo ciudades, pero no casas. Tengo bosques, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?",
   answers: ["un mapa", "mapa", "el mapa", "mapas"],

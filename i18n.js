@@ -679,7 +679,16 @@
     "Close. Partial points for getting near 50/50.": "Cerca. Puntos parciales por acercarte a 50/50.",
     "Too uneven for points. Full points need each half within 2% of 50.": "Demasiado desigual para sumar puntos. Los puntos completos piden cada mitad a menos de 2% de 50.",
     "That line did not split the shape.": "Esa línea no partió la figura.",
-    "Three rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1} and {2} points.": "Tres rondas. Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes ajustar la línea después de soltar el dedo. El corte cuenta solo cuando tocas Confirmar. Las rondas valen {0}, {1} y {2} puntos.",
+    "Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.": "Cuatro rondas. Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes ajustar la línea después de soltar el dedo. El corte cuenta solo cuando tocas Confirmar. Las rondas valen {0}, {1}, {2} y {3} puntos.",
+    "How to play": "Cómo jugar",
+    "Slice It · {0} pts": "Córtalo · {0} pts",
+    "Example: this line splits the shape into {0}% and {1}%.": "Ejemplo: esta línea parte la figura en {0}% y {1}%.",
+    "Example: a line splits the shape into {0}% and {1}%.": "Ejemplo: una línea parte la figura en {0}% y {1}%.",
+    "Drag one straight line across the shape.": "Arrastra una línea recta sobre la figura.",
+    "Adjust the line as often as you like. Lifting your finger does not lock it in.": "Ajusta la línea todas las veces que quieras. Soltar el dedo no la confirma.",
+    "Tap Confirm to lock the cut.": "Toca Confirmar para fijar el corte.",
+    "Four rounds, worth {0}, {1}, {2} and {3} points.": "Cuatro rondas, de {0}, {1}, {2} y {3} puntos.",
+    "Expert": "Experta",
     "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos."
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }

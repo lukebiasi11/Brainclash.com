@@ -9227,7 +9227,7 @@ window.THINK_RIDDLES["2026-12-19"] = {
   source: "Empire State Building",
   explain: "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)."
 };
-// 2026-12-20 DRAFT Think Fast part 1: map riddle (250), reserve rsv-tf-1. Luke, Dec 19 6:42 PM rejected the towel riddle. The hole riddle and the echo riddle are not used. The map riddle sits in the old Think Fast pool and the reserve, but getDailySet never served it on a played day from Oct 23 through Dec 19, and it is not in RESERVE_USED.think. Part 2 is Slice It (750).
+// 2026-12-20 locked by Luke (Dec 19, 6:46 PM: "lock in the map riddle"): Think Fast part 1 is the map riddle (250). Part 2 is Slice It (750).
 window.THINK_RIDDLES["2026-12-20"] = {
   pts: 250,
   q: "I have cities, but no houses. I have forests, but no trees. I have water, but no fish. What am I?",

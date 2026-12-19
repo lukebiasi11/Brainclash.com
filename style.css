@@ -1850,3 +1850,9 @@ body.in-game .game-body.tw-done > .tw-answer,body.in-game .game-body.tw-done > .
 .si-result.mid{background:#fef3c7;color:#92400e}
 .si-result.bad{background:#fee2e2;color:#991b1b}
 .si-confirm{min-height:44px}
+.si-directions{width:100%;max-width:420px;margin:0 auto}
+.si-dir-title{margin:0 0 4px;text-align:center;font-weight:800;font-size:16px}
+.si-example{max-height:132px;margin:0 auto 4px}
+.si-example-cap{margin:0 0 6px;text-align:center;font-size:13px;font-weight:800;line-height:1.25}
+.si-dir-line{margin:0 0 4px;font-size:14px;line-height:1.28;font-weight:700}
+.si-dir-pts{margin:4px 0 0;text-align:center;font-size:13px;font-weight:800}
