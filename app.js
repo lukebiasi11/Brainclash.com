@@ -1284,7 +1284,11 @@ function globeMap(el, onPick) {
   const TAP_PX = 7;
   cv.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    // A new primary touch/pen with pointers still tracked means an earlier finger's up/cancel never arrived
+    // (e.g. after a double-tap). Drop the stale ones so this drag is not treated as a pinch and the globe can move.
+    if (e.isPrimary && e.pointerType !== "mouse" && pts.size) { for (const id of [...pts.keys()]) { try { if (cv.hasPointerCapture(id)) cv.releasePointerCapture(id); } catch {} } pts.clear(); start = last = null; pinch0 = 0; }
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1) wasSpinning = !!anim && !locked; // a tap on a still-coasting globe just stops it (no stray pin)
     stopAnim(); vel = [0, 0];
     if (pts.size === 1) { start = last = [e.clientX, e.clientY]; moved = false; lastT = performance.now(); }
@@ -1318,6 +1322,11 @@ function globeMap(el, onPick) {
     start = null;
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  // Capture lost without an up/cancel (browser took over the gesture): forget that pointer so it cannot stay "down".
+  cv.addEventListener("lostpointercapture", e => { if (pts.has(e.pointerId)) end({ pointerId: e.pointerId, type: "lostpointercapture" }); });
+  // The map is never selectable: no text/element selection, no image drag, no double-click selection.
+  for (const t of ["selectstart", "dragstart", "dblclick"]) cv.addEventListener(t, e => e.preventDefault());
+  el.addEventListener("selectstart", e => e.preventDefault()); el.addEventListener("dragstart", e => e.preventDefault());
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; }
   function stopSpin() { if (!locked) stopAnim(); vel = [0, 0]; } // Lock in / pin: freeze exactly what the player sees
   // Light momentum after a drag. High friction, short glide, hard cap on residual degrees
@@ -1408,7 +1417,9 @@ function svgMap(el, onPick) {
   const r = () => vb[2] / 120;
   const draw = (p, cls) => { const [x, y] = toXY(p); const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r()); c.setAttribute("class", "spin " + cls); marks.append(c); };
   let locked = false, down = null;
-  svg.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, vb: vb.slice() }; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, vb: vb.slice() }; try { svg.setPointerCapture(e.pointerId); } catch {} });
+  svg.addEventListener("pointercancel", () => { down = null; });
+  for (const t of ["selectstart", "dragstart", "dblclick"]) svg.addEventListener(t, e => e.preventDefault());
   svg.addEventListener("pointermove", e => { if (!down) return; const k = vb[2] / svg.clientWidth; vb[0] = down.vb[0] - (e.clientX - down.x) * k; vb[1] = down.vb[1] - (e.clientY - down.y) * k; setVB(); });
   svg.addEventListener("pointerup", e => {
     const moved = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6; down = null;
@@ -1478,8 +1489,8 @@ function mvpFace(q) {
     matchLeft: celeb ? "Names" : "Athletes",
     matchRight: celeb ? "Clues" : "Records",
     matchHint: celeb
-      ? "Tap a name, then the matching clue. Tap a pair again to unpair. Drag also works."
-      : "Tap a name, then a record to pair them. Tap a pair again to unpair. Drag also works.",
+      ? "Tap either side first, then its match on the other side. Tap a pair again to unpair. Drag also works."
+      : "Tap either side first, then its match on the other side. Tap a pair again to unpair. Drag also works.",
     artAlt: celeb ? "Clue" : "Sports art"
   };
 }
@@ -1718,7 +1729,23 @@ function history() {
       const pts = skipped ? 0 : scored.pts;
       render();
       const correct = rd.events.map((e, i) => i).sort((a, b) => rd.events[a][2] - rd.events[b][2]);
-      body.append(h("p", { class: "muted" }, tr("Correct order: ") + correct.map(i => showText(rd.events[i][1]) + " (" + yearLabel(rd.events[i][2]) + ")").join(" → ")));
+      // Dec 19 UX: show the correct answer as one clean chronological list (year + event), each row marked
+      // right/wrong for where the player put it, instead of the player's order plus a repeated arrow-chain paragraph.
+      const rightCount = correct.filter((ev, pos) => order[pos] === ev).length;
+      const list = h("ol", { class: "tw-answer", "aria-label": tr("Correct order") },
+        h("li", { class: "tw-answer-head", "aria-hidden": "true" }, tr("Correct order")),
+        correct.map((ev, pos) => {
+          const e = rd.events[ev], ok = order[pos] === ev, yours = order.indexOf(ev) + 1;
+          return h("li", { class: "tw-answer-row " + (ok ? "is-right" : "is-wrong") },
+            h("span", { class: "tw-answer-yr" }, yearLabel(e[2])),
+            h("span", { class: "tw-answer-txt" }, showText(e[1])),
+            h("span", { class: "tw-answer-mark", "aria-hidden": "true" }, ok ? "✓" : "✗"),
+            h("span", { class: "sr-only" }, ok ? tr("You had this in the right spot.") : tr("You put this at #{0}.", yours)));
+        }));
+      const wrap = body.querySelector(".tl-wrap");
+      if (wrap) wrap.replaceWith(list); else line.replaceWith(list);
+      body.querySelector(":scope > .axis")?.remove();
+      body.append(h("p", { class: "tw-answer-sum" }, tr("{0} of {1} in the right spot", rightCount, correct.length)));
       feedback(body, skipped ? false : good === pairs ? true : good > pairs / 2 ? null : false, skipped ? tr("Skipped. +0") : tr("{0}/{1} pairs in order → {2} pts", good, pairs, pts));
       total += pts; log.push(pts); track(total); r++;
       body.querySelector(".drag-hint")?.remove(); body.querySelector(".prompt")?.remove(); body.classList.add("tw-done");
@@ -2016,7 +2043,7 @@ function matchQuestion(body, q, value, seconds, done) {
   if (rightOrder.every((v, i) => v === i) && n > 1) rightOrder = seededOrder(n, session.key + "|match-r|" + q.q + "|reshuffle");
   // pairing: leftIdx -> rightIdx (original), or null
   const link = Array(n).fill(null);
-  let selLeft = null, locked = false;
+  let selLeft = null, selRight = null, locked = false; // either side can be picked first
   const COLORS = ["#00f0ff", "#ff2fd6", "#ffe600", "#39ff88"];
   const board = h("div", { class: "match-board" });
   const leftCol = h("div", { class: "match-col match-left" + (face.celeb ? " mvp-name" : ""), role: "list", "aria-label": tr(face.matchLeft) });
@@ -2045,8 +2072,8 @@ function matchQuestion(body, q, value, seconds, done) {
       const owner = link.findIndex(x => x === ri);
       const paired = owner >= 0;
       const color = paired ? COLORS[owner % COLORS.length] : "";
-      const b = h("button", { class: "match-chip" + (paired ? " match-paired" : ""),
-        type: "button", role: "listitem", "aria-pressed": paired ? "true" : "false",
+      const b = h("button", { class: "match-chip" + (selRight === ri ? " match-sel" : "") + (paired ? " match-paired" : ""),
+        type: "button", role: "listitem", "aria-pressed": selRight === ri || paired ? "true" : "false",
         "data-right": ri, disabled: locked,
         style: paired ? `--match-c:${color}` : "",
         onclick: () => onRight(ri) },
@@ -2058,26 +2085,32 @@ function matchQuestion(body, q, value, seconds, done) {
     scheduleFit();
   };
   const clearPairForRight = ri => { const i = link.findIndex(x => x === ri); if (i >= 0) link[i] = null; };
+  const pairUp = (i, ri) => { // link left i with right ri; only pairs that used i or ri are released
+    clearPairForRight(ri);
+    link[i] = ri;
+    announce(tr("Paired {0} with {1}", showText(left[i]), showText(right[ri])));
+    selLeft = null; selRight = null; render();
+  };
   const onLeft = i => {
     if (locked) return;
+    if (selRight != null) { pairUp(i, selRight); return; } // right side was picked first
     if (link[i] != null) { // unpair
       const ri = link[i]; link[i] = null; selLeft = null;
       announce(tr("Unpaired {0} from {1}", showText(left[i]), showText(right[ri]))); render(); return;
     }
     if (selLeft === i) { selLeft = null; announce(tr("Selection cleared.")); render(); return; }
-    selLeft = i; announce(tr(face.celeb ? "{0} selected. Tap a clue to pair." : "{0} selected. Tap a record to pair.", showText(left[i]))); render();
+    selLeft = i; announce(tr("{0} selected. Tap its match on the other side.", showText(left[i]))); render();
   };
   const onRight = ri => {
     if (locked) return;
     const owner = link.findIndex(x => x === ri);
-    if (selLeft == null) {
-      if (owner >= 0) { link[owner] = null; announce(tr("Unpaired {0}", showText(left[owner]))); render(); }
-      return;
+    if (selLeft != null) { pairUp(selLeft, ri); return; } // left side was picked first
+    if (owner >= 0) { // unpair
+      link[owner] = null; selRight = null;
+      announce(tr("Unpaired {0}", showText(left[owner]))); render(); return;
     }
-    clearPairForRight(ri);
-    link[selLeft] = ri;
-    announce(tr("Paired {0} with {1}", showText(left[selLeft]), showText(right[ri])));
-    selLeft = null; render();
+    if (selRight === ri) { selRight = null; announce(tr("Selection cleared.")); render(); return; }
+    selRight = ri; announce(tr("{0} selected. Tap its match on the other side.", showText(right[ri]))); render();
   };
   function enableDragLeft(chip, i) {
     chip.addEventListener("pointerdown", e => {
@@ -2121,7 +2154,7 @@ function matchQuestion(body, q, value, seconds, done) {
   function submit(skipped, timedOut) {
     if (locked) return; locked = true; timer && timer.stop(); lockBtn.remove(); bar.querySelector(".skip-btn")?.remove();
     body.querySelector(".drag-hint")?.remove();
-    selLeft = null;
+    selLeft = null; selRight = null;
     let good = 0;
     for (let i = 0; i < n; i++) if (link[i] === pairs[i]) good++;
     const exact = good === n;
