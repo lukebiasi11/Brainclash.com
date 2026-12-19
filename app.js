@@ -69,7 +69,7 @@ function riddleDay(key) {
 function ruleBreakerDay(key) {
   return !!(key && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key));
 }
-// Slice It (2026-12-20 draft): the part-2 game after the towel riddle. Other days never match.
+// Slice It (2026-12-20 draft): the part-2 game after the map riddle. Other days never match.
 function sliceItDay(key) {
   return !!(key && window.SliceIt && typeof SliceIt.on === "function" && SliceIt.on(key));
 }

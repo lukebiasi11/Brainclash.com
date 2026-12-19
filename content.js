@@ -1607,7 +1607,7 @@ window.CONTENT = {
      ]
     },
 
-    // 2026-12-20 DRAFT (not yet approved by Luke): 2 pins from the current-format reserve day (Galápagos Islands, Ecuador; Rock-hewn churches of Lalibela, Ethiopia). Left as the reserve day has them.
+    // 2026-12-20 locked by Luke (Dec 19, 6:41 PM: time warp, geography, spotlight and word nerd locked in): Galápagos Islands, Ecuador; Rock-hewn churches of Lalibela, Ethiopia.
 {
      "pins": [
       {
@@ -3470,7 +3470,7 @@ window.CONTENT = {
      "explain": "Who Wants to Be a Millionaire premiered on ABC on August 16, 1999 (ABC; Wikipedia). On September 13, 2004, Oprah Winfrey gave a new Pontiac G6 to each of the 276 people in her studio audience (The Oprah Winfrey Show; Autoweek). Betty White hosted Saturday Night Live on May 8, 2010, at age 88 (NBC; Wikipedia). Ellen DeGeneres took her Oscars selfie on March 2, 2014, and it became the most retweeted post on Twitter at the time (ABC; Wikipedia). The Last Dance premiered on ESPN on April 19, 2020 (ESPN; Wikipedia)."
     },
 
-    // 2026-12-20 DRAFT: Time Warp, theme "Moments everyone talked about". Luke, Dec 19 6:29 PM: not all sports. 6:33 PM: Time Warp is good but change out David Bowie dies. 6:37 PM: lock in the TikTok merging. TikTok merges with Musical.ly on August 2, 2018 (TikTok Newsroom; TechCrunch; Reuters). Other events kept: Hudson landing Jan 15, 2009; Instagram launch Oct 6, 2010; Oscars slap March 27, 2022; Barbie and Oppenheimer July 21, 2023. Note: 2009/2010 and 2022/2023 are only one year apart. The rest of Sunday stays a draft.
+    // 2026-12-20 locked by Luke (Dec 19, 6:41 PM): Time Warp, theme "Moments everyone talked about". Hudson landing 2009, Instagram 2010, TikTok/Musical.ly 2018 (locked 6:37 PM), Oscars slap 2022, Barbie/Oppenheimer 2023. Note: 2009/2010 and 2022/2023 are only one year apart.
 {
      "type": "timeline",
      "theme": "Moments everyone talked about",
@@ -6961,7 +6961,7 @@ window.CONTENT = {
      }
     ],
 
-    // 2026-12-20: Spotlight Q1 Fleetwood Mac Rumours multiple choice, locked in by Luke Dec 19 6:37 PM. Replaces Coldplay and Linkin Park. No years in the choices. Q2 Jimmy Butler career clues and Q3 Matthew McConaughey career clues stay as the reserve day has them and are still draft. Both Q2 and Q3 use career clues.
+    // 2026-12-20 locked by Luke (Dec 19, 6:41 PM): Spotlight. Q1 Fleetwood Mac Rumours multiple choice (locked 6:37 PM). No years in the choices. Q2 Jimmy Butler career clues. Q3 Matthew McConaughey career clues. Both Q2 and Q3 use career clues.
 [
      {
       "type": "mc",
@@ -7596,7 +7596,7 @@ window.CONTENT = {
         }
       ]
     },
-    // 2026-12-20 DRAFT (not yet approved by Luke): Clusters from the current-format reserve day (Spreads; In the night sky; Add FISH to make a sea creature). Left as the reserve day has them.
+    // 2026-12-20 locked by Luke (Dec 19, 6:41 PM): Clusters. Spreads: HUMMUS, JAM, PESTO. In the night sky: COMET, NEBULA, STAR. Add FISH to make a sea creature: CAT, SWORD, JELLY. Spanish uses the same words.
     {
       "groups": [
         {
@@ -9085,7 +9085,7 @@ window.DAY_OVERRIDES["2026-12-17"] = {"worldRush":83,"history":84,"sports":82,"a
 window.DAY_OVERRIDES["2026-12-18"] = {"worldRush":84,"history":85,"sports":83,"wordFlip":15};
 // 2026-12-19 approved by Luke (Dec 19): World (Panama Canal / Miraflores Locks; Victoria Falls, Zambia/Zimbabwe), Time Warp ("TV moments everyone talked about"), Spotlight (Q1 actor-to-character match with Eddie Murphy as Donkey, Q2 Phil Mickelson major he never won, multiple choice, Q3 Bruce Springsteen career clues), Word Nerd Word Bridge (ICE ? SODA = CREAM). Think Fast is the Empire State Building guesstimate (250, THINK_RIDDLES) + Simon-style Path Recall (750; scheduled in eagle-eye.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin. Sunday 2026-12-20 is not pinned.
 window.DAY_OVERRIDES["2026-12-19"] = {"worldRush":85,"history":86,"sports":84,"wordBridge":16};
-// 2026-12-20 DRAFT (not yet approved by Luke): World (Galápagos Islands; Lalibela), Time Warp ("Moments everyone talked about": Hudson landing 2009, Instagram 2010, TikTok/Musical.ly 2018, Oscars slap 2022, Barbie/Oppenheimer 2023), Spotlight (Q1 Fleetwood Mac Rumours multiple choice, Q2 Jimmy Butler career clues, Q3 Matthew McConaughey career clues), Word Nerd Clusters (Spreads / night sky / FISH). Think Fast is the towel riddle (250) + Slice It (750; scheduled in slice-it.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin.
+// 2026-12-20: World, Time Warp, Spotlight and Word Nerd locked by Luke (Dec 19, 6:41 PM). Think Fast is the map riddle (250) + Slice It (750; scheduled in slice-it.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin.
 window.DAY_OVERRIDES["2026-12-20"] = {"worldRush":86,"history":87,"sports":85,"connections":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
@@ -9227,14 +9227,14 @@ window.THINK_RIDDLES["2026-12-19"] = {
   source: "Empire State Building",
   explain: "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)."
 };
-// 2026-12-20 DRAFT (not yet approved by Luke): Think Fast part 1 is the towel riddle (250). Luke, Dec 18: take out the riddle and do riddle and guesstimate on Sunday. The riddle moved to Sunday is "What gets wetter the more it dries?" Answer: a towel. Not played on a live daily (it sits only in the old Think Fast pool and the unused reserve). The hole riddle is not used. Part 2 is Slice It (750), not Memory Match. Slice It is itself a visual guesstimate, so the Gateway Arch guesstimate is not added.
+// 2026-12-20 DRAFT Think Fast part 1: map riddle (250), reserve rsv-tf-1. Luke, Dec 19 6:42 PM rejected the towel riddle. The hole riddle and the echo riddle are not used. The map riddle sits in the old Think Fast pool and the reserve, but getDailySet never served it on a played day from Oct 23 through Dec 19, and it is not in RESERVE_USED.think. Part 2 is Slice It (750).
 window.THINK_RIDDLES["2026-12-20"] = {
   pts: 250,
-  q: "What gets wetter the more it dries?",
-  answers: ["a towel", "towel", "the towel", "towels"],
-  aliases: ["bath towel", "a bath towel", "dish towel", "tea towel", "hand towel", "beach towel", "a towle"],
+  q: "I have cities, but no houses. I have forests, but no trees. I have water, but no fish. What am I?",
+  answers: ["a map", "map", "the map", "maps"],
+  aliases: ["a mape"],
   wrong: [],
-  explain: "A towel. The more it dries you, the wetter it gets."
+  explain: "A map. It shows cities, forests and water, but none of the real things."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

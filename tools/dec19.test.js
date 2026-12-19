@@ -108,7 +108,7 @@ const plan = EE.dayPlan(D), play = EE.playFor(D);
 t("dec19 Path Recall is Simon-style, 14 steps, worth 750 (not 1,000 solo)", [plan.path, plan.cap, plan.noTrack, play.path.mode, play.path.total, play.path.score].join("|"), "750|750|true|simon|750|table");
 t("dec19 Path Recall plan is identical to Dec 15's", JSON.stringify(plan) === JSON.stringify(EE.dayPlan(D15)) && JSON.stringify(play.path) === JSON.stringify(EE.playFor(D15).path), true);
 t("dec15 Path Recall stays 750", [EE.dayPlan(D15).cap, EE.playFor(D15).path.total].join(), "750,750");
-t("Sunday 2026-12-20 draft is the towel riddle, not Track the Dot", [!!O["2026-12-20"], TR.partType("2026-12-20"), EE.dotsOnly("2026-12-20"), EE.on("2026-12-20")].join(), "true,riddle,false,false");
+t("Sunday 2026-12-20 draft is the map riddle, not Track the Dot", [!!O["2026-12-20"], TR.partType("2026-12-20"), /cities, but no houses/.test(TR.riddleFor("2026-12-20", "en").q), EE.dotsOnly("2026-12-20"), EE.on("2026-12-20")].join(), "true,riddle,true,false,false");
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest && sandbox.DGTest.cap ? sandbox.DGTest.cap(D, i) : 1000;
 t("dec19 day max is 5,000", day, 5000);
 if (fail) process.exitCode = 1;

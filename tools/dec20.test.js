@@ -1,7 +1,7 @@
 /* 2026-12-20 DRAFT (not yet approved by Luke): Sunday preview.
    World Rush reserve pins, Time Warp "Moments everyone talked about" with TikTok 2018
    instead of David Bowie, Spotlight Q1 Fleetwood Mac Rumours multiple choice,
-   Clusters reserve, towel riddle 250 + Slice It 750.
+   Clusters reserve, map riddle 250 + Slice It 750.
    node tools/dec20.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -56,10 +56,11 @@ t("dec20 Q1 ES", [spEs[0].q, spEs[0].options.join("/"), spEs[0].options[sp[0].a]
 t("dec20 Q2 and Q3 stay career-clue reveals", [sp[1].type, sp[1].answer, sp[2].type, sp[2].answer].join(" | "), "reveal | Jimmy Butler | reveal | Matthew McConaughey");
 
 t("dec20 Word Nerd is Clusters from the reserve set", [set.wordGame.id, set.connections.groups.map(g => g.name + ":" + g.words.join(",")).join(" | ")].join(" || "), "conn || Spreads:HUMMUS,JAM,PESTO | In the night sky:COMET,NEBULA,STAR | Add FISH to make a sea creature:CAT,SWORD,JELLY");
+t("dec20 Spanish Clusters match the English groups and words, not Frutas/Flores/Colores", [setEs.connections.groups.map(g => g.name + ":" + g.words.join(",")).join(" | "), /Frutas|Flores|Colores|FRESA/.test(JSON.stringify(setEs.connections))].join(" || "), "Para untar:HUMMUS,JAM,PESTO | En el cielo nocturno:COMET,NEBULA,STAR | Añade FISH para formar un animal marino:CAT,SWORD,JELLY || false");
 
-t("dec20 towel riddle, not the hole riddle", [TR.on(D), TR.partType(D), TR.riddleFor(D, "en").q, TR.riddleFor(D, "en").answers[0], /hole|bigger the more you take/i.test(TR.riddleFor(D, "en").q)].join(" | "), "true | riddle | What gets wetter the more it dries? | a towel | false");
-t("dec20 Spanish towel riddle", TR.riddleFor(D, "es").q, "¿Qué se moja más cuanto más seca?");
-t("towel riddle was not a live THINK_RIDDLES day before this draft", Object.keys(sandbox.THINK_RIDDLES).filter(k => k !== D && /wetter the more it dries/i.test(JSON.stringify(sandbox.THINK_RIDDLES[k]))), []);
+t("dec20 map riddle, not the towel, hole, or echo riddle", [TR.on(D), TR.partType(D), TR.riddleFor(D, "en").q, TR.riddleFor(D, "en").answers[0], /towel|wetter the more it dries|bigger the more you take|speak without a mouth/i.test(TR.riddleFor(D, "en").q)].join(" | "), "true | riddle | I have cities, but no houses. I have forests, but no trees. I have water, but no fish. What am I? | a map | false");
+t("dec20 Spanish map riddle", TR.riddleFor(D, "es").q, "Tengo ciudades, pero no casas. Tengo bosques, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?");
+t("map riddle was not a live THINK_RIDDLES day before this draft", Object.keys(sandbox.THINK_RIDDLES).filter(k => k !== D && /cities, but no houses/i.test(JSON.stringify(sandbox.THINK_RIDDLES[k]))), []);
 t("dec20 split 250 + 750", [TR.riddlePts(D), TR.gamePts(D)].join("|"), "250|750");
 t("dec20 part 2 is Slice It, not Memory Match or Track the Dot", [SI.on(D), MM.on(D), EE.on(D), sandbox.DGScore.slot5Name(D)].join(" | "), "true | false | false | Think Fast");
 t("Saturday Dec 19 is unchanged Path Recall", [EE.on("2026-12-19"), SI.on("2026-12-19"), TR.partType("2026-12-19")].join(" | "), "true | false | guesstimate");

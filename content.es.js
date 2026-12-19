@@ -932,7 +932,7 @@ window.CONTENT_ES = {
      ]
     },
 
-    // 2026-12-20 (draft).
+    // 2026-12-20 (locked by Luke).
 {
      "pins": [
       {
@@ -3118,7 +3118,7 @@ window.CONTENT_ES = {
      "explain": "Who Wants to Be a Millionaire se estrenó en ABC el 16 de agosto de 1999 (ABC; Wikipedia). El 13 de septiembre de 2004, Oprah Winfrey regaló un Pontiac G6 nuevo a cada una de las 276 personas del público de su estudio (The Oprah Winfrey Show; Autoweek). Betty White presentó Saturday Night Live el 8 de mayo de 2010, a los 88 años (NBC; Wikipedia). Ellen DeGeneres se tomó su selfie de los Óscar el 2 de marzo de 2014 y fue la publicación más retuiteada de Twitter hasta ese momento (ABC; Wikipedia). The Last Dance se estrenó en ESPN el 19 de abril de 2020 (ESPN; Wikipedia)."
     },
 
-    // 2026-12-20. TikTok / Musical.ly locked in by Luke Dec 19 6:37 PM. Rest of Sunday still draft.
+    // 2026-12-20 (locked by Luke).
 {
      "theme": "Momentos de los que todos hablaron",
      "events": [
@@ -5849,7 +5849,7 @@ window.CONTENT_ES = {
      }
     ],
 
-    // 2026-12-20. Q1 Fleetwood Mac locked in by Luke Dec 19 6:37 PM. Q2 and Q3 still draft.
+    // 2026-12-20 (locked by Luke).
 [
      {
       "q": "¿Qué álbum de Fleetwood Mac incluye las canciones \"Dreams\", \"Go Your Own Way\" y \"Don't Stop\"?",
@@ -7210,29 +7210,29 @@ window.CONTENT_ES = {
   {
     "groups": [
      {
-      "name": "Frutas",
+      "name": "Para untar",
       "words": [
-       "FRESA",
-       "UVA",
-       "LIMÓN"
+       "HUMMUS",
+       "JAM",
+       "PESTO"
       ],
       "pts": 300
      },
      {
-      "name": "Flores",
+      "name": "En el cielo nocturno",
       "words": [
-       "ROSA",
-       "MARGARITA",
-       "GIRASOL"
+       "COMET",
+       "NEBULA",
+       "STAR"
       ],
       "pts": 300
      },
      {
-      "name": "Colores",
+      "name": "Añade FISH para formar un animal marino",
       "words": [
-       "AZUL",
-       "VERDE",
-       "NARANJA"
+       "CAT",
+       "SWORD",
+       "JELLY"
       ],
       "pts": 400
      }
@@ -7725,11 +7725,11 @@ window.THINK_RIDDLES_ES["2026-12-19"] = {
   source: "Empire State Building",
   explain: "El Empire State Building mide 1 454 pies (443,2 metros) hasta la punta de su pararrayos (1 250 pies hasta el techo) (Empire State Building; CTBUH; Wikipedia)."
 };
-// 2026-12-20 (draft): Think Fast part 1, towel riddle (250), then Slice It (750).
+// 2026-12-20 (draft): Think Fast part 1, map riddle (250), then Slice It (750).
 window.THINK_RIDDLES_ES["2026-12-20"] = {
-  q: "¿Qué se moja más cuanto más seca?",
-  answers: ["una toalla", "toalla", "la toalla", "toallas"],
-  aliases: ["toalla de baño", "una toalla de baño", "toalla de cocina", "toalla de mano", "toalla de playa"],
+  q: "Tengo ciudades, pero no casas. Tengo bosques, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?",
+  answers: ["un mapa", "mapa", "el mapa", "mapas"],
+  aliases: [],
   wrong: [],
-  explain: "Una toalla. Cuanto más te seca, más mojada queda."
+  explain: "Un mapa. Muestra ciudades, bosques y agua, pero ninguna de las cosas reales."
 };

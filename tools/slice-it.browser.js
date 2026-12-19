@@ -99,11 +99,11 @@ async function ev(cdp, expression, ms) {
   await clickText("/Start/");
   await sleep(500);
   const rd = await ev(cdp, `document.body.innerText`);
-  if (/What gets wetter the more it dries/i.test(rd) && !/gets bigger the more you take/i.test(rd)) pass("Sunday Think Fast opens on the towel riddle");
-  else fail("towel riddle", rd.slice(0, 400));
-  await shot("sunday_towel_riddle_375.png");
+  if (/I have cities, but no houses/i.test(rd) && !/wetter the more it dries|gets bigger the more you take/i.test(rd)) pass("Sunday Think Fast opens on the map riddle");
+  else fail("map riddle", rd.slice(0, 400));
+  await shot("sunday_map_riddle_375.png");
 
-  await ev(cdp, `(() => { const i = document.querySelector("input.txt"); if (i) { i.value = "towel"; document.querySelector("form.answer").requestSubmit(); } })()`);
+  await ev(cdp, `(() => { const i = document.querySelector("input.txt"); if (i) { i.value = "map"; document.querySelector("form.answer").requestSubmit(); } })()`);
   await sleep(700);
   await clickText("/Next: Slice It|Slice It/");
   await sleep(600);
