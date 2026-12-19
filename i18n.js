@@ -307,7 +307,7 @@
     "Drag one set of 5 picture cards into chronological order, earliest first (top on phones, left on wider screens). One round, 45 seconds, up to 1,000 pts. Partial credit for every correctly ordered pair.":
       "Arrastra un grupo de 5 tarjetas en orden cronológico, de la más antigua a la más reciente (arriba en celulares, a la izquierda en pantallas anchas). Una sola ronda, 45 segundos, hasta 1,000 pts. Crédito parcial por cada par en el orden correcto.",
     "Drag the cards into order — ": "Arrastra las tarjetas en orden: ", "Earliest ←": "Más antiguo ←", "→ Latest": "→ Más reciente", "Earliest": "Más antiguo", "Latest": "Más reciente",
-    "Correct order: ": "Orden correcto: ", "{0} BC": "{0} a. C.", "{0}/{1} pairs in order → {2} pts": "{0}/{1} pares en orden → {2} pts", "Round 2 →": "Ronda 2 →",
+    "Correct order: ": "Orden correcto: ", "Correct order": "Orden correcto", "You had this in the right spot.": "Lo pusiste en el lugar correcto.", "You put this at #{0}.": "Lo pusiste en el n.º {0}.", "{0} of {1} in the right spot": "{0} de {1} en el lugar correcto", "{0} BC": "{0} a. C.", "{0}/{1} pairs in order → {2} pts": "{0}/{1} pares en orden → {2} pts", "Round 2 →": "Ronda 2 →",
     // sports
     "Question {0} of 3 · {1} · {2} pts": "Pregunta {0} de 3 · {1} · {2} pts", "Easy": "Fácil", "Medium": "Media", "Hard": "Difícil", "Next question →": "Siguiente pregunta →",
     "Type your answer": "Escribe tu respuesta", "Drag into order — first team at the top. Or use ▲▼, tap two chips to swap, or arrow keys.": "Arrastra en orden: el primer equipo arriba. O usa ▲▼ (o las flechas del teclado), o toca dos fichas para cambiarlas.",
@@ -317,6 +317,8 @@
     "Put the first stop at the top.": "La primera parada va arriba.", "Match each person to their year.": "Empareja cada persona con su año.",
     "Which is bigger?": "¿Cuál es más grande?", "{0} · {1} pts": "{0} · {1} pts", "Pair": "Pareja",
     "FIRST": "PRIMERO", "LAST": "ÚLTIMO", "{0}/{1} in the right spot → +{2}": "{0}/{1} en su lugar → +{2}", "Tap a name, then a record to pair them. Tap a pair again to unpair. Drag also works.": "Toca un nombre y luego un dato para emparejarlos. Toca una pareja otra vez para separarla. También puedes arrastrar.",
+    "Tap either side first, then its match on the other side. Tap a pair again to unpair. Drag also works.": "Toca primero cualquier lado y luego su pareja en el otro lado. Toca una pareja otra vez para separarla. También puedes arrastrar.",
+    "{0} selected. Tap its match on the other side.": "Seleccionaste {0}. Toca su pareja en el otro lado.",
     "Tap a name, then the matching clue. Tap a pair again to unpair. Drag also works.": "Toca un nombre y luego la pista que le corresponde. Toca una pareja otra vez para separarla. También puedes arrastrar.",
     "Correct: ": "Correcto: ", "{0}/{1} correct → +{2}": "{0}/{1} correctas → +{2}",
     // word games

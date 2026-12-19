@@ -1820,3 +1820,23 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
    .hero.small (the in-game logo) is not matched. */
 .hero:not(.small) .logo{margin-bottom:24px}
 
+
+/* Dec 19 UX: the World Rush map is never highlighted or selected (double-tap on phones used to select it and lock panning). */
+.lmap,.lmap *,.map-wrap,.map-wrap *,.map,.map *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+.lmap,.map-wrap,.lmap canvas,.lmap svg.map,.map{touch-action:none}
+.lmap canvas,.lmap svg{outline:none}
+.lmap ::selection,.map ::selection{background:transparent}
+
+/* Dec 19 UX: Time Warp correct answer = clean chronological list at full readable size. */
+.tw-answer{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:5px;text-align:left}
+.tw-answer-head{font-family:var(--display);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin:0 0 1px 2px}
+.tw-answer-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font-size:15px;line-height:1.3}
+.tw-answer-row.is-right{border-color:var(--green,#39ff88)}
+.tw-answer-row.is-wrong{border-color:var(--red,#ff4d6d)}
+.tw-answer-yr{font-family:var(--display);font-size:18px;color:var(--yellow);min-width:3.2em;text-align:center}
+.tw-answer-txt{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.tw-answer-mark{font-weight:900;font-size:18px;width:1.2em;text-align:center}
+.tw-answer-row.is-right .tw-answer-mark{color:var(--green,#39ff88)}
+.tw-answer-row.is-wrong .tw-answer-mark{color:var(--red,#ff4d6d)}
+.tw-answer-sum{margin:2px 0 4px;text-align:center;font-size:14px;font-weight:700;opacity:.85}
+body.in-game .game-body.tw-done > .tw-answer,body.in-game .game-body.tw-done > .tw-answer-sum,body.in-game .game-body.tw-done > .fb{zoom:1 !important}
