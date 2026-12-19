@@ -1591,7 +1591,7 @@ window.CONTENT = {
      ]
     },
 
-    // 2026-12-19 DRAFT (not yet approved by Luke): 2 pins from the current-format fallback (Panama Canal / Miraflores Locks, Panama easy; Terracotta Army, Xi'an, China medium-hard). Unchanged fallback World Rush.
+    // 2026-12-19 approved by Luke (Dec 19): Panama Canal / Miraflores Locks, Panama (easy); Victoria Falls, Zambia/Zimbabwe (medium-hard; Luke, Dec 19: replaces the Terracotta Army).
 {
      "pins": [
       {
@@ -1600,9 +1600,9 @@ window.CONTENT = {
        "lon": -79.5919
       },
       {
-       "name": "Terracotta Army, Xi'an, China",
-       "lat": 34.385,
-       "lon": 109.2731
+       "name": "Victoria Falls, Zambia/Zimbabwe",
+       "lat": -17.9243,
+       "lon": 25.8572
       }
      ]
     }
@@ -3420,7 +3420,7 @@ window.CONTENT = {
      "explain": "Star Wars: Episode I – The Phantom Menace opened in US theaters on May 19, 1999, the first Star Wars film since Return of the Jedi in 1983 (Lucasfilm; Box Office Mojo; Wikipedia). The space shuttle Columbia broke apart over Texas during reentry on February 1, 2003, and all seven crew members died (NASA). The magnitude 7.0 earthquake struck Haiti on January 12, 2010; the Haitian government estimated about 230,000 deaths (USGS; United Nations). Malaysia Airlines Flight MH370 disappeared on March 8, 2014, while flying from Kuala Lumpur to Beijing with 239 people aboard, and the main wreckage has never been found (Malaysian Ministry of Transport; Wikipedia). Kobe Bryant, his 13-year-old daughter Gianna and seven others died when their helicopter crashed in Calabasas, California, on January 26, 2020 (NTSB; Wikipedia)."
     },
 
-    // 2026-12-19 DRAFT (not yet approved by Luke): unchanged current-format fallback Time Warp, theme "TV moments everyone talked about" (Millionaire 1999, Oprah cars 2004, Betty White SNL 2010, Ellen Oscars selfie 2014, The Last Dance 2020).
+    // 2026-12-19 approved by Luke (Dec 19: "Time warp lock in"): Time Warp, theme "TV moments everyone talked about" (Millionaire 1999, Oprah cars 2004, Betty White SNL 2010, Ellen Oscars selfie 2014, The Last Dance 2020).
 {
      "type": "timeline",
      "theme": "TV moments everyone talked about",
@@ -6828,7 +6828,7 @@ window.CONTENT = {
      }
     ],
 
-    // 2026-12-19 DRAFT (not yet approved by Luke): Spotlight Q1 harder actor-to-character match (Eddie Murphy / Donkey, James Woods / Hades, Patrick Warburton / Kronk, Robin Williams / the Genie; not locked), Q2 Phil Mickelson major-championship multiple choice (Luke, Dec 18 5:18 PM ET: harder than the nickname question), Q3 Bruce Springsteen career clues LOCKED by Luke (birthplace clue removed).
+    // 2026-12-19 approved by Luke (Dec 19: "Spotlight 1 good 2 good 3 good"): Q1 harder actor-to-character match (Eddie Murphy / Donkey, James Woods / Hades, Patrick Warburton / Kronk, Robin Williams / the Genie), Q2 Phil Mickelson major-championship multiple choice, Q3 Bruce Springsteen career clues.
 [
      {
       "type": "match",
@@ -7225,14 +7225,14 @@ window.CONTENT = {
       ["GINGER", "WINNER", "BREAD"]
     ],
 
-    // 2026-12-19 DRAFT Word Bridge. Stored as [left, right, answer] and shown as LEFT ? RIGHT. The old reserve set was stored in the wrong order and is not used.
-    // Luke, Dec 18 5:10 PM ET: replace ARM ? MAN = CHAIR with DEAD ? MAN = LINE (deadline, lineman). The other five stay as locked.
+    // 2026-12-19 Word Bridge, approved by Luke (Dec 19). Stored as [left, right, answer] and shown as LEFT ? RIGHT. The old reserve set was stored in the wrong order and is not used.
+    // Luke, Dec 19: replace DEAD ? MAN = LINE with ICE ? SODA = CREAM (ice cream, cream soda). The other five are good.
     [
       ["BACK", "YARD", "BONE"],
       ["SNOW", "HOLE", "MAN"],
       ["GOLD", "FIELD", "MINE"],
       ["TEA", "HOLE", "POT"],
-      ["DEAD", "MAN", "LINE"],
+      ["ICE", "SODA", "CREAM"],
       ["RIVER", "ROLL", "BANK"]
     ]
   ],
@@ -8916,7 +8916,7 @@ window.DAY_OVERRIDES["2026-12-17"] = {"worldRush":83,"history":84,"sports":82,"a
 // 2026-12-18 DRAFT (not yet approved by Luke): World (Pyramids of Giza, Egypt; Mount Everest, Nepal/China), Time Warp ("Final voyages, rescues and farewells"), Spotlight (Q1 Ja Morant reveal ladder, Q2 Succession Roy family actor-to-character match, Q3 SZA SOS multiple choice).
 // Word Nerd: Dec 18 is the Unscramble day of the fixed 5-day cycle (Dec 13 Unscramble, Dec 17 Anagram Rush). Without the pin the fallback would deal the reserve set (BLANKET...). Set 15 is a new appended set, pinned here, so no existing index leaves the rotation.
 window.DAY_OVERRIDES["2026-12-18"] = {"worldRush":84,"history":85,"sports":83,"wordFlip":15};
-// 2026-12-19 DRAFT (not yet approved by Luke): World (Panama Canal / Miraflores Locks; Terracotta Army, Xi'an), Time Warp ("TV moments everyone talked about"), Spotlight (Q1 actor-to-character match with Eddie Murphy as Donkey, Q2 Phil Mickelson major he never won, multiple choice, Q3 Bruce Springsteen career clues, LOCKED), Word Nerd Word Bridge (DEAD ? MAN = LINE replacement). Think Fast is Path Recall alone (1,000; scheduled in eagle-eye.js), no towel riddle. Sunday 2026-12-20 is not pinned.
+// 2026-12-19 approved by Luke (Dec 19): World (Panama Canal / Miraflores Locks; Victoria Falls, Zambia/Zimbabwe), Time Warp ("TV moments everyone talked about"), Spotlight (Q1 actor-to-character match with Eddie Murphy as Donkey, Q2 Phil Mickelson major he never won, multiple choice, Q3 Bruce Springsteen career clues), Word Nerd Word Bridge (ICE ? SODA = CREAM). Think Fast is the Empire State Building guesstimate (250, THINK_RIDDLES) + Simon-style Path Recall (750; scheduled in eagle-eye.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin. Sunday 2026-12-20 is not pinned.
 window.DAY_OVERRIDES["2026-12-19"] = {"worldRush":85,"history":86,"sports":84,"wordBridge":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
@@ -9039,6 +9039,24 @@ window.THINK_RIDDLES["2026-12-16"] = {
   aliases: [],
   wrong: ["piano", "a piano", "computer", "a computer", "laptop", "a laptop", "typewriter", "a typewriter", "keychain", "a keychain", "keypad", "a keypad"],
   explain: "A keyboard. Its keys open no locks, its space bar is a space with no room, and you can press Enter but never walk in."
+};
+// 2026-12-19 approved by Luke (Dec 19): Think Fast part 1 is the Empire State Building GUESSTIMATE (250), then Simon-style Path Recall (750). Same schema and scoring as Dec 15.
+// Empire State Building: 1,454 feet (443.2 m) to the tip of its lightning rod; 1,250 feet to the roof.
+window.THINK_RIDDLES["2026-12-19"] = {
+  part: "guesstimate",
+  pts: 250,
+  q: "Guesstimate: How tall is the Empire State Building to the tip of its lightning rod, in feet?",
+  answer: 1454,
+  unit: "feet",
+  min: 0,
+  max: 50000,
+  step: 1,
+  start: 0,
+  typed: true,
+  fullWithinPct: 5,
+  zeroAt: 60,
+  source: "Empire State Building",
+  explain: "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)."
 };
 window.DAY_OVERRIDES["banked-1123"] = {"worldRush":56,"history":56,"sports":56,"thinkFast":58};
 window.DAY_OVERRIDES["banked-1124"] = {"history":57,"thinkFast":59};

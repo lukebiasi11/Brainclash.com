@@ -113,10 +113,10 @@
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     },
-    // 12/19 DRAFT (Luke, Dec 18): Think Fast is Path Recall alone, worth the full 1,000, with no towel riddle. Same Simon plan as 12/15, table scaled to 1,000.
+    // 12/19 (approved by Luke Dec 19): same plan as 12/15, Path Recall alone (Simon-style, 14 steps on a 3 x 4 grid, 750 by the table), after the Empire State Building guesstimate (250).
     "2026-12-19": {
-      first: "path", path: 1000, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
-      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [1000], score: "table" }
+      first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     },
     // 12/14: Track the Dot alone (dotsOnly), 750 = 375 + 375, after the Dec 14 riddle. Difficulty = the hardened 12/06 Track the Dot.
     "2026-12-14": {

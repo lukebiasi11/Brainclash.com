@@ -1,8 +1,8 @@
-/* 2026-12-19 DRAFT (not yet approved by Luke; per-item OK needed before anything is published):
-   World Rush (Panama Canal / Miraflores Locks, Panama; Terracotta Army, Xi'an, China) and Time Warp ("TV moments everyone talked about")
-   are the unchanged current-format fallback. Spotlight: Q1 harder actor-to-character match (Eddie Murphy / Donkey; not locked),
-   Q2 Phil Mickelson major he never won, multiple choice (Luke, Dec 18 5:18 PM ET), Q3 Bruce Springsteen career clues (LOCKED). Word Nerd Word Bridge (DEAD ? MAN = LINE).
-   Think Fast: Path Recall alone, 1,000, no towel riddle (not explicitly locked). Sunday 2026-12-20 is not pinned.
+/* 2026-12-19 approved by Luke (Dec 19):
+   World Rush (Panama Canal / Miraflores Locks, Panama; Victoria Falls, Zambia/Zimbabwe, replacing the Terracotta Army). Time Warp ("TV moments everyone talked about", locked).
+   Spotlight: Q1 actor-to-character match (Eddie Murphy / Donkey), Q2 Phil Mickelson major he never won, multiple choice, Q3 Bruce Springsteen career clues (all good).
+   Word Nerd Word Bridge (ICE ? SODA = CREAM, replacing DEAD ? MAN = LINE).
+   Think Fast: Empire State Building guesstimate (250) + Simon-style Path Recall (750). Sunday 2026-12-20 is not pinned.
    All five categories, 5,000 max.  node tools/dec19.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm"), A = require("../answers.js");
 const root = path.join(__dirname, "..");
@@ -50,10 +50,10 @@ t("dec19 never falls back to the old question set or old rotation", [set.worldRu
 
 // ---------- World Rush ----------
 const w = set.worldRush;
-t("dec19 world pins (unchanged fallback)", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Panama Canal (Miraflores Locks), Panama@8.9971,-79.5919 | Terracotta Army, Xi'an, China@34.385,109.2731");
-t("dec19 world ES names", setEs.worldRush.pins.map(p => p.name).join(" | "), "Canal de Panamá (esclusas de Miraflores), Panamá | Ejército de Terracota, Xi'an, China");
+t("dec19 world pins (Victoria Falls replaces the Terracotta Army, Luke Dec 19)", w.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Panama Canal (Miraflores Locks), Panama@8.9971,-79.5919 | Victoria Falls, Zambia/Zimbabwe@-17.9243,25.8572");
+t("dec19 world ES names", setEs.worldRush.pins.map(p => p.name).join(" | "), "Canal de Panamá (esclusas de Miraflores), Panamá | Cataratas Victoria, Zambia/Zimbabue");
 t("dec19 world: 2 pins only", w.pins.length === 2 && w.mc === undefined && w.pair === undefined, true);
-t("dec19 ES pins keep the EN coordinates", setEs.worldRush.pins.map(p => p.lat + "," + p.lon).join(" | "), "8.9971,-79.5919 | 34.385,109.2731");
+t("dec19 ES pins keep the EN coordinates", setEs.worldRush.pins.map(p => p.lat + "," + p.lon).join(" | "), "8.9971,-79.5919 | -17.9243,25.8572");
 const prev18 = B.getDailySet("2026-12-18").worldRush.pins;
 t("dec18 pins are Pyramids of Giza and Mount Everest", prev18.map(p => p.name).join(" | "), "Pyramids of Giza, Egypt | Mount Everest, Nepal/China");
 const dmin = p => Math.min(...prev18.map(q => hav(p.lat, p.lon, q.lat, q.lon)));
@@ -82,20 +82,33 @@ t("dec19 Q3 keeps the existing Springsteen accepted spellings", sp[2].accept.joi
 });
 
 // ---------- Word Nerd ----------
-t("dec19 Word Nerd is Word Bridge with the six puzzles stored [left, right, answer]; ARM/CHAIR replaced by DEAD/LINE (Luke, Dec 18 5:10 PM ET)", [set.wordGame.id, set.wordBridge.map(p => p[0] + " ? " + p[1] + " = " + p[2]).join(" | "), /ARM|CHAIR/.test(JSON.stringify(set.wordBridge))].join(" || "), "bridge || BACK ? YARD = BONE | SNOW ? HOLE = MAN | GOLD ? FIELD = MINE | TEA ? HOLE = POT | DEAD ? MAN = LINE | RIVER ? ROLL = BANK || false");
+t("dec19 Word Nerd is Word Bridge with the six puzzles stored [left, right, answer]; DEAD/LINE replaced by ICE/SODA/CREAM (Luke, Dec 19)", [set.wordGame.id, set.wordBridge.map(p => p[0] + " ? " + p[1] + " = " + p[2]).join(" | "), /ARM|CHAIR|DEAD|LINE/.test(JSON.stringify(set.wordBridge))].join(" || "), "bridge || BACK ? YARD = BONE | SNOW ? HOLE = MAN | GOLD ? FIELD = MINE | TEA ? HOLE = POT | ICE ? SODA = CREAM | RIVER ? ROLL = BANK || false");
 t("dec19 Word Bridge is not the old reserve set (wrong order) and not old pool wordBridge[1]", [JSON.stringify(set.wordBridge) === JSON.stringify(sandbox.RESERVE_BANK.word.bridge.en), set.wordBridge === C.wordBridge[1]].join(), "false,false");
 t("dec19 ES day serves the same English Word Bridge set", JSON.stringify(setEs.wordBridge) === JSON.stringify(set.wordBridge), true);
 t("Word Nerd skip-return stays: skipped Word Bridge puzzles come back at the end if time remains", /Skipped puzzles come back at the end if time remains/.test(app) && /queue\.push\(queue\.shift\(\)\)/.test(app), true);
 t("Word Nerd cycle Dec 13-19: flip, bridge, conn, odd, anag, flip, bridge", ["2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"].map(k => B.getDailySet(k).wordGame.id).join(), "flip,bridge,conn,odd,anag,flip,bridge");
 
 // ---------- Think Fast ----------
-t("dec19 Think Fast has no part 1: no THINK_RIDDLES entry in EN or ES, and the fallback does not add the towel riddle", [TR.on(D), TR.plan(D, "en") == null, TR.plan(D, "es") == null, !!sandbox.THINK_RIDDLES[D], !!(sandbox.THINK_RIDDLES_ES || {})[D], sandbox.FallbackDay.think(D) == null].join(" | "), "false | true | true | false | false | true");
-t("dec19 part 2 is Path Recall alone, not Memory Match / Reaction Tap / Rule Breaker / Track the Dot", [EE.on(D), EE.soloPath(D), EE.dotsOnly(D), MM.on(D), RT.on(D), RB.on(D)].join(), "true,true,false,false,false,false");
+// Think Fast: Empire State Building guesstimate (250) + Simon-style Path Recall (750), same wiring as Dec 15.
+const D15 = "2026-12-15";
+t("dec19 is a guesstimate day with an EN and ES THINK_RIDDLES entry", [TR.on(D), TR.partType(D), !!sandbox.THINK_RIDDLES[D], !!(sandbox.THINK_RIDDLES_ES || {})[D]].join(), "true,guesstimate,true,true");
+t("dec19 split 250 + 750 = 1,000", [TR.riddlePts(D), TR.gamePts(D), TR.combine(D, 250, 750)].join("|"), "250|750|1000");
+const gEn = TR.guessFor(D, "en"), gEs = TR.guessFor(D, "es"), g15 = TR.guessFor(D15, "en");
+t("dec19 guesstimate EN q", gEn.q, "Guesstimate: How tall is the Empire State Building to the tip of its lightning rod, in feet?");
+t("dec19 guesstimate ES q", gEs.q, "Estimación: ¿Cuántos pies mide el Empire State Building hasta la punta de su pararrayos?");
+t("dec19 guesstimate answer 1,454 feet", [gEn.answer, gEn.unit, gEs.unit].join("|"), "1454|feet|pies");
+t("dec19 guesstimate uses the Dec 15 typed schema (min/max/step/typed/start)", [gEn.min, gEn.max, gEn.step, gEn.typed, gEn.start].join("|"), [g15.min, g15.max, g15.step, g15.typed, g15.start].join("|"));
+t("dec19 guesstimate band 5% / 60% like Dec 15", [gEn.fullWithinPct, gEn.zeroAtPct].join("|"), [g15.fullWithinPct, g15.zeroAtPct].join("|"));
+t("dec19 explain EN/ES", gEn.explain === "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)." && /1 454 pies/.test(gEs.explain) && /443,2 metros/.test(gEs.explain), true);
+const gs = x => TR.guessScore(x, gEn, 250);
+t("dec19 exact 1,454 = 250; far guesses = 0", [gs(1454), gs(1500), gs(100), gs(20000)].join(), "250,250,0,0");
+t("dec19 no towel riddle", !/towel/i.test(JSON.stringify(sandbox.THINK_RIDDLES[D]) + JSON.stringify(sandbox.THINK_RIDDLES_ES[D])), true);
+t("dec19 part 2 is Path Recall, not Memory Match / Reaction Tap / Rule Breaker / Track the Dot", [EE.on(D), EE.soloPath(D), EE.dotsOnly(D), MM.on(D), RT.on(D), RB.on(D)].join(), "true,true,false,false,false,false");
 const plan = EE.dayPlan(D), play = EE.playFor(D);
-t("dec19 Path Recall is Simon-style, 14 steps, worth the full 1,000", [plan.path, plan.cap, plan.noTrack, play.path.mode, play.path.total, play.path.score].join("|"), "1000|1000|true|simon|1000|table");
-t("dec19 score table scales to 1,000: 1 square, 14 squares, failed round 1", [EE.simonTableScore(0, 1000), EE.simonTableScore(1, 1000), EE.simonTableScore(14, 1000), EE.simonTableScore(14)].join(), "0,53,1000,750");
-t("dec15 Path Recall stays 750", [EE.dayPlan("2026-12-15").cap, EE.playFor("2026-12-15").path.total].join(), "750,750");
-t("Sunday 2026-12-20 stays unpinned fallback (guesstimate + Track the Dot), not a pinned riddle+guesstimate day", [!O["2026-12-20"], TR.partType("2026-12-20"), EE.dotsOnly("2026-12-20")].join(), "true,guesstimate,true");
+t("dec19 Path Recall is Simon-style, 14 steps, worth 750 (not 1,000 solo)", [plan.path, plan.cap, plan.noTrack, play.path.mode, play.path.total, play.path.score].join("|"), "750|750|true|simon|750|table");
+t("dec19 Path Recall plan is identical to Dec 15's", JSON.stringify(plan) === JSON.stringify(EE.dayPlan(D15)) && JSON.stringify(play.path) === JSON.stringify(EE.playFor(D15).path), true);
+t("dec15 Path Recall stays 750", [EE.dayPlan(D15).cap, EE.playFor(D15).path.total].join(), "750,750");
+t("Sunday 2026-12-20 stays unpinned fallback (part 1 now the fallback riddle, since Dec 19 is a guesstimate; + Track the Dot), not pinned", [!O["2026-12-20"], TR.partType("2026-12-20"), EE.dotsOnly("2026-12-20")].join(), "true,riddle,true");
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest && sandbox.DGTest.cap ? sandbox.DGTest.cap(D, i) : 1000;
 t("dec19 day max is 5,000", day, 5000);
 if (fail) process.exitCode = 1;

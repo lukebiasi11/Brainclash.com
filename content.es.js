@@ -920,14 +920,14 @@ window.CONTENT_ES = {
      ]
     },
 
-    // 2026-12-19 (draft).
+    // 2026-12-19 (approved by Luke).
 {
      "pins": [
       {
        "name": "Canal de Panamá (esclusas de Miraflores), Panamá"
       },
       {
-       "name": "Ejército de Terracota, Xi'an, China"
+       "name": "Cataratas Victoria, Zambia/Zimbabue"
       }
      ]
     }
@@ -3073,7 +3073,7 @@ window.CONTENT_ES = {
      "explain": "Star Wars: Episodio I – La amenaza fantasma se estrenó en los cines de EE. UU. el 19 de mayo de 1999, la primera película de Star Wars desde El regreso del Jedi en 1983 (Lucasfilm; Box Office Mojo; Wikipedia). El transbordador espacial Columbia se desintegró sobre Texas durante el reingreso el 1 de febrero de 2003, y murieron los siete miembros de la tripulación (NASA). El terremoto de magnitud 7.0 golpeó Haití el 12 de enero de 2010; el gobierno haitiano estimó unas 230,000 muertes (USGS; Naciones Unidas). El vuelo MH370 de Malaysia Airlines desapareció el 8 de marzo de 2014, cuando volaba de Kuala Lumpur a Pekín con 239 personas a bordo, y nunca se encontraron los restos principales (Ministerio de Transporte de Malasia; Wikipedia). Kobe Bryant, su hija Gianna de 13 años y otras siete personas murieron cuando su helicóptero se estrelló en Calabasas, California, el 26 de enero de 2020 (NTSB; Wikipedia)."
     },
 
-    // 2026-12-19 (draft).
+    // 2026-12-19 (approved by Luke).
 {
      "theme": "Momentos de la tele de los que todos hablaron",
      "events": [
@@ -5761,7 +5761,7 @@ window.CONTENT_ES = {
      }
     ],
 
-    // 2026-12-19 (draft).
+    // 2026-12-19 (approved by Luke).
 [
      {
       "q": "Relaciona a cada actor con el personaje animado al que le da voz.",
@@ -7610,3 +7610,10 @@ window.THINK_RIDDLES_ES["2026-12-16"] = {
 //   aliases: ["treinta y ocho"],
 //   explain: "38. Las diferencias entre los números son los números impares: +3, +5, +7, +9, así que la siguiente diferencia es +11 y 27 + 11 = 38."
 // };
+// 2026-12-19 (approved by Luke): Think Fast part 1, Empire State Building guesstimate (250), then Path Recall (750).
+window.THINK_RIDDLES_ES["2026-12-19"] = {
+  q: "Estimación: ¿Cuántos pies mide el Empire State Building hasta la punta de su pararrayos?",
+  unit: "pies",
+  source: "Empire State Building",
+  explain: "El Empire State Building mide 1 454 pies (443,2 metros) hasta la punta de su pararrayos (1 250 pies hasta el techo) (Empire State Building; CTBUH; Wikipedia)."
+};
