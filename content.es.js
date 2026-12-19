@@ -930,6 +930,18 @@ window.CONTENT_ES = {
        "name": "Cataratas Victoria, Zambia/Zimbabue"
       }
      ]
+    },
+
+    // 2026-12-20 (locked by Luke).
+{
+     "pins": [
+      {
+       "name": "Islas Galápagos, Ecuador"
+      },
+      {
+       "name": "Iglesias excavadas en la roca de Lalibela, Etiopía"
+      }
+     ]
     }
   ], "history": [
   null,
@@ -3104,6 +3116,39 @@ window.CONTENT_ES = {
       ]
      ],
      "explain": "Who Wants to Be a Millionaire se estrenó en ABC el 16 de agosto de 1999 (ABC; Wikipedia). El 13 de septiembre de 2004, Oprah Winfrey regaló un Pontiac G6 nuevo a cada una de las 276 personas del público de su estudio (The Oprah Winfrey Show; Autoweek). Betty White presentó Saturday Night Live el 8 de mayo de 2010, a los 88 años (NBC; Wikipedia). Ellen DeGeneres se tomó su selfie de los Óscar el 2 de marzo de 2014 y fue la publicación más retuiteada de Twitter hasta ese momento (ABC; Wikipedia). The Last Dance se estrenó en ESPN el 19 de abril de 2020 (ESPN; Wikipedia)."
+    },
+
+    // 2026-12-20 (locked by Luke).
+{
+     "theme": "Momentos de los que todos hablaron",
+     "events": [
+      [
+       null,
+       "El capitán Chesley \"Sully\" Sullenberger aterriza el vuelo 1549 de US Airways en el río Hudson",
+       null
+      ],
+      [
+       null,
+       "Se lanza Instagram",
+       null
+      ],
+      [
+       null,
+       "TikTok se fusiona con Musical.ly y despega en Estados Unidos",
+       null
+      ],
+      [
+       null,
+       "Will Smith abofetea a Chris Rock en el escenario de los Óscar",
+       null
+      ],
+      [
+       null,
+       "Barbie llega a los cines el mismo día que Oppenheimer",
+       null
+      ]
+     ],
+     "explain": "El vuelo 1549 de US Airways aterrizó en el río Hudson el 15 de enero de 2009 y las 155 personas a bordo sobrevivieron (NTSB; Wikipedia). Instagram se lanzó el 6 de octubre de 2010 (Instagram; TechCrunch). El 2 de agosto de 2018, Musical.ly se fusionó con TikTok y la app combinada despegó en Estados Unidos (TikTok Newsroom; TechCrunch; Reuters). Will Smith abofeteó a Chris Rock en el escenario de los Óscar el 27 de marzo de 2022 (Academia de Cine; Wikipedia). Barbie y Oppenheimer se estrenaron en cines el 21 de julio de 2023 (Warner Bros.; Universal Pictures; Box Office Mojo)."
     }
   ], "sports": [
   null,
@@ -5802,6 +5847,38 @@ window.CONTENT_ES = {
       ],
       "explain": "El álbum Born to Run de 1975 convirtió a Bruce Springsteen en estrella, y Born in the U.S.A. (1984) produjo siete sencillos en el Top 10, un récord compartido. Es apodado \"The Boss\", dirige la E Street Band y ha presentado Springsteen on Broadway. Es un famoso cantante de rock de Nueva Jersey, y \"Born in the U.S.A.\" es uno de sus mayores éxitos (Wikipedia; Billboard)."
      }
+    ],
+
+    // 2026-12-20 (locked by Luke).
+[
+     {
+      "q": "¿Qué álbum de Fleetwood Mac incluye las canciones \"Dreams\", \"Go Your Own Way\" y \"Don't Stop\"?",
+      "options": [
+       "Rumours",
+       "Tusk",
+       "Mirage",
+       "Tango in the Night"
+      ],
+      "explain": "Rumours, lanzado en 1977, incluye \"Dreams\", \"Go Your Own Way\" y \"Don't Stop\". Tusk, Mirage y Tango in the Night son álbumes posteriores de Fleetwood Mac (Warner Bros.; Wikipedia)."
+     },
+     {
+      "prompt": "Identifica a esta estrella de la NBA por las paradas de su carrera, en orden.",
+      "clues": [
+       "Jugó en Marquette y fue la selección número 30 del Draft de la NBA de 2011, elegido por los Chicago Bulls.",
+       "Ganó el premio al Jugador Más Mejorado en 2015 y después jugó con los Minnesota Timberwolves y los Philadelphia 76ers.",
+       "Llevó al Miami Heat a las Finales de la NBA en 2020 y 2023, y en 2025 los Golden State Warriors lo adquirieron mediante un traspaso."
+      ],
+      "explain": "Jimmy Butler fue la selección número 30 del Draft de la NBA de 2011 desde Marquette (Chicago Bulls), ganó el premio al Jugador Más Mejorado en 2015, jugó con los Timberwolves y los 76ers, llevó al Heat a las Finales de la NBA en 2020 y 2023, y fue traspasado a los Golden State Warriors en febrero de 2025 (NBA.com; Wikipedia)."
+     },
+     {
+      "prompt": "Identifica a este actor por las pistas de su carrera.",
+      "clues": [
+       "Se hizo famoso por la frase \"Alright, alright, alright\" en la película Dazed and Confused de 1993.",
+       "Ganó el Óscar a Mejor Actor por interpretar a Ron Woodroof en Dallas Buyers Club.",
+       "Protagonizó la epopeya espacial Interstellar y la primera temporada de la serie de HBO True Detective."
+      ],
+      "explain": "Matthew McConaughey dijo \"Alright, alright, alright\" en su primera película, Dazed and Confused (1993), ganó el Óscar a Mejor Actor por Dallas Buyers Club en la ceremonia del 2 de marzo de 2014 y protagonizó Interstellar (2014) y la primera temporada de True Detective (2014) (Academia de Cine; HBO; Wikipedia)."
+     }
     ]
   ], "thinkFast": [
   null,
@@ -7129,7 +7206,38 @@ window.CONTENT_ES = {
         "pts": 400
       }
     ]
-  }
+  },
+  {
+    "groups": [
+     {
+      "name": "Para untar",
+      "words": [
+       "HUMMUS",
+       "JAM",
+       "PESTO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "En el cielo nocturno",
+      "words": [
+       "COMET",
+       "NEBULA",
+       "STAR"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Añade FISH para formar un animal marino",
+      "words": [
+       "CAT",
+       "SWORD",
+       "JELLY"
+      ],
+      "pts": 400
+     }
+    ]
+   }
  ],
  "oddOneOut": [
   null,
@@ -7616,4 +7724,12 @@ window.THINK_RIDDLES_ES["2026-12-19"] = {
   unit: "pies",
   source: "Empire State Building",
   explain: "El Empire State Building mide 1 454 pies (443,2 metros) hasta la punta de su pararrayos (1 250 pies hasta el techo) (Empire State Building; CTBUH; Wikipedia)."
+};
+// 2026-12-20 (draft): Think Fast part 1, map riddle (250), then Slice It (750).
+window.THINK_RIDDLES_ES["2026-12-20"] = {
+  q: "Tengo ciudades, pero no casas. Tengo bosques, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?",
+  answers: ["un mapa", "mapa", "el mapa", "mapas"],
+  aliases: [],
+  wrong: [],
+  explain: "Un mapa. Muestra ciudades, bosques y agua, pero ninguna de las cosas reales."
 };
