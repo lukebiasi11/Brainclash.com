@@ -1045,7 +1045,7 @@ function ruleBreakerRules() {
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
   if (sliceItDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.", r, THINK_SECS, g) + " " +
-    tr("Three rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1} and {2} points.", 180, 270, 300);
+    tr("Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.", 150, 175, 200, 225);
   if (ruleBreakerDay(session.key)) return ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :

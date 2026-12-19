@@ -50,24 +50,35 @@ async function ev(cdp, expression, ms) {
 (async () => {
   const srv = await startServer();
   const origin = "http://127.0.0.1:" + srv.address().port;
-  const userDir = fs.mkdtempSync(path.join("/tmp", "bc-slice-"));
-  const chrome = spawn("google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=9377", "--user-data-dir=" + userDir, "--no-first-run", "about:blank"], { stdio: ["ignore", "pipe", "pipe"] });
-  let wsUrl = null;
-  for (let i = 0; i < 40 && !wsUrl; i++) {
-    try {
-      const list = await fetch("http://127.0.0.1:9377/json/list").then(r => r.json());
-      const page = list.find(x => x.type === "page" && x.webSocketDebuggerUrl);
-      if (page) wsUrl = page.webSocketDebuggerUrl;
-    } catch (e) {}
-    if (!wsUrl) await sleep(150);
-  }
-  if (!wsUrl) { console.error("chrome did not start"); process.exit(1); }
-  const cdp = new CDP(await wsOpen(wsUrl));
-  await cdp.send("Page.enable");
-  await cdp.send("Runtime.enable");
-  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+  let chrome = null, cdp = null;
+  const launch = async (port) => {
+    const dir = fs.mkdtempSync(path.join("/tmp", "bc-slice-"));
+    chrome = spawn("google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=" + port, "--user-data-dir=" + dir, "--no-first-run", "about:blank"], { stdio: ["ignore", "pipe", "pipe"] });
+    let wsUrl = null;
+    for (let i = 0; i < 40 && !wsUrl; i++) {
+      try {
+        const list = await fetch("http://127.0.0.1:" + port + "/json/list").then(r => r.json());
+        const page = list.find(x => x.type === "page" && x.webSocketDebuggerUrl);
+        if (page) wsUrl = page.webSocketDebuggerUrl;
+      } catch (e) {}
+      if (!wsUrl) await sleep(150);
+    }
+    if (!wsUrl) { console.error("chrome did not start"); process.exit(1); }
+    cdp = new CDP(await wsOpen(wsUrl));
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+  };
+  await launch(9377);
 
-  const open = async (url) => { await cdp.send("Page.navigate", { url: origin + url }); await sleep(700); };
+  const open = async (url) => {
+    let last = null;
+    for (let i = 0; i < 3; i++) {
+      try { await cdp.send("Page.navigate", { url: origin + url }, 40000); await sleep(800); return; }
+      catch (e) { last = e; await sleep(400); }
+    }
+    throw last;
+  };
   const shot = async (name) => {
     const r = await cdp.send("Page.captureScreenshot", { format: "png" });
     fs.writeFileSync(path.join(SHOTS, name), Buffer.from(r.data, "base64"));
@@ -105,11 +116,18 @@ async function ev(cdp, expression, ms) {
 
   await ev(cdp, `(() => { const i = document.querySelector("input.txt"); if (i) { i.value = "map"; document.querySelector("form.answer").requestSubmit(); } })()`);
   await sleep(700);
-  await clickText("/Next: Slice It|Slice It/");
+  await clickText("/Next: Slice It|Slice It|Córtalo/");
   await sleep(600);
-  const sliceReady = await ev(cdp, `!!document.querySelector(".si-svg") && !!document.querySelector(".si-confirm")`);
-  if (sliceReady) pass("Slice It shows the shape and a Confirm button");
-  else fail("Slice It screen", await ev(cdp, "document.body.innerText"));
+  const dirs = await ev(cdp, `(() => { const card = document.querySelector(".si-directions"); const start = [...document.querySelectorAll("button")].some(b => /Start|Empezar/.test(b.textContent)); const text = document.body.innerText; return { card: !!card, example: !!document.querySelector(".si-example"), start, confirm: !!document.querySelector(".si-confirm"), skip: !!document.querySelector(".skip-btn") || /\\bSkip\\b|\\bSaltar\\b/.test(text), text, width: document.documentElement.clientWidth, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2 }; })()`);
+  if (dirs.card && dirs.example && dirs.start && !dirs.confirm && !dirs.skip && /How to play/.test(dirs.text) && /Lifting your finger does not lock it in/.test(dirs.text) && /Tap Confirm/.test(dirs.text) && !dirs.overflow) pass("English directions card shows the example and Start, and fits the phone");
+  else fail("directions card", dirs);
+  await shot("sunday_slice_it_directions_375.png");
+  await clickText("/Start/");
+  await sleep(400);
+  const sliceReady = await ev(cdp, `({ svg: !!document.querySelector(".si-svg"), confirm: !!document.querySelector(".si-confirm"), skip: !!document.querySelector(".skip-btn") || /\\bSkip\\b|Saltar/.test(document.body.innerText), round: document.body.innerText })`);
+  if (sliceReady.svg && sliceReady.confirm && !sliceReady.skip && /Round 1 of 4/.test(sliceReady.round)) pass("Slice It round 1 shows Confirm and no Skip");
+  else fail("Slice It screen", sliceReady);
+  await shot("sunday_slice_it_shape1_375.png");
 
   const box = await ev(cdp, `(() => { const s = document.querySelector(".si-svg"); const r = s.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height }; })()`);
   const drag = async (x1, y1, x2, y2) => {
@@ -129,13 +147,69 @@ async function ev(cdp, expression, ms) {
   const afterAdjust = await ev(cdp, `(() => { const hook = document.querySelector(".game-body")._slice; return { confirmed: !!(hook && hook.confirmed), result: !document.querySelector(".si-result").hidden }; })()`);
   if (!afterAdjust.confirmed && !afterAdjust.result) pass("adjusting the line after release still does not submit");
   else fail("adjust does not submit", afterAdjust);
-  await shot("sunday_slice_it_confirm_375.png");
+  await shot("sunday_slice_it_before_confirm_375.png");
 
   await ev(cdp, `document.querySelector(".si-confirm").click()`);
-  await sleep(300);
-  const afterConfirm = await ev(cdp, `(() => { const hook = document.querySelector(".game-body")._slice; const res = document.querySelector(".si-result"); return { confirmed: !!(hook && hook.confirmed), result: res && !res.hidden, text: res ? res.textContent : "" }; })()`);
-  if (afterConfirm.confirmed && afterConfirm.result && /%/.test(afterConfirm.text)) pass("Confirm submits the cut and shows the split");
+  await sleep(400);
+  const afterConfirm = await ev(cdp, `(() => { const hook = document.querySelector(".game-body")._slice; const res = document.querySelector(".si-result"); const next = [...document.querySelectorAll("button")].some(b => /Next round|See score|Siguiente ronda|Ver puntaje/.test(b.textContent)); return { confirmed: !!(hook && hook.confirmed), result: res && !res.hidden, text: res ? res.textContent : "", confirm: !!document.querySelector(".si-confirm"), skip: !!document.querySelector(".skip-btn"), next }; })()`);
+  if (afterConfirm.confirmed && afterConfirm.result && /%/.test(afterConfirm.text) && !afterConfirm.confirm && !afterConfirm.skip && afterConfirm.next) pass("after Confirm, the result and Next show, with no Confirm or Skip");
   else fail("Confirm submits", afterConfirm);
+  await shot("sunday_slice_it_after_confirm_375.png");
+
+  const buttons = async () => ev(cdp, `({ confirm: !!document.querySelector(".si-confirm"), skip: !!document.querySelector(".skip-btn") || [...document.querySelectorAll("button")].some(b => /^(Skip|Saltar)$/.test(b.textContent.trim())), next: [...document.querySelectorAll("button")].some(b => /Next round|See score|Siguiente ronda|Ver puntaje/.test(b.textContent)), result: !!(document.querySelector(".si-result") && !document.querySelector(".si-result").hidden) })`);
+  const playRound = async (label) => {
+    const ready = await buttons();
+    if (!(ready.confirm && !ready.skip && !ready.result)) fail(label + " before confirm", ready);
+    else pass(label + " shows Confirm and no Skip");
+    const r = await ev(cdp, `(() => { const s = document.querySelector(".si-svg"); const b = s.getBoundingClientRect(); return { l: b.left, t: b.top, w: b.width, h: b.height }; })()`);
+    await drag(r.l + r.w * 0.22, r.t + r.h * 0.4, r.l + r.w * 0.78, r.t + r.h * 0.52);
+    await sleep(150);
+    await ev(cdp, `document.querySelector(".si-confirm").click()`);
+    await sleep(400);
+    const done = await buttons();
+    if (done.result && !done.confirm && !done.skip && done.next) pass(label + " after confirm hides Confirm and Skip");
+    else fail(label + " after confirm", done);
+  };
+  await sleep(350);
+  await clickText("/Next round|Siguiente ronda/");
+  await sleep(400);
+  await shot("sunday_slice_it_shape2_375.png");
+  await playRound("EN round 2");
+  await sleep(350);
+  await clickText("/Next round|Siguiente ronda/");
+  await sleep(400);
+  await shot("sunday_slice_it_shape3_375.png");
+  await playRound("EN round 3");
+  await sleep(350);
+  await clickText("/Next round|Siguiente ronda/");
+  await sleep(400);
+  await shot("sunday_slice_it_shape4_375.png");
+  await playRound("EN round 4");
+  const see = await ev(cdp, `[...document.querySelectorAll("button")].some(b => /See score|Ver puntaje/.test(b.textContent))`);
+  if (see) pass("round 4 ends with See score");
+  else fail("See score missing", await ev(cdp, "document.body.innerText"));
+
+  chrome.kill();
+  await sleep(400);
+  await launch(9378);
+  await open("/index.html?preview=" + DAY + "&only=slot5&dgtest&lang=es");
+  await sleep(400);
+  await clickText("/Empezar|Start/");
+  await sleep(400);
+  await ev(cdp, `(() => { const i = document.querySelector("input.txt"); if (i) { i.value = "mapa"; document.querySelector("form.answer").requestSubmit(); } })()`);
+  await sleep(600);
+  await clickText("/Córtalo|Slice It|Siguiente/");
+  await sleep(500);
+  const esDirs = await ev(cdp, `document.body.innerText`);
+  if (/Cómo jugar/i.test(esDirs) && /Soltar el dedo no la confirma/i.test(esDirs) && /Toca Confirmar/i.test(esDirs) && /Empezar/i.test(esDirs)) pass("Spanish directions card");
+  else fail("Spanish directions", esDirs.slice(0, 500));
+  await shot("sunday_slice_it_directions_es_375.png");
+  await clickText("/Empezar|Start/");
+  await sleep(400);
+  for (let n = 1; n <= 4; n++) {
+    await playRound("ES round " + n);
+    if (n < 4) { await sleep(350); await clickText("/Siguiente ronda|Next round/"); await sleep(400); }
+  }
 
   chrome.kill();
   srv.close();
