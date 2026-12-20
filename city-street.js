@@ -10,10 +10,11 @@
    day. Leave a date in the list after it has been played so stored results
    keep the City Street name. Each date names its scene in SCENES: 2026-11-30
    is the cafe street, 2026-12-04 is Bakery Row, 2026-12-08 is Winter Square
-   (DRAFT until Luke approves it). */
+   (DRAFT until Luke approves it).
+   2026-12-21 is Harbor Pier, worth 750 after the 250-point guesstimate. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-11-30", "2026-12-04", "2026-12-08"];
+  const DAYS = ["2026-11-30", "2026-12-04", "2026-12-08", "2026-12-21"];
   const NAME = "City Street";
   const TIME_MS = 45000;
   const FIND_PTS = 100;
@@ -116,13 +117,48 @@
   const INTRO = "Eight subtle differences on a busy street, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for small text, a slightly different time, a missing pigeon, a window, a reflection. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
   const INTRO_ES = "Ocho diferencias sutiles en una calle concurrida, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en textos pequeños, una hora un poco distinta, una paloma que falta, una ventana y un reflejo. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
 
+  // 2026-12-21 scene: Harbor Pier. None of the Nov 30, Dec 4, or Dec 8 differences.
+  const DIFFS_1221 = [
+    { id: "vane", label: "Lighthouse vane points left vs right", x: 28, y: 36, r: 11 },
+    { id: "pane", label: "One boathouse window pane missing", x: 287, y: 82, r: 11 },
+    { id: "bird", label: "Small bird missing from the sky", x: 176, y: 22, r: 11 },
+    { id: "sail", label: "Distant sailboat missing", x: 196, y: 94, r: 11 },
+    { id: "sign", label: "Pier sign 4 vs 7", x: 132, y: 96, r: 11 },
+    { id: "bollard", label: "One dock bollard missing", x: 62, y: 154, r: 11 },
+    { id: "porthole", label: "Boat porthole missing", x: 214, y: 162, r: 11 },
+    { id: "hoop", label: "Barrel hoop missing", x: 286, y: 156, r: 11 }
+  ];
+  const DIFF_ES_1221 = {
+    vane: "La veleta del faro apunta a la izquierda vs a la derecha",
+    pane: "Falta un cristal de la ventana del cobertizo",
+    bird: "Falta un pájaro pequeño en el cielo",
+    sail: "Falta el velero lejano",
+    sign: "Letrero del muelle 4 vs 7",
+    bollard: "Falta un noray del muelle",
+    porthole: "Falta el ojo de buey del barco",
+    hoop: "Falta el aro del barril"
+  };
+  const INTRO_1221 = "Eight subtle differences on Harbor Pier, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for a weather vane, a boathouse window pane, a small bird, a distant sailboat, a pier sign, a bollard, a porthole and a barrel hoop. Each find is 75 points. If you find them all, leftover time is worth up to 75. Quick consecutive finds earn a combo bonus. A missed double-tap costs 30 points and 4 seconds. A hint costs 60 and pulses one spot. Up to 750 points.";
+  const INTRO_ES_1221 = "Ocho diferencias sutiles en el Muelle del Puerto, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en una veleta, un cristal de la ventana del cobertizo, un pájaro pequeño, un velero lejano, un letrero del muelle, un noray, un ojo de buey y el aro de un barril. Cada acierto vale 75 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 75. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 30 puntos y 4 segundos. Una pista cuesta 60 y señala un lugar. Hasta 750 puntos.";
+  const HOW_750 = [
+    "Both pictures fit on the screen, one above the other (or side by side on a wider screen).",
+    "Double-tap a difference to mark it. Single taps and swipes don't count.",
+    "A missed double-tap costs 30 points and 4 seconds. A hint pulses one spot and costs 60 points."
+  ];
+  const HOW_750_ES = [
+    "Las dos imágenes caben en la pantalla, una encima de la otra (o al lado, en una pantalla más ancha).",
+    "Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan.",
+    "Un toque doble fallido resta 30 puntos y 4 segundos. Una pista señala un lugar y cuesta 60 puntos."
+  ];
+
   function on(key) { return DAYS.indexOf(key) >= 0; }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   // SCENES maps a scheduled date to its picture, its 8 differences and its copy. draw is set below.
   const SCENES = {
     "2026-11-30": { id: "street", diffs: DIFFS, diffEs: DIFF_ES, intro: INTRO, introEs: INTRO_ES, draw: null },
     "2026-12-04": { id: "bakery", diffs: DIFFS_1204, diffEs: DIFF_ES_1204, intro: INTRO_1204, introEs: INTRO_ES_1204, draw: null },
-    "2026-12-08": { id: "winter", diffs: DIFFS_1208, diffEs: DIFF_ES_1208, intro: INTRO_1208, introEs: INTRO_ES_1208, draw: null }
+    "2026-12-08": { id: "winter", diffs: DIFFS_1208, diffEs: DIFF_ES_1208, intro: INTRO_1208, introEs: INTRO_ES_1208, draw: null },
+    "2026-12-21": { id: "harbor", diffs: DIFFS_1221, diffEs: DIFF_ES_1221, intro: INTRO_1221, introEs: INTRO_ES_1221, draw: null }
   };
   function sceneFor(key) { return on(key) && SCENES[key] ? SCENES[key] : null; }
   function dayPlan(key) {
@@ -136,19 +172,26 @@
     return { key: key, cap: plan.cap, dayTotal: null, diffs: sceneFor(key).diffs.slice(), time: TIME_MS };
   }
 
-  function clampScore(n) { return Math.max(0, Math.min(CAP, Math.round(n))); }
+  function unitsFor(gamePts) {
+    const cap = Number(gamePts);
+    if (!(cap > 0) || cap >= CAP) return { cap: CAP, find: FIND_PTS, bonus: TIME_BONUS, wrong: WRONG_COST, hint: HINT_COST, scale: 1 };
+    const k = cap / CAP;
+    return { cap: Math.round(cap), find: Math.round(FIND_PTS * k), bonus: Math.round(TIME_BONUS * k), wrong: Math.round(WRONG_COST * k), hint: Math.round(HINT_COST * k), scale: k };
+  }
+  function clampScore(n, cap) { return Math.max(0, Math.min(cap == null ? CAP : cap, Math.round(n))); }
   function comboExtra(streak) { return 15 + streak * 10; }
-  function timeBonus(leftMs, allFound) {
+  function timeBonus(leftMs, allFound, bonusPts) {
     if (!allFound) return 0;
     const left = Math.max(0, Math.min(TIME_MS, Number(leftMs) || 0));
-    return Math.round((left / TIME_MS) * TIME_BONUS);
+    return Math.round((left / TIME_MS) * (bonusPts == null ? TIME_BONUS : bonusPts));
   }
-  function scoreOf(found, combo, leftMs, allFound, wrongs, hints) {
-    const finds = Math.max(0, Number(found) || 0) * FIND_PTS;
+  function scoreOf(found, combo, leftMs, allFound, wrongs, hints, units) {
+    const U = units || unitsFor(CAP);
+    const finds = Math.max(0, Number(found) || 0) * U.find;
     const extra = Math.max(0, Number(combo) || 0);
-    const bonus = timeBonus(leftMs, allFound);
-    const penalty = Math.max(0, Number(wrongs) || 0) * WRONG_COST + Math.max(0, Number(hints) || 0) * HINT_COST;
-    return clampScore(finds + extra + bonus - penalty);
+    const bonus = timeBonus(leftMs, allFound, U.bonus);
+    const penalty = Math.max(0, Number(wrongs) || 0) * U.wrong + Math.max(0, Number(hints) || 0) * U.hint;
+    return clampScore(finds + extra + bonus - penalty, U.cap);
   }
   function hitTest(found, x, y, list) {
     const seen = found || [];
@@ -529,9 +572,118 @@
     return s;
   }
 
+  // Harbor Pier (2026-12-21). Variant "a" is the original; "b" has the 8 differences in DIFFS_1221.
+  function harborMarkup(variant) {
+    const a = variant === "a";
+    const font = "Bricolage Grotesque,system-ui,sans-serif";
+    let s = "";
+    s += '<rect width="' + VW + '" height="' + VH + '" fill="#2C678C"/>';
+    s += '<rect width="' + VW + '" height="108" fill="#8EC4E4"/>';
+    s += '<circle cx="292" cy="24" r="11" fill="#F4DC72"/>';
+    s += '<ellipse cx="58" cy="22" rx="20" ry="6" fill="#F7FBFD" opacity="0.9"/><ellipse cx="74" cy="18" rx="12" ry="5" fill="#F7FBFD" opacity="0.9"/>';
+    s += '<ellipse cx="214" cy="16" rx="16" ry="5" fill="#F7FBFD" opacity="0.75"/>';
+    // two small birds; the right-hand bird is a difference
+    s += '<path d="M132 30 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
+    s += '<path d="M142 30 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
+    if (a) {
+      s += '<path d="M168 22 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
+      s += '<path d="M178 22 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
+    }
+    // distant sailboat on the horizon
+    if (a) {
+      s += '<path d="M184 100 L196 82 L196 100 Z" fill="#F4F1EA" stroke="#3A4A58" stroke-width="0.8"/>';
+      s += '<path d="M198 100 L198 84 L208 100 Z" fill="#E7EEF4" stroke="#3A4A58" stroke-width="0.8"/>';
+      s += '<path d="M180 101 H212 L208 105 H184 Z" fill="#5C4636"/>';
+    }
+    // lighthouse with roof trim and a weather vane
+    s += '<rect x="16" y="70" width="28" height="78" fill="#F3EFE6"/>';
+    s += '<rect x="16" y="86" width="28" height="6" fill="#C44536"/>';
+    s += '<rect x="16" y="108" width="28" height="6" fill="#C44536"/>';
+    s += '<rect x="16" y="130" width="28" height="6" fill="#C44536"/>';
+    s += '<polygon points="12,70 30,52 48,70" fill="#3E4650"/>';
+    s += '<rect x="14" y="68" width="32" height="3" fill="#D8D2C4"/>';
+    s += '<rect x="25" y="56" width="10" height="9" fill="#F6E27A" stroke="#3E4650" stroke-width="0.8"/>';
+    s += '<line x1="30" y1="52" x2="30" y2="40" stroke="#2A2A2E" stroke-width="1.2"/>';
+    if (a) s += '<polygon points="30,36 18,40 30,44" fill="#2A2A2E"/>';
+    else s += '<polygon points="30,36 42,40 30,44" fill="#2A2A2E"/>';
+    s += '<rect x="24" y="132" width="12" height="16" fill="#5E3A2A"/>';
+    s += '<rect x="26" y="136" width="3" height="3" fill="#E8C86A"/>';
+    // fish market: chimney, roof trim, framed windows
+    s += '<rect x="96" y="64" width="8" height="16" fill="#7A4A3A"/>';
+    s += '<rect x="94" y="62" width="12" height="3" fill="#5E3424"/>';
+    s += '<rect x="78" y="78" width="108" height="70" fill="#E6D2A4"/>';
+    s += '<polygon points="74,78 132,64 190,78" fill="#C4A46A"/>';
+    s += '<rect x="78" y="76" width="108" height="4" fill="#B08958"/>';
+    function pane(x, y, missing) {
+      s += '<rect x="' + x + '" y="' + y + '" width="20" height="18" fill="' + (missing ? "#C9B48A" : "#F7E7B0") + '" stroke="#7A6240" stroke-width="1.3"/>';
+      if (!missing) {
+        s += '<line x1="' + (x + 10) + '" y1="' + y + '" x2="' + (x + 10) + '" y2="' + (y + 18) + '" stroke="#7A6240" stroke-width="0.8"/>';
+        s += '<line x1="' + x + '" y1="' + (y + 9) + '" x2="' + (x + 20) + '" y2="' + (y + 9) + '" stroke="#7A6240" stroke-width="0.8"/>';
+      }
+    }
+    pane(102, 69, false);
+    pane(142, 69, false);
+    s += '<rect x="96" y="89" width="72" height="14" rx="2" fill="#1F5E43"/>';
+    s += '<text x="132" y="99.5" text-anchor="middle" font-size="9" font-weight="700" font-family="' + font + '" fill="#FBE8C8">PIER ' + (a ? "4" : "7") + '</text>';
+    s += '<rect x="118" y="118" width="26" height="30" fill="#5E3A2A"/>';
+    s += '<rect x="122" y="122" width="8" height="8" fill="#CDE8F2"/>';
+    // boathouse with chimney, roof trim, windows
+    s += '<rect x="268" y="48" width="7" height="14" fill="#6A4034"/>';
+    s += '<rect x="266" y="46" width="11" height="3" fill="#4E2E26"/>';
+    s += '<rect x="214" y="62" width="98" height="86" fill="#6E8B74"/>';
+    s += '<polygon points="210,62 263,40 316,62" fill="#4E6A56"/>';
+    s += '<rect x="212" y="60" width="102" height="3" fill="#D5DDD4"/>';
+    s += '<rect x="226" y="74" width="18" height="16" fill="#F2E2A8" stroke="#33483A" stroke-width="1.2"/>';
+    s += '<line x1="235" y1="74" x2="235" y2="90" stroke="#33483A" stroke-width="0.7"/>';
+    s += '<rect x="278" y="74" width="18" height="16" fill="' + (a ? "#F2E2A8" : "#C9B48A") + '" stroke="#33483A" stroke-width="1.2"/>';
+    if (a) s += '<line x1="287" y1="74" x2="287" y2="90" stroke="#33483A" stroke-width="0.7"/>';
+    s += '<rect x="248" y="108" width="24" height="40" fill="#3E3228"/>';
+    s += '<circle cx="266" cy="130" r="1.5" fill="#E8C86A"/>';
+    // water behind the pier and wave lines
+    s += '<rect y="108" width="' + VW + '" height="40" fill="#3A7CA5"/>';
+    s += '<path d="M0 120 Q30 116 60 120 T120 120 T180 120 T240 120 T300 120 T360 120" fill="none" stroke="#7EB0CC" stroke-width="1.1" opacity="0.65"/>';
+    // pier, pilings, ropes, bollards
+    s += '<rect y="148" width="' + VW + '" height="26" fill="#C4A46A"/>';
+    for (let i = 0; i < 16; i++) s += '<line x1="' + (i * 20) + '" y1="148" x2="' + (i * 20) + '" y2="174" stroke="#A7844E" stroke-width="1"/>';
+    [18, 48, 92, 128, 168, 208, 248, 300].forEach(x => { s += '<rect x="' + x + '" y="172" width="5" height="16" fill="#6B4A2E"/>'; });
+    s += '<path d="M24 156 Q70 164 118 156" fill="none" stroke="#E8D7B0" stroke-width="1.2"/>';
+    s += '<path d="M200 156 Q240 164 286 156" fill="none" stroke="#E8D7B0" stroke-width="1.2"/>';
+    function bollard(x) {
+      s += '<rect x="' + x + '" y="146" width="8" height="12" rx="1.5" fill="#3C3C42"/>';
+      s += '<rect x="' + (x - 1) + '" y="144" width="10" height="3" rx="1" fill="#2A2A2E"/>';
+    }
+    bollard(36);
+    if (a) bollard(58);
+    bollard(150);
+    bollard(196);
+    // crates, barrels, life ring kept as scenery
+    s += '<rect x="100" y="156" width="22" height="14" rx="1" fill="#8A5A32" stroke="#5E3A1E" stroke-width="0.8"/>';
+    s += '<path d="M100 161 H122 M100 166 H122 M111 156 V170" stroke="#5E3A1E" stroke-width="0.7"/>';
+    s += '<rect x="124" y="158" width="16" height="12" rx="1" fill="#A56B3C" stroke="#5E3A1E" stroke-width="0.8"/>';
+    s += '<ellipse cx="286" cy="160" rx="9" ry="11" fill="#8A5A32" stroke="#5E3A1E" stroke-width="0.9"/>';
+    if (a) s += '<path d="M278 160 H294" stroke="#D8C39A" stroke-width="1.4"/>';
+    s += '<path d="M277 154 Q286 150 295 154" fill="none" stroke="#5E3A1E" stroke-width="0.8"/>';
+    s += '<rect x="78" y="150" width="3" height="18" fill="#4A4A50"/>';
+    s += '<circle cx="79.5" cy="162" r="6" fill="none" stroke="#D7263D" stroke-width="2.4"/>';
+    // boat with cabin and porthole
+    s += '<path d="M188 168 L204 150 L252 150 L268 168 Z" fill="#E8EEF2" stroke="#2A2A2E" stroke-width="1.1"/>';
+    s += '<rect x="214" y="140" width="28" height="12" rx="1" fill="#F4F7FA" stroke="#2A2A2E" stroke-width="0.9"/>';
+    if (a) s += '<circle cx="214" cy="162" r="3.2" fill="#7EB0CC" stroke="#2A2A2E" stroke-width="0.8"/>';
+    s += '<rect x="228" y="128" width="2.4" height="22" fill="#3C3C42"/>';
+    s += '<polygon points="230,128 244,133 230,138" fill="#F2C230"/>';
+    // foreground water
+    s += '<rect y="174" width="' + VW + '" height="66" fill="#2A6288"/>';
+    s += '<path d="M0 188 Q40 182 80 188 T160 188 T240 188 T320 188" fill="none" stroke="#7EB0CC" stroke-width="1.3" opacity="0.7"/>';
+    s += '<path d="M0 206 Q36 200 72 206 T144 206 T216 206 T288 206 T360 206" fill="none" stroke="#8FBFDA" stroke-width="1.1" opacity="0.55"/>';
+    s += '<ellipse cx="300" cy="214" rx="7" ry="9" fill="#D7263D"/>';
+    s += '<rect x="298" y="202" width="3.5" height="7" fill="#F4F1EA"/>';
+    return s;
+  }
+
   SCENES["2026-11-30"].draw = streetMarkup;
   SCENES["2026-12-04"].draw = bakeryMarkup;
   SCENES["2026-12-08"].draw = winterMarkup;
+  SCENES["2026-12-21"].draw = harborMarkup;
 
   function makeScene(variant, onTap, scene) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -604,9 +756,11 @@
 
   async function howto(env) {
     if (env && env.skipHowto) return null; // first-time intro card (or an already-seen one) covers the rules
-    const body = env.screen(env.tr("City Street"), env.tr("Up to {0} points", "1,000"));
+    const scaled = !!(env && Number(env.gamePts) > 0 && Number(env.gamePts) < CAP);
+    const how = scaled ? HOW_750 : HOW;
+    const body = env.screen(env.tr("City Street"), env.tr("Up to {0} points", scaled ? String(Math.round(env.gamePts)) : "1,000"));
     const p = node("p", "prompt");
-    p.textContent = HOW.map(line => env.tr(line)).join(" ");
+    p.textContent = how.map(line => env.tr(line)).join(" ");
     body.append(p);
     if (env.scheduleFit) env.scheduleFit();
     await new Promise(res => env.nextBtn(env.actionBar(body), env.tr("Start"), res));
@@ -617,6 +771,7 @@
     return new Promise(resolve => {
       const scene = sceneFor(env && env.day) || SCENES[DAYS[0]];
       const DIFFS = scene.diffs, DIFF_ES = scene.diffEs;
+      const U = unitsFor(env && env.gamePts);
       const body = env.screen(env.tr("City Street"), env.tr("Find 8 differences · 45 seconds"));
       const playBox = node("div", "cs-play");
       const hud = node("div", "cs-hud");
@@ -648,10 +803,10 @@
       let markId = 0;
 
       function liveScore() {
-        return scoreOf(state.found.length, state.combo, state.left, false, state.wrongs, state.hints);
+        return scoreOf(state.found.length, state.combo, state.left, false, state.wrongs, state.hints, U);
       }
       function finalScore() {
-        return scoreOf(state.found.length, state.combo, state.left, state.found.length === DIFFS.length, state.wrongs, state.hints);
+        return scoreOf(state.found.length, state.combo, state.left, state.found.length === DIFFS.length, state.wrongs, state.hints, U);
       }
       function labelOf(d) {
         const es = env.tr("City Street") === "Calle de la Ciudad";
@@ -664,7 +819,7 @@
         timeEl.textContent = secs + "s";
         timeEl.classList.toggle("low", !state.ended && secs <= 10);
         scoreEl.textContent = env.tr("Score {0}", String(state.ended ? finalScore() : liveScore()));
-        hintBtn.textContent = env.tr("Hint ·80 ({0} left)", String(Math.max(0, HINTS - state.hints)));
+        hintBtn.textContent = U.hint === HINT_COST ? env.tr("Hint ·80 ({0} left)", String(Math.max(0, HINTS - state.hints))) : env.tr("Hint ·{0} ({1} left)", String(U.hint), String(Math.max(0, HINTS - state.hints)));
         hintBtn.disabled = state.ended || state.hints >= HINTS || state.found.length >= DIFFS.length;
         const sub = document.querySelector(".game-head .muted");
         if (sub && !state.ended) sub.textContent = env.tr("Found {0} of 8 · {1}s left", String(state.found.length), String(secs));
@@ -686,7 +841,7 @@
         hintBtn.disabled = true;
         paintHud();
         paintScenes(true);
-        const bonus = timeBonus(state.left, state.found.length === DIFFS.length);
+        const bonus = timeBonus(state.left, state.found.length === DIFFS.length, U.bonus);
         const total = finalScore();
         const summary = node("div", "cs-summary");
         const title = node("div", "cs-summary-title");
@@ -695,11 +850,11 @@
           : env.tr("You found {0} of {1}", String(state.found.length), String(DIFFS.length));
         summary.append(title);
         const lines = [
-          env.tr("Finds") + "  +" + (state.found.length * FIND_PTS),
+          env.tr("Finds") + "  +" + (state.found.length * U.find),
           env.tr("Combo") + "  +" + state.combo,
           env.tr("Time bonus") + "  +" + bonus,
-          env.tr("Wrong taps") + "  -" + (state.wrongs * WRONG_COST) + (state.wrongs ? " (" + state.wrongs + ")" : ""),
-          env.tr("Hints") + "  -" + (state.hints * HINT_COST) + (state.hints ? " (" + state.hints + ")" : "")
+          env.tr("Wrong taps") + "  -" + (state.wrongs * U.wrong) + (state.wrongs ? " (" + state.wrongs + ")" : ""),
+          env.tr("Hints") + "  -" + (state.hints * U.hint) + (state.hints ? " (" + state.hints + ")" : "")
         ];
         lines.forEach(text => { const row = node("div", "cs-stat"); row.textContent = text; summary.append(row); });
         if (state.missed.length) {
@@ -730,14 +885,14 @@
         lastTapAt = tAbs;
         if (res.kind === "hit") {
           state.found = state.found.concat(res.diff.id);
-          let label = "+" + FIND_PTS;
+          let label = "+" + U.find;
           if (lastFind && tAbs - lastFind < COMBO_MS) {
             streak += 1;
-            const extra = comboExtra(streak);
+            const extra = Math.round(comboExtra(streak) * U.scale);
             state.combo += extra;
             comboEl.textContent = env.tr("COMBO +{0}", String(extra));
             window.setTimeout(() => { if (comboEl) comboEl.textContent = ""; }, 800);
-            label = "+" + FIND_PTS + "  +" + extra;
+            label = "+" + U.find + "  +" + extra;
           } else {
             streak = 0;
           }
@@ -863,12 +1018,13 @@
     DBL_MAX_MS: DBL_MAX_MS, DBL_MAX_PX: DBL_MAX_PX,
     DIFFS: DIFFS, DIFF_ES: DIFF_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor,
-    clampScore: clampScore, comboExtra: comboExtra, timeBonus: timeBonus,
+    clampScore: clampScore, comboExtra: comboExtra, timeBonus: timeBonus, unitsFor: unitsFor,
     scoreOf: scoreOf, hitTest: hitTest, isCleanTap: isCleanTap, isDoubleTap: isDoubleTap,
     fitScene: fitScene, tapDebounced: tapDebounced,
     isIgnoredTarget: isIgnoredTarget, hands: hands, run: run,
     SCENES: SCENES, sceneFor: sceneFor, DIFFS_1204: DIFFS_1204, DIFF_ES_1204: DIFF_ES_1204, INTRO_1204: INTRO_1204, INTRO_ES_1204: INTRO_ES_1204,
     DIFFS_1208: DIFFS_1208, DIFF_ES_1208: DIFF_ES_1208, INTRO_1208: INTRO_1208, INTRO_ES_1208: INTRO_ES_1208,
+    DIFFS_1221: DIFFS_1221, DIFF_ES_1221: DIFF_ES_1221, INTRO_1221: INTRO_1221, INTRO_ES_1221: INTRO_ES_1221, HOW_750: HOW_750, HOW_750_ES: HOW_750_ES,
     introFor: function (key) { const s = sceneFor(key); return s ? s.intro : INTRO; },
     drawScene: function (key, variant) { const s = sceneFor(key); return s && s.draw ? s.draw(variant) : ""; }
   };

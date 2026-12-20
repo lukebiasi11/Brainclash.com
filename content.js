@@ -1622,6 +1622,23 @@ window.CONTENT = {
       }
      ]
     }
+,
+
+    // 2026-12-21 locked by Luke: Grand Palace, Bangkok, Thailand; Oslo, Norway.
+{
+ "pins": [
+  {
+   "name": "Grand Palace, Bangkok, Thailand",
+   "lat": 13.7501,
+   "lon": 100.492
+  },
+  {
+   "name": "Oslo, Norway",
+   "lat": 59.91,
+   "lon": 10.75
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3503,6 +3520,41 @@ window.CONTENT = {
      ],
      "explain": "US Airways Flight 1549 landed on the Hudson River on January 15, 2009, and all 155 people on board survived (NTSB; Wikipedia). Instagram launched on October 6, 2010 (Instagram; TechCrunch). On August 2, 2018, Musical.ly merged into TikTok, and the combined app took off in the United States (TikTok Newsroom; TechCrunch; Reuters). Will Smith slapped Chris Rock onstage at the Oscars on March 27, 2022 (Academy of Motion Picture Arts and Sciences; Wikipedia). Barbie and Oppenheimer both opened in theaters on July 21, 2023 (Warner Bros.; Universal Pictures; Box Office Mojo)."
     }
+,
+
+    // 2026-12-21 locked by Luke: Time Warp, theme "Wars from Korea to Ukraine".
+{
+ "type": "timeline",
+ "theme": "Wars from Korea to Ukraine",
+ "events": [
+  [
+   "🕊️",
+   "An armistice is signed, ending active fighting in the Korean War",
+   1953
+  ],
+  [
+   "🎖️",
+   "The Tet Offensive begins during the Vietnam War",
+   1968
+  ],
+  [
+   "🏜️",
+   "Operation Desert Storm begins in the Gulf War",
+   1991
+  ],
+  [
+   "🏔️",
+   "U.S.-led forces invade Afghanistan after the September 11 attacks",
+   2001
+  ],
+  [
+   "🛡️",
+   "Russia launches a full-scale invasion of Ukraine",
+   2022
+  ]
+ ],
+ "explain": "The Korean War armistice was signed at Panmunjom on July 27, 1953, ending active fighting (U.S. Department of Defense, Defense Casualty Analysis System; U.S. Army Center of Military History). The Tet Offensive began on January 30, 1968, during the Vietnam War (U.S. Army Center of Military History; Wikipedia). Operation Desert Storm began on January 17, 1991, with the air campaign of the Gulf War (U.S. Department of Defense; U.S. Army Center of Military History). U.S.-led forces invaded Afghanistan on October 7, 2001, after the September 11 attacks (U.S. Department of Defense; Congressional Research Service via Wikipedia). Russia launched a full-scale invasion of Ukraine on February 24, 2022 (Wikipedia timeline of the invasion; contemporary reports)."
+}
   ],
   // ---------- 3. SPORTS IQ ----------
   // img = optional image id; visual (emoji) is the fallback
@@ -7045,6 +7097,96 @@ window.CONTENT = {
       "explain": "Matthew McConaughey said \"Alright, alright, alright\" in his first film, Dazed and Confused (1993), won the Oscar for Best Actor for Dallas Buyers Club at the March 2, 2014 ceremony, and starred in Interstellar (2014) and the first season of True Detective (2014) (Academy of Motion Picture Arts and Sciences; HBO; Wikipedia)."
      }
     ]
+,
+
+    // 2026-12-21 locked by Luke: Spotlight. Q1 consecutive NBA champions from 2019. Q2 Morgan Freeman. Q3 band and song pairs.
+[
+ {
+  "type": "order",
+  "kind": "celebrity",
+  "visual": "🏆",
+  "pairScoring": true,
+  "q": "Starting in 2019, put these consecutive NBA champions in order from earliest to most recent.",
+  "items": [
+   "Toronto Raptors",
+   "Los Angeles Lakers",
+   "Milwaukee Bucks",
+   "Golden State Warriors",
+   "Denver Nuggets"
+  ],
+  "hint": {
+   "en": "Drag the items into order, earliest at the top.",
+   "es": "Arrastra los elementos en orden, el más antiguo arriba."
+  },
+  "explain": "The consecutive NBA champions from 2019 through 2023 are the Toronto Raptors (2019), Los Angeles Lakers (2020), Milwaukee Bucks (2021), Golden State Warriors (2022), and Denver Nuggets (2023) (NBA.com list of champions)."
+ },
+ {
+  "type": "reveal",
+  "kind": "actor",
+  "visual": "🎬",
+  "prompt": "Name this actor from his career clues.",
+  "clues": [
+   "He played Red, a longtime inmate, in The Shawshank Redemption.",
+   "He played Lucius Fox in Christopher Nolan's Batman films.",
+   "His famous deep voice is known from narrating March of the Penguins and from his unmistakable voiceover work."
+  ],
+  "answer": "Morgan Freeman",
+  "accept": [
+   "Morgan Freeman",
+   "Freeman",
+   "Morgan",
+   "Morgan Freman",
+   "Morgan Freemen",
+   "Morgan Freemann",
+   "Morgen Freeman"
+  ],
+  "exactOnly": [
+   "Morgan"
+  ],
+  "wrong": [
+   "denzel washington",
+   "samuel l jackson",
+   "samuel jackson",
+   "forest whitaker",
+   "morgan freeman's son",
+   "james earl jones",
+   "morgan freeman jr"
+  ],
+  "explain": "Morgan Freeman played Red in The Shawshank Redemption (1994) and Lucius Fox in Christopher Nolan's Batman films, and his deep voice is famous from narrating March of the Penguins and other voiceover work (Wikipedia)."
+ },
+ {
+  "type": "match",
+  "kind": "singer",
+  "visual": "🎵",
+  "q": "Match each band to their hit song.",
+  "left": [
+   "Imagine Dragons",
+   "Twenty One Pilots",
+   "Panic! at the Disco",
+   "Blink-182",
+   "Green Day"
+  ],
+  "right": [
+   "Boulevard of Broken Dreams",
+   "Believer",
+   "All the Small Things",
+   "High Hopes",
+   "Stressed Out"
+  ],
+  "pairs": [
+   1,
+   4,
+   3,
+   2,
+   0
+  ],
+  "hint": {
+   "en": "Tap a band, then their song, to pair them.",
+   "es": "Toca una banda y luego su canción para emparejarlas."
+  },
+  "explain": "Imagine Dragons' \"Believer\" came out in 2017, Twenty One Pilots' \"Stressed Out\" in 2015, Panic! at the Disco's \"High Hopes\" in 2018, Blink-182's \"All the Small Things\" in 1999, and Green Day's \"Boulevard of Broken Dreams\" in 2004 (Billboard; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8115,6 +8257,99 @@ window.CONTENT = {
       }
     ]
 
+,
+
+    // 2026-12-21 locked by Luke: Imposter.
+[
+ {
+  "words": [
+   "Austria",
+   "Liechtenstein",
+   "Slovenia",
+   "Italy"
+  ],
+  "odd": 2,
+  "prompt": "Which of these countries does NOT border Switzerland?",
+  "why": "Slovenia does not border Switzerland; Austria, Liechtenstein and Italy do, along with France and Germany (Swiss Federal Department of Foreign Affairs; swisstopo)"
+ },
+ {
+  "words": [
+   "Finland",
+   "Sweden",
+   "Austria",
+   "Norway"
+  ],
+  "odd": 2,
+  "prompt": "Which of these countries is NOT a member of NATO?",
+  "why": "Austria is not in NATO; Finland joined in 2023, Sweden in 2024, and Norway was a founding member in 1949 (NATO)"
+ },
+ {
+  "words": [
+   "Calliope",
+   "Clio",
+   "Athena",
+   "Terpsichore"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT one of the nine Muses?",
+  "why": "Athena is a goddess, not a Muse; Calliope, Clio and Terpsichore are three of the nine Muses"
+ },
+ {
+  "words": [
+   "Finland",
+   "Portugal",
+   "Denmark",
+   "Greece"
+  ],
+  "odd": 2,
+  "prompt": "Which of these European Union countries does NOT use the euro?",
+  "why": "Denmark kept the krone under a euro opt-out; Finland, Portugal and Greece use the euro (European Commission; European Central Bank)"
+ },
+ {
+  "words": [
+   "Optic",
+   "Vagus",
+   "Sciatic",
+   "Trigeminal"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT a cranial nerve?",
+  "why": "The sciatic nerve leaves the lower spine; the optic, vagus and trigeminal nerves are cranial nerves"
+ },
+ {
+  "words": [
+   "Psycho",
+   "Vertigo",
+   "Chinatown",
+   "North by Northwest"
+  ],
+  "odd": 2,
+  "prompt": "Which of these films was NOT directed by Alfred Hitchcock?",
+  "why": "Chinatown was directed by Roman Polanski; Psycho, Vertigo and North by Northwest were directed by Alfred Hitchcock"
+ },
+ {
+  "words": [
+   "China",
+   "United Kingdom",
+   "Germany",
+   "France"
+  ],
+  "odd": 2,
+  "prompt": "Which of these countries is NOT a permanent member of the UN Security Council?",
+  "why": "Germany is not a permanent member; China, the United Kingdom and France are, along with Russia and the United States (United Nations)"
+ },
+ {
+  "words": [
+   "Vitamin A",
+   "Vitamin D",
+   "Vitamin C",
+   "Vitamin E"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT a fat-soluble vitamin?",
+  "why": "Vitamin C dissolves in water; vitamins A, D and E are fat-soluble, as is vitamin K (NIH Office of Dietary Supplements)"
+ }
+]
   ],
   // ---------- 5. THINK FAST ----------
   thinkFast: [
@@ -9087,6 +9322,8 @@ window.DAY_OVERRIDES["2026-12-18"] = {"worldRush":84,"history":85,"sports":83,"w
 window.DAY_OVERRIDES["2026-12-19"] = {"worldRush":85,"history":86,"sports":84,"wordBridge":16};
 // 2026-12-20: World, Time Warp, Spotlight and Word Nerd locked by Luke (Dec 19, 6:41 PM). Think Fast is the map riddle (250) + Slice It (750; scheduled in slice-it.js). Like Dec 15, Think Fast part 1 is keyed by date, so there is no thinkFast index to pin.
 window.DAY_OVERRIDES["2026-12-20"] = {"worldRush":86,"history":87,"sports":85,"connections":18};
+// 2026-12-21 locked by Luke: World Rush (Grand Palace, Bangkok; Oslo), Time Warp ("Wars from Korea to Ukraine"), Spotlight (NBA champions 2019-2023, Morgan Freeman, band and song pairs), Word Nerd Imposter. Think Fast is the octopus guesstimate (250, THINK_RIDDLES) + Harbor Pier Spot the Difference (750; scheduled in city-street.js).
+window.DAY_OVERRIDES["2026-12-21"] = {"worldRush":87,"history":88,"sports":86,"oddOneOut":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -9226,6 +9463,23 @@ window.THINK_RIDDLES["2026-12-19"] = {
   zeroAt: 60,
   source: "Empire State Building",
   explain: "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)."
+};
+// 2026-12-21 locked by Luke: Think Fast part 1 is the octopus guesstimate (250). Part 2 is Harbor Pier Spot the Difference (750).
+window.THINK_RIDDLES["2026-12-21"] = {
+  "part": "guesstimate",
+  "pts": 250,
+  "q": "Guesstimate: How many hearts does an octopus have?",
+  "answer": 3,
+  "unit": "hearts",
+  "min": 0,
+  "max": 12,
+  "step": 1,
+  "start": 0,
+  "typed": true,
+  "fullWithinPct": 5,
+  "zeroAt": 60,
+  "source": "Smithsonian Ocean",
+  "explain": "An octopus has three hearts. Two pump blood through the gills, and a third pumps oxygen-rich blood through the rest of the body (Smithsonian Ocean; Smithsonian Magazine)."
 };
 // 2026-12-20 locked by Luke (Dec 19, 6:46 PM: "lock in the map riddle"): Think Fast part 1 is the map riddle (250). Part 2 is Slice It (750).
 window.THINK_RIDDLES["2026-12-20"] = {

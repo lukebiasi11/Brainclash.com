@@ -943,6 +943,19 @@ window.CONTENT_ES = {
       }
      ]
     }
+,
+
+    // 2026-12-21 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "Gran Palacio, Bangkok, Tailandia"
+  },
+  {
+   "name": "Oslo, Noruega"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3150,6 +3163,40 @@ window.CONTENT_ES = {
      ],
      "explain": "El vuelo 1549 de US Airways aterrizó en el río Hudson el 15 de enero de 2009 y las 155 personas a bordo sobrevivieron (NTSB; Wikipedia). Instagram se lanzó el 6 de octubre de 2010 (Instagram; TechCrunch). El 2 de agosto de 2018, Musical.ly se fusionó con TikTok y la app combinada despegó en Estados Unidos (TikTok Newsroom; TechCrunch; Reuters). Will Smith abofeteó a Chris Rock en el escenario de los Óscar el 27 de marzo de 2022 (Academia de Cine; Wikipedia). Barbie y Oppenheimer se estrenaron en cines el 21 de julio de 2023 (Warner Bros.; Universal Pictures; Box Office Mojo)."
     }
+,
+
+    // 2026-12-21 (locked by Luke).
+{
+ "theme": "Guerras desde Corea hasta Ucrania",
+ "events": [
+  [
+   null,
+   "Se firma un armisticio que pone fin a los combates activos de la guerra de Corea",
+   null
+  ],
+  [
+   null,
+   "Comienza la ofensiva del Tet durante la guerra de Vietnam",
+   null
+  ],
+  [
+   null,
+   "Comienza la Operación Tormenta del Desierto en la guerra del Golfo",
+   null
+  ],
+  [
+   null,
+   "Fuerzas lideradas por EE. UU. invaden Afganistán tras los atentados del 11 de septiembre",
+   null
+  ],
+  [
+   null,
+   "Rusia lanza una invasión a gran escala de Ucrania",
+   null
+  ]
+ ],
+ "explain": "El armisticio de la guerra de Corea se firmó en Panmunjom el 27 de julio de 1953 y puso fin a los combates activos (Departamento de Defensa de EE. UU.; Centro de Historia Militar del Ejército de EE. UU.). La ofensiva del Tet comenzó el 30 de enero de 1968, durante la guerra de Vietnam (Centro de Historia Militar del Ejército de EE. UU.; Wikipedia). La Operación Tormenta del Desierto comenzó el 17 de enero de 1991 con la campaña aérea de la guerra del Golfo (Departamento de Defensa de EE. UU.; Centro de Historia Militar del Ejército de EE. UU.). Fuerzas lideradas por EE. UU. invadieron Afganistán el 7 de octubre de 2001, tras los atentados del 11 de septiembre (Departamento de Defensa de EE. UU.; Servicio de Investigación del Congreso, vía Wikipedia). Rusia lanzó una invasión a gran escala de Ucrania el 24 de febrero de 2022 (cronología de Wikipedia; crónicas contemporáneas)."
+}
   ], "sports": [
   null,
   null,
@@ -5880,6 +5927,57 @@ window.CONTENT_ES = {
       "explain": "Matthew McConaughey dijo \"Alright, alright, alright\" en su primera película, Dazed and Confused (1993), ganó el Óscar a Mejor Actor por Dallas Buyers Club en la ceremonia del 2 de marzo de 2014 y protagonizó Interstellar (2014) y la primera temporada de True Detective (2014) (Academia de Cine; HBO; Wikipedia)."
      }
     ]
+,
+
+    // 2026-12-21 (locked by Luke).
+[
+ {
+  "q": "A partir de 2019, ordena a estos campeones consecutivos de la NBA del más antiguo al más reciente.",
+  "items": [
+   "Toronto Raptors",
+   "Los Angeles Lakers",
+   "Milwaukee Bucks",
+   "Golden State Warriors",
+   "Denver Nuggets"
+  ],
+  "hint": {
+   "en": "Drag the items into order, earliest at the top.",
+   "es": "Arrastra los elementos en orden, el más antiguo arriba."
+  },
+  "explain": "Los campeones consecutivos de la NBA de 2019 a 2023 son los Toronto Raptors (2019), Los Angeles Lakers (2020), Milwaukee Bucks (2021), Golden State Warriors (2022) y Denver Nuggets (2023) (lista de campeones de NBA.com)."
+ },
+ {
+  "prompt": "Identifica a este actor por las pistas de su carrera.",
+  "clues": [
+   "Interpretó a Red, un preso de muchos años, en The Shawshank Redemption (Cadena perpetua).",
+   "Interpretó a Lucius Fox en las películas de Batman de Christopher Nolan.",
+   "Su famosa voz grave se conoce por narrar La marcha de los pingüinos y por su inconfundible trabajo de voz en off."
+  ],
+  "explain": "Morgan Freeman interpretó a Red en The Shawshank Redemption (Cadena perpetua, 1994) y a Lucius Fox en las películas de Batman de Christopher Nolan, y su voz grave es famosa por narrar La marcha de los pingüinos y otros trabajos de voz en off (Wikipedia)."
+ },
+ {
+  "q": "Relaciona a cada banda con su éxito.",
+  "left": [
+   "Imagine Dragons",
+   "Twenty One Pilots",
+   "Panic! at the Disco",
+   "Blink-182",
+   "Green Day"
+  ],
+  "right": [
+   "Boulevard of Broken Dreams",
+   "Believer",
+   "All the Small Things",
+   "High Hopes",
+   "Stressed Out"
+  ],
+  "hint": {
+   "en": "Tap a band, then their song, to pair them.",
+   "es": "Toca una banda y luego su canción para emparejarlas."
+  },
+  "explain": "\"Believer\", de Imagine Dragons, salió en 2017; \"Stressed Out\", de Twenty One Pilots, en 2015; \"High Hopes\", de Panic! at the Disco, en 2018; \"All the Small Things\", de Blink-182, en 1999; y \"Boulevard of Broken Dreams\", de Green Day, en 2004 (Billboard; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -7648,7 +7746,99 @@ window.CONTENT_ES = {
         "prompt": "¿Cuál de estas ciudades NO está en el hemisferio sur?",
         "why": "Singapur está a unos 1,3° al norte del ecuador; Nairobi, Lima y Yakarta están al sur"
       }
-    ]
+    ],
+  // 2026-12-21 (locked by Luke).
+[
+ {
+  "words": [
+   "Austria",
+   "Liechtenstein",
+   "Eslovenia",
+   "Italia"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos países NO tiene frontera con Suiza?",
+  "why": "Eslovenia no limita con Suiza; Austria, Liechtenstein e Italia sí, junto con Francia y Alemania (Departamento Federal de Asuntos Exteriores de Suiza; swisstopo)"
+ },
+ {
+  "words": [
+   "Finlandia",
+   "Suecia",
+   "Austria",
+   "Noruega"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos países NO es miembro de la OTAN?",
+  "why": "Austria no está en la OTAN; Finlandia ingresó en 2023, Suecia en 2024 y Noruega fue miembro fundador en 1949 (OTAN)"
+ },
+ {
+  "words": [
+   "Calíope",
+   "Clío",
+   "Atenea",
+   "Terpsícore"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estas NO es una de las nueve musas?",
+  "why": "Atenea es una diosa, no una musa; Calíope, Clío y Terpsícore son tres de las nueve musas"
+ },
+ {
+  "words": [
+   "Finlandia",
+   "Portugal",
+   "Dinamarca",
+   "Grecia"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos países de la Unión Europea NO usa el euro?",
+  "why": "Dinamarca conservó la corona por una exclusión del euro; Finlandia, Portugal y Grecia usan el euro (Comisión Europea; Banco Central Europeo)"
+ },
+ {
+  "words": [
+   "Óptico",
+   "Vago",
+   "Ciático",
+   "Trigémino"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un nervio craneal?",
+  "why": "El nervio ciático sale de la parte baja de la columna; el óptico, el vago y el trigémino son nervios craneales"
+ },
+ {
+  "words": [
+   "Psicosis",
+   "Vértigo",
+   "Chinatown",
+   "Con la muerte en los talones"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estas películas NO fue dirigida por Alfred Hitchcock?",
+  "why": "Chinatown fue dirigida por Roman Polanski; Psicosis, Vértigo y Con la muerte en los talones fueron dirigidas por Alfred Hitchcock"
+ },
+ {
+  "words": [
+   "China",
+   "Reino Unido",
+   "Alemania",
+   "Francia"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos países NO es miembro permanente del Consejo de Seguridad de la ONU?",
+  "why": "Alemania no es miembro permanente; China, el Reino Unido y Francia sí lo son, junto con Rusia y Estados Unidos (Naciones Unidas)"
+ },
+ {
+  "words": [
+   "Vitamina A",
+   "Vitamina D",
+   "Vitamina C",
+   "Vitamina E"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estas NO es una vitamina liposoluble?",
+  "why": "La vitamina C se disuelve en agua; las vitaminas A, D y E son liposolubles, igual que la vitamina K (Oficina de Suplementos Dietéticos de los NIH)"
+ }
+]
+
  ]
 };
 
@@ -7732,4 +7922,12 @@ window.THINK_RIDDLES_ES["2026-12-20"] = {
   aliases: [],
   wrong: [],
   explain: "Un mapa. Muestra ciudades, bosques y agua, pero ninguna de las cosas reales."
+};
+
+// 2026-12-21 locked by Luke: Think Fast part 1, octopus guesstimate (250), then Harbor Pier (750).
+window.THINK_RIDDLES_ES["2026-12-21"] = {
+  "q": "Estimación: ¿Cuántos corazones tiene un pulpo?",
+  "unit": "corazones",
+  "source": "Smithsonian Ocean",
+  "explain": "Un pulpo tiene tres corazones. Dos bombean sangre por las branquias y un tercero bombea la sangre oxigenada por el resto del cuerpo (Smithsonian Ocean; Smithsonian Magazine)."
 };
