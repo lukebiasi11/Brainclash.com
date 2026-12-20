@@ -772,6 +772,26 @@ function afterBanner(parent, node) {
   if (pop) pop.after(node); else parent.append(node);
   return node;
 }
+// Close spelling: show the official answer and wait. Confirm locks it in. Decline leaves the typed text editable.
+// The question timer is not stopped here.
+function offerSpelling(body, canonical, onConfirm, onDecline) {
+  body.querySelectorAll(":scope > .spell-ask").forEach(n => n.remove());
+  const name = titleCase(canonical || "");
+  const box = h("div", { class: "fb spell-ask", role: "dialog", "aria-live": "assertive" });
+  box.append(h("p", { class: "spell-ask__q" }, tr("Did you mean {0}?", name)));
+  const row = h("div", { class: "row spell-ask__row" });
+  const yes = h("button", { type: "button", class: "btn primary" }, tr("Confirm and lock in"));
+  const no = h("button", { type: "button", class: "btn" }, tr("Keep my spelling"));
+  yes.onclick = () => { box.remove(); onConfirm(); };
+  no.onclick = () => { box.remove(); onDecline(); };
+  row.append(yes, no);
+  box.append(row);
+  const form = body.querySelector(":scope > form.answer");
+  if (form) form.after(box); else body.append(box);
+  try { yes.focus({ preventScroll: true }); } catch (e) { yes.focus(); }
+  return box;
+}
+function clearSpelling(body) { body.querySelectorAll(":scope > .spell-ask").forEach(n => n.remove()); }
 // One-shot button: ignores double-clicks and key-repeat.
 // Once an answer is locked, the Next/Continue button appears: freeze every running timer on the
 // screen and remove Skip (applies to every mode, since they all advance through nextBtn/catDone).
@@ -1183,8 +1203,8 @@ function runNext() {
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
   if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
-  // Preview-only jump to Spotlight Q3 skips the category intro so the McConaughey question is on screen.
-  if (i === 2 && PREVIEW_KEY && session.previewOnly === 3 && /[?&]q=3\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return sports(); }
+  // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
+  if (i === 2 && PREVIEW_KEY && session.previewOnly === 3 && /[?&]q=[23]\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return sports(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -2403,8 +2423,17 @@ function revealQuestion(body, q, value, seconds, done) {
   function submit() {
     if (over) return;
     if (!input.value.trim()) { input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); return; }
-    const hit = window.Answers.matchAnswer ? window.Answers.matchAnswer(input.value, [q.answer], opts) : { ok: window.Answers.checkAnswer(input.value, [q.answer], opts), corrected: false };
+    const hit = window.Answers.matchAnswer ? window.Answers.matchAnswer(input.value, [q.answer], opts) : { ok: window.Answers.checkAnswer(input.value, [q.answer], opts), corrected: false, canonical: q.answer };
     input.dataset.corrected = hit.ok && hit.corrected ? "1" : "";
+    if (hit.ok && hit.corrected) {
+      next.disabled = true;
+      offerSpelling(body, hit.canonical || q.answer, () => { next.disabled = false; end(shown, false); }, () => {
+        next.disabled = shown >= clues.length;
+        try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      });
+      return;
+    }
+    clearSpelling(body);
     if (hit.ok) return end(shown, false);
     if (shown < clues.length) return advance();
     end(0, false);
@@ -2412,6 +2441,7 @@ function revealQuestion(body, q, value, seconds, done) {
   function end(stage, timedOut) {
     if (over) return;
     over = true;
+    clearSpelling(body);
     timer && timer.stop();
     release();
     body.classList.remove("rv-live");
@@ -2638,8 +2668,11 @@ function runTypeDemo() {
 function sports() {
   const qs = session.set.sports, vals = [250, 350, 400], labels = ["Easy", tr("Medium"), "Hard"];
   let total = 0, i = 0; const log = [];
-  // Preview-only: ?preview=YYYY-MM-DD&only=slot3&q=3 opens Spotlight question 3. Inert without ?preview=.
-  if (typeof PREVIEW_KEY === "string" && PREVIEW_KEY && session && session.previewOnly === 3 && /[?&]q=3\b/.test(location.search)) i = 2;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot3&q=2 or q=3 opens that Spotlight question. Inert without ?preview=.
+  if (typeof PREVIEW_KEY === "string" && PREVIEW_KEY && session && session.previewOnly === 3) {
+    const qn = (location.search.match(/[?&]q=([23])\b/) || [])[1];
+    if (qn) i = Number(qn) - 1;
+  }
   const ask = () => {
     const q = qs[i] || {}, body = screen("🏆 " + tr("Spotlight"), tr("Question {0} of 3 · {1} · {2} pts", i + 1, tr(labels[i]), vals[i]));
     const face = mvpFace(q);
@@ -2686,25 +2719,36 @@ function textQuestion(body, q, answers, value, seconds, done, visual, display, e
   // Brain Teaser still grades a correct answer left in the box. A miss on the clock is Time's up, not Wrong answer.
   const timeUp = () => tq && tq.timeoutZero ? submit(null, true) : submit(input.value, "clock");
   const timer = seconds ? Timer(seconds, timeUp, body.parentNode.querySelector(".game-head")) : null;
-  function submit(v, timedOut, skipped) {
-    if (over) return; over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button").remove();
+  function finishTyped(ok, corrected, clock) {
+    over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove();
     skipBar.querySelector(".skip-btn")?.remove();
+    clearSpelling(body);
+    const shown = titleCase(display);
+    const note = () => { if (explain) afterBanner(body, h("p", { class: "muted tf-explain" }, explain)); };
+    if (clock && !ok) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
+    paintTyped(input, ok);
+    answerBanner(body, { ok, answer: shown, reveal: !ok, pts: ok ? value : 0, extra: ok && corrected ? tr("Correct spelling: {0}", shown) : "" });
+    note();
+    done(ok ? value : 0);
+  }
+  function submit(v, timedOut, skipped) {
+    if (over) return;
     const shown = titleCase(display);
     const clock = timedOut === "clock";
     const note = () => { if (explain) afterBanner(body, h("p", { class: "muted tf-explain" }, explain)); };
-    if (skipped) { answerBanner(body, { ok: false, answer: shown, skipped: true, reveal: true, pts: 0 }); note(); done(0); return; }
-    if (timedOut === true) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
-    // Aliases and typo tolerance come back as a plain correct from checkAnswer. Same green verdict.
-    // A close spelling that needed correction still gets full points, and the banner shows the official spelling.
+    if (skipped) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); answerBanner(body, { ok: false, answer: shown, skipped: true, reveal: true, pts: 0 }); note(); done(0); return; }
+    if (timedOut === true) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
+    // Exact and listed spellings lock in immediately. A close spelling is offered first, and the timer keeps running.
     const ansOpts = { aliases: src && src.aliases, wrong: src && (src.wrong || src.options), noSurname: src && src.noSurname, textOnly: src && src.textOnly, person: src && src.person, given: src && src.given, exactOnly: src && src.exactOnly, q: src && typeof src.q === "string" ? src.q : "" };
     const hit = window.Answers && window.Answers.matchAnswer ? window.Answers.matchAnswer(v || "", answers, ansOpts)
-      : { ok: window.Answers ? window.Answers.checkAnswer(v || "", answers, ansOpts) : answers.some(a => norm(a) === norm(v || "")), corrected: false };
+      : { ok: window.Answers ? window.Answers.checkAnswer(v || "", answers, ansOpts) : answers.some(a => norm(a) === norm(v || "")), corrected: false, canonical: answers[0] };
     const ok = !!hit.ok;
-    if (clock && !ok) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
-    paintTyped(input, ok);
-    answerBanner(body, { ok, answer: shown, reveal: !ok, pts: ok ? value : 0, extra: ok && hit.corrected ? tr("Correct spelling: {0}", shown) : "" });
-    note();
-    done(ok ? value : 0);
+    if (clock) { finishTyped(ok && !hit.corrected, false, true); return; }
+    if (ok && hit.corrected) {
+      offerSpelling(body, hit.canonical || display, () => finishTyped(true, true, false), () => { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } });
+      return;
+    }
+    finishTyped(ok, false, false);
   }
 }
 

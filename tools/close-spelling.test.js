@@ -29,8 +29,12 @@ t("locked Q3 accept list unchanged", q3.accept.join("|"), "Matthew McConaughey|M
 [["en", q2, q3], ["es", q2es, q3es]].forEach(([lang, b, m]) => {
   A.setLang(lang);
   const o2 = revealOpts(b), o3 = revealOpts(m);
-  ["McCaughnhey", "Matthew McCaughnhey", "McCaughney", "Matthew McCaughney", "McCaughnay", "Matthew McCaughnhy"].forEach(s =>
+  ["McCaughnhey", "Matthew McCaughnhey", "McCaughney", "Matthew McCaughney", "McCaughnay", "Matthew McCaughnhy", "mccounahey", "McCounahey", "Matthew McCounahey"].forEach(s =>
     t(lang + " McConaughey accepts " + s, A.checkAnswer(s, [m.answer], o3), true));
+  ["mccounahey", "McCounahey", "Matthew McCounahey", "McCaughnhey"].forEach(s => {
+    const hit = A.matchAnswer(s, [m.answer], o3);
+    t(lang + " suggests correction for " + s, hit.ok && hit.corrected && hit.canonical === "Matthew McConaughey", true);
+  });
   ["Jimmie Butler", "Jimy Butler", "Jimmy Butlr", "Jimmy Buter"].forEach(s =>
     t(lang + " Butler accepts " + s, A.checkAnswer(s, [b.answer], o2), true));
   ["Matthew Perry", "Brad Pitt", "Owen Wilson", "Matthew McCarthy", "McCarthy", "McCain", "Matthew", ""].forEach(s =>
@@ -52,7 +56,13 @@ t("bobby bonds stays rejected", A.checkAnswer("Bobby Bonds", ["Barry Bonds", "Bo
 const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
 t("unscramble still uses flipAccept", /flipAccept\(w, guess, dict\)/.test(app), true);
 t("anagram rush is not routed through checkAnswer", !/function anagramRush[\s\S]{0,2500}checkAnswer/.test(app), true);
-t("preview q=3 is preview-only", /PREVIEW_KEY && session.previewOnly === 3 && \/\[\?&\]q=3\\b\//.test(app), true);
+t("preview q=2 and q=3 are preview-only", /PREVIEW_KEY && session.previewOnly === 3 && \/\[\?&\]q=\[23\]\\b\//.test(app), true);
+t("close spelling asks before lock-in", /function offerSpelling\(/.test(app) && /Confirm and lock in/.test(app) && /Keep my spelling/.test(app), true);
+t("reveal does not lock a close spelling until confirm", /if \(hit\.ok && hit\.corrected\) \{/.test(app), true);
+["mccounahey", "McCounahey", "Matthew McCounahey"].forEach(s => t("recognized " + s, A.checkAnswer(s, ["Matthew McConaughey"], { aliases: q3.accept, wrong: q3.wrong, q: q3.prompt }), true));
+["Matthew Perry", "McCarthy", "McCain", "Brad Pitt"].forEach(s => t("no suggestion for " + s, A.checkAnswer(s, ["Matthew McConaughey"], { aliases: q3.accept, wrong: q3.wrong, q: q3.prompt }), false));
+t("Iraq is not suggested for Iran", A.checkAnswer("Iraq", ["Iran"], {}), false);
+t("Australia is not suggested for Austria", A.checkAnswer("Australia", ["Austria"], {}), false);
 
 console.log(bad ? bad + " failures" : "close-spelling.test.js: all pass");
 process.exit(bad ? 1 : 0);

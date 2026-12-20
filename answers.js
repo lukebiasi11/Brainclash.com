@@ -6,7 +6,9 @@
    - aliases : OPTIONAL extra accepted spellings (nicknames, abbreviations, other languages)
    - wrong   : OPTIONAL known wrong answers / MC options; typo tolerance never lands on these
    Close spelling (Dec 20): keep the Damerau-Levenshtein band, also compare the un-nicknamed spelling,
-   and for names/words of 8+ letters fold augh/ough/aug, silent gh, and ey/ay/ie endings before measuring. */
+   and for names/words of 8+ letters fold augh/ough/aug, silent gh, and ey/ay/ie endings before measuring.
+   Names of 10+ letters may be 3 edits away (mccounahey for McConaughey). The game asks the player to confirm
+   a corrected spelling before it locks in. */
 (function (root) {
   "use strict";
   const ARTICLE = /^(the|a|an|el|la|los|las) /;  // nov2es: Spanish articles too (applied to input AND answers, after accents are stripped)
@@ -134,6 +136,9 @@
     if (a[0] !== b[0] && Math.min(a.length, b.length) < 6) return Infinity;
     const dist = dl(a, b);
     if (dist <= allowed(Math.min(a.length, b.length)) && !nearMiss(a, b)) return dist;
+    // Long names of 10+ letters: 3 edits still counts as close (mccounahey → mcconaughey).
+    // Shorter names keep the tighter band so McCarthy and McCain stay distinct.
+    if (Math.min(a.length, b.length) >= 10 && Math.abs(a.length - b.length) <= 2 && a[0] === b[0] && dist <= 3 && !nearMiss(a, b)) return dist;
     // Phonetic fold is only for long names whose spelling actually changed under the fold
     // (augh/ough/gh/ey). nearMiss stays on the raw strings so Slovakia/Slovenia stay distinct.
     if (Math.min(a.length, b.length) >= 8 && Math.abs(a.length - b.length) <= 2 && a[0] === b[0]) {
