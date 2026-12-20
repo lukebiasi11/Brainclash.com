@@ -194,6 +194,62 @@ async function ev(cdp, expression, ms) {
 
   chrome.kill();
   await sleep(400);
+  await launch(9379);
+  const startSliceRound = async () => {
+    await open("/index.html?preview=" + DAY + "&only=slot5&skip=part1&dgtest&lang=en");
+    await sleep(500);
+    await clickText("/Start Think Fast|Start/");
+    await sleep(500);
+    await clickText("/Start →|Start/");
+    await sleep(400);
+  };
+  await startSliceRound();
+  const findShownLine = async (shown) => ev(cdp, `(() => {
+    const SI = window.SliceIt;
+    const hook = document.querySelector(".game-body")._slice;
+    const poly = SI.SHAPES[hook.round];
+    let best = null;
+    for (let ang = 0; ang < 180; ang += 1) {
+      const r = ang * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r);
+      for (let s = -4; s <= 4; s += 0.02) {
+        const a = [3.2 - dy * s - dx * 6, 2.8 + dx * s - dy * 6];
+        const b = [a[0] + dx * 12, a[1] + dy * 12];
+        const sp = SI.splitOf(poly, a, b);
+        if (!sp) continue;
+        const r1 = Math.round(sp.p1);
+        if (r1 !== ${shown} && r1 !== ${100 - shown}) continue;
+        const err = Math.min(Math.abs(sp.p1 - ${shown}), Math.abs(sp.p1 - ${100 - shown}));
+        if (!best || err < best.err) best = { a, b, p1: sp.p1, shown: r1, err };
+      }
+    }
+    return best;
+  })()`);
+  const lockShown = async (shown, expectPts, label) => {
+    const line = await findShownLine(shown);
+    if (!line) { fail(label + " line", "no cut"); return null; }
+    await ev(cdp, `document.querySelector(".game-body")._slice.setLine(${JSON.stringify(line.a)}, ${JSON.stringify(line.b)})`);
+    await sleep(150);
+    await ev(cdp, `document.querySelector(".si-confirm").click()`);
+    await sleep(400);
+    const res = await ev(cdp, `(() => { const box = document.querySelector(".si-result"); const text = box ? box.textContent : ""; const m = text.match(/\\+(\\d+)/); const split = text.match(/(\\d+)% \\/ (\\d+)%/); return { text, pts: m ? Number(m[1]) : null, a: split ? Number(split[1]) : null, b: split ? Number(split[2]) : null, confirm: !!document.querySelector(".si-confirm"), skip: !!document.querySelector(".skip-btn") }; })()`);
+    const shownOk = res.a != null && ((res.a === shown && res.b === 100 - shown) || (res.a === 100 - shown && res.b === shown));
+    if (shownOk && res.pts === expectPts && !res.confirm && !res.skip) pass(label);
+    else fail(label, res);
+    return res;
+  };
+  await lockShown(50, 150, "displayed 50/50 awards full 150 on round 1");
+  await shot("sunday_slice_it_50_50_full_375.png");
+
+  await startSliceRound();
+  await lockShown(51, 145, "displayed 51/49 awards 145 on round 1");
+  await shot("sunday_slice_it_51_49_minus5_375.png");
+
+  await startSliceRound();
+  await lockShown(52, 129, "displayed 52/48 awards reduced 129 on round 1");
+  await shot("sunday_slice_it_52_48_reduced_375.png");
+
+  chrome.kill();
+  await sleep(400);
   await launch(9378);
   await open("/index.html?preview=" + DAY + "&only=slot5&dgtest&lang=es");
   await sleep(400);

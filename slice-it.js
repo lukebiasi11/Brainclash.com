@@ -10,11 +10,13 @@
    After Confirm, the answer is locked and the Confirm button leaves the screen.
    Slice It has no Skip button.
 
-   SCORING (same curve as the Dec 17 Slice It demo):
-     deviation = |one half's share − 50|
-     deviation ≤ 2  → full points for the round
-     2 < deviation ≤ 8 → round(roundPts × (8 − deviation) / 6)
-     deviation > 8  → 0
+   SCORING (Luke, Dec 19, 11:24 PM ET):
+     The score uses the same rounded whole-number percentage shown after Confirm.
+     deviation = |Math.round(one half's share) − 50|
+     deviation 0    → full points (50/50 only)
+     deviation 1    → 5 points less than full (51/49 or 49/51)
+     2 ≤ deviation ≤ 7 → round(roundPts × (8 − deviation) / 7)
+     deviation ≥ 8  → 0 (58/42 or more uneven)
    A line that does not split the shape scores 0 for that round. */
 (function (root) {
   "use strict";
@@ -76,9 +78,11 @@
     return { p1: p1, p2: p2, h1: h1, h2: h2, total: total };
   }
   function scoreSplit(p1, roundPts) {
-    const dev = Math.abs(p1 - 50);
-    if (dev <= 2) return { pts: roundPts, ok: true, dev: dev };
-    if (dev <= 8) return { pts: Math.round((roundPts * (8 - dev)) / 6), ok: "partial", dev: dev };
+    const shown = Math.round(p1);
+    const dev = Math.abs(shown - 50);
+    if (dev === 0) return { pts: roundPts, ok: true, dev: dev };
+    if (dev === 1) return { pts: Math.max(0, roundPts - 5), ok: "partial", dev: dev };
+    if (dev <= 7) return { pts: Math.round((roundPts * (8 - dev)) / 7), ok: "partial", dev: dev };
     return { pts: 0, ok: false, dev: dev };
   }
   function scoreCut(poly, a, b, roundPts) {
@@ -288,7 +292,7 @@
           const why = !cut || !cut.split ? tr("That line did not split the shape.")
             : cut.ok === true ? tr("Nearly perfect split!")
             : cut.ok === "partial" ? tr("Close. Partial points for getting near 50/50.")
-            : tr("Too uneven for points. Full points need each half within 2% of 50.");
+            : tr("Too uneven for points. Full points need a 50/50 split.");
           result.textContent = "+" + pts + " · " + splitTxt + " · " + why;
           hint.textContent = "";
           hud.textContent = tr("Round {0}", round + 1) + " · " + tr(levels[round]) + " · " + roundPts[round] + " · " + tr("Score {0} / {1}", total, cap);
