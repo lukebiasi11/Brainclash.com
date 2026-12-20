@@ -485,6 +485,29 @@ function baseDailySet(dayKey) {
   // Brain Clash never falls back to the old rotation / pool (Luke, Dec 13 and 14): from 2026-12-16 every category a date does not pin is
   // rebuilt here in the current format from the reserve bank, or from the oldest archived current-format days (fallback-day.js).
   if (window.FallbackDay && typeof FallbackDay.apply === "function") FallbackDay.apply(dayKey, set, { override: spec, gameId: set.wordGame && set.wordGame.id });
+  // Unapproved Monday 2026-12-21 draft. Live play never takes this path: only ?preview=2026-12-21, or admin.html.
+  applyDraftDec21(dayKey, set);
+  return set;
+}
+function draftDec21On(dayKey) {
+  if (dayKey !== "2026-12-21" || typeof window === "undefined" || !window.DRAFT_DEC21) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-21\b/.test(search) || /admin\.html$/i.test(path);
+}
+function stampDraft(en, es) {
+  const o = JSON.parse(JSON.stringify(en));
+  if (es != null) Object.defineProperty(o, "__es", { value: JSON.parse(JSON.stringify(es)), enumerable: false });
+  Object.defineProperty(o, "__draft", { value: "2026-12-21", enumerable: false });
+  return o;
+}
+function applyDraftDec21(dayKey, set) {
+  if (!draftDec21On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC21;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush);
+  set.history = stampDraft(D.en.history, D.es.history);
+  set.sports = stampDraft(D.en.sports, D.es.sports);
+  set.oddOneOut = stampDraft(D.en.oddOneOut, D.es.oddOneOut);
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -2079,7 +2102,7 @@ function matchQuestion(body, q, value, seconds, done) {
   // pairing: leftIdx -> rightIdx (original), or null
   const link = Array(n).fill(null);
   let selLeft = null, selRight = null, locked = false; // either side can be picked first
-  const COLORS = ["#00f0ff", "#ff2fd6", "#ffe600", "#39ff88"];
+  const COLORS = ["#00f0ff", "#ff2fd6", "#ffe600", "#39ff88", "#ff8a3d"];
   const board = h("div", { class: "match-board" });
   const leftCol = h("div", { class: "match-col match-left" + (face.celeb ? " mvp-name" : ""), role: "list", "aria-label": tr(face.matchLeft) });
   const rightCol = h("div", { class: "match-col match-right" + (face.celeb ? " mvp-name" : ""), role: "list", "aria-label": tr(face.matchRight) });
