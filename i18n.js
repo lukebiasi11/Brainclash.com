@@ -677,7 +677,7 @@
     "No split.": "Sin corte.",
     "Nearly perfect split!": "¡Corte casi perfecto!",
     "Close. Partial points for getting near 50/50.": "Cerca. Puntos parciales por acercarte a 50/50.",
-    "Too uneven for points. Full points need each half within 2% of 50.": "Demasiado desigual para sumar puntos. Los puntos completos piden cada mitad a menos de 2% de 50.",
+    "Too uneven for points. Full points need a 50/50 split.": "Demasiado desigual para sumar puntos. Los puntos completos piden un corte de 50/50.",
     "That line did not split the shape.": "Esa línea no partió la figura.",
     "Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.": "Cuatro rondas. Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes ajustar la línea después de soltar el dedo. El corte cuenta solo cuando tocas Confirmar. Las rondas valen {0}, {1}, {2} y {3} puntos.",
     "How to play": "Cómo jugar",
