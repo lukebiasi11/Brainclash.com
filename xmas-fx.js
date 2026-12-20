@@ -62,7 +62,7 @@
   var TEMPLATES = [
     ["{score} points and a {streak}-day streak. Santa is impressed.", "{score} puntos y una racha de {streak} días. Santa está impresionado."],
     ["Your {best} was a gift. Your {worst}? A lump of coal.", "Tu {best} fue un regalo. ¿Tu {worst}? Un trozo de carbón."],
-    ["Top {pct}% today. Santa saw that.", "Top {pct}% hoy. Santa lo vio."]
+    ["Better than {pct}% today. Santa saw that.", "Mejor que el {pct}% hoy. Santa lo vio."]
   ];
   // Category-score lines (per 1,000-point category), bands as in catQuip().
   var CAT = {
