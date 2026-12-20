@@ -31,6 +31,18 @@ body.champ-gold .date,html.xmas body.champ-gold .date{background:#120B2E;color:#
 body.champ-gold .champ-gold-line{display:inline-block;margin:10px 0 0;padding:4px 8px;background:#F2C230;border:2px solid #120B2E;color:#120B2E;font:800 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:3px 3px 0 #120B2E}
 body.champ-gold .cta .btn.primary.big,html.xmas body.champ-gold .cta .btn.primary.big{background:#F2C230!important;color:#120B2E!important;box-shadow:5px 5px 0 #120B2E!important;border:3px solid #120B2E}
 body.champ-gold .step,html.xmas body.champ-gold .step,html.xmas body.champ-gold .step.next,html.xmas body.champ-gold .step.locked{background:#FFF4C8}
+body.champ-gold .hero:not(.small)::after{display:none!important}
+.champ-clash{position:relative;width:calc(var(--fw) + var(--fshift) + var(--vs-clear, 0px));height:calc(var(--fw) * 122 / 340);margin:28px auto 4px calc((100% - var(--fw)) / 2 - var(--fshift));animation:bc-wob 2s ease-in-out infinite}
+.champ-brain{position:absolute;bottom:0;width:calc(var(--fw) * .44)}
+.champ-brain.left{left:0}
+.champ-brain.right{right:0}
+.champ-brain-art{display:block;width:100%;height:auto;filter:drop-shadow(1px 0 0 #120B2E) drop-shadow(-1px 0 0 #120B2E) drop-shadow(0 1px 0 #120B2E) drop-shadow(0 -1px 0 #120B2E) drop-shadow(3px 4px 0 rgba(18,11,46,.35))}
+.champ-brain-crown{position:absolute;z-index:2;width:46%;height:auto;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(18,11,46,.35))}
+.champ-brain.left .champ-brain-crown{left:24%;top:-18%;transform:rotate(-8deg)}
+.champ-brain.right .champ-brain-crown{left:34%;top:-20%;transform:rotate(8deg)}
+.champ-vs{position:absolute;left:calc(var(--fw) * .30 + var(--fshift));top:50%;width:calc(var(--fw) * .40);height:auto;transform:translateY(-50%);z-index:1}
+@media (prefers-reduced-motion:reduce){.champ-clash{animation:none!important}}
+@media(min-width:900px){.champ-clash{margin-left:0}}
 @media (max-width:380px){
   .champ-card h2{font-size:30px}
   .champ-banner{font-size:14px}

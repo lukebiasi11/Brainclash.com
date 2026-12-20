@@ -150,10 +150,12 @@
     const doc = root.document;
     if (!doc) return;
     doc.body.classList.remove("champ-gold", "champ-preview-on");
-    ["champ-popup", "champ-banner", "champ-crown", "champ-ribbon", "champ-ideas", "champ-chip"].forEach(function (id) {
+    ["champ-popup", "champ-banner", "champ-crown", "champ-ribbon", "champ-ideas", "champ-chip", "champ-clash"].forEach(function (id) {
       const n = doc.getElementById(id);
       if (n) n.remove();
     });
+    const clash = doc.querySelector(".champ-clash");
+    if (clash) clash.remove();
   }
   function onHome() {
     const app = root.document && root.document.getElementById("app");
@@ -190,14 +192,30 @@
     if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav.nextSibling);
     else root.document.body.insertBefore(bar, root.document.body.firstChild);
   }
+  function crownedBrain(side) {
+    const src = side === "right" ? "assets/brain-clash-fighter-right.webp?v=nov6vs" : "assets/brain-clash-fighter-left.webp";
+    return el("span", { class: "champ-brain " + side }, [
+      el("img", { class: "champ-brain-crown", src: "assets/champ-crown.svg?v=champ2", alt: "" }),
+      el("img", { class: "champ-brain-art", src: src, alt: "" })
+    ]);
+  }
   function paintGold(info) {
     root.document.body.classList.add("champ-gold");
     const hero = root.document.querySelector("#app .hero");
-    if (!hero || hero.querySelector(".champ-gold-line")) return;
-    const line = el("p", { class: "champ-gold-line", text: t("Yesterday's champion · " + displayName(info), "Campeón de ayer · " + displayName(info)) });
-    const date = hero.querySelector(".date");
-    if (date && date.parentNode) date.parentNode.insertBefore(line, date.nextSibling);
-    else hero.appendChild(line);
+    if (!hero) return;
+    if (!hero.querySelector(".champ-gold-line")) {
+      const line = el("p", { class: "champ-gold-line", text: t("Yesterday's champion · " + displayName(info), "Campeón de ayer · " + displayName(info)) });
+      const date = hero.querySelector(".date");
+      if (date && date.parentNode) date.parentNode.insertBefore(line, date.nextSibling);
+      else hero.appendChild(line);
+    }
+    if (!hero.querySelector(".champ-clash")) {
+      hero.appendChild(el("div", { id: "champ-clash", class: "champ-clash", "aria-hidden": "true" }, [
+        crownedBrain("left"),
+        el("img", { class: "champ-vs", src: "assets/brain-clash-vs.svg", alt: "" }),
+        crownedBrain("right")
+      ]));
+    }
   }
   function paintCrown(info) {
     const hero = root.document.querySelector("#app .hero");
@@ -269,7 +287,7 @@
     if (!root.document.getElementById("champ-chip")) return false;
     if (idea === "popup") return true;
     if (idea === "banner") return !!root.document.getElementById("champ-banner");
-    if (idea === "gold") return !!root.document.querySelector(".champ-gold-line");
+    if (idea === "gold") return !!root.document.querySelector(".champ-gold-line") && !!root.document.getElementById("champ-clash");
     if (idea === "crown") return !!root.document.getElementById("champ-crown");
     if (idea === "ribbon") return !!root.document.getElementById("champ-ribbon");
     return false;
