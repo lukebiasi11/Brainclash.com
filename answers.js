@@ -8,7 +8,9 @@
    Close spelling (Dec 20): keep the Damerau-Levenshtein band, also compare the un-nicknamed spelling,
    and for names/words of 8+ letters fold augh/ough/aug, silent gh, and ey/ay/ie endings before measuring.
    Names of 10+ letters may be 3 edits away (mccounahey for McConaughey). The game asks the player to confirm
-   a corrected spelling before it locks in. */
+   a corrected spelling before it locks in.
+   suggestSpelling(...) also offers a correctly spelled real name when the typed first and/or last name is close,
+   including a wrong person (woody harleson -> Woody Harrelson). Confirming that name is judged as that person. */
 (function (root) {
   "use strict";
   const ARTICLE = /^(the|a|an|el|la|los|las) /;  // nov2es: Spanish articles too (applied to input AND answers, after accents are stripped)
@@ -181,6 +183,106 @@
     }
     return false;
   }
+
+  // Well-known people used only to offer a spelling correction. A suggestion is not itself a correct answer.
+  const KNOWN_PEOPLE = ["Aaron Paul", "Adam Sandler", "Adele Adkins", "Adrian Peterson", "Al Gore", "Al Pacino", "Alex Ovechkin", "Alex Rodriguez", "Allen Iverson", "Amanda Seyfried", "Amy Adams", "Amy Poehler", "Amy Winehouse", "Ana De Armas", "Andrew Garfield", "Andy Samberg", "Angela Bassett", "Anne Hathaway", "Anthony Edwards", "Antonio Banderas", "Anya Taylor-Joy", "Aryna Sabalenka", "Austin Butler", "Auston Matthews", "Babe Ruth", "Bam Adebayo", "Barry Bonds", "Barry Sanders", "Bella Ramsey", "Ben Affleck", "Benedict Cumberbatch", "Bill Murray", "Billy Joel", "Billy Ray Cyrus", "Bing Crosby", "Bob Dylan", "Bob Pettit", "Bobby Bonds", "Bon Jovi", "Brad Pitt", "Brenda Lee", "Brett Favre", "Bruce Lee", "Bruce Springsteen", "Bruce Willis", "Bruno Mars", "Bryan Cranston", "Cameron Diaz", "Cardi B", "Carrie Fisher", "Carrie Underwood", "Casey Affleck", "Cassius Clay", "Cate Blanchett", "Celine Dion", "Chadwick Boseman", "Chappell Roan", "Charles Barkley", "Charlize Theron", "Chloe Kim", "Choi Gaon", "Chris Evans", "Chris Hemsworth", "Chris Pratt", "Chris Rock", "Christian Bale", "Christian McCaffrey", "Cillian Murphy", "Coco Chanel", "Coco Gauff", "Colin Firth", "Connor Bedard", "Connor Hellebuyck", "Connor McDavid", "Conor McGregor", "Courteney Cox", "Cristiano Ronaldo", "Daisy Ridley", "Dak Prescott", "Dan Marino", "Danica Patrick", "Daniel Day Lewis", "Daniel Radcliffe", "David Beckham", "David Lynch", "David Ortiz", "David Schwimmer", "De'Aaron Fox", "Demi Lovato", "Denzel Ward", "Denzel Washington", "Derek Jeter", "Derrick Henry", "Derrick Rose", "Devin Booker", "Doja Cat", "Dolly Parton", "Dua Lipa", "Dustin Hoffman", "Dwight Clark", "Dwyane Wade", "Ed Sheeran", "Eddie Murphy", "Edson Arantes Do Nascimento", "Eli Manning", "Elizabeth Olsen", "Elton John", "Emily Blunt", "Emma Raducanu", "Emma Stone", "Emma Watson", "Emmitt Smith", "Emmylou Harris", "Ethan Hawke", "Evgeni Malkin", "Ezekiel Elliott", "Faith Hill", "Florence Pugh", "Frances McDormand", "Francisco Rodriguez", "Frank Gore", "Gal Gadot", "Gaon Choi", "Gary Oldman", "Gary Payton", "George Clooney", "George Ezra", "George Washington", "Glen Powell", "Grant Hill", "Greta Gerwig", "Halle Berry", "Hank Aaron", "Harrison Ford", "Harry Styles", "Heath Ledger", "Hugh Grant", "Hugh Jackman", "Ian McKellen", "Idris Elba", "Iga Swiatek", "Ivan Rodriguez", "Ja Morant", "Jack Nicholson", "Jake Gyllenhaal", "Jake Paul", "Jalen Hurts", "James Franco", "James Woods", "Jamie Foxx", "Jamie Lee Curtis", "Jared Leto", "Jason Bateman", "Jayden Daniels", "Jayson Tatum", "Jenna Ortega", "Jennifer Aniston", "Jennifer Hudson", "Jennifer Lawrence", "Jeremy Allen White", "Jessica Pegula", "Jim Carrey", "Jim Parsons", "Jimmy Butler", "Joaquin Phoenix", "Joe Burrow", "Joe Montana", "Joe Pesci", "Johan Cruyff", "John C Reilly", "John Cena", "John Elway", "John Krasinski", "John Madden", "John Mellencamp", "Johnny Depp", "Jonah Hill", "Josh Allen", "Josh Jacobs", "Julia Roberts", "Julie Delpy", "Julio Rodriguez", "Justice Hill", "Justin Bieber", "Justin Timberlake", "Kaitlyn Farrington", "Kareem Abdul-Jabbar", "Karl-Anthony Towns", "Kate Winslet", "Kawhi Leonard", "Ke Huy Quan", "Keanu Reeves", "Kelly Clark", "Kelly Clarkson", "Ken Griffey Jr", "Kerri Strug", "Kevin Costner", "Kevin Durant", "Kevin Hart", "Kirk Gibson", "Kobe Bryant", "Kristen Wiig", "Kyle Lowry", "Kyler Murray", "Lady Gaga", "Laila Ali", "Lamar Jackson", "Lamelo Ball", "Laura Dern", "Lebron James", "Leon Draisaitl", "Leonard Cohen", "Leonardo Da Vinci", "Leonardo DiCaprio", "Lisa Kudrow", "Loretta Lynn", "Luke Wilson", "Lupita Nyongo", "Mahershala Ali", "Malcolm X", "Manny Ramirez", "Margot Robbie", "Mariah Carey", "Mark Hamill", "Mark McGwire", "Mark Ruffalo", "Marshall Faulk", "Marshawn Lynch", "Martin Freeman", "Matt Damon", "Matt Leblanc", "Matthew McConaughey", "Matthew Perry", "Maurice Garin", "Melissa McCarthy", "Meryl Streep", "Meyers Leonard", "Michael B Jordan", "Michael Keaton", "Michael Schumacher", "Michael Strahan", "Michelle Yeoh", "Mick Schumacher", "Mike Myers", "Miley Cyrus", "Miranda Lambert", "Mohamed Salah", "Morgan Freeman", "Muhammad Ali", "Nadia Comaneci", "Naomi Osaka", "Naomi Watts", "Natalie Portman", "Nathan MacKinnon", "Neil Diamond", "Nicole Kidman", "Noah Cyrus", "Octavia Spencer", "Odell Beckham Jr.", "Olivia Colman", "Oscar Isaac", "Owen Wilson", "Patrick Mahomes", "Patrick Stewart", "Patrick Warburton", "Patsy Cline", "Paul George", "Pedro Pascal", "Pudge Rodriguez", "Rainn Wilson", "Ralf Schumacher", "Rami Malek", "Ray Harroun", "Ray Lewis", "Reba McEntire", "Reese Witherspoon", "Regina King", "Reginald Dwight", "Robert De Niro", "Robert Downey Jr.", "Robert Pattinson", "Robin Williams", "Rod Stewart", "Rupert Grint", "Ryan Gosling", "Ryan Reynolds", "Sadio Mane", "Sam Smith", "Samuel Jackson", "Samuel L Jackson", "Sandra Bullock", "Saoirse Ronan", "Saquon Barkley", "Scarlett Johansson", "Sean Payton", "Selena Gomez", "Serena Williams", "Sergei Bubka", "Seth Rogen", "Shania Twain", "Shaquille O'Neal", "Shaun White", "Shawn Mendes", "Sidney Crosby", "Sigourney Weaver", "Spencer Gore", "Steffi Graf", "Steve Carell", "Steve Martin", "Stevie Nicks", "Stevie Ray Vaughan", "Stevie Wonder", "Sugar Ray Leonard", "Sydney Sweeney", "Tammy Wynette", "Taraji P Henson", "Taylor Swift", "Taysom Hill", "Tiger Woods", "Tim Tebow", "Timothee Chalamet", "Tina Fey", "Tobey Maguire", "Tom Cruise", "Tom Hanks", "Tom Holland", "Tom Petty", "Tony Romo", "Torah Bright", "Trae Young", "Travis Scott", "Troy Aikman", "Tua Tagovailoa", "Tyreek Hill", "Tyreke Evans", "Venus Williams", "Victor Cruz", "Vince Vaughn", "Viola Davis", "Walter Payton", "Wayne Gretzky", "Whitney Houston", "Whoopi Goldberg", "Will Ferrell", "Will Smith", "Woody Harrelson", "Zion Williamson"];
+  const NAME_SUFFIX = new Set(["jr", "sr", "ii", "iii", "iv"]);
+  const NOT_A_PERSON = /^(the|his|my|your|los|las|el|la) /;
+  function displayName(s) {
+    return String(s || "").trim().replace(/\s+/g, " ").replace(/(^|[\s'-])([a-z])/g, (m, p, c) => p + c.toUpperCase())
+      .replace(/\bMc([a-z])/g, (_, c) => "Mc" + c.toUpperCase());
+  }
+  function personWords(n) {
+    const w = String(n || "").split(" ").filter(Boolean);
+    while (w.length > 2 && NAME_SUFFIX.has(w[w.length - 1])) w.pop();
+    return w;
+  }
+  // Name-part closeness. When the other part already matches, one missing or extra letter on a 4+ letter part still counts (pit -> pitt).
+  function namePartClose(a, b, loose) {
+    if (!a || !b) return Infinity;
+    if (a === b) return 0;
+    const d = closeDist(a, b);
+    if (isFinite(d)) return d;
+    if (loose && Math.max(a.length, b.length) >= 4 && Math.abs(a.length - b.length) <= 1 && a[0] === b[0] && dl(a, b) <= 1 && !nearMiss(a, b)) return 1;
+    return Infinity;
+  }
+  function firstClose(typed, target) {
+    if (typed === target) return 0;
+    const tn = NICK[typed] || typed, pn = NICK[target] || target;
+    if (tn === target || typed === pn || tn === pn) return 0;
+    return Math.min(namePartClose(typed, target, false), namePartClose(tn, target, false), namePartClose(typed, pn, false));
+  }
+  function addPerson(map, raw) {
+    const display = displayName(raw);
+    const n = norm(display);
+    if (!n || NOT_A_PERSON.test(n) || map.has(n)) return;
+    const w = personWords(n);
+    if (w.length < 2 || w.length > 4 || !w.every(x => /^[a-z]+$/.test(x))) return;
+    map.set(n, { display, n, w });
+  }
+  function peopleCatalog(answers, opts) {
+    const map = new Map();
+    KNOWN_PEOPLE.forEach(n => addPerson(map, n));
+    [].concat(answers || [], (opts && opts.wrong) || []).forEach(n => addPerson(map, n));
+    return [...map.values()];
+  }
+  function nameCloseTo(typed, person) {
+    const tw = personWords(norm(typed));
+    const pw = person.w;
+    if (!tw.length || !pw.length) return null;
+    if (norm(typed) === person.n || tw.join(" ") === pw.join(" ")) return { exact: true, dist: 0, lastOnly: tw.length === 1 };
+    if (tw.length === 1) {
+      const last = pw[pw.length - 1];
+      if (tw[0] === last) return { exact: true, dist: 0, lastOnly: true };
+      if (last.length < 5 || tw[0].length < 5) return null;
+      const d = closeDist(tw[0], last);
+      return isFinite(d) ? { exact: false, dist: d, lastOnly: true } : null;
+    }
+    const fd = firstClose(tw[0], pw[0]);
+    const lastTyped = tw[tw.length - 1], lastTarget = pw[pw.length - 1];
+    const ld = namePartClose(lastTyped, lastTarget, fd === 0);
+    if (!isFinite(fd) || !isFinite(ld)) return null;
+    if (fd === 0 && ld === 0) return { exact: true, dist: 0, lastOnly: false };
+    return { exact: false, dist: fd + ld, lastOnly: false };
+  }
+  function samePerson(a, b) {
+    if (a.w[a.w.length - 1] !== b.w[b.w.length - 1]) return false;
+    return a.w[0] === b.w[0] || isFinite(firstClose(a.w[0], b.w[0]));
+  }
+  // Close spelling of the question answer, or of another real name the player came close to spelling.
+  // ok means confirming the suggestion should earn the question's points.
+  function suggestSpelling(input, answers, opts) {
+    opts = opts || {};
+    const hit = matchAnswer(input, answers, opts);
+    const none = { suggest: false, ok: !!hit.ok, corrected: false, canonical: hit.canonical || "" };
+    if (hit.ok && !hit.corrected) return none;
+    if (hit.ok && hit.corrected) return { suggest: true, ok: true, corrected: true, canonical: hit.canonical };
+    const v = norm(input);
+    if (!v || /\d/.test(v) || parseNum(v) !== null) return none;
+    const typed = v.split(" ").filter(Boolean);
+    if (!typed.length || typed.length > 4 || !typed.every(x => /^[a-z]+$/.test(x))) return none;
+    const people = peopleCatalog(answers, opts);
+    // Already the correct spelling of a known name: nothing to autocorrect.
+    if (people.some(p => nameCloseTo(v, p) && nameCloseTo(v, p).exact)) return none;
+    let best = [];
+    people.forEach(p => {
+      const m = nameCloseTo(v, p);
+      if (!m || m.exact) return;
+      if (!best.length || m.dist < best[0].dist) best = [{ person: p, dist: m.dist, lastOnly: m.lastOnly }];
+      else if (m.dist === best[0].dist) best.push({ person: p, dist: m.dist, lastOnly: m.lastOnly });
+    });
+    if (!best.length) return none;
+    // A bare first name is not a misspelled surname ("Matthew" must not become Auston Matthews).
+    if (best[0].lastOnly && people.some(p => p.w[0] === typed[0] || isFinite(firstClose(typed[0], p.w[0])))) return none;
+    const lead = best[0].person;
+    if (best.some(x => !samePerson(x.person, lead))) return none;
+    if (best[0].lastOnly && best.length !== 1 && best.some(x => x.person.n !== lead.n && !samePerson(x.person, lead))) return none;
+    best.sort((a, b) => b.person.display.length - a.person.display.length);
+    const canonical = best[0].person.display;
+    const judged = matchAnswer(canonical, answers, opts);
+    return { suggest: true, ok: !!judged.ok, corrected: true, canonical };
+  }
+
   const canonName = s => { const w = s.split(" "); if (w.length > 1 && NICK[w[0]]) w[0] = NICK[w[0]]; return w.join(" "); };
   const isNumeric = s => parseNum(s) !== null || /\d/.test(s);
 
@@ -476,6 +578,6 @@
     if (!(target > 0) || !Number.isFinite(raw)) return 0;
     return Math.min(1000, Math.max(0, Math.round(raw / target * 1000)));
   }
-  const api = { setLang: l => { LANG = l === "es" ? "es" : "en"; }, checkAnswer, matchAnswer, parseDim, parseEstimate, closenessScore, yearScore, pairScore, revealScore, sliderScore, splitAccept, typeFitsCategory, sliderStart, sliderStartClose, isPersonQuestion, norm, parseNum, parseQty, dl, spellFold, NICK, AMBIGUOUS_SURNAMES, ANAGRAM_STRICT_FROM, ANAGRAM_EASED_FROM, ANAGRAM_OLD, ANAGRAM_NEW, anagramMode, anagramStrict, anagramPoints, anagramCommonRaw, anagramScore };
+  const api = { setLang: l => { LANG = l === "es" ? "es" : "en"; }, checkAnswer, matchAnswer, suggestSpelling, parseDim, parseEstimate, closenessScore, yearScore, pairScore, revealScore, sliderScore, splitAccept, typeFitsCategory, sliderStart, sliderStartClose, isPersonQuestion, norm, parseNum, parseQty, dl, spellFold, NICK, AMBIGUOUS_SURNAMES, ANAGRAM_STRICT_FROM, ANAGRAM_EASED_FROM, ANAGRAM_OLD, ANAGRAM_NEW, anagramMode, anagramStrict, anagramPoints, anagramCommonRaw, anagramScore };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Answers = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -8,10 +8,10 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "dec20j";
+const APP_V = "dec20k";
 const CONTENT_V = "dec20c";
 const ES_CONTENT_V = "dec20c";
-const ANSWERS_V = "dec20j";
+const ANSWERS_V = "dec20k";
 const V = CONTENT_V;
 let bad = 0;
 const fail = (name, detail) => { bad++; console.log("FAIL", name, detail == null ? "" : typeof detail === "string" ? detail : JSON.stringify(detail)); };

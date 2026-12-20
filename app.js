@@ -779,17 +779,22 @@ function offerSpelling(body, canonical, onConfirm, onDecline) {
   const name = titleCase(canonical || "");
   const box = h("div", { class: "fb spell-ask", role: "dialog", "aria-live": "assertive" });
   box.append(h("p", { class: "spell-ask__q" }, tr("Did you mean {0}?", name)));
-  const row = h("div", { class: "row spell-ask__row" });
-  const yes = h("button", { type: "button", class: "btn primary" }, tr("Confirm and lock in"));
-  const no = h("button", { type: "button", class: "btn" }, tr("Keep my spelling"));
+  // Full-width stacked buttons so "Confirm and lock in" stays on one line at phone width.
+  const yes = h("button", { type: "button", class: "btn primary big" }, tr("Confirm and lock in"));
+  const no = h("button", { type: "button", class: "btn big" }, tr("Keep my spelling"));
   yes.onclick = () => { box.remove(); onConfirm(); };
   no.onclick = () => { box.remove(); onDecline(); };
-  row.append(yes, no);
-  box.append(row);
+  box.append(yes, no);
   const form = body.querySelector(":scope > form.answer");
   if (form) form.after(box); else body.append(box);
   try { yes.focus({ preventScroll: true }); } catch (e) { yes.focus(); }
   return box;
+}
+function typedSuggestion(input, answers, opts) {
+  if (window.Answers && window.Answers.suggestSpelling) return window.Answers.suggestSpelling(input, answers, opts);
+  const hit = window.Answers && window.Answers.matchAnswer ? window.Answers.matchAnswer(input, answers, opts)
+    : { ok: window.Answers ? window.Answers.checkAnswer(input, answers, opts) : false, corrected: false, canonical: (answers && answers[0]) || "" };
+  return { suggest: !!(hit.ok && hit.corrected), ok: !!hit.ok, corrected: !!hit.corrected, canonical: hit.canonical || "" };
 }
 function clearSpelling(body) { body.querySelectorAll(":scope > .spell-ask").forEach(n => n.remove()); }
 // One-shot button: ignores double-clicks and key-repeat.
@@ -2423,11 +2428,17 @@ function revealQuestion(body, q, value, seconds, done) {
   function submit() {
     if (over) return;
     if (!input.value.trim()) { input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); return; }
-    const hit = window.Answers.matchAnswer ? window.Answers.matchAnswer(input.value, [q.answer], opts) : { ok: window.Answers.checkAnswer(input.value, [q.answer], opts), corrected: false, canonical: q.answer };
+    const hit = typedSuggestion(input.value, [q.answer], opts);
     input.dataset.corrected = hit.ok && hit.corrected ? "1" : "";
-    if (hit.ok && hit.corrected) {
+    if (hit.suggest) {
       next.disabled = true;
-      offerSpelling(body, hit.canonical || q.answer, () => { next.disabled = false; end(shown, false); }, () => {
+      offerSpelling(body, hit.canonical || q.answer, () => {
+        next.disabled = false;
+        // Confirming a corrected spelling locks in that name. Points only if that name is the answer.
+        if (hit.ok) end(shown, false);
+        else if (shown < clues.length) advance();
+        else end(0, false);
+      }, () => {
         next.disabled = shown >= clues.length;
         try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
       });
@@ -2740,12 +2751,11 @@ function textQuestion(body, q, answers, value, seconds, done, visual, display, e
     if (timedOut === true) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
     // Exact and listed spellings lock in immediately. A close spelling is offered first, and the timer keeps running.
     const ansOpts = { aliases: src && src.aliases, wrong: src && (src.wrong || src.options), noSurname: src && src.noSurname, textOnly: src && src.textOnly, person: src && src.person, given: src && src.given, exactOnly: src && src.exactOnly, q: src && typeof src.q === "string" ? src.q : "" };
-    const hit = window.Answers && window.Answers.matchAnswer ? window.Answers.matchAnswer(v || "", answers, ansOpts)
-      : { ok: window.Answers ? window.Answers.checkAnswer(v || "", answers, ansOpts) : answers.some(a => norm(a) === norm(v || "")), corrected: false, canonical: answers[0] };
+    const hit = typedSuggestion(v || "", answers, ansOpts);
     const ok = !!hit.ok;
-    if (clock) { finishTyped(ok && !hit.corrected, false, true); return; }
-    if (ok && hit.corrected) {
-      offerSpelling(body, hit.canonical || display, () => finishTyped(true, true, false), () => { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } });
+    if (clock) { finishTyped(ok && !hit.suggest, false, true); return; }
+    if (hit.suggest) {
+      offerSpelling(body, hit.canonical || display, () => finishTyped(!!hit.ok, true, false), () => { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } });
       return;
     }
     finishTyped(ok, false, false);
