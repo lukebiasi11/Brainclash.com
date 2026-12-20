@@ -2941,12 +2941,11 @@ function connections() {
   const ctrls = h("div", { class: "pill-row" },
     h("button", { class: "pill-btn", type: "button", onclick: () => { words = shuffle(words); draw(); } }, h("span", { "aria-hidden": "true" }, "⇄"), " " + tr("Shuffle")),
     h("button", { class: "pill-btn", type: "button", onclick: () => { sel = []; draw(); } }, h("span", { "aria-hidden": "true" }, "✕"), tr(" Deselect")));
-  // Clusters is one board, not a queue. Skip must not end the round, spend a try, or reveal a group.
-  // Unfound groups stay solvable for their normal points until the clock runs out (or three wrong guesses).
-  const skipNote = h("p", { class: "skip-note" }, tr("Unsolved groups stay on the board while time remains."));
-  body.append(info, solved, grid, ctrls, skipNote);
+  // Clusters is one board, not a queue.
+  // Luke (Dec 20, 2026): no Skip button for Clusters. Deselect already clears the selection. The skip note is gone with it.
+  body.append(info, solved, grid, ctrls);
   const subBar = actionBar(body);
-  subBar.append(h("button", { class: "btn primary big", id: "csub", onclick: () => submit() }, tr("Submit")), skipBtn(() => { if (over) return; sel = []; draw(); }));
+  subBar.append(h("button", { class: "btn primary big", id: "csub", onclick: () => submit() }, tr("Submit")));
   // Incremental updates: solved groups are appended once (their animation plays once);
   // selecting a word only toggles that tile's class; the grid is rebuilt only when words change.
   const shown = new Set(); let gridKey = "";
@@ -2981,7 +2980,7 @@ function connections() {
     setTimeout(() => { if (f.isConnected) f.remove(); }, 1200);
   };
   const end = () => {
-    if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove(); skipNote.remove();
+    if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove();
     found = found.concat(set.groups.filter(g => !found.includes(g)).map(g => Object.assign({}, g, { pts: 0 })));
     draw();
     catDone(body, total, "conn");
