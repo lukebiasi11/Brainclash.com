@@ -211,12 +211,6 @@
               "stroke-dasharray": locked ? "" : "3 2",
               "stroke-linecap": "round"
             }));
-            if (!locked) {
-              [a, b].forEach(pt => {
-                const s = toSvg(pt);
-                svg.append(svgEl("circle", { cx: s[0], cy: s[1], r: "2.4", fill: "#fff", stroke: "#f43f5e", "stroke-width": "1.1" }));
-              });
-            }
           }
         };
 

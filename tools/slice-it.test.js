@@ -44,7 +44,10 @@ ok("Confirm is a button, and pointerup is documented as never scoring", /si-conf
 ok("Slice It never creates a Skip button", !/tr\("Skip"\)|skipBtn|class: \"btn skip-btn\"|\"btn skip-btn\"/.test(src) && !/append\(sk\)/.test(src));
 ok("after Confirm, the Confirm button is removed before Next", /si-confirm, \.skip-btn/.test(src) && /btn\.remove\(\)/.test(src));
 ok("directions card comes before round 1", /directionsScreen\(\);/.test(src) && /si-directions/.test(src) && /Start →/.test(src));
+ok("unconfirmed cut is a dotted line with no endpoint circles", /"stroke-dasharray": locked \? "" : "3 2"/.test(src) && /stroke: locked \? "#1a1033" : "#f43f5e"/.test(src) && !/svgEl\("circle"/.test(src));
+ok("endpoint and line drag stay wired without visible circles", /if \(da <= 0\.7\) \{ drag = "a"; return; \}/.test(src) && /if \(db <= 0\.7\) \{ drag = "b"; return; \}/.test(src) && /distToSeg\(p, a, b\) <= 0\.55/.test(src));
 ok("pointerUpKeepsOpen stays true until Confirm", SI.pointerUpKeepsOpen({ confirmed: false }) && !SI.pointerUpKeepsOpen({ confirmed: true }));
+ok("index.html loads slice-it.js at dec20e", /slice-it\.js\?v=dec20e/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")) && !/slice-it\.js\?v=dec20d/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")));
 
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 ok("Sunday Think Fast routes to Slice It after the riddle", /function sliceItDay/.test(app) && /if \(sliceItDay\(key\)\) return thinkFastSliceIt\(\);/.test(app) && /sliceItDay\(key\)/.test(app));
