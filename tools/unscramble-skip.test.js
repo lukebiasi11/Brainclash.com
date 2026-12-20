@@ -34,10 +34,11 @@ t("imposter skip requeues and does not reveal", oddFn.indexOf("queue.push(queue.
 t("imposter tells the player", oddFn.indexOf('tr("Skipped puzzles come back at the end if time remains.")') >= 0);
 t("imposter wrong guess still reveals and leaves the queue", /showOdd\(k, ok\)/.test(oddFn) && oddFn.indexOf("queue.shift()") >= 0);
 const connFn = app.slice(app.indexOf("function connections()"), app.indexOf("\nfunction oddOneOut()"));
-t("clusters skip does not end the round", !/skipBtn\(\(\) => end\(\)\)/.test(connFn));
-t("clusters skip does not reveal or spend a try", connFn.indexOf("Unsolved groups stay on the board while time remains.") >= 0 && /skipBtn\(\(\) => \{ if \(over\) return; sel = \[\]; draw\(\); \}\)/.test(connFn));
+t("clusters has no Skip button (Luke, Dec 20, 2026)", connFn.indexOf("skipBtn") < 0 && !/>skip-btn/.test(connFn));
+t("clusters skip note is gone with the Skip button", connFn.indexOf("Unsolved groups stay on the board while time remains.") < 0 && connFn.indexOf("skip-note") < 0 && connFn.indexOf("skipNote") < 0);
+t("clusters keeps Submit, Deselect and Shuffle", connFn.indexOf('id: "csub"') >= 0 && connFn.indexOf('tr(" Deselect")') >= 0 && connFn.indexOf('" " + tr("Shuffle")') >= 0);
 t("clusters three wrong guesses still end the round", connFn.indexOf("if (mistakes >= 3) return end()") >= 0);
-t("EN and ES say unsolved groups stay", /"Unsolved groups stay on the board while time remains\.": "Los grupos sin resolver siguen en el tablero si queda tiempo\."/.test(i18n));
+
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all unscramble-skip tests passed");
