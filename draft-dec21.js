@@ -149,10 +149,10 @@
         why: "Prague is on the Vltava; Vienna, Budapest and Belgrade are on the Danube, as is Bratislava"
       },
       {
-        words: ["Zeus", "Hera", "Hades", "Poseidon"],
+        words: ["Genesis", "Exodus", "Joshua", "Leviticus"],
         odd: 2,
-        prompt: "Which of these is NOT one of the twelve Olympian gods?",
-        why: "Hades ruled the underworld and was not counted among the twelve Olympians; Zeus, Hera and Poseidon were"
+        prompt: "Which of these is NOT one of the five books of the Torah?",
+        why: "Joshua comes after the Torah; Genesis, Exodus and Leviticus are three of its five books, along with Numbers and Deuteronomy"
       }
     ]
   };
@@ -261,10 +261,10 @@
         why: "Praga está a orillas del Moldava; Viena, Budapest y Belgrado están a orillas del Danubio, igual que Bratislava"
       },
       {
-        words: ["Zeus", "Hera", "Hades", "Poseidón"],
+        words: ["Génesis", "Éxodo", "Josué", "Levítico"],
         odd: 2,
-        prompt: "¿Cuál de estos NO es uno de los doce dioses olímpicos?",
-        why: "Hades gobernaba el inframundo y no se contaba entre los doce olímpicos; Zeus, Hera y Poseidón sí"
+        prompt: "¿Cuál de estos NO es uno de los cinco libros de la Torá?",
+        why: "Josué viene después de la Torá; Génesis, Éxodo y Levítico son tres de sus cinco libros, junto con Números y Deuteronomio"
       }
     ]
   };
