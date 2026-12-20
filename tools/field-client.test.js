@@ -493,6 +493,7 @@ global.fetch = async (url, init) => { hits.push({ url: String(url), method: init
   };
   global.document = { addEventListener() {}, removeEventListener() {}, visibilityState: "hidden", createElement() { return { append() {}, setAttribute() {}, style: {} }; }, querySelector() { return null; } };
   global.BCDaily = { todayKey: () => "2026-11-09" };
+  require(path.join(root, "name-filter.js"));
   delete require.cache[require.resolve(path.join(root, "leaderboard.js"))];
   const Board = require(path.join(root, "leaderboard.js"));
   bag["bc-board-eligible"] = "yes";
