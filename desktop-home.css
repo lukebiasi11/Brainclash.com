@@ -1,0 +1,49 @@
+/* Desktop home: keep Start the Clash on the first screen.
+   Phone layout is unchanged. These rules start at 900px wide. */
+@media (min-width: 900px) {
+  body:has(.hero:not(.small)) main {
+    max-width: 1120px;
+  }
+  #app:has(> .hero:not(.small)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+    column-gap: 36px;
+    align-items: start;
+  }
+  #app:has(> .hero:not(.small)) > .hero {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  #app:has(> .hero:not(.small)) > .lang-toggle {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 10px auto 18px;
+  }
+  #app:has(> .hero:not(.small)) > .path {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 8px;
+  }
+  #app:has(> .hero:not(.small)) > [data-challenge-banner] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #app:has(> .hero:not(.small)) > .cta {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 12px;
+  }
+  #app:has(> .hero:not(.small)) > .rules {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    margin-top: 8px;
+  }
+  #app:has(> .hero:not(.small)) > .btn.ghost,
+  #app:has(> .hero:not(.small)) > .xm-peek,
+  #app:has(> .hero:not(.small)) > .day-board,
+  #app:has(> .hero:not(.small)) > .stats,
+  #app:has(> .hero:not(.small)) > .fine,
+  #app:has(> .hero:not(.small)) > .board-ask {
+    grid-column: 1 / -1;
+  }
+}
