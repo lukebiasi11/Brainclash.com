@@ -3,9 +3,15 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const src = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
 const cut = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw Error("missing " + a); return src.slice(i, j); };
-const code = cut("const norm = ", "\n") + "\n" + cut("function bridgeHit(", "function wordBridge");
-const ctx = {};
-vm.runInNewContext(code + "\nthis.bridgeHit = bridgeHit;", ctx);
+const code = cut("const norm = ", "\n") + "\n" + cut("function bridgeDict(", "function wordBridge");
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "answers.js"), "utf8"), ctx);
+ctx.window.Answers = ctx.Answers;
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "anagrams.js"), "utf8"), ctx);
+ctx.window.ANAGRAM_SETS = ctx.ANAGRAM_SETS;
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "content.js"), "utf8"), ctx);
+ctx.window.CONTENT = ctx.CONTENT;
+vm.runInNewContext(code + "\nthis.bridgeHit = bridgeHit; this.bridgeExact = bridgeExact; this.bridgeDict = bridgeDict;", ctx);
 let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 const rain = ["RAIN", "BOX", "CHECK", "DROP"];
@@ -29,5 +35,12 @@ function check(puzzle, input, exp) {
   ["saw", "SAW", " saw "].forEach(x => t(ctx.bridgeHit(day[1], x) === true, "dec9 chainsaw/sawmill accepts " + x));
   ["mill", "chain", "mail", "man"].forEach(x => t(ctx.bridgeHit(day[1], x) === false, "dec9 chainsaw/sawmill rejects " + x));
 })();
+// Close spelling of the missing word is accepted; a different real word is not.
+t(ctx.bridgeHit(rain, "chek") === true, "close spelling chek accepted for check");
+t(ctx.bridgeHit(rain, "chcek") === true, "transposed chcek accepted for check");
+t(ctx.bridgeHit(rain, "cheek") === false, "different word cheek is not accepted for check");
+t(ctx.bridgeHit(["SUN", "HOUSE", "LIGHT"], "night") === false, "different word night is not accepted for light");
+t(ctx.bridgeHit(single, "dgo") === false, "short word dog stays exact");
+t(ctx.bridgeHit(["CHAIN", "MILL", "SAW"], "sawmill") === false, "compound side mill is not a typo of saw");
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

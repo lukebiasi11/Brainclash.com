@@ -47,7 +47,9 @@ for (const q of questions) {
       const a = oldA.checkAnswer(input, answers, o2);
       const b = newA.checkAnswer(input, answers, o2);
       n++;
-      if (a !== b && diffs.length < 20) diffs.push({ q: (o.q || "").slice(0, 60), input, old: a, now: b, extra });
+      // Close-spelling autocorrect may accept more than the old checker. It must never reject a spelling the old checker accepted.
+      if (a === true && b !== true && diffs.length < 20) diffs.push({ q: (o.q || "").slice(0, 60), input, old: a, now: b, extra });
+      if (a !== b && a !== true) { /* newly accepted close spelling */ }
     }
   }
 }
