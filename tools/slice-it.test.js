@@ -47,7 +47,22 @@ ok("directions card comes before round 1", /directionsScreen\(\);/.test(src) && 
 ok("unconfirmed cut is a dotted line with no endpoint circles", /"stroke-dasharray": locked \? "" : "3 2"/.test(src) && /stroke: locked \? "#1a1033" : "#f43f5e"/.test(src) && !/svgEl\("circle"/.test(src));
 ok("endpoint and line drag stay wired without visible circles", /if \(da <= 0\.7\) \{ drag = "a"; return; \}/.test(src) && /if \(db <= 0\.7\) \{ drag = "b"; return; \}/.test(src) && /distToSeg\(p, a, b\) <= 0\.55/.test(src));
 ok("pointerUpKeepsOpen stays true until Confirm", SI.pointerUpKeepsOpen({ confirmed: false }) && !SI.pointerUpKeepsOpen({ confirmed: true }));
-ok("index.html loads slice-it.js at dec20e", /slice-it\.js\?v=dec20e/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")) && !/slice-it\.js\?v=dec20d/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")));
+ok("index.html loads slice-it.js at dec20f", /slice-it\.js\?v=dec20f/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")) && !/slice-it\.js\?v=dec20e/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")));
+ok("rounds 2-4 are the harder irregular outlines", SI.SHAPES[1][4][0] === 6.7 && SI.SHAPES[2][1][0] === 6.55 && SI.SHAPES[3].length === 15);
+ok("later rounds stay at least as concave as earlier ones", (() => {
+  const hull = pts => {
+    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const q of p) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop(); lower.push(q); }
+    const upper = [];
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop(); upper.push(q); }
+    lower.pop(); upper.pop();
+    return lower.concat(upper);
+  };
+  const conc = poly => 1 - SI.polyArea(poly) / SI.polyArea(hull(poly));
+  return conc(SI.SHAPES[1]) >= 0.2 && conc(SI.SHAPES[2]) > conc(SI.SHAPES[1]) && conc(SI.SHAPES[3]) > conc(SI.SHAPES[2]);
+})());
 
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 ok("Sunday Think Fast routes to Slice It after the riddle", /function sliceItDay/.test(app) && /if \(sliceItDay\(key\)\) return thinkFastSliceIt\(\);/.test(app) && /sliceItDay\(key\)/.test(app));
