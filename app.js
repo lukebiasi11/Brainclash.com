@@ -8,6 +8,7 @@ const GC_SKIP = /[?&](preview|tester|dgtest)(=|&|$)/.test(location.search);
 function gcOptedOut() { try { return localStorage.getItem("bc-board-eligible") === "no" || localStorage.getItem("bc-board-tester") === "1"; } catch (e) { return false; } }
 function gcEvent(name, title) {
   try {
+    if (typeof name === "string" && name) gcLogAdd(name);
     if (GC_SKIP || typeof name !== "string" || !name || gcOptedOut()) return;
     const gc = window.goatcounter;
     if (!gc || typeof gc.count !== "function") return;
@@ -15,6 +16,54 @@ function gcEvent(name, title) {
   } catch (e) {}
 }
 function gcDaily() { try { return !!session && !session.practice && !PREVIEW_KEY; } catch (e) { return false; } }
+// Section drop-off tracking (preview): each section records one start per daily run, alongside the
+// existing category_finish. The day key is part of the event name so per-day counts don't depend on
+// GoatCounter's own day boundary. Only a fixed name is sent, as with every other GoatCounter event.
+// ?tracklog=1 shows the events on screen instead, so a preview link can demonstrate this without sending.
+const GC_TRACKLOG = /[?&]tracklog=1\b/.test(location.search);
+const gcLog = [];
+const gcPreviewSeen = new Set();
+function gcWhy() {
+  if (GC_SKIP) return PREVIEW_KEY ? "preview link" : "preview/tester link";
+  try { if (localStorage.getItem("bc-board-eligible") === "no") return "under 13"; if (localStorage.getItem("bc-board-tester") === "1") return "tester"; } catch (e) {}
+  return "";
+}
+function gcLogAdd(name) {
+  if (!GC_TRACKLOG) return;
+  const why = gcWhy();
+  const loaded = !!(window.goatcounter && typeof window.goatcounter.count === "function");
+  gcLog.push({ name, sent: !why && loaded, why: why || (loaded ? "" : "GoatCounter not loaded here") });
+  gcLogDraw();
+}
+function gcLogDraw() {
+  try {
+    if (!GC_TRACKLOG || !document.body) return;
+    let box = document.getElementById("gc-tracklog");
+    if (!box) {
+      box = document.createElement("div"); box.id = "gc-tracklog";
+      box.style.cssText = "position:fixed;right:6px;top:44px;z-index:99999;max-width:min(92vw,360px);max-height:40vh;overflow:auto;background:rgba(15,20,50,.92);color:#fff;font:11px/1.35 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:8px;pointer-events:none";
+      document.body.appendChild(box);
+    }
+    box.textContent = "";
+    const head = document.createElement("div"); head.textContent = "Tracking log (this page only)"; head.style.fontWeight = "bold"; box.appendChild(head);
+    gcLog.forEach(e => { const d = document.createElement("div"); d.textContent = (e.sent ? "sent: " : "not sent (" + e.why + "): ") + e.name; box.appendChild(d); });
+  } catch (e) {}
+}
+function gcSectionName(i) { return (i + 1) + "-" + (GC_CATS[i] || "slot" + (i + 1)); }
+// Once per section per daily run. The marks live on the saved run, so a reload or a return visit doesn't repeat a start.
+function gcSectionStart(s, i) {
+  try {
+    if (!s || s.practice || PREVIEW_KEY || !(i >= 0 && i < 5)) return;
+    if (!Array.isArray(s.gcSecStart)) s.gcSecStart = [];
+    if (s.gcSecStart[i]) return;
+    s.gcSecStart[i] = 1;
+    if (s === session) save();
+    gcEvent("category_start/" + s.key + "/" + gcSectionName(i));
+  } catch (e) {}
+}
+function gcSectionFinishDay(s, gi) {
+  try { if (!s || s.practice || PREVIEW_KEY || !(gi >= 1 && gi <= 5)) return; gcEvent("category_finish/" + s.key + "/" + gcSectionName(gi - 1)); } catch (e) {}
+}
 // Older browsers (Chrome < 86, Safari < 14) lack Element.replaceChildren, which some word games use.
 if (typeof Element !== "undefined" && !Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...nodes) { while (this.firstChild) this.removeChild(this.firstChild); if (nodes.length) this.append(...nodes); };
 // ======================= SETTINGS YOU MAY CHANGE =======================
@@ -359,7 +408,7 @@ function loadToday() {
   }
   if (s && s.inProgress != null) {
     if (s.inProgress === s.scores.length && s.scores.length < 5) { s.scores.push(Math.round(Math.max(0, Math.min(1000, s.partialCat === s.inProgress ? s.partial || 0 : 0)))); s.details.push("left mid-category");
-      try { if (!s.practice) { const gi = s.scores.length; gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi)); if (gi >= 5) gcEvent("game_finish"); } } catch (e) {}
+      try { if (!s.practice) { const gi = s.scores.length; gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi)); gcSectionStart(s, gi - 1); gcSectionFinishDay(s, gi); if (gi >= 5) gcEvent("game_finish"); } } catch (e) {}
       const c = catsFor(s.key)[s.scores.length - 1]; toast(tr("{0} was locked in at {1} pts — you left mid-round, so it can't be replayed.", c ? c.name : tr("That category"), fmt(s.scores[s.scores.length - 1]))); }
     delete s.inProgress; delete s.partial; delete s.partialCat; store.set("dg-" + s.key, s);
   }
@@ -945,9 +994,16 @@ function commitCat(score, detail) {
   session.details.push(detail || "");
   delete session.inProgress; delete session.partial; delete session.partialCat;
   save(); session.lastCat = session.scores[session.scores.length - 1]; liveTotal(); session.lastCat = null;
+  if (GC_TRACKLOG && PREVIEW_KEY && session.practice && !session.previewOnly) {
+    const gi = session.scores.length;
+    gcLogAdd("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi));
+    gcLogAdd("category_finish/" + session.key + "/" + gcSectionName(gi - 1));
+    if (gi >= 5) gcLogAdd("game_finish");
+  }
   if (gcDaily()) {
     const gi = session.scores.length;
     gcEvent("category_finish/" + gi + "-" + (GC_CATS[gi - 1] || "slot" + gi));
+    gcSectionStart(session, gi - 1); gcSectionFinishDay(session, gi);
     if (gi >= 5) gcEvent("game_finish");
   }
   if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
@@ -1179,6 +1235,11 @@ function runNext() {
   if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
   if (i === 0 && session.inProgress == null && gcDaily() && !session.gcStarted) { session.gcStarted = true; save(); gcEvent("game_start"); } // once per daily run
+  // Reached this section: its intro card, or the game itself when the intro is skipped.
+  if (i < 5 && !(session.previewOnly && i >= session.previewOnly)) {
+    if (GC_TRACKLOG && PREVIEW_KEY && session.practice) { if (!gcPreviewSeen.has("s" + i)) { gcPreviewSeen.add("s" + i); gcLogAdd("category_start/" + session.key + "/" + gcSectionName(i)); } }
+    else gcSectionStart(session, i);
+  }
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
