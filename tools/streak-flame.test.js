@@ -115,7 +115,7 @@ t("ES streak label substitutes the number", I18N.t("{0}-day streak", 12) === "12
 t("flame flicker is off under Reduce Motion", /prefers-reduced-motion:reduce\)\{[^}]*\.flame[^}]*animation:none!important/.test(css));
 t("milestone pop and sparks are off, opacity fade only, under Reduce Motion", /\.has-ms \.flame-old,\.has-ms \.sparks\{display:none!important\}/.test(css) && /\.has-ms \.flame-new,\.has-ms \.streak-block__ms\{animation:ms-fade \.3s ease-out both!important\}/.test(css));
 // ---- keys ----
-t("style, i18n and app.js cache keys are dec8b", index.includes("style.css?v=phase0b") && admin.includes("style.css?v=phase0b") && index.includes("i18n.js?v=dec20i") && admin.includes("i18n.js?v=dec20i") && index.includes("app.js?v=dec20i") && admin.includes("app.js?v=dec20i"));
+t("style, i18n and app.js cache keys are dec8b", index.includes("style.css?v=phase0b") && admin.includes("style.css?v=phase0b") && index.includes("i18n.js?v=dec20j") && admin.includes("i18n.js?v=dec20j") && index.includes("app.js?v=dec20k") && admin.includes("app.js?v=dec20k"));
 t("old stk3a/stk3b/int3c app keys are gone; eagle-eye stays int3c", !/v=stk3a/.test(index) && !/v=stk3a/.test(admin) && !/v=stk3b/.test(index) && !/v=stk3b/.test(admin) && !/app\.js\?v=int3c/.test(index) && !/style\.css\?v=int3c/.test(index) && !/i18n\.js\?v=int3c/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/style\.css\?v=d6pr6/.test(index) && index.includes("eagle-eye.js?v=dec19a") && index.includes("content.js?v=dec20c") && index.includes("memory-match.js?v=nopic1"));
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
