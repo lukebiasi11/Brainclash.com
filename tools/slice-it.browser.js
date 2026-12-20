@@ -141,6 +141,9 @@ async function ev(cdp, expression, ms) {
   const afterRelease = await ev(cdp, `(() => { const body = document.querySelector(".game-body"); const hook = body && body._slice; return { confirmed: !!(hook && hook.confirmed), result: !document.querySelector(".si-result").hidden, confirmDisabled: document.querySelector(".si-confirm").disabled, line: !!(hook && hook.line), text: document.body.innerText }; })()`);
   if (afterRelease.line && !afterRelease.confirmed && !afterRelease.result && afterRelease.confirmDisabled === false) pass("releasing the mouse leaves the line adjustable and does not submit");
   else fail("release does not submit", afterRelease);
+  const unconfirmedPaint = await ev(cdp, `(() => { const svg = document.querySelector(".si-svg"); const lines = [...svg.querySelectorAll("line")]; const circles = [...svg.querySelectorAll("circle")]; const line = lines[0]; return { circles: circles.length, lines: lines.length, dash: line ? line.getAttribute("stroke-dasharray") : null, stroke: line ? line.getAttribute("stroke") : null }; })()`);
+  if (unconfirmedPaint.circles === 0 && unconfirmedPaint.lines === 1 && unconfirmedPaint.dash === "3 2" && unconfirmedPaint.stroke === "#f43f5e") pass("unconfirmed cut is a dotted line with no endpoint circles");
+  else fail("unconfirmed dotted line", unconfirmedPaint);
 
   await drag(box.l + box.w * 0.25, box.t + box.h * 0.45, box.l + box.w * 0.75, box.t + box.h * 0.48);
   await sleep(200);

@@ -24,13 +24,14 @@
   const CAP = 750;
   const LEVELS = ["Easy", "Medium", "Hard", "Expert"];
   const LEVELS_ES = ["Fácil", "Media", "Difícil", "Experta"];
-  // Harder than the first draft: notched, uneven, and not mirror-symmetric.
+  // Round 1 stays the notched opener. Rounds 2–4 are more irregular or concave
+  // so a 50/50 cut is less obvious. Later rounds stay harder than earlier ones.
   // Each still has straight cuts that split the area in half.
   const SHAPES = [
     [[0.3, 0.5], [5.6, 0.3], [6.5, 1.6], [4.6, 2.1], [3.2, 1.5], [3.5, 3.4], [5.8, 3.9], [4.4, 5.5], [1.1, 5.1], [0.2, 3.3], [1.7, 2.5], [0.4, 1.7]],
-    [[0.5, 1.4], [2.0, 0.2], [4.8, 0.5], [6.7, 1.9], [5.6, 3.1], [6.5, 4.7], [3.6, 5.5], [2.4, 4.1], [3.3, 3.0], [1.1, 3.3], [0.2, 2.4]],
-    [[0.2, 2.2], [2.2, 0.2], [3.8, 1.5], [6.6, 0.5], [6.1, 2.4], [4.6, 2.0], [5.5, 4.5], [3.1, 5.5], [1.5, 4.1], [2.7, 3.1], [0.3, 3.6]],
-    [[0.4, 4.9], [0.5, 2.4], [1.7, 2.8], [2.1, 0.3], [3.5, 1.9], [5.1, 0.2], [5.3, 2.5], [6.6, 1.5], [6.3, 4.0], [4.5, 5.3], [2.7, 4.3], [1.5, 5.5]]
+    [[0.3, 1.9], [1.5, 0.3], [3.8, 0.35], [4.2, 1.7], [6.7, 1.15], [6.55, 2.55], [4.5, 2.85], [5.5, 5.45], [2.5, 5.5], [2.15, 3.7], [0.35, 4.15]],
+    [[0.35, 0.4], [6.55, 0.5], [6.6, 1.85], [3.05, 1.7], [2.85, 3.55], [5.15, 3.7], [6.5, 5.5], [1.9, 5.5], [0.3, 4.35], [1.7, 3.55], [0.4, 2.2]],
+    [[0.4, 5.35], [0.3, 2.7], [1.7, 3.2], [1.35, 0.35], [3.05, 1.9], [4.55, 0.25], [4.2, 2.05], [6.65, 0.85], [5.4, 2.85], [6.55, 4.15], [4.55, 4.05], [5.15, 5.45], [3.15, 4.55], [2.35, 5.5], [1.45, 4.25]]
   ];
   // Worked example only. Not one of the four scored shapes.
   const EXAMPLE = {
@@ -211,12 +212,6 @@
               "stroke-dasharray": locked ? "" : "3 2",
               "stroke-linecap": "round"
             }));
-            if (!locked) {
-              [a, b].forEach(pt => {
-                const s = toSvg(pt);
-                svg.append(svgEl("circle", { cx: s[0], cy: s[1], r: "2.4", fill: "#fff", stroke: "#f43f5e", "stroke-width": "1.1" }));
-              });
-            }
           }
         };
 
