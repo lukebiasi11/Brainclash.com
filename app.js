@@ -62,8 +62,11 @@ function eagleDay(key) {
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
+function cityStreetDay(key) {
+  return !!(key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key));
+}
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key)));
 }
 // Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
@@ -74,11 +77,11 @@ function sliceItDay(key) {
   return !!(key && window.SliceIt && typeof SliceIt.on === "function" && SliceIt.on(key));
 }
 // English name of the game that follows the riddle (pass through tr() to show it).
-function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
+function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
-  if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "City Street";
+  if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
   return isBrainTeaserDay(key) ? "Brain Teaser" : "Think Fast";
 }
@@ -605,7 +608,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
-  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key) || sliceItDay(key))) return 1000;
+  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key) || sliceItDay(key) || cityStreetDay(key))) return 1000;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -1037,6 +1040,7 @@ function introTypeFor(i) {
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
+  if (slot === "city" && riddleDay(session.key)) return "think:riddle-city";
   if (slot === "eagle" && pathRecallDay(session.key)) return "think:path";
   return "think:" + slot;
 }
@@ -1058,7 +1062,7 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule" && type !== "think:riddle-slice") || !riddleDay(session && session.key)) return null;
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule" && type !== "think:riddle-slice" && type !== "think:riddle-city") || !riddleDay(session && session.key)) return null;
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
   if (part1Type(session.key) === "sequence") return { tag: "One number sequence, then a game.",
     rule: tr("Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
@@ -1100,6 +1104,8 @@ function riddleIntroText() {
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
     tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
   if (eagleDay(session.key)) return tr(part1Type(session.key) === "guesstimate" ? "First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Brain Teaser, worth up to {2} points." : "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Brain Teaser, worth up to {2} points.", r, THINK_SECS, g) + " " + eagleGameRules();
+  if (cityStreetDay(session.key)) return tr("First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then City Street, worth up to {2} points.", r, THINK_SECS, g) + " " +
+    tr(window.CityStreet && CityStreet.introFor ? CityStreet.introFor(session.key) : "");
   if (part1Type(session.key) === "guesstimate") return tr("First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
     tr("Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points."));
@@ -3251,18 +3257,33 @@ function runPerceptionGame(plan, part1Earned) {
   }
 }
 function thinkFastCityStreet() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to City Street (no part 1). Inert without ?preview=.
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runCityGame(plan, 0);
+  if (plan) return thinkFastPart1(plan, earned => runCityGame(plan, earned));
+  return runCityGame(null, 0);
+}
+function runCityGame(plan, part1Earned) {
+  const base = plan ? part1Earned : 0;
+  slotBank = base;
   try {
   const run = CityStreet.run({
     seed: "citystreet|" + session.key,
     day: session.key,
+    gamePts: plan ? plan.gamePts : undefined,
     tr: tr,
     skipHowto: introNoHowto,
     screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session && session.key)), sub),
     actionBar: actionBar,
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
-    onRound: track,
-    onDone: (total, detail, body) => catDone(body, total, detail)
+    onRound: plan ? trackQuiet : track,
+    onDone: (total, detail, body) => {
+      if (!plan) return catDone(body, total, detail);
+      catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+      const card = body.querySelector(".cat-score");
+      if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
+    }
   });
   if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
   } catch (e) {

@@ -302,7 +302,15 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function on(key) { return !!specFor(key); }
+  function draftDec21Preview() {
+    if (!root || !root.DRAFT_DEC21) return false;
+    const loc = root.location || {};
+    const search = loc.search || "";
+    const path = loc.pathname || "";
+    return /[?&]preview=2026-12-21\b/.test(search) || /admin\.html$/i.test(path);
+  }
+  // Preview-only Monday uses City Street instead of Track the Dot. Live Monday still follows the fallback spec.
+  function on(key) { if (key === "2026-12-21" && draftDec21Preview()) return false; return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
     const pts = POINTS.slice();

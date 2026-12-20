@@ -38,16 +38,16 @@
         kind: "celebrity",
         visual: "🏆",
         pairScoring: true,
-        q: "Put these NBA franchises in order of the year each won its first championship, earliest first. Count every title in that franchise's history, including championships won before a move or a name change.",
+        q: "Starting in 2019, put these consecutive NBA champions in order from earliest to most recent.",
         items: [
-          "Golden State Warriors",
+          "Toronto Raptors",
           "Los Angeles Lakers",
           "Milwaukee Bucks",
-          "Toronto Raptors",
+          "Golden State Warriors",
           "Denver Nuggets"
         ],
         hint: HINT_ORDER,
-        explain: "Count each franchise's first title, including earlier cities and names. The Golden State Warriors franchise first won in 1947 as the Philadelphia Warriors. The Los Angeles Lakers franchise first won in 1949 as the Minneapolis Lakers. The Milwaukee Bucks first won in 1971, the Toronto Raptors in 2019, and the Denver Nuggets in 2023 (NBA.com list of champions; NBA.com franchise title counts)."
+        explain: "The consecutive NBA champions from 2019 through 2023 are the Toronto Raptors (2019), Los Angeles Lakers (2020), Milwaukee Bucks (2021), Golden State Warriors (2022), and Denver Nuggets (2023) (NBA.com list of champions)."
       },
       {
         type: "reveal",
@@ -55,9 +55,9 @@
         visual: "🎬",
         prompt: "Name this actor from his career clues.",
         clues: [
-          "Before he was famous, he worked as a dancer in New York and later served as a radar technician in the U.S. Air Force.",
-          "He played Red, a longtime inmate, in The Shawshank Redemption, and Lucius Fox in Christopher Nolan's Batman films.",
-          "He won the Oscar for Best Supporting Actor for Million Dollar Baby, and his deep voice is famous from narrating films such as March of the Penguins."
+          "He played Red, a longtime inmate, in The Shawshank Redemption.",
+          "He played Lucius Fox in Christopher Nolan's Batman films.",
+          "His famous deep voice is known from narrating March of the Penguins and from his unmistakable voiceover work."
         ],
         answer: "Morgan Freeman",
         accept: [
@@ -79,7 +79,7 @@
           "james earl jones",
           "morgan freeman jr"
         ],
-        explain: "Morgan Freeman worked as a dancer and later as a U.S. Air Force radar technician, played Red in The Shawshank Redemption (1994) and Lucius Fox in Christopher Nolan's Batman films, won the Best Supporting Actor Oscar for Million Dollar Baby (2005), and narrated March of the Penguins (Academy of Motion Picture Arts and Sciences; Wikipedia)."
+        explain: "Morgan Freeman played Red in The Shawshank Redemption (1994) and Lucius Fox in Christopher Nolan's Batman films, and his deep voice is famous from narrating March of the Penguins and other voiceover work (Wikipedia)."
       },
       {
         type: "match",
@@ -143,16 +143,16 @@
         why: "Chinatown was directed by Roman Polanski; Psycho, Vertigo and North by Northwest were directed by Alfred Hitchcock"
       },
       {
-        words: ["Vienna", "Budapest", "Belgrade", "Prague"],
-        odd: 3,
-        prompt: "Which of these capital cities is NOT on the Danube?",
-        why: "Prague is on the Vltava; Vienna, Budapest and Belgrade are on the Danube, as is Bratislava"
+        words: ["China", "United Kingdom", "Germany", "France"],
+        odd: 2,
+        prompt: "Which of these countries is NOT a permanent member of the UN Security Council?",
+        why: "Germany is not a permanent member; China, the United Kingdom and France are, along with Russia and the United States (United Nations)"
       },
       {
-        words: ["Genesis", "Exodus", "Joshua", "Leviticus"],
+        words: ["Vitamin A", "Vitamin D", "Vitamin C", "Vitamin E"],
         odd: 2,
-        prompt: "Which of these is NOT one of the five books of the Torah?",
-        why: "Joshua comes after the Torah; Genesis, Exodus and Leviticus are three of its five books, along with Numbers and Deuteronomy"
+        prompt: "Which of these is NOT a fat-soluble vitamin?",
+        why: "Vitamin C dissolves in water; vitamins A, D and E are fat-soluble, as is vitamin K (NIH Office of Dietary Supplements)"
       }
     ]
   };
@@ -177,25 +177,25 @@
     },
     sports: [
       {
-        q: "Ordena estas franquicias de la NBA según el año en que cada una ganó su primer campeonato, de la más antigua a la más reciente. Cuenta todos los títulos de la historia de cada franquicia, incluidos los ganados antes de un traslado o un cambio de nombre.",
+        q: "A partir de 2019, ordena a estos campeones consecutivos de la NBA del más antiguo al más reciente.",
         items: [
-          "Golden State Warriors",
+          "Toronto Raptors",
           "Los Angeles Lakers",
           "Milwaukee Bucks",
-          "Toronto Raptors",
+          "Golden State Warriors",
           "Denver Nuggets"
         ],
         hint: HINT_ORDER,
-        explain: "Cuenta el primer título de cada franquicia, incluidas ciudades y nombres anteriores. La franquicia de los Golden State Warriors ganó por primera vez en 1947 como Philadelphia Warriors. La de los Los Angeles Lakers ganó por primera vez en 1949 como Minneapolis Lakers. Los Milwaukee Bucks ganaron por primera vez en 1971, los Toronto Raptors en 2019 y los Denver Nuggets en 2023 (lista de campeones de NBA.com; recuento de títulos por franquicia de NBA.com)."
+        explain: "Los campeones consecutivos de la NBA de 2019 a 2023 son los Toronto Raptors (2019), Los Angeles Lakers (2020), Milwaukee Bucks (2021), Golden State Warriors (2022) y Denver Nuggets (2023) (lista de campeones de NBA.com)."
       },
       {
         prompt: "Identifica a este actor por las pistas de su carrera.",
         clues: [
-          "Antes de ser famoso, trabajó como bailarín en Nueva York y más tarde sirvió como técnico de radar en la Fuerza Aérea de EE. UU.",
-          "Interpretó a Red, un preso de muchos años, en The Shawshank Redemption (Cadena perpetua), y a Lucius Fox en las películas de Batman de Christopher Nolan.",
-          "Ganó el Óscar a Mejor Actor de Reparto por Million Dollar Baby, y su voz grave es famosa por narrar películas como La marcha de los pingüinos."
+          "Interpretó a Red, un preso de muchos años, en The Shawshank Redemption (Cadena perpetua).",
+          "Interpretó a Lucius Fox en las películas de Batman de Christopher Nolan.",
+          "Su famosa voz grave se conoce por narrar La marcha de los pingüinos y por su inconfundible trabajo de voz en off."
         ],
-        explain: "Morgan Freeman trabajó como bailarín y más tarde como técnico de radar de la Fuerza Aérea de EE. UU., interpretó a Red en The Shawshank Redemption (1994) y a Lucius Fox en las películas de Batman de Christopher Nolan, ganó el Óscar a Mejor Actor de Reparto por Million Dollar Baby (2005) y narró La marcha de los pingüinos (Academia de Cine; Wikipedia)."
+        explain: "Morgan Freeman interpretó a Red en The Shawshank Redemption (Cadena perpetua, 1994) y a Lucius Fox en las películas de Batman de Christopher Nolan, y su voz grave es famosa por narrar La marcha de los pingüinos y otros trabajos de voz en off (Wikipedia)."
       },
       {
         q: "Relaciona a cada banda con su éxito.",
@@ -255,16 +255,16 @@
         why: "Chinatown fue dirigida por Roman Polanski; Psicosis, Vértigo y Con la muerte en los talones fueron dirigidas por Alfred Hitchcock"
       },
       {
-        words: ["Viena", "Budapest", "Belgrado", "Praga"],
-        odd: 3,
-        prompt: "¿Cuál de estas capitales NO está a orillas del Danubio?",
-        why: "Praga está a orillas del Moldava; Viena, Budapest y Belgrado están a orillas del Danubio, igual que Bratislava"
+        words: ["China", "Reino Unido", "Alemania", "Francia"],
+        odd: 2,
+        prompt: "¿Cuál de estos países NO es miembro permanente del Consejo de Seguridad de la ONU?",
+        why: "Alemania no es miembro permanente; China, el Reino Unido y Francia sí lo son, junto con Rusia y Estados Unidos (Naciones Unidas)"
       },
       {
-        words: ["Génesis", "Éxodo", "Josué", "Levítico"],
+        words: ["Vitamina A", "Vitamina D", "Vitamina C", "Vitamina E"],
         odd: 2,
-        prompt: "¿Cuál de estos NO es uno de los cinco libros de la Torá?",
-        why: "Josué viene después de la Torá; Génesis, Éxodo y Levítico son tres de sus cinco libros, junto con Números y Deuteronomio"
+        prompt: "¿Cuál de estas NO es una vitamina liposoluble?",
+        why: "La vitamina C se disuelve en agua; las vitaminas A, D y E son liposolubles, igual que la vitamina K (Oficina de Suplementos Dietéticos de los NIH)"
       }
     ]
   };
