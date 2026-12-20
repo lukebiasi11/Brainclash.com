@@ -52,13 +52,14 @@ t("preview Monday timeline years and theme", [set.history.theme, set.history.eve
 t("preview Spotlight 1 asks for first franchise titles", [/first championship/.test(set.sports[0].q), /franchise/.test(set.sports[0].q), set.sports[0].items.join(" | "), /Philadelphia Warriors/.test(set.sports[0].explain), /Minneapolis Lakers/.test(set.sports[0].explain)].join(" | "), "true | true | Golden State Warriors | Los Angeles Lakers | Milwaukee Bucks | Toronto Raptors | Denver Nuggets | true | true");
 t("preview Spotlight 2 is Morgan Freeman, not Viola Davis or recent career-clue answers", [set.sports[1].answer, set.sports[1].clues.length, /Viola|Jimmy Butler|McConaughey|Springsteen|Ed Sheeran|Zendaya/.test(JSON.stringify(set.sports[1]))].join(" | "), "Morgan Freeman | 3 | false");
 t("preview Spotlight 3 has five pairs including Blink-182 and Green Day, not Fall Out Boy", [set.sports[2].left.join(" | "), set.sports[2].left.length, set.sports[2].right.length, set.sports[2].pairs.length, /Fall Out Boy/.test(JSON.stringify(set.sports[2])), set.sports[2].right[set.sports[2].pairs[3]], set.sports[2].right[set.sports[2].pairs[4]]].join(" || "), "Imagine Dragons | Twenty One Pilots | Panic! at the Disco | Blink-182 | Green Day || 5 || 5 || 5 || false || All the Small Things || Boulevard of Broken Dreams");
-t("preview Imposter uses harder Which is NOT prompts and is not the easy reserve set", [set.oddOneOut.length, set.oddOneOut.every(p => /^Which /.test(p.prompt) && /NOT/.test(p.prompt)), set.oddOneOut.map(p => p.words[p.odd]).join(" | "), /Potato|Monday|Green|Jupiter|Honesty|Aorta|George Washington/.test(JSON.stringify(set.oddOneOut))].join(" || "), "8 || true || Slovenia | Sulfur | Parthenon | Denmark | Sciatic | La La Land | Prague | Cochlea || false");
+t("preview Imposter uses harder Which is NOT prompts and is not the easy reserve set", [set.oddOneOut.length, set.oddOneOut.every(p => /^Which /.test(p.prompt) && /NOT/.test(p.prompt)), set.oddOneOut.map(p => p.words[p.odd]).join(" | "), /Potato|Monday|Green|Jupiter|Honesty|Aorta|George Washington/.test(JSON.stringify(set.oddOneOut))].join(" || "), "8 || true || Slovenia | Austria | Athena | Denmark | Sciatic | Chinatown | Prague | Hades || false");
+t("preview Imposter does not reuse the flagged near-repeats", /halogen|Seven Wonders|Best Picture|Moonlight|La La Land|middle ear|Cochlea|Sulfur|Parthenon/.test(JSON.stringify(set.oddOneOut)), false);
 t("preview Think Fast part 1 is the octopus guesstimate at 250, not a monument", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").guess.q, preview.ThinkRiddle.plan(D, "en").guess.answer, /Rushmore|Liberty|Empire State|Gateway Arch|equator/.test(preview.ThinkRiddle.plan(D, "en").guess.q)].join(" | "), "guesstimate | 250 | 750 | Guesstimate: How many hearts does an octopus have? | 3 | false");
 t("preview part 2 stays Track the Dot", [preview.FallbackDay.game(D), preview.EagleEye.on(D), preview.EagleEye.dotsOnly(D)].join(" | "), "dots | true | true");
 
 const setEs = previewEs.BCDaily.getDailySet(D);
 t("Spanish preview pins, theme, Spotlight and Imposter", [setEs.worldRush.pins[1].name, setEs.history.theme, /primer campeonato/.test(setEs.sports[0].q), setEs.sports[1].prompt, setEs.sports[2].left[3], setEs.oddOneOut[0].prompt, previewEs.ThinkRiddle.plan(D, "es").guess.q].join(" | "), "Oslo, Noruega | Guerras desde Corea hasta Ucrania | true | Identifica a este actor por las pistas de su carrera. | Blink-182 | ¿Cuál de estos países NO tiene frontera con Suiza? | Estimación: ¿Cuántos corazones tiene un pulpo?");
-t("Spanish preview Imposter odd answers match the English set", setEs.oddOneOut.map(p => p.words[p.odd]).join(" | "), "Eslovenia | Azufre | Partenón | Dinamarca | Ciático | La La Land | Praga | Cóclea");
+t("Spanish preview Imposter odd answers match the English set", setEs.oddOneOut.map(p => p.words[p.odd]).join(" | "), "Eslovenia | Austria | Atenea | Dinamarca | Ciático | Chinatown | Praga | Hades");
 t("Spanish live Monday is still the reserve nose guesstimate", liveEs.ThinkRiddle.plan(D, "es").guess.q, "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?");
 
 const A = preview.Answers;
@@ -78,7 +79,7 @@ t("Oslo was never served on a live day from launch through Dec 22", (() => {
 t("DAY_OVERRIDES still has no Monday pin", live.DAY_OVERRIDES[D] == null, true);
 t("index loads the draft file only as a preview overlay, after fallback and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec21.js?v=dec21e") && index.indexOf("draft-dec21.js") > index.indexOf("fallback-day.js") && index.indexOf("draft-dec21.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec21.js?v=dec21f") && index.indexOf("draft-dec21.js") > index.indexOf("fallback-day.js") && index.indexOf("draft-dec21.js") < index.indexOf("app.js?");
 })(), true);
 
 if (fail) process.exitCode = 1;

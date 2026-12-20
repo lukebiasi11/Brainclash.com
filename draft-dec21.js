@@ -113,16 +113,16 @@
         why: "Slovenia does not border Switzerland; Austria, Liechtenstein and Italy do, along with France and Germany (Swiss Federal Department of Foreign Affairs; swisstopo)"
       },
       {
-        words: ["Fluorine", "Chlorine", "Bromine", "Sulfur"],
-        odd: 3,
-        prompt: "Which of these is NOT a halogen?",
-        why: "Sulfur is a chalcogen; fluorine, chlorine and bromine are halogens, along with iodine and astatine"
+        words: ["Finland", "Sweden", "Austria", "Norway"],
+        odd: 2,
+        prompt: "Which of these countries is NOT a member of NATO?",
+        why: "Austria is not in NATO; Finland joined in 2023, Sweden in 2024, and Norway was a founding member in 1949 (NATO)"
       },
       {
-        words: ["Statue of Zeus", "Temple of Artemis", "Parthenon", "Mausoleum at Halicarnassus"],
+        words: ["Calliope", "Clio", "Athena", "Terpsichore"],
         odd: 2,
-        prompt: "Which of these is NOT one of the Seven Wonders of the Ancient World?",
-        why: "The Parthenon is a famous Athenian temple, but it was not one of the Seven Wonders; the Statue of Zeus, the Temple of Artemis and the Mausoleum at Halicarnassus were, along with the Great Pyramid, the Hanging Gardens, the Colossus of Rhodes and the Lighthouse of Alexandria"
+        prompt: "Which of these is NOT one of the nine Muses?",
+        why: "Athena is a goddess, not a Muse; Calliope, Clio and Terpsichore are three of the nine Muses"
       },
       {
         words: ["Finland", "Portugal", "Denmark", "Greece"],
@@ -137,10 +137,10 @@
         why: "The sciatic nerve leaves the lower spine; the optic, vagus and trigeminal nerves are cranial nerves"
       },
       {
-        words: ["Moonlight", "The Godfather", "No Country for Old Men", "La La Land"],
-        odd: 3,
-        prompt: "Which of these films did NOT win the Academy Award for Best Picture?",
-        why: "La La Land was briefly announced in error, but Moonlight won Best Picture; The Godfather and No Country for Old Men also won (Academy of Motion Picture Arts and Sciences)"
+        words: ["Psycho", "Vertigo", "Chinatown", "North by Northwest"],
+        odd: 2,
+        prompt: "Which of these films was NOT directed by Alfred Hitchcock?",
+        why: "Chinatown was directed by Roman Polanski; Psycho, Vertigo and North by Northwest were directed by Alfred Hitchcock"
       },
       {
         words: ["Vienna", "Budapest", "Belgrade", "Prague"],
@@ -149,10 +149,10 @@
         why: "Prague is on the Vltava; Vienna, Budapest and Belgrade are on the Danube, as is Bratislava"
       },
       {
-        words: ["Malleus", "Incus", "Cochlea", "Stapes"],
+        words: ["Zeus", "Hera", "Hades", "Poseidon"],
         odd: 2,
-        prompt: "Which of these is NOT one of the three bones of the middle ear?",
-        why: "The cochlea is in the inner ear; the malleus, incus and stapes are the three middle-ear bones"
+        prompt: "Which of these is NOT one of the twelve Olympian gods?",
+        why: "Hades ruled the underworld and was not counted among the twelve Olympians; Zeus, Hera and Poseidon were"
       }
     ]
   };
@@ -225,16 +225,16 @@
         why: "Eslovenia no limita con Suiza; Austria, Liechtenstein e Italia sí, junto con Francia y Alemania (Departamento Federal de Asuntos Exteriores de Suiza; swisstopo)"
       },
       {
-        words: ["Flúor", "Cloro", "Bromo", "Azufre"],
-        odd: 3,
-        prompt: "¿Cuál de estos NO es un halógeno?",
-        why: "El azufre es un calcógeno; el flúor, el cloro y el bromo son halógenos, junto con el yodo y el astato"
+        words: ["Finlandia", "Suecia", "Austria", "Noruega"],
+        odd: 2,
+        prompt: "¿Cuál de estos países NO es miembro de la OTAN?",
+        why: "Austria no está en la OTAN; Finlandia ingresó en 2023, Suecia en 2024 y Noruega fue miembro fundador en 1949 (OTAN)"
       },
       {
-        words: ["Estatua de Zeus", "Templo de Artemisa", "Partenón", "Mausoleo de Halicarnaso"],
+        words: ["Calíope", "Clío", "Atenea", "Terpsícore"],
         odd: 2,
-        prompt: "¿Cuál de estos NO es una de las siete maravillas del mundo antiguo?",
-        why: "El Partenón es un templo famoso de Atenas, pero no fue una de las siete maravillas; la Estatua de Zeus, el Templo de Artemisa y el Mausoleo de Halicarnaso sí lo fueron, junto con la Gran Pirámide, los Jardines Colgantes, el Coloso de Rodas y el Faro de Alejandría"
+        prompt: "¿Cuál de estas NO es una de las nueve musas?",
+        why: "Atenea es una diosa, no una musa; Calíope, Clío y Terpsícore son tres de las nueve musas"
       },
       {
         words: ["Finlandia", "Portugal", "Dinamarca", "Grecia"],
@@ -249,10 +249,10 @@
         why: "El nervio ciático sale de la parte baja de la columna; el óptico, el vago y el trigémino son nervios craneales"
       },
       {
-        words: ["Moonlight", "El Padrino", "No es país para viejos", "La La Land"],
-        odd: 3,
-        prompt: "¿Cuál de estas películas NO ganó el Óscar a Mejor Película?",
-        why: "La La Land se anunció por error un momento, pero Moonlight ganó el Óscar a Mejor Película; El Padrino y No es país para viejos también lo ganaron (Academia de Cine)"
+        words: ["Psicosis", "Vértigo", "Chinatown", "Con la muerte en los talones"],
+        odd: 2,
+        prompt: "¿Cuál de estas películas NO fue dirigida por Alfred Hitchcock?",
+        why: "Chinatown fue dirigida por Roman Polanski; Psicosis, Vértigo y Con la muerte en los talones fueron dirigidas por Alfred Hitchcock"
       },
       {
         words: ["Viena", "Budapest", "Belgrado", "Praga"],
@@ -261,10 +261,10 @@
         why: "Praga está a orillas del Moldava; Viena, Budapest y Belgrado están a orillas del Danubio, igual que Bratislava"
       },
       {
-        words: ["Martillo", "Yunque", "Cóclea", "Estribo"],
+        words: ["Zeus", "Hera", "Hades", "Poseidón"],
         odd: 2,
-        prompt: "¿Cuál de estos NO es uno de los tres huesos del oído medio?",
-        why: "La cóclea está en el oído interno; el martillo, el yunque y el estribo son los tres huesos del oído medio"
+        prompt: "¿Cuál de estos NO es uno de los doce dioses olímpicos?",
+        why: "Hades gobernaba el inframundo y no se contaba entre los doce olímpicos; Zeus, Hera y Poseidón sí"
       }
     ]
   };
