@@ -1,9 +1,12 @@
 /* Daily Gauntlet — lenient typed-answer checking (shared by app.js and tools/answers.test.js).
    checkAnswer(input, answers, { aliases, wrong, noSurname, person, q, given, exactOnly }) -> true/false
-   Order: explicit answer/alias -> listed wrong -> unit-aware number -> nickname/surname -> typo (never toward a wrong).
+   matchAnswer(...) -> { ok, corrected, canonical } so a close spelling can show the official answer.
+   Order: explicit answer/alias -> listed wrong -> unit-aware number -> nickname/surname -> typo / close spelling (never toward a wrong).
    - answers : accepted spellings from content.js (unchanged format)
    - aliases : OPTIONAL extra accepted spellings (nicknames, abbreviations, other languages)
-   - wrong   : OPTIONAL known wrong answers / MC options; typo tolerance never lands on these */
+   - wrong   : OPTIONAL known wrong answers / MC options; typo tolerance never lands on these
+   Close spelling (Dec 20): keep the Damerau-Levenshtein band, also compare the un-nicknamed spelling,
+   and for names/words of 8+ letters fold augh/ough/aug, silent gh, and ey/ay/ie endings before measuring. */
 (function (root) {
   "use strict";
   const ARTICLE = /^(the|a|an|el|la|los|las) /;  // nov2es: Spanish articles too (applied to input AND answers, after accents are stripped)
@@ -115,6 +118,48 @@
     return d[a.length][b.length];
   }
   const allowed = len => len <= 3 ? 0 : len <= 7 ? 1 : 2;
+  // Long-name fold: McCaughnhey / McCaughney land 1 edit from McConaughey after augh→o and ey→y.
+  function spellFold(s) {
+    s = String(s || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (!s) return "";
+    s = s.replace(/^mac/, "mc");
+    s = s.replace(/augh/g, "o").replace(/ough/g, "o").replace(/aug/g, "o");
+    s = s.replace(/gh/g, "").replace(/ph/g, "f").replace(/ck/g, "k");
+    return s.replace(/(ey|ay|ie)$/g, "y");
+  }
+  // Distance if `a` is a close spelling of `b`, else Infinity. Short-word first-letter and nearMiss guards stay.
+  function closeDist(a, b) {
+    if (!a || !b) return Infinity;
+    if (a === b) return 0;
+    if (a[0] !== b[0] && Math.min(a.length, b.length) < 6) return Infinity;
+    const dist = dl(a, b);
+    if (dist <= allowed(Math.min(a.length, b.length)) && !nearMiss(a, b)) return dist;
+    // Phonetic fold is only for long names whose spelling actually changed under the fold
+    // (augh/ough/gh/ey). nearMiss stays on the raw strings so Slovakia/Slovenia stay distinct.
+    if (Math.min(a.length, b.length) >= 8 && Math.abs(a.length - b.length) <= 2 && a[0] === b[0]) {
+      const fa = spellFold(a), fb = spellFold(b);
+      if (fa && fb && fa[0] === fb[0] && (fa !== a || fb !== b)) {
+        const fd = dl(fa, fb);
+        if (fd <= 1) return Math.max(1, fd);
+      }
+    }
+    return Infinity;
+  }
+  function closeName(typed, target) {
+    const a = String(typed || "").replace(/ /g, ""), b = String(target || "").replace(/ /g, "");
+    let best = closeDist(a, b);
+    const tw = String(typed || "").split(" ").filter(Boolean), gw = String(target || "").split(" ").filter(Boolean);
+    if (tw.length >= 2 && tw.length === gw.length) {
+      let worst = 0, ok = true;
+      for (let i = 0; i < tw.length; i++) {
+        const d = closeDist(tw[i], gw[i]);
+        if (!isFinite(d)) { ok = false; break; }
+        worst = Math.max(worst, d);
+      }
+      if (ok) best = Math.min(best, worst);
+    }
+    return best;
+  }
   // Different real words that differ only at the END of a short word (iran/iraq) or by a swapped-in suffix
   // (austria/australia) are distinct answers, not typos.
   function nearMiss(a, b) {
@@ -187,53 +232,57 @@
       if (d && d.dim === dim) bases.push(d.base); else if (p.q && !p.q.money && unitBase != null && !d) bases.push(p.q.n * unitBase); });
     return { dim, bases };
   }
-  function checkAnswer(input, answers, opts) {
+  function matchAnswer(input, answers, opts) {
+    const no = { ok: false, corrected: false, canonical: "" };
     opts = opts || {};
+    const listed = [].concat(answers || []).filter(x => x != null && String(x).trim());
     const good = [].concat(answers || [], opts.aliases || []).filter(x => x != null && String(x).trim());
-    const v = norm(input); if (!v) return false;
+    const canonical = listed[0] ? String(listed[0]).trim() : (good[0] ? String(good[0]).trim() : "");
+    const yes = corrected => ({ ok: true, corrected: !!corrected, canonical });
+    const v = norm(input); if (!v) return no;
     const goodN = good.map(norm);
     // Anything content lists explicitly (answer or alias) is always accepted, ambiguous surnames included.
-    if (goodN.includes(v)) return true;
+    if (goodN.includes(v)) return yes(false);
     // dec9c: if an answer is a hyphenated "a-"/"an-" token ("A-Rod" -> "arod"), a typed spaced "a rod" (which norm()
     // reduces to "rod") also counts. Only runs when some answer/alias is such a token, so other items are untouched.
     if (good.some(isLeadHyphenToken)) {
       const glued = articleVariants(input);
-      if (glued.length && glued.some(g => goodN.includes(g))) return true;
+      if (glued.length && glued.some(g => goodN.includes(g))) return yes(false);
     }
     // Known wrong answers are checked BEFORE numbers, nicknames and typos ("mick schumacher" stays wrong).
     const wrongN = [].concat(opts.wrong || []).map(norm).filter(w => w && !goodN.includes(w));
-    if (wrongN.includes(v)) return false;
+    if (wrongN.includes(v)) return no;
     // given and exactOnly are the same exact-only list (first names). They match after norm()
     // and are removed from the typo list, so "muhamma" is not a typo of "Muhammad".
     const exactOnly = [].concat(opts.given || [], opts.exactOnly || []).map(norm).filter(g => g && !wrongN.includes(g));
     const exactSet = new Set(exactOnly);
-    if (exactSet.has(v)) return true;
+    if (exactSet.has(v)) return yes(false);
     // Units with a dimension: an explicit unit must match the expected dimension ("70 percent" for a count, "15 minutes"
     // for money -> wrong); same dimension compares converted values ("900 seconds" = "15 minutes"). Bare numbers fall through.
     const textOnly = !!opts.textOnly;   // content flag: no number parsing at all ("9" is not "N"/"nine")
     if (!textOnly && good.some(isNumeric) && parseQty(input) === null && !/\d/.test(v)) { const fx = fuzzyNumText(input); if (fx !== input && parseQty(fx) !== null) input = fx; }
     if (!textOnly && good.some(g => parseQty(g) || parseDim(g))) {
       const exp = expectedDims(good, opts), vd = parseDim(input, exp.dim), vMoney = (parseQty(input) || {}).money;
-      if (vd && exp.dim && vd.dim !== exp.dim) return false;
-      if (vMoney && exp.dim && exp.dim !== "money" && !(exp.dim === "count" && good.some(g => { const q = parseQty(g); return q && !Number.isInteger(q.n); }))) return false;   // explicit $/dollars/cents/bucks only for money answers (bare counts reject it too)
-      if (vd && vd.dim === exp.dim && exp.dim !== "money") return exp.bases.some(b => Math.abs(b - vd.base) <= 1e-9 * Math.max(1, Math.abs(b))) && !wrongN.some(w => { const wd = parseDim(w, exp.dim); return wd && Math.abs(wd.base - vd.base) < 1e-9; });
+      if (vd && exp.dim && vd.dim !== exp.dim) return no;
+      if (vMoney && exp.dim && exp.dim !== "money" && !(exp.dim === "count" && good.some(g => { const q = parseQty(g); return q && !Number.isInteger(q.n); }))) return no;   // explicit $/dollars/cents/bucks only for money answers (bare counts reject it too)
+      if (vd && vd.dim === exp.dim && exp.dim !== "money") return (exp.bases.some(b => Math.abs(b - vd.base) <= 1e-9 * Math.max(1, Math.abs(b))) && !wrongN.some(w => { const wd = parseDim(w, exp.dim); return wd && Math.abs(wd.base - vd.base) < 1e-9; })) ? yes(false) : no;
     }
     // Numbers: unit-aware value compare; never typo-tolerant. "$5" != "5 cents"; bare "5" != 0.05.
     const vq = textOnly ? null : parseQty(input);
     if (vq !== null) {
       // A wrong entry with the same value and unit kind ("$5" wrong, "5 dollars" typed) is rejected.
-      if (wrongN.some(w => { const wq = parseQty(w); return wq && wq.money === vq.money && numEq(wq.n, vq.n); })) return false;
+      if (wrongN.some(w => { const wq = parseQty(w); return wq && wq.money === vq.money && numEq(wq.n, vq.n); })) return no;
       // Money is normalized to dollars, so "$5" (5) never equals "5 cents" (0.05), and bare "5" never equals 0.05.
       // Cents answers (any listed form carries a cents unit, e.g. bat-and-ball "5" / "5 cents" / "$0.05"):
       // bare "5"/"five" still match the listed bare "5", but a DOLLAR input must equal the cents value in dollars ($0.05).
       const gqs = good.map(parseQty).filter(Boolean), centsAns = gqs.filter(g => g.unit === "cents");
-      if (vq.unit === "usd" && centsAns.length) return centsAns.some(g => numEq(g.n, vq.n)) || gqs.some(g => g.unit === "usd" && numEq(g.n, vq.n));
-      return gqs.some(g => numEq(g.n, vq.n));
+      if (vq.unit === "usd" && centsAns.length) return (centsAns.some(g => numEq(g.n, vq.n)) || gqs.some(g => g.unit === "usd" && numEq(g.n, vq.n))) ? yes(false) : no;
+      return gqs.some(g => numEq(g.n, vq.n)) ? yes(false) : no;
     }
-    if (textOnly ? /\d/.test(v) : (good.some(isNumeric) && /\d/.test(v))) return false;
+    if (textOnly ? /\d/.test(v) : (good.some(isNumeric) && /\d/.test(v))) return no;
     // Names: nickname on the first word ("Mike Jordan" = "Michael Jordan").
     const vc = canonName(v), goodC = goodN.filter(g => !exactSet.has(g)).map(canonName);
-    if (goodC.includes(vc)) return true;
+    if (goodC.includes(vc)) return yes(false);
     // Last name alone ("Barry Bonds" -> "bonds") ONLY when the question is about a person (see isPersonQuestion),
     // never for ambiguous surnames, and never when the question opts out.
     if (!opts.noSurname && isPersonQuestion(opts)) goodN.forEach(g => {
@@ -244,23 +293,33 @@
       }
     });
     // Typos, scaled by length; only for non-numeric answers, and never toward a listed wrong answer.
+    // Compare both the typed spelling and the nickname form, and also the original listed spelling
+    // (Jimmy stays Jimmy here, so "Jimmie Butler" is 2 edits from "Jimmy Butler", not 4 from "James Butler").
     const wrongC = wrongN;
-    const vs = vc.replace(/ /g, "");
-    let best = Infinity, ok = false;
-    goodC.forEach(g => {
-      if (!textOnly && isNumeric(g)) return;
-      // Allowance from the SHORTER string ("mal" vs "mali" gets 0), and on short words the first letter must match
-      // (blocks home/rome); also never accept a typo that is itself the start of a different, longer name
-      // pattern like iran/iraq or austria/australia: a substitution in the last two letters of a short word, or a 2+ letter tail change.
-      const gs = g.replace(/ /g, ""), dist = dl(vs, gs);
-      if (!dist) { ok = true; best = 0; return; }
-      if (vs[0] !== gs[0] && Math.min(vs.length, gs.length) < 6) return;   // short words: first letter must match
-      if (dist <= allowed(Math.min(vs.length, gs.length)) && !nearMiss(vs, gs)) { ok = true; best = Math.min(best, dist); }
+    const typedForms = [v, vc];
+    const cand = [];
+    const seen = new Set();
+    goodN.filter(g => !exactSet.has(g)).concat(goodC).forEach(g => {
+      [g, canonName(g)].forEach(form => { if (form && !seen.has(form)) { seen.add(form); cand.push(form); } });
     });
-    if (!ok) return false;
-    const vr = v.replace(/ /g, "");   // compare the typed form too, so a typo of "mick schumacher" is not rescued by mick->michael
-    return !wrongC.some(w => { const ws = w.replace(/ /g, ""); return Math.min(dl(vs, ws), dl(vr, ws)) <= best; });
+    let best = Infinity, ok = false;
+    cand.forEach(g => {
+      if (!textOnly && isNumeric(g)) return;
+      typedForms.forEach(form => {
+        const dist = closeName(form, g);
+        if (isFinite(dist)) { ok = true; best = Math.min(best, dist); }
+      });
+    });
+    if (!ok) return no;
+    const typedCompact = typedForms.map(s => s.replace(/ /g, ""));
+    const closerWrong = wrongC.some(w => {
+      const ws = w.replace(/ /g, "");
+      return typedForms.some(form => closeName(form, w) <= best) || typedCompact.some(vs => dl(vs, ws) <= best);
+    });
+    if (closerWrong) return no;
+    return yes(true);
   }
+  function checkAnswer(input, answers, opts) { return matchAnswer(input, answers, opts).ok; }
   // ---- Think Fast guesstimates ----
   // Parses an estimate: "1,200", "1.2k", "3 million", "2.5bn", "$40", "40 dollars", "5 cents", "-12", "1/2".
   // Unit-aware for money via parseNum/parseQty: if the expected unit is "cents", dollar input is converted ($0.05 -> 5).
@@ -412,6 +471,6 @@
     if (!(target > 0) || !Number.isFinite(raw)) return 0;
     return Math.min(1000, Math.max(0, Math.round(raw / target * 1000)));
   }
-  const api = { setLang: l => { LANG = l === "es" ? "es" : "en"; }, checkAnswer, parseDim, parseEstimate, closenessScore, yearScore, pairScore, revealScore, sliderScore, splitAccept, typeFitsCategory, sliderStart, sliderStartClose, isPersonQuestion, norm, parseNum, parseQty, dl, NICK, AMBIGUOUS_SURNAMES, ANAGRAM_STRICT_FROM, ANAGRAM_EASED_FROM, ANAGRAM_OLD, ANAGRAM_NEW, anagramMode, anagramStrict, anagramPoints, anagramCommonRaw, anagramScore };
+  const api = { setLang: l => { LANG = l === "es" ? "es" : "en"; }, checkAnswer, matchAnswer, parseDim, parseEstimate, closenessScore, yearScore, pairScore, revealScore, sliderScore, splitAccept, typeFitsCategory, sliderStart, sliderStartClose, isPersonQuestion, norm, parseNum, parseQty, dl, spellFold, NICK, AMBIGUOUS_SURNAMES, ANAGRAM_STRICT_FROM, ANAGRAM_EASED_FROM, ANAGRAM_OLD, ANAGRAM_NEW, anagramMode, anagramStrict, anagramPoints, anagramCommonRaw, anagramScore };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Answers = api;
 })(typeof window !== "undefined" ? window : globalThis);

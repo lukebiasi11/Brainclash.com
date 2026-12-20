@@ -1183,6 +1183,8 @@ function runNext() {
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
   if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  // Preview-only jump to Spotlight Q3 skips the category intro so the McConaughey question is on screen.
+  if (i === 2 && PREVIEW_KEY && session.previewOnly === 3 && /[?&]q=3\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return sports(); }
   catIntro(i, go);
 }
 function catDone(body, score, detail) {
@@ -2401,8 +2403,9 @@ function revealQuestion(body, q, value, seconds, done) {
   function submit() {
     if (over) return;
     if (!input.value.trim()) { input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); return; }
-    const ok = window.Answers.checkAnswer(input.value, [q.answer], opts);
-    if (ok) return end(shown, false);
+    const hit = window.Answers.matchAnswer ? window.Answers.matchAnswer(input.value, [q.answer], opts) : { ok: window.Answers.checkAnswer(input.value, [q.answer], opts), corrected: false };
+    input.dataset.corrected = hit.ok && hit.corrected ? "1" : "";
+    if (hit.ok) return end(shown, false);
     if (shown < clues.length) return advance();
     end(0, false);
   }
@@ -2441,7 +2444,7 @@ function revealQuestion(body, q, value, seconds, done) {
     const ans = titleCase(q.answer || "");
     const ok = !timedOut && stage > 0;
     if (!timedOut) paintTyped(input, ok);
-    answerBanner(body, { ok, answer: ans, timedOut, reveal: !ok, pts, clue: ok ? stage : 0 });
+    answerBanner(body, { ok, answer: ans, timedOut, reveal: !ok, pts, clue: ok ? stage : 0, extra: ok && input.dataset.corrected ? tr("Correct spelling: {0}", ans) : "" });
     if (q.explain) afterBanner(body, h("p", { class: "muted tf-explain" }, showText(q.explain)));
     done(pts);
     fitOver();
@@ -2635,6 +2638,8 @@ function runTypeDemo() {
 function sports() {
   const qs = session.set.sports, vals = [250, 350, 400], labels = ["Easy", tr("Medium"), "Hard"];
   let total = 0, i = 0; const log = [];
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot3&q=3 opens Spotlight question 3. Inert without ?preview=.
+  if (typeof PREVIEW_KEY === "string" && PREVIEW_KEY && session && session.previewOnly === 3 && /[?&]q=3\b/.test(location.search)) i = 2;
   const ask = () => {
     const q = qs[i] || {}, body = screen("🏆 " + tr("Spotlight"), tr("Question {0} of 3 · {1} · {2} pts", i + 1, tr(labels[i]), vals[i]));
     const face = mvpFace(q);
@@ -2690,11 +2695,14 @@ function textQuestion(body, q, answers, value, seconds, done, visual, display, e
     if (skipped) { answerBanner(body, { ok: false, answer: shown, skipped: true, reveal: true, pts: 0 }); note(); done(0); return; }
     if (timedOut === true) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
     // Aliases and typo tolerance come back as a plain correct from checkAnswer. Same green verdict.
-    const ok = window.Answers ? window.Answers.checkAnswer(v || "", answers, { aliases: src && src.aliases, wrong: src && (src.wrong || src.options), noSurname: src && src.noSurname, textOnly: src && src.textOnly, person: src && src.person, given: src && src.given, exactOnly: src && src.exactOnly, q: src && typeof src.q === "string" ? src.q : "" })
-      : answers.some(a => norm(a) === norm(v || ""));
+    // A close spelling that needed correction still gets full points, and the banner shows the official spelling.
+    const ansOpts = { aliases: src && src.aliases, wrong: src && (src.wrong || src.options), noSurname: src && src.noSurname, textOnly: src && src.textOnly, person: src && src.person, given: src && src.given, exactOnly: src && src.exactOnly, q: src && typeof src.q === "string" ? src.q : "" };
+    const hit = window.Answers && window.Answers.matchAnswer ? window.Answers.matchAnswer(v || "", answers, ansOpts)
+      : { ok: window.Answers ? window.Answers.checkAnswer(v || "", answers, ansOpts) : answers.some(a => norm(a) === norm(v || "")), corrected: false };
+    const ok = !!hit.ok;
     if (clock && !ok) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
     paintTyped(input, ok);
-    answerBanner(body, { ok, answer: shown, reveal: !ok, pts: ok ? value : 0 });
+    answerBanner(body, { ok, answer: shown, reveal: !ok, pts: ok ? value : 0, extra: ok && hit.corrected ? tr("Correct spelling: {0}", shown) : "" });
     note();
     done(ok ? value : 0);
   }
@@ -2783,7 +2791,30 @@ function wordFlip() {
 // Listed answers only (slot 2, plus an optional slot 3). Case, punctuation and spaces fold
 // through the same norm used everywhere else. A second listed answer may also be typed as
 // that puzzle's own left+answer or answer+right compound ("rain check", "drop box").
-function bridgeHit(puzzle, raw) {
+function bridgeDict() {
+  const words = Object.values(window.ANAGRAM_SETS || {}).flatMap(s => (s.valid || []).concat(s.common || []));
+  [].concat(window.FLIP_EXTRA_WORDS || []).forEach(w => words.push(w));
+  const C = window.CONTENT || {};
+  (C.wordFlip || []).forEach(day => (day || []).forEach(row => words.push(row && row[0])));
+  (C.wordBridge || []).forEach(day => (day || []).forEach(p => (p || []).forEach(w => words.push(w))));
+  (C.connections || []).forEach(day => ((day && day.groups) || []).forEach(g => (g.words || []).forEach(w => words.push(w))));
+  return new Set(words.map(w => String(w || "").toUpperCase()).filter(Boolean));
+}
+// Word Bridge: only missing/extra letters or an adjacent swap. A substitution often makes a different word (CHECK/CHEEK, LIGHT/NIGHT).
+function bridgeClose(guess, answer) {
+  const a = String(guess || ""), b = String(answer || "");
+  if (!a || !b || a === b) return a === b;
+  if (Math.min(a.length, b.length) <= 3) return false;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a.length !== b.length) {
+    const longer = a.length > b.length ? a : b, shorter = a.length > b.length ? b : a;
+    for (let i = 0; i < longer.length; i++) if (longer.slice(0, i) + longer.slice(i + 1) === shorter) return true;
+    return false;
+  }
+  const d = []; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push(i);
+  return d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]];
+}
+function bridgeExact(puzzle, raw) {
   const v = norm(raw).toUpperCase().replace(/ /g, "");
   if (!v || !puzzle) return false;
   const answers = puzzle.slice(2).filter(s => typeof s === "string" && s.trim()).map(s => norm(s).toUpperCase().replace(/ /g, ""));
@@ -2791,6 +2822,18 @@ function bridgeHit(puzzle, raw) {
   if (answers.length < 2) return false;
   const left = norm(puzzle[0]).toUpperCase().replace(/ /g, ""), right = norm(puzzle[1]).toUpperCase().replace(/ /g, "");
   return answers.some(a => v === left + a || v === a + right);
+}
+function bridgeHit(puzzle, raw) {
+  if (bridgeExact(puzzle, raw)) return true;
+  const v = norm(raw).toUpperCase().replace(/ /g, "");
+  if (!v || !puzzle) return false;
+  const listed = puzzle.slice(2).filter(s => typeof s === "string" && s.trim());
+  const answers = listed.map(s => norm(s).toUpperCase().replace(/ /g, ""));
+  const left = norm(puzzle[0]).toUpperCase().replace(/ /g, ""), right = norm(puzzle[1]).toUpperCase().replace(/ /g, "");
+  // A different real word is not a typo of the missing word (CHECK stays CHECK, not CHEEK).
+  if (v === left || v === right) return false;
+  if (bridgeDict().has(v) && !answers.includes(v)) return false;
+  return answers.some(a => bridgeClose(v, a));
 }
 function wordBridge() {
   const list = session.set.wordBridge;
@@ -2810,7 +2853,7 @@ function wordBridge() {
     if (over || busy) return; // lock during the win animation: a double Enter must not score twice / skip a puzzle
     if (!norm(input.value).replace(/ /g, "")) return;
     // A miss can be retried for points, so the banner does not reveal the missing word.
-    if (bridgeHit(list[i], input.value)) { busy = true; total += val(i); track(total); res[i] = true; paintTyped(input, true); answerBanner(body, { ok: true, quiet: true, pts: val(i) }); puzzle.classList.add("win"); setTimeout(() => { busy = false; if (!body.isConnected) return; puzzle.classList.remove("win"); adv(); }, 300); }
+    if (bridgeHit(list[i], input.value)) { busy = true; total += val(i); track(total); res[i] = true; paintTyped(input, true); const shownWord = String((list[i].slice(2).find(s => typeof s === "string" && s.trim()) || "")).toUpperCase(); answerBanner(body, { ok: true, quiet: true, pts: val(i), extra: bridgeExact(list[i], input.value) ? "" : tr("Correct spelling: {0}", shownWord) }); puzzle.classList.add("win"); setTimeout(() => { busy = false; if (!body.isConnected) return; puzzle.classList.remove("win"); adv(); }, 300); }
     else { paintTyped(input, false); answerBanner(body, { ok: false, reveal: false, quiet: true }); form.classList.add("shake"); setTimeout(() => form.classList.remove("shake"), 400); input.select(); }
   };
   const adv = () => { if (over) return; queue.shift(); if (!queue.length) end(); else draw(); };
