@@ -6,7 +6,10 @@
    then one combined step (finishStep) asks both right before the results.
    Dec 6: that step is only for a player's first finished game on this device. The name they
    used (typed, or an automatic name if they left it blank) and the 13+ pass flag are saved.
-   Skip (stay off the leaderboard) is remembered too, with a Join the leaderboard link. */
+   Dec 20: there is no stay-off skip. A finished player is posted with the name they typed,
+   or with a filler adjective-and-animal username if they leave the name blank or close the
+   prompt. A saved stay-off choice from before is included the same way. Players who answered
+   that they are under 13 stay off the board. */
 (function (root, factory) {
   const api = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -19,6 +22,9 @@
   const NAME = "bc-board-name";
   const SKIP = "bc-board-name-skip";
   const OFF = "bc-board-stay-off";
+  // Set when a finished player closed or left the name blank without a birth-year answer.
+  // They are not known to be under 13, so they are posted under a filler username.
+  const OPT = "bc-board-opt-in";
   const ENTRY = "bc-board-entry";
   // One ask per device from this New York day on, including players who already saved a name.
   const ASKED = "bc_name_reconfirm_v2";
@@ -162,7 +168,7 @@
     if (!nowYear || year < 1900 || year > nowYear) return { ok: false, reason: "year" };
     const eligible = nowYear - year >= 13;
     try { if (storage()) storage().setItem(FLAG, eligible ? "yes" : "no"); } catch (e) {}
-    if (!eligible) forgetIds();
+    if (!eligible) { writeOptIn(false); writeStayOff(false); forgetIds(); }
     return { ok: true, eligible: eligible };
   }
   function readName() {
@@ -234,6 +240,17 @@
       else store.removeItem(OFF);
     } catch (e) {}
   }
+  function readOptIn() {
+    try { return !!(storage() && storage().getItem(OPT) === "1"); } catch (e) { return false; }
+  }
+  function writeOptIn(on) {
+    try {
+      const store = storage();
+      if (!store) return;
+      if (on) store.setItem(OPT, "1");
+      else store.removeItem(OPT);
+    } catch (e) {}
+  }
   // Pick a filter-safe automatic name and save it, so later games reuse the same username.
   function assignAutoName() {
     const existing = readName();
@@ -249,6 +266,31 @@
       if (got && got.ok && !got.skip && got.name) { writeName(got.name); return got.name; }
     }
     return "";
+  }
+  // Finished players who did not type a name still go on the board under a filler username.
+  // Under 13 is the only age answer that stays off. Closing without a birth year is not
+  // treated as under 13.
+  function includeFinishedPlayer() {
+    if (readFlag() === "no") return false;
+    writeStayOff(false);
+    if (!readName()) {
+      if (!assignAutoName()) writeSkip(true);
+    } else writeSkip(false);
+    if (readFlag() !== "yes") writeOptIn(true);
+    else writeOptIn(false);
+    return true;
+  }
+  function migrateStayOff() {
+    if (readFlag() === "no") { writeStayOff(false); return; }
+    if (!readStayOff()) return;
+    includeFinishedPlayer();
+  }
+  function boardAllowed() {
+    migrateStayOff();
+    const flag = readFlag();
+    if (flag === "no") return false;
+    if (flag === "yes") return true;
+    return readOptIn();
   }
   const AUTO_ADJ = [
     "Agile","Amber","Arctic","Artful","Azure","Beaming","Blazing","Bold","Brave","Breezy",
@@ -489,15 +531,14 @@
       }
       function markAsked() { if (askWindow()) writeAsked(); }
       function chooseAnonymous() {
-        writeName("");
-        writeSkip(true);
+        includeFinishedPlayer();
         markAsked();
         finish(true);
       }
       function dismiss() {
         if (step !== "name") { finish(true); return; }
-        // A saved name stays. Main's first visit, with nothing saved, remembers the skip.
-        if (!readName()) writeSkip(true);
+        // A saved name stays. Closing with nothing saved still assigns a filler username.
+        if (!readName()) includeFinishedPlayer();
         markAsked();
         finish(true);
       }
@@ -606,16 +647,12 @@
     }
     function dismiss() {
       if (busy) return;
-      // Closing is a skip. A saved age answer stays; a name-only close keeps an automatic name.
-      // A new player who closes without the 13+ check stays off the board, and is not asked again.
-      if (readFlag() === "yes") {
-        if (!readName()) { if (!assignAutoName()) writeSkip(true); }
-        writeStayOff(false);
-        done("answered");
-        return;
-      }
-      writeStayOff(true);
-      done("skipped");
+      // Closing never keeps a finished player off the board. A typed name is dropped only
+      // when it was not saved; a filler username is assigned instead. Closing without a
+      // birth year is not an under-13 answer, so that player is included too.
+      if (readFlag() === "no") { done("under13"); return; }
+      includeFinishedPlayer();
+      done("answered");
     }
     function focusables() {
       return Array.prototype.filter.call(dialog.querySelectorAll("button, input, a, [href], [tabindex]"), node => !node.disabled && node.getAttribute("tabindex") !== "-1" && !node.hidden);
@@ -662,7 +699,6 @@
         el("p", { class: "board-help", text: tr("Leave it blank for an automatic name.") })));
       const goLabel = joining ? tr("Save name") : tr("See my results");
       const go = el("button", { type: "button", class: "btn board-year-go", "data-board-save": "1" }, goLabel);
-      const skip = el("button", { type: "button", class: "board-skip", "data-board-skip": "1" }, askAge ? tr("Skip: stay off the leaderboard") : tr("Play without a name"));
       const reset = () => { busy = false; go.disabled = false; go.textContent = goLabel; };
       const submit = async () => {
         if (busy || settled) return;
@@ -690,8 +726,7 @@
           const result = await acceptName(fields.input.value);
           if (settled) return;
           if (result.skip) {
-            if (!assignAutoName()) { writeName(""); writeSkip(true); }
-            writeStayOff(false);
+            includeFinishedPlayer();
             done("answered");
             return;
           }
@@ -704,6 +739,7 @@
           }
           writeSkip(false);
           writeStayOff(false);
+          writeOptIn(false);
           done("answered");
         } catch (e) {
           reset();
@@ -711,17 +747,10 @@
         } finally { clearTimeout(slowTimer); }
       };
       go.addEventListener("click", submit);
-      skip.addEventListener("click", () => {
-        if (busy) return;
-        if (askAge) { writeStayOff(true); done("skipped"); return; }
-        if (!assignAutoName()) { writeName(""); writeSkip(true); }
-        writeStayOff(false);
-        done("answered");
-      });
       const enter = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
       fields.input.addEventListener("keydown", enter);
       if (yearIn) yearIn.addEventListener("keydown", enter);
-      body.append.apply(body, kids.concat([go, skip]));
+      body.append.apply(body, kids.concat([go]));
       if (showNote) showNameError(body);
       const field = yearIn || fields.input;
       try { field.focus(); } catch (e) {}
@@ -779,8 +808,8 @@
             return outcome;
           });
         }
-      } else if (outcome === "skipped") {
-        writeStayOff(true);
+      } else if (outcome !== "under13") {
+        includeFinishedPlayer();
       }
       if (typeof opts.refresh === "function") opts.refresh();
       return outcome;
@@ -804,6 +833,7 @@
       card.setAttribute("data-board-name-bar", results ? "results" : "home");
       return card;
     }
+    if (readStayOff() && readFlag() !== "no") migrateStayOff();
     if (readStayOff()) {
       return el("div", { class: wrapClass, "data-board-name-bar": results ? "results" : "home" }, joinLink(opts));
     }
@@ -1273,7 +1303,7 @@
   function endNeeds(session) {
     if (!session || session.practice === true || session.endDone === true) return null;
     if (isTester(session)) return null;
-    if (readStayOff()) return null;
+    migrateStayOff();
     const flag = readFlag();
     if (flag === "no") return null;
     if (!wireScores(session.scores)) return null;
@@ -1281,7 +1311,7 @@
       const saved = filter() ? filter().checkName(readName()) : { ok: true };
       if (!(saved.ok && saved.skip !== true)) { writeName(""); writeSkip(false); noteBlocked(); }
     }
-    const age = flag !== "yes";
+    const age = flag !== "yes" && !readOptIn();
     const name = !readName() && !readSkip();
     return age || name ? { age: age, name: age ? true : name } : null;
   }
@@ -1291,7 +1321,7 @@
   // Resolves "posted", "rejected" (the name was refused), or "skipped" (nothing was sent or it failed).
   function noteFinish(session) {
     try {
-      if (!session || isTester(session) || shot() || readFlag() !== "yes") return Promise.resolve("skipped");
+      if (!session || isTester(session) || shot() || !boardAllowed()) return Promise.resolve("skipped");
       const scores = wireScores(session.scores);
       if (!scores) return Promise.resolve("skipped");
       // The finish waits for the end step: a new player's name (and age) is settled before anything is posted.
@@ -1305,17 +1335,18 @@
     } catch (e) { return Promise.resolve("skipped"); }
   }
   function postFinish(session, scores) {
+    const entry = readEntry();
+    if (entry && entry.day === session.key) return Promise.resolve("posted");
+    if (!readName()) includeFinishedPlayer();
     const name = readName();
     if (name) {
-      if (!filter()) return Promise.resolve("skipped");
-      const checked = filter().checkName(name);
+      const checked = filter() ? filter().checkName(name) : { ok: true, skip: false, name: name };
       if (!checked.ok || checked.skip || !checked.name) return Promise.resolve("skipped");
       return send(session.key, checked.name, scores);
     }
     if (readSkip()) return send(session.key, null, scores);
-    // No nickname and no skip tapped (Luke, Dec 3): the finish still posts, under the automatic
-    // name, the same path Skip takes. One post per day: a day that already has an entry, or a post
-    // still in flight, is left alone.
+    // No stored nickname: the finish still posts, and the board shows an automatic name.
+    // One post per day: a day that already has an entry, or a post still in flight, is left alone.
     return sendAuto(session.key, scores);
   }
   // Retry for a finish whose post never landed (network drop, app closed): a finished day with a settled
@@ -1410,7 +1441,7 @@
   async function fetchRank() {
     // A posted run (named or automatic) should always get the banner. isTester still
     // blocks posting; it must not hide "Rank #N of M today" once an entry exists.
-    if (readFlag() !== "yes") return null;
+    if (!boardAllowed()) return null;
     const entry = readEntry();
     if (!entry || entry.day !== todayKey()) return null;
     const canned = fixture("overall");
@@ -1486,6 +1517,7 @@
   }
 
   if (readFlag() === "no") forgetIds();
+  else migrateStayOff();
   applyTesterParam();
 
   return {
@@ -1512,6 +1544,9 @@
     readSkip: readSkip,
     readStayOff: readStayOff,
     stayOffKey: OFF,
+    readOptIn: readOptIn,
+    optInKey: OPT,
+    boardAllowed: boardAllowed,
     isOwnRow: isOwnRow,
     publicName: publicName,
     autoNameFromSeed: autoNameFromSeed,

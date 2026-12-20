@@ -137,7 +137,7 @@ const flagYes = () => { bag[Board.flagKey] = "yes"; };
 (async () => {
   dayN = 2; reset(); flagYes();
   await Board.noteFinish(base()); await sleep(50);
-  t("no nickname, no skip: the finish posts once, with name null and the five scores", posts.length === 1 && posts[0].name === null && posts[0].day === day && posts[0].eligible === true && posts[0].scores.join(",") === FIVE.join(","), JSON.stringify(posts));
+  t("no nickname, no skip: the finish posts once, with a filler username and the five scores", posts.length === 1 && typeof posts[0].name === "string" && posts[0].name.length >= 3 && posts[0].day === day && posts[0].eligible === true && posts[0].scores.join(",") === FIVE.join(","), JSON.stringify(posts));
   t("the entry for today is saved from the post", JSON.parse(bag["bc-board-entry"] || "{}").day === day);
   t("a rank line is available for that finish", (await Board.rankPhrase()) === "Rank #7 of 20 today");
   await Board.noteFinish(base()); await sleep(50);
@@ -187,7 +187,7 @@ const flagYes = () => { bag[Board.flagKey] = "yes"; };
 
   reset(); flagYes(); bag["bc-board-name-skip"] = "1";
   await Board.noteFinish(base()); await sleep(50);
-  t("Skip still posts once under the automatic name", Board.readSkip() === true && posts.length === 1 && posts[0].name === null, JSON.stringify(posts));
+  t("a saved skip still posts once under a filler username", posts.length === 1 && typeof posts[0].name === "string" && posts[0].name.length >= 3, JSON.stringify(posts));
 
   console.log(bad ? bad + " failed" : "auto-name-finish: all pass");
   process.exit(bad ? 1 : 0);
