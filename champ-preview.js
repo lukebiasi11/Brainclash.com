@@ -1,12 +1,13 @@
-/* DRAFT preview only. Yesterday's #1 recognition.
-   Visual treatments stay off unless ?champ= names a design. Those preview links
-   simulate being yesterday's #1 so the designs can be compared. Without that
-   parameter the home page stays the normal page, including for the real #1,
-   until a design is chosen. Nothing here posts a score or writes the leaderboard. */
+/* Yesterday's #1 recognition.
+   The approved golden page starts on the New York day 2026-12-21.
+   Before that day, the home page stays unchanged unless a ?champ= preview link
+   is opened. ?champ=gold still simulates yesterday's #1 for review.
+   Nothing here posts a score or writes the leaderboard. */
 (function (root) {
   "use strict";
 
   const IDEAS = ["popup", "banner", "gold", "crown", "ribbon"];
+  const LIVE_FROM = "2026-12-21";
   const ENTRY = "bc-board-entry";
   const PREV = "bc-board-prev-entry";
   const NAME = "bc-board-name";
@@ -22,6 +23,9 @@
     const m = String(q || "").match(/[?&]champ=([a-z]+)\b/);
     const idea = m ? m[1] : "";
     return idea === "ideas" || IDEAS.indexOf(idea) >= 0 ? idea : "";
+  }
+  function liveOn(today) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(today || "")) && String(today) >= LIVE_FROM;
   }
   function lang() {
     try {
@@ -270,10 +274,12 @@
     if (!idea || !onHome()) return;
     root.document.body.classList.add("champ-preview-on");
     if (idea === "ideas") { paintIdeas(); return; }
-    const chip = previewChip(idea);
-    const app = root.document.getElementById("app");
-    if (app) app.insertBefore(chip, app.firstChild);
-    else root.document.body.insertBefore(chip, root.document.body.firstChild);
+    if (!(info && info.live) && idea !== "gold") {
+      const chip = previewChip(idea);
+      const app = root.document.getElementById("app");
+      if (app) app.insertBefore(chip, app.firstChild);
+      else root.document.body.insertBefore(chip, root.document.body.firstChild);
+    }
     if (idea === "popup") paintPopup(info);
     else if (idea === "banner") paintBanner(info);
     else if (idea === "gold") paintGold(info);
@@ -282,9 +288,10 @@
   }
 
   let painting = false;
-  function alreadyPainted(idea) {
+  let liveCheck = "";
+  function alreadyPainted(idea, live) {
     if (idea === "ideas") return !!root.document.getElementById("champ-ideas");
-    if (!root.document.getElementById("champ-chip")) return false;
+    if (!live && idea !== "gold" && !root.document.getElementById("champ-chip")) return false;
     if (idea === "popup") return true;
     if (idea === "banner") return !!root.document.getElementById("champ-banner");
     if (idea === "gold") return !!root.document.querySelector(".champ-gold-line") && !!root.document.getElementById("champ-clash");
@@ -292,16 +299,40 @@
     if (idea === "ribbon") return !!root.document.getElementById("champ-ribbon");
     return false;
   }
+  function winnerName(body) {
+    const fromBoard = body && body.me && typeof body.me.name === "string" ? body.me.name.trim() : "";
+    return fromBoard || savedName() || t("Champion", "Campeón");
+  }
+  function recognizeYesterday() {
+    const today = todayKey();
+    if (today) rememberYesterdayEntry(today);
+    if (!liveOn(today) || !onHome()) {
+      if (!ideaFromSearch(search())) clearChamp();
+      return;
+    }
+    if (alreadyPainted("gold", true)) return;
+    const token = yesterdayToken(today);
+    const day = yesterdayKey(today);
+    if (!token || !day) return;
+    const key = today + "|" + token;
+    if (liveCheck === key) return;
+    liveCheck = key;
+    fetchYesterday(day, token).then(function (body) {
+      if (todayKey() !== today || ideaFromSearch(search()) || !onHome()) return;
+      if (!body) { liveCheck = ""; return; }
+      if (!wasYesterdayFirst(body, token)) return;
+      painting = true;
+      try { paint("gold", { name: winnerName(body), live: true }); }
+      finally { painting = false; }
+    }, function () { liveCheck = ""; });
+  }
   function afterHome() {
     if (painting) return;
     const idea = ideaFromSearch(search());
     if (!idea) {
       painting = true;
-      try {
-        clearChamp();
-        const today = todayKey();
-        if (today) rememberYesterdayEntry(today);
-      } finally { painting = false; }
+      try { recognizeYesterday(); }
+      finally { painting = false; }
       return;
     }
     if (!onHome()) {
@@ -309,7 +340,7 @@
       try { clearChamp(); } finally { painting = false; }
       return;
     }
-    if (alreadyPainted(idea)) return;
+    if (alreadyPainted(idea, false)) return;
     const name = savedName() || t("Champion", "Campeón");
     painting = true;
     try { paint(idea, { name: name, preview: true }); }
@@ -328,6 +359,8 @@
   const api = {
     IDEAS: IDEAS,
     ideaFromSearch: ideaFromSearch,
+    liveOn: liveOn,
+    LIVE_FROM: LIVE_FROM,
     yesterdayKey: yesterdayKey,
     yesterdayToken: yesterdayToken,
     rememberYesterdayEntry: rememberYesterdayEntry,

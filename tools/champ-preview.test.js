@@ -11,7 +11,8 @@ function t(name, ok, detail) {
 }
 
 const index = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-t("index loads the draft preview script and styles", index.includes("champ-preview.js?v=champ2") && index.includes("champ-preview.css?v=champ2"));
+t("index loads the champion script and styles", index.includes("champ-preview.js?v=champ3") && index.includes("champ-preview.css?v=champ3"));
+t("golden recognition stays off on Dec 20 and starts on Dec 21", Champ.liveOn("2026-12-20") === false && Champ.liveOn("2026-12-21") === true && Champ.liveOn("2026-12-22") === true);
 t("golden preview includes crown art for the home brains", fs.readFileSync(path.join(__dirname, "..", "champ-preview.js"), "utf8").includes("champ-crown.svg") && fs.existsSync(path.join(__dirname, "..", "assets", "champ-crown.svg")));
 t("preview script loads after app.js", index.indexOf("champ-preview.js") > index.indexOf("app.js?v="));
 t("live cache tags stay on the merged main versions", index.includes("app.js?v=dec20i") && index.includes("leaderboard.js?v=fillname2") && index.includes("i18n.js?v=dec20i"));
