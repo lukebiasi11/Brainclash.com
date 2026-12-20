@@ -197,7 +197,8 @@ if (twoKey) {
 }
 const p = shareOf([1000, 1000, 1000, 1000, 1000], { practice: true });
 t("practice header", lines(p)[0] === "Daily Dose (practice)" && !/Top /.test(p), lines(p)[0]);
-t("Top X% shows with the real count", /· Top 38% today$/m.test(shareOf([500, 500, 500, 500, 500], { topPct: 38 })) || /Top 38% today/.test(shareOf([500, 500, 500, 500, 500], { topPct: 38 })));
+t("Better than X% shows with the real count (Phase 0 wording)", /· Better than 38% today$/m.test(shareOf([500, 500, 500, 500, 500], { topPct: 38 })) && !/Top 38%/.test(shareOf([500, 500, 500, 500, 500], { topPct: 38 })));
+t("no Better than line without a real-player percent", !/Better than/.test(shareOf([500, 500, 500, 500, 500], {})));
 const streakLs = { getItem: k => k === "dg-stats" ? JSON.stringify({ played: 9, best: 4000, streak: 7, last: "2026-12-02" }) : null, setItem() {}, removeItem() {} };
 t("streak 7 adds the flame", /^Daily Dose #\d+ 🔥7$/.test(lines(shareOf([100, 100, 100, 100, 100], {}, streakLs))[0]), lines(shareOf([100, 100, 100, 100, 100], {}, streakLs))[0]);
 const oneLs = { getItem: k => k === "dg-stats" ? JSON.stringify({ played: 1, best: 4000, streak: 1, last: "2026-12-02" }) : null, setItem() {}, removeItem() {} };
@@ -209,7 +210,7 @@ t("share row is directly under the score, before the graphs", (() => {
   return iFinal >= 0 && iRow === iFinal + 1 && iPre === iRow + 1;
 })(), modalView.appEl.childNodes.filter(n => n.nodeType === 1).map(n => n.className).join(" | "));
 modalView.sandbox.DGTest.openResults("2026-12-02", [100, 100, 100, 100, 100], {});
-const xa = modalView.appEl.querySelectorAll(".share-row .btn")[0];
+const xa = Array.from(modalView.appEl.querySelectorAll(".share-row .btn")).find(b => b.attrs && b.attrs["data-action"] === "share-x") || modalView.appEl.querySelectorAll(".share-row .btn")[1];
 t("Post to X opens the X intent with the text and the utm link", xa && xa.attrs && /^https:\/\/x\.com\/intent\/post\?text=/.test(xa.attrs.href) && decodeURIComponent(xa.attrs.href).includes("utm_source=share"), xa && xa.attrs && xa.attrs.href);
 
 
