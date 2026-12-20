@@ -1865,9 +1865,50 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
 .ch-sendback{margin:12px 0 0}
 @media (max-width:360px){.share-row .btn.ch-challenge{font-size:16px}.ch-cats .ch-hd,.ch-cats .ch-rw{grid-template-columns:minmax(0,1fr) 54px 54px}.ch-cats .ch-nm{font-size:13px}.ch-side b{font-size:26px}}
 
-/* Dec 17 (Luke): the home logo's drop shadow touched the "5 categories. 1 shot a day." line. Give it clear air on phone and desktop. */
-.hero:not(.small) .logo{margin-bottom:24px}
 .share-row .btn.ch-challenge{white-space:nowrap;font-size:17px;padding-left:6px;padding-right:6px}
 @media (max-width:360px){.share-row .btn.ch-challenge{font-size:14px}}
 /* the home screen orders its blocks with flex order; keep the banner directly above Start the Clash */
 .ch-chal{order:4}
+
+/* Dec 17 (Luke): the home logo's drop shadow touched "5 categories. 1 shot a day."
+   Phone rules had set this margin to 0, 4, or 12px. 24px clears the shadow on short phones, tall phones, and desktop.
+   .hero.small (the in-game logo) is not matched. */
+.hero:not(.small) .logo{margin-bottom:24px}
+
+
+/* Dec 19 UX: the World Rush map is never highlighted or selected (double-tap on phones used to select it and lock panning). */
+.lmap,.lmap *,.map-wrap,.map-wrap *,.map,.map *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+.lmap,.map-wrap,.lmap canvas,.lmap svg.map,.map{touch-action:none}
+.lmap canvas,.lmap svg{outline:none}
+.lmap ::selection,.map ::selection{background:transparent}
+
+/* Dec 19 UX: Time Warp correct answer = clean chronological list at full readable size. */
+.tw-answer{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:5px;text-align:left}
+.tw-answer-head{font-family:var(--display);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin:0 0 1px 2px}
+.tw-answer-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font-size:15px;line-height:1.3}
+.tw-answer-row.is-right{border-color:var(--green,#39ff88)}
+.tw-answer-row.is-wrong{border-color:var(--red,#ff4d6d)}
+.tw-answer-yr{font-family:var(--display);font-size:18px;color:var(--yellow);min-width:3.2em;text-align:center}
+.tw-answer-txt{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.tw-answer-mark{font-weight:900;font-size:18px;width:1.2em;text-align:center}
+.tw-answer-row.is-right .tw-answer-mark{color:var(--green,#39ff88)}
+.tw-answer-row.is-wrong .tw-answer-mark{color:var(--red,#ff4d6d)}
+.tw-answer-sum{margin:2px 0 4px;text-align:center;font-size:14px;font-weight:700;opacity:.85}
+body.in-game .game-body.tw-done > .tw-answer,body.in-game .game-body.tw-done > .tw-answer-sum,body.in-game .game-body.tw-done > .fb{zoom:1 !important}
+.si-play{width:100%;max-width:420px;margin:0 auto}
+.si-prompt{font-size:clamp(14px,3.8vw,17px);line-height:1.3;margin:0 0 6px}
+.si-hud{margin:0 0 6px;text-align:center;font-weight:800;font-size:13px}
+.si-svg{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;background:#f3f0ff;touch-action:none;cursor:crosshair}
+.si-hint{margin:8px 0 0;text-align:center;font-size:13px}
+.si-result{margin-top:8px;border-radius:12px;padding:8px 10px;font-weight:800;text-align:center}
+.si-result.good{background:#dcfce7;color:#166534}
+.si-result.mid{background:#fef3c7;color:#92400e}
+.si-result.bad{background:#fee2e2;color:#991b1b}
+.si-confirm{min-height:44px}
+.si-directions{width:100%;max-width:420px;margin:0 auto}
+.si-dir-title{margin:0 0 4px;text-align:center;font-weight:800;font-size:16px}
+.si-example{max-height:132px;margin:0 auto 4px}
+.si-example-cap{margin:0 0 6px;text-align:center;font-size:13px;font-weight:800;line-height:1.25}
+.si-dir-line{margin:0 0 4px;font-size:14px;line-height:1.28;font-weight:700}
+.si-dir-pts{margin:4px 0 0;text-align:center;font-size:13px;font-weight:800}
+

@@ -35,7 +35,7 @@ const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap,
 // Overrides and alignment
 t("dec14 overrides (wordBridge deliberately unpinned: the rotation already gives Dec 14 wordBridge[0])", JSON.stringify(o), JSON.stringify({ worldRush: 80, history: 81, sports: 79 }));
 t("dec13/12/11 overrides unchanged", [O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "85,86,84|85,86,84");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "87,88,86|87,88,86");
 const set = B.getDailySet(D);
 t("dec14 set carries the pinned content", [set.worldRush === C.worldRush[80], set.history === C.history[81], set.sports === C.sports[79]].join(), "true,true,true");
 t("dec14 set is NOT the old backup pool (Dakar/Ljubljana, Music/Exploration, golf holes)", [set.worldRush === C.worldRush[6], set.history === C.history[6], set.sports === C.sports[6]].join(), "false,false,false");
@@ -154,15 +154,14 @@ t("earlier days unchanged: Reaction Tap Dec 13, Memory Match Dec 12, Path Recall
 t("earlier days unchanged: part types Dec 11-14", ["2026-12-11", "2026-12-12", "2026-12-13", D].map(k => TR.partType(k)).join(), "sequence,riddle,guesstimate,riddle");
 t("earlier days unchanged: Dec 13 content", [B.getDailySet("2026-12-13").worldRush.pins[0].name, B.getDailySet("2026-12-13").history.theme, B.getDailySet("2026-12-13").wordGame.id].join("|"), "Great Wall of China (Badaling), China|Toy crazes|flip");
 t("earlier days unchanged: Dec 12 content", [B.getDailySet("2026-12-12").worldRush.pins[0].name, B.getDailySet("2026-12-12").history.theme].join("|"), "Taj Mahal, India|Modern space milestones");
-t("dec15+ keep their rotation picks (Dec 16 pins its own Imposter set, Dec 19 Word Bridge 1)", [B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-16").oddOneOut === C.oddOneOut[0], B.getDailySet("2026-12-19").wordBridge === C.wordBridge[1], B.getDailySet("2026-12-15").wordGame.id, B.getDailySet("2026-12-19").wordGame.id].join(), "false,false,true,conn,bridge");
+t("dec15+ keep their rotation picks (Dec 16 pins its own Imposter set, Dec 19 Word Bridge 16)", [B.getDailySet("2026-12-15").connections === C.connections[0], B.getDailySet("2026-12-16").oddOneOut === C.oddOneOut[0], B.getDailySet("2026-12-19").wordBridge === C.wordBridge[16], B.getDailySet("2026-12-15").wordGame.id, B.getDailySet("2026-12-19").wordGame.id].join(), "false,false,true,conn,bridge");
 // Five categories and 5,000 max
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest.cap(D, i);
 t("dec14 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec14 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec14 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js", "reaction-tap.js"].every(f => index.includes(f + "?v=dec18a")) && ["memory-match.js", "eagle-eye.js"].every(f => index.includes(f + "?v=nopic1")) && index.includes("app.js?v=phase0a") && ["content.js", "reaction-tap.js"].every(f => admin.includes(f + "?v=dec18a")) && ["memory-match.js", "eagle-eye.js"].every(f => admin.includes(f + "?v=nopic1")) && admin.includes("app.js?v=phase0a") && app.includes('EagleEye: "eagle-eye.js?v=nopic1"') && app.includes('MemoryMatch: "memory-match.js?v=nopic1"') && app.includes('ReactionTap: "reaction-tap.js?v=dec18a"'), true);
-
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec20c")) && index.includes("reaction-tap.js?v=dec18a") && index.includes("memory-match.js?v=nopic1") && index.includes("eagle-eye.js?v=dec19a") && index.includes("app.js?v=phase0b") && admin.includes("content.js?v=dec20c") && admin.includes("reaction-tap.js?v=dec18a") && admin.includes("memory-match.js?v=nopic1") && admin.includes("eagle-eye.js?v=dec19a") && admin.includes("app.js?v=phase0b") && app.includes('EagleEye: "eagle-eye.js?v=dec19a"') && app.includes('MemoryMatch: "memory-match.js?v=nopic1"') && app.includes('ReactionTap: "reaction-tap.js?v=dec18a"'), true);
 t("no dec13a tags left", /dec13a/.test(index + admin + app), false);
 // Track the Dot partial credit (Dec 14 only): both dots 375, one dot 150, none 0
 t("dec14 plan carries partial [150]", JSON.stringify(EE.dayPlan(D).partial) + "|" + JSON.stringify(play.partial), "[150]|[150]");

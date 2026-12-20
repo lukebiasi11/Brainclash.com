@@ -1,6 +1,7 @@
 /* Phase 0 challenge-link settings (?c=).
-   CHALLENGE_ENABLED stays false until Luke approves, the privacy notice update ships, and the
-   "social" Edge Function plus migration supabase/plans/phase0-social/migration.sql are deployed.
+   Luke locked in Challenge a friend on Dec 20, 2026. CHALLENGE_ENABLED stays false on this
+   branch until the social Edge Function is deployed with SOCIAL_DB_URL and SOCIAL_PUBLIC=on.
+   Flip it to true, and bump this file's ?v= tag, as the last release switch.
    While false the game sends nothing new and share links stay on the classic site URL.
    ?social=mock (or ?c=demo) runs challenge previews locally: nothing leaves the browser.
    This file has no secret. */

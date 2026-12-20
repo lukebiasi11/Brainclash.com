@@ -63,14 +63,18 @@ function eagleDay(key) {
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key)));
 }
 // Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
   return !!(key && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key));
 }
+// Slice It (2026-12-20 draft): the part-2 game after the map riddle. Other days never match.
+function sliceItDay(key) {
+  return !!(key && window.SliceIt && typeof SliceIt.on === "function" && SliceIt.on(key));
+}
 // English name of the game that follows the riddle (pass through tr() to show it).
-function riddleGameName(key) { return ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
+function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
@@ -578,7 +582,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
-  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key))) return 1000;
+  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key) || sliceItDay(key))) return 1000;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -981,6 +985,7 @@ function introTypeFor(i) {
   if (i === 3) return "word:" + wordGameFor(session.day).id;
   const slot = slot5Wanted(session.key) || "puzzles";
   if (ruleBreakerDay(session.key) && riddleDay(session.key)) return "think:riddle-rule";
+  if (sliceItDay(session.key) && riddleDay(session.key)) return "think:riddle-slice";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
@@ -1005,7 +1010,7 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule") || !riddleDay(session && session.key)) return null;
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule" && type !== "think:riddle-slice") || !riddleDay(session && session.key)) return null;
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
   if (part1Type(session.key) === "sequence") return { tag: "One number sequence, then a game.",
     rule: tr("Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
@@ -1040,6 +1045,8 @@ function ruleBreakerRules() {
 }
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (sliceItDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.", r, THINK_SECS, g) + " " +
+    tr("Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.", 150, 175, 200, 225);
   if (ruleBreakerDay(session.key)) return ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
@@ -1285,7 +1292,11 @@ function globeMap(el, onPick) {
   const TAP_PX = 7;
   cv.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    // A new primary pointer with pointers still tracked means an earlier finger's up/cancel never arrived
+    // (e.g. after a double-tap). Drop the stale ones so this drag is not treated as a pinch and the globe can move.
+    if (e.isPrimary && pts.size) { for (const id of [...pts.keys()]) { try { if (cv.hasPointerCapture(id)) cv.releasePointerCapture(id); } catch {} } pts.clear(); start = last = null; pinch0 = 0; }
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1) wasSpinning = !!anim && !locked; // a tap on a still-coasting globe just stops it (no stray pin)
     stopAnim(); vel = [0, 0];
     if (pts.size === 1) { start = last = [e.clientX, e.clientY]; moved = false; lastT = performance.now(); }
@@ -1319,6 +1330,11 @@ function globeMap(el, onPick) {
     start = null;
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  // Capture lost without an up/cancel (browser took over the gesture): forget that pointer so it cannot stay "down".
+  cv.addEventListener("lostpointercapture", e => { if (pts.has(e.pointerId)) end({ pointerId: e.pointerId, type: "lostpointercapture" }); });
+  // The map is never selectable: no text/element selection, no image drag, no double-click selection.
+  for (const t of ["selectstart", "dragstart", "dblclick"]) cv.addEventListener(t, e => e.preventDefault());
+  el.addEventListener("selectstart", e => e.preventDefault()); el.addEventListener("dragstart", e => e.preventDefault());
   function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; }
   function stopSpin() { if (!locked) stopAnim(); vel = [0, 0]; } // Lock in / pin: freeze exactly what the player sees
   // Light momentum after a drag. High friction, short glide, hard cap on residual degrees
@@ -1409,7 +1425,9 @@ function svgMap(el, onPick) {
   const r = () => vb[2] / 120;
   const draw = (p, cls) => { const [x, y] = toXY(p); const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r()); c.setAttribute("class", "spin " + cls); marks.append(c); };
   let locked = false, down = null;
-  svg.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, vb: vb.slice() }; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, vb: vb.slice() }; try { svg.setPointerCapture(e.pointerId); } catch {} });
+  svg.addEventListener("pointercancel", () => { down = null; });
+  for (const t of ["selectstart", "dragstart", "dblclick"]) svg.addEventListener(t, e => e.preventDefault());
   svg.addEventListener("pointermove", e => { if (!down) return; const k = vb[2] / svg.clientWidth; vb[0] = down.vb[0] - (e.clientX - down.x) * k; vb[1] = down.vb[1] - (e.clientY - down.y) * k; setVB(); });
   svg.addEventListener("pointerup", e => {
     const moved = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6; down = null;
@@ -1479,8 +1497,8 @@ function mvpFace(q) {
     matchLeft: celeb ? "Names" : "Athletes",
     matchRight: celeb ? "Clues" : "Records",
     matchHint: celeb
-      ? "Tap a name, then the matching clue. Tap a pair again to unpair. Drag also works."
-      : "Tap a name, then a record to pair them. Tap a pair again to unpair. Drag also works.",
+      ? "Tap either side first, then its match on the other side. Tap a pair again to unpair. Drag also works."
+      : "Tap either side first, then its match on the other side. Tap a pair again to unpair. Drag also works.",
     artAlt: celeb ? "Clue" : "Sports art"
   };
 }
@@ -1719,7 +1737,23 @@ function history() {
       const pts = skipped ? 0 : scored.pts;
       render();
       const correct = rd.events.map((e, i) => i).sort((a, b) => rd.events[a][2] - rd.events[b][2]);
-      body.append(h("p", { class: "muted" }, tr("Correct order: ") + correct.map(i => showText(rd.events[i][1]) + " (" + yearLabel(rd.events[i][2]) + ")").join(" → ")));
+      // Dec 19 UX: show the correct answer as one clean chronological list (year + event), each row marked
+      // right/wrong for where the player put it, instead of the player's order plus a repeated arrow-chain paragraph.
+      const rightCount = correct.filter((ev, pos) => order[pos] === ev).length;
+      const list = h("ol", { class: "tw-answer", "aria-label": tr("Correct order") },
+        h("li", { class: "tw-answer-head", "aria-hidden": "true" }, tr("Correct order")),
+        correct.map((ev, pos) => {
+          const e = rd.events[ev], ok = order[pos] === ev, yours = order.indexOf(ev) + 1;
+          return h("li", { class: "tw-answer-row " + (ok ? "is-right" : "is-wrong") },
+            h("span", { class: "tw-answer-yr" }, yearLabel(e[2])),
+            h("span", { class: "tw-answer-txt" }, showText(e[1])),
+            h("span", { class: "tw-answer-mark", "aria-hidden": "true" }, ok ? "✓" : "✗"),
+            h("span", { class: "sr-only" }, ok ? tr("You had this in the right spot.") : tr("You put this at #{0}.", yours)));
+        }));
+      const wrap = body.querySelector(".tl-wrap");
+      if (wrap) wrap.replaceWith(list); else line.replaceWith(list);
+      body.querySelector(":scope > .axis")?.remove();
+      body.append(h("p", { class: "tw-answer-sum" }, tr("{0} of {1} in the right spot", rightCount, correct.length)));
       feedback(body, skipped ? false : good === pairs ? true : good > pairs / 2 ? null : false, skipped ? tr("Skipped. +0") : tr("{0}/{1} pairs in order → {2} pts", good, pairs, pts));
       total += pts; log.push(pts); track(total); r++;
       body.querySelector(".drag-hint")?.remove(); body.querySelector(".prompt")?.remove(); body.classList.add("tw-done");
@@ -2017,7 +2051,7 @@ function matchQuestion(body, q, value, seconds, done) {
   if (rightOrder.every((v, i) => v === i) && n > 1) rightOrder = seededOrder(n, session.key + "|match-r|" + q.q + "|reshuffle");
   // pairing: leftIdx -> rightIdx (original), or null
   const link = Array(n).fill(null);
-  let selLeft = null, locked = false;
+  let selLeft = null, selRight = null, locked = false; // either side can be picked first
   const COLORS = ["#00f0ff", "#ff2fd6", "#ffe600", "#39ff88"];
   const board = h("div", { class: "match-board" });
   const leftCol = h("div", { class: "match-col match-left" + (face.celeb ? " mvp-name" : ""), role: "list", "aria-label": tr(face.matchLeft) });
@@ -2046,8 +2080,8 @@ function matchQuestion(body, q, value, seconds, done) {
       const owner = link.findIndex(x => x === ri);
       const paired = owner >= 0;
       const color = paired ? COLORS[owner % COLORS.length] : "";
-      const b = h("button", { class: "match-chip" + (paired ? " match-paired" : ""),
-        type: "button", role: "listitem", "aria-pressed": paired ? "true" : "false",
+      const b = h("button", { class: "match-chip" + (selRight === ri ? " match-sel" : "") + (paired ? " match-paired" : ""),
+        type: "button", role: "listitem", "aria-pressed": selRight === ri || paired ? "true" : "false",
         "data-right": ri, disabled: locked,
         style: paired ? `--match-c:${color}` : "",
         onclick: () => onRight(ri) },
@@ -2059,26 +2093,32 @@ function matchQuestion(body, q, value, seconds, done) {
     scheduleFit();
   };
   const clearPairForRight = ri => { const i = link.findIndex(x => x === ri); if (i >= 0) link[i] = null; };
+  const pairUp = (i, ri) => { // link left i with right ri; only pairs that used i or ri are released
+    clearPairForRight(ri);
+    link[i] = ri;
+    announce(tr("Paired {0} with {1}", showText(left[i]), showText(right[ri])));
+    selLeft = null; selRight = null; render();
+  };
   const onLeft = i => {
     if (locked) return;
+    if (selRight != null) { pairUp(i, selRight); return; } // right side was picked first
     if (link[i] != null) { // unpair
       const ri = link[i]; link[i] = null; selLeft = null;
       announce(tr("Unpaired {0} from {1}", showText(left[i]), showText(right[ri]))); render(); return;
     }
     if (selLeft === i) { selLeft = null; announce(tr("Selection cleared.")); render(); return; }
-    selLeft = i; announce(tr(face.celeb ? "{0} selected. Tap a clue to pair." : "{0} selected. Tap a record to pair.", showText(left[i]))); render();
+    selLeft = i; announce(tr("{0} selected. Tap its match on the other side.", showText(left[i]))); render();
   };
   const onRight = ri => {
     if (locked) return;
     const owner = link.findIndex(x => x === ri);
-    if (selLeft == null) {
-      if (owner >= 0) { link[owner] = null; announce(tr("Unpaired {0}", showText(left[owner]))); render(); }
-      return;
+    if (selLeft != null) { pairUp(selLeft, ri); return; } // left side was picked first
+    if (owner >= 0) { // unpair
+      link[owner] = null; selRight = null;
+      announce(tr("Unpaired {0}", showText(left[owner]))); render(); return;
     }
-    clearPairForRight(ri);
-    link[selLeft] = ri;
-    announce(tr("Paired {0} with {1}", showText(left[selLeft]), showText(right[ri])));
-    selLeft = null; render();
+    if (selRight === ri) { selRight = null; announce(tr("Selection cleared.")); render(); return; }
+    selRight = ri; announce(tr("{0} selected. Tap its match on the other side.", showText(right[ri]))); render();
   };
   function enableDragLeft(chip, i) {
     chip.addEventListener("pointerdown", e => {
@@ -2122,7 +2162,7 @@ function matchQuestion(body, q, value, seconds, done) {
   function submit(skipped, timedOut) {
     if (locked) return; locked = true; timer && timer.stop(); lockBtn.remove(); bar.querySelector(".skip-btn")?.remove();
     body.querySelector(".drag-hint")?.remove();
-    selLeft = null;
+    selLeft = null; selRight = null;
     let good = 0;
     for (let i = 0; i < n; i++) if (link[i] === pairs[i]) good++;
     const exact = good === n;
@@ -2679,11 +2719,14 @@ function wordFlip() {
   const hintEl = h("div", { class: "hint" }), slots = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), prog = h("div", { class: "prog" });
   const ctrls = h("div", { class: "row" }, h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built.pop(); draw(); } }, tr("↩ Undo")), h("button", { class: "btn", onclick: () => { if (busy) return; clearFlipVerdict(); built = []; draw(); } }, tr("Clear")), h("button", { class: "btn shuffle-btn", type: "button", "aria-label": tr("Shuffle"), onclick: () => { if (busy) return; clearFlipVerdict(); letters = shuffleFreeTiles(letters, built); draw(); } }, tr("Shuffle")));
   // Skip is mid-screen in its own row so Undo/Clear/Shuffle still fit at 375px (especially in Spanish).
-  // A skip is a miss: 0 points, the word does not return, and the 60s clock keeps running.
+  // A skip is not a miss and does not reveal the word. The word goes to the end of the queue and
+  // can still be solved for its normal points. It is a miss only if it is still unanswered when
+  // the clock runs out (end() treats a missing results entry as a miss).
   const skipRow = h("div", { class: "row flip-skip-row" }, skipBtn(() => skipWord()));
+  const skipNote = h("p", { class: "skip-note" }, tr("Skipped words come back at the end if time remains."));
   const results = [];
   let queue = list.slice(0, 6).map((_, k) => k), cur = 0;
-  body.append(prog, hintEl, slots, tiles, ctrls, skipRow);
+  body.append(prog, hintEl, slots, tiles, ctrls, skipRow, skipNote);
   let letters = [];
   const val = k => k < 4 ? 150 : 200;
   const clearFlipVerdict = () => { body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); slots.classList.remove("right", "wrong"); };
@@ -2710,24 +2753,18 @@ function wordFlip() {
     else { slots.classList.add("shake", "wrong"); answerBanner(body, { ok: false, reveal: false, quiet: true }); setTimeout(() => { slots.classList.remove("shake"); busy = false; if (over) return; built = []; draw(); }, 400); }
   };
   const advance = () => { if (over) return; queue.shift(); if (!queue.length) end(); else load(); };
+  // One tap skips one word. The lock does not stop the clock or block the next word once it lifts.
+  let skipLock = false;
   const skipWord = () => {
-    if (over || busy) return;
-    busy = true;
-    const w = list[i][0];
-    results[i] = false;
+    if (over || busy || skipLock) return;
+    skipLock = true;
     clearFlipVerdict();
-    slots.classList.add("wrong");
-    answerBanner(body, { ok: false, answer: w, skipped: true, reveal: true, quiet: true, pts: 0 });
-    setTimeout(() => {
-      if (!body.isConnected) return;
-      slots.classList.remove("wrong");
-      busy = false;
-      if (over) return;
-      advance();
-    }, 350);
+    queue.push(queue.shift());
+    load();
+    setTimeout(() => { skipLock = false; }, 300);
   };
   const end = () => {
-    if (over) return; over = true; timer.stop(); clearFlipVerdict(); skipRow.remove(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
+    if (over) return; over = true; timer.stop(); clearFlipVerdict(); skipRow.remove(); skipNote.remove(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
     body.append(h("ul", { class: "review" }, list.map(([w], k) => h("li", { class: results[k] ? "ok" : "no" }, (results[k] ? "✓ " : "✗ ") + w))));
     catDone(body, total, "flip");
   };
@@ -2807,9 +2844,12 @@ function connections() {
   const ctrls = h("div", { class: "pill-row" },
     h("button", { class: "pill-btn", type: "button", onclick: () => { words = shuffle(words); draw(); } }, h("span", { "aria-hidden": "true" }, "⇄"), " " + tr("Shuffle")),
     h("button", { class: "pill-btn", type: "button", onclick: () => { sel = []; draw(); } }, h("span", { "aria-hidden": "true" }, "✕"), tr(" Deselect")));
-  body.append(info, solved, grid, ctrls);
+  // Clusters is one board, not a queue. Skip must not end the round, spend a try, or reveal a group.
+  // Unfound groups stay solvable for their normal points until the clock runs out (or three wrong guesses).
+  const skipNote = h("p", { class: "skip-note" }, tr("Unsolved groups stay on the board while time remains."));
+  body.append(info, solved, grid, ctrls, skipNote);
   const subBar = actionBar(body);
-  subBar.append(h("button", { class: "btn primary big", id: "csub", onclick: () => submit() }, tr("Submit")), skipBtn(() => end()));
+  subBar.append(h("button", { class: "btn primary big", id: "csub", onclick: () => submit() }, tr("Submit")), skipBtn(() => { if (over) return; sel = []; draw(); }));
   // Incremental updates: solved groups are appended once (their animation plays once);
   // selecting a word only toggles that tile's class; the grid is rebuilt only when words change.
   const shown = new Set(); let gridKey = "";
@@ -2844,7 +2884,7 @@ function connections() {
     setTimeout(() => { if (f.isConnected) f.remove(); }, 1200);
   };
   const end = () => {
-    if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove();
+    if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove(); skipNote.remove();
     found = found.concat(set.groups.filter(g => !found.includes(g)).map(g => Object.assign({}, g, { pts: 0 })));
     draw();
     catDone(body, total, "conn");
@@ -2860,36 +2900,43 @@ function oddOneOut() {
   const val = k => k < 4 ? 100 : 150;
   const prog = h("div", { class: "prog" }), opts = h("div", { class: "options two" });
   const promptEl = h("p", { class: "prompt" }, tr("Which one doesn't belong?"));
-  body.append(prog, promptEl, opts);
-  const oddBar = actionBar(body); oddBar.append(skipBtn(() => pickIt(-1)));
+  const skipNote = h("p", { class: "skip-note" }, tr("Skipped puzzles come back at the end if time remains."));
+  body.append(prog, promptEl, opts, skipNote);
+  const oddBar = actionBar(body); oddBar.append(skipBtn(() => skipOdd()));
+  let queue = list.slice(0, 8).map((_, k) => k);
   let drawnAt = 0, revealing = false;
   const draw = () => {
     drawnAt = performance.now();
     revealing = false;
+    i = queue[0];
     body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove());
     oddBar.querySelectorAll("button").forEach(b => { b.disabled = false; });
-    prog.textContent = tr("Puzzle {0}/8 · {1} · {2} pts · Score {3}/1,000 pts", i + 1, tr(i < 4 ? tr("Medium") : tr("Hard")), val(i), fmt(total));
+    prog.textContent = tr("Puzzle {0}/8 · {1} · {2} pts · Score {3}/1,000 pts", i + 1, tr(i < 4 ? tr("Medium") : tr("Hard")), val(i), fmt(total)) + (queue.length < 8 ? tr(" · {0} left", queue.length) : "");
     promptEl.textContent = showText(list[i].prompt) || tr("Which one doesn't belong?");
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); // no carried-over highlight
     opts.innerHTML = ""; seededOrder(list[i].words.length, session.key + "|odd|" + list[i].words.join(",")).forEach(k => { const w = list[i].words[k]; opts.append(h("button", { class: "opt", "data-i": String(k), onclick: () => pickIt(k) }, w)); });
   };
   // The 60s clock is not paused. The short hold only keeps the green/red boxes and the banner on screen.
-  const showOdd = (picked, ok, skipped) => {
+  const showOdd = (picked, ok) => {
     revealing = true;
     const puzzle = list[i];
     oddBar.querySelectorAll("button").forEach(b => { b.disabled = true; });
     [...opts.children].forEach(b => {
       const idx = +b.dataset.i;
       if (idx === puzzle.odd) paintChoice(b, true);
-      else if (!skipped && idx === picked) paintChoice(b, false);
+      else if (idx === picked) paintChoice(b, false);
       else b.disabled = true;
     });
-    answerBanner(body, { ok: !!ok && !skipped, answer: puzzle.words[puzzle.odd], skipped, reveal: true, quiet: true, pts: ok && !skipped ? val(i) : 0 });
-    setTimeout(() => { if (!body.isConnected || over) return; i++; if (i >= 8) end(); else draw(); }, 450);
+    answerBanner(body, { ok: !!ok, answer: puzzle.words[puzzle.odd], reveal: true, quiet: true, pts: ok ? val(i) : 0 });
+    setTimeout(() => { if (!body.isConnected || over) return; adv(); }, 450);
   };
-  const pickIt = k => { if (over || revealing || performance.now() - drawnAt < 300) return; if (k < 0) { res.push(false); showOdd(null, false, true); return; } const ok = k === list[i].odd; res.push(ok); if (ok) { total += val(i); track(total); } showOdd(k, ok, false); };
+  const adv = () => { if (over) return; queue.shift(); if (!queue.length) end(); else draw(); };
+  // Skip does not reveal the odd word and does not spend the puzzle. A later correct tap still scores.
+  // res[i] stays false only if the puzzle is still unanswered when the clock runs out.
+  const skipOdd = () => { if (over || revealing || performance.now() - drawnAt < 300) return; res[i] = false; queue.push(queue.shift()); draw(); };
+  const pickIt = k => { if (over || revealing || performance.now() - drawnAt < 300) return; if (k < 0) return skipOdd(); const ok = k === list[i].odd; res[i] = ok; if (ok) { total += val(i); track(total); } showOdd(k, ok); };
   const end = () => {
-    if (over) return; over = true; timer.stop(); body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); opts.remove(); oddBar.remove(); prog.remove(); body.querySelector(".prompt").remove();
+    if (over) return; over = true; timer.stop(); body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); opts.remove(); oddBar.remove(); skipNote.remove(); prog.remove(); body.querySelector(".prompt").remove();
     body.append(h("ul", { class: "review" }, list.map((p, k) => h("li", { class: res[k] ? "ok" : "no" }, `${res[k] ? "✓" : res[k] === false ? "✗" : "–"} ${p.words.join(" · ")} — ${p.why}`))));
     catDone(body, total, "odd");
   };
@@ -3265,7 +3312,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=nopic1",
-  EagleEye: "eagle-eye.js?v=nopic1",
+  EagleEye: "eagle-eye.js?v=dec19a",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec18a"
 };
@@ -3311,8 +3358,42 @@ function runSlot5(kind) {
   if (kind === "tap") return thinkFastReaction();
   if (kind === "eagle") return thinkFastPerception();
 }
+function thinkFastSliceIt() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runSliceGame(plan, 0);
+  if (plan) return thinkFastPart1(plan, earned => runSliceGame(plan, earned));
+  return runSliceGame(null, 0);
+}
+function runSliceGame(plan, riddleEarned) {
+  const base = plan ? riddleEarned : 0;
+  slotBank = base;
+  try {
+    const run = SliceIt.run({
+      day: session.key,
+      lang: LANG,
+      gamePts: plan ? plan.gamePts : 1000,
+      tr: tr,
+      screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session.key)), sub),
+      actionBar: actionBar,
+      nextBtn: nextBtn,
+      skipBtn: skipBtn,
+      scheduleFit: scheduleFit,
+      onRound: plan ? (pts => track(base + pts)) : track,
+      onDone: (total, detail, body) => {
+        if (!plan) return catDone(body, total, detail);
+        catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+        const card = body.querySelector(".cat-score");
+        if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
+      }
+    });
+    if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
+  } catch (e) {
+    showSlot5Fallback();
+  }
+}
 function thinkFast() {
   const key = session && session.key;
+  if (sliceItDay(key)) return thinkFastSliceIt();
   if (ruleBreakerDay(key)) return thinkFastRuleBreaker();
   const ready = slot5Wanted(key);
   if (ready === "memory" && window.MemoryMatch) return thinkFastMemory();
@@ -3569,7 +3650,7 @@ function g1Axes(mode) {
   const label = (mode === "total" ? tr("Score range") + ", " + tr("Number of completed games") : tr("Category") + ", " + tr("Score")) + ". " + tr("No scores are plotted while collection is off.");
   return svgEl("svg", { viewBox: "0 0 " + W + " " + Ht, class: "g1-axes", role: "img", "aria-label": label }, nodes);
 }
-function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=phase0a" }, tr("Privacy"))); }
+function g1Privacy() { return h("p", { class: "g-foot" }, h("a", { class: "g1-privacy", href: "privacy.html?v=phase0b" }, tr("Privacy"))); }
 function g1Date(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key || "")) return "";
   const [y, m, d] = key.split("-").map(Number);
@@ -4085,7 +4166,7 @@ function myBoardName() {
     return (B.readName && B.readName()) || "";
   } catch (e) { return ""; }
 }
-// This player's challenge code for the finished day. Created once on the results screen, cached per day.
+// This player's challenge code for the finished day. Created when they tap Challenge a friend (or Copy / Post to X / Send it back), cached per day.
 function ensureMyCode() {
   try {
     const C = SOC();
@@ -4145,7 +4226,7 @@ function sendBackText(cmp) {
 function sendBackLink() { return challengeLink() || SHARE_URL; }
 async function sendItBack(btn, cmp) {
   if (gcDaily()) gcEvent("share_click");
-  ensureMyCode();
+  try { await ensureMyCode(); } catch (e) {}
   const full = sendBackText(cmp) + "\n" + sendBackLink();
   if (typeof navigator.share === "function") {
     try { await navigator.share({ text: full }); return; } catch (e) { if (e && e.name === "AbortError") return; }
@@ -4203,6 +4284,7 @@ function refreshShareUi() {
 }
 // Copy with fallbacks: Clipboard API, then execCommand, then select the text on screen so it can be copied by hand.
 async function copyShare(btn) {
+  try { await ensureMyCode(); } catch (e) {}
   const p = shareParts();
   if (gcDaily() && !(btn && btn.dataset && btn.dataset.action === "share-results")) gcEvent("copy_click"); // the Share button's copy fallback isn't a Copy tap
   const orig = btn.dataset.label || btn.textContent;
@@ -4233,9 +4315,18 @@ function selectNode(node) {
   try { const r = document.createRange(); r.selectNodeContents(node); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
 }
 // Share sheet where the browser has one, otherwise copy. Never silent: if neither works the text is selected for the player.
+async function postToX(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (gcDaily()) gcEvent("post_x_click");
+  try { await ensureMyCode(); } catch (err) {}
+  const url = xIntentUrl(shareParts());
+  if (e && e.currentTarget) e.currentTarget.href = url;
+  try { window.open(url, "_blank", "noopener"); } catch (err) { location.href = url; }
+}
 async function doShare(btn) {
-  const p = shareParts();
   if (gcDaily()) gcEvent("share_click");
+  try { await ensureMyCode(); } catch (e) {}
+  const p = shareParts();
   const pre = document.querySelector("pre.share");
   if (pre) pre.textContent = p.full;
   if (typeof navigator.share === "function") {
@@ -5201,7 +5292,6 @@ function resultsPopup() {
   const close = () => { m.remove(); document.removeEventListener("keydown", esc); };
   const esc = e => { if (e.key === "Escape") close(); };
   const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => doShare(shareBtn) }, tr("📤 Share result"));
-  ensureMyCode();
   const streak = streakBlock("popup");
   const m = h("div", { class: "result-modal", role: "dialog", "aria-modal": "true", "aria-label": tr("Clash complete") },
     h("div", { class: "result-modal__card" },
@@ -5230,7 +5320,6 @@ function results() {
   app.classList.remove("enter");
   app.innerHTML = ""; window.scrollTo(0, 0);
   loadTopPercent(refreshShareUi);
-  if (!session.practice) ensureMyCode();
   const share = shareParts();
   const streak = streakBlock("results");
   const chal = challengeResults();
@@ -5244,7 +5333,7 @@ function results() {
     ...(chal ? chal.rest : [
       h("div", { class: "row share-row", "data-share-row": "1" },
         h("button", { class: "btn primary ch-challenge", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("Challenge a friend")),
-        h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: () => { if (gcDaily()) gcEvent("post_x_click"); } }, tr("Post to X")),
+        h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: e => postToX(e) }, tr("Post to X")),
         h("button", { class: "btn ch-sec", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy"))),
       h("div", { class: "share-card ch-msg ch-card" },
         h("div", { class: "ch-kicker" }, h("span", {}, tr("Message preview")), h("span", {}, tr("What your friend gets"))),

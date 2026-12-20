@@ -1,11 +1,11 @@
 # Phase 0 privacy notice update — for Lawyer review
 
-Page: privacy.html. "Last updated" moves from December 17, 2026 (GoatCounter update, #239) to **December 18, 2026** (field-config.js NOTICE_LAST_UPDATED).
+Page: privacy.html. "Last updated" moves from December 17, 2026 (GoatCounter update, #239) to **December 20, 2026** (field-config.js NOTICE_LAST_UPDATED).
 Spanish translations added in i18n.js. Nothing below is live until Luke approves and CHALLENGE_ENABLED in social-config.js is turned on.
 Analytics are already handled by GoatCounter (#239); this PR adds only the **Challenge links** section and leaves the GoatCounter privacy notice intact.
 
 ## Added: "Challenge links"
-- Finishing the daily game creates a shareable challenge link. Stored: nickname (if added), that day's five category scores, and a random per-browser ID used only for one-link-per-day and abuse limits.
+- Tapping Challenge a friend (or Copy / Post to X / Send it back) creates a shareable challenge link. Stored: nickname (if added), that day's five category scores, and a random per-browser ID used only for one-link-per-day and abuse limits.
 - Anyone with the link can see that nickname and those scores. The random ID is never shown. Links are deleted after 30 days.
 - No nickname, or under 13 -> the link says "your friend" instead of a name.
 - Opening someone's link only loads their scores; the comparison happens on the device.
@@ -16,7 +16,7 @@ Analytics are already handled by GoatCounter (#239); this PR adds only the **Cha
 - 13+ / United States audience, birth-year yes/no kept on device.
 
 ## Questions for Lawyer
-1. Challenge links are created automatically at finish (not only when sharing). Is that OK, or should creation wait for a tap on Challenge a friend? (Code supports either; eager creation makes the link ready instantly.)
+1. Challenge links are created when the player taps Challenge a friend (or Copy / Post to X / Send it back), not automatically at finish.
 2. Under-13 players: links carry no name, but scores + a random browser ID are still stored for 30 days. OK?
 
 ## Later, when optional accounts / profiles arrive (not in this PR)

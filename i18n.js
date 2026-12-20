@@ -191,7 +191,7 @@
     "Privacy": "Privacidad", "Daily comparison": "Comparación diaria",
     // Phase 0 privacy notice additions
     "Challenge links": "Enlaces de reto",
-    "When you finish the daily game, Daily Dose makes a challenge link you can share. It saves your nickname if you added one, that day's five category scores, and a random ID for this browser. The random ID is used only to keep one link per day and to limit abuse.": "Cuando terminas el juego diario, Daily Dose crea un enlace de reto que puedes compartir. Guarda tu apodo si agregaste uno, los cinco puntajes de ese día y un ID aleatorio de este navegador. El ID aleatorio solo se usa para tener un enlace por día y limitar abusos.",
+    "When you tap Challenge a friend, Daily Dose makes a challenge link you can share. It saves your nickname if you added one, that day's five category scores, and a random ID for this browser. The random ID is used only to keep one link per day and to limit abuse.": "Cuando tocas Reta a un amigo, Daily Dose crea un enlace de reto que puedes compartir. Guarda tu apodo si agregaste uno, los cinco puntajes de ese día y un ID aleatorio de este navegador. El ID aleatorio solo se usa para tener un enlace por día y limitar abusos.",
     "Anyone with your link can see that nickname and those scores. The random ID is never shown. Challenge links are deleted after 30 days.": "Cualquiera con tu enlace puede ver ese apodo y esos puntajes. El ID aleatorio nunca se muestra. Los enlaces de reto se borran después de 30 días.",
     "If you didn't add a nickname, or you're under 13, the link says 'your friend' instead of a name.": "Si no agregaste un apodo, o tienes menos de 13 años, el enlace dice 'tu amigo' en lugar de un nombre.",
     "Opening someone's challenge link only loads their scores. Your result is compared with theirs on your own device.": "Abrir el enlace de reto de otra persona solo carga sus puntajes. Tu resultado se compara con el suyo en tu propio dispositivo.",
@@ -313,7 +313,7 @@
     "Drag one set of 5 picture cards into chronological order, earliest first (top on phones, left on wider screens). One round, 45 seconds, up to 1,000 pts. Partial credit for every correctly ordered pair.":
       "Arrastra un grupo de 5 tarjetas en orden cronológico, de la más antigua a la más reciente (arriba en celulares, a la izquierda en pantallas anchas). Una sola ronda, 45 segundos, hasta 1,000 pts. Crédito parcial por cada par en el orden correcto.",
     "Drag the cards into order — ": "Arrastra las tarjetas en orden: ", "Earliest ←": "Más antiguo ←", "→ Latest": "→ Más reciente", "Earliest": "Más antiguo", "Latest": "Más reciente",
-    "Correct order: ": "Orden correcto: ", "{0} BC": "{0} a. C.", "{0}/{1} pairs in order → {2} pts": "{0}/{1} pares en orden → {2} pts", "Round 2 →": "Ronda 2 →",
+    "Correct order: ": "Orden correcto: ", "Correct order": "Orden correcto", "You had this in the right spot.": "Lo pusiste en el lugar correcto.", "You put this at #{0}.": "Lo pusiste en el n.º {0}.", "{0} of {1} in the right spot": "{0} de {1} en el lugar correcto", "{0} BC": "{0} a. C.", "{0}/{1} pairs in order → {2} pts": "{0}/{1} pares en orden → {2} pts", "Round 2 →": "Ronda 2 →",
     // sports
     "Question {0} of 3 · {1} · {2} pts": "Pregunta {0} de 3 · {1} · {2} pts", "Easy": "Fácil", "Medium": "Media", "Hard": "Difícil", "Next question →": "Siguiente pregunta →",
     "Type your answer": "Escribe tu respuesta", "Drag into order — first team at the top. Or use ▲▼, tap two chips to swap, or arrow keys.": "Arrastra en orden: el primer equipo arriba. O usa ▲▼ (o las flechas del teclado), o toca dos fichas para cambiarlas.",
@@ -323,12 +323,16 @@
     "Put the first stop at the top.": "La primera parada va arriba.", "Match each person to their year.": "Empareja cada persona con su año.",
     "Which is bigger?": "¿Cuál es más grande?", "{0} · {1} pts": "{0} · {1} pts", "Pair": "Pareja",
     "FIRST": "PRIMERO", "LAST": "ÚLTIMO", "{0}/{1} in the right spot → +{2}": "{0}/{1} en su lugar → +{2}", "Tap a name, then a record to pair them. Tap a pair again to unpair. Drag also works.": "Toca un nombre y luego un dato para emparejarlos. Toca una pareja otra vez para separarla. También puedes arrastrar.",
+    "Tap either side first, then its match on the other side. Tap a pair again to unpair. Drag also works.": "Toca primero cualquier lado y luego su pareja en el otro lado. Toca una pareja otra vez para separarla. También puedes arrastrar.",
+    "{0} selected. Tap its match on the other side.": "Seleccionaste {0}. Toca su pareja en el otro lado.",
     "Tap a name, then the matching clue. Tap a pair again to unpair. Drag also works.": "Toca un nombre y luego la pista que le corresponde. Toca una pareja otra vez para separarla. También puedes arrastrar.",
     "Correct: ": "Correcto: ", "{0}/{1} correct → +{2}": "{0}/{1} correctas → +{2}",
     // word games
     "↩ Undo": "↩ Deshacer", "Clear": "Borrar", "Skipped words come back at the end if time remains.": "Las palabras saltadas vuelven al final si queda tiempo.",
     "Word {0}/6 · {1} pts · Score {2}/1,000 pts": "Palabra {0}/6 · {1} pts · Puntaje {2}/1,000 pts", " · {0} left": " · quedan {0}", "Missing word": "Palabra faltante", "Submit": "Enviar",
-    "Skipped puzzles come back at the end if time remains.": "Los acertijos saltados vuelven al final si queda tiempo.", "Puzzle {0}/6 · {1} pts · Score {2}/1,000 pts": "Acertijo {0}/6 · {1} pts · Puntaje {2}/1,000 pts",
+    "Skipped puzzles come back at the end if time remains.": "Los acertijos saltados vuelven al final si queda tiempo.",
+    "Unsolved groups stay on the board while time remains.": "Los grupos sin resolver siguen en el tablero si queda tiempo.",
+    "Puzzle {0}/6 · {1} pts · Score {2}/1,000 pts": "Acertijo {0}/6 · {1} pts · Puntaje {2}/1,000 pts",
     "Find 3 groups of 3 · 90 seconds": "Encuentra 3 grupos de 3 · 90 segundos", "Score {0}/1,000 pts · Mistakes left: ": "Puntaje {0}/1,000 pts · Errores restantes: ", "One away!": "¡Te falta una!",
     "8 puzzles · 60 seconds": "8 acertijos · 60 segundos", "Which one doesn't belong?": "¿Cuál no pertenece?", "Puzzle {0}/8 · {1} · {2} pts · Score {3}/1,000 pts": "Acertijo {0}/8 · {1} · {2} pts · Puntaje {3}/1,000 pts",
     "🔀 Shuffle": "🔀 Mezclar", "Shuffle": "Mezclar", "Submit word": "Enviar palabra", "Already found": "Ya la encontraste", "Not a word": "No es una palabra", "Missed words: ": "Palabras que faltaron: ", "none — wow!": "ninguna. ¡Wow!",
@@ -679,7 +683,32 @@
     "Picture {0}": "Imagen {0}",
     "Choice {0}": "Opción {0}",
     "Next round →": "Siguiente ronda →",
-    "Next puzzle →": "Siguiente acertijo →"
+    "Next puzzle →": "Siguiente acertijo →",
+    // Slice It (Think Fast part 2, 2026-12-20 draft). Neutral Latin American Spanish.
+    "Slice It": "Córtalo",
+    "Riddle + Slice It": "Adivinanza + Córtalo",
+    "Confirm": "Confirmar",
+    "Drag a line across the shape to split it into two equal halves. You can move the line as many times as you want. Lifting your finger does not lock it in.": "Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes mover la línea todas las veces que quieras. Soltar el dedo no la confirma.",
+    "Place the line, adjust it, then tap Confirm.": "Coloca la línea, ajústala y luego toca Confirmar.",
+    "Adjust the line if you want, then tap Confirm.": "Ajusta la línea si quieres y luego toca Confirmar.",
+    "Shape to split": "Figura para partir",
+    "Score {0} / {1}": "Puntaje {0} / {1}",
+    "No split.": "Sin corte.",
+    "Nearly perfect split!": "¡Corte casi perfecto!",
+    "Close. Partial points for getting near 50/50.": "Cerca. Puntos parciales por acercarte a 50/50.",
+    "Too uneven for points. Full points need a 50/50 split.": "Demasiado desigual para sumar puntos. Los puntos completos piden un corte de 50/50.",
+    "That line did not split the shape.": "Esa línea no partió la figura.",
+    "Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.": "Cuatro rondas. Arrastra una línea sobre la figura para partirla en dos mitades iguales. Puedes ajustar la línea después de soltar el dedo. El corte cuenta solo cuando tocas Confirmar. Las rondas valen {0}, {1}, {2} y {3} puntos.",
+    "How to play": "Cómo jugar",
+    "Slice It · {0} pts": "Córtalo · {0} pts",
+    "Example: this line splits the shape into {0}% and {1}%.": "Ejemplo: esta línea parte la figura en {0}% y {1}%.",
+    "Example: a line splits the shape into {0}% and {1}%.": "Ejemplo: una línea parte la figura en {0}% y {1}%.",
+    "Drag one straight line across the shape.": "Arrastra una línea recta sobre la figura.",
+    "Adjust the line as often as you like. Lifting your finger does not lock it in.": "Ajusta la línea todas las veces que quieras. Soltar el dedo no la confirma.",
+    "Tap Confirm to lock the cut.": "Toca Confirmar para fijar el corte.",
+    "Four rounds, worth {0}, {1}, {2} and {3} points.": "Cuatro rondas, de {0}, {1}, {2} y {3} puntos.",
+    "Expert": "Experta",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos."
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };

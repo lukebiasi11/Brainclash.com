@@ -1,5 +1,5 @@
 -- Phase 0 social: no-account challenge links (?c=).
--- DRAFT, NOT APPLIED. Needs Luke's OK and Lawyer review of the privacy notice update first.
+-- Applied on project xhgrcbsshhpvmfwzjtmp as phase0_social_challenge_links (2026-12-20). Edge Function still undeployed.
 -- Analytics are handled by GoatCounter (#239); this migration adds only challenge links + rate limits.
 -- Conventions match the board/field migrations:
 --   * every new table is in schema private, RLS enabled, no policies (deny-all for anon/authenticated);

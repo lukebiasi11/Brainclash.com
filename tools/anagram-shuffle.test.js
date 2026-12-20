@@ -49,8 +49,8 @@ const f1 = appSrc.indexOf("\nfunction ", f0 + 10);
 const flipFn = appSrc.slice(f0, f1);
 t("unscramble uses shuffleFreeTiles", flipFn.indexOf("shuffleFreeTiles") >= 0);
 t("unscramble has skipBtn", flipFn.indexOf("skipBtn") >= 0);
-t("unscramble skip is a miss and does not requeue", flipFn.indexOf("results[i] = false") >= 0 && flipFn.indexOf("pts: 0") >= 0 && flipFn.indexOf("queue.push(queue.shift())") < 0);
-t("unscramble has no skip-note", flipFn.indexOf("skip-note") < 0);
+t("unscramble skip requeues and does not reveal", flipFn.indexOf("queue.push(queue.shift())") >= 0 && flipFn.indexOf("results[i] = false") < 0 && !/reveal: true/.test(flipFn.slice(flipFn.indexOf("const skipWord"), flipFn.indexOf("const end"))));
+t("unscramble tells the player a skip comes back", flipFn.indexOf("skip-note") >= 0 && flipFn.indexOf("Skipped words come back at the end if time remains.") >= 0);
 
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all anagram-shuffle tests passed");

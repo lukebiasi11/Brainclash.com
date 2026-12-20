@@ -95,9 +95,11 @@
     else if (root.ReactionTap && Array.isArray(root.ReactionTap.DAYS) && root.ReactionTap.DAYS.indexOf(key) >= 0) game = "reaction";
     else if (root.EagleEye && root.EagleEye.DAY_SCORE && root.EagleEye.DAY_SCORE[key]) { const s = root.EagleEye.DAY_SCORE[key]; game = s.dotsOnly ? "dots" : "path"; }
     else if (root.CityStreet && Array.isArray(root.CityStreet.DAYS) && root.CityStreet.DAYS.indexOf(key) >= 0) game = "city";
+    else if (root.SliceIt && Array.isArray(root.SliceIt.DAYS) && root.SliceIt.DAYS.indexOf(key) >= 0) game = "slice";
     // A day another module already owns (for example a Rule Breaker day, if that module is loaded) is native: the fallback leaves slot 5 alone.
     const rb = !!(root.RuleBreaker && typeof root.RuleBreaker.on === "function" && root.RuleBreaker.on(key));
-    return { native: !!(T || game || rb), part: T ? (T.part || "riddle") : rb ? "rule" : null, game: game };
+    const slice = !!(root.SliceIt && typeof root.SliceIt.on === "function" && root.SliceIt.on(key));
+    return { native: !!(T || game || rb || slice), part: T ? (T.part || "riddle") : rb ? "rule" : null, game: game };
   }
 
   // ----- Think Fast: part 1 type + part 2 game for every fallback date -----

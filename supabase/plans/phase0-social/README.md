@@ -1,11 +1,12 @@
-# Phase 0 social: challenge links (?c=) (DRAFT, NOT APPLIED, NOT DEPLOYED)
+# Phase 0 social: challenge links (?c=) (migration applied 2026-12-20; Edge Function NOT DEPLOYED)
 
 Analytics are handled by GoatCounter (#239). This plan adds only no-account challenge links.
 Files: migration.sql, rollback.sql, Edge Function supabase/functions/social/, client social.js + social-config.js.
 Tests: node tools/social.pg.test.js (local Postgres), node tools/social-http.test.js, node tools/phase0-social.test.js.
 
-## Go-live steps (each needs Luke's OK; privacy.html challenge-links notice needs Lawyer sign-off first)
-1. Apply migration.sql (Supabase SQL editor or apply_migration). Set a password for social_runtime outside git.
+## Go-live steps
+Luke locked in Challenge a friend on Dec 20, 2026. Player profiles stay on hold.
+1. Migration `phase0_social_challenge_links` was applied on project xhgrcbsshhpvmfwzjtmp. `social_runtime` exists with no password in git. Set that password outside git before the function can log in.
 2. Deploy the function: supabase functions deploy social --no-verify-jwt (config.toml already has verify_jwt = false).
    Secrets: SOCIAL_DB_URL (session pooler, user social_runtime.xhgrcbsshhpvmfwzjtmp), SOCIAL_PUBLIC=on.
    Optional SOCIAL_ALLOWED_ORIGINS (defaults to the three site origins).
