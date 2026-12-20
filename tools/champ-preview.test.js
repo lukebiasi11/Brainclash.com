@@ -1,0 +1,54 @@
+// node tools/champ-preview.test.js
+// Yesterday's #1 preview: design links, shared public rank, filler and tester limits.
+const fs = require("fs");
+const path = require("path");
+const Champ = require("../champ-preview.js");
+
+let bad = 0;
+function t(name, ok, detail) {
+  if (ok) console.log("ok", name);
+  else { bad++; console.log("FAIL", name, detail == null ? "" : detail); }
+}
+
+const index = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+t("index loads the draft preview script and styles", index.includes("champ-preview.js?v=champ1") && index.includes("champ-preview.css?v=champ1"));
+t("preview script loads after app.js", index.indexOf("champ-preview.js") > index.indexOf("app.js?v="));
+t("live cache tags stay on the merged main versions", index.includes("app.js?v=dec20i") && index.includes("leaderboard.js?v=fillname2") && index.includes("i18n.js?v=dec20i"));
+
+t("each design has its own preview parameter", ["popup", "banner", "gold", "crown", "ribbon", "ideas"].every(id => Champ.ideaFromSearch("?champ=" + id) === id));
+t("a normal visit has no champ design", Champ.ideaFromSearch("") === "" && Champ.ideaFromSearch("?lang=es") === "");
+t("yesterday of Dec 20 is Dec 19", Champ.yesterdayKey("2026-12-20") === "2026-12-19");
+t("yesterday crosses a month", Champ.yesterdayKey("2026-12-01") === "2026-11-30");
+
+const token = "2d275f78-90d0-4b70-915c-8721e6c3e617";
+const other = "8d3f7439-f172-4270-bd93-76d08ab8460e";
+function board(rows, me) {
+  return { ok: true, served: true, rows: rows, me: me };
+}
+const firstRows = [
+  { rank: 1, name: "Ian", score: 3897, token: token },
+  { rank: 2, name: "vinnie", score: 3853, token: other }
+];
+t("the returning player whose score is first is yesterday's #1", Champ.wasYesterdayFirst(board(firstRows, { found: true, token: token, score: 3897, rank: 1 }), token) === true);
+t("a lower score is not #1", Champ.wasYesterdayFirst(board(firstRows, { found: true, token: other, score: 3853, rank: 2 }), other) === false);
+t("a missing player is not #1", Champ.wasYesterdayFirst(board(firstRows, { found: false }), token) === false);
+t("a token mismatch is not #1", Champ.wasYesterdayFirst(board(firstRows, { found: true, token: other, score: 3897 }), token) === false);
+
+const tied = [
+  { rank: 1, name: "Ann", score: 4000, token: token },
+  { rank: 1, name: "Bea", score: 4000, token: other }
+];
+t("a shared first-place score still counts as #1", Champ.wasYesterdayFirst(board(tied, { found: true, token: other, score: 4000, rank: 2 }), other) === true);
+
+const fillerAhead = [
+  { rank: 1, name: "Mo Hassan", score: 3867, token: other },
+  { rank: 2, name: "Real", score: 3800, token: token }
+];
+t("a seeded filler ahead of the player means that player was not public #1", Champ.wasYesterdayFirst(board(fillerAhead, { found: true, token: token, score: 3800, real_rank: 1 }), token) === false);
+t("a filler token that the server does not find is not treated as the returning winner", Champ.wasYesterdayFirst(board(fillerAhead, { found: false }), other) === false);
+
+if (bad) {
+  console.log(bad + " failed");
+  process.exit(1);
+}
+console.log("champ-preview.test.js: all pass");
