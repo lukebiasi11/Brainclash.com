@@ -107,52 +107,52 @@
     ],
     oddOneOut: [
       {
-        words: ["Red", "Yellow", "Blue", "Green"],
-        odd: 3,
-        prompt: "Which is NOT a primary color in the classic red-yellow-blue painting model?",
-        why: "Green is made by mixing blue and yellow; red, yellow and blue are the primary colors in that painting model"
-      },
-      {
-        words: ["Spanish", "Russian", "German", "Arabic"],
+        words: ["Austria", "Liechtenstein", "Slovenia", "Italy"],
         odd: 2,
-        prompt: "Which is NOT an official language of the United Nations?",
-        why: "German is not an official UN language; Arabic, Chinese, English, French, Russian and Spanish are"
+        prompt: "Which of these countries does NOT border Switzerland?",
+        why: "Slovenia does not border Switzerland; Austria, Liechtenstein and Italy do, along with France and Germany (Swiss Federal Department of Foreign Affairs; swisstopo)"
       },
       {
-        words: ["Mercury", "Venus", "Earth", "Jupiter"],
+        words: ["Fluorine", "Chlorine", "Bromine", "Sulfur"],
         odd: 3,
-        prompt: "Which of these is NOT a rocky planet?",
-        why: "Jupiter is a gas giant; Mercury, Venus and Earth are rocky planets"
+        prompt: "Which of these is NOT a halogen?",
+        why: "Sulfur is a chalcogen; fluorine, chlorine and bromine are halogens, along with iodine and astatine"
       },
       {
-        words: ["Left atrium", "Right ventricle", "Aorta", "Left ventricle"],
+        words: ["Statue of Zeus", "Temple of Artemis", "Parthenon", "Mausoleum at Halicarnassus"],
         odd: 2,
-        prompt: "Which is NOT one of the four chambers of the human heart?",
-        why: "The aorta is the large artery that carries blood away from the heart; the four chambers are the left and right atria and the left and right ventricles"
+        prompt: "Which of these is NOT one of the Seven Wonders of the Ancient World?",
+        why: "The Parthenon is a famous Athenian temple, but it was not one of the Seven Wonders; the Statue of Zeus, the Temple of Artemis and the Mausoleum at Halicarnassus were, along with the Great Pyramid, the Hanging Gardens, the Colossus of Rhodes and the Lighthouse of Alexandria"
       },
       {
-        words: ["Titan", "Enceladus", "Europa", "Rhea"],
+        words: ["Finland", "Portugal", "Denmark", "Greece"],
         odd: 2,
-        prompt: "Which of these is NOT a moon of Saturn?",
-        why: "Europa is a moon of Jupiter; Titan, Enceladus and Rhea are moons of Saturn"
+        prompt: "Which of these European Union countries does NOT use the euro?",
+        why: "Denmark kept the krone under a euro opt-out; Finland, Portugal and Greece use the euro (European Commission; European Central Bank)"
       },
       {
-        words: ["Hamlet", "Othello", "Macbeth", "Twelfth Night"],
-        odd: 3,
-        prompt: "Which of these Shakespeare plays is NOT a tragedy?",
-        why: "Twelfth Night is a comedy; Hamlet, Othello and Macbeth are tragedies"
+        words: ["Optic", "Vagus", "Sciatic", "Trigeminal"],
+        odd: 2,
+        prompt: "Which of these is NOT a cranial nerve?",
+        why: "The sciatic nerve leaves the lower spine; the optic, vagus and trigeminal nerves are cranial nerves"
       },
       {
-        words: ["Pride", "Envy", "Greed", "Honesty"],
+        words: ["Moonlight", "The Godfather", "No Country for Old Men", "La La Land"],
         odd: 3,
-        prompt: "Which of these is NOT one of the seven deadly sins?",
-        why: "Honesty is not a deadly sin; the seven are pride, greed, lust, envy, gluttony, wrath and sloth"
+        prompt: "Which of these films did NOT win the Academy Award for Best Picture?",
+        why: "La La Land was briefly announced in error, but Moonlight won Best Picture; The Godfather and No Country for Old Men also won (Academy of Motion Picture Arts and Sciences)"
       },
       {
-        words: ["Meter", "Second", "Kilogram", "Liter"],
+        words: ["Vienna", "Budapest", "Belgrade", "Prague"],
         odd: 3,
-        prompt: "Which of these is NOT an SI base unit?",
-        why: "The liter is a derived unit of volume; the SI base units are the second, meter, kilogram, ampere, kelvin, mole and candela"
+        prompt: "Which of these capital cities is NOT on the Danube?",
+        why: "Prague is on the Vltava; Vienna, Budapest and Belgrade are on the Danube, as is Bratislava"
+      },
+      {
+        words: ["Malleus", "Incus", "Cochlea", "Stapes"],
+        odd: 2,
+        prompt: "Which of these is NOT one of the three bones of the middle ear?",
+        why: "The cochlea is in the inner ear; the malleus, incus and stapes are the three middle-ear bones"
       }
     ]
   };
@@ -219,52 +219,52 @@
     ],
     oddOneOut: [
       {
-        words: ["Rojo", "Amarillo", "Azul", "Verde"],
-        odd: 3,
-        prompt: "¿Cuál NO es un color primario en el modelo clásico de pintura rojo-amarillo-azul?",
-        why: "El verde se obtiene mezclando azul y amarillo; el rojo, el amarillo y el azul son los colores primarios de ese modelo"
-      },
-      {
-        words: ["Español", "Ruso", "Alemán", "Árabe"],
+        words: ["Austria", "Liechtenstein", "Eslovenia", "Italia"],
         odd: 2,
-        prompt: "¿Cuál NO es un idioma oficial de las Naciones Unidas?",
-        why: "El alemán no es idioma oficial de la ONU; el árabe, el chino, el español, el francés, el inglés y el ruso sí lo son"
+        prompt: "¿Cuál de estos países NO tiene frontera con Suiza?",
+        why: "Eslovenia no limita con Suiza; Austria, Liechtenstein e Italia sí, junto con Francia y Alemania (Departamento Federal de Asuntos Exteriores de Suiza; swisstopo)"
       },
       {
-        words: ["Mercurio", "Venus", "Tierra", "Júpiter"],
+        words: ["Flúor", "Cloro", "Bromo", "Azufre"],
         odd: 3,
-        prompt: "¿Cuál de estos NO es un planeta rocoso?",
-        why: "Júpiter es un gigante gaseoso; Mercurio, Venus y la Tierra son planetas rocosos"
+        prompt: "¿Cuál de estos NO es un halógeno?",
+        why: "El azufre es un calcógeno; el flúor, el cloro y el bromo son halógenos, junto con el yodo y el astato"
       },
       {
-        words: ["Aurícula izquierda", "Ventrículo derecho", "Aorta", "Ventrículo izquierdo"],
+        words: ["Estatua de Zeus", "Templo de Artemisa", "Partenón", "Mausoleo de Halicarnaso"],
         odd: 2,
-        prompt: "¿Cuál NO es una de las cuatro cavidades del corazón humano?",
-        why: "La aorta es la gran arteria que saca la sangre del corazón; las cuatro cavidades son las aurículas izquierda y derecha y los ventrículos izquierdo y derecho"
+        prompt: "¿Cuál de estos NO es una de las siete maravillas del mundo antiguo?",
+        why: "El Partenón es un templo famoso de Atenas, pero no fue una de las siete maravillas; la Estatua de Zeus, el Templo de Artemisa y el Mausoleo de Halicarnaso sí lo fueron, junto con la Gran Pirámide, los Jardines Colgantes, el Coloso de Rodas y el Faro de Alejandría"
       },
       {
-        words: ["Titán", "Encélado", "Europa", "Rea"],
+        words: ["Finlandia", "Portugal", "Dinamarca", "Grecia"],
         odd: 2,
-        prompt: "¿Cuál de estas NO es una luna de Saturno?",
-        why: "Europa es una luna de Júpiter; Titán, Encélado y Rea son lunas de Saturno"
+        prompt: "¿Cuál de estos países de la Unión Europea NO usa el euro?",
+        why: "Dinamarca conservó la corona por una exclusión del euro; Finlandia, Portugal y Grecia usan el euro (Comisión Europea; Banco Central Europeo)"
       },
       {
-        words: ["Hamlet", "Otelo", "Macbeth", "Noche de Reyes"],
-        odd: 3,
-        prompt: "¿Cuál de estas obras de Shakespeare NO es una tragedia?",
-        why: "Noche de Reyes es una comedia; Hamlet, Otelo y Macbeth son tragedias"
+        words: ["Óptico", "Vago", "Ciático", "Trigémino"],
+        odd: 2,
+        prompt: "¿Cuál de estos NO es un nervio craneal?",
+        why: "El nervio ciático sale de la parte baja de la columna; el óptico, el vago y el trigémino son nervios craneales"
       },
       {
-        words: ["Soberbia", "Envidia", "Avaricia", "Honestidad"],
+        words: ["Moonlight", "El Padrino", "No es país para viejos", "La La Land"],
         odd: 3,
-        prompt: "¿Cuál de estos NO es uno de los siete pecados capitales?",
-        why: "La honestidad no es un pecado capital; los siete son soberbia, avaricia, lujuria, envidia, gula, ira y pereza"
+        prompt: "¿Cuál de estas películas NO ganó el Óscar a Mejor Película?",
+        why: "La La Land se anunció por error un momento, pero Moonlight ganó el Óscar a Mejor Película; El Padrino y No es país para viejos también lo ganaron (Academia de Cine)"
       },
       {
-        words: ["Metro", "Segundo", "Kilogramo", "Litro"],
+        words: ["Viena", "Budapest", "Belgrado", "Praga"],
         odd: 3,
-        prompt: "¿Cuál de estas NO es una unidad básica del SI?",
-        why: "El litro es una unidad derivada de volumen; las unidades básicas del SI son el segundo, el metro, el kilogramo, el amperio, el kelvin, el mol y la candela"
+        prompt: "¿Cuál de estas capitales NO está a orillas del Danubio?",
+        why: "Praga está a orillas del Moldava; Viena, Budapest y Belgrado están a orillas del Danubio, igual que Bratislava"
+      },
+      {
+        words: ["Martillo", "Yunque", "Cóclea", "Estribo"],
+        odd: 2,
+        prompt: "¿Cuál de estos NO es uno de los tres huesos del oído medio?",
+        why: "La cóclea está en el oído interno; el martillo, el yunque y el estribo son los tres huesos del oído medio"
       }
     ]
   };
