@@ -9,7 +9,10 @@
    Dec 20: there is no stay-off skip. A finished player is posted with the name they typed,
    or with a filler adjective-and-animal username if they leave the name blank or close the
    prompt. A saved stay-off choice from before is included the same way. Players who answered
-   that they are under 13 stay off the board. */
+   that they are under 13 stay off the board.
+   Dec 20 later: a finished game is still posted if the age question is left unfinished,
+   including leaving the page on that prompt. The typed name is used when one was entered;
+   otherwise a filler username is assigned. The same day is not posted twice. */
 (function (root, factory) {
   const api = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -25,6 +28,8 @@
   // Set when a finished player closed or left the name blank without a birth-year answer.
   // They are not known to be under 13, so they are posted under a filler username.
   const OPT = "bc-board-opt-in";
+  const DRAFT = "bc-board-draft-name";
+  const AGEPROMPT = "bc-board-age-prompt";
   const ENTRY = "bc-board-entry";
   // One ask per device from this New York day on, including players who already saved a name.
   const ASKED = "bc_name_reconfirm_v2";
@@ -616,6 +621,10 @@
   // A new player is asked the birth year (13+ check) and the name together. Returning players with
   // both answers never see it. Skip, close and Escape always let the results open.
   let endOpen = null;
+  let pendingFinish = null;
+  let pendingTyped = "";
+  let promptOpenedThisVisit = false;
+  let leaveHooked = false;
   function openEnd(need, note, purpose) {
     if (endOpen) return endOpen;
     let resolveEnd;
@@ -748,6 +757,7 @@
       };
       go.addEventListener("click", submit);
       const enter = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
+      fields.input.addEventListener("input", () => { rememberTypedName(fields.input.value); });
       fields.input.addEventListener("keydown", enter);
       if (yearIn) yearIn.addEventListener("keydown", enter);
       body.append.apply(body, kids.concat([go]));
@@ -766,15 +776,109 @@
     opts = opts || {};
     let outcome = "none";
     try {
-      const need = endNeeds(session);
+      let need = endNeeds(session);
       if (need && root.document) {
+        let seen = false;
+        try { seen = !!(root.sessionStorage && root.sessionStorage.getItem(AGEPROMPT) === "1"); } catch (e) {}
+        // A previous visit left this prompt unfinished, so post before asking again.
+        if (seen && !promptOpenedThisVisit) {
+          try { await postUnfinishedAge(session); } catch (e) {}
+          need = endNeeds(session);
+        }
+      }
+      if (need && root.document) {
+        pendingFinish = session;
+        pendingTyped = "";
+        promptOpenedThisVisit = true;
+        try { if (root.sessionStorage) root.sessionStorage.setItem(AGEPROMPT, "1"); } catch (e) {}
+        hookLeavePost();
         outcome = await openEnd(need, takeNote());
+        pendingFinish = null;
+        clearTypedDraft();
         // Set after the answer, so closing the tab on the step asks again on the next visit.
         session.endDone = true;
         if (typeof opts.save === "function") { try { opts.save(); } catch (e) {} }
       }
     } catch (e) {}
     return { outcome: outcome, post: retryFinish(session) };
+  }
+  function typedNameFromPrompt() {
+    try {
+      const host = root.document && root.document.querySelector("[data-board-end]");
+      const input = host && host.querySelector("[data-board-name-input]");
+      let raw = input && typeof input.value === "string" && input.value.trim() ? input.value : pendingTyped;
+      if (!String(raw || "").trim()) {
+        try { raw = (root.sessionStorage && root.sessionStorage.getItem(DRAFT)) || ""; } catch (e2) { raw = ""; }
+      }
+      if (!String(raw || "").trim()) return "";
+      const checked = filter() ? filter().checkName(raw) : { ok: String(raw).trim().length >= 3, skip: false, name: String(raw).trim() };
+      if (checked && checked.ok && !checked.skip && checked.name) return checked.name;
+    } catch (e) {}
+    return "";
+  }
+  function rememberTypedName(raw) {
+    pendingTyped = typeof raw === "string" ? raw : "";
+    try {
+      const store = root.sessionStorage;
+      if (!store) return;
+      const checked = filter() ? filter().checkName(pendingTyped) : { ok: pendingTyped.trim().length >= 3, skip: false, name: pendingTyped.trim() };
+      if (checked && checked.ok && !checked.skip && checked.name) store.setItem(DRAFT, checked.name);
+      else store.removeItem(DRAFT);
+    } catch (e) {}
+  }
+  function clearTypedDraft() {
+    pendingTyped = "";
+    try { if (root.sessionStorage) root.sessionStorage.removeItem(DRAFT); } catch (e) {}
+  }
+  // A finished game whose age question was never answered still goes on the board.
+  // While that prompt is open on this visit, posting waits so an under-13 answer can stay off.
+  // Leaving the page, or coming back later with the question still unfinished, posts once.
+  function postUnfinishedAge(session) {
+    try {
+      if (!session || isTester(session) || shot() || readFlag() === "no") return Promise.resolve("skipped");
+      if (!wireScores(session.scores)) return Promise.resolve("skipped");
+      const typed = typedNameFromPrompt();
+      if (typed) writeName(typed);
+      includeFinishedPlayer();
+      leavePost = true;
+      return retryFinish(session).then((status) => { leavePost = false; return status; }, () => { leavePost = false; return "skipped"; });
+    } catch (e) { leavePost = false; return Promise.resolve("skipped"); }
+  }
+  function savedFinishedSession() {
+    const day = todayKey();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+    try {
+      const raw = storage() && storage().getItem("dg-" + day);
+      const session = raw ? JSON.parse(raw) : null;
+      if (!session || session.practice === true || session.key !== day) return null;
+      return session;
+    } catch (e) { return null; }
+  }
+  function catchUpUnfinishedAge() {
+    // The visit that has the prompt open waits, so an under-13 answer can stay off.
+    // A later visit posts if that prompt was left unfinished.
+    if (pendingFinish || promptOpenedThisVisit) return Promise.resolve("skipped");
+    const session = savedFinishedSession();
+    if (!session || !endNeeds(session)) return Promise.resolve("skipped");
+    let seen = false;
+    try { seen = !!(root.sessionStorage && root.sessionStorage.getItem(AGEPROMPT) === "1"); } catch (e) {}
+    if (!seen) return Promise.resolve("skipped");
+    return postUnfinishedAge(session);
+  }
+  function hookLeavePost() {
+    if (leaveHooked || !root.addEventListener) return;
+    leaveHooked = true;
+    const leave = () => {
+      if (!pendingFinish && !(root.document && root.document.querySelector("[data-board-end]"))) return;
+      const session = pendingFinish || savedFinishedSession();
+      if (session) postUnfinishedAge(session);
+    };
+    root.addEventListener("pagehide", leave);
+    if (root.document && root.document.addEventListener) {
+      root.document.addEventListener("visibilitychange", () => {
+        if (root.document.visibilityState === "hidden") leave();
+      });
+    }
   }
 
   function underLine() {
@@ -1318,14 +1422,16 @@
   function needsEnd(session) { try { return !!endNeeds(session); } catch (e) { return false; } }
 
   const inflight = {};
+  let leavePost = false;
   // Resolves "posted", "rejected" (the name was refused), or "skipped" (nothing was sent or it failed).
   function noteFinish(session) {
     try {
       if (!session || isTester(session) || shot() || !boardAllowed()) return Promise.resolve("skipped");
       const scores = wireScores(session.scores);
       if (!scores) return Promise.resolve("skipped");
-      // The finish waits for the end step: a new player's name (and age) is settled before anything is posted.
-      if (endNeeds(session)) return Promise.resolve("skipped");
+      // While this visit still has the age prompt open, wait so an under-13 answer can stay off.
+      // A later visit, or leaving the page, posts through postUnfinishedAge instead.
+      if (endNeeds(session) && !leavePost) return Promise.resolve("skipped");
       if (inflight[session.key]) return inflight[session.key];
       const run = postFinish(session, scores);
       inflight[session.key] = run;
@@ -1389,6 +1495,7 @@
         method: "POST",
         headers: { apikey: c.publishableKey, Authorization: "Bearer " + token, "Content-Type": "application/json" },
         body: JSON.stringify({ day: day, name: name || null, scores: scores, eligible: true }),
+        keepalive: leavePost === true,
         signal: ctrl ? ctrl.signal : undefined
       }).then(async (res) => {
         clearTimeout(timer);
@@ -1519,6 +1626,12 @@
   if (readFlag() === "no") forgetIds();
   else migrateStayOff();
   applyTesterParam();
+  if (root.document) {
+    const bootCatchUp = () => { try { catchUpUnfinishedAge(); } catch (e) {} };
+    if (root.document.readyState === "complete" || root.document.readyState === "interactive") setTimeout(bootCatchUp, 0);
+    else root.document.addEventListener("DOMContentLoaded", bootCatchUp);
+    if (root.addEventListener) root.addEventListener("pageshow", bootCatchUp);
+  }
 
   return {
     isTester: isTester,
@@ -1547,6 +1660,8 @@
     readOptIn: readOptIn,
     optInKey: OPT,
     boardAllowed: boardAllowed,
+    postUnfinishedAge: postUnfinishedAge,
+    catchUpUnfinishedAge: catchUpUnfinishedAge,
     isOwnRow: isOwnRow,
     publicName: publicName,
     autoNameFromSeed: autoNameFromSeed,

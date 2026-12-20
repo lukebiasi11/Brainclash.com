@@ -150,6 +150,10 @@ const flagYes = () => { bag[Board.flagKey] = "yes"; };
   reset(); flagYes();
   await Board.noteFinish({ key: day, practice: false, scores: FIVE.slice() }); await sleep(50);
   t("the step still owed (no name, no skip, not answered): the finish waits and does not post", posts.length === 0);
+  await Board.postUnfinishedAge({ key: day, practice: false, scores: FIVE.slice() }); await sleep(50);
+  t("leaving the unfinished age step posts once under a filler username", posts.length === 1 && typeof posts[0].name === "string" && posts[0].name.length >= 3, JSON.stringify(posts));
+  await Board.postUnfinishedAge({ key: day, practice: false, scores: FIVE.slice() }); await sleep(50);
+  t("that unfinished-age post is not sent again", posts.length === 1);
 
   reset(); flagYes();
   global.location.search = "?preview=2026-12-06";

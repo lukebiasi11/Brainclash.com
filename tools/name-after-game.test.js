@@ -297,22 +297,40 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   await Board.noteFinish(s);
   t("the migrated stay-off player posts under the filler username", posts().length === 1 && posts()[0].body.name === bag["bc-board-name"]);
 
-  // Closing the tab on the step: nothing marked, asked again next visit
+  // Leaving the age prompt unfinished still posts once
+  reset(); s = mk();
+  Board.finishStep(s, {}); await tick();
+  nameIn().value = "Luna";
+  t("the open prompt still has no stay-off skip", !global.document.querySelector("[data-board-skip]"));
+  await Board.postUnfinishedAge(s);
+  t("leaving with a typed name posts that name once", posts().length === 1 && posts()[0].body.name === "Luna" && bag["bc-board-name"] === "Luna" && bag["bc-board-eligible"] !== "no");
+  yearIn().value = "1990";
+  await click("[data-board-save]");
+  await tick();
+  t("finishing the prompt later does not post the same game again", posts().length === 1);
+
   reset(); s = mk();
   Board.finishStep(s, {}); await tick();
   const reopened = JSON.parse(JSON.stringify(s));
   body.children = [];
+  bag["dg-" + day] = JSON.stringify(reopened);
   delete require.cache[require.resolve(path.join(root, "leaderboard.js"))];
   const Board2 = require(path.join(root, "leaderboard.js"));
   global.document.listeners.keydown = [];
   Board = Board2;
-  t("tab closed on the step: the saved finish still owes it", reopened.endDone !== true && Board2.needsEnd(reopened) === true && posts().length === 0);
+  t("tab closed on the step: the saved finish still owes the prompt", reopened.endDone !== true && Board2.needsEnd(reopened) === true);
+  await Board2.catchUpUnfinishedAge();
+  const leftAuto = bag["bc-board-name"];
+  t("coming back after leaving posts a filler username", posts().length === 1 && typeof leftAuto === "string" && leftAuto.length >= 3 && posts()[0].body.name === leftAuto && bag["bc-board-eligible"] !== "yes");
+  await Board2.catchUpUnfinishedAge();
+  t("the unfinished-age catch-up does not post twice", posts().length === 1);
   const again = Board2.finishStep(reopened, {}); await tick();
-  t("next visit asks again", !!modal());
-  yearIn().value = "1990";
-  await click("[data-board-save]");
-  res = await again; await res.post;
-  t("and then posts under a saved automatic name", posts().length === 1 && typeof posts()[0].body.name === "string" && posts()[0].body.name.length >= 3 && bag["bc-board-name"] === posts()[0].body.name);
+  if (modal()) {
+    yearIn().value = "1990";
+    await click("[data-board-save]");
+    res = await again; await res.post;
+  }
+  t("completing the prompt after that catch-up still posts only once", posts().length === 1);
 
   // Name-only step: a signed-off player who never chose a name
   reset(); s = mk(); bag["bc-board-eligible"] = "yes";
@@ -341,6 +359,7 @@ const tick = () => new Promise(r => setTimeout(r, 5));
   await click("[data-board-close]"); await (await r).post;
   reset(); s = mk(); bag["bc-board-eligible"] = "no"; bag["bc-board-name"] = "Luna";
   t("under 13 owes nothing and posts nothing", Board.needsEnd(s) === false && (await Board.noteFinish(s)) === "skipped" && calls.length === 0);
+  t("an unfinished age step still does not post an under-13 answer", (await Board.postUnfinishedAge(s)) === "skipped" && posts().length === 0);
 
   // Practice, preview, tester, unfinished
   reset(); s = mk(); s.practice = true;
