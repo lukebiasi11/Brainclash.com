@@ -305,6 +305,7 @@
     "Correct! +{0}": "¡Correcto! +{0}", "Skipped. +0": "Saltada. +0", "Time's up. +0": "Se acabó el tiempo. +0", "Not quite. +0": "Casi. +0",
     "Correct!": "¡Correcto!", "Wrong answer": "Respuesta incorrecta", "The answer was: {0}": "La respuesta era: {0}",
     "Correct spelling: {0}": "Ortografía correcta: {0}",
+    "Did you mean {0}?": "¿Quisiste decir {0}?", "Confirm and lock in": "Confirmar y guardar", "Keep my spelling": "Dejar mi ortografía",
     "Time's up!": "¡Se acabó el tiempo!", "Correct on clue {0}! +{1}": "¡Correcto en la pista {0}! +{1}", "The answer was: {0}. +{1}": "La respuesta era: {0}. +{1}",
     "Skipped. Answer: {0}. +0": "Saltada. Respuesta: {0}. +0", "Time's up. Answer: {0}. +0": "Se acabó el tiempo. Respuesta: {0}. +0", "Answer: {0}. +0": "Respuesta: {0}. +0",
     // time warp
