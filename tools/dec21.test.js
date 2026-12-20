@@ -1,6 +1,5 @@
-/* 2026-12-21 DRAFT preview (not approved by Luke).
-   Live Monday stays on the reserve set. The revised questions appear only for
-   ?preview=2026-12-21 (and admin.html). Sunday Dec 20 and Tuesday Dec 22 stay unchanged.
+/* 2026-12-21 locked by Luke. Live Monday serves the pinned set, and so do
+   ?preview=2026-12-21 and admin.html. Sunday Dec 20 and Tuesday Dec 22 stay unchanged.
    node tools/dec21.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -37,11 +36,11 @@ const previewEs = load("?preview=2026-12-21&dgtest&lang=es", "es");
 const D = "2026-12-21";
 
 const liveSet = live.BCDaily.getDailySet(D);
-t("live Monday still uses the reserve World Rush, not the draft", [liveSet.worldRush.pins.map(p => p.name).join(" | "), !!liveSet.worldRush.__draft, liveSet.worldRush.__rid], ["Grand Palace, Bangkok, Thailand | Reine, Lofoten Islands, Norway", false, "rsv-wr-6"]);
-t("live Monday Time Warp is still launches and landings", liveSet.history.theme, "Launches and landings");
-t("live Monday Spotlight 2 is still Viola Davis", liveSet.sports[1].answer, "Viola Davis");
-t("live Monday Imposter is still the easy reserve set", liveSet.oddOneOut[0].words.join("/"), "Apple/Banana/Grape/Potato");
-t("live Monday Think Fast is still the Mount Rushmore nose", live.ThinkRiddle.plan(D, "en").guess.q, "Guesstimate: How long is George Washington's nose on Mount Rushmore?");
+t("live Monday serves the locked World Rush", [liveSet.worldRush.pins.map(p => p.name).join(" | "), live.DAY_OVERRIDES[D].worldRush], ["Grand Palace, Bangkok, Thailand | Oslo, Norway", 87]);
+t("live Monday Time Warp is Wars from Korea to Ukraine", liveSet.history.theme, "Wars from Korea to Ukraine");
+t("live Monday Spotlight 2 is Morgan Freeman", liveSet.sports[1].answer, "Morgan Freeman");
+t("live Monday Imposter is the locked hard set", liveSet.oddOneOut.map(p => p.words[p.odd]).join(" | "), "Slovenia | Austria | Athena | Denmark | Sciatic | Chinatown | Germany | Vitamin C");
+t("live Monday Think Fast is the octopus guesstimate", live.ThinkRiddle.plan(D, "en").guess.q, "Guesstimate: How many hearts does an octopus have?");
 t("live Sunday Dec 20 is unchanged", live.BCDaily.getDailySet("2026-12-20").worldRush.pins.map(p => p.name).join(" | "), "Galápagos Islands, Ecuador | Rock-hewn churches of Lalibela, Ethiopia");
 t("live Tuesday Dec 22 is unchanged reserve", live.BCDaily.getDailySet("2026-12-22").worldRush.__rid, "rsv-wr-7");
 t("preview of Sunday does not pick up the Monday draft", load("?preview=2026-12-20&dgtest").BCDaily.getDailySet("2026-12-20").history.theme, "Moments everyone talked about");
@@ -55,43 +54,47 @@ t("preview Spotlight 3 has five pairs including Blink-182 and Green Day, not Fal
 t("preview Imposter uses harder Which is NOT prompts and is not the easy reserve set", [set.oddOneOut.length, set.oddOneOut.every(p => /^Which /.test(p.prompt) && /NOT/.test(p.prompt)), set.oddOneOut.map(p => p.words[p.odd]).join(" | "), /Potato|Monday|Green|Jupiter|Honesty|Aorta|George Washington|Danube|Prague|Torah|Joshua/.test(JSON.stringify(set.oddOneOut))].join(" || "), "8 || true || Slovenia | Austria | Athena | Denmark | Sciatic | Chinatown | Germany | Vitamin C || false");
 t("preview Imposter 7 and 8 are the Security Council and fat-soluble vitamin sets", [set.oddOneOut[6].prompt, set.oddOneOut[6].words.join(" | "), set.oddOneOut[7].prompt, set.oddOneOut[7].words.join(" | ")].join(" || "), "Which of these countries is NOT a permanent member of the UN Security Council? || China | United Kingdom | Germany | France || Which of these is NOT a fat-soluble vitamin? || Vitamin A | Vitamin D | Vitamin C | Vitamin E");
 t("preview Imposter 7 and 8 do not repeat an earlier question or answer", (() => {
-  const blob = ["content.js", "content.es.js", "reserve.js", "reserve-used.js", "fallback-day.js", "think-riddle.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
-  return [/Security Council|Consejo de Seguridad|fat-soluble|liposoluble|Vitamin C|Vitamina C/.test(blob), /Germany/.test(blob) && /permanent member/.test(blob)].join(" | ");
+  const blob = ["content.js", "content.es.js", "reserve.js", "reserve-used.js", "fallback-day.js", "think-riddle.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n")
+    .replace(/2026-12-21[\s\S]*?(?=2026-12-2[02]|\/\/ ----------|window\.DAY_OVERRIDES|window\.THINK_RIDDLES)/g, "");
+  const older = blob.replace(/Which of these countries is NOT a permanent member[\s\S]*?Oficina de Suplementos Dietéticos de los NIH"\n\s*\}/g, "");
+  return [/Security Council|Consejo de Seguridad|fat-soluble|liposoluble|Vitamin C|Vitamina C/.test(older), /permanent member of the UN Security Council/.test(older)].join(" | ");
 })(), "false | false");
 t("preview Imposter does not reuse the flagged near-repeats", /halogen|Seven Wonders|Best Picture|Moonlight|La La Land|middle ear|Cochlea|Sulfur|Parthenon/.test(JSON.stringify(set.oddOneOut)), false);
 t("preview Think Fast part 1 is the octopus guesstimate at 250, not a monument", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").guess.q, preview.ThinkRiddle.plan(D, "en").guess.answer, /Rushmore|Liberty|Empire State|Gateway Arch|equator/.test(preview.ThinkRiddle.plan(D, "en").guess.q)].join(" | "), "guesstimate | 250 | 750 | Guesstimate: How many hearts does an octopus have? | 3 | false");
-t("live Monday part 2 stays Track the Dot", [live.FallbackDay.game(D), live.EagleEye.on(D), live.EagleEye.dotsOnly(D), live.CityStreet.on(D)].join(" | "), "dots | true | true | false");
-t("preview part 2 is Harbor Pier Spot the Difference, not Track the Dot or an earlier scene", (() => {
+t("live Monday part 2 is Harbor Pier, not Track the Dot", [live.FallbackDay.game(D) == null, live.EagleEye.on(D), live.CityStreet.on(D), live.CityStreet.sceneFor(D).id].join(" | "), "true | false | true | harbor");
+t("preview part 2 is the harder Harbor Pier scene, not an earlier scene", (() => {
   const scene = preview.CityStreet.sceneFor(D);
   const ids = scene && scene.diffs.map(d => d.id).join(",");
   const earlier = ["2026-11-30", "2026-12-04", "2026-12-08"].map(k => live.CityStreet.sceneFor(k).id).join(",");
-  const spaced = scene && scene.diffs.every((d, i) => scene.diffs.every((o, j) => i === j || Math.hypot(d.x - o.x, d.y - o.y) >= 40));
+  const spaced = scene && scene.diffs.every((d, i) => scene.diffs.every((o, j) => i === j || Math.hypot(d.x - o.x, d.y - o.y) > d.r + o.r + 2 * preview.CityStreet.HIT_PAD));
   const hits = scene && scene.diffs.every(d => preview.CityStreet.hitTest([], d.x, d.y, scene.diffs).diff.id === d.id);
-  const pics = preview.CityStreet.drawScene(D, "a") !== preview.CityStreet.drawScene(D, "b") && preview.CityStreet.drawScene(D, "a").indexOf("FISH 12") > 0;
+  const pics = preview.CityStreet.drawScene(D, "a") !== preview.CityStreet.drawScene(D, "b") && preview.CityStreet.drawScene(D, "a").indexOf("PIER 4") > 0 && preview.CityStreet.drawScene(D, "b").indexOf("PIER 7") > 0;
   return [preview.CityStreet.on(D), preview.EagleEye.on(D), scene && scene.id, ids, earlier, scene && scene.diffs.length, spaced, hits, pics, preview.CityStreet.unitsFor(750).find, preview.CityStreet.unitsFor(750).cap].join(" | ");
-})(), "true | false | harbor | stripe,gull,sign,shutter,ring,crab,pennant,buoy | street,bakery,winter | 8 | true | true | true | 75 | 750");
+})(), "true | false | harbor | vane,pane,bird,sail,sign,bollard,porthole,hoop | street,bakery,winter | 8 | true | true | true | 75 | 750");
 
 const setEs = previewEs.BCDaily.getDailySet(D);
 t("Spanish preview pins, theme, Spotlight and Imposter", [setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].items.join(" | "), setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[2].left[3], setEs.oddOneOut[0].prompt, previewEs.ThinkRiddle.plan(D, "es").guess.q].join(" | "), "Oslo, Noruega | Guerras desde Corea hasta Ucrania | A partir de 2019, ordena a estos campeones consecutivos de la NBA del más antiguo al más reciente. | Toronto Raptors | Los Angeles Lakers | Milwaukee Bucks | Golden State Warriors | Denver Nuggets | Identifica a este actor por las pistas de su carrera. | Interpretó a Red, un preso de muchos años, en The Shawshank Redemption (Cadena perpetua). | Blink-182 | ¿Cuál de estos países NO tiene frontera con Suiza? | Estimación: ¿Cuántos corazones tiene un pulpo?");
 t("Spanish preview Imposter odd answers match the English set", setEs.oddOneOut.map(p => p.words[p.odd]).join(" | "), "Eslovenia | Austria | Atenea | Dinamarca | Ciático | Chinatown | Alemania | Vitamina C");
 t("Spanish preview City Street is on and Track the Dot is off", [previewEs.CityStreet.on(D), previewEs.EagleEye.on(D), previewEs.CityStreet.sceneFor(D).id, /bailarín|Fuerza Aérea/.test(JSON.stringify(setEs.sports[1]))].join(" | "), "true | false | harbor | false");
-t("Spanish live Monday is still the reserve nose guesstimate", liveEs.ThinkRiddle.plan(D, "es").guess.q, "Estimación: ¿Cuánto mide la nariz de George Washington en el Monte Rushmore?");
+t("Spanish live Monday is the octopus guesstimate", liveEs.ThinkRiddle.plan(D, "es").guess.q, "Estimación: ¿Cuántos corazones tiene un pulpo?");
+t("Spanish live Monday pins and Imposter match the locked set", [liveEs.BCDaily.getDailySet(D).worldRush.pins[1].name, liveEs.BCDaily.getDailySet(D).oddOneOut[6].words[liveEs.BCDaily.getDailySet(D).oddOneOut[6].odd]].join(" | "), "Oslo, Noruega | Alemania");
 
 const A = preview.Answers;
 const opts = { aliases: set.sports[1].accept, exactOnly: set.sports[1].exactOnly, q: set.sports[1].prompt, person: true, wrong: set.sports[1].wrong };
 t("Morgan Freeman answers: full name, surname, bare first name", ["Morgan Freeman", "Freeman", "Morgan", "morgan freeman"].map(s => !!A.checkAnswer(s, [set.sports[1].answer], opts)), [true, true, true, true]);
 t("Morgan Freeman rejects a nearby wrong name", !!A.checkAnswer("Denzel Washington", [set.sports[1].answer], opts), false);
 
-t("Oslo was never served on a live day from launch through Dec 22", (() => {
+t("Oslo was never served on a live day before Monday Dec 21", (() => {
   const { addDays } = require("./schedule-dump.js");
-  for (let d = "2026-10-23"; d <= "2026-12-22"; d = addDays(d, 1)) {
+  for (let d = "2026-10-23"; d <= "2026-12-20"; d = addDays(d, 1)) {
     const pins = (live.BCDaily.getDailySet(d).worldRush.pins || []).map(p => p.name).join(" ");
     if (/Oslo/i.test(pins)) return d;
   }
   return "never";
 })(), "never");
+t("live Monday now serves Oslo", /Oslo/.test(live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" ")), true);
 
-t("DAY_OVERRIDES still has no Monday pin", live.DAY_OVERRIDES[D] == null, true);
+t("DAY_OVERRIDES pins Monday and leaves Sunday on its own pin", [live.DAY_OVERRIDES[D].history, live.DAY_OVERRIDES["2026-12-20"].worldRush], [88, 86]);
 t("index loads the draft file only as a preview overlay, after fallback and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   return index.includes("draft-dec21.js?v=dec21h") && index.indexOf("draft-dec21.js") > index.indexOf("fallback-day.js") && index.indexOf("draft-dec21.js") < index.indexOf("app.js?");

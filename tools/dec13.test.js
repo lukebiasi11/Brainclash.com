@@ -34,7 +34,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs
 t("dec13 overrides (wordFlip deliberately unpinned: pinning it would shift Dec 18+ Unscramble days)", JSON.stringify(o), JSON.stringify({ worldRush: 79, history: 80, sports: 78 }));
 t("dec12/11/10/9/8 overrides unchanged", [O["2026-12-12"], O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "87,88,86|87,88,86");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "88,89,87|88,89,87");
 t("dec13 is marked approved, no DRAFT label left", src.includes("// 2026-12-13 approved (Luke)") && !src.includes("2026-12-13 DRAFT"), true);
 const set = B.getDailySet(D);
 t("dec13 set carries the pinned content", [set.worldRush === C.worldRush[79], set.history === C.history[80], set.sports === C.sports[78]].join(), "true,true,true");

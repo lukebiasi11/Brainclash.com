@@ -11,12 +11,10 @@
    keep the City Street name. Each date names its scene in SCENES: 2026-11-30
    is the cafe street, 2026-12-04 is Bakery Row, 2026-12-08 is Winter Square
    (DRAFT until Luke approves it).
-   2026-12-21 Harbor Pier is preview-only (DRAFT_DEC21, ?preview=2026-12-21 or
-   admin.html). It is not in DAYS, so live Monday stays on the fallback game.
-   On that preview the game is worth 750 after the 250-point guesstimate. */
+   2026-12-21 is Harbor Pier, worth 750 after the 250-point guesstimate. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-11-30", "2026-12-04", "2026-12-08"];
+  const DAYS = ["2026-11-30", "2026-12-04", "2026-12-08", "2026-12-21"];
   const NAME = "City Street";
   const TIME_MS = 45000;
   const FIND_PTS = 100;
@@ -119,29 +117,29 @@
   const INTRO = "Eight subtle differences on a busy street, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for small text, a slightly different time, a missing pigeon, a window, a reflection. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
   const INTRO_ES = "Ocho diferencias sutiles en una calle concurrida, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en textos pequeños, una hora un poco distinta, una paloma que falta, una ventana y un reflejo. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
 
-  // 2026-12-21 preview scene: Harbor Pier. None of the Nov 30, Dec 4, or Dec 8 differences.
+  // 2026-12-21 scene: Harbor Pier. None of the Nov 30, Dec 4, or Dec 8 differences.
   const DIFFS_1221 = [
-    { id: "stripe", label: "Lighthouse stripe red vs blue", x: 34, y: 109, r: 16 },
-    { id: "gull", label: "Seagull missing from the sky", x: 118, y: 26, r: 14 },
-    { id: "sign", label: "Fish market number 12 vs 21", x: 164, y: 120, r: 16 },
-    { id: "shutter", label: "Boathouse shutter open vs closed", x: 251, y: 64, r: 16 },
-    { id: "ring", label: "Life ring missing from the post", x: 56, y: 168, r: 16 },
-    { id: "crab", label: "Crab missing from the crate", x: 146, y: 176, r: 16 },
-    { id: "pennant", label: "Boat pennant yellow vs green", x: 248, y: 134, r: 14 },
-    { id: "buoy", label: "Buoy red vs orange", x: 294, y: 210, r: 14 }
+    { id: "vane", label: "Lighthouse vane points left vs right", x: 28, y: 36, r: 11 },
+    { id: "pane", label: "One boathouse window pane missing", x: 287, y: 82, r: 11 },
+    { id: "bird", label: "Small bird missing from the sky", x: 176, y: 22, r: 11 },
+    { id: "sail", label: "Distant sailboat missing", x: 196, y: 94, r: 11 },
+    { id: "sign", label: "Pier sign 4 vs 7", x: 132, y: 96, r: 11 },
+    { id: "bollard", label: "One dock bollard missing", x: 62, y: 154, r: 11 },
+    { id: "porthole", label: "Boat porthole missing", x: 214, y: 162, r: 11 },
+    { id: "hoop", label: "Barrel hoop missing", x: 286, y: 156, r: 11 }
   ];
   const DIFF_ES_1221 = {
-    stripe: "Franja del faro roja vs azul",
-    gull: "Falta la gaviota en el cielo",
-    sign: "Número de la pescadería 12 vs 21",
-    shutter: "Contraventana del cobertizo abierta vs cerrada",
-    ring: "Falta el salvavidas del poste",
-    crab: "Falta el cangrejo de la caja",
-    pennant: "Banderín del barco amarillo vs verde",
-    buoy: "Boya roja vs naranja"
+    vane: "La veleta del faro apunta a la izquierda vs a la derecha",
+    pane: "Falta un cristal de la ventana del cobertizo",
+    bird: "Falta un pájaro pequeño en el cielo",
+    sail: "Falta el velero lejano",
+    sign: "Letrero del muelle 4 vs 7",
+    bollard: "Falta un noray del muelle",
+    porthole: "Falta el ojo de buey del barco",
+    hoop: "Falta el aro del barril"
   };
-  const INTRO_1221 = "Eight subtle differences on Harbor Pier, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for a lighthouse stripe, a seagull, a market number, a shutter, a life ring, a crab, a boat pennant and a buoy. Each find is 75 points. If you find them all, leftover time is worth up to 75. Quick consecutive finds earn a combo bonus. A missed double-tap costs 30 points and 4 seconds. A hint costs 60 and pulses one spot. Up to 750 points.";
-  const INTRO_ES_1221 = "Ocho diferencias sutiles en el Muelle del Puerto, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en la franja de un faro, una gaviota, el número de un mercado, una contraventana, un salvavidas, un cangrejo, el banderín de un barco y una boya. Cada acierto vale 75 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 75. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 30 puntos y 4 segundos. Una pista cuesta 60 y señala un lugar. Hasta 750 puntos.";
+  const INTRO_1221 = "Eight subtle differences on Harbor Pier, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for a weather vane, a boathouse window pane, a small bird, a distant sailboat, a pier sign, a bollard, a porthole and a barrel hoop. Each find is 75 points. If you find them all, leftover time is worth up to 75. Quick consecutive finds earn a combo bonus. A missed double-tap costs 30 points and 4 seconds. A hint costs 60 and pulses one spot. Up to 750 points.";
+  const INTRO_ES_1221 = "Ocho diferencias sutiles en el Muelle del Puerto, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en una veleta, un cristal de la ventana del cobertizo, un pájaro pequeño, un velero lejano, un letrero del muelle, un noray, un ojo de buey y el aro de un barril. Cada acierto vale 75 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 75. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 30 puntos y 4 segundos. Una pista cuesta 60 y señala un lugar. Hasta 750 puntos.";
   const HOW_750 = [
     "Both pictures fit on the screen, one above the other (or side by side on a wider screen).",
     "Double-tap a difference to mark it. Single taps and swipes don't count.",
@@ -153,14 +151,7 @@
     "Un toque doble fallido resta 30 puntos y 4 segundos. Una pista señala un lugar y cuesta 60 puntos."
   ];
 
-  function draftPreviewOn() {
-    if (!root || !root.DRAFT_DEC21) return false;
-    const loc = root.location || {};
-    const search = loc.search || "";
-    const path = loc.pathname || "";
-    return /[?&]preview=2026-12-21\b/.test(search) || /admin\.html$/i.test(path);
-  }
-  function on(key) { return DAYS.indexOf(key) >= 0 || (key === "2026-12-21" && draftPreviewOn()); }
+  function on(key) { return DAYS.indexOf(key) >= 0; }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   // SCENES maps a scheduled date to its picture, its 8 differences and its copy. draw is set below.
   const SCENES = {
@@ -581,72 +572,111 @@
     return s;
   }
 
-  // Harbor Pier (2026-12-21 preview). Variant "a" is the original; "b" has the 8 differences in DIFFS_1221.
+  // Harbor Pier (2026-12-21). Variant "a" is the original; "b" has the 8 differences in DIFFS_1221.
   function harborMarkup(variant) {
     const a = variant === "a";
     const font = "Bricolage Grotesque,system-ui,sans-serif";
     let s = "";
-    s += '<rect width="' + VW + '" height="' + VH + '" fill="#2F6F96"/>';
-    s += '<rect width="' + VW + '" height="118" fill="#8EC8E8"/>';
-    s += '<circle cx="286" cy="28" r="12" fill="#F6E27A"/>';
-    s += '<ellipse cx="70" cy="24" rx="22" ry="7" fill="#F4F9FC" opacity="0.85"/><ellipse cx="88" cy="20" rx="14" ry="6" fill="#F4F9FC" opacity="0.85"/>';
+    s += '<rect width="' + VW + '" height="' + VH + '" fill="#2C678C"/>';
+    s += '<rect width="' + VW + '" height="108" fill="#8EC4E4"/>';
+    s += '<circle cx="292" cy="24" r="11" fill="#F4DC72"/>';
+    s += '<ellipse cx="58" cy="22" rx="20" ry="6" fill="#F7FBFD" opacity="0.9"/><ellipse cx="74" cy="18" rx="12" ry="5" fill="#F7FBFD" opacity="0.9"/>';
+    s += '<ellipse cx="214" cy="16" rx="16" ry="5" fill="#F7FBFD" opacity="0.75"/>';
+    // two small birds; the right-hand bird is a difference
+    s += '<path d="M132 30 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
+    s += '<path d="M142 30 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
     if (a) {
-      s += '<path d="M108 26 q8 -8 16 0" fill="none" stroke="#2A2A2E" stroke-width="1.6" stroke-linecap="round"/>';
-      s += '<path d="M124 26 q8 -8 16 0" fill="none" stroke="#2A2A2E" stroke-width="1.6" stroke-linecap="round"/>';
+      s += '<path d="M168 22 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
+      s += '<path d="M178 22 q5 -5 10 0" fill="none" stroke="#2A2A2E" stroke-width="1.3" stroke-linecap="round"/>';
     }
-    // lighthouse
-    s += '<rect x="18" y="78" width="32" height="78" fill="#F4F1EA"/>';
-    s += '<rect x="18" y="78" width="32" height="10" fill="' + (a ? "#C44536" : "#2E6FD0") + '"/>';
-    s += '<rect x="18" y="104" width="32" height="10" fill="' + (a ? "#C44536" : "#2E6FD0") + '"/>';
-    s += '<rect x="18" y="130" width="32" height="10" fill="' + (a ? "#C44536" : "#2E6FD0") + '"/>';
-    s += '<polygon points="14,78 34,58 54,78" fill="#3C3C42"/>';
-    s += '<rect x="28" y="64" width="12" height="10" fill="#F6E27A"/>';
-    s += '<rect x="28" y="142" width="12" height="14" fill="#5E3A2A"/>';
-    // fish market
-    s += '<rect x="108" y="70" width="112" height="86" fill="#E7D3A1"/>';
-    s += '<rect x="108" y="70" width="112" height="8" fill="#C4A46A"/>';
-    s += '<rect x="122" y="86" width="22" height="20" fill="#F7E7B0" stroke="#8A6A3A" stroke-width="1.4"/>';
-    s += '<rect x="184" y="86" width="22" height="20" fill="#F7E7B0" stroke="#8A6A3A" stroke-width="1.4"/>';
-    s += '<rect x="124" y="112" width="80" height="16" rx="2" fill="#1F5E43"/>';
-    s += '<text x="164" y="124" text-anchor="middle" font-size="10" font-weight="700" font-family="' + font + '" fill="#FBE8C8">FISH ' + (a ? "12" : "21") + '</text>';
-    s += '<rect x="146" y="132" width="28" height="24" fill="#5E3A2A"/>';
-    // boathouse
-    s += '<rect x="228" y="62" width="84" height="94" fill="#6E8B74"/>';
-    s += '<polygon points="224,62 270,40 316,62" fill="#4E6A56"/>';
-    if (a) s += '<rect x="240" y="52" width="22" height="24" fill="#F2E2A8" stroke="#33483A" stroke-width="1.4"/>';
-    else {
-      s += '<rect x="240" y="52" width="22" height="24" fill="#3E5646" stroke="#33483A" stroke-width="1.4"/>';
-      s += '<line x1="251" y1="52" x2="251" y2="76" stroke="#2A3A30" stroke-width="1.2"/>';
-    }
-    s += '<rect x="274" y="78" width="24" height="22" fill="#F2E2A8" stroke="#33483A" stroke-width="1.4"/>';
-    s += '<rect x="252" y="112" width="28" height="44" fill="#3E3228"/>';
-    // pier
-    s += '<rect y="156" width="' + VW + '" height="28" fill="#C4A46A"/>';
-    for (let i = 0; i < 16; i++) s += '<line x1="' + (i * 20) + '" y1="156" x2="' + (i * 20) + '" y2="184" stroke="#A7844E" stroke-width="1"/>';
-    s += '<rect y="184" width="' + VW + '" height="56" fill="#2A6288"/>';
-    s += '<path d="M0 196 Q40 190 80 196 T160 196 T240 196 T320 196" fill="none" stroke="#7EB0CC" stroke-width="1.4" opacity="0.7"/>';
-    // life ring post
-    s += '<rect x="54" y="148" width="4" height="28" fill="#4A4A50"/>';
+    // distant sailboat on the horizon
     if (a) {
-      s += '<circle cx="56" cy="168" r="9" fill="none" stroke="#D7263D" stroke-width="4"/>';
-      s += '<circle cx="56" cy="168" r="4.5" fill="none" stroke="#F4F1EA" stroke-width="2"/>';
+      s += '<path d="M184 100 L196 82 L196 100 Z" fill="#F4F1EA" stroke="#3A4A58" stroke-width="0.8"/>';
+      s += '<path d="M198 100 L198 84 L208 100 Z" fill="#E7EEF4" stroke="#3A4A58" stroke-width="0.8"/>';
+      s += '<path d="M180 101 H212 L208 105 H184 Z" fill="#5C4636"/>';
     }
-    // crab crate
-    s += '<rect x="128" y="164" width="36" height="18" rx="2" fill="#8A5A32" stroke="#5E3A1E" stroke-width="1"/>';
-    s += '<path d="M128 170 H164 M128 176 H164 M140 164 V182 M152 164 V182" stroke="#5E3A1E" stroke-width="0.8"/>';
-    if (a) {
-      s += '<ellipse cx="146" cy="176" rx="7" ry="4.5" fill="#D4652F"/>';
-      s += '<path d="M139 174 l-5 -3 M153 174 l5 -3 M140 179 l-4 3 M152 179 l4 3" stroke="#D4652F" stroke-width="1.4" stroke-linecap="round"/>';
+    // lighthouse with roof trim and a weather vane
+    s += '<rect x="16" y="70" width="28" height="78" fill="#F3EFE6"/>';
+    s += '<rect x="16" y="86" width="28" height="6" fill="#C44536"/>';
+    s += '<rect x="16" y="108" width="28" height="6" fill="#C44536"/>';
+    s += '<rect x="16" y="130" width="28" height="6" fill="#C44536"/>';
+    s += '<polygon points="12,70 30,52 48,70" fill="#3E4650"/>';
+    s += '<rect x="14" y="68" width="32" height="3" fill="#D8D2C4"/>';
+    s += '<rect x="25" y="56" width="10" height="9" fill="#F6E27A" stroke="#3E4650" stroke-width="0.8"/>';
+    s += '<line x1="30" y1="52" x2="30" y2="40" stroke="#2A2A2E" stroke-width="1.2"/>';
+    if (a) s += '<polygon points="30,36 18,40 30,44" fill="#2A2A2E"/>';
+    else s += '<polygon points="30,36 42,40 30,44" fill="#2A2A2E"/>';
+    s += '<rect x="24" y="132" width="12" height="16" fill="#5E3A2A"/>';
+    s += '<rect x="26" y="136" width="3" height="3" fill="#E8C86A"/>';
+    // fish market: chimney, roof trim, framed windows
+    s += '<rect x="96" y="64" width="8" height="16" fill="#7A4A3A"/>';
+    s += '<rect x="94" y="62" width="12" height="3" fill="#5E3424"/>';
+    s += '<rect x="78" y="78" width="108" height="70" fill="#E6D2A4"/>';
+    s += '<polygon points="74,78 132,64 190,78" fill="#C4A46A"/>';
+    s += '<rect x="78" y="76" width="108" height="4" fill="#B08958"/>';
+    function pane(x, y, missing) {
+      s += '<rect x="' + x + '" y="' + y + '" width="20" height="18" fill="' + (missing ? "#C9B48A" : "#F7E7B0") + '" stroke="#7A6240" stroke-width="1.3"/>';
+      if (!missing) {
+        s += '<line x1="' + (x + 10) + '" y1="' + y + '" x2="' + (x + 10) + '" y2="' + (y + 18) + '" stroke="#7A6240" stroke-width="0.8"/>';
+        s += '<line x1="' + x + '" y1="' + (y + 9) + '" x2="' + (x + 20) + '" y2="' + (y + 9) + '" stroke="#7A6240" stroke-width="0.8"/>';
+      }
     }
-    // boat and pennant
-    s += '<path d="M196 168 L214 148 L268 148 L286 168 Z" fill="#E8EEF2" stroke="#2A2A2E" stroke-width="1.2"/>';
-    s += '<rect x="236" y="128" width="3" height="20" fill="#3C3C42"/>';
-    s += '<polygon points="239,128 258,134 239,140" fill="' + (a ? "#F2C230" : "#2E8B57") + '"/>';
-    s += '<rect x="214" y="156" width="18" height="8" fill="#7EB0CC"/>';
-    // buoy
-    s += '<ellipse cx="294" cy="214" rx="8" ry="10" fill="' + (a ? "#D7263D" : "#F28C28") + '"/>';
-    s += '<rect x="292" y="200" width="4" height="8" fill="#F4F1EA"/>';
-    s += '<circle cx="294" cy="198" r="2.2" fill="#F2C230"/>';
+    pane(102, 69, false);
+    pane(142, 69, false);
+    s += '<rect x="96" y="89" width="72" height="14" rx="2" fill="#1F5E43"/>';
+    s += '<text x="132" y="99.5" text-anchor="middle" font-size="9" font-weight="700" font-family="' + font + '" fill="#FBE8C8">PIER ' + (a ? "4" : "7") + '</text>';
+    s += '<rect x="118" y="118" width="26" height="30" fill="#5E3A2A"/>';
+    s += '<rect x="122" y="122" width="8" height="8" fill="#CDE8F2"/>';
+    // boathouse with chimney, roof trim, windows
+    s += '<rect x="268" y="48" width="7" height="14" fill="#6A4034"/>';
+    s += '<rect x="266" y="46" width="11" height="3" fill="#4E2E26"/>';
+    s += '<rect x="214" y="62" width="98" height="86" fill="#6E8B74"/>';
+    s += '<polygon points="210,62 263,40 316,62" fill="#4E6A56"/>';
+    s += '<rect x="212" y="60" width="102" height="3" fill="#D5DDD4"/>';
+    s += '<rect x="226" y="74" width="18" height="16" fill="#F2E2A8" stroke="#33483A" stroke-width="1.2"/>';
+    s += '<line x1="235" y1="74" x2="235" y2="90" stroke="#33483A" stroke-width="0.7"/>';
+    s += '<rect x="278" y="74" width="18" height="16" fill="' + (a ? "#F2E2A8" : "#C9B48A") + '" stroke="#33483A" stroke-width="1.2"/>';
+    if (a) s += '<line x1="287" y1="74" x2="287" y2="90" stroke="#33483A" stroke-width="0.7"/>';
+    s += '<rect x="248" y="108" width="24" height="40" fill="#3E3228"/>';
+    s += '<circle cx="266" cy="130" r="1.5" fill="#E8C86A"/>';
+    // water behind the pier and wave lines
+    s += '<rect y="108" width="' + VW + '" height="40" fill="#3A7CA5"/>';
+    s += '<path d="M0 120 Q30 116 60 120 T120 120 T180 120 T240 120 T300 120 T360 120" fill="none" stroke="#7EB0CC" stroke-width="1.1" opacity="0.65"/>';
+    // pier, pilings, ropes, bollards
+    s += '<rect y="148" width="' + VW + '" height="26" fill="#C4A46A"/>';
+    for (let i = 0; i < 16; i++) s += '<line x1="' + (i * 20) + '" y1="148" x2="' + (i * 20) + '" y2="174" stroke="#A7844E" stroke-width="1"/>';
+    [18, 48, 92, 128, 168, 208, 248, 300].forEach(x => { s += '<rect x="' + x + '" y="172" width="5" height="16" fill="#6B4A2E"/>'; });
+    s += '<path d="M24 156 Q70 164 118 156" fill="none" stroke="#E8D7B0" stroke-width="1.2"/>';
+    s += '<path d="M200 156 Q240 164 286 156" fill="none" stroke="#E8D7B0" stroke-width="1.2"/>';
+    function bollard(x) {
+      s += '<rect x="' + x + '" y="146" width="8" height="12" rx="1.5" fill="#3C3C42"/>';
+      s += '<rect x="' + (x - 1) + '" y="144" width="10" height="3" rx="1" fill="#2A2A2E"/>';
+    }
+    bollard(36);
+    if (a) bollard(58);
+    bollard(150);
+    bollard(196);
+    // crates, barrels, life ring kept as scenery
+    s += '<rect x="100" y="156" width="22" height="14" rx="1" fill="#8A5A32" stroke="#5E3A1E" stroke-width="0.8"/>';
+    s += '<path d="M100 161 H122 M100 166 H122 M111 156 V170" stroke="#5E3A1E" stroke-width="0.7"/>';
+    s += '<rect x="124" y="158" width="16" height="12" rx="1" fill="#A56B3C" stroke="#5E3A1E" stroke-width="0.8"/>';
+    s += '<ellipse cx="286" cy="160" rx="9" ry="11" fill="#8A5A32" stroke="#5E3A1E" stroke-width="0.9"/>';
+    if (a) s += '<path d="M278 160 H294" stroke="#D8C39A" stroke-width="1.4"/>';
+    s += '<path d="M277 154 Q286 150 295 154" fill="none" stroke="#5E3A1E" stroke-width="0.8"/>';
+    s += '<rect x="78" y="150" width="3" height="18" fill="#4A4A50"/>';
+    s += '<circle cx="79.5" cy="162" r="6" fill="none" stroke="#D7263D" stroke-width="2.4"/>';
+    // boat with cabin and porthole
+    s += '<path d="M188 168 L204 150 L252 150 L268 168 Z" fill="#E8EEF2" stroke="#2A2A2E" stroke-width="1.1"/>';
+    s += '<rect x="214" y="140" width="28" height="12" rx="1" fill="#F4F7FA" stroke="#2A2A2E" stroke-width="0.9"/>';
+    if (a) s += '<circle cx="214" cy="162" r="3.2" fill="#7EB0CC" stroke="#2A2A2E" stroke-width="0.8"/>';
+    s += '<rect x="228" y="128" width="2.4" height="22" fill="#3C3C42"/>';
+    s += '<polygon points="230,128 244,133 230,138" fill="#F2C230"/>';
+    // foreground water
+    s += '<rect y="174" width="' + VW + '" height="66" fill="#2A6288"/>';
+    s += '<path d="M0 188 Q40 182 80 188 T160 188 T240 188 T320 188" fill="none" stroke="#7EB0CC" stroke-width="1.3" opacity="0.7"/>';
+    s += '<path d="M0 206 Q36 200 72 206 T144 206 T216 206 T288 206 T360 206" fill="none" stroke="#8FBFDA" stroke-width="1.1" opacity="0.55"/>';
+    s += '<ellipse cx="300" cy="214" rx="7" ry="9" fill="#D7263D"/>';
+    s += '<rect x="298" y="202" width="3.5" height="7" fill="#F4F1EA"/>';
     return s;
   }
 
