@@ -174,15 +174,21 @@ for (const d of dates) {
   if (!(Array.isArray(set.thinkFast) && set.thinkFast.length === 0)) bad("old Brain Teaser list still attached", d);
   // Think Fast: 250 + 750, part 1 never repeats yesterday, sequences apart, part 2 not reused within 3 days
   const TR = EN.ThinkRiddle, plan = TR.plan(d, "en");
+  const crowd = !!(EN.CrowdGuess && EN.CrowdGuess.on(d));
   const games = ["memory", "reaction", "eagle"].filter(g => (g === "memory" ? EN.MemoryMatch.on(d) : g === "reaction" ? EN.ReactionTap.on(d) : EN.EagleEye.on(d)));
-  if (!(plan && plan.riddlePts === 250 && plan.gamePts === 750 && plan.cap === 1000 && games.length === 1)) bad("Think Fast is not part 1 250 + one part-2 game 750", d);
-  const ee = EN.EagleEye.dayPlan(d), game = EN.MemoryMatch.on(d) ? "memory" : EN.ReactionTap.on(d) ? "reaction" : ee && ee.dotsOnly ? "dots" : "path";
+  if (!(plan && plan.riddlePts === 250 && plan.gamePts === 750 && plan.cap === 1000 && (crowd ? games.length === 0 : games.length === 1))) bad("Think Fast is not part 1 250 + one part-2 game 750", d);
+  const ee = EN.EagleEye.dayPlan(d), game = crowd ? "crowd" : EN.MemoryMatch.on(d) ? "memory" : EN.ReactionTap.on(d) ? "reaction" : ee && ee.dotsOnly ? "dots" : "path";
   if (ee && (ee.first === "cups" || ee.cups)) bad("Cup Shuffle scheduled", d);
   if (ee && game === "dots" && !(ee.dotsOnly && ee.track[0] + ee.track[1] === 750 && ee.cap === 750)) bad("Track the Dot is not 375 + 375", d);
   if (ee && game === "path" && !(ee.first === "path" && ee.noTrack && ee.cap === 750 && ee.firstPts === 750)) bad("Path Recall is not 750", d);
   if (!["riddle", "sequence", "guesstimate"].includes(plan.part)) bad("Think Fast part 1 type", d);
-  const play = game === "memory" ? EN.MemoryMatch.playFor(d) : game === "reaction" ? EN.ReactionTap.playFor(d) : EN.EagleEye.playFor(d);
-  if (!play || !(game === "memory" ? play.cards && play.cards.length === 16 : game === "reaction" ? play.rounds && play.rounds.length === 3 : game === "dots" ? play.track && play.track.length === 2 : play.path)) bad("part-2 game cannot be dealt", d);
+  if (crowd) {
+    const rounds = EN.CrowdGuess.roundsFor(d);
+    if (!(rounds.length === 3 && rounds.reduce((s, r) => s + r.pts, 0) === 750 && EN.CrowdGuess.makeDots(rounds[0], EN.CrowdGuess.seedFor(d, 0)).length === rounds[0].count)) bad("part-2 game cannot be dealt", d);
+  } else {
+    const play = game === "memory" ? EN.MemoryMatch.playFor(d) : game === "reaction" ? EN.ReactionTap.playFor(d) : EN.EagleEye.playFor(d);
+    if (!play || !(game === "memory" ? play.cards && play.cards.length === 16 : game === "reaction" ? play.rounds && play.rounds.length === 3 : game === "dots" ? play.track && play.track.length === 2 : play.path)) bad("part-2 game cannot be dealt", d);
+  }
   const planEs = ES.ThinkRiddle.plan(d, "es");
   if (!planEs || !(planEs.riddle || planEs.guess || planEs.sequence)) bad("ES part 1 missing", d);
   if (plan.part === prev[0].part) bad("part 1 type repeats yesterday", d);

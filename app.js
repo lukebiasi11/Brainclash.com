@@ -66,7 +66,7 @@ function cityStreetDay(key) {
   return !!(key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key));
 }
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key) || crowdGuessDay(key)));
 }
 // Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
@@ -76,8 +76,12 @@ function ruleBreakerDay(key) {
 function sliceItDay(key) {
   return !!(key && window.SliceIt && typeof SliceIt.on === "function" && SliceIt.on(key));
 }
+// Crowd Guess: Think Fast part 2. Scheduled per date in crowd-guess.js DAYS.
+function crowdGuessDay(key) {
+  return !!(key && window.CrowdGuess && typeof CrowdGuess.on === "function" && CrowdGuess.on(key));
+}
 // English name of the game that follows the riddle (pass through tr() to show it).
-function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
+function riddleGameName(key) { return crowdGuessDay(key) ? "Crowd Guess" : sliceItDay(key) ? "Slice It" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
@@ -608,7 +612,7 @@ function liveTotal() {
 // November 29 Reaction Tap is 250 + 375 + 375. November 30 City Street is 1,000.
 // Every other category stays 1,000. The day total stays 5,000.
 function catCapFor(key, index) {
-  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key) || sliceItDay(key) || cityStreetDay(key))) return 1000;
+  if (index === 4 && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || ruleBreakerDay(key) || sliceItDay(key) || cityStreetDay(key) || crowdGuessDay(key))) return 1000;
   if (index === 4 && window.MemoryMatch && MemoryMatch.dayPlan) {
     const mm = MemoryMatch.dayPlan(key);
     if (mm) return mm.cap;
@@ -1037,6 +1041,7 @@ function introTypeFor(i) {
   const slot = slot5Wanted(session.key) || "puzzles";
   if (ruleBreakerDay(session.key) && riddleDay(session.key)) return "think:riddle-rule";
   if (sliceItDay(session.key) && riddleDay(session.key)) return "think:riddle-slice";
+  if (crowdGuessDay(session.key) && riddleDay(session.key)) return "think:riddle-crowd";
   if (slot === "memory" && riddleDay(session.key)) return "think:riddle-memory";
   if (slot === "tap" && riddleDay(session.key)) return "think:riddle-tap";
   if (slot === "eagle" && riddleDay(session.key)) return "think:riddle-eagle";
@@ -1062,7 +1067,7 @@ const INTRO_CARDS = {
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
-  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule" && type !== "think:riddle-slice" && type !== "think:riddle-city") || !riddleDay(session && session.key)) return null;
+  if ((type !== "think:riddle-memory" && type !== "think:riddle-tap" && type !== "think:riddle-eagle" && type !== "think:riddle-rule" && type !== "think:riddle-slice" && type !== "think:riddle-city" && type !== "think:riddle-crowd") || !riddleDay(session && session.key)) return null;
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key), game = riddleGameName(session.key);
   if (part1Type(session.key) === "sequence") return { tag: "One number sequence, then a game.",
     rule: tr("Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play " + game + " for up to {2} points.", r, THINK_SECS, g),
@@ -1095,8 +1100,23 @@ function ruleBreakerRules() {
   const pts = RuleBreaker.plan(session.key, LANG).rounds.map(x => x.pts);
   return tr("Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", pts[0], pts[1], pts[2], pts[3], pts[4]);
 }
+function crowdGuessRules() {
+  const rounds = window.CrowdGuess && CrowdGuess.roundsFor ? CrowdGuess.roundsFor(session.key) : [];
+  const pts = rounds.map(r => r.pts);
+  return tr("Three rounds. Flash the dots, then slide to guess how many there were. Closer guesses earn more points. Full points if you are within {0}, {1} or {2} on Easy, Medium and Hard. The rounds are worth {3}, {4} and {5} points.",
+    rounds[0] ? rounds[0].tight : 2, rounds[1] ? rounds[1].tight : 3, rounds[2] ? rounds[2].tight : 4,
+    pts[0] || 180, pts[1] || 270, pts[2] || 300);
+}
 function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
+  if (crowdGuessDay(session.key)) {
+    const lead = part1Type(session.key) === "sequence"
+      ? tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Crowd Guess, worth up to {2} points.", r, THINK_SECS, g)
+      : part1Type(session.key) === "guesstimate"
+      ? tr("First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Crowd Guess, worth up to {2} points.", r, THINK_SECS, g)
+      : tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Crowd Guess, worth up to {2} points.", r, THINK_SECS, g);
+    return lead + " " + crowdGuessRules();
+  }
   if (sliceItDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.", r, THINK_SECS, g) + " " +
     tr("Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.", 150, 175, 200, 225);
   if (ruleBreakerDay(session.key)) return ruleBreakerRules();
@@ -3532,8 +3552,41 @@ function runSliceGame(plan, riddleEarned) {
     showSlot5Fallback();
   }
 }
+function thinkFastCrowdGuess() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runCrowdGuess(plan, 0);
+  if (plan) return thinkFastPart1(plan, earned => runCrowdGuess(plan, earned));
+  return runCrowdGuess(null, 0);
+}
+function runCrowdGuess(plan, riddleEarned) {
+  const base = plan ? riddleEarned : 0;
+  slotBank = base;
+  try {
+    const run = CrowdGuess.run({
+      day: session.key,
+      lang: LANG,
+      gamePts: plan ? plan.gamePts : 1000,
+      tr: tr,
+      screen: (_title, sub) => screen("🧠 " + tr(thinkCatName(session.key)), sub),
+      actionBar: actionBar,
+      nextBtn: nextBtn,
+      scheduleFit: scheduleFit,
+      onRound: plan ? (pts => track(base + pts)) : track,
+      onDone: (total, detail, body) => {
+        if (!plan) return catDone(body, total, detail);
+        catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+        const card = body.querySelector(".cat-score");
+        if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
+      }
+    });
+    if (run && typeof run.then === "function") run.catch(() => showSlot5Fallback());
+  } catch (e) {
+    showSlot5Fallback();
+  }
+}
 function thinkFast() {
   const key = session && session.key;
+  if (crowdGuessDay(key)) return thinkFastCrowdGuess();
   if (sliceItDay(key)) return thinkFastSliceIt();
   if (ruleBreakerDay(key)) return thinkFastRuleBreaker();
   const ready = slot5Wanted(key);
