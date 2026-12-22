@@ -1,0 +1,85 @@
+/* 2026-12-22 DRAFT preview. Live Tuesday stays on the reserve fallback.
+   ?preview=2026-12-22 and admin.html serve the draft set in English and Spanish.
+   Monday 2026-12-21 stays locked.  node tools/dec22.test.js */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.join(__dirname, "..");
+let pass = 0, fail = 0;
+const t = (name, got, exp) => { if (JSON.stringify(got) === JSON.stringify(exp)) pass++; else { fail++; console.log("FAIL", name, "->", JSON.stringify(got), "expected", JSON.stringify(exp)); } };
+const document = {
+  documentElement: { lang: "en", classList: { add() {}, remove() {}, contains() { return false; } }, style: { setProperty() {} } },
+  body: { classList: { add() {}, remove() {}, contains() { return false; } }, append() {} },
+  querySelector() { return null; }, querySelectorAll() { return []; }, getElementById() { return { style: {} }; }, addEventListener() {},
+  createElement() { return { style: {}, classList: { add() {}, remove() {}, contains() { return false; } }, append() {}, setAttribute() {} }; }
+};
+function load(search, lang, pathname) {
+  const sandbox = {
+    console, document, location: { search: search, pathname: pathname || "/index.html", protocol: "file:", href: "file:///index.html" + search },
+    localStorage: { getItem: () => null, setItem() {} }, navigator: { userAgent: "node" },
+    MutationObserver: class { observe() {} disconnect() {} },
+    addEventListener() {}, requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
+    setTimeout, clearTimeout, setInterval, clearInterval, performance: { now: () => 0 }, Intl, Date, Math, JSON, Map, Set, Object, Array, String, Number, RegExp, Error,
+    parseInt, parseFloat, isNaN, isFinite, NaN, Infinity, undefined, CSS: { supports: () => true }, innerHeight: 667, innerWidth: 375,
+    matchMedia: () => ({ matches: false, addEventListener() {} })
+  };
+  sandbox.window = sandbox; sandbox.globalThis = sandbox; sandbox.BC_NO_BOOT = true;
+  if (lang === "es") sandbox.BC_I18N = { LANG: "es", t: s => s, toggleVisible: () => false };
+  vm.createContext(sandbox);
+  const files = ["content.js", "content.es.js", "anagrams.js", "reserve-used.js", "reserve.js", "fallback-day.js", "draft-dec21.js", "draft-dec22.js", "answers.js", lang === "es" ? null : "i18n.js", "think-riddle.js", "rule-breaker.js", "slice-it.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"];
+  for (const f of files) { if (!f) continue; vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f }); }
+  return sandbox;
+}
+
+const live = load("?dgtest");
+const preview = load("?preview=2026-12-22&dgtest");
+const liveEs = load("?dgtest", "es");
+const previewEs = load("?preview=2026-12-22&dgtest&lang=es", "es");
+const admin = load("", "en", "/admin.html");
+const D = "2026-12-22";
+
+t("live Tuesday stays on the reserve World Rush", live.BCDaily.getDailySet(D).worldRush.__rid, "rsv-wr-7");
+t("live Tuesday stays on the reserve Anagram Rush CASTLE set", [live.BCDaily.getDailySet(D).anagram.letters, live.BCDaily.getDailySet(D).anagram.__rid].join(" | "), "CASTLE | rsv-wn-anag-2");
+t("live Tuesday Think Fast stays the fallback sequence, not the stairs riddle", [live.ThinkRiddle.partType(D), live.ThinkRiddle.plan(D, "en").sequence && live.ThinkRiddle.plan(D, "en").sequence.answers[0], live.RuleBreaker.on(D)].join(" | "), "sequence | 42 | false");
+t("live Monday Dec 21 is unchanged", live.BCDaily.getDailySet("2026-12-21").worldRush.pins.map(p => p.name).join(" | "), "Grand Palace, Bangkok, Thailand | Oslo, Norway");
+t("preview of Monday does not pick up the Tuesday draft", load("?preview=2026-12-21&dgtest").BCDaily.getDailySet("2026-12-21").history.theme, "Wars from Korea to Ukraine");
+
+const set = preview.BCDaily.getDailySet(D);
+t("preview Tuesday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "The Alamo, San Antonio, Texas, USA@29.4258,-98.4861 | Kingston, Jamaica@17.997,-76.7936");
+t("preview Tuesday timeline years and theme", [set.history.theme, set.history.events.map(e => e[2]).join(), set.history.events.map(e => e[1]).join(" | ")].join(" || "), "Video game consoles take off || 1989,1996,2000,2005,2006 || The Sega Genesis launches in North America | The Nintendo 64 launches in North America | The PlayStation 2 launches in North America | The Xbox 360 launches in North America | The Nintendo Wii launches in North America");
+t("preview Spotlight 1 is Justin Jefferson", [set.sports[0].type, set.sports[0].q, set.sports[0].options.join(" | "), set.sports[0].options[set.sports[0].a]].join(" || "), "mc || Which wide receiver, famous for spectacular one-handed catches, was drafted by the Minnesota Vikings out of LSU in 2020? || Ja'Marr Chase | Justin Jefferson | CeeDee Lamb | Amon-Ra St. Brown || Justin Jefferson");
+t("preview Spotlight 2 matches Disney Channel stars", [set.sports[1].type, set.sports[1].left.join(" | "), set.sports[1].right[set.sports[1].pairs[0]], set.sports[1].right[set.sports[1].pairs[1]], set.sports[1].right[set.sports[1].pairs[2]], set.sports[1].right[set.sports[1].pairs[3]]].join(" || "), "match || Zac Efron | Selena Gomez | Hilary Duff | Dylan & Cole Sprouse || High School Musical || Wizards of Waverly Place || Lizzie McGuire || The Suite Life of Zack & Cody");
+t("preview Spotlight 3 is Usher", [set.sports[2].type, set.sports[2].answer, set.sports[2].clues.length, set.sports[2].clues[0], set.sports[2].clues[2]].join(" | "), "reveal | Usher | 3 | Broke through in the late 1990s with R&B hits like \"Nice & Slow\" and \"You Make Me Wanna.\" | Headlined the Super Bowl LVIII halftime show in Las Vegas in 2024.");
+t("preview Word Nerd is Anagram Rush BREATH", [set.wordGame.id, set.anagram.letters, set.anagram.common.indexOf("breath") >= 0, set.anagram.valid.indexOf("heart") >= 0].join(" | "), "anag | BREATH | true | true");
+t("preview BREATH common words are all valid and a full common set scores 1,000", (() => {
+  const A = preview.Answers, mode = A.anagramMode(D);
+  const raw = A.anagramCommonRaw(set.anagram.common, mode);
+  const allValid = set.anagram.common.every(w => set.anagram.valid.indexOf(w) >= 0);
+  return [allValid, A.anagramScore(raw, raw, mode)].join(" | ");
+})(), "true | 1000");
+t("preview Think Fast is the stairs riddle at 250 plus Rule Breaker at 750", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").riddle.q, preview.ThinkRiddle.plan(D, "en").riddle.answers[0], preview.RuleBreaker.on(D), preview.RuleBreaker.plan(D, "en").slot1, preview.RuleBreaker.plan(D, "en").rounds.map(r => r.pts).join("+")].join(" | "), "riddle | 250 | 750 | What goes up and down but never moves? | stairs | true | 750 | 75+112+150+188+225");
+t("preview Tuesday runs Rule Breaker, not Reaction Tap, Memory Match, City Street or Slice It", [preview.RuleBreaker.on(D), preview.ReactionTap.on(D), preview.MemoryMatch.on(D), preview.CityStreet.on(D), preview.SliceIt.on(D), preview.DGScore.slot5Name(D)].join(" | "), "true | false | false | false | false | Think Fast");
+t("preview caps stay 1,000 each and 5,000 for the day", [0, 1, 2, 3, 4].map(i => preview.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
+
+const setEs = previewEs.BCDaily.getDailySet(D);
+t("Spanish preview pins, theme, Spotlight and riddle", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[1].left[3], setEs.sports[2].prompt, previewEs.ThinkRiddle.plan(D, "es").riddle.q, previewEs.ThinkRiddle.plan(D, "es").riddle.answers[0]].join(" | "), "El Álamo, San Antonio, Texas, EE. UU. | Kingston, Jamaica | Despegan las consolas de videojuegos | ¿Qué receptor abierto, famoso por sus atrapadas espectaculares con una mano, fue seleccionado por los Minnesota Vikings procedente de LSU en 2020? | Dylan y Cole Sprouse | Identifica a este cantante por las pistas de su carrera. | ¿Qué sube y baja, pero nunca se mueve? | escaleras");
+t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "29.4258 | -76.7936 | 1989,1996,2000,2005,2006");
+t("Spanish live Tuesday is unchanged reserve", liveEs.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Isla de Pascua (Rapa Nui), Chile | Salto Ángel, Venezuela");
+
+const A = preview.Answers;
+const uOpts = { aliases: set.sports[2].accept, exactOnly: set.sports[2].exactOnly, q: set.sports[2].prompt, person: true, wrong: set.sports[2].wrong };
+t("Usher answers: name, full name, and a close misspelling", ["Usher", "usher", "Usher Raymond", "Usher Raymond IV", "Usher Ramond"].map(s => !!A.checkAnswer(s, [set.sports[2].answer], uOpts)), [true, true, true, true, true]);
+t("Usher rejects a nearby wrong name", !!A.checkAnswer("Chris Brown", [set.sports[2].answer], uOpts), false);
+const r = preview.ThinkRiddle.plan(D, "en").riddle, rEs = previewEs.ThinkRiddle.plan(D, "es").riddle;
+const rO = x => ({ aliases: x.aliases, wrong: x.wrong, person: false });
+t("stairs riddle accepts English variants", ["stairs", "Stairs", "a staircase", "stairway", "the stairs"].map(s => !!A.checkAnswer(s, r.answers, rO(r))), [true, true, true, true, true]);
+t("stairs riddle rejects elevator", !!A.checkAnswer("elevator", r.answers, rO(r)), false);
+t("stairs riddle accepts Spanish variants", ["escaleras", "escalera", "las escaleras", "una escalera"].map(s => !!A.checkAnswer(s, rEs.answers, rO(rEs))), [true, true, true, true]);
+
+t("admin.html serves the Tuesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.RuleBreaker.on(D)].join(" | "), "The Alamo, San Antonio, Texas, USA | riddle | true");
+t("index loads the Tuesday draft after fallback and before the app", (() => {
+  const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  return index.includes("draft-dec22.js?v=dec22a") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
+})(), true);
+t("Monday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec21.js?v=dec21h"), true);
+
+if (fail) process.exitCode = 1;
+console.log("dec22.test.js: " + (fail ? fail + " failed, " : "all pass (") + pass + (fail ? " passed" : ")"));

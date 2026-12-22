@@ -59,6 +59,8 @@ function reactionTapDay(key) {
 }
 // Dec 11: ... and with the Brain Teaser (Path Recall only, 750; Track the Dot removed for Dec 11).
 function eagleDay(key) {
+  // Tuesday 2026-12-22 preview is Rule Breaker, so Track the Dot stays off that preview link.
+  if (draftDec22On(key)) return false;
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
@@ -66,7 +68,7 @@ function cityStreetDay(key) {
   return !!(key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key));
 }
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key) || (ruleBreakerDay(key) && key === "2026-12-22")));
 }
 // Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
@@ -490,6 +492,8 @@ function baseDailySet(dayKey) {
   if (window.FallbackDay && typeof FallbackDay.apply === "function") FallbackDay.apply(dayKey, set, { override: spec, gameId: set.wordGame && set.wordGame.id });
   // Unapproved Monday 2026-12-21 draft. Live play never takes this path: only ?preview=2026-12-21, or admin.html.
   applyDraftDec21(dayKey, set);
+  // Unapproved Tuesday 2026-12-22 draft. Live play never takes this path: only ?preview=2026-12-22, or admin.html.
+  applyDraftDec22(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -498,10 +502,10 @@ function draftDec21On(dayKey) {
   const path = (typeof location !== "undefined" && location.pathname) || "";
   return /[?&]preview=2026-12-21\b/.test(search) || /admin\.html$/i.test(path);
 }
-function stampDraft(en, es) {
+function stampDraft(en, es, day) {
   const o = JSON.parse(JSON.stringify(en));
   if (es != null) Object.defineProperty(o, "__es", { value: JSON.parse(JSON.stringify(es)), enumerable: false });
-  Object.defineProperty(o, "__draft", { value: "2026-12-21", enumerable: false });
+  Object.defineProperty(o, "__draft", { value: day || "2026-12-21", enumerable: false });
   return o;
 }
 function applyDraftDec21(dayKey, set) {
@@ -511,6 +515,21 @@ function applyDraftDec21(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history);
   set.sports = stampDraft(D.en.sports, D.es.sports);
   set.oddOneOut = stampDraft(D.en.oddOneOut, D.es.oddOneOut);
+  return set;
+}
+function draftDec22On(dayKey) {
+  if (dayKey !== "2026-12-22" || typeof window === "undefined" || !window.DRAFT_DEC22) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-22\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec22(dayKey, set) {
+  if (!draftDec22On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC22;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-22");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-22");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-22");
+  set.anagram = stampDraft(D.en.anagram, null, "2026-12-22");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1099,6 +1118,7 @@ function riddleIntroText() {
   const r = ThinkRiddle.riddlePts(session.key), g = ThinkRiddle.gamePts(session.key);
   if (sliceItDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.", r, THINK_SECS, g) + " " +
     tr("Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.", 150, 175, 200, 225);
+  if (ruleBreakerDay(session.key) && riddleDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.", r, THINK_SECS, g) + " " + ruleBreakerRules();
   if (ruleBreakerDay(session.key)) return ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
@@ -1236,7 +1256,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && !riddleDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
   if (i === 2 && PREVIEW_KEY && session.previewOnly === 3 && /[?&]q=[23]\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return sports(); }
   catIntro(i, go);
@@ -3479,7 +3499,7 @@ function slot5Wanted(key) {
   if (memoryMatchDay(key)) return "memory";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "city";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "tap";
-  if (key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key)) return "eagle";
+  if (!draftDec22On(key) && key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key)) return "eagle";
   if (key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28") return "eagle";
   if (key === "2026-11-29") return "tap";
   if (key === "2026-11-30") return "city";
@@ -3558,6 +3578,10 @@ function thinkFast() {
 }
 function thinkFastRuleBreaker() {
   // Dec 16 (Luke, Dec 15, 10:17 PM): no riddle. Rule Breaker alone, 1,000 points, opens on the directions card.
+  // Tuesday 2026-12-22 preview: riddle (250), then Rule Breaker (750).
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runRuleBreaker(plan, 0);
+  if (plan) return thinkFastPart1(plan, earned => runRuleBreaker(plan, earned));
   return runRuleBreaker(null, 0);
 }
 // Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, 25 seconds each). No riddle.

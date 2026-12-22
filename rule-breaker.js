@@ -36,7 +36,9 @@
   const R = { sm: 12, md: 20, lg: 36 };
   // Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, no riddle). slot2 is 0: there is no second game.
   const DAY_SCORE = {
-    "2026-12-16": { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null }
+    "2026-12-16": { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null },
+    // Tuesday 2026-12-22 preview: same five rounds as Dec 16, scaled to 750 after the 250-point riddle.
+    "2026-12-22": { rounds: [75, 112, 150, 188, 225], slot2: 0, cap: 750, dayTotal: null }
   };
   const ROUND_SECS = 25; // Luke, Dec 15, 10:17 PM: 25 seconds per round.
   const TIERS = ["easy", "medium", "medium-hard", "medium-hard", "hard"];
@@ -199,8 +201,20 @@
     return { rule: es ? DEMO.rule.es : DEMO.rule.en, why: es ? DEMO.why.es : DEMO.why.en, examples: DEMO.examples, options: DEMO.options, answer: DEMO.answer };
   }
 
-  function on(key) { return !!DAY_SCORE[key]; }
-  function specFor(key) { return DAY_SCORE[key] || null; }
+  function previewDec22() {
+    const loc = (root && root.location) || {};
+    const search = loc.search || "";
+    const path = loc.pathname || "";
+    return /[?&]preview=2026-12-22\b/.test(search) || /admin\.html$/i.test(path);
+  }
+  function on(key) {
+    if (key === "2026-12-22") return previewDec22() && !!DAY_SCORE[key];
+    return !!DAY_SCORE[key];
+  }
+  function specFor(key) {
+    if (key === "2026-12-22" && !previewDec22()) return null;
+    return DAY_SCORE[key] || null;
+  }
   function plan(key, lang) {
     const spec = specFor(key);
     if (!spec) return null;
