@@ -24,7 +24,7 @@ function load(search, lang, pathname) {
   sandbox.window = sandbox; sandbox.globalThis = sandbox; sandbox.BC_NO_BOOT = true;
   if (lang === "es") sandbox.BC_I18N = { LANG: "es", t: s => s, toggleVisible: () => false };
   vm.createContext(sandbox);
-  const files = ["content.js", "content.es.js", "anagrams.js", "reserve-used.js", "reserve.js", "fallback-day.js", "draft-dec21.js", "draft-dec22.js", "answers.js", lang === "es" ? null : "i18n.js", "think-riddle.js", "rule-breaker.js", "slice-it.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"];
+  const files = ["content.js", "content.es.js", "anagrams.js", "reserve-used.js", "reserve.js", "fallback-day.js", "draft-dec21.js", "draft-dec22.js", "answers.js", lang === "es" ? null : "i18n.js", "think-riddle.js", "rule-breaker.js", "slice-it.js", "crowd-guess.js", "memory-match.js", "eagle-eye.js", "reaction-tap.js", "city-street.js", "app.js"];
   for (const f of files) { if (!f) continue; vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f }); }
   return sandbox;
 }
@@ -38,7 +38,7 @@ const D = "2026-12-22";
 
 t("live Tuesday stays on the reserve World Rush", live.BCDaily.getDailySet(D).worldRush.__rid, "rsv-wr-7");
 t("live Tuesday stays on the reserve Anagram Rush CASTLE set", [live.BCDaily.getDailySet(D).anagram.letters, live.BCDaily.getDailySet(D).anagram.__rid].join(" | "), "CASTLE | rsv-wn-anag-2");
-t("live Tuesday Think Fast stays the fallback sequence, not the stairs riddle", [live.ThinkRiddle.partType(D), live.ThinkRiddle.plan(D, "en").sequence && live.ThinkRiddle.plan(D, "en").sequence.answers[0], live.RuleBreaker.on(D)].join(" | "), "sequence | 42 | false");
+t("live Tuesday Think Fast stays the fallback sequence, not the stairs riddle", [live.ThinkRiddle.partType(D), live.ThinkRiddle.plan(D, "en").sequence && live.ThinkRiddle.plan(D, "en").sequence.answers[0], live.RuleBreaker.on(D), live.CrowdGuess.on(D)].join(" | "), "sequence | 42 | false | false");
 t("live Monday Dec 21 is unchanged", live.BCDaily.getDailySet("2026-12-21").worldRush.pins.map(p => p.name).join(" | "), "Grand Palace, Bangkok, Thailand | Oslo, Norway");
 t("preview of Monday does not pick up the Tuesday draft", load("?preview=2026-12-21&dgtest").BCDaily.getDailySet("2026-12-21").history.theme, "Wars from Korea to Ukraine");
 
@@ -63,10 +63,12 @@ t("preview BREATH 1,000 target is 60% of common raw, 25% below the usual 80% eas
   const raw = A.anagramCommonRaw(solid, "dec22");
   return [commonRaw, oldTarget, newTarget, raw, A.anagramScore(newTarget, commonRaw, "dec22"), A.anagramScore(raw, commonRaw, "eased"), A.anagramScore(raw, commonRaw, "dec22"), live.Answers.anagramMode(D), A.anagramMode("2026-12-17")].join(" | ");
 })(), "1450 | 1160 | 870 | 720 | 1000 | 621 | 828 | eased | eased");
-t("preview Think Fast is the stairs riddle at 250 plus four hard Rule Breaker rounds at 750", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").riddle.q, preview.ThinkRiddle.plan(D, "en").riddle.answers[0], preview.RuleBreaker.on(D), preview.RuleBreaker.plan(D, "en").slot1, preview.RuleBreaker.plan(D, "en").rounds.length, preview.RuleBreaker.plan(D, "en").rounds.map(r => r.pts).join("+"), preview.RuleBreaker.plan(D, "en").roundSecs, preview.RuleBreaker.audit1222().length].join(" | "), "riddle | 250 | 750 | What goes up and down but never moves? | stairs | true | 750 | 4 | 150+175+200+225 | 30 | 0");
-t("Dec 16 Rule Breaker stays five rounds, 25 seconds, 1,000, and its audit stays clean", [preview.RuleBreaker.plan("2026-12-16", "en").rounds.length, preview.RuleBreaker.plan("2026-12-16", "en").rounds.map(r => r.pts).join("+"), preview.RuleBreaker.roundSecs("2026-12-16"), preview.RuleBreaker.ROUND_SECS, preview.RuleBreaker.audit().length].join(" | "), "5 | 100+150+200+250+300 | 25 | 25 | 0");
-t("preview Rule Breaker rounds use fresh hard rules and patterned cards, not the Dec 16 starter rules", preview.RuleBreaker.plan(D, "en").rounds.map(r => r.rule).join(" | ") + " || " + preview.RuleBreaker.plan(D, "en").rounds.every(r => r.examples.concat(r.options).some(c => (c.a.pattern && c.a.pattern !== "plain") || (c.b.pattern && c.b.pattern !== "plain"))), "sameMotif | outlineRingsFilledDiag | largerHasCross | pairedMotifs || true");
-t("preview Tuesday runs Rule Breaker, not Reaction Tap, Memory Match, City Street or Slice It", [preview.RuleBreaker.on(D), preview.ReactionTap.on(D), preview.MemoryMatch.on(D), preview.CityStreet.on(D), preview.SliceIt.on(D), preview.DGScore.slot5Name(D)].join(" | "), "true | false | false | false | false | Think Fast");
+t("preview Think Fast is the stairs riddle at 250 plus four Crowd Guess rounds at 750", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").riddle.q, preview.ThinkRiddle.plan(D, "en").riddle.answers[0], preview.CrowdGuess.on(D), preview.CrowdGuess.CAP, preview.CrowdGuess.plan("en").rounds.length, preview.CrowdGuess.PTS.join("+"), preview.CrowdGuess.audit().length].join(" | "), "riddle | 250 | 750 | What goes up and down but never moves? | stairs | true | 750 | 4 | 150+175+200+225 | 0");
+t("preview Crowd Guess rounds mix whole-crowd and target-color counts, with flash windows from 2.6 to 3.5 seconds", preview.CrowdGuess.plan("en").rounds.map(r => [r.kind, r.answer, r.total, r.colors.join("+"), r.flashMs, r.target || "all"].join(":")).join(" | "), "whole:26:26:teal:3500:all | color:42:63:orange+purple:3200:orange | whole:48:48:blue:2900:all | color:29:58:red+gold+green:2600:red");
+t("preview Crowd Guess scoring is proximity: exact and within 5% are full, 50% off is 0, and a mid miss still scores", [preview.CrowdGuess.scoreGuess(26, 26, 150), preview.CrowdGuess.scoreGuess(27, 26, 150), preview.CrowdGuess.scoreGuess(39, 26, 150), preview.CrowdGuess.scoreGuess(32, 26, 150) > 0, preview.CrowdGuess.scoreGuess(32, 26, 150) < 150].join(" | "), "150 | 150 | 0 | true | true");
+t("Dec 16 Rule Breaker stays five rounds, 25 seconds, 1,000, and its audit stays clean", [preview.RuleBreaker.plan("2026-12-16", "en").rounds.length, preview.RuleBreaker.plan("2026-12-16", "en").rounds.map(r => r.pts).join("+"), preview.RuleBreaker.ROUND_SECS, preview.RuleBreaker.audit().length, preview.RuleBreaker.on(D)].join(" | "), "5 | 100+150+200+250+300 | 25 | 0 | false");
+t("preview Tuesday runs Crowd Guess, not Rule Breaker, Reaction Tap, Memory Match, City Street or Slice It", [preview.CrowdGuess.on(D), preview.RuleBreaker.on(D), preview.ReactionTap.on(D), preview.MemoryMatch.on(D), preview.CityStreet.on(D), preview.SliceIt.on(D), preview.DGScore.slot5Name(D)].join(" | "), "true | false | false | false | false | false | Think Fast");
+t("preview Crowd Guess Spanish prompts name the target color", previewEs.CrowdGuess.plan("es").rounds.map(r => r.prompt).join(" | "), "¿Cuántos puntos hay en toda la multitud? | ¿Cuántos puntos naranjas hay? | ¿Cuántos puntos hay en toda la multitud? | ¿Cuántos puntos rojos hay?");
 t("preview caps stay 1,000 each and 5,000 for the day", [0, 1, 2, 3, 4].map(i => preview.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 
 const setEs = previewEs.BCDaily.getDailySet(D);
@@ -84,10 +86,10 @@ t("stairs riddle accepts English variants", ["stairs", "Stairs", "a staircase", 
 t("stairs riddle rejects elevator", !!A.checkAnswer("elevator", r.answers, rO(r)), false);
 t("stairs riddle accepts Spanish variants", ["escaleras", "escalera", "las escaleras", "una escalera"].map(s => !!A.checkAnswer(s, rEs.answers, rO(rEs))), [true, true, true, true]);
 
-t("admin.html serves the Tuesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.RuleBreaker.on(D)].join(" | "), "The Alamo, San Antonio, Texas, USA | riddle | true");
+t("admin.html serves the Tuesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.CrowdGuess.on(D), admin.RuleBreaker.on(D)].join(" | "), "The Alamo, San Antonio, Texas, USA | riddle | true | false");
 t("index loads the Tuesday draft after fallback and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec22.js?v=dec22a") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec22.js?v=dec22a") && index.includes("crowd-guess.js?v=dec22d") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
 })(), true);
 t("Monday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec21.js?v=dec21h"), true);
 

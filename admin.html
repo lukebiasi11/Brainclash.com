@@ -86,7 +86,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec22c"></script>
-<script src="i18n.js?v=dec22c"></script>
+<script src="i18n.js?v=dec22d"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sweep3"></script>
 <script src="reserve-used.js?v=nopic1"></script>
@@ -99,9 +99,10 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="eagle-eye.js?v=dec19a"></script>
 <script src="reaction-tap.js?v=dec18a"></script>
 <script src="city-street.js?v=dec8b"></script>
-<script src="rule-breaker.js?v=dec22b"></script>
+<script src="rule-breaker.js?v=nopic1"></script>
 <script src="slice-it.js?v=dec20g"></script>
-<script src="app.js?v=dec22c"></script>
+<script src="crowd-guess.js?v=dec22d"></script>
+<script src="app.js?v=dec22d"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -252,6 +253,20 @@ function ruleBreakerParts(k) {
     answers: answers.map(esc).join("<br>"),
     name: name
   };
+}
+function crowdGuessParts(k) {
+  const es = /[?&]lang=es\b/.test(location.search);
+  const p = window.CrowdGuess.plan(es ? "es" : "en");
+  const name = es ? "Adivina la multitud" : "Crowd Guess";
+  let items = "";
+  const answers = [];
+  p.rounds.forEach((r, i) => {
+    const mix = r.colors.map(c => r.counts[c] + " " + c).join(" + ");
+    items += `<li><span class="tag">r${i + 1}</span>${esc(r.prompt)} · ${esc(mix)} · ${r.flashMs} ms · ${r.pts} pts</li>`;
+    answers.push((i + 1) + ". " + name + " (" + r.pts + "): " + r.answer + ". " + r.prompt + " Slider 0–" + r.max + ", starts at 0. Full points within 5%, down to 0 at 50% off.");
+  });
+  items += `<li><span class="tag">${p.rounds.map(r => r.pts).join("+")}</span>${esc(name)} ${p.cap} = ${p.rounds.map(r => r.pts).join(" + ")}. ${esc(es ? "Después de la adivinanza de 250. El día sigue en 5,000." : "After the 250-point riddle. The day total stays 5,000.")}</li>`;
+  return { items: items, answers: answers.map(esc).join("<br>"), name: name };
 }
 function cityStreetParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
@@ -469,13 +484,15 @@ function card(k, dup, isToday) {
   const rt = !slotPlan && window.ReactionTap && ReactionTap.on(k);
   const ee = !slotPlan && window.EagleEye && EagleEye.on(k);
   const rb = !slotPlan && !isDraft && window.RuleBreaker && RuleBreaker.on && RuleBreaker.on(k);
+  const cg = !slotPlan && window.CrowdGuess && CrowdGuess.on && CrowdGuess.on(k);
   const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports);
   const sportFlags = reviewFlagHtml(k, "sports");
   const rbParts = rb ? ruleBreakerParts(k, s && s.thinkFast) : null;
-  const tf = slotPlan ? plannedSlot5Parts(slotPlan) : rbParts ? { items: rbParts.items, answers: rbParts.answers } : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
-  let tfName = rbParts ? rbParts.name : slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
+  const cgParts = cg ? crowdGuessParts(k) : null;
+  const tf = slotPlan ? plannedSlot5Parts(slotPlan) : rbParts ? { items: rbParts.items, answers: rbParts.answers } : cgParts ? { items: cgParts.items, answers: cgParts.answers } : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
+  let tfName = rbParts ? rbParts.name : cgParts ? cgParts.name : slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
   // Think Fast riddle day: show the riddle (all-or-nothing) above the game, with its answers, aliases and blocked near-misses.
-  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || cs);
+  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || cs || cg);
   const adminLang = /[?&]lang=es\b/.test(location.search) ? "es" : "en";
   const p1 = twoPart && ThinkRiddle.partType ? ThinkRiddle.partType(k) : "riddle";
   const rid = twoPart && p1 === "riddle" ? ThinkRiddle.riddleFor(k, adminLang) : null;

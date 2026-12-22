@@ -36,47 +36,32 @@
   const R = { sm: 12, md: 20, lg: 36 };
   // Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, no riddle). slot2 is 0: there is no second game.
   const DAY_SCORE = {
-    "2026-12-16": { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null },
-    // Tuesday 2026-12-22 preview: same five rounds as Dec 16, scaled to 750 after the 250-point riddle.
-    // Tuesday 2026-12-22 preview: four hard rounds, 150 / 175 / 200 / 225 = 750, after the 250-point riddle.
-    "2026-12-22": { rounds: [150, 175, 200, 225], slot2: 0, cap: 750, dayTotal: null }
+    "2026-12-16": { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null }
   };
-  const ROUND_SECS = 25; // Luke, Dec 15, 10:17 PM: 25 seconds per round. Dec 16 stays on this clock.
-  const ROUND_SECS_1222 = 30; // Luke, Dec 22: 30 seconds per round on the Tuesday preview only.
+  const ROUND_SECS = 25; // Luke, Dec 15, 10:17 PM: 25 seconds per round.
   const TIERS = ["easy", "medium", "medium-hard", "medium-hard", "hard"];
-  const TIERS_1222 = ["medium-hard", "hard", "hard", "hard"];
   const TIER_EN = { easy: "Easy", medium: "Medium", "medium-hard": "Medium-hard", hard: "Hard" };
   const TIER_ES = { easy: "Fácil", medium: "Media", "medium-hard": "Media-difícil", hard: "Difícil" };
   const WORD = {
     en: {
       circle: "circle", square: "square", triangle: "triangle", star: "star", heart: "heart",
-      diamond: "diamond", hex: "hexagon", plus: "plus",
       red: "red", blue: "blue", yellow: "yellow", green: "green",
       sm: "small", md: "medium", lg: "large",
       filled: "filled", outline: "outline",
-      stripes: "horizontal stripes", diag: "diagonal stripes", bars: "vertical bars",
-      cross: "a cross", dots: "dots", rings: "rings", plain: "plain",
       left: "On the left", right: "On the right", top: "On top", bottom: "On the bottom"
     },
     es: {
       circle: "círculo", square: "cuadrado", triangle: "triángulo", star: "estrella", heart: "corazón",
-      diamond: "rombo", hex: "hexágono", plus: "cruz",
       red: "rojo", blue: "azul", yellow: "amarillo", green: "verde",
       sm: "chico", md: "mediano", lg: "grande",
       filled: "relleno", outline: "contorno",
-      stripes: "rayas horizontales", diag: "rayas diagonales", bars: "barras verticales",
-      cross: "una cruz", dots: "puntos", rings: "anillos", plain: "liso",
       left: "A la izquierda", right: "A la derecha", top: "Arriba", bottom: "Abajo"
     }
   };
-  const SHAPES_1222 = SHAPES.concat(["diamond", "hex", "plus"]);
-  const PATTERNS = ["plain", "stripes", "diag", "bars", "cross", "dots", "rings"];
-  const MOTIF_PAIR = { stripes: "bars", bars: "stripes", diag: "cross", cross: "diag", dots: "rings", rings: "dots" };
 
   // rot: degrees clockwise (0 = points up; a heart's point is down at 0). dots: small inner dots (drawn in a row).
   const POINTED = { triangle: 1, star: 1, heart: 1 };
-  function piece(shape, fill, color, size, rot, dots, pattern) { return { shape: shape, fill: !!fill, color: color, size: size, rot: rot || 0, dots: dots || 0, pattern: pattern || "plain" }; }
-  function motifOf(p) { return (p && p.pattern) || "plain"; }
+  function piece(shape, fill, color, size, rot, dots) { return { shape: shape, fill: !!fill, color: color, size: size, rot: rot || 0, dots: dots || 0 }; }
   function card(layout, a, b) { return { layout: layout, a: a, b: b }; }
 
   // The three rules. Each predicate is true for every example and for exactly one option.
@@ -104,25 +89,6 @@
   function sameDirectionAndSameDots(c) { return sameDirection(c) && (c.a.dots || 0) === (c.b.dots || 0); }
   const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound,
     sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, topOutlineBottomFilled: topOutlineBottomFilled, sameDirectionAndSameDots: sameDirectionAndSameDots };
-
-  // Tuesday 2026-12-22 preview rules. Fresh and harder than the Dec 16 starter set.
-  function sameMotif(c) { return !!c && motifOf(c.a) !== "plain" && motifOf(c.a) === motifOf(c.b); }
-  function outlineRingsFilledDiag(c) {
-    if (!c || c.a.fill === c.b.fill) return false;
-    const out = c.a.fill ? c.b : c.a, fil = c.a.fill ? c.a : c.b;
-    return motifOf(out) === "rings" && motifOf(fil) === "diag";
-  }
-  function largerHasCross(c) {
-    if (!c || c.a.size === c.b.size) return false;
-    const big = SIZE_RANK[c.a.size] > SIZE_RANK[c.b.size] ? c.a : c.b;
-    const small = big === c.a ? c.b : c.a;
-    return motifOf(big) === "cross" && motifOf(small) !== "cross";
-  }
-  function pairedMotifs(c) { return !!c && MOTIF_PAIR[motifOf(c.a)] === motifOf(c.b); }
-  RULES.sameMotif = sameMotif;
-  RULES.outlineRingsFilledDiag = outlineRingsFilledDiag;
-  RULES.largerHasCross = largerHasCross;
-  RULES.pairedMotifs = pairedMotifs;
 
   // Fresh rules (not the ones already played: red on top / blue below, same shape,
   // top filled / bottom outline, side by side in different colors, cornered left / round right).
@@ -210,74 +176,6 @@
     }
   ];
 
-  // Tuesday 2026-12-22 preview: four hard rounds, richer cards, 30 seconds each.
-  const ROUNDS_1222 = [
-    {
-      id: "same-motif", rule: "sameMotif", tier: "medium-hard",
-      explain: { en: "Both shapes carry the same motif.", es: "Las dos figuras llevan el mismo motivo." },
-      examples: [
-        card("row", piece("diamond", true, "red", "md", 0, 0, "stripes"), piece("hex", false, "blue", "lg", 0, 0, "stripes")),
-        card("stack", piece("plus", false, "yellow", "lg", 0, 0, "dots"), piece("triangle", true, "green", "md", 0, 0, "dots")),
-        card("row", piece("star", true, "blue", "sm", 90, 0, "rings"), piece("circle", false, "red", "md", 0, 0, "rings"))
-      ],
-      options: [
-        card("row", piece("diamond", false, "green", "lg", 0, 0, "bars"), piece("hex", true, "red", "md", 0, 0, "stripes")),
-        card("stack", piece("plus", true, "blue", "md", 0, 0, "dots"), piece("star", false, "yellow", "lg", 180, 0, "rings")),
-        card("row", piece("triangle", true, "yellow", "md", 0, 0, "stripes"), piece("square", false, "green", "lg", 0, 0, "stripes")),
-        card("stack", piece("circle", false, "red", "lg", 0, 0, "cross"), piece("diamond", true, "blue", "sm", 0, 0, "diag"))
-      ],
-      answer: 2
-    },
-    {
-      id: "outline-rings-filled-diag", rule: "outlineRingsFilledDiag", tier: "hard",
-      explain: { en: "The outline shape has rings, and the filled shape has diagonal stripes.", es: "La figura de contorno tiene anillos, y la figura rellena tiene rayas diagonales." },
-      examples: [
-        card("row", piece("diamond", false, "red", "lg", 0, 0, "rings"), piece("hex", true, "blue", "md", 0, 0, "diag")),
-        card("stack", piece("plus", true, "green", "md", 0, 0, "diag"), piece("star", false, "yellow", "lg", 0, 0, "rings")),
-        card("row", piece("circle", false, "yellow", "md", 0, 0, "rings"), piece("triangle", true, "red", "lg", 0, 0, "diag"))
-      ],
-      options: [
-        card("stack", piece("hex", false, "blue", "lg", 0, 0, "rings"), piece("diamond", true, "green", "sm", 0, 0, "diag")),
-        card("row", piece("plus", false, "red", "md", 0, 0, "diag"), piece("circle", true, "yellow", "lg", 0, 0, "rings")),
-        card("stack", piece("star", true, "blue", "lg", 0, 0, "diag"), piece("triangle", true, "green", "md", 0, 0, "rings")),
-        card("row", piece("square", false, "yellow", "md", 0, 0, "rings"), piece("diamond", false, "red", "lg", 0, 0, "diag"))
-      ],
-      answer: 0
-    },
-    {
-      id: "larger-has-cross", rule: "largerHasCross", tier: "hard",
-      explain: { en: "The larger shape has a cross, and the smaller shape does not.", es: "La figura más grande tiene una cruz, y la más chica no." },
-      examples: [
-        card("row", piece("diamond", true, "red", "lg", 0, 0, "cross"), piece("hex", false, "blue", "sm", 0, 0, "stripes")),
-        card("stack", piece("plus", false, "yellow", "sm", 0, 0, "bars"), piece("triangle", true, "green", "lg", 0, 0, "cross")),
-        card("row", piece("star", true, "blue", "lg", 0, 0, "cross"), piece("circle", false, "red", "md", 0, 0, "rings"))
-      ],
-      options: [
-        card("row", piece("hex", true, "green", "lg", 0, 0, "stripes"), piece("diamond", false, "yellow", "sm", 0, 0, "cross")),
-        card("stack", piece("plus", true, "red", "md", 0, 0, "cross"), piece("star", false, "blue", "md", 0, 0, "cross")),
-        card("row", piece("circle", false, "yellow", "sm", 0, 0, "dots"), piece("triangle", true, "red", "lg", 0, 0, "bars")),
-        card("stack", piece("diamond", true, "blue", "lg", 0, 0, "cross"), piece("hex", false, "green", "sm", 0, 0, "dots"))
-      ],
-      answer: 3
-    },
-    {
-      id: "paired-motifs", rule: "pairedMotifs", tier: "hard",
-      explain: { en: "The two motifs are a pair: stripes with bars, diagonals with a cross, or dots with rings.", es: "Los dos motivos forman pareja: rayas con barras, diagonales con una cruz, o puntos con anillos." },
-      examples: [
-        card("row", piece("diamond", true, "red", "md", 0, 0, "stripes"), piece("hex", false, "blue", "lg", 0, 0, "bars")),
-        card("stack", piece("plus", false, "yellow", "lg", 0, 0, "diag"), piece("triangle", true, "green", "md", 0, 0, "cross")),
-        card("row", piece("star", true, "blue", "sm", 0, 0, "dots"), piece("circle", false, "red", "md", 0, 0, "rings"))
-      ],
-      options: [
-        card("row", piece("hex", true, "green", "lg", 0, 0, "stripes"), piece("diamond", false, "yellow", "md", 0, 0, "dots")),
-        card("stack", piece("plus", false, "red", "md", 0, 0, "cross"), piece("star", true, "blue", "lg", 0, 0, "diag")),
-        card("row", piece("circle", true, "yellow", "md", 0, 0, "bars"), piece("triangle", false, "green", "lg", 0, 0, "bars")),
-        card("stack", piece("diamond", false, "blue", "lg", 0, 0, "rings"), piece("hex", true, "red", "sm", 0, 0, "stripes"))
-      ],
-      answer: 1
-    }
-  ];
-
   // Directions card before round 1 (Luke, Dec 15, 9:50 PM): a worked example with a very simple rule.
   // It is not a round and never scores. Its pictures are not used in any round.
   const DEMO = {
@@ -296,50 +194,18 @@
     answer: 2,
     why: { en: "C is right: both shapes are blue, the same color.", es: "La C es correcta: las dos figuras son azules, del mismo color." }
   };
-  const DEMO_1222 = {
-    rule: { en: "Both shapes are the same color.", es: "Las dos figuras son del mismo color." },
-    examples: [
-      card("row", piece("diamond", true, "red", "md", 0, 0, "stripes"), piece("hex", false, "red", "lg", 0, 0, "dots")),
-      card("stack", piece("plus", false, "blue", "lg", 0, 0, "rings"), piece("triangle", true, "blue", "md", 0, 0, "cross")),
-      card("row", piece("star", true, "green", "md", 0, 0, "diag"), piece("circle", true, "green", "sm", 0, 0, "bars"))
-    ],
-    options: [
-      card("row", piece("hex", true, "red", "md", 0, 0, "bars"), piece("diamond", false, "blue", "md", 0, 0, "stripes")),
-      card("stack", piece("plus", false, "yellow", "lg", 0, 0, "dots"), piece("star", true, "green", "md", 0, 0, "rings")),
-      card("row", piece("circle", false, "blue", "md", 0, 0, "cross"), piece("diamond", true, "blue", "sm", 0, 0, "diag")),
-      card("stack", piece("triangle", true, "green", "md", 0, 0, "stripes"), piece("hex", false, "yellow", "lg", 0, 0, "bars"))
-    ],
-    answer: 2,
-    why: { en: "C is right: both shapes are blue, the same color.", es: "La C es correcta: las dos figuras son azules, del mismo color." }
-  };
-  function demo(lang, key) {
+  function demo(lang) {
     const es = lang === "es";
-    const src = key === "2026-12-22" ? DEMO_1222 : DEMO;
-    return { rule: es ? src.rule.es : src.rule.en, why: es ? src.why.es : src.why.en, examples: src.examples, options: src.options, answer: src.answer };
+    return { rule: es ? DEMO.rule.es : DEMO.rule.en, why: es ? DEMO.why.es : DEMO.why.en, examples: DEMO.examples, options: DEMO.options, answer: DEMO.answer };
   }
 
-  function previewDec22() {
-    const loc = (root && root.location) || {};
-    const search = loc.search || "";
-    const path = loc.pathname || "";
-    return /[?&]preview=2026-12-22\b/.test(search) || /admin\.html$/i.test(path);
-  }
-  function on(key) {
-    if (key === "2026-12-22") return previewDec22() && !!DAY_SCORE[key];
-    return !!DAY_SCORE[key];
-  }
-  function specFor(key) {
-    if (key === "2026-12-22" && !previewDec22()) return null;
-    return DAY_SCORE[key] || null;
-  }
-  function roundsFor(key) { return key === "2026-12-22" ? ROUNDS_1222 : ROUNDS; }
-  function roundSecs(key) { return key === "2026-12-22" ? ROUND_SECS_1222 : ROUND_SECS; }
+  function on(key) { return !!DAY_SCORE[key]; }
+  function specFor(key) { return DAY_SCORE[key] || null; }
   function plan(key, lang) {
     const spec = specFor(key);
     if (!spec) return null;
     const es = lang === "es";
-    const src = roundsFor(key);
-    const rounds = src.map((r, i) => ({
+    const rounds = ROUNDS.map((r, i) => ({
       id: r.id, rule: r.rule, tier: r.tier,
       tierName: es ? TIER_ES[r.tier] : TIER_EN[r.tier],
       pts: spec.rounds[i],
@@ -351,8 +217,7 @@
     return {
       key: key, rounds: rounds, slot1: slot1, slot2: spec.slot2,
       cap: spec.cap, dayTotal: spec.dayTotal || null,
-      tiers: rounds.map(r => r.tier),
-      roundSecs: roundSecs(key)
+      tiers: rounds.map(r => r.tier)
     };
   }
   function passes(rule, c) { return !!(RULES[rule] && RULES[rule](c)); }
@@ -387,7 +252,7 @@
     if (layout === "row") return index === 0 ? w.left : w.right;
     return index === 0 ? w.top : w.bottom;
   }
-  const FEMININE = { star: 1, plus: 1 };
+  const FEMININE = { star: 1 };
   const ES_COLOR = {
     m: { red: "rojo", blue: "azul", yellow: "amarillo", green: "verde" },
     f: { red: "roja", blue: "azul", yellow: "amarilla", green: "verde" }
@@ -402,7 +267,6 @@
     let out = "";
     if (POINTED[p.shape]) out += lang === "es" ? ", apunta hacia " + DIR.es[facing(p)] : ", pointing " + DIR.en[facing(p)];
     if (p.dots) out += ", " + DOTWORD[lang][p.dots];
-    if (motifOf(p) !== "plain") out += lang === "es" ? ", con " + WORD.es[motifOf(p)] : ", with " + WORD.en[motifOf(p)];
     return out;
   }
   function pieceLine(layout, index, p, lang) {
@@ -502,112 +366,14 @@
     if (p.shape === "heart") return shoelace(heartCoords(0, 0, r));
     return 0;
   }
-  function hexCoords(cx, cy, r) {
-    const pts = [];
-    for (let i = 0; i < 6; i++) {
-      const ang = -Math.PI / 2 + i * Math.PI / 3;
-      pts.push([cx + Math.cos(ang) * r, cy + Math.sin(ang) * r]);
-    }
-    return pts;
-  }
-  function diamondCoords(cx, cy, r) {
-    return [[cx, cy - r], [cx + r * 0.78, cy], [cx, cy + r], [cx - r * 0.78, cy]];
-  }
-  function plusPath(cx, cy, r) {
-    const a = r * 0.38, b = r;
-    return "M " + (cx - a) + " " + (cy - b) + " H " + (cx + a) + " V " + (cy - a) + " H " + (cx + b) + " V " + (cy + a) + " H " + (cx + a) + " V " + (cy + b) + " H " + (cx - a) + " V " + (cy + a) + " H " + (cx - b) + " V " + (cy - a) + " H " + (cx - a) + " Z";
-  }
-  function shapeNode(doc, p, cx, cy) {
-    const r = R[p.size];
-    const NS = "http://www.w3.org/2000/svg";
-    let el;
-    if (p.shape === "circle") {
-      el = doc.createElementNS(NS, "circle");
-      el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r);
-    } else if (p.shape === "square") {
-      el = doc.createElementNS(NS, "rect");
-      el.setAttribute("x", cx - r); el.setAttribute("y", cy - r);
-      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", 3);
-    } else if (p.shape === "heart") {
-      el = doc.createElementNS(NS, "path");
-      el.setAttribute("d", heartPath(cx, cy, r));
-    } else if (p.shape === "plus") {
-      el = doc.createElementNS(NS, "path");
-      el.setAttribute("d", plusPath(cx, cy, r));
-    } else {
-      el = doc.createElementNS(NS, "polygon");
-      const pts = p.shape === "triangle" ? triangleCoords(cx, cy, r) : p.shape === "star" ? starCoords(cx, cy, r) : p.shape === "diamond" ? diamondCoords(cx, cy, r) : hexCoords(cx, cy, r);
-      el.setAttribute("points", pts.map(pt => pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" "));
-    }
-    return el;
-  }
-  let clipSeq = 0;
-  function drawMotif(doc, p, cx, cy, clipId) {
-    const motif = motifOf(p);
-    if (motif === "plain") return null;
-    const NS = "http://www.w3.org/2000/svg";
-    const r = R[p.size];
-    const ink = p.fill ? "#ffffff" : INK[p.color].stroke;
-    const g = doc.createElementNS(NS, "g");
-    g.setAttribute("clip-path", "url(#" + clipId + ")");
-    const stroke = (x1, y1, x2, y2, w) => {
-      const line = doc.createElementNS(NS, "line");
-      line.setAttribute("x1", x1.toFixed(1)); line.setAttribute("y1", y1.toFixed(1));
-      line.setAttribute("x2", x2.toFixed(1)); line.setAttribute("y2", y2.toFixed(1));
-      line.setAttribute("stroke", ink); line.setAttribute("stroke-width", w || 2.4);
-      line.setAttribute("stroke-linecap", "round");
-      g.append(line);
-    };
-    if (motif === "stripes") {
-      for (let y = cy - r + 4; y <= cy + r - 3; y += 6) stroke(cx - r, y, cx + r, y, 2.2);
-    } else if (motif === "diag") {
-      for (let k = -r; k <= r; k += 6) stroke(cx - r, cy + k, cx + r, cy + k - r * 0.9, 2.2);
-    } else if (motif === "bars") {
-      for (let x = cx - r + 4; x <= cx + r - 3; x += 6) stroke(x, cy - r, x, cy + r, 2.2);
-    } else if (motif === "cross") {
-      stroke(cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55, 3.2);
-      stroke(cx + r * 0.55, cy - r * 0.55, cx - r * 0.55, cy + r * 0.55, 3.2);
-    } else if (motif === "dots") {
-      [[-0.38, -0.28], [0.38, -0.28], [0, 0.08], [-0.38, 0.38], [0.38, 0.38]].forEach(pt => {
-        const d = doc.createElementNS(NS, "circle");
-        d.setAttribute("cx", (cx + pt[0] * r).toFixed(1));
-        d.setAttribute("cy", (cy + pt[1] * r).toFixed(1));
-        d.setAttribute("r", Math.max(2.4, r * 0.13).toFixed(1));
-        d.setAttribute("fill", ink);
-        g.append(d);
-      });
-    } else if (motif === "rings") {
-      [0.62, 0.34].forEach(scale => {
-        const ring = doc.createElementNS(NS, "circle");
-        ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
-        ring.setAttribute("r", (r * scale).toFixed(1));
-        ring.setAttribute("fill", "none");
-        ring.setAttribute("stroke", ink);
-        ring.setAttribute("stroke-width", 2.4);
-        g.append(ring);
-      });
-    }
-    return g;
-  }
   function drawPiece(doc, p, cx, cy) {
     const el = drawShape(doc, p, cx, cy);
-    const rot = p.rot || 0, dots = p.dots || 0, motif = motifOf(p);
-    if (!rot && !dots && motif === "plain") return el;
+    const rot = p.rot || 0, dots = p.dots || 0;
+    if (!rot && !dots) return el;
     const NS = "http://www.w3.org/2000/svg";
     const g = doc.createElementNS(NS, "g");
     if (rot) g.setAttribute("transform", "rotate(" + rot + " " + cx + " " + cy + ")");
     g.append(el);
-    if (motif !== "plain") {
-      const clipId = "rbclip" + (++clipSeq);
-      const defs = doc.createElementNS(NS, "defs");
-      const clip = doc.createElementNS(NS, "clipPath");
-      clip.setAttribute("id", clipId);
-      clip.append(shapeNode(doc, p, cx, cy));
-      defs.append(clip);
-      g.append(defs);
-      const overlay = drawMotif(doc, p, cx, cy, clipId);
-      if (overlay) g.append(overlay);
-    }
     if (dots) {
       const r = R[p.size];
       const dr = Math.max(5.2, r * 0.26), gap = dr * 2.2;
@@ -627,7 +393,21 @@
   }
   function drawShape(doc, p, cx, cy) {
     const ink = INK[p.color];
-    const el = shapeNode(doc, p, cx, cy);
+    const r = R[p.size];
+    const NS = "http://www.w3.org/2000/svg";
+    let el;
+    if (p.shape === "circle") el = doc.createElementNS(NS, "circle");
+    else if (p.shape === "square") el = doc.createElementNS(NS, "rect");
+    else if (p.shape === "heart") el = doc.createElementNS(NS, "path");
+    else el = doc.createElementNS(NS, "polygon");
+    if (p.shape === "circle") { el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r); }
+    else if (p.shape === "square") {
+      el.setAttribute("x", cx - r); el.setAttribute("y", cy - r);
+      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", 3);
+    } else if (p.shape === "triangle") {
+      el.setAttribute("points", triangleCoords(cx, cy, r).map(pt => pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" "));
+    } else if (p.shape === "star") el.setAttribute("points", starPoints(cx, cy, r));
+    else el.setAttribute("d", heartPath(cx, cy, r));
     el.setAttribute("fill", p.fill ? ink.fill : "#ffffff");
     el.setAttribute("stroke", p.fill ? ink.stroke : ink.fill);
     el.setAttribute("stroke-width", p.fill ? "2.5" : "4");
@@ -650,7 +430,7 @@
   }
 
   function cardKey(c) {
-    const p = x => [x.shape, x.fill ? 1 : 0, x.color, x.size, x.rot || 0, x.dots || 0, motifOf(x)].join(".");
+    const p = x => [x.shape, x.fill ? 1 : 0, x.color, x.size, x.rot || 0, x.dots || 0].join(".");
     return c.layout + "|" + p(c.a) + "|" + p(c.b);
   }
   function differentColors(c) { return c.a.color !== c.b.color; }
@@ -699,10 +479,9 @@
   // Rules Luke already played. None of them may be the hidden rule (true of every example).
   const BANNED = ["redOnTopBlueBelow", "sameShape", "topFilledBottomOutline", "sideBySideDifferentColors", "corneredLeftRoundRight"];
 
-  function validCard(c, shapes) {
+  function validCard(c) {
     if (!c || (c.layout !== "row" && c.layout !== "stack")) return false;
-    const allowed = shapes || SHAPES;
-    return [c.a, c.b].every(p => p && allowed.indexOf(p.shape) >= 0 && COLORS.indexOf(p.color) >= 0 && SIZE_RANK[p.size] && (p.fill === true || p.fill === false) && [0, 90, 180, 270].indexOf(p.rot || 0) >= 0 && [0, 1, 2, 3].indexOf(p.dots || 0) >= 0 && PATTERNS.indexOf(motifOf(p)) >= 0);
+    return [c.a, c.b].every(p => p && SHAPES.indexOf(p.shape) >= 0 && COLORS.indexOf(p.color) >= 0 && SIZE_RANK[p.size] && (p.fill === true || p.fill === false) && [0, 90, 180, 270].indexOf(p.rot || 0) >= 0 && [0, 1, 2, 3].indexOf(p.dots || 0) >= 0);
   }
   function audit() {
     const problems = [];
@@ -752,39 +531,11 @@
     });
     return problems;
   }
-  function audit1222() {
-    const problems = [];
-    const bad = msg => problems.push(msg);
-    const spec = DAY_SCORE["2026-12-22"];
-    if (!spec || spec.rounds.length !== ROUNDS_1222.length || spec.rounds.reduce((a, b) => a + b, 0) !== 750 || spec.slot2 !== 0 || spec.cap !== 750) {
-      bad("Dec 22 score must be four rounds adding to 750");
-    }
-    const seen = {};
-    ROUNDS_1222.forEach((r, i) => {
-      const tag = "dec22 round " + (i + 1);
-      if (r.tier !== TIERS_1222[i]) bad(tag + " tier");
-      if (!RULES[r.rule]) bad(tag + " missing rule");
-      if (!r.explain || !r.explain.en || !r.explain.es) bad(tag + " needs EN and ES explanation");
-      if (!Array.isArray(r.examples) || r.examples.length !== 3) bad(tag + " needs 3 examples");
-      if (!Array.isArray(r.options) || r.options.length !== 4) bad(tag + " needs 4 options");
-      const cards = (r.examples || []).concat(r.options || []);
-      cards.forEach((c, j) => { if (!validCard(c, SHAPES_1222)) bad(tag + " card " + j + " is not a valid picture"); });
-      cards.map(cardKey).forEach((k, j) => { if (seen[k]) bad(tag + " repeats a picture also used in " + seen[k]); else seen[k] = tag + "#" + j; });
-      const pred = RULES[r.rule];
-      if (pred && r.examples && r.options) {
-        if (!r.examples.every(pred)) bad(tag + " an example breaks the rule");
-        const hits = r.options.filter(pred);
-        if (hits.length !== 1 || !pred(r.options[r.answer])) bad(tag + " must have exactly one matching option");
-      }
-      if (["sameDirection", "outlineHasMoreDots", "biggerOnTop", "sameColor"].indexOf(r.rule) >= 0) bad(tag + " reuses a Dec 16 starter rule");
-    });
-    return problems;
-  }
 
   const api = {
-    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, ROUNDS_1222: ROUNDS_1222, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
-    ROUND_SECS: ROUND_SECS, ROUND_SECS_1222: ROUND_SECS_1222, roundSecs: roundSecs, on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
-    describe: describe, svg: svg, demo: demo, DEMO: DEMO, DEMO_1222: DEMO_1222, audit: audit, audit1222: audit1222, cardKey: cardKey, WORD: WORD
+    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
+    ROUND_SECS: ROUND_SECS, on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
+    describe: describe, svg: svg, demo: demo, DEMO: DEMO, audit: audit, cardKey: cardKey, WORD: WORD
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.RuleBreaker = api;

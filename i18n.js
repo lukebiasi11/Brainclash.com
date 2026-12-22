@@ -721,7 +721,23 @@
     "Tap Confirm to lock the cut.": "Toca Confirmar para fijar el corte.",
     "Four rounds, worth {0}, {1}, {2} and {3} points.": "Cuatro rondas, de {0}, {1}, {2} y {3} puntos.",
     "Expert": "Experta",
-    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos."
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos.",
+    // Crowd Guess (Think Fast part 2, Tuesday 2026-12-22 preview). Neutral Latin American Spanish.
+    "Crowd Guess": "Adivina la multitud",
+    "Riddle + Crowd Guess": "Adivinanza + Adivina la multitud",
+    "Riddle {0} + Crowd Guess {1}": "Adivinanza {0} + Adivina la multitud {1}",
+    "Crowd Guess · {0} pts": "Adivina la multitud · {0} pts",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Crowd Guess, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Adivina la multitud, por hasta {2} puntos.",
+    "Four rounds. Watch the crowd, then guess. Some rounds ask for every dot. Other rounds ask for one color. The slider starts at 0. Closer guesses score more. The rounds are worth {0}, {1}, {2} and {3} points.": "Cuatro rondas. Mira la multitud y luego adivina. Algunas rondas piden todos los puntos. Otras piden un solo color. El control empieza en 0. Cuanto más cerca estés, más puntos ganas. Las rondas valen {0}, {1}, {2} y {3} puntos.",
+    "Watch the crowd for a few seconds, then guess. Some rounds ask for the whole crowd. Other rounds ask for one color only. The slider starts at 0. Closer guesses score more.": "Mira la multitud unos segundos y luego adivina. Algunas rondas piden toda la multitud. Otras piden un solo color. El control empieza en 0. Cuanto más cerca estés, más puntos ganas.",
+    "Example crowd": "Multitud de ejemplo",
+    "Example: a small teal crowd. Count by eye, not one by one.": "Ejemplo: una multitud turquesa pequeña. Cuenta a ojo, no uno por uno.",
+    "Count the {0} dots": "Cuenta los puntos {0}",
+    "Count every dot": "Cuenta todos los puntos",
+    "Look now. The crowd hides in a moment.": "Mira ahora. La multitud se oculta en un momento.",
+    "Crowd hidden. Make your guess.": "Multitud oculta. Haz tu estimación.",
+    "The slider starts at 0. Drag or tap to set your guess, then lock it in.": "El control empieza en 0. Arrastra o toca para marcar tu estimación y luego confírmala.",
+    "{0} seconds to guess": "{0} segundos para adivinar"
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };
