@@ -53,8 +53,16 @@ t("preview BREATH common words are all valid and a full common set scores 1,000"
   const A = preview.Answers, mode = A.anagramMode(D);
   const raw = A.anagramCommonRaw(set.anagram.common, mode);
   const allValid = set.anagram.common.every(w => set.anagram.valid.indexOf(w) >= 0);
-  return [allValid, A.anagramScore(raw, raw, mode)].join(" | ");
-})(), "true | 1000");
+  return [allValid, mode, A.anagramScore(raw, raw, mode)].join(" | ");
+})(), "true | dec22 | 1000");
+t("preview BREATH 1,000 target is 60% of common raw, 25% below the usual 80% eased target", (() => {
+  const A = preview.Answers, setA = set.anagram;
+  const commonRaw = A.anagramCommonRaw(setA.common, "dec22");
+  const oldTarget = Math.round(0.8 * commonRaw), newTarget = Math.round(0.6 * commonRaw);
+  const solid = ["are", "art", "ate", "bar", "bat", "bet", "bra", "ear", "eat", "era", "hat", "her", "bath", "bear", "beat", "beta", "brat", "hare", "hart", "hate", "bathe", "berth", "earth", "breath"];
+  const raw = A.anagramCommonRaw(solid, "dec22");
+  return [commonRaw, oldTarget, newTarget, raw, A.anagramScore(newTarget, commonRaw, "dec22"), A.anagramScore(raw, commonRaw, "eased"), A.anagramScore(raw, commonRaw, "dec22"), live.Answers.anagramMode(D), A.anagramMode("2026-12-17")].join(" | ");
+})(), "1450 | 1160 | 870 | 720 | 1000 | 621 | 828 | eased | eased");
 t("preview Think Fast is the stairs riddle at 250 plus four hard Rule Breaker rounds at 750", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").riddle.q, preview.ThinkRiddle.plan(D, "en").riddle.answers[0], preview.RuleBreaker.on(D), preview.RuleBreaker.plan(D, "en").slot1, preview.RuleBreaker.plan(D, "en").rounds.length, preview.RuleBreaker.plan(D, "en").rounds.map(r => r.pts).join("+"), preview.RuleBreaker.plan(D, "en").roundSecs, preview.RuleBreaker.audit1222().length].join(" | "), "riddle | 250 | 750 | What goes up and down but never moves? | stairs | true | 750 | 4 | 150+175+200+225 | 30 | 0");
 t("Dec 16 Rule Breaker stays five rounds, 25 seconds, 1,000, and its audit stays clean", [preview.RuleBreaker.plan("2026-12-16", "en").rounds.length, preview.RuleBreaker.plan("2026-12-16", "en").rounds.map(r => r.pts).join("+"), preview.RuleBreaker.roundSecs("2026-12-16"), preview.RuleBreaker.ROUND_SECS, preview.RuleBreaker.audit().length].join(" | "), "5 | 100+150+200+250+300 | 25 | 25 | 0");
 t("preview Rule Breaker rounds use fresh hard rules and patterned cards, not the Dec 16 starter rules", preview.RuleBreaker.plan(D, "en").rounds.map(r => r.rule).join(" | ") + " || " + preview.RuleBreaker.plan(D, "en").rounds.every(r => r.examples.concat(r.options).some(c => (c.a.pattern && c.a.pattern !== "plain") || (c.b.pattern && c.b.pattern !== "plain"))), "sameMotif | outlineRingsFilledDiag | largerHasCross | pairedMotifs || true");
