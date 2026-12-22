@@ -7,7 +7,7 @@ let pass = 0, fail = 0;
 const t = (name, got, exp) => { if (JSON.stringify(got) === JSON.stringify(exp)) pass++; else { fail++; console.log("FAIL", name, "->", JSON.stringify(got), "expected", JSON.stringify(exp)); } };
 
 t("audit is clean: four rounds, 750 points, no overlapping dots", CG.audit(), []);
-t("Crowd Guess stays off without the Tuesday preview flag", CG.on("2026-12-22"), false);
+t("Crowd Guess is on for live Tuesday and off on every other date", [CG.on("2026-12-22"), CG.on("2026-12-21"), CG.on("2026-12-16")], [true, false, false]);
 t("points are 150/175/200/225", CG.PTS.join("+") + "=" + CG.CAP, "150+175+200+225=750");
 const en = CG.plan("en"), es = CG.plan("es");
 t("round mix is whole, two-color, larger whole, three-color", en.rounds.map(r => r.kind + ":" + r.colors.length).join(), "whole:1,color:2,whole:1,color:3");
@@ -26,7 +26,7 @@ t("exact guess scores the round, a 50% miss scores 0", [CG.scoreGuess(42, 42, 17
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-t("pages load crowd-guess.js before app.js", index.includes("crowd-guess.js?v=dec22f") && admin.includes("crowd-guess.js?v=dec22f") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?v=") && admin.indexOf("crowd-guess.js") < admin.indexOf("app.js?v="), true);
+t("pages load crowd-guess.js before app.js", index.includes("crowd-guess.js?v=dec22g") && admin.includes("crowd-guess.js?v=dec22g") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?v=") && admin.indexOf("crowd-guess.js") < admin.indexOf("app.js?v="), true);
 t("preview Think Fast routes to Crowd Guess after the riddle, and Rule Breaker stays Dec 16 only", /if \(crowdGuessDay\(key\)\) return thinkFastCrowdGuess\(\)/.test(app) && /function thinkFastRuleBreaker\(\) \{\n  \/\/ Dec 16/.test(app) && /return runRuleBreaker\(null, 0\);/.test(app), true);
 t("skip=part1 opens Crowd Guess directions without the riddle intro", /crowdGuessDay\(session\.key\) && PREVIEW_KEY && \/\[\?&\]skip=part1\\b\/\.test\(location\.search\)/.test(app), true);
 t("Crowd Guess slider markup starts at 0", /range\.value = "0"/.test(fs.readFileSync(path.join(root, "crowd-guess.js"), "utf8")) && /slider-val", "0"/.test(fs.readFileSync(path.join(root, "crowd-guess.js"), "utf8")), true);

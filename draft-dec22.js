@@ -1,6 +1,5 @@
-/* DRAFT preview for Tuesday 2026-12-22. Not approved by Luke.
-   Loaded by index.html and admin.html. Live play (no ?preview=2026-12-22) never reads this file's
-   questions: app.js and think-riddle.js apply them only for the Tuesday preview link, and on admin.html.
+/* Tuesday 2026-12-22 locked by Luke. The live schedule reads the pinned set in content.js.
+   This file stays loaded so ?preview=2026-12-22 and admin.html still overlay the same approved questions.
    Monday 2026-12-21 and every other date stay on the live schedule. */
 (function (root) {
   "use strict";
@@ -255,5 +254,5 @@
     explain: "Las escaleras. Puedes subirlas y bajarlas, pero las escaleras mismas nunca se mueven."
   };
 
-  root.DRAFT_DEC22 = { day: "2026-12-22", approved: false, en: en, es: es, think: think, thinkEs: thinkEs };
+  root.DRAFT_DEC22 = { day: "2026-12-22", approved: true, en: en, es: es, think: think, thinkEs: thinkEs };
 })(typeof window !== "undefined" ? window : globalThis);

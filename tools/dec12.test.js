@@ -33,7 +33,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8"), admin = fs
 t("dec12 overrides (anagram deliberately unpinned: rotation already schedules WINTER)", JSON.stringify(o), JSON.stringify({ worldRush: 78, history: 79, sports: 77 }));
 t("dec11/10/9/8 overrides unchanged", [O["2026-12-11"], O["2026-12-10"], O["2026-12-09"], O["2026-12-08"]].map(x => JSON.stringify(x)).join("|"),
   ['{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}', '{"worldRush":76,"history":77,"sports":75,"connections":16}', '{"worldRush":75,"history":76,"sports":74,"wordBridge":15}', '{"worldRush":74,"history":75,"sports":73,"wordFlip":14}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "88,89,87|88,89,87");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "89,90,88|89,90,88");
 t("dec12 is marked approved (live), no DRAFT label left", src.includes("// 2026-12-12 approved (live)") && !src.includes("2026-12-12 DRAFT (not approved)"), true);
 const set = B.getDailySet(D);
 t("dec12 set carries the pinned content", [set.worldRush === C.worldRush[78], set.history === C.history[79], set.sports === C.sports[77]].join(), "true,true,true");
@@ -106,6 +106,6 @@ t("dec12 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec12 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec12 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/memory-match nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec20c")) && ["memory-match.js"].every(f => index.includes(f + "?v=nopic1")) && index.includes("app.js?v=dec22e") && ["content.js"].every(f => admin.includes(f + "?v=dec20c")) && ["memory-match.js"].every(f => admin.includes(f + "?v=nopic1")) && admin.includes("app.js?v=dec22e") && app.includes('MemoryMatch: "memory-match.js?v=nopic1"'), true);
+t("cache tags: content/app/memory-match nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec22a")) && ["memory-match.js"].every(f => index.includes(f + "?v=nopic1")) && index.includes("app.js?v=dec22f") && ["content.js"].every(f => admin.includes(f + "?v=dec22a")) && ["memory-match.js"].every(f => admin.includes(f + "?v=nopic1")) && admin.includes("app.js?v=dec22f") && app.includes('MemoryMatch: "memory-match.js?v=nopic1"'), true);
 console.log(fail ? `dec12.test.js: ${fail} failed, ${pass} passed` : `dec12.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;

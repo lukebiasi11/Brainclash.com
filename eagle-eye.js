@@ -302,8 +302,8 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  // Monday 2026-12-21 is City Street, so Track the Dot does not run that day.
-  function on(key) { if (key === "2026-12-21") return false; return !!specFor(key); }
+  // Monday 2026-12-21 is City Street, and Tuesday 2026-12-22 is Crowd Guess, so Track the Dot does not run those days.
+  function on(key) { if (key === "2026-12-21" || key === "2026-12-22") return false; return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
     const pts = POINTS.slice();

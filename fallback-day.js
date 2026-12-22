@@ -99,7 +99,8 @@
     // A day another module already owns (for example a Rule Breaker day, if that module is loaded) is native: the fallback leaves slot 5 alone.
     const rb = !!(root.RuleBreaker && typeof root.RuleBreaker.on === "function" && root.RuleBreaker.on(key));
     const slice = !!(root.SliceIt && typeof root.SliceIt.on === "function" && root.SliceIt.on(key));
-    return { native: !!(T || game || rb || slice), part: T ? (T.part || "riddle") : rb ? "rule" : null, game: game };
+    const crowd = !!(root.CrowdGuess && typeof root.CrowdGuess.on === "function" && root.CrowdGuess.on(key));
+    return { native: !!(T || game || rb || slice || crowd), part: T ? (T.part || "riddle") : rb ? "rule" : null, game: crowd ? "crowd" : game };
   }
 
   // ----- Think Fast: part 1 type + part 2 game for every fallback date -----

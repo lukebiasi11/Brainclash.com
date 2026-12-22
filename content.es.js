@@ -956,6 +956,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-22 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "El Álamo, San Antonio, Texas, EE. UU."
+  },
+  {
+   "name": "Kingston, Jamaica"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3196,6 +3209,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "El armisticio de la guerra de Corea se firmó en Panmunjom el 27 de julio de 1953 y puso fin a los combates activos (Departamento de Defensa de EE. UU.; Centro de Historia Militar del Ejército de EE. UU.). La ofensiva del Tet comenzó el 30 de enero de 1968, durante la guerra de Vietnam (Centro de Historia Militar del Ejército de EE. UU.; Wikipedia). La Operación Tormenta del Desierto comenzó el 17 de enero de 1991 con la campaña aérea de la guerra del Golfo (Departamento de Defensa de EE. UU.; Centro de Historia Militar del Ejército de EE. UU.). Fuerzas lideradas por EE. UU. invadieron Afganistán el 7 de octubre de 2001, tras los atentados del 11 de septiembre (Departamento de Defensa de EE. UU.; Servicio de Investigación del Congreso, vía Wikipedia). Rusia lanzó una invasión a gran escala de Ucrania el 24 de febrero de 2022 (cronología de Wikipedia; crónicas contemporáneas)."
+}
+,
+
+    // 2026-12-22 (locked by Luke).
+{
+ "theme": "Despegan las consolas de videojuegos",
+ "events": [
+  [
+   null,
+   "Sale a la venta la Sega Genesis en Norteamérica",
+   null
+  ],
+  [
+   null,
+   "Sale a la venta la Nintendo 64 en Norteamérica",
+   null
+  ],
+  [
+   null,
+   "Sale a la venta la PlayStation 2 en Norteamérica",
+   null
+  ],
+  [
+   null,
+   "Sale a la venta la Xbox 360 en Norteamérica",
+   null
+  ],
+  [
+   null,
+   "Sale a la venta la Nintendo Wii en Norteamérica",
+   null
+  ]
+ ],
+ "explain": "La Sega Genesis salió a la venta en Norteamérica el 14 de agosto de 1989 (Sega; GamesBeat). La Nintendo 64 salió a la venta en Norteamérica el 29 de septiembre de 1996 (Nintendo; Wikipedia). La PlayStation 2 salió a la venta en Norteamérica el 26 de octubre de 2000 (Sony; Wikipedia). La Xbox 360 salió a la venta en Norteamérica el 22 de noviembre de 2005 (Microsoft; Wikipedia). La Nintendo Wii salió a la venta en Norteamérica el 19 de noviembre de 2006 (Nintendo; Wikipedia)."
 }
   ], "sports": [
   null,
@@ -5978,6 +6025,50 @@ window.CONTENT_ES = {
   "explain": "\"Believer\", de Imagine Dragons, salió en 2017; \"Stressed Out\", de Twenty One Pilots, en 2015; \"High Hopes\", de Panic! at the Disco, en 2018; \"All the Small Things\", de Blink-182, en 1999; y \"Boulevard of Broken Dreams\", de Green Day, en 2004 (Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-22 (locked by Luke).
+[
+ {
+  "q": "¿Qué receptor abierto, famoso por sus atrapadas espectaculares con una mano, fue seleccionado por los Minnesota Vikings procedente de LSU en 2020?",
+  "options": [
+   "Ja'Marr Chase",
+   "Justin Jefferson",
+   "CeeDee Lamb",
+   "Amon-Ra St. Brown"
+  ],
+  "explain": "Justin Jefferson fue seleccionado por los Minnesota Vikings con la elección 22 del draft de la NFL de 2020, procedente de LSU. Es famoso por atrapadas espectaculares con una mano, incluida una de 2022 contra los Buffalo Bills que fue nombrada la jugada del año de la NFL (Minnesota Vikings; NFL.com; Wikipedia)."
+ },
+ {
+  "q": "Relaciona a cada estrella con su serie o película revelación de Disney Channel.",
+  "left": [
+   "Zac Efron",
+   "Selena Gomez",
+   "Hilary Duff",
+   "Dylan y Cole Sprouse"
+  ],
+  "right": [
+   "Lizzie McGuire",
+   "The Suite Life of Zack & Cody",
+   "High School Musical",
+   "Wizards of Waverly Place"
+  ],
+  "hint": {
+   "en": "Tap a star, then their Disney Channel show or movie, to pair them.",
+   "es": "Toca a una estrella y luego su serie o película de Disney Channel para emparejarlas."
+  },
+  "explain": "Zac Efron protagonizó High School Musical (2006), Selena Gomez protagonizó Wizards of Waverly Place (Los hechiceros de Waverly Place, 2007–2012), Hilary Duff protagonizó Lizzie McGuire (2001–2004) y Dylan y Cole Sprouse protagonizaron The Suite Life of Zack & Cody (Zack y Cody: Gemelos en acción, 2005–2008) (Disney Channel; Wikipedia)."
+ },
+ {
+  "prompt": "Identifica a este cantante por las pistas de su carrera.",
+  "clues": [
+   "Triunfó a finales de los años 90 con éxitos de R&B como \"Nice & Slow\" y \"You Make Me Wanna.\"",
+   "Su álbum Confessions, de 2004, produjo los éxitos número 1 \"Yeah!\", \"Burn\" y \"Confessions Part II.\"",
+   "Encabezó el espectáculo de medio tiempo del Super Bowl LVIII en Las Vegas en 2024."
+  ],
+  "explain": "Usher triunfó a finales de los años 90 con éxitos de R&B como \"You Make Me Wanna...\" y \"Nice & Slow\". Su álbum Confessions, de 2004, produjo los éxitos número 1 del Billboard Hot 100 \"Yeah!\", \"Burn\" y \"Confessions Part II\". Encabezó el espectáculo de medio tiempo del Super Bowl LVIII en Las Vegas en 2024 (Billboard; Academia de la Grabación; NFL; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -7930,4 +8021,13 @@ window.THINK_RIDDLES_ES["2026-12-21"] = {
   "unit": "corazones",
   "source": "Smithsonian Ocean",
   "explain": "Un pulpo tiene tres corazones. Dos bombean sangre por las branquias y un tercero bombea la sangre oxigenada por el resto del cuerpo (Smithsonian Ocean; Smithsonian Magazine)."
+};
+
+// 2026-12-22 locked by Luke: Think Fast part 1, stairs riddle (250), then Crowd Guess (750).
+window.THINK_RIDDLES_ES["2026-12-22"] = {
+  "q": "¿Qué sube y baja, pero nunca se mueve?",
+  "answers": ["escaleras", "las escaleras", "una escalera", "escalera", "la escalera", "escalinata", "una escalinata", "la escalinata", "escaleras de la casa", "stairs", "staircase", "a staircase", "stairway"],
+  "aliases": ["escalones", "los escalones", "un escalon", "escalón"],
+  "wrong": ["ascensor", "un ascensor", "elevador", "un elevador", "escalera mecanica", "escalera mecánica", "temperatura", "la temperatura", "edad", "el sol", "humo"],
+  "explain": "Las escaleras. Puedes subirlas y bajarlas, pero las escaleras mismas nunca se mueven."
 };

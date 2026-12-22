@@ -548,19 +548,13 @@
   // Through 2026-11-09: 10/25/50/100, and 1,000 = 60% of the common-word raw total.
   // 2026-11-10 through 2026-11-16: 10/30/70/150/250, and 1,000 = 92.5%.
   // From 2026-11-17 (the next Anagram Rush day): same weights, and 1,000 = 80%.
-  // Tuesday 2026-12-22 preview only: same weights, and 1,000 = 60% (25% below the 80% target).
+  // Tuesday 2026-12-22 locked by Luke: same weights, and 1,000 = 60% (25% below the 80% target). Other days stay on the usual curve.
   const ANAGRAM_STRICT_FROM = "2026-11-10";
   const ANAGRAM_EASED_FROM = "2026-11-17";
   const ANAGRAM_OLD = { 3: 10, 4: 25, 5: 50, 6: 100 };
   const ANAGRAM_NEW = { 3: 10, 4: 30, 5: 70, 6: 150, 7: 250 };
-  function previewDec22Anagram() {
-    if (typeof location === "undefined") return false;
-    const search = location.search || "";
-    const path = location.pathname || "";
-    return /[?&]preview=2026-12-22\b/.test(search) || /admin\.html$/i.test(path);
-  }
   function anagramMode(day) {
-    if (day === "2026-12-22" && previewDec22Anagram()) return "dec22";
+    if (day === "2026-12-22") return "dec22";
     if (typeof day !== "string" || day < ANAGRAM_STRICT_FROM) return "old";
     if (day < ANAGRAM_EASED_FROM) return "strict";
     return "eased";

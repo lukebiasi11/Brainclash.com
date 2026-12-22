@@ -59,8 +59,8 @@ function reactionTapDay(key) {
 }
 // Dec 11: ... and with the Brain Teaser (Path Recall only, 750; Track the Dot removed for Dec 11).
 function eagleDay(key) {
-  // Tuesday 2026-12-22 preview is Crowd Guess, so Track the Dot stays off that preview link.
-  if (draftDec22On(key)) return false;
+  // Tuesday 2026-12-22 is Crowd Guess, so Track the Dot stays off that day.
+  if (key === "2026-12-22") return false;
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
@@ -496,7 +496,7 @@ function baseDailySet(dayKey) {
   if (window.FallbackDay && typeof FallbackDay.apply === "function") FallbackDay.apply(dayKey, set, { override: spec, gameId: set.wordGame && set.wordGame.id });
   // Unapproved Monday 2026-12-21 draft. Live play never takes this path: only ?preview=2026-12-21, or admin.html.
   applyDraftDec21(dayKey, set);
-  // Unapproved Tuesday 2026-12-22 draft. Live play never takes this path: only ?preview=2026-12-22, or admin.html.
+  // Tuesday 2026-12-22 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-22 and admin.html.
   applyDraftDec22(dayKey, set);
   return set;
 }
@@ -3483,7 +3483,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=nopic1",
-  EagleEye: "eagle-eye.js?v=dec19a",
+  EagleEye: "eagle-eye.js?v=dec22a",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec18a"
 };
@@ -3509,7 +3509,7 @@ function slot5Wanted(key) {
   if (memoryMatchDay(key)) return "memory";
   if (key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key)) return "city";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "tap";
-  if (!draftDec22On(key) && key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key)) return "eagle";
+  if (key !== "2026-12-22" && key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key)) return "eagle";
   if (key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28") return "eagle";
   if (key === "2026-11-29") return "tap";
   if (key === "2026-11-30") return "city";

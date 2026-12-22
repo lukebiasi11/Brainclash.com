@@ -44,7 +44,7 @@ const setEs = esCtx.getDailySet(D);
 t("dec19 overrides", JSON.stringify(o), JSON.stringify({ worldRush: 85, history: 86, sports: 84, wordBridge: 16 }));
 t("dec18/17 overrides unchanged", [O["2026-12-18"], O["2026-12-17"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":84,"history":85,"sports":83,"wordFlip":15}', '{"worldRush":83,"history":84,"sports":82,"anagram":17}'].join("|"));
 t("Sunday 2026-12-20 is a draft pin on this branch", JSON.stringify(O["2026-12-20"]), JSON.stringify({ worldRush: 86, history: 87, sports: 85, connections: 18 }));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.wordBridge.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "88,89,87,17|88,89,87");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.wordBridge.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "89,90,88,17|89,90,88");
 t("dec19 set carries the pinned content (not the fallback reserve)", [set.worldRush === C.worldRush[85], set.history === C.history[86], set.sports === C.sports[84], set.wordBridge === C.wordBridge[16], !set.worldRush.__rid, !set.history.__rid, !set.sports.__rid, !set.wordBridge.__rid].join(), "true,true,true,true,true,true,true,true");
 t("dec19 never falls back to the old question set or old rotation", [set.worldRush === C.worldRush[6], set.history === C.history[6], set.sports === C.sports[6], set.wordBridge === C.wordBridge[1]].join(), "false,false,false,false");
 

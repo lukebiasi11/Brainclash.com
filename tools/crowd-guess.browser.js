@@ -156,7 +156,7 @@ async function ev(cdp, expression, ms) {
   await open("/index.html?dgtest&lang=en");
   await sleep(500);
   const live = await ev(cdp, `({ text: document.body.innerText, crowd: !!window.CrowdGuess && CrowdGuess.on("2026-12-22"), rule: !!window.RuleBreaker && RuleBreaker.on("2026-12-22") })`);
-  if (!live.crowd && !live.rule) pass("live Tuesday does not turn on Crowd Guess or Rule Breaker");
+  if (live.crowd && !live.rule) pass("live Tuesday turns on Crowd Guess and leaves Rule Breaker off");
   else fail("live isolation", live);
 
   await open("/index.html?preview=2026-12-16&only=slot5&dgtest&lang=en");

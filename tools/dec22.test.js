@@ -1,5 +1,5 @@
-/* 2026-12-22 DRAFT preview. Live Tuesday stays on the reserve fallback.
-   ?preview=2026-12-22 and admin.html serve the draft set in English and Spanish.
+/* 2026-12-22 locked by Luke. Live Tuesday serves the pinned set with no preview flag.
+   ?preview=2026-12-22 and admin.html serve the same set in English and Spanish.
    Monday 2026-12-21 stays locked.  node tools/dec22.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -36,9 +36,9 @@ const previewEs = load("?preview=2026-12-22&dgtest&lang=es", "es");
 const admin = load("", "en", "/admin.html");
 const D = "2026-12-22";
 
-t("live Tuesday stays on the reserve World Rush", live.BCDaily.getDailySet(D).worldRush.__rid, "rsv-wr-7");
-t("live Tuesday stays on the reserve Anagram Rush CASTLE set", [live.BCDaily.getDailySet(D).anagram.letters, live.BCDaily.getDailySet(D).anagram.__rid].join(" | "), "CASTLE | rsv-wn-anag-2");
-t("live Tuesday Think Fast stays the fallback sequence, not the stairs riddle", [live.ThinkRiddle.partType(D), live.ThinkRiddle.plan(D, "en").sequence && live.ThinkRiddle.plan(D, "en").sequence.answers[0], live.RuleBreaker.on(D), live.CrowdGuess.on(D)].join(" | "), "sequence | 42 | false | false");
+t("live Tuesday serves the locked World Rush", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "The Alamo, San Antonio, Texas, USA | Kingston, Jamaica");
+t("live Tuesday serves the locked BREATH Anagram Rush set", [live.BCDaily.getDailySet(D).anagram.letters, live.DAY_OVERRIDES[D].anagram].join(" | "), "BREATH | 18");
+t("live Tuesday Think Fast is the stairs riddle plus Crowd Guess", [live.ThinkRiddle.partType(D), live.ThinkRiddle.plan(D, "en").riddle.answers[0], live.RuleBreaker.on(D), live.CrowdGuess.on(D), live.Answers.anagramMode(D)].join(" | "), "riddle | stairs | false | true | dec22");
 t("live Monday Dec 21 is unchanged", live.BCDaily.getDailySet("2026-12-21").worldRush.pins.map(p => p.name).join(" | "), "Grand Palace, Bangkok, Thailand | Oslo, Norway");
 t("preview of Monday does not pick up the Tuesday draft", load("?preview=2026-12-21&dgtest").BCDaily.getDailySet("2026-12-21").history.theme, "Wars from Korea to Ukraine");
 
@@ -62,7 +62,7 @@ t("preview BREATH 1,000 target is 60% of common raw, 25% below the usual 80% eas
   const solid = ["are", "art", "ate", "bar", "bat", "bet", "bra", "ear", "eat", "era", "hat", "her", "bath", "bear", "beat", "beta", "brat", "hare", "hart", "hate", "bathe", "berth", "earth", "breath"];
   const raw = A.anagramCommonRaw(solid, "dec22");
   return [commonRaw, oldTarget, newTarget, raw, A.anagramScore(newTarget, commonRaw, "dec22"), A.anagramScore(raw, commonRaw, "eased"), A.anagramScore(raw, commonRaw, "dec22"), live.Answers.anagramMode(D), A.anagramMode("2026-12-17")].join(" | ");
-})(), "1450 | 1160 | 870 | 720 | 1000 | 621 | 828 | eased | eased");
+})(), "1450 | 1160 | 870 | 720 | 1000 | 621 | 828 | dec22 | eased");
 t("preview Think Fast is the stairs riddle at 250 plus four Crowd Guess rounds at 750", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").riddle.q, preview.ThinkRiddle.plan(D, "en").riddle.answers[0], preview.CrowdGuess.on(D), preview.CrowdGuess.CAP, preview.CrowdGuess.plan("en").rounds.length, preview.CrowdGuess.PTS.join("+"), preview.CrowdGuess.audit().length].join(" | "), "riddle | 250 | 750 | What goes up and down but never moves? | stairs | true | 750 | 4 | 150+175+200+225 | 0");
 t("preview Crowd Guess rounds mix whole-crowd and target-color counts, with flash windows from 2.6 to 3.5 seconds", preview.CrowdGuess.plan("en").rounds.map(r => [r.kind, r.answer, r.total, r.colors.join("+"), r.flashMs, r.target || "all"].join(":")).join(" | "), "whole:26:26:teal:3500:all | color:42:63:orange+purple:3200:orange | whole:48:48:blue:2900:all | color:29:58:red+gold+green:2600:red");
 t("preview Crowd Guess scoring is proximity: exact and within 5% are full, 50% off is 0, and a mid miss still scores", [preview.CrowdGuess.scoreGuess(26, 26, 150), preview.CrowdGuess.scoreGuess(27, 26, 150), preview.CrowdGuess.scoreGuess(39, 26, 150), preview.CrowdGuess.scoreGuess(32, 26, 150) > 0, preview.CrowdGuess.scoreGuess(32, 26, 150) < 150].join(" | "), "150 | 150 | 0 | true | true");
@@ -74,7 +74,7 @@ t("preview caps stay 1,000 each and 5,000 for the day", [0, 1, 2, 3, 4].map(i =>
 const setEs = previewEs.BCDaily.getDailySet(D);
 t("Spanish preview pins, theme, Spotlight and riddle", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[1].left[3], setEs.sports[2].prompt, previewEs.ThinkRiddle.plan(D, "es").riddle.q, previewEs.ThinkRiddle.plan(D, "es").riddle.answers[0]].join(" | "), "El Álamo, San Antonio, Texas, EE. UU. | Kingston, Jamaica | Despegan las consolas de videojuegos | ¿Qué receptor abierto, famoso por sus atrapadas espectaculares con una mano, fue seleccionado por los Minnesota Vikings procedente de LSU en 2020? | Dylan y Cole Sprouse | Identifica a este cantante por las pistas de su carrera. | ¿Qué sube y baja, pero nunca se mueve? | escaleras");
 t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "29.4258 | -76.7936 | 1989,1996,2000,2005,2006");
-t("Spanish live Tuesday is unchanged reserve", liveEs.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Isla de Pascua (Rapa Nui), Chile | Salto Ángel, Venezuela");
+t("Spanish live Tuesday serves the locked pins and stairs riddle", [liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, liveEs.ThinkRiddle.plan(D, "es").riddle.answers[0]].join(" | "), "El Álamo, San Antonio, Texas, EE. UU. | escaleras");
 
 const A = preview.Answers;
 const uOpts = { aliases: set.sports[2].accept, exactOnly: set.sports[2].exactOnly, q: set.sports[2].prompt, person: true, wrong: set.sports[2].wrong };
@@ -89,7 +89,7 @@ t("stairs riddle accepts Spanish variants", ["escaleras", "escalera", "las escal
 t("admin.html serves the Tuesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.CrowdGuess.on(D), admin.RuleBreaker.on(D)].join(" | "), "The Alamo, San Antonio, Texas, USA | riddle | true | false");
 t("index loads the Tuesday draft after fallback and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec22.js?v=dec22a") && index.includes("crowd-guess.js?v=dec22f") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec22.js?v=dec22b") && index.includes("crowd-guess.js?v=dec22g") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
 })(), true);
 t("Monday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec21.js?v=dec21h"), true);
 

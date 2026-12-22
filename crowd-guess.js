@@ -1,6 +1,6 @@
-/* Crowd Guess, Think Fast part 2 on the Tuesday 2026-12-22 preview.
+/* Crowd Guess, Think Fast part 2 on Tuesday 2026-12-22.
    Four estimation rounds after the 250-point stairs riddle. 150 + 175 + 200 + 225 = 750.
-   Live play without ?preview=2026-12-22 never turns this on. Dec 16 Rule Breaker is untouched.
+   Live play on 2026-12-22 turns this on. Dec 16 Rule Breaker is untouched.
 
    Each round flashes a crowd of crisp, non-overlapping dots for 2.6–3.5 seconds, then hides
    the dots. The player guesses with a slider that always starts at 0. Scoring is proximity:
@@ -32,13 +32,7 @@
   ];
   const DEMO = { counts: { orange: 7, purple: 4 }, target: "orange", seed: 2299, flashMs: 1800 };
 
-  function previewOn() {
-    const loc = (root && root.location) || {};
-    const search = loc.search || "";
-    const path = loc.pathname || "";
-    return /[?&]preview=2026-12-22\b/.test(search) || /admin\.html$/i.test(path);
-  }
-  function on(key) { return key === DAY && previewOn(); }
+  function on(key) { return key === DAY; }
   function fastFlash() {
     const search = ((root && root.location) || {}).search || "";
     return /[?&]cgfast\b/.test(search);
