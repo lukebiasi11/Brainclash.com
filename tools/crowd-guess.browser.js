@@ -90,14 +90,10 @@ async function ev(cdp, expression, ms) {
     await ev(cdp, "localStorage.clear()");
     await open("/index.html?preview=2026-12-22&only=slot5&skip=part1&cgfast&dgtest&lang=" + lang);
     await sleep(400);
-    const intro = await ev(cdp, `({ text: document.body.innerText, start: [...document.querySelectorAll("button")].some(b => /Start|Empezar/.test(b.textContent)), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2 })`);
-    const introOk = intro.start && (es ? /Adivina la multitud|multitud/i.test(intro.text) : /Crowd Guess/.test(intro.text)) && !/Rule Breaker|Caza la regla/.test(intro.text) && !intro.overflow;
-    if (introOk) pass(label + " intro names Crowd Guess");
-    else fail(label + " intro", intro);
-    await shot(label.replace(/\s+/g, "_") + "_intro.png");
-    await sleep(800);
-    await clickText("/Start Think Fast|Start|Empezar/");
     const dirsReady = await waitFor(`document.querySelector(".intro1__tag") && /How to play|Cómo jugar/i.test(document.querySelector(".intro1__tag").textContent) && document.querySelectorAll(".cg-example .cg-svg circle").length === 11`, 5000);
+    const landed = await ev(cdp, `({ text: document.body.innerText, riddle: /riddle|adivinanza|stairs|escaleras/i.test(document.body.innerText) })`);
+    if (dirsReady && !landed.riddle) pass(label + " skip=part1 lands on Crowd Guess directions with no riddle card");
+    else fail(label + " skip=part1 landing", landed);
     const dirs = await ev(cdp, `(() => { const btn = [...document.querySelectorAll(".action-bar .btn, button")].find(b => /Start|Empezar/.test(b.textContent)); const r = btn && btn.getBoundingClientRect(); return { text: document.body.innerText, intro: !!document.querySelector(".intro1"), how: /How to play|Cómo jugar/.test(document.body.innerText), flash: /2\\.5–3\\.5/.test(document.body.innerText), example: /Example|Ejemplo/.test(document.body.innerText), slider: (document.querySelector(".cg-example .slider-val") || {}).textContent, dots: document.querySelectorAll(".cg-example .cg-svg circle").length, start: !!btn, startVisible: !!(r && r.bottom <= innerHeight + 2 && r.top >= 0), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2 }; })()`);
     if (dirsReady && dirs.intro && dirs.how && dirs.flash && dirs.example && dirs.slider === "0" && dirs.dots === 11 && dirs.start && dirs.startVisible && !dirs.overflow) pass(label + " directions card");
     else fail(label + " directions", dirs);

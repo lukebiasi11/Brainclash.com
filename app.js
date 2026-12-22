@@ -1265,6 +1265,8 @@ function runNext() {
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
   if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  // Preview-only: skip=part1 on Crowd Guess opens that game's own directions card, with no riddle intro in front of it.
+  if (i === 4 && crowdGuessDay(session.key) && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
   if (i === 2 && PREVIEW_KEY && session.previewOnly === 3 && /[?&]q=[23]\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return sports(); }
   catIntro(i, go);
