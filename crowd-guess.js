@@ -30,7 +30,7 @@
     { id: "whole-blue", kind: "whole", counts: { blue: 48 }, target: null, flashMs: 2900, max: 90, seed: 2203, tier: "Hard" },
     { id: "red-of-three", kind: "color", counts: { red: 29, gold: 17, green: 12 }, target: "red", flashMs: 2600, max: 70, seed: 2204, tier: "Expert" }
   ];
-  const DEMO = { counts: { teal: 8 }, seed: 2299, flashMs: 1800 };
+  const DEMO = { counts: { orange: 7, purple: 4 }, target: "orange", seed: 2299, flashMs: 1800 };
 
   function previewOn() {
     const loc = (root && root.location) || {};
@@ -184,7 +184,7 @@
       ".cg-stage{position:relative;width:100%;aspect-ratio:1/0.92;max-height:min(42vh,280px);margin:0 auto;border-radius:18px;background:radial-gradient(circle at 30% 20%,#fffdf8,#f3efe4);border:3px solid #1F2C7A;overflow:hidden}",
       ".cg-live.cg-guessing .cg-stage{max-height:min(28vh,190px)}",
       ".cg-live.cg-answered .cg-stage{max-height:min(30vh,210px)}",
-      ".cg-live .action-bar{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(232,244,255,0),#e8f4ff 28%)}",
+      "body.in-game .cg-live .action-bar,.cg-live .action-bar{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(232,244,255,0),#e8f4ff 28%)}",
       ".cg-svg{width:100%;height:100%;display:block}",
       ".cg-hide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1F2C7A;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:16px}",
       ".cg-hide[hidden],.cg-svg[hidden]{display:none!important}",
@@ -198,8 +198,20 @@
       ".cg-result.bad{background:#fee2e2;color:#991b1b}",
       ".cg-dirs{margin:0 0 8px;font-weight:700;line-height:1.35}",
       ".cg-pts{margin:6px 0 0;text-align:center;font-weight:800;font-size:13px}",
+      ".cg-howto .intro1{gap:4px}",
+      ".cg-howto .intro1__ic{transform:scale(.62);margin:-18px 0 -10px}",
+      ".cg-howto-lines{width:100%;max-width:420px;margin:0;text-align:left}",
+      ".cg-howto-line{margin:0 0 2px;font-weight:800;line-height:1.25;font-size:15px}",
+      ".cg-example{width:100%;max-width:260px;margin:2px auto 0;padding:6px 8px 4px;border:2px solid #1F2C7A;border-radius:16px;background:#fff}",
+      ".cg-example-kicker{margin:0 0 2px;text-align:center;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}",
+      ".cg-example-stage{max-height:72px;aspect-ratio:1/0.55}",
+      ".cg-example .cg-prompt{font-size:14px;margin:4px 0 0}",
+      ".cg-example .slider-readout{margin:0}",
+      ".cg-example .slider-val{font-size:24px}",
+      ".cg-example .slider-range{pointer-events:none;margin:0;height:32px;min-height:32px}",
       "@media (max-width:420px){.cg-stage{max-height:min(40vh,260px)}.cg-live.cg-guessing .cg-stage{max-height:min(26vh,170px)}.cg-live.cg-answered .cg-stage{max-height:min(28vh,190px)}}",
-      "@media (max-height:820px){.cg-stage{max-height:min(36vh,240px)}.cg-live.cg-guessing .cg-stage{max-height:min(24vh,160px)}.cg-live.cg-answered .cg-stage{max-height:min(26vh,180px)}.cg-prompt{margin:0 0 4px}.cg-chip{margin:0 auto 4px}}"
+      "@media (max-height:820px){.cg-stage{max-height:min(36vh,240px)}.cg-live.cg-guessing .cg-stage{max-height:min(24vh,160px)}.cg-live.cg-answered .cg-stage{max-height:min(26vh,180px)}.cg-prompt{margin:0 0 4px}.cg-chip{margin:0 auto 4px}.cg-example-stage{max-height:64px}.cg-howto-line{font-size:14px}.cg-howto .intro1__ic{transform:scale(.52);margin:-22px 0 -14px}}",
+      "@media (max-width:420px){.cg-example{max-width:230px}.cg-example-stage{max-height:60px}.cg-howto-line{font-size:14px}}"
     ].join("");
     document.head.appendChild(s);
   }
@@ -249,17 +261,49 @@
     const directions = () => {
       stopClocks();
       const body = env.screen(null, tr("Crowd Guess · {0} pts", cap));
-      body.classList.add("cg-live");
-      const playBox = node("div", "cg-play");
-      playBox.append(node("p", "cg-dirs", tr("Watch the crowd for a few seconds, then guess. Some rounds ask for the whole crowd. Other rounds ask for one color only. The slider starts at 0. Closer guesses score more.")));
-      playBox.append(node("p", "cg-pts", p.rounds.map((r, n) => tr("Round {0}", n + 1) + ": " + r.pts).join(" · ") + " = " + cap));
-      const stage = node("div", "cg-stage");
+      body.classList.add("cg-live", "cg-howto");
+      const card = node("div", "intro intro1 cg-intro");
+      card.setAttribute("data-intro-type", "think:crowd-guess");
+      card.append(node("div", "big-ic intro1__ic", "🧠"));
+      card.append(node("p", "intro1__tag", tr("How to play")));
+      card.append(node("p", "intro1__rule", tr("Watch the flash. Then guess.")));
+      const lines = node("div", "cg-howto-lines");
+      [
+        tr("4 rounds."),
+        tr("Each crowd flashes for 2.5–3.5 seconds, then hides."),
+        tr("Guess every dot, or only the asked color."),
+        tr("The slider starts at 0."),
+        tr("Closer guesses score more, up to {0} points.", cap)
+      ].forEach(text => lines.append(node("p", "cg-howto-line", text)));
+      card.append(lines);
+      const chips = node("div", "intro1__chips");
+      chips.append(node("span", "wg-chip", tr("4 rounds")));
+      chips.append(node("span", "wg-chip", tr("⏱ 2.5–3.5 s flash")));
+      chips.append(node("span", "wg-chip", tr("Up to {0} pts", cap)));
+      card.append(chips);
+      const example = node("div", "cg-example");
+      example.append(node("p", "cg-example-kicker", tr("Example")));
+      const stage = node("div", "cg-stage cg-example-stage");
       const svg = svgEl("svg", { class: "cg-svg", role: "img", "aria-label": tr("Example crowd") });
       paintCrowd(svg, layoutDots(DEMO.counts, DEMO.seed));
       stage.append(svg);
-      playBox.append(stage);
-      playBox.append(node("p", "muted cg-hud", tr("Example: a small teal crowd. Count by eye, not one by one.")));
-      body.append(playBox);
+      example.append(stage);
+      const colorName = langEs ? INK[DEMO.target].es : INK[DEMO.target].en;
+      example.append(node("p", "cg-prompt", tr("How many {0} dots are there?", colorName)));
+      const readout = node("p", "slider-readout");
+      readout.append(node("b", "slider-val", "0"));
+      const range = document.createElement("input");
+      range.className = "slider-range";
+      range.type = "range";
+      range.min = "0";
+      range.max = "20";
+      range.step = "1";
+      range.value = "0";
+      range.disabled = true;
+      range.setAttribute("aria-label", tr("Example slider starts at 0"));
+      example.append(readout, range);
+      card.append(example);
+      body.append(card);
       env.nextBtn(env.actionBar(body), tr("Start →"), () => roundScreen());
       if (env.scheduleFit) setTimeout(env.scheduleFit, 200);
     };

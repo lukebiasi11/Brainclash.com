@@ -26,9 +26,14 @@ t("exact guess scores the round, a 50% miss scores 0", [CG.scoreGuess(42, 42, 17
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-t("pages load crowd-guess.js before app.js", index.includes("crowd-guess.js?v=dec22e") && admin.includes("crowd-guess.js?v=dec22e") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?v=") && admin.indexOf("crowd-guess.js") < admin.indexOf("app.js?v="), true);
+t("pages load crowd-guess.js before app.js", index.includes("crowd-guess.js?v=dec22f") && admin.includes("crowd-guess.js?v=dec22f") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?v=") && admin.indexOf("crowd-guess.js") < admin.indexOf("app.js?v="), true);
 t("preview Think Fast routes to Crowd Guess after the riddle, and Rule Breaker stays Dec 16 only", /if \(crowdGuessDay\(key\)\) return thinkFastCrowdGuess\(\)/.test(app) && /function thinkFastRuleBreaker\(\) \{\n  \/\/ Dec 16/.test(app) && /return runRuleBreaker\(null, 0\);/.test(app), true);
 t("Crowd Guess slider markup starts at 0", /range\.value = "0"/.test(fs.readFileSync(path.join(root, "crowd-guess.js"), "utf8")) && /slider-val", "0"/.test(fs.readFileSync(path.join(root, "crowd-guess.js"), "utf8")), true);
+t("directions card uses the standard intro1 layout, time chips, and a visual example", (() => {
+  const src = fs.readFileSync(path.join(root, "crowd-guess.js"), "utf8");
+  const i18n = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
+  return /intro intro1 cg-intro/.test(src) && /How to play/.test(src) && /2\.5–3\.5 seconds/.test(src) && /cg-example/.test(src) && /slider-val", "0"/.test(src) && i18n.includes('"How to play": "Cómo jugar"') && i18n.includes('"Watch the flash. Then guess.": "Mira el destello. Luego adivina."') && i18n.includes('"⏱ 2.5–3.5 s flash": "⏱ 2.5–3.5 s de destello"');
+})(), true);
 
 if (fail) process.exitCode = 1;
 console.log("crowd-guess.test.js: " + (fail ? fail + " failed, " : "all pass (") + pass + (fail ? " passed" : ")"));
