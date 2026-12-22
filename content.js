@@ -1639,6 +1639,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-22 locked by Luke: The Alamo, San Antonio, Texas, USA; Kingston, Jamaica.
+{
+ "pins": [
+  {
+   "name": "The Alamo, San Antonio, Texas, USA",
+   "lat": 29.4258,
+   "lon": -98.4861
+  },
+  {
+   "name": "Kingston, Jamaica",
+   "lat": 17.9970,
+   "lon": -76.7936
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3554,6 +3571,41 @@ window.CONTENT = {
   ]
  ],
  "explain": "The Korean War armistice was signed at Panmunjom on July 27, 1953, ending active fighting (U.S. Department of Defense, Defense Casualty Analysis System; U.S. Army Center of Military History). The Tet Offensive began on January 30, 1968, during the Vietnam War (U.S. Army Center of Military History; Wikipedia). Operation Desert Storm began on January 17, 1991, with the air campaign of the Gulf War (U.S. Department of Defense; U.S. Army Center of Military History). U.S.-led forces invaded Afghanistan on October 7, 2001, after the September 11 attacks (U.S. Department of Defense; Congressional Research Service via Wikipedia). Russia launched a full-scale invasion of Ukraine on February 24, 2022 (Wikipedia timeline of the invasion; contemporary reports)."
+}
+,
+
+    // 2026-12-22 locked by Luke: Time Warp, theme "Video game consoles take off". North America launches.
+{
+ "type": "timeline",
+ "theme": "Video game consoles take off",
+ "events": [
+  [
+   "🎮",
+   "The Sega Genesis launches in North America",
+   1989
+  ],
+  [
+   "🕹️",
+   "The Nintendo 64 launches in North America",
+   1996
+  ],
+  [
+   "💿",
+   "The PlayStation 2 launches in North America",
+   2000
+  ],
+  [
+   "🟢",
+   "The Xbox 360 launches in North America",
+   2005
+  ],
+  [
+   "🎾",
+   "The Nintendo Wii launches in North America",
+   2006
+  ]
+ ],
+ "explain": "The Sega Genesis launched in North America on August 14, 1989 (Sega; GamesBeat). The Nintendo 64 launched in North America on September 29, 1996 (Nintendo; Wikipedia). The PlayStation 2 launched in North America on October 26, 2000 (Sony; Wikipedia). The Xbox 360 launched in North America on November 22, 2005 (Microsoft; Wikipedia). The Nintendo Wii launched in North America on November 19, 2006 (Nintendo; Wikipedia)."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7187,6 +7239,82 @@ window.CONTENT = {
   "explain": "Imagine Dragons' \"Believer\" came out in 2017, Twenty One Pilots' \"Stressed Out\" in 2015, Panic! at the Disco's \"High Hopes\" in 2018, Blink-182's \"All the Small Things\" in 1999, and Green Day's \"Boulevard of Broken Dreams\" in 2004 (Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-22 locked by Luke: Spotlight. Q1 Justin Jefferson multiple choice. Q2 Disney Channel stars. Q3 Usher.
+[
+ {
+  "type": "mc",
+  "visual": "🏈",
+  "q": "Which wide receiver, famous for spectacular one-handed catches, was drafted by the Minnesota Vikings out of LSU in 2020?",
+  "options": [
+   "Ja'Marr Chase",
+   "Justin Jefferson",
+   "CeeDee Lamb",
+   "Amon-Ra St. Brown"
+  ],
+  "a": 1,
+  "explain": "Justin Jefferson was drafted by the Minnesota Vikings with the 22nd overall pick in the 2020 NFL Draft out of LSU. He is famous for spectacular one-handed catches, including a 2022 grab against the Buffalo Bills that was named the NFL Play of the Year (Minnesota Vikings; NFL.com; Wikipedia)."
+ },
+ {
+  "type": "match",
+  "kind": "actor",
+  "visual": "📺",
+  "q": "Match each star to their breakout Disney Channel show or movie.",
+  "left": [
+   "Zac Efron",
+   "Selena Gomez",
+   "Hilary Duff",
+   "Dylan & Cole Sprouse"
+  ],
+  "right": [
+   "Lizzie McGuire",
+   "The Suite Life of Zack & Cody",
+   "High School Musical",
+   "Wizards of Waverly Place"
+  ],
+  "pairs": [2, 3, 0, 1],
+  "hint": {
+   "en": "Tap a star, then their Disney Channel show or movie, to pair them.",
+   "es": "Toca a una estrella y luego su serie o película de Disney Channel para emparejarlas."
+  },
+  "explain": "Zac Efron starred in High School Musical (2006), Selena Gomez starred in Wizards of Waverly Place (2007–2012), Hilary Duff starred in Lizzie McGuire (2001–2004), and Dylan and Cole Sprouse starred in The Suite Life of Zack & Cody (2005–2008) (Disney Channel; Wikipedia)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "visual": "🎤",
+  "prompt": "Name this singer from his career clues.",
+  "clues": [
+   "Broke through in the late 1990s with R&B hits like \"Nice & Slow\" and \"You Make Me Wanna.\"",
+   "His 2004 album Confessions produced the No. 1 hits \"Yeah!\", \"Burn,\" and \"Confessions Part II.\"",
+   "Headlined the Super Bowl LVIII halftime show in Las Vegas in 2024."
+  ],
+  "answer": "Usher",
+  "accept": [
+   "Usher",
+   "Usher Raymond",
+   "Usher Raymond IV",
+   "Usher Raymond 4",
+   "Usher IV",
+   "Usher Raymond IV",
+   "Usher Ramond",
+   "Usher Raymund",
+   "Usher Raymond Iv"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "justin bieber",
+   "chris brown",
+   "trey songz",
+   "the weeknd",
+   "usher's son",
+   "usher raymond v",
+   "raymond"
+  ],
+  "explain": "Usher broke through in the late 1990s with R&B hits including \"You Make Me Wanna...\" and \"Nice & Slow.\" His 2004 album Confessions produced the Billboard Hot 100 No. 1 hits \"Yeah!\", \"Burn,\" and \"Confessions Part II.\" He headlined the Super Bowl LVIII halftime show in Las Vegas in 2024 (Billboard; Recording Academy; NFL; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -9324,6 +9452,8 @@ window.DAY_OVERRIDES["2026-12-19"] = {"worldRush":85,"history":86,"sports":84,"w
 window.DAY_OVERRIDES["2026-12-20"] = {"worldRush":86,"history":87,"sports":85,"connections":18};
 // 2026-12-21 locked by Luke: World Rush (Grand Palace, Bangkok; Oslo), Time Warp ("Wars from Korea to Ukraine"), Spotlight (NBA champions 2019-2023, Morgan Freeman, band and song pairs), Word Nerd Imposter. Think Fast is the octopus guesstimate (250, THINK_RIDDLES) + Harbor Pier Spot the Difference (750; scheduled in city-street.js).
 window.DAY_OVERRIDES["2026-12-21"] = {"worldRush":87,"history":88,"sports":86,"oddOneOut":17};
+// 2026-12-22 locked by Luke: World Rush (The Alamo, San Antonio; Kingston, Jamaica), Time Warp ("Video game consoles take off"), Spotlight (Justin Jefferson, Disney Channel stars, Usher), Word Nerd Anagram Rush (BREATH, set 18; 1,000 at 60% raw). Think Fast is the stairs riddle (250, THINK_RIDDLES) + Crowd Guess (750; scheduled in crowd-guess.js).
+window.DAY_OVERRIDES["2026-12-22"] = {"worldRush":88,"history":89,"sports":87,"anagram":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -9463,6 +9593,15 @@ window.THINK_RIDDLES["2026-12-19"] = {
   zeroAt: 60,
   source: "Empire State Building",
   explain: "The Empire State Building stands 1,454 feet (443.2 meters) tall to the tip of its lightning rod (1,250 feet to the roof) (Empire State Building; CTBUH; Wikipedia)."
+};
+// 2026-12-22 locked by Luke: Think Fast part 1 is the stairs riddle (250). Part 2 is Crowd Guess (750).
+window.THINK_RIDDLES["2026-12-22"] = {
+  "pts": 250,
+  "q": "What goes up and down but never moves?",
+  "answers": ["stairs", "a stairs", "the stairs", "stair", "a stair", "staircase", "a staircase", "the staircase", "stairway", "a stairway", "the stairway", "staircases", "stairways", "steps", "a step", "the steps"],
+  "aliases": ["flight of stairs", "a flight of stairs", "stair case", "stair way"],
+  "wrong": ["elevator", "an elevator", "escalator", "an escalator", "temperature", "the temperature", "age", "your age", "smoke", "the sun", "a mountain", "prices"],
+  "explain": "Stairs. You can go up and down them, but the stairs themselves never move."
 };
 // 2026-12-21 locked by Luke: Think Fast part 1 is the octopus guesstimate (250). Part 2 is Harbor Pier Spot the Difference (750).
 window.THINK_RIDDLES["2026-12-21"] = {

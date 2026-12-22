@@ -548,17 +548,20 @@
   // Through 2026-11-09: 10/25/50/100, and 1,000 = 60% of the common-word raw total.
   // 2026-11-10 through 2026-11-16: 10/30/70/150/250, and 1,000 = 92.5%.
   // From 2026-11-17 (the next Anagram Rush day): same weights, and 1,000 = 80%.
+  // Tuesday 2026-12-22 locked by Luke: same weights, and 1,000 = 60% (25% below the 80% target). Other days stay on the usual curve.
   const ANAGRAM_STRICT_FROM = "2026-11-10";
   const ANAGRAM_EASED_FROM = "2026-11-17";
   const ANAGRAM_OLD = { 3: 10, 4: 25, 5: 50, 6: 100 };
   const ANAGRAM_NEW = { 3: 10, 4: 30, 5: 70, 6: 150, 7: 250 };
   function anagramMode(day) {
+    if (day === "2026-12-22") return "dec22";
     if (typeof day !== "string" || day < ANAGRAM_STRICT_FROM) return "old";
     if (day < ANAGRAM_EASED_FROM) return "strict";
     return "eased";
   }
   function anagramStrict(day) { return anagramMode(day) === "strict"; }
   function anagramScheme(mode) {
+    if (mode === "dec22") return { weights: ANAGRAM_NEW, share: 0.6 };
     if (mode === "eased") return { weights: ANAGRAM_NEW, share: 0.8 };
     if (mode === true || mode === "strict") return { weights: ANAGRAM_NEW, share: 0.925 };
     return { weights: ANAGRAM_OLD, share: 0.6 };
@@ -567,7 +570,7 @@
     const n = len | 0;
     if (n < 3) return 0;
     const weights = anagramScheme(mode).weights;
-    if (n >= 7) return mode === true || mode === "strict" || mode === "eased" ? weights[7] : 0;
+    if (n >= 7) return mode === true || mode === "strict" || mode === "eased" || mode === "dec22" ? weights[7] : 0;
     return weights[n] || 0;
   }
   function anagramCommonRaw(words, mode) {

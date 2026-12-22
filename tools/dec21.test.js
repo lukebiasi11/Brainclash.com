@@ -42,7 +42,7 @@ t("live Monday Spotlight 2 is Morgan Freeman", liveSet.sports[1].answer, "Morgan
 t("live Monday Imposter is the locked hard set", liveSet.oddOneOut.map(p => p.words[p.odd]).join(" | "), "Slovenia | Austria | Athena | Denmark | Sciatic | Chinatown | Germany | Vitamin C");
 t("live Monday Think Fast is the octopus guesstimate", live.ThinkRiddle.plan(D, "en").guess.q, "Guesstimate: How many hearts does an octopus have?");
 t("live Sunday Dec 20 is unchanged", live.BCDaily.getDailySet("2026-12-20").worldRush.pins.map(p => p.name).join(" | "), "Galápagos Islands, Ecuador | Rock-hewn churches of Lalibela, Ethiopia");
-t("live Tuesday Dec 22 is unchanged reserve", live.BCDaily.getDailySet("2026-12-22").worldRush.__rid, "rsv-wr-7");
+t("live Tuesday Dec 22 is the locked Alamo set, and Monday stays separate", live.BCDaily.getDailySet("2026-12-22").worldRush.pins.map(p => p.name).join(" | "), "The Alamo, San Antonio, Texas, USA | Kingston, Jamaica");
 t("preview of Sunday does not pick up the Monday draft", load("?preview=2026-12-20&dgtest").BCDaily.getDailySet("2026-12-20").history.theme, "Moments everyone talked about");
 
 const set = preview.BCDaily.getDailySet(D);

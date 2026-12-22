@@ -292,6 +292,8 @@
       "Este juego es en inglés. Forma palabras de 3 a 6 letras con 6 letras en 60 segundos. 3 letras = 10, 4 = 30, 5 = 70, 6 = 150. Los 1,000 puntos piden cerca del 92.5% de los puntos de las palabras comunes. Los errores no restan.",
     "Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 80% of the common-word points. No penalty for wrong guesses.":
       "Este juego es en inglés. Forma palabras de 3 a 6 letras con 6 letras en 60 segundos. 3 letras = 10, 4 = 30, 5 = 70, 6 = 150. Los 1,000 puntos piden cerca del 80% de los puntos de las palabras comunes. Los errores no restan.",
+    "Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points. No penalty for wrong guesses.":
+      "Este juego es en inglés. Forma palabras de 3 a 6 letras con 6 letras en 60 segundos. 3 letras = 10, 4 = 30, 5 = 70, 6 = 150. Los 1,000 puntos piden cerca del 60% de los puntos de las palabras comunes. Los errores no restan.",
     "Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.": "Dos acertijos de 400 y 600 puntos, {0} segundos cada uno. Tienes UN solo intento por acertijo: piensa antes de confirmar.",
     "Category score": "Puntaje de la categoría", "Flag": "Bandera", "See final results": "Ver resultados finales", "Next: {0} →": "Siguiente: {0} →", "Score ": "Puntaje ", "/1,000 pts": "/1,000 pts", "/{0} pts": "/{0} pts", "Practice": "Práctica", "Skip": "Saltar", "Skip →": "Saltar →",
     "Leave this game? Progress in the current category is lost.": "¿Salir del juego? Se perderá el progreso de la categoría actual.",
@@ -676,6 +678,7 @@
     "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Caza la regla, por hasta {2} puntos.",
     "Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.": "Caza la regla son cinco rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que sigue la regla. Un solo toque cada una, 25 segundos por ronda. Las rondas valen {0}, {1}, {2}, {3} y {4} puntos.",
     "⏱ {0} seconds per round": "⏱ {0} segundos por ronda", "Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each. The rounds are worth {0}, {1}, {2} and {3} points.": "Caza la regla son cuatro rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que también cumple la regla. Un toque por ronda. Las rondas valen {0}, {1}, {2} y {3} puntos.",
+    "Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, {4} seconds per round. The rounds are worth {0}, {1}, {2} and {3} points.": "Caza la regla son cuatro rondas. Cada ronda muestra tres imágenes que siguen una regla secreta y luego cuatro imágenes. Toca la única imagen que sigue la regla. Un solo toque cada una, {4} segundos por ronda. Las rondas valen {0}, {1}, {2} y {3} puntos.",
     "Medium-hard": "Media-difícil",
     "Round {0}": "Ronda {0}",
     "Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.": "Cada ronda muestra 3 ejemplos que siguen una regla secreta. Elige la única opción que sigue la misma regla. Las rondas posteriores valen más.",
@@ -718,7 +721,34 @@
     "Tap Confirm to lock the cut.": "Toca Confirmar para fijar el corte.",
     "Four rounds, worth {0}, {1}, {2} and {3} points.": "Cuatro rondas, de {0}, {1}, {2} y {3} puntos.",
     "Expert": "Experta",
-    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos."
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos.",
+    // Crowd Guess (Think Fast part 2, Tuesday 2026-12-22 preview). Neutral Latin American Spanish.
+    "Crowd Guess": "Adivina la multitud",
+    "Riddle + Crowd Guess": "Adivinanza + Adivina la multitud",
+    "Riddle {0} + Crowd Guess {1}": "Adivinanza {0} + Adivina la multitud {1}",
+    "Crowd Guess · {0} pts": "Adivina la multitud · {0} pts",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Crowd Guess, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Adivina la multitud, por hasta {2} puntos.",
+    "Four rounds. Watch the crowd, then guess. Some rounds ask for every dot. Other rounds ask for one color. The slider starts at 0. Closer guesses score more. The rounds are worth {0}, {1}, {2} and {3} points.": "Cuatro rondas. Mira la multitud y luego adivina. Algunas rondas piden todos los puntos. Otras piden un solo color. El control empieza en 0. Cuanto más cerca estés, más puntos ganas. Las rondas valen {0}, {1}, {2} y {3} puntos.",
+    "Watch the crowd for a few seconds, then guess. Some rounds ask for the whole crowd. Other rounds ask for one color only. The slider starts at 0. Closer guesses score more.": "Mira la multitud unos segundos y luego adivina. Algunas rondas piden toda la multitud. Otras piden un solo color. El control empieza en 0. Cuanto más cerca estés, más puntos ganas.",
+    "Watch the flash. Then guess.": "Mira el destello. Luego adivina.",
+    "4 rounds.": "4 rondas.",
+    "Each crowd flashes for 2.5–3.5 seconds, then hides.": "Cada multitud aparece 2.5–3.5 segundos y luego se oculta.",
+    "Guess every dot, or only the asked color.": "Adivina todos los puntos, o solo el color pedido.",
+    "The slider starts at 0.": "El control empieza en 0.",
+    "Closer guesses score more, up to {0} points.": "Cuanto más cerca estés, más puntos ganas, hasta {0}.",
+    "4 rounds": "4 rondas",
+    "⏱ 2.5–3.5 s flash": "⏱ 2.5–3.5 s de destello",
+    "Example": "Ejemplo",
+    "How many {0} dots are there?": "¿Cuántos puntos {0} hay?",
+    "Example slider starts at 0": "El control de ejemplo empieza en 0",
+    "Example crowd": "Multitud de ejemplo",
+    "Example: a small teal crowd. Count by eye, not one by one.": "Ejemplo: una multitud turquesa pequeña. Cuenta a ojo, no uno por uno.",
+    "Count the {0} dots": "Cuenta los puntos {0}",
+    "Count every dot": "Cuenta todos los puntos",
+    "Look now. The crowd hides in a moment.": "Mira ahora. La multitud se oculta en un momento.",
+    "Crowd hidden. Make your guess.": "Multitud oculta. Haz tu estimación.",
+    "The slider starts at 0. Drag or tap to set your guess, then lock it in.": "El control empieza en 0. Arrastra o toca para marcar tu estimación y luego confírmala.",
+    "{0} seconds to guess": "{0} segundos para adivinar"
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };

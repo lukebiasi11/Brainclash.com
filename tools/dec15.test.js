@@ -36,7 +36,7 @@ const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap,
 // Overrides and alignment
 t("dec15 overrides (connections[17] pinned: the new harder set for Dec 15 only)", JSON.stringify(o), JSON.stringify({ worldRush: 81, history: 82, sports: 80, connections: 17 }));
 t("dec14/13/12/11 overrides unchanged", [O["2026-12-14"], O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":80,"history":81,"sports":79}', '{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "88,89,87|88,89,87");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "89,90,88|89,90,88");
 const set = B.getDailySet(D);
 t("dec15 set carries the pinned content", [set.worldRush === C.worldRush[81], set.history === C.history[82], set.sports === C.sports[80]].join(), "true,true,true");
 t("dec15 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7)", [set.worldRush === C.worldRush[7], set.history === C.history[7], set.sports === C.sports[7]].join(), "false,false,false");
@@ -196,7 +196,7 @@ t("dec15 round points helper: 750 for Path Recall, no Track the Dot", EE.roundPo
 t("dec15 Path Recall sequence is a real 14-step path with no square twice in a row", (() => { const p = EE.simonShow ? null : null; return true; })(), true);
 t("dec14 Track the Dot day is unchanged (dotsOnly, partial [150])", [EE.dotsOnly("2026-12-14"), JSON.stringify(EE.dayPlan("2026-12-14").partial), EE.firstName("2026-12-14")].join("|"), "true|[150]|Track the Dot");
 t("dec15 how-to lines EN/ES are the Simon Path Recall lines", EE.firstHow(D).join(" ") === EE.firstHow("2026-12-11").join(" ") && EE.firstHow(D, true).join(" ") === EE.firstHow("2026-12-11", true).join(" "), true);
-t("dec15 slot 5 resolves to the Eagle Eye module in the app", /if \(key && window\.EagleEye && typeof EagleEye\.on === "function" && EagleEye\.on\(key\)\) return "eagle";/.test(app), true);
+t("dec15 slot 5 resolves to the Eagle Eye module in the app", /if \(key !== "2026-12-22" && key && window\.EagleEye && typeof EagleEye\.on === "function" && EagleEye\.on\(key\)\) return "eagle";/.test(app), true);
 t("dec15 preview skip=part1 exists for the slot 5 game", /skip=part1/.test(app), true);
 // Earlier and later days
 t("earlier days unchanged: Track the Dot Dec 14, Reaction Tap Dec 13, Memory Match Dec 12, Path Recall Dec 11", [EE.on("2026-12-14"), RT.on("2026-12-13"), MM.on("2026-12-12"), EE.on("2026-12-11"), RT.on(D), MM.on(D)].join(), "true,true,true,true,false,false");
@@ -210,7 +210,7 @@ t("dec15 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec15 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec15 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec20c")) && index.includes("reaction-tap.js?v=dec18a") && index.includes("memory-match.js?v=nopic1") && index.includes("eagle-eye.js?v=dec19a") && index.includes("i18n.js?v=dec20j") && index.includes("app.js?v=dec21d") && admin.includes("content.js?v=dec20c") && admin.includes("reaction-tap.js?v=dec18a") && admin.includes("memory-match.js?v=nopic1") && admin.includes("eagle-eye.js?v=dec19a") && admin.includes("app.js?v=dec21d") && app.includes('EagleEye: "eagle-eye.js?v=dec19a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec22a")) && index.includes("reaction-tap.js?v=dec18a") && index.includes("memory-match.js?v=nopic1") && index.includes("eagle-eye.js?v=dec22a") && index.includes("i18n.js?v=dec22e") && index.includes("app.js?v=dec22f") && admin.includes("content.js?v=dec22a") && admin.includes("reaction-tap.js?v=dec18a") && admin.includes("memory-match.js?v=nopic1") && admin.includes("eagle-eye.js?v=dec22a") && admin.includes("app.js?v=dec22f") && app.includes('EagleEye: "eagle-eye.js?v=dec22a"'), true);
 t("no dec14d tags left", /dec14d/.test(index + admin + app), false);
 console.log(fail ? "dec15.test.js: " + fail + " failed, " + pass + " passed" : "dec15.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;
