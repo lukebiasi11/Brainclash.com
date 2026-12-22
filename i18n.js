@@ -718,7 +718,35 @@
     "Tap Confirm to lock the cut.": "Toca Confirmar para fijar el corte.",
     "Four rounds, worth {0}, {1}, {2} and {3} points.": "Cuatro rondas, de {0}, {1}, {2} y {3} puntos.",
     "Expert": "Experta",
-    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos."
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Slice It, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Córtalo, por hasta {2} puntos.",
+    // Crowd Guess (Think Fast part 2). Neutral Latin American Spanish.
+    "Crowd Guess": "Adivina cuántos",
+    "Crowd Guess · {0} pts": "Adivina cuántos · {0} pts",
+    "Riddle + Crowd Guess": "Adivinanza + Adivina cuántos",
+    "Sequence + Crowd Guess": "Secuencia + Adivina cuántos",
+    "Guesstimate + Crowd Guess": "Estimación + Adivina cuántos",
+    "Flash the dots, then slide to guess how many there were. Closer guesses earn more points.": "Muestra los puntos y luego desliza para adivinar cuántos había. Mientras más te acerques, más puntos ganas.",
+    "Dots show for {0} seconds.": "Los puntos se muestran {0} segundos.",
+    "Flash Dots": "Mostrar puntos",
+    "Look!": "¡Mira!",
+    "How many dots did you see?": "¿Cuántos puntos viste?",
+    "Your guess": "Tu estimación",
+    "Guess how many dots": "Adivina cuántos puntos",
+    "Lock In": "Confirmar",
+    "Dot field": "Campo de puntos",
+    "Actual: {0}": "Había: {0}",
+    "spot on!": "¡exacto!",
+    "off by {0}.": "fallaste por {0}.",
+    "Tight guess, full points!": "¡Estimación precisa, puntos completos!",
+    "Close, partial credit.": "Cerca. Crédito parcial.",
+    "Too far off for points.": "Demasiado lejos para sumar puntos.",
+    "There were {0} dots. You guessed {1} — {2} {3}": "Había {0} puntos. Tu estimación fue {1}: {2} {3}",
+    "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Crowd Guess, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Adivina cuántos, por hasta {2} puntos.",
+    "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Crowd Guess, worth up to {2} points.": "Primero, una secuencia de números de {0} puntos: escribe el siguiente número en {1} segundos, con un solo intento y solo la respuesta exacta. Después, Adivina cuántos, por hasta {2} puntos.",
+    "First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Crowd Guess, worth up to {2} points.": "Primero, una estimación que vale hasta {0} puntos: adivina el número en {1} segundos, con un solo intento. Cuanto más te acerques, más puntos ganas. Después, Adivina cuántos, por hasta {2} puntos.",
+    "Three rounds. Flash the dots, then slide to guess how many there were. Closer guesses earn more points. Full points if you are within {0}, {1} or {2} on Easy, Medium and Hard. The rounds are worth {3}, {4} and {5} points.": "Tres rondas. Muestra los puntos y luego desliza para adivinar cuántos había. Mientras más te acerques, más puntos ganas. Puntos completos si quedas a {0}, {1} o {2} en Fácil, Media y Difícil. Las rondas valen {3}, {4} y {5} puntos.",
+    "Type your answer to the riddle ({0} points, {1} seconds). Then play Crowd Guess for up to {2} points.": "Escribe tu respuesta a la adivinanza ({0} puntos, {1} segundos). Luego juega Adivina cuántos por hasta {2} puntos.",
+    "Guess the number ({0} points, {1} seconds). The closer you are, the more points you get. Then play Crowd Guess for up to {2} points.": "Adivina el número ({0} puntos, {1} segundos). Cuanto más te acerques, más puntos ganas. Luego juega Adivina cuántos por hasta {2} puntos."
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };

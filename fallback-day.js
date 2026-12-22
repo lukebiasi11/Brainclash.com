@@ -99,7 +99,11 @@
     // A day another module already owns (for example a Rule Breaker day, if that module is loaded) is native: the fallback leaves slot 5 alone.
     const rb = !!(root.RuleBreaker && typeof root.RuleBreaker.on === "function" && root.RuleBreaker.on(key));
     const slice = !!(root.SliceIt && typeof root.SliceIt.on === "function" && root.SliceIt.on(key));
-    return { native: !!(T || game || rb || slice), part: T ? (T.part || "riddle") : rb ? "rule" : null, game: game };
+    // Crowd Guess pins part 2 only. Part 1 still comes from THINK_RIDDLES or the fallback reserve / reuse.
+    const crowd = !!(root.CrowdGuess && typeof root.CrowdGuess.on === "function" && root.CrowdGuess.on(key));
+    const pinnedGame = game;
+    if (crowd) game = "crowd";
+    return { native: !!(T || pinnedGame || rb || slice), part: T ? (T.part || "riddle") : rb ? "rule" : null, game: game, crowd: crowd };
   }
 
   // ----- Think Fast: part 1 type + part 2 game for every fallback date -----
@@ -125,7 +129,10 @@
   }
   function computePlan(e) {
     const key = keyOfEpoch(e), days = e - FROM_EPOCH;
-    if (nativeInfo(key).native) { plans.set(e, null); return null; }
+    const native = nativeInfo(key);
+    // A Crowd Guess day stays on the fallback for part 1 unless THINK_RIDDLES already pins that date.
+    if (native.native && !native.crowd) { plans.set(e, null); return null; }
+    if (native.crowd && root.THINK_RIDDLES && root.THINK_RIDDLES[key]) { plans.set(e, null); return null; }
     const prev = [1, 2, 3, 4].map(i => infoOf(e - i));
     const recentGames = prev.slice(0, GAME_GAP).map(p => p.game);
     const cands = candidatesFor(days);
@@ -134,7 +141,8 @@
     // differ from yesterday's type; a number sequence never has another one in the SEQ_GAP days before it.
     const off = days % GAME_ORDER.length;
     let game = null;
-    if (DRAFT_GAME[key]) game = DRAFT_GAME[key];
+    if (native.crowd) game = "crowd";
+    else if (DRAFT_GAME[key]) game = DRAFT_GAME[key];
     else for (let i = 0; i < GAME_ORDER.length; i++) { const g = GAME_ORDER[(off + i) % GAME_ORDER.length]; if (recentGames.indexOf(g) < 0) { game = g; break; } }
     if (!game) game = GAME_ORDER[off];
     let chosen = null;
@@ -155,7 +163,7 @@
   }
   const think = key => { const p = planFor(key); return p ? p.entry : null; };
   const thinkEs = key => { const p = planFor(key); return p ? p.es : null; };
-  const game = key => { const p = planFor(key); return p && p.game !== "city" ? p.game : null; };
+  const game = key => { const p = planFor(key); return p && p.game !== "city" && p.game !== "crowd" ? p.game : null; };
   function eagleSpec(key) {
     const p = planFor(key);
     if (!p || (p.game !== "dots" && p.game !== "path")) return null;
@@ -199,7 +207,7 @@
       if (item) set[kind] = item;
     }
     // The old Brain Teaser list is never used on a current-format day. (A day another module owns, such as Rule Breaker, may still read it: leave that one alone.)
-    if (!nativeInfo(key).native) set.thinkFast = [];
+    if (!nativeInfo(key).native || nativeInfo(key).crowd) set.thinkFast = [];
     const gid = ctx && ctx.gameId;
     WORD_IDS.forEach(id => {
       const slot = id === "anag" ? "anagram" : WORD_LIST[id];
