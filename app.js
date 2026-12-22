@@ -1111,7 +1111,10 @@ function eagleGameRules() {
 }
 // Rule Breaker rules for the intro card, from the day's own plan so the points always match.
 function ruleBreakerRules() {
-  const pts = RuleBreaker.plan(session.key, LANG).rounds.map(x => x.pts);
+  const plan = RuleBreaker.plan(session.key, LANG);
+  const pts = plan.rounds.map(x => x.pts);
+  const secs = plan.roundSecs || RuleBreaker.roundSecs && RuleBreaker.roundSecs(session.key) || RuleBreaker.ROUND_SECS || 25;
+  if (pts.length === 4) return tr("Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, {4} seconds per round. The rounds are worth {0}, {1}, {2} and {3} points.", pts[0], pts[1], pts[2], pts[3], secs);
   return tr("Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", pts[0], pts[1], pts[2], pts[3], pts[4]);
 }
 function riddleIntroText() {
@@ -3594,12 +3597,12 @@ function runRuleBreaker(rplan, riddleEarned) {
   let i = 0;
   // Directions card with a worked example, before round 1. Not scored. Think Fast opens here.
   const directionsCard = () => {
-    const d = RuleBreaker.demo(LANG);
+    const d = RuleBreaker.demo(LANG, session.key);
     const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Rule Breaker · {0} pts", plan.slot1));
     body.classList.add("rb-live", "rb-howto");
     const play = h("div", { class: "rb-play rb-demo" });
     play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.")));
-    play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", RuleBreaker.ROUND_SECS || 25)));
+    play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", plan.roundSecs || RuleBreaker.ROUND_SECS || 25)));
     play.append(h("p", { class: "rb-kicker" }, tr("Example: {0}", d.rule)));
     const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
     d.examples.forEach((c, n) => {
@@ -3648,7 +3651,7 @@ function runRuleBreaker(rplan, riddleEarned) {
     play.append(h("p", { class: "rb-kicker" }, tr("Choices")));
     let over = false;
     // 25-second countdown per round (Luke, Dec 15). Starts when the round appears, i.e. after Start on the directions card.
-    const timer = Timer(RuleBreaker.ROUND_SECS || 25, () => { if (!over) choose(-1, true); }, body);
+    const timer = Timer(plan.roundSecs || RuleBreaker.ROUND_SECS || 25, () => { if (!over) choose(-1, true); }, body);
     const opts = h("div", { class: "rb-options", role: "group", "aria-label": tr("Choices") });
     const buttons = round.options.map((card, n) => {
       const btn = h("button", {
