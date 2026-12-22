@@ -181,7 +181,10 @@
       ".cg-prompt{font-size:clamp(16px,4.2vw,20px);line-height:1.3;margin:0 0 8px;text-align:center;font-weight:800}",
       ".cg-chip{display:inline-flex;align-items:center;gap:8px;margin:0 auto 8px;padding:6px 12px;border-radius:999px;background:#fff;border:2px solid #1F2C7A;font-weight:800}",
       ".cg-swatch{width:18px;height:18px;border-radius:50%;border:2px solid #120B2E;display:inline-block}",
-      ".cg-stage{position:relative;width:100%;aspect-ratio:1/0.92;max-height:min(52vh,360px);margin:0 auto;border-radius:18px;background:radial-gradient(circle at 30% 20%,#fffdf8,#f3efe4);border:3px solid #1F2C7A;overflow:hidden}",
+      ".cg-stage{position:relative;width:100%;aspect-ratio:1/0.92;max-height:min(42vh,280px);margin:0 auto;border-radius:18px;background:radial-gradient(circle at 30% 20%,#fffdf8,#f3efe4);border:3px solid #1F2C7A;overflow:hidden}",
+      ".cg-live.cg-guessing .cg-stage{max-height:min(28vh,190px)}",
+      ".cg-live.cg-answered .cg-stage{max-height:min(30vh,210px)}",
+      ".cg-live .action-bar{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(232,244,255,0),#e8f4ff 28%)}",
       ".cg-svg{width:100%;height:100%;display:block}",
       ".cg-hide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1F2C7A;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:16px}",
       ".cg-hide[hidden],.cg-svg[hidden]{display:none!important}",
@@ -195,7 +198,8 @@
       ".cg-result.bad{background:#fee2e2;color:#991b1b}",
       ".cg-dirs{margin:0 0 8px;font-weight:700;line-height:1.35}",
       ".cg-pts{margin:6px 0 0;text-align:center;font-weight:800;font-size:13px}",
-      "@media (max-width:420px){.cg-stage{max-height:min(46vh,300px)}}"
+      "@media (max-width:420px){.cg-stage{max-height:min(40vh,260px)}.cg-live.cg-guessing .cg-stage{max-height:min(26vh,170px)}.cg-live.cg-answered .cg-stage{max-height:min(28vh,190px)}}",
+      "@media (max-height:820px){.cg-stage{max-height:min(36vh,240px)}.cg-live.cg-guessing .cg-stage{max-height:min(24vh,160px)}.cg-live.cg-answered .cg-stage{max-height:min(26vh,180px)}.cg-prompt{margin:0 0 4px}.cg-chip{margin:0 auto 4px}}"
     ].join("");
     document.head.appendChild(s);
   }
@@ -318,7 +322,7 @@
     const guessScreen = (prevBody, round, dots) => {
       stopClocks();
       const body = env.screen(null, tr("Round {0} of {1} · {2} · {3} pts", i + 1, p.rounds.length, tr(round.tier), round.pts));
-      body.classList.add("cg-live");
+      body.classList.add("cg-live", "cg-guessing");
       const playBox = node("div", "cg-play");
       playBox.append(node("p", "cg-prompt", round.prompt));
       if (round.kind === "color") {
@@ -405,6 +409,11 @@
         hide.setAttribute("hidden", "");
         svg.hidden = false;
         svg.removeAttribute("hidden");
+        body.classList.remove("cg-guessing");
+        body.classList.add("cg-answered");
+        const hint = playBox.querySelector(".slider-hint");
+        if (hint) hint.remove();
+        hud.remove();
         const off = guess == null ? null : Math.abs(guess - round.answer);
         const result = node("div", "cg-result " + (pts === round.pts ? "good" : pts > 0 ? "mid" : "bad"));
         if (timedOut) result.textContent = tr("Time's up. Answer: {0}. +0", round.answer);
