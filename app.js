@@ -61,8 +61,8 @@ function reactionTapDay(key) {
 function eagleDay(key) {
   // Tuesday 2026-12-22 is Crowd Guess, so Track the Dot stays off that day.
   if (key === "2026-12-22") return false;
-  // Wednesday preview uses Rule Breaker; live Wednesday still follows EagleEye.
-  if (key === "2026-12-23" && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key)) return false;
+  // Wednesday 2026-12-23 is Rule Breaker, so Track the Dot stays off that day.
+  if (key === "2026-12-23") return false;
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
@@ -500,7 +500,7 @@ function baseDailySet(dayKey) {
   applyDraftDec21(dayKey, set);
   // Tuesday 2026-12-22 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-22 and admin.html.
   applyDraftDec22(dayKey, set);
-  // Unapproved Wednesday 2026-12-23 draft. Live play never takes this path: only ?preview=2026-12-23, or admin.html.
+  // Wednesday 2026-12-23 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-23 and admin.html.
   applyDraftDec23(dayKey, set);
   return set;
 }
@@ -3506,7 +3506,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=nopic1",
-  EagleEye: "eagle-eye.js?v=dec23a",
+  EagleEye: "eagle-eye.js?v=dec23c",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec23a"
 };

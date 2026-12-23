@@ -1,6 +1,5 @@
-/* DRAFT preview for Wednesday 2026-12-23. Not approved by Luke. Do not merge.
-   Loaded by index.html and admin.html. Live play (no ?preview=2026-12-23) never reads this file's
-   questions: app.js and think-riddle.js apply them only for the Wednesday preview link, and on admin.html.
+/* Wednesday 2026-12-23 locked by Luke. The live schedule reads the pinned set in content.js.
+   This file stays loaded so ?preview=2026-12-23 and admin.html still overlay the same approved questions.
    Tuesday 2026-12-22 and every earlier date stay on the live schedule. */
 (function (root) {
   "use strict";
@@ -199,5 +198,5 @@
     explain: "Un tablero de ajedrez estándar es una cuadrícula de 8 por 8, así que tiene 64 casillas."
   };
 
-  root.DRAFT_DEC23 = { day: "2026-12-23", approved: false, en: en, es: es, think: think, thinkEs: thinkEs };
+  root.DRAFT_DEC23 = { day: "2026-12-23", approved: true, en: en, es: es, think: think, thinkEs: thinkEs };
 })(typeof window !== "undefined" ? window : globalThis);

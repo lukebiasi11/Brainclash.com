@@ -38,8 +38,7 @@
   const DAY_SCORE = {
     "2026-12-16": { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null }
   };
-  // Wednesday 2026-12-23 preview only: four clean rounds worth 750 after the chessboard guesstimate.
-  // Live Wednesday stays on the fallback until Luke locks the day. Dec 16 keeps its own five-round game.
+  // Wednesday 2026-12-23: four clean rounds worth 750 after the chessboard guesstimate. Dec 16 keeps its own five-round game.
   const DAY_SCORE_23 = { rounds: [100, 150, 200, 300], slot2: 0, cap: 750, dayTotal: null };
   const TIERS_23 = ["easy", "medium", "medium-hard", "hard"];
   const ROUND_SECS = 25; // Luke, Dec 15, 10:17 PM: 25 seconds per round.
@@ -289,14 +288,9 @@
     return { rule: es ? DEMO.rule.es : DEMO.rule.en, why: es ? DEMO.why.es : DEMO.why.en, examples: DEMO.examples, options: DEMO.options, answer: DEMO.answer };
   }
 
-  function previewDec23(key) {
-    if (key !== "2026-12-23") return false;
-    const loc = (root && root.location) || {};
-    return /[?&]preview=2026-12-23\b/.test(loc.search || "") || /admin\.html$/i.test(loc.pathname || "");
-  }
-  function on(key) { return key === DAY || previewDec23(key); }
-  function specFor(key) { return key === DAY ? DAY_SCORE[DAY] : previewDec23(key) ? DAY_SCORE_23 : null; }
-  function roundsFor(key) { return previewDec23(key) ? ROUNDS_23 : ROUNDS; }
+  function on(key) { return key === DAY || key === "2026-12-23"; }
+  function specFor(key) { return key === DAY ? DAY_SCORE[DAY] : key === "2026-12-23" ? DAY_SCORE_23 : null; }
+  function roundsFor(key) { return key === "2026-12-23" ? ROUNDS_23 : ROUNDS; }
   function plan(key, lang) {
     const spec = specFor(key);
     if (!spec) return null;

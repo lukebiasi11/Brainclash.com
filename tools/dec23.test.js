@@ -1,6 +1,6 @@
-/* 2026-12-23 DRAFT preview. Not approved. Live Wednesday stays the current-format fallback.
-   ?preview=2026-12-23 and admin.html overlay the draft in English and Spanish.
-   Tuesday 2026-12-22 stays locked.  node tools/dec23.test.js */
+/* 2026-12-23 locked by Luke. Live Wednesday serves the pinned set in English and Spanish.
+   ?preview=2026-12-23 and admin.html overlay the same approved questions.
+   Tuesday 2026-12-22 and Dec 16 stay locked.  node tools/dec23.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 let pass = 0, fail = 0;
@@ -36,13 +36,15 @@ const previewEs = load("?preview=2026-12-23&dgtest&lang=es", "es");
 const admin = load("", "en", "/admin.html");
 const D = "2026-12-23";
 
-t("live Wednesday still uses the fallback Mumbai and Moscow pins", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Mumbai, India | Moscow, Russia");
-t("live Wednesday still reuses the Dec 9 Time Warp theme", live.BCDaily.getDailySet(D).history.theme, "From a music-sharing shock to a new social app");
-t("live Wednesday Think Fast is still the Mount Rushmore guesstimate plus Path Recall", [live.ThinkRiddle.plan(D, "en").guess.q, live.EagleEye.on(D), live.ReactionTap.on(D)].join(" | "), "Guesstimate: How long is George Washington's nose on Mount Rushmore? | true | false");
+t("live Wednesday serves the locked World Rush", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "The Alhambra, Granada, Spain | Ha Long Bay, Vietnam");
+t("live Wednesday serves the locked Time Warp theme", live.BCDaily.getDailySet(D).history.theme, "Summer blockbusters hit theaters");
+t("live Wednesday Think Fast is the chessboard guesstimate plus Rule Breaker", [live.ThinkRiddle.plan(D, "en").guess.q, live.ThinkRiddle.plan(D, "en").guess.answer, live.RuleBreaker.on(D), live.RuleBreaker.plan(D, "en").rounds.map(r => r.pts).join("+"), live.EagleEye.on(D), live.ReactionTap.on(D)].join(" | "), "Guesstimate: How many squares are on a standard chessboard? | 64 | true | 100+150+200+300 | false | false");
+t("live Wednesday Word Nerd is the locked Unscramble set", [live.BCDaily.getDailySet(D).wordGame.id, live.BCDaily.getDailySet(D).wordFlip.map(w => w[0]).join(","), live.DAY_OVERRIDES[D].wordFlip].join(" | "), "flip | ANCHOR,VELVET,FALCON,MOSAIC,CITADEL,BLIZZARD | 16");
+t("live Wednesday Spotlight clue 3 does not name David or Beckham", live.BCDaily.getDailySet(D).sports[0].clues.some(s => /beckham|david/i.test(s)), false);
 t("live Tuesday Dec 22 is unchanged", live.BCDaily.getDailySet("2026-12-22").worldRush.pins.map(p => p.name).join(" | "), "The Alamo, San Antonio, Texas, USA | Kingston, Jamaica");
 t("live Monday Dec 21 is unchanged", live.BCDaily.getDailySet("2026-12-21").worldRush.pins.map(p => p.name).join(" | "), "Grand Palace, Bangkok, Thailand | Oslo, Norway");
 t("preview of Tuesday does not pick up the Wednesday draft", load("?preview=2026-12-22&dgtest").BCDaily.getDailySet("2026-12-22").history.theme, "Video game consoles take off");
-t("DAY_OVERRIDES still has no Wednesday pin", live.DAY_OVERRIDES[D] == null, true);
+t("DAY_OVERRIDES pins Wednesday", JSON.stringify(live.DAY_OVERRIDES[D]), JSON.stringify({ worldRush: 89, history: 90, sports: 88, wordFlip: 16 }));
 
 const set = preview.BCDaily.getDailySet(D);
 t("preview Wednesday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "The Alhambra, Granada, Spain@37.177,-3.59 | Ha Long Bay, Vietnam@20.9101,107.1839");
@@ -59,7 +61,7 @@ t("Spanish preview pins, theme, Spotlight, Unscramble and guesstimate", [setEs.w
 t("Beckham prompt and clues never name David or Beckham in English or Spanish", [set.sports[0].prompt].concat(set.sports[0].clues, [setEs.sports[0].prompt], setEs.sports[0].clues).some(s => /beckham|david/i.test(s)), false);
 t("bare David is not an accepted answer by itself", set.sports[0].accept.indexOf("David") < 0 && set.sports[0].exactOnly.indexOf("David") < 0, true);
 t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "37.177 | 107.1839 | 1996,2007,2014,2017,2021");
-t("Spanish live Wednesday stays the fallback Mumbai pin", liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, live.BCDaily.getDailySet(D).worldRush.pins[0].name === "Mumbai, India" ? liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name : "unexpected");
+t("Spanish live Wednesday serves the locked pins, clue 3, and chessboard guesstimate", [liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, liveEs.BCDaily.getDailySet(D).worldRush.pins[1].name, liveEs.BCDaily.getDailySet(D).sports[0].clues[2], liveEs.ThinkRiddle.plan(D, "es").guess.q, liveEs.RuleBreaker.plan(D, "es").rounds.length].join(" | "), "La Alhambra, Granada, España | Bahía de Ha Long, Vietnam | Su esposa, Victoria, fue parte de las Spice Girls (Posh Spice), y él es copropietario del Inter Miami. | Estimación: ¿Cuántas casillas tiene un tablero de ajedrez estándar? | 4");
 
 const A = preview.Answers;
 const opts = { aliases: set.sports[0].accept, exactOnly: set.sports[0].exactOnly, q: set.sports[0].prompt, person: true, wrong: set.sports[0].wrong };
@@ -69,11 +71,11 @@ t("David Beckham rejects Odell Beckham Jr. and a nearby wrong name", ["Odell Bec
 t("admin.html serves the Wednesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.RuleBreaker.on(D), admin.ReactionTap.on(D), admin.EagleEye.on(D)].join(" | "), "The Alhambra, Granada, Spain | guesstimate | true | false | false");
 t("index loads the Wednesday draft after the Tuesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec23.js?v=dec23c") && index.indexOf("draft-dec23.js") > index.indexOf("draft-dec22.js") && index.indexOf("draft-dec23.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec23.js?v=dec23d") && index.includes("content.js?v=dec23c") && index.indexOf("draft-dec23.js") > index.indexOf("draft-dec22.js") && index.indexOf("draft-dec23.js") < index.indexOf("app.js?");
 })(), true);
 t("Tuesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec22.js?v=dec22b"), true);
 
-t("live Wednesday does not turn on Rule Breaker or Reaction Tap", [live.RuleBreaker.on(D), live.ReactionTap.on(D), live.EagleEye.on(D)].join(" | "), "false | false | true");
+t("live Wednesday turns on Rule Breaker and leaves Reaction Tap and Path Recall off", [live.RuleBreaker.on(D), live.ReactionTap.on(D), live.EagleEye.on(D)].join(" | "), "true | false | false");
 t("live Tuesday Dec 22 stays Crowd Guess, not Rule Breaker", [live.CrowdGuess.on("2026-12-22"), live.RuleBreaker.on("2026-12-22"), live.BCDaily.getDailySet("2026-12-22").anagram.letters].join(" | "), "true | false | BREATH");
 t("Dec 16 Rule Breaker stays the five-round 1,000-point game", (() => {
   const p = live.RuleBreaker.plan("2026-12-16", "en");
