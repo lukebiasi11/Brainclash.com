@@ -37,13 +37,12 @@
         clues: [
           "He began his club career at Manchester United, won major trophies there, and later played for Real Madrid.",
           "He captained England, became famous for bending free kicks, and later moved to the LA Galaxy.",
-          "He is married to Victoria Beckham, known as Posh Spice, and is a co-owner of Inter Miami."
+          "His wife, Victoria, used to be a Spice Girl (Posh Spice), and he is a co-owner of Inter Miami."
         ],
         answer: "David Beckham",
         accept: [
           "David Beckham",
           "Beckham",
-          "David",
           "Dave Beckham",
           "David Beckam",
           "David Bekham",
@@ -51,7 +50,7 @@
           "Sir David Beckham",
           "David Robert Joseph Beckham"
         ],
-        exactOnly: ["David", "Beckham"],
+        exactOnly: ["Beckham"],
         wrong: [
           "odell beckham",
           "odell beckham jr",
@@ -135,7 +134,7 @@
         clues: [
           "Empezó su carrera en el Manchester United, ganó títulos importantes allí y después jugó en el Real Madrid.",
           "Fue capitán de Inglaterra, se hizo famoso por sus tiros libres con curva y más tarde pasó al LA Galaxy.",
-          "Está casado con Victoria Beckham, conocida como Posh Spice, y es copropietario del Inter Miami."
+          "Su esposa, Victoria, fue parte de las Spice Girls (Posh Spice), y él es copropietario del Inter Miami."
         ],
         explain: "David Beckham empezó su carrera profesional en el Manchester United, donde ganó seis títulos de la Premier League y la Champions League de 1999, y después jugó en el Real Madrid y ganó La Liga. Fue capitán de Inglaterra, se hizo famoso por sus tiros libres con curva y más tarde jugó en el LA Galaxy. Se casó con Victoria Beckham, antes Posh Spice, en 1999 y es copropietario del Inter Miami (Manchester United; Real Madrid; England Football; MLS; Wikipedia)."
       },
