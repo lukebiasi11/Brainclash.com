@@ -86,7 +86,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec22d"></script>
-<script src="i18n.js?v=dec22e"></script>
+<script src="i18n.js?v=dec23a"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sweep3"></script>
 <script src="reserve-used.js?v=nopic1"></script>
@@ -97,13 +97,13 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="draft-dec23.js?v=dec23c"></script>
 <script src="think-riddle.js?v=dec22a"></script>
 <script src="memory-match.js?v=nopic1"></script>
-<script src="eagle-eye.js?v=dec22a"></script>
-<script src="reaction-tap.js?v=dec18a"></script>
+<script src="eagle-eye.js?v=dec23a"></script>
+<script src="reaction-tap.js?v=dec23a"></script>
 <script src="city-street.js?v=dec8b"></script>
-<script src="rule-breaker.js?v=nopic1"></script>
+<script src="rule-breaker.js?v=dec23a"></script>
 <script src="slice-it.js?v=dec20g"></script>
 <script src="crowd-guess.js?v=dec22g"></script>
-<script src="app.js?v=dec22f"></script>
+<script src="app.js?v=dec23a"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -484,7 +484,7 @@ function card(k, dup, isToday) {
   const cs = !slotPlan && window.CityStreet && CityStreet.on(k);
   const rt = !slotPlan && window.ReactionTap && ReactionTap.on(k);
   const ee = !slotPlan && window.EagleEye && EagleEye.on(k);
-  const rb = !slotPlan && !isDraft && window.RuleBreaker && RuleBreaker.on && RuleBreaker.on(k);
+  const rb = !slotPlan && window.RuleBreaker && RuleBreaker.on && RuleBreaker.on(k);
   const cg = !slotPlan && window.CrowdGuess && CrowdGuess.on && CrowdGuess.on(k);
   const world = worldParts(s && s.worldRush), hist = historyParts(s), sp = sportParts(s && s.sports);
   const sportFlags = reviewFlagHtml(k, "sports");
@@ -493,7 +493,7 @@ function card(k, dup, isToday) {
   const tf = slotPlan ? plannedSlot5Parts(slotPlan) : rbParts ? { items: rbParts.items, answers: rbParts.answers } : cgParts ? { items: cgParts.items, answers: cgParts.answers } : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
   let tfName = rbParts ? rbParts.name : cgParts ? cgParts.name : slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : "Brain Teaser";
   // Think Fast riddle day: show the riddle (all-or-nothing) above the game, with its answers, aliases and blocked near-misses.
-  const twoPart = !slotPlan && !isDraft && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || cs || cg);
+  const twoPart = !slotPlan && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || cs || cg || (rb && k !== "2026-12-16"));
   const adminLang = /[?&]lang=es\b/.test(location.search) ? "es" : "en";
   const p1 = twoPart && ThinkRiddle.partType ? ThinkRiddle.partType(k) : "riddle";
   const rid = twoPart && p1 === "riddle" ? ThinkRiddle.riddleFor(k, adminLang) : null;

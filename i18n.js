@@ -633,6 +633,9 @@
     "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points.": "Tres rondas. Aparecen círculos que se encogen hasta desaparecer. Toca cada círculo azul antes de que se esfume. Algunos círculos rojos son señuelos: si tocas uno, pierdes puntos.",
     "Riddle {0} + Reaction Tap {1}": "Adivinanza {0} + Reflejos {1}",
     // Dec 10: Think Fast part 1 can be a guesstimate (closeness scoring) instead of a riddle
+    "Guesstimate + Rule Breaker": "Estimación + Caza la regla",
+    "Guesstimate {0} + Rule Breaker {1}": "Estimación {0} + Caza la regla {1}",
+    "First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Rule Breaker, worth up to {2} points.": "Primero, una estimación de hasta {0} puntos: adivina el número en {1} segundos, con un solo intento. Mientras más cerca estés, más puntos ganas. Después, Caza la regla, por hasta {2} puntos.",
     "Guesstimate + Reaction Tap": "Estimación + Reflejos",
     "Guesstimate + Memory Match": "Estimación + Memoria",
     "Guesstimate {0} + Reaction Tap {1}": "Estimación {0} + Reflejos {1}",

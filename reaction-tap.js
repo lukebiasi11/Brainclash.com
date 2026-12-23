@@ -82,13 +82,7 @@
 
   // Current-format fallback (fallback-day.js) can schedule Reaction Tap on a date that is not in DAYS.
   function fbOn(key) { return !!(root.FallbackDay && typeof root.FallbackDay.game === "function" && root.FallbackDay.game(key) === "reaction"); }
-  // Wednesday 2026-12-23 preview only. Live play stays on the fallback Path Recall game.
-  function previewDec23(key) {
-    if (key !== "2026-12-23") return false;
-    const loc = (root && root.location) || {};
-    return /[?&]preview=2026-12-23\b/.test(loc.search || "") || /admin\.html$/i.test(loc.pathname || "");
-  }
-  function on(key) { return DAYS.indexOf(key) >= 0 || fbOn(key) || previewDec23(key); }
+  function on(key) { return DAYS.indexOf(key) >= 0 || fbOn(key); }
   // Riddle days pass env.gamePts (for example 750): every round's points scale by gamePts / 1,000 (250/375/375 -> 187.5/281.25/281.25).
   // Any other day has no gamePts and keeps the full 1,000.
   const FULL = 1000;

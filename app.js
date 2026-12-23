@@ -61,8 +61,8 @@ function reactionTapDay(key) {
 function eagleDay(key) {
   // Tuesday 2026-12-22 is Crowd Guess, so Track the Dot stays off that day.
   if (key === "2026-12-22") return false;
-  // Wednesday preview uses Reaction Tap; live Wednesday still follows EagleEye.
-  if (key === "2026-12-23" && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return false;
+  // Wednesday preview uses Rule Breaker; live Wednesday still follows EagleEye.
+  if (key === "2026-12-23" && window.RuleBreaker && typeof RuleBreaker.on === "function" && RuleBreaker.on(key)) return false;
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
@@ -70,7 +70,7 @@ function cityStreetDay(key) {
   return !!(key && window.CityStreet && typeof CityStreet.on === "function" && CityStreet.on(key));
 }
 function riddleDay(key) {
-  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key) || crowdGuessDay(key)));
+  return !!(key && window.ThinkRiddle && typeof ThinkRiddle.on === "function" && ThinkRiddle.on(key) && (memoryMatchDay(key) || reactionTapDay(key) || eagleDay(key) || sliceItDay(key) || cityStreetDay(key) || crowdGuessDay(key) || (ruleBreakerDay(key) && key !== "2026-12-16")));
 }
 // Rule Breaker (2026-12-16): the part-2 game after the riddle. Other days never match.
 function ruleBreakerDay(key) {
@@ -1136,6 +1136,7 @@ function eagleGameRules() {
 // Rule Breaker rules for the intro card, from the day's own plan so the points always match.
 function ruleBreakerRules() {
   const pts = RuleBreaker.plan(session.key, LANG).rounds.map(x => x.pts);
+  if (pts.length === 4) return tr("Rule Breaker is four rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, {4} seconds per round. The rounds are worth {0}, {1}, {2} and {3} points.", pts[0], pts[1], pts[2], pts[3], RuleBreaker.ROUND_SECS || 25);
   return tr("Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", pts[0], pts[1], pts[2], pts[3], pts[4]);
 }
 function riddleIntroText() {
@@ -1144,6 +1145,7 @@ function riddleIntroText() {
     tr("Four rounds. Drag a line across the shape to split it into two equal halves. You can adjust the line after lifting your finger. The cut counts only when you tap Confirm. The rounds are worth {0}, {1}, {2} and {3} points.", 150, 175, 200, 225);
   if (crowdGuessDay(session.key)) return tr("First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Crowd Guess, worth up to {2} points.", r, THINK_SECS, g) + " " +
     tr("Four rounds. Watch the crowd, then guess. Some rounds ask for every dot. Other rounds ask for one color. The slider starts at 0. Closer guesses score more. The rounds are worth {0}, {1}, {2} and {3} points.", 150, 175, 200, 225);
+  if (ruleBreakerDay(session.key) && session.key !== "2026-12-16") return tr("First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Rule Breaker, worth up to {2} points.", ThinkRiddle.riddlePts(session.key), THINK_SECS, ThinkRiddle.gamePts(session.key)) + " " + ruleBreakerRules();
   if (ruleBreakerDay(session.key)) return ruleBreakerRules();
   if (part1Type(session.key) === "sequence") return tr("First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then " + riddleGameName(session.key) + ", worth up to {2} points.", r, THINK_SECS, g) + " " +
     (eagleDay(session.key) ? eagleGameRules() : memoryMatchDay(session.key) ? (window.MemoryMatch && MemoryMatch.introFor ? MemoryMatch.introFor(g, LANG === "es", session.key) : "") :
@@ -1283,7 +1285,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only: skip=part1 on Crowd Guess opens that game's own directions card, with no riddle intro in front of it.
   if (i === 4 && crowdGuessDay(session.key) && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
@@ -3504,9 +3506,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=nopic1",
-  EagleEye: "eagle-eye.js?v=dec22a",
+  EagleEye: "eagle-eye.js?v=dec23a",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec18a"
+  ReactionTap: "reaction-tap.js?v=dec23a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -3619,6 +3621,7 @@ function thinkFast() {
   const key = session && session.key;
   if (sliceItDay(key)) return thinkFastSliceIt();
   if (crowdGuessDay(key)) return thinkFastCrowdGuess();
+  if (ruleBreakerDay(key) && key !== "2026-12-16") return thinkFastRuleBreakerPreview();
   if (ruleBreakerDay(key)) return thinkFastRuleBreaker();
   const ready = slot5Wanted(key);
   if (ready === "memory" && window.MemoryMatch) return thinkFastMemory();
@@ -3806,6 +3809,13 @@ function thinkFastPuzzles() {
     } else textQuestion(body, q.q, q.answers, vals[i], TBD.think, next, q.img ? puzzleArt(q.img) : null, q.answers[0], q.explain, q);
   };
   ask();
+}
+// Wednesday preview: chessboard guesstimate (250), then four Rule Breaker rounds (750). Dec 16 does not use this path.
+function thinkFastRuleBreakerPreview() {
+  const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runRuleBreaker(plan, 0);
+  if (plan) return thinkFastPart1(plan, earned => runRuleBreaker(plan, earned));
+  return runRuleBreaker(null, 0);
 }
 
 // ---------- results graphs ----------

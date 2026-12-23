@@ -308,7 +308,7 @@
     const loc = (root && root.location) || {};
     return /[?&]preview=2026-12-23\b/.test(loc.search || "") || /admin\.html$/i.test(loc.pathname || "");
   }
-  // Monday is City Street, Tuesday is Crowd Guess, and the Wednesday preview is Reaction Tap, so Track the Dot / Path Recall stay off those preview days.
+  // Monday is City Street, Tuesday is Crowd Guess, and the Wednesday preview is Rule Breaker, so Track the Dot / Path Recall stay off those preview days.
   function on(key) { if (key === "2026-12-21" || key === "2026-12-22" || previewDec23(key)) return false; return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
