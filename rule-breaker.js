@@ -28,10 +28,10 @@
   const ROUND = { circle: 1 }; // a round shape is a circle. A heart is its own shape.
   const CORNERED = { square: 1, triangle: 1, star: 1 };
   const INK = {
-    red: { fill: "#e10600", stroke: "#9a0400" },
-    blue: { fill: "#1565e0", stroke: "#0c3f96" },
-    yellow: { fill: "#f5c400", stroke: "#8a6d00" },
-    green: { fill: "#1b8a3e", stroke: "#0d5a26" }
+    red: { fill: "#e63946", stroke: "#9f1239", gloss: "#ff8a93" },
+    blue: { fill: "#2563eb", stroke: "#1e3a8a", gloss: "#93c5fd" },
+    yellow: { fill: "#f59e0b", stroke: "#b45309", gloss: "#fde68a" },
+    green: { fill: "#10b981", stroke: "#047857", gloss: "#6ee7b7" }
   };
   const R = { sm: 12, md: 20, lg: 36 };
   // Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, no riddle). slot2 is 0: there is no second game.
@@ -481,7 +481,9 @@
         d.setAttribute("cy", (cy + dy).toFixed(1));
         d.setAttribute("r", dr.toFixed(1));
         d.setAttribute("class", "rb-dot");
-        d.setAttribute("fill", p.fill ? "#ffffff" : INK[p.color].stroke);
+        d.setAttribute("fill", p.fill ? "#ffffff" : INK[p.color].fill);
+        d.setAttribute("stroke", p.fill ? INK[p.color].stroke : "#fffaf3");
+        d.setAttribute("stroke-width", "1.6");
         g.append(d);
       }
     }
@@ -499,15 +501,16 @@
     if (p.shape === "circle") { el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r); }
     else if (p.shape === "square") {
       el.setAttribute("x", cx - r); el.setAttribute("y", cy - r);
-      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", 3);
+      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", Math.max(4, r * 0.28));
     } else if (p.shape === "triangle") {
       el.setAttribute("points", triangleCoords(cx, cy, r).map(pt => pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" "));
     } else if (p.shape === "star") el.setAttribute("points", starPoints(cx, cy, r));
     else el.setAttribute("d", heartPath(cx, cy, r));
-    el.setAttribute("fill", p.fill ? ink.fill : "#ffffff");
+    el.setAttribute("fill", p.fill ? ink.fill : "#fffdf8");
     el.setAttribute("stroke", p.fill ? ink.stroke : ink.fill);
-    el.setAttribute("stroke-width", p.fill ? "2.5" : "4");
+    el.setAttribute("stroke-width", p.fill ? "2.4" : "3.6");
     el.setAttribute("stroke-linejoin", "round");
+    el.setAttribute("stroke-linecap", "round");
     return el;
   }
   // Neutral generated picture. No image file. Returns null outside a browser.

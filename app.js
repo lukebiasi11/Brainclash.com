@@ -3660,7 +3660,8 @@ function runRuleBreaker(rplan, riddleEarned) {
     const d = RuleBreaker.demo(LANG);
     const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Rule Breaker · {0} pts", plan.slot1));
     body.classList.add("rb-live", "rb-howto");
-    const play = h("div", { class: "rb-play rb-demo" });
+    const play = h("div", { class: "rb-play rb-demo rb-board" });
+    play.append(h("p", { class: "rb-brand" }, tr("Rule Breaker")));
     play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.")));
     play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", RuleBreaker.ROUND_SECS || 25)));
     play.append(h("p", { class: "rb-kicker" }, tr("Example: {0}", d.rule)));
@@ -3695,9 +3696,15 @@ function runRuleBreaker(rplan, riddleEarned) {
     const tierEn = round.tier === "easy" ? "Easy" : round.tier === "medium" ? "Medium" : round.tier === "medium-hard" ? "Medium-hard" : "Hard";
     const body = screen("🧠 " + tr(thinkCatName(session.key)), tr("Round {0} of {1} · {2} · {3} pts", i + 1, plan.rounds.length, tr(tierEn), round.pts));
     body.classList.add("rb-live");
-    const play = h("div", { class: "rb-play" });
+    const play = h("div", { class: "rb-play rb-board" });
+    const hud = h("div", { class: "rb-hud" });
+    const pips = h("div", { class: "rb-pips", "aria-hidden": "true" });
+    plan.rounds.forEach((_, j) => pips.append(h("span", { class: "rb-pip" + (j < i ? " done" : j === i ? " now" : "") })));
+    hud.append(h("span", { class: "rb-step" }, (i + 1) + " / " + plan.rounds.length), pips, h("span", { class: "rb-tier" }, tr(tierEn)), h("span", { class: "rb-points" }, "+" + round.pts + " pts"));
+    play.append(hud);
     play.append(h("p", { class: "prompt rb-prompt" }, tr("These three follow a secret rule. Tap the one that does too.")));
-    play.append(h("p", { class: "rb-kicker" }, tr("Examples")));
+    play.append(h("p", { class: "rb-kicker" }, tr("These 3 follow the rule")));
+    const tray = h("div", { class: "rb-tray" });
     const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
     round.examples.forEach((card, n) => {
       const fig = h("figure", { class: "rb-card" });
@@ -3707,11 +3714,12 @@ function runRuleBreaker(rplan, riddleEarned) {
       if (pic) fig.append(pic);
       examples.append(fig);
     });
-    play.append(examples);
-    play.append(h("p", { class: "rb-kicker" }, tr("Choices")));
+    tray.append(examples);
+    play.append(tray);
+    play.append(h("p", { class: "rb-kicker" }, tr("Pick the one that fits")));
     let over = false;
     // 25-second countdown per round (Luke, Dec 15). Starts when the round appears, i.e. after Start on the directions card.
-    const timer = Timer(RuleBreaker.ROUND_SECS || 25, () => { if (!over) choose(-1, true); }, body);
+    const timer = Timer(RuleBreaker.ROUND_SECS || 25, () => { if (!over) choose(-1, true); }, hud);
     const opts = h("div", { class: "rb-options", role: "group", "aria-label": tr("Choices") });
     const buttons = round.options.map((card, n) => {
       const btn = h("button", {

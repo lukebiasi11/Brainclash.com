@@ -815,7 +815,7 @@ body.flash-bad::after{box-shadow:inset 0 0 110px rgba(179,18,46,.7)}
 .pts-pop.pts-side{transform:none;animation:bc-pts-fade .85s ease-out forwards}
 @keyframes bc-pts-fade{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 body.in-game .game-body.rb-live.rb-answered{overflow-y:auto}
-.rb-play .kbd-tip{display:block;margin:6px 0 0}
+.rb-play .kbd-tip,.rb-board .rb-keys{display:block;margin:8px 0 0;color:#e2e8f0;font-weight:700}
 pre.share{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 /* Timeline drag: source card stays in the DOM (hidden) while a placeholder marks the drop slot */
 .timeline .card.drag-src{display:none}
@@ -1747,28 +1747,60 @@ body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play)
 .seq-n.seq-q{background:#D9501F;color:var(--cream);border-color:var(--ink-bc)}
 body.in-game .game-body>.seq-strip{margin-bottom:12px}
 @media (max-width:420px){.seq-n{min-width:42px;height:46px;font-size:24px}.seq-strip{gap:6px}}
-/* Rule Breaker: three example pictures, then a 2x2 choice grid. Drawn SVG, white cards so the colors stay distinct. */
-.rb-play{width:100%;max-width:420px;margin:0 auto}
-.rb-prompt{font-size:clamp(15px,4.2vw,18px);line-height:1.25;margin:0 0 6px}
-.rb-kicker{margin:6px 0 4px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+/* Rule Breaker: midnight board, ivory specimen tiles, tactile choice cards. */
+.rb-play{width:100%;max-width:440px;margin:0 auto}
+.rb-board{padding:10px 10px 12px;border-radius:22px;background:linear-gradient(180deg,#1b263b 0%,#111827 58%,#0d1422 100%);border:1px solid rgba(226,232,240,.16);box-shadow:0 18px 40px rgba(8,12,24,.28), inset 0 1px 0 rgba(255,255,255,.08);color:#e8eef8}
+.rb-hud{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:6px 8px;margin:0 0 8px}
+.rb-step{font-size:12px;font-weight:800;letter-spacing:.04em;color:#f8fafc}
+.rb-pips{display:flex;gap:4px;align-items:center}
+.rb-pip{width:8px;height:8px;border-radius:99px;background:#334155;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.rb-pip.done{background:#34d399}
+.rb-pip.now{background:#f8fafc;box-shadow:0 0 0 3px rgba(248,250,252,.16)}
+.rb-tier,.rb-points{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 8px;line-height:1.2}
+.rb-tier{color:#dbeafe;background:rgba(37,99,235,.28);border:1px solid rgba(147,197,253,.35)}
+.rb-points{color:#ecfdf5;background:rgba(16,185,129,.22);border:1px solid rgba(110,231,183,.35)}
+.rb-board .timer{grid-column:1 / -1;margin:2px 0 0;height:18px;background:#0b1220;border:1px solid rgba(148,163,184,.28);border-radius:999px}
+.rb-board .timer-fill{background:linear-gradient(90deg,#38bdf8,#818cf8);box-shadow:none}
+.rb-board .timer.low .timer-fill{background:linear-gradient(90deg,#fb7185,#f59e0b)}
+.rb-board .timer-text{color:#f8fafc;font-size:11px;line-height:16px;text-shadow:none;font-weight:800}
+.rb-prompt{font-size:clamp(14px,3.8vw,16px);line-height:1.25;margin:0 0 6px;color:#f8fafc;font-weight:750}
+.rb-kicker{margin:8px 0 5px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#cbd5e1}
+.rb-tray{padding:7px;border-radius:16px;background:#0b1220;border:1px solid rgba(148,163,184,.18);box-shadow:inset 0 2px 8px rgba(0,0,0,.28)}
 .rb-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .rb-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rb-card,.rb-opt{background:#fff;border:2px solid #24124f;border-radius:12px;padding:3px;margin:0}
+.rb-card,.rb-opt{position:relative;background:#fafaf8;border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:4px;margin:0;box-shadow:inset 0 1px 0 #fff, 0 1px 0 rgba(15,23,42,.08)}
 .rb-card{min-width:0}
-.rb-opt{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:44px;padding:4px 4px 6px;cursor:pointer;color:#1a1033;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.rb-opt .rb-key{font-family:var(--display);font-size:13px;line-height:1;letter-spacing:.04em;color:#24124f}
-.rb-svg{display:block;width:100%;height:auto}
-.rb-opt:focus-visible{outline:3px solid #ff2fd6;outline-offset:2px}
-.rb-opt.right{border-color:#0e7a3e;box-shadow:0 0 0 3px #0e7a3e}
-.rb-opt.wrong{border-color:#b3122e;box-shadow:0 0 0 3px #b3122e}
+.rb-card::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:99px;background:#10b981;box-shadow:0 0 0 2px #fafaf8}
+.rb-opt{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:44px;padding:16px 6px 6px;cursor:pointer;color:#1a1033;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 16px rgba(2,6,23,.22), inset 0 1px 0 #fff;transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+.rb-opt .rb-key{position:absolute;top:5px;left:5px;min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:#111827;color:#f8fafc;font-family:var(--display);font-size:11px;line-height:18px;letter-spacing:.04em;text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.2)}
+.rb-svg{display:block;width:100%;height:auto;max-height:92px;margin:0 auto}
+.rb-card .rb-svg{max-height:78px}
+.rb-opt:hover{transform:translateY(-2px);border-color:#93c5fd;box-shadow:0 12px 20px rgba(2,6,23,.28), 0 0 0 3px rgba(147,197,253,.28)}
+.rb-opt:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(2,6,23,.2)}
+.rb-opt:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.rb-opt.right{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.55), 0 0 18px rgba(16,185,129,.35)}
+.rb-opt.right .rb-key{background:#047857}
+.rb-opt.wrong{border-color:#fb7185;box-shadow:0 0 0 3px rgba(251,113,133,.5);animation:rb-shake .32s ease}
+.rb-opt.wrong .rb-key{background:#be123c}
 .rb-opt:disabled{cursor:default}
+.rb-opt:disabled:hover{transform:none}
+@keyframes rb-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.rb-live .fb{border-radius:999px;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7}
+.rb-live .fb.bad,.rb-live .fb.neutral{background:#fff1f2;color:#9f1239;border-color:#fda4af}
 @media (max-width:360px){
   .rb-examples,.rb-options{gap:5px}
   .rb-prompt{font-size:14px}
   .rb-kicker{margin:4px 0 2px}
 }
+@media (max-height:700px){
+  .rb-board{padding:8px}
+  .rb-card .rb-svg{max-height:74px}
+  .rb-opt .rb-svg{max-height:84px}
+  .rb-prompt{margin-bottom:4px;font-size:15px}
+  body.in-game .rb-live .prompt{font-size:16px}
+}
 @media (prefers-reduced-motion:reduce){
-  .rb-opt,.rb-card{transition:none}
+  .rb-opt,.rb-card,.rb-opt.wrong{transition:none;animation:none}
 }
 /* Owner-only "bot / real" tags on the daily leaderboard (draft; only shown when the server allows the viewer). */
 .day-board[data-seed-view="1"] .board-row{grid-template-columns:2.4rem minmax(0,1fr) auto auto}
@@ -1782,13 +1814,16 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 .pair-q[hidden]{display:none}
 
 /* Rule Breaker directions card (worked example) before round 1. */
-.rb-dirs{margin:2px 0 4px;font-size:14px;line-height:1.3;font-weight:700}
-.rb-pts{margin:0 0 4px;font-size:13px;font-weight:800;color:var(--mut)}
-.rb-why{margin:6px 0 0;font-size:13px;line-height:1.3;font-weight:700;color:#0e7a3e}
-.rb-demo .rb-demo-opt{cursor:default}
-.rb-demo .rb-examples .rb-svg{max-height:64px}
-.rb-demo .rb-options .rb-svg{max-height:70px}
+.rb-brand{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd}
+.rb-dirs{margin:2px 0 4px;font-size:13px;line-height:1.3;font-weight:700;color:#f8fafc}
+.rb-pts{margin:0 0 6px;font-size:12px;font-weight:800;color:#cbd5e1}
+.rb-why{margin:8px 0 0;padding:6px 10px;border-radius:999px;font-size:12px;line-height:1.3;font-weight:800;color:#065f46;background:#ecfdf5;border:1px solid #6ee7b7}
+.rb-demo .rb-demo-opt{cursor:default;padding-top:16px}
+.rb-demo .rb-examples .rb-svg{max-height:58px}
+.rb-demo .rb-options .rb-svg{max-height:62px}
 .rb-demo .rb-options{gap:6px}
+.rb-demo .rb-examples{padding:6px;border-radius:14px;background:#0b1220}
+body.in-game:has(.rb-howto) .action-bar .btn.primary{background:#f8fafc;color:#111827;border-color:#f8fafc;box-shadow:0 8px 18px rgba(8,12,24,.25)}
 
 /* Anagram Rush Undo (Dec 17): four controls share one row; tighten padding on narrow phones so they fit at 360px. */
 .row.anag-ctrls{flex-wrap:nowrap;gap:6px}

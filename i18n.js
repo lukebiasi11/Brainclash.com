@@ -691,6 +691,8 @@
     "Riddle {0} + Rule Breaker {1}": "Adivinanza {0} + Caza la regla {1}",
     "Find the hidden rule.": "Encuentra la regla escondida.",
     "These three follow a secret rule. Tap the one that does too.": "Estas tres siguen una regla secreta. Toca la que también la cumple.",
+    "These 3 follow the rule": "Estas 3 siguen la regla",
+    "Pick the one that fits": "Elige la que encaja",
     "Rule Breaker · {0} pts": "Caza la regla · {0} pts",
     "Round {0} of 3 · {1} · {2} pts": "Ronda {0} de 3 · {1} · {2} pts",
     "⌨️ A–D or 1–4 · Enter or Space": "⌨️ A–D o 1–4 · Enter o Espacio",
