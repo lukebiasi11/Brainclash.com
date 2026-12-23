@@ -7,7 +7,7 @@ const { load, dump, addDays } = require("./schedule-dump.js");
 let pass = 0, fail = 0;
 const t = (name, got, exp) => { if (JSON.stringify(got) === JSON.stringify(exp)) pass++; else { fail++; console.log("FAIL", name, "->", JSON.stringify(got), "expected", JSON.stringify(exp)); } };
 const ok = (name, cond, info) => t(name + (cond || info === undefined ? "" : " [" + info + "]"), !!cond, true);
-const FROM = "2026-12-23", LAST = "2027-12-31";   // Dec 17 through Dec 22 are pinned days, so the fallback is checked from Dec 23
+const FROM = "2026-12-24", LAST = "2027-12-31";   // Dec 17 through Dec 23 are pinned days, so the fallback is checked from Dec 24
 const dates = []; for (let k = FROM; k <= LAST; k = addDays(k, 1)) dates.push(k);
 const EN = load(root, {}), ES = load(root, { lang: "es" });
 const FD = EN.FallbackDay, BANK = EN.RESERVE_BANK, USED = EN.RESERVE_USED, REUSE = EN.RESERVE_REUSE, C = EN.CONTENT, O = EN.DAY_OVERRIDES;
@@ -135,9 +135,9 @@ const wordList = { flip: C.wordFlip, bridge: C.wordBridge, conn: C.connections, 
 const wordSlot = { flip: "wordFlip", bridge: "wordBridge", conn: "connections", odd: "oddOneOut", anag: "anagram" };
 const idxIn = (list, it) => list.indexOf(it);
 t("every date from " + FROM + " through " + LAST + " has no DAY_OVERRIDES entry (the fallback is what is tested)", dates.filter(d => O[d]).length, 0);
-t("date range covers Dec 23, 2026 to Dec 31, 2027 (Dec 17 through Dec 22 are pinned days)", dates.length, 374);
+t("date range covers Dec 24, 2026 to Dec 31, 2027 (Dec 17 through Dec 23 are pinned days)", dates.length, 373);
 const POINTS = { memory: "memory", reaction: "reaction", dots: "eagle", path: "eagle" };
-let prev = [{ part: "riddle", game: "crowd" }, { part: "guesstimate", game: "city" }, { part: "riddle", game: "slice" }, { part: "guesstimate", game: "path" }];   // Dec 22 (stairs riddle + Crowd Guess), Dec 21 (octopus guesstimate + Harbor Pier), Dec 20 (map riddle + Slice It), Dec 19 (guesstimate + Path Recall)
+let prev = [{ part: "guesstimate", game: "rule" }, { part: "riddle", game: "crowd" }, { part: "guesstimate", game: "city" }, { part: "riddle", game: "slice" }];   // Dec 23 (chessboard guesstimate + Rule Breaker), Dec 22 (stairs riddle + Crowd Guess), Dec 21 (octopus guesstimate + Harbor Pier), Dec 20 (map riddle + Slice It)
 let lastSeq = -99, dayNo = 0, problems = 0, reserveDays = 0, reuseDays = 0, wordReserve = 0;
 const seen = new Map();
 const fails = {};
@@ -195,39 +195,39 @@ for (const d of dates) {
   const sig = EN.BCDaily && null;
 }
 t("every date: no World Rush / Time Warp / Spotlight / Word Nerd / Think Fast problem (" + problems + " total)", fails, {});
-ok("reserve days are used first (Dec 16 to Dec 22 are pinned, and the 7 reserve days are already behind Dec 23) and later dates reuse archived current-format days", reserveDays === 0 && reuseDays === dates.length, reserveDays + "/" + reuseDays);
+ok("reserve days are used first (Dec 16 to Dec 23 are pinned, and the 7 reserve days are already behind Dec 24) and later dates reuse archived current-format days", reserveDays === 0 && reuseDays === dates.length, reserveDays + "/" + reuseDays);
 const playedRes = dates.map(d => { const s = EN.BCDaily.getDailySet(d); return !!s[wordSlot[s.wordGame.id]].__rid; });
-t("Word Nerd: Dec 23 onward plays an archived set, not a reserve set", [playedRes[0], playedRes.some(x => x)], [false, false]);
-t("Word Nerd: Dec 21 plays the locked Imposter set and Dec 22 the locked BREATH Anagram Rush set", [EN.BCDaily.getDailySet("2026-12-21").oddOneOut[0].prompt, EN.BCDaily.getDailySet("2026-12-22").anagram.letters, EN.DAY_OVERRIDES["2026-12-22"].anagram], ["Which of these countries does NOT border Switzerland?", "BREATH", 18]);
-t("pinned date Dec 22 is the locked Alamo set, and fallback date Dec 23 reuses an archived day", [EN.BCDaily.getDailySet("2026-12-22").worldRush.pins[0].name, !!EN.BCDaily.getDailySet("2026-12-23").worldRush.__rid, EN.BCDaily.getDailySet("2026-12-23").history.theme === EN.BCDaily.getDailySet("2026-12-09").history.theme], ["The Alamo, San Antonio, Texas, USA", false, true]);
-t("Dec 23 to Dec 27 Think Fast part 1 never repeats yesterday (Dec 22 is a riddle)", (() => { const parts = ["2026-12-22"].concat(dates.slice(0, 5)).map(d => EN.ThinkRiddle.plan(d, "en").part); return parts.every((p, i) => i === 0 || p !== parts[i - 1]); })(), true);
+t("Word Nerd: Dec 24 onward plays an archived set, not a reserve set", [playedRes[0], playedRes.some(x => x)], [false, false]);
+t("Word Nerd: Dec 22 plays the locked BREATH Anagram Rush set and Dec 23 the locked Unscramble set", [EN.BCDaily.getDailySet("2026-12-22").anagram.letters, EN.DAY_OVERRIDES["2026-12-22"].anagram, EN.BCDaily.getDailySet("2026-12-23").wordFlip.map(w => w[0]).join(","), EN.DAY_OVERRIDES["2026-12-23"].wordFlip], ["BREATH", 18, "ANCHOR,VELVET,FALCON,MOSAIC,CITADEL,BLIZZARD", 16]);
+t("pinned date Dec 23 is the locked Alhambra set, and fallback date Dec 24 reuses an archived day", [EN.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].name, !!EN.BCDaily.getDailySet("2026-12-24").worldRush.__rid, EN.BCDaily.getDailySet("2026-12-24").history.theme === EN.BCDaily.getDailySet("2026-12-10").history.theme], ["The Alhambra, Granada, Spain", false, true]);
+t("Dec 24 to Dec 28 Think Fast part 1 never repeats yesterday (Dec 23 is a guesstimate)", (() => { const parts = ["2026-12-23"].concat(dates.slice(0, 5)).map(d => EN.ThinkRiddle.plan(d, "en").part); return parts.every((p, i) => i === 0 || p !== parts[i - 1]); })(), true);
 // Spanish for the first fallback day
 {
-  const s0 = ES.BCDaily.getDailySet("2026-12-23"), s1 = ES.BCDaily.getDailySet("2026-12-23");
-  t("ES Dec 23: World Rush name, theme and part 1 are Spanish", [/[áéíóúñ]/i.test(s0.worldRush.pins[0].name) || s0.worldRush.pins[0].name !== EN.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].name, /[áéíóúñ¿]/i.test(s0.history.theme) || s0.history.theme !== EN.BCDaily.getDailySet("2026-12-23").history.theme, /[áéíóúñ¿]/i.test(JSON.stringify(ES.ThinkRiddle.plan("2026-12-23", "es")))], [true, true, true]);
-  t("ES Dec 23: pins keep the English coordinates and the timeline keeps years and emoji", [s0.worldRush.pins[0].lat, s0.history.events.map(e => e[2]).join(), s0.history.events[0][0]], [EN.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].lat, EN.BCDaily.getDailySet("2026-12-23").history.events.map(e => e[2]).join(), EN.BCDaily.getDailySet("2026-12-23").history.events[0][0]]);
-  t("ES Dec 23: part 1 and Spotlight are Spanish", [/Estimación:|¿/.test(JSON.stringify(ES.ThinkRiddle.plan("2026-12-23", "es"))), /[áéíóúñ¿]/i.test(s1.sports[0].q || s1.sports[0].prompt || "")], [true, true]);
-  const e2 = ES.BCDaily.getDailySet("2026-12-23");
-  t("ES: a reused archived day is the same Spanish day as its source (Dec 23 = Dec 9 content)", e2.history.theme, ES.BCDaily.getDailySet("2026-12-09").history.theme);
+  const s0 = ES.BCDaily.getDailySet("2026-12-24"), s1 = ES.BCDaily.getDailySet("2026-12-24");
+  t("ES Dec 24: World Rush name, theme and part 1 are Spanish", [/[áéíóúñ]/i.test(s0.worldRush.pins[0].name) || s0.worldRush.pins[0].name !== EN.BCDaily.getDailySet("2026-12-24").worldRush.pins[0].name, /[áéíóúñ¿]/i.test(s0.history.theme) || s0.history.theme !== EN.BCDaily.getDailySet("2026-12-24").history.theme, /[áéíóúñ¿]/i.test(JSON.stringify(ES.ThinkRiddle.plan("2026-12-24", "es")))], [true, true, true]);
+  t("ES Dec 24: pins keep the English coordinates and the timeline keeps years and emoji", [s0.worldRush.pins[0].lat, s0.history.events.map(e => e[2]).join(), s0.history.events[0][0]], [EN.BCDaily.getDailySet("2026-12-24").worldRush.pins[0].lat, EN.BCDaily.getDailySet("2026-12-24").history.events.map(e => e[2]).join(), EN.BCDaily.getDailySet("2026-12-24").history.events[0][0]]);
+  t("ES Dec 24: part 1 and Spotlight are Spanish", [/Estimación:|¿|secuencia|Secuencia/i.test(JSON.stringify(ES.ThinkRiddle.plan("2026-12-24", "es"))), /[áéíóúñ¿]/i.test(s1.sports[0].q || s1.sports[0].prompt || "")], [true, true]);
+  const e2 = ES.BCDaily.getDailySet("2026-12-24");
+  t("ES: a reused archived day is the same Spanish day as its source (Dec 24 = Dec 10 content)", e2.history.theme, ES.BCDaily.getDailySet("2026-12-10").history.theme);
 }
 // A pin never shifts another date: pin Dec 20, Dec 19, 21 and 22 do not change, Dec 20 takes the pinned content
 {
   const sb = load(root, {}); const O2 = sb.DAY_OVERRIDES;
-  const before = ["2026-12-20", "2026-12-21", "2026-12-22", "2027-02-01"].map(d => JSON.stringify(dump(sb, d)));
+  const before = ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2027-02-01"].map(d => JSON.stringify(dump(sb, d)));
   const e = sb.FallbackDay; e._reset();
-  O2["2026-12-23"] = { worldRush: 80, history: 81 };    // sports not pinned: the fallback still fills it
-  const after = ["2026-12-20", "2026-12-21", "2026-12-22", "2027-02-01"].map(d => JSON.stringify(dump(sb, d)));
-  const d17 = sb.BCDaily.getDailySet("2026-12-23");
-  t("pinning Dec 23 leaves Dec 20, 21, 22 and a later date unchanged", after.map((x, i) => x === before[i]).join(), "true,true,true,true");
-  t("a pinned category wins; an unpinned one on the same date still gets a current-format fallback", [d17.worldRush === sb.CONTENT.worldRush[80], d17.history === sb.CONTENT.history[81], d17.sports === sb.CONTENT.sports[sb.DAY_OVERRIDES["2026-12-09"].sports], !!d17.set === false], [true, true, true, true]);
+  O2["2026-12-24"] = { worldRush: 80, history: 81 };    // sports not pinned: the fallback still fills it
+  const after = ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2027-02-01"].map(d => JSON.stringify(dump(sb, d)));
+  const d17 = sb.BCDaily.getDailySet("2026-12-24");
+  t("pinning Dec 24 leaves Dec 20, 21, 22, 23 and a later date unchanged", after.map((x, i) => x === before[i]).join(), "true,true,true,true,true");
+  t("a pinned category wins; an unpinned one on the same date still gets a current-format fallback", [d17.worldRush === sb.CONTENT.worldRush[80], d17.history === sb.CONTENT.history[81], d17.sports === sb.CONTENT.sports[sb.DAY_OVERRIDES["2026-12-10"].sports], !!d17.set === false], [true, true, true, true]);
 }
 // A day another module owns (Rule Breaker, PR #225) keeps its own slot 5: the fallback stays out of it and the chain still holds
 {
-  const sb = load(root, {}); sb.RuleBreaker = { on: k => k === "2026-12-23" }; sb.FallbackDay._reset();
-  t("a Rule Breaker day is native: no fallback Think Fast, no hidden part-2 game, thinkFast list untouched", [sb.FallbackDay.think("2026-12-23"), sb.FallbackDay.game("2026-12-23"), sb.BCDaily.getDailySet("2026-12-23").thinkFast.length > 0], [null, null, true]);
-  const nxt = sb.ThinkRiddle.plan("2026-12-24", "en"), prv = sb.ThinkRiddle.plan("2026-12-16", "en");
+  const sb = load(root, {}); sb.RuleBreaker = { on: k => k === "2026-12-24" }; sb.FallbackDay._reset();
+  t("a Rule Breaker day is native: no fallback Think Fast, no hidden part-2 game, thinkFast list untouched", [sb.FallbackDay.think("2026-12-24"), sb.FallbackDay.game("2026-12-24"), sb.BCDaily.getDailySet("2026-12-24").thinkFast.length > 0], [null, null, true]);
+  const nxt = sb.ThinkRiddle.plan("2026-12-25", "en"), prv = sb.ThinkRiddle.plan("2026-12-16", "en");
   t("days either side of a Rule Breaker day still get a 250 + 750 fallback day", [prv.riddlePts, prv.gamePts, nxt.riddlePts, nxt.gamePts], [250, 750, 250, 750]);
-  t("Dec 23 WR, TW and Spotlight still come from the fallback", [sb.BCDaily.getDailySet("2026-12-23").history.theme === sb.BCDaily.getDailySet("2026-12-09").history.theme, sb.BCDaily.getDailySet("2026-12-22").worldRush.pins[0].name], [true, "The Alamo, San Antonio, Texas, USA"]);
+  t("Dec 24 WR, TW and Spotlight still come from the fallback", [sb.BCDaily.getDailySet("2026-12-24").history.theme === sb.BCDaily.getDailySet("2026-12-10").history.theme, sb.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].name], [true, "The Alhambra, Granada, Spain"]);
 }
 // Reserve out: the fallback still never uses old-pool content
 {
@@ -246,8 +246,8 @@ t("Dec 23 to Dec 27 Think Fast part 1 never repeats yesterday (Dec 22 is a riddl
     prevPart = p && p.part; if (!good) badDays.push(d);
   }
   t("reserve empty: every date still resolves to an archived current-format day (never the old pool), 250 + 750, part 1 never repeats", badDays, []);
-  t("reserve empty: Dec 23 is an archived current-format day (Dec 9; Dec 16 to Dec 22 are pinned)", [sb.BCDaily.getDailySet(FROM).worldRush === Cs.worldRush[Os["2026-12-09"].worldRush], sb.BCDaily.getDailySet(FROM).history === Cs.history[Os["2026-12-09"].history], sb.BCDaily.getDailySet(FROM).sports === Cs.sports[Os["2026-12-09"].sports]], [true, true, true]);
-  t("reserve empty: Dec 22 stays the locked Alamo set, Dec 23 is Dec 9", [sb.BCDaily.getDailySet("2026-12-22").worldRush.pins[0].name, sb.BCDaily.getDailySet("2026-12-23").history === Cs.history[Os["2026-12-09"].history]], ["The Alamo, San Antonio, Texas, USA", true]);
+  t("reserve empty: Dec 24 is an archived current-format day (Dec 10; Dec 16 to Dec 23 are pinned)", [sb.BCDaily.getDailySet(FROM).worldRush === Cs.worldRush[Os["2026-12-10"].worldRush], sb.BCDaily.getDailySet(FROM).history === Cs.history[Os["2026-12-10"].history], sb.BCDaily.getDailySet(FROM).sports === Cs.sports[Os["2026-12-10"].sports]], [true, true, true]);
+  t("reserve empty: Dec 23 stays the locked Alhambra set, Dec 24 is Dec 10", [sb.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].name, sb.BCDaily.getDailySet("2026-12-24").history === Cs.history[Os["2026-12-10"].history]], ["The Alhambra, Granada, Spain", true]);
 }
 // Items the archive says were used are skipped
 {
@@ -318,8 +318,8 @@ t("Dec 23 to Dec 27 Think Fast part 1 never repeats yesterday (Dec 22 is a riddl
     t("World Rush pins are 300+ km from the pins of the day before and the day after, Dec 15 to Feb 14 (Dec 16 is pinned: Louisville and Plitvice)", adj, []);
     t("no reserve text names Louisville, Dubrovnik or Croatia (Dec 16 places)", BANK.worldRush.concat(BANK.history, BANK.sports, BANK.think).filter(it => /louisville|dubrovnik|croatia|croacia/i.test(JSON.stringify(it))).map(it => it.id), []);
   }
-  t("Dec 23 part 1 is not the echo riddle", /mouth/i.test(JSON.stringify(FD.think(FROM))), false);
-  t("Dec 16 is pinned (riddle + Rule Breaker); Dec 17 through Dec 22 are pinned, so the fallback starts on Dec 23", ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"].map(d => FD.game(d)), [null, null, null, null, null, null, null, FD.game("2026-12-23")]);
+  t("Dec 24 part 1 is not the echo riddle", /mouth/i.test(JSON.stringify(FD.think(FROM))), false);
+  t("Dec 16 is pinned (riddle + Rule Breaker); Dec 17 through Dec 23 are pinned, so the fallback starts on Dec 24", ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"].map(d => FD.game(d)), [null, null, null, null, null, null, null, null, FD.game("2026-12-24")]);
   t("every reserve Time Warp event is 1996 or later, upbeat enough (no deaths, attacks, wars or disasters in the wording)", BANK.history.flatMap(h => h.en.events).filter(e => /\b(dies|death|killed|attack|bomb|war|crash|collapse|disaster|shooting|riot)\b/i.test(e[1])).map(e => e[1]), []);
   const sp = BANK.sports;
   t("Spotlight subjects are named in full: every reveal answer, match star and subject is at least two words", [sp.flatMap(d => d.en.filter(q => q.type === "reveal").map(q => q.answer)).filter(a => a.trim().split(/\s+/).length < 2), sp.flatMap(d => d.en.filter(q => q.type === "match").flatMap(q => q.left)).filter(a => a.trim().split(/\s+/).length < 2), sp.flatMap(d => d.subjects).flatMap(x => x.split(/,| as /)).map(x => x.trim()).filter(x => x.split(/\s+/).length < 2)], [[], [], []]);

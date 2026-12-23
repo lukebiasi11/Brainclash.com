@@ -633,6 +633,9 @@
     "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. A few red circles are decoys: tapping one costs points.": "Tres rondas. Aparecen círculos que se encogen hasta desaparecer. Toca cada círculo azul antes de que se esfume. Algunos círculos rojos son señuelos: si tocas uno, pierdes puntos.",
     "Riddle {0} + Reaction Tap {1}": "Adivinanza {0} + Reflejos {1}",
     // Dec 10: Think Fast part 1 can be a guesstimate (closeness scoring) instead of a riddle
+    "Guesstimate + Rule Breaker": "Estimación + Caza la regla",
+    "Guesstimate {0} + Rule Breaker {1}": "Estimación {0} + Caza la regla {1}",
+    "First, a guesstimate worth up to {0} points: guess the number in {1} seconds, one submission. The closer you are, the more points you get. Then Rule Breaker, worth up to {2} points.": "Primero, una estimación de hasta {0} puntos: adivina el número en {1} segundos, con un solo intento. Mientras más cerca estés, más puntos ganas. Después, Caza la regla, por hasta {2} puntos.",
     "Guesstimate + Reaction Tap": "Estimación + Reflejos",
     "Guesstimate + Memory Match": "Estimación + Memoria",
     "Guesstimate {0} + Reaction Tap {1}": "Estimación {0} + Reflejos {1}",
@@ -688,6 +691,8 @@
     "Riddle {0} + Rule Breaker {1}": "Adivinanza {0} + Caza la regla {1}",
     "Find the hidden rule.": "Encuentra la regla escondida.",
     "These three follow a secret rule. Tap the one that does too.": "Estas tres siguen una regla secreta. Toca la que también la cumple.",
+    "These 3 follow the rule": "Estas 3 siguen la regla",
+    "Pick the one that fits": "Elige la que encaja",
     "Rule Breaker · {0} pts": "Caza la regla · {0} pts",
     "Round {0} of 3 · {1} · {2} pts": "Ronda {0} de 3 · {1} · {2} pts",
     "⌨️ A–D or 1–4 · Enter or Space": "⌨️ A–D o 1–4 · Enter o Espacio",

@@ -969,6 +969,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-23 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "La Alhambra, Granada, España"
+  },
+  {
+   "name": "Bahía de Ha Long, Vietnam"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3243,6 +3256,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "La Sega Genesis salió a la venta en Norteamérica el 14 de agosto de 1989 (Sega; GamesBeat). La Nintendo 64 salió a la venta en Norteamérica el 29 de septiembre de 1996 (Nintendo; Wikipedia). La PlayStation 2 salió a la venta en Norteamérica el 26 de octubre de 2000 (Sony; Wikipedia). La Xbox 360 salió a la venta en Norteamérica el 22 de noviembre de 2005 (Microsoft; Wikipedia). La Nintendo Wii salió a la venta en Norteamérica el 19 de noviembre de 2006 (Nintendo; Wikipedia)."
+}
+,
+
+    // 2026-12-23 (locked by Luke).
+{
+ "theme": "Éxitos de verano en el cine",
+ "events": [
+  [
+   null,
+   "Independence Day llega a los cines",
+   null
+  ],
+  [
+   null,
+   "Transformers llega a los cines",
+   null
+  ],
+  [
+   null,
+   "Guardians of the Galaxy llega a los cines",
+   null
+  ],
+  [
+   null,
+   "Wonder Woman llega a los cines",
+   null
+  ],
+  [
+   null,
+   "Shang-Chi y la leyenda de los Diez Anillos llega a los cines",
+   null
+  ]
+ ],
+ "explain": "Independence Day se estrenó en EE. UU. el 3 de julio de 1996 (20th Century Fox; Box Office Mojo). Transformers se estrenó en EE. UU. el 3 de julio de 2007 (Paramount; Wikipedia). Guardians of the Galaxy se estrenó en EE. UU. el 1 de agosto de 2014 (Marvel Studios; Box Office Mojo). Wonder Woman se estrenó en EE. UU. el 2 de junio de 2017 (Warner Bros.). Shang-Chi y la leyenda de los Diez Anillos se estrenó en EE. UU. el 3 de septiembre de 2021 (Marvel Studios; Box Office Mojo)."
 }
   ], "sports": [
   null,
@@ -6069,6 +6116,50 @@ window.CONTENT_ES = {
   "explain": "Usher triunfó a finales de los años 90 con éxitos de R&B como \"You Make Me Wanna...\" y \"Nice & Slow\". Su álbum Confessions, de 2004, produjo los éxitos número 1 del Billboard Hot 100 \"Yeah!\", \"Burn\" y \"Confessions Part II\". Encabezó el espectáculo de medio tiempo del Super Bowl LVIII en Las Vegas en 2024 (Billboard; Academia de la Grabación; NFL; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-23 (locked by Luke).
+[
+ {
+  "prompt": "Identifica a esta estrella del fútbol por las pistas de su carrera.",
+  "clues": [
+   "Empezó su carrera en el Manchester United, ganó títulos importantes allí y después jugó en el Real Madrid.",
+   "Fue capitán de Inglaterra, se hizo famoso por sus tiros libres con curva y más tarde pasó al LA Galaxy.",
+   "Su esposa, Victoria, fue parte de las Spice Girls (Posh Spice), y él es copropietario del Inter Miami."
+  ],
+  "explain": "David Beckham empezó su carrera profesional en el Manchester United, donde ganó seis títulos de la Premier League y la Champions League de 1999, y después jugó en el Real Madrid y ganó La Liga. Fue capitán de Inglaterra, se hizo famoso por sus tiros libres con curva y más tarde jugó en el LA Galaxy. Se casó con Victoria Beckham, antes Posh Spice, en 1999 y es copropietario del Inter Miami (Manchester United; Real Madrid; England Football; MLS; Wikipedia)."
+ },
+ {
+  "q": "¿Qué actriz interpretó a Elle Woods, la estudiante amante de la moda que sigue a su ex a la facultad de Derecho de Harvard, en Legally Blonde?",
+  "options": [
+   "Reese Witherspoon",
+   "Cameron Diaz",
+   "Jennifer Aniston",
+   "Kate Hudson"
+  ],
+  "explain": "Reese Witherspoon interpretó a Elle Woods en Legally Blonde (Legalmente rubia), que se estrenó en EE. UU. el 13 de julio de 2001 (MGM; catálogo AFI; Box Office Mojo)."
+ },
+ {
+  "q": "Relaciona a cada cantante con su éxito.",
+  "left": [
+   "Bruno Mars",
+   "Dua Lipa",
+   "Harry Styles",
+   "Lizzo"
+  ],
+  "right": [
+   "About Damn Time",
+   "That's What I Like",
+   "Levitating",
+   "As It Was"
+  ],
+  "hint": {
+   "en": "Tap a singer, then their song, to pair them.",
+   "es": "Toca a un cantante y luego su canción para emparejarlos."
+  },
+  "explain": "Bruno Mars lanzó \"That's What I Like\" en 2017, \"Levitating\" de Dua Lipa salió en 2020, Harry Styles lanzó \"As It Was\" en 2022 y Lizzo lanzó \"About Damn Time\" en 2022 (Billboard; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -7144,7 +7235,9 @@ window.CONTENT_ES = {
    ]
   ],
   // 2026-12-18 (draft): Unscramble set 15.
-  [["COHETE","riddle","Deja una estela de fuego al despegar"],["HONESTO","riddle","No maquilla los hechos"],["TÍMIDO","riddle","Se queda atrás, sin dar el primer paso"],["PIANO","riddle","Ochenta y ocho piezas en blanco y negro"],["CAÑÓN","riddle","Tallado durante millones de años"],["VELOZ","riddle","Parpadeas y ya pasó"]]
+  [["COHETE","riddle","Deja una estela de fuego al despegar"],["HONESTO","riddle","No maquilla los hechos"],["TÍMIDO","riddle","Se queda atrás, sin dar el primer paso"],["PIANO","riddle","Ochenta y ocho piezas en blanco y negro"],["CAÑÓN","riddle","Tallado durante millones de años"],["VELOZ","riddle","Parpadeas y ya pasó"]],
+  // 2026-12-23 (locked by Luke): Unscramble set 16.
+  [["ANCLA","definition","Gancho pesado que evita que un barco se desplace"],["TERCIOPELO","definition","Tela suave con pelo corto y espeso"],["HALCÓN","definition","Ave de presa rápida, a veces entrenada para cazar"],["MOSAICO","definition","Imagen hecha con pequeñas piezas de azulejo o vidrio de colores"],["CIUDADELA","synonym","Fortaleza; plaza fuerte"],["VENTISCA","definition","Tormenta fuerte de nieve con mucho viento"]]
  ],
  "connections": [
   {
@@ -8030,4 +8123,12 @@ window.THINK_RIDDLES_ES["2026-12-22"] = {
   "aliases": ["escalones", "los escalones", "un escalon", "escalón"],
   "wrong": ["ascensor", "un ascensor", "elevador", "un elevador", "escalera mecanica", "escalera mecánica", "temperatura", "la temperatura", "edad", "el sol", "humo"],
   "explain": "Las escaleras. Puedes subirlas y bajarlas, pero las escaleras mismas nunca se mueven."
+};
+
+// 2026-12-23 locked by Luke: Think Fast part 1, chessboard guesstimate (250), then Rule Breaker (750).
+window.THINK_RIDDLES_ES["2026-12-23"] = {
+  "q": "Estimación: ¿Cuántas casillas tiene un tablero de ajedrez estándar?",
+  "unit": "casillas",
+  "source": "tablero de ajedrez estándar",
+  "explain": "Un tablero de ajedrez estándar es una cuadrícula de 8 por 8, así que tiene 64 casillas."
 };

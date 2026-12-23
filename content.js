@@ -1656,6 +1656,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-23 locked by Luke: The Alhambra, Granada, Spain; Ha Long Bay, Vietnam.
+{
+ "pins": [
+  {
+   "name": "The Alhambra, Granada, Spain",
+   "lat": 37.177,
+   "lon": -3.59
+  },
+  {
+   "name": "Ha Long Bay, Vietnam",
+   "lat": 20.9101,
+   "lon": 107.1839
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3606,6 +3623,41 @@ window.CONTENT = {
   ]
  ],
  "explain": "The Sega Genesis launched in North America on August 14, 1989 (Sega; GamesBeat). The Nintendo 64 launched in North America on September 29, 1996 (Nintendo; Wikipedia). The PlayStation 2 launched in North America on October 26, 2000 (Sony; Wikipedia). The Xbox 360 launched in North America on November 22, 2005 (Microsoft; Wikipedia). The Nintendo Wii launched in North America on November 19, 2006 (Nintendo; Wikipedia)."
+}
+,
+
+    // 2026-12-23 locked by Luke: Time Warp, theme "Summer blockbusters hit theaters".
+{
+ "type": "timeline",
+ "theme": "Summer blockbusters hit theaters",
+ "events": [
+  [
+   "👽",
+   "Independence Day hits theaters",
+   1996
+  ],
+  [
+   "🤖",
+   "Transformers hits theaters",
+   2007
+  ],
+  [
+   "🚀",
+   "Guardians of the Galaxy hits theaters",
+   2014
+  ],
+  [
+   "🛡️",
+   "Wonder Woman hits theaters",
+   2017
+  ],
+  [
+   "🥋",
+   "Shang-Chi and the Legend of the Ten Rings hits theaters",
+   2021
+  ]
+ ],
+ "explain": "Independence Day opened in the US on July 3, 1996 (20th Century Fox; Box Office Mojo). Transformers opened in the US on July 3, 2007 (Paramount; Wikipedia). Guardians of the Galaxy opened in the US on August 1, 2014 (Marvel Studios; Box Office Mojo). Wonder Woman opened in the US on June 2, 2017 (Warner Bros.). Shang-Chi and the Legend of the Ten Rings opened in the US on September 3, 2021 (Marvel Studios; Box Office Mojo)."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7315,6 +7367,91 @@ window.CONTENT = {
   "explain": "Usher broke through in the late 1990s with R&B hits including \"You Make Me Wanna...\" and \"Nice & Slow.\" His 2004 album Confessions produced the Billboard Hot 100 No. 1 hits \"Yeah!\", \"Burn,\" and \"Confessions Part II.\" He headlined the Super Bowl LVIII halftime show in Las Vegas in 2024 (Billboard; Recording Academy; NFL; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-23 locked by Luke: Spotlight. Q1 David Beckham career clues. Q2 Reese Witherspoon / Legally Blonde. Q3 singer and song pairs.
+[
+ {
+  "type": "reveal",
+  "kind": "celebrity",
+  "visual": "⚽",
+  "prompt": "Name this soccer star from his career clues.",
+  "clues": [
+   "He began his club career at Manchester United, won major trophies there, and later played for Real Madrid.",
+   "He captained England, became famous for bending free kicks, and later moved to the LA Galaxy.",
+   "His wife, Victoria, used to be a Spice Girl (Posh Spice), and he is a co-owner of Inter Miami."
+  ],
+  "answer": "David Beckham",
+  "accept": [
+   "David Beckham",
+   "Beckham",
+   "Dave Beckham",
+   "David Beckam",
+   "David Bekham",
+   "David Beckhamm",
+   "Sir David Beckham",
+   "David Robert Joseph Beckham"
+  ],
+  "exactOnly": [
+   "Beckham"
+  ],
+  "wrong": [
+   "odell beckham",
+   "odell beckham jr",
+   "odell beckham junior",
+   "victoria beckham",
+   "posh spice",
+   "cristiano ronaldo",
+   "lionel messi",
+   "wayne rooney",
+   "steven gerrard",
+   "frank lampard"
+  ],
+  "explain": "David Beckham began his senior career at Manchester United, where he won six Premier League titles and the 1999 Champions League, then played for Real Madrid and won La Liga. He captained England, was famous for bending free kicks, and later played for the LA Galaxy. He married Victoria Beckham, formerly Posh Spice, in 1999 and is a co-owner of Inter Miami (Manchester United; Real Madrid; England Football; MLS; Wikipedia)."
+ },
+ {
+  "type": "mc",
+  "visual": "🎬",
+  "q": "Which actress played Elle Woods, the fashion-loving student who follows her ex to Harvard Law, in Legally Blonde?",
+  "options": [
+   "Reese Witherspoon",
+   "Cameron Diaz",
+   "Jennifer Aniston",
+   "Kate Hudson"
+  ],
+  "a": 0,
+  "explain": "Reese Witherspoon starred as Elle Woods in Legally Blonde, which opened in the US on July 13, 2001 (MGM; AFI Catalog; Box Office Mojo)."
+ },
+ {
+  "type": "match",
+  "kind": "singer",
+  "visual": "🎵",
+  "q": "Match each singer to their hit song.",
+  "left": [
+   "Bruno Mars",
+   "Dua Lipa",
+   "Harry Styles",
+   "Lizzo"
+  ],
+  "right": [
+   "About Damn Time",
+   "That's What I Like",
+   "Levitating",
+   "As It Was"
+  ],
+  "pairs": [
+   1,
+   2,
+   3,
+   0
+  ],
+  "hint": {
+   "en": "Tap a singer, then their song, to pair them.",
+   "es": "Toca a un cantante y luego su canción para emparejarlos."
+  },
+  "explain": "Bruno Mars released \"That's What I Like\" in 2017, Dua Lipa's \"Levitating\" came out in 2020, Harry Styles released \"As It Was\" in 2022, and Lizzo released \"About Damn Time\" in 2022 (Billboard; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -7497,7 +7634,40 @@ window.CONTENT = {
       "riddle",
       "Blink and it's gone"
      ]
-    ]
+    ],
+    // 2026-12-23 locked by Luke: Unscramble set 16.
+[
+ [
+  "ANCHOR",
+  "definition",
+  "A heavy hook that keeps a ship from drifting"
+ ],
+ [
+  "VELVET",
+  "definition",
+  "A soft fabric with a short, thick pile"
+ ],
+ [
+  "FALCON",
+  "definition",
+  "A fast bird of prey, sometimes trained to hunt"
+ ],
+ [
+  "MOSAIC",
+  "definition",
+  "A picture made from small pieces of colored tile or glass"
+ ],
+ [
+  "CITADEL",
+  "synonym",
+  "A fortress; a stronghold"
+ ],
+ [
+  "BLIZZARD",
+  "definition",
+  "A severe snowstorm with strong wind"
+ ]
+]
   ],
   wordBridge: [
     [ ["HOT", "HOUSE", "DOG"], ["OVER", "PHONE", "HEAD"], ["SUN", "HOUSE", "LIGHT"], ["LAND", "DOWN", "MARK"], ["FOOT", "POINT", "BALL"], ["TOOTH", "POCKET", "PICK"] ],
@@ -9454,6 +9624,8 @@ window.DAY_OVERRIDES["2026-12-20"] = {"worldRush":86,"history":87,"sports":85,"c
 window.DAY_OVERRIDES["2026-12-21"] = {"worldRush":87,"history":88,"sports":86,"oddOneOut":17};
 // 2026-12-22 locked by Luke: World Rush (The Alamo, San Antonio; Kingston, Jamaica), Time Warp ("Video game consoles take off"), Spotlight (Justin Jefferson, Disney Channel stars, Usher), Word Nerd Anagram Rush (BREATH, set 18; 1,000 at 60% raw). Think Fast is the stairs riddle (250, THINK_RIDDLES) + Crowd Guess (750; scheduled in crowd-guess.js).
 window.DAY_OVERRIDES["2026-12-22"] = {"worldRush":88,"history":89,"sports":87,"anagram":18};
+// 2026-12-23 locked by Luke: World Rush (The Alhambra, Granada; Ha Long Bay, Vietnam), Time Warp ("Summer blockbusters hit theaters"), Spotlight (David Beckham, Reese Witherspoon, singer and song pairs), Word Nerd Unscramble (ANCHOR, VELVET, FALCON, MOSAIC, CITADEL, BLIZZARD). Think Fast is the chessboard guesstimate (250, THINK_RIDDLES) + Rule Breaker (750; scheduled in rule-breaker.js).
+window.DAY_OVERRIDES["2026-12-23"] = {"worldRush":89,"history":90,"sports":88,"wordFlip":16};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
@@ -9602,6 +9774,23 @@ window.THINK_RIDDLES["2026-12-22"] = {
   "aliases": ["flight of stairs", "a flight of stairs", "stair case", "stair way"],
   "wrong": ["elevator", "an elevator", "escalator", "an escalator", "temperature", "the temperature", "age", "your age", "smoke", "the sun", "a mountain", "prices"],
   "explain": "Stairs. You can go up and down them, but the stairs themselves never move."
+};
+// 2026-12-23 locked by Luke: Think Fast part 1 is the chessboard guesstimate (250). Part 2 is Rule Breaker (750).
+window.THINK_RIDDLES["2026-12-23"] = {
+  "part": "guesstimate",
+  "pts": 250,
+  "q": "Guesstimate: How many squares are on a standard chessboard?",
+  "answer": 64,
+  "unit": "squares",
+  "min": 0,
+  "max": 128,
+  "step": 1,
+  "start": 0,
+  "typed": true,
+  "fullWithinPct": 5,
+  "zeroAt": 60,
+  "source": "standard chessboard",
+  "explain": "A standard chessboard is an 8-by-8 grid, so it has 64 squares."
 };
 // 2026-12-21 locked by Luke: Think Fast part 1 is the octopus guesstimate (250). Part 2 is Harbor Pier Spot the Difference (750).
 window.THINK_RIDDLES["2026-12-21"] = {

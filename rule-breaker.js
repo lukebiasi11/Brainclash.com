@@ -28,16 +28,19 @@
   const ROUND = { circle: 1 }; // a round shape is a circle. A heart is its own shape.
   const CORNERED = { square: 1, triangle: 1, star: 1 };
   const INK = {
-    red: { fill: "#e10600", stroke: "#9a0400" },
-    blue: { fill: "#1565e0", stroke: "#0c3f96" },
-    yellow: { fill: "#f5c400", stroke: "#8a6d00" },
-    green: { fill: "#1b8a3e", stroke: "#0d5a26" }
+    red: { fill: "#e63946", stroke: "#9f1239", gloss: "#ff8a93" },
+    blue: { fill: "#2563eb", stroke: "#1e3a8a", gloss: "#93c5fd" },
+    yellow: { fill: "#f59e0b", stroke: "#b45309", gloss: "#fde68a" },
+    green: { fill: "#10b981", stroke: "#047857", gloss: "#6ee7b7" }
   };
   const R = { sm: 12, md: 20, lg: 36 };
   // Rule Breaker alone is Think Fast on Dec 16 (1,000 = 100 / 150 / 200 / 250 / 300, five rounds, no riddle). slot2 is 0: there is no second game.
   const DAY_SCORE = {
     "2026-12-16": { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null }
   };
+  // Wednesday 2026-12-23: four clean rounds worth 750 after the chessboard guesstimate. Dec 16 keeps its own five-round game.
+  const DAY_SCORE_23 = { rounds: [100, 150, 200, 300], slot2: 0, cap: 750, dayTotal: null };
+  const TIERS_23 = ["easy", "medium", "medium-hard", "hard"];
   const ROUND_SECS = 25; // Luke, Dec 15, 10:17 PM: 25 seconds per round.
   const TIERS = ["easy", "medium", "medium-hard", "medium-hard", "hard"];
   const TIER_EN = { easy: "Easy", medium: "Medium", "medium-hard": "Medium-hard", hard: "Hard" };
@@ -87,8 +90,26 @@
   // New round 3 (Luke, Dec 15): size and position, no direction or dots.
   function biggerOnTop(c) { return !!c && c.layout === "stack" && SIZE_RANK[c.a.size] > SIZE_RANK[c.b.size]; }
   function sameDirectionAndSameDots(c) { return sameDirection(c) && (c.a.dots || 0) === (c.b.dots || 0); }
+  // Wednesday preview rules. Clean Dec 16 vocabulary only: shape, color, fill, size, layout, facing, inner dots.
+  function sameColorOneFilled(c) { return !!c && c.a.color === c.b.color && c.a.fill !== c.b.fill; }
+  function largerHasMoreDots(c) {
+    if (!c || c.a.size === c.b.size) return false;
+    const big = SIZE_RANK[c.a.size] > SIZE_RANK[c.b.size] ? c.a : c.b;
+    const small = big === c.a ? c.b : c.a;
+    return (big.dots || 0) > (small.dots || 0);
+  }
+  // Side by side, left shape points right and right shape points left. A heart points down at rot 0,
+  // so heart rot 270 faces right and heart rot 90 faces left. A triangle or star faces right at rot 90 and left at rot 270.
+  function facingEachOther(c) {
+    if (!c || c.layout !== "row" || !POINTED[c.a.shape] || !POINTED[c.b.shape]) return false;
+    return facing(c.a) === 90 && facing(c.b) === 270;
+  }
+  function smallerFilledOnLargerOutline(c) {
+    return !!c && c.layout === "stack" && SIZE_RANK[c.a.size] < SIZE_RANK[c.b.size] && !!c.a.fill && !c.b.fill;
+  }
   const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound,
-    sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, topOutlineBottomFilled: topOutlineBottomFilled, sameDirectionAndSameDots: sameDirectionAndSameDots };
+    sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, topOutlineBottomFilled: topOutlineBottomFilled, sameDirectionAndSameDots: sameDirectionAndSameDots,
+    sameColorOneFilled: sameColorOneFilled, largerHasMoreDots: largerHasMoreDots, facingEachOther: facingEachOther, smallerFilledOnLargerOutline: smallerFilledOnLargerOutline };
 
   // Fresh rules (not the ones already played: red on top / blue below, same shape,
   // top filled / bottom outline, side by side in different colors, cornered left / round right).
@@ -176,6 +197,74 @@
     }
   ];
 
+  // Wednesday 2026-12-23 preview rounds. None of these rules is a Dec 16 rule.
+  const ROUNDS_23 = [
+    {
+      id: "same-color-one-filled", rule: "sameColorOneFilled", tier: "easy",
+      explain: { en: "Both shapes are the same color, with one filled and one outline.", es: "Las dos figuras son del mismo color, una rellena y otra de contorno." },
+      examples: [
+        card("row", piece("circle", true, "red", "md"), piece("square", false, "red", "lg")),
+        card("stack", piece("triangle", false, "blue", "lg"), piece("heart", true, "blue", "sm")),
+        card("row", piece("star", true, "green", "sm"), piece("circle", false, "green", "md"))
+      ],
+      options: [
+        card("row", piece("heart", true, "yellow", "md"), piece("square", true, "yellow", "lg")),
+        card("stack", piece("circle", false, "blue", "md"), piece("star", true, "blue", "lg")),
+        card("row", piece("triangle", true, "red", "lg"), piece("heart", false, "green", "md")),
+        card("stack", piece("square", false, "red", "sm"), piece("circle", false, "red", "lg"))
+      ],
+      answer: 1
+    },
+    {
+      id: "larger-more-dots", rule: "largerHasMoreDots", tier: "medium",
+      explain: { en: "The larger shape has more dots than the smaller shape.", es: "La figura más grande tiene más puntos que la figura más chica." },
+      examples: [
+        card("row", piece("circle", true, "red", "lg", 0, 3), piece("square", false, "blue", "sm", 0, 1)),
+        card("stack", piece("triangle", false, "green", "sm", 0, 0), piece("heart", true, "yellow", "lg", 0, 2)),
+        card("row", piece("star", true, "blue", "md", 0, 1), piece("circle", false, "red", "lg", 0, 3))
+      ],
+      options: [
+        card("row", piece("square", false, "yellow", "lg", 0, 1), piece("circle", true, "green", "md", 0, 2)),
+        card("stack", piece("heart", true, "blue", "md", 0, 2), piece("triangle", false, "red", "lg", 0, 2)),
+        card("row", piece("circle", true, "red", "lg", 0, 0), piece("square", false, "blue", "sm", 0, 1)),
+        card("stack", piece("circle", false, "green", "lg", 0, 3), piece("square", true, "yellow", "sm", 0, 0))
+      ],
+      answer: 3
+    },
+    {
+      id: "facing-each-other", rule: "facingEachOther", tier: "medium-hard",
+      explain: { en: "Side by side, the two shapes point toward each other.", es: "Lado a lado, las dos figuras apuntan una hacia la otra." },
+      examples: [
+        card("row", piece("triangle", true, "red", "md", 90), piece("star", false, "blue", "lg", 270)),
+        card("row", piece("heart", false, "green", "lg", 270), piece("triangle", true, "yellow", "md", 270)),
+        card("row", piece("star", true, "blue", "sm", 90), piece("heart", true, "red", "md", 90))
+      ],
+      options: [
+        card("row", piece("triangle", false, "yellow", "lg", 90), piece("heart", true, "blue", "md", 90)),
+        card("row", piece("star", true, "red", "md", 270), piece("triangle", false, "green", "lg", 90)),
+        card("row", piece("heart", true, "green", "md", 270), piece("star", false, "yellow", "lg", 90)),
+        card("stack", piece("triangle", true, "blue", "md", 180), piece("heart", false, "red", "lg", 0))
+      ],
+      answer: 0
+    },
+    {
+      id: "smaller-filled-on-larger-outline", rule: "smallerFilledOnLargerOutline", tier: "hard",
+      explain: { en: "Stacked vertically, the smaller shape is filled and sits on top of the larger outline shape.", es: "Apiladas, la figura más chica está rellena y va encima de la figura más grande de contorno." },
+      examples: [
+        card("stack", piece("circle", true, "red", "sm"), piece("square", false, "blue", "lg")),
+        card("stack", piece("triangle", true, "green", "md"), piece("heart", false, "yellow", "lg")),
+        card("stack", piece("star", true, "blue", "sm"), piece("circle", false, "red", "md"))
+      ],
+      options: [
+        card("stack", piece("square", true, "yellow", "lg"), piece("circle", false, "red", "sm")),
+        card("stack", piece("heart", false, "blue", "sm"), piece("triangle", true, "green", "lg")),
+        card("stack", piece("circle", true, "green", "sm"), piece("star", false, "yellow", "lg")),
+        card("row", piece("triangle", true, "red", "sm"), piece("square", false, "blue", "lg"))
+      ],
+      answer: 2
+    }
+  ];
+
   // Directions card before round 1 (Luke, Dec 15, 9:50 PM): a worked example with a very simple rule.
   // It is not a round and never scores. Its pictures are not used in any round.
   const DEMO = {
@@ -199,13 +288,14 @@
     return { rule: es ? DEMO.rule.es : DEMO.rule.en, why: es ? DEMO.why.es : DEMO.why.en, examples: DEMO.examples, options: DEMO.options, answer: DEMO.answer };
   }
 
-  function on(key) { return !!DAY_SCORE[key]; }
-  function specFor(key) { return DAY_SCORE[key] || null; }
+  function on(key) { return key === DAY || key === "2026-12-23"; }
+  function specFor(key) { return key === DAY ? DAY_SCORE[DAY] : key === "2026-12-23" ? DAY_SCORE_23 : null; }
+  function roundsFor(key) { return key === "2026-12-23" ? ROUNDS_23 : ROUNDS; }
   function plan(key, lang) {
     const spec = specFor(key);
     if (!spec) return null;
     const es = lang === "es";
-    const rounds = ROUNDS.map((r, i) => ({
+    const rounds = roundsFor(key).map((r, i) => ({
       id: r.id, rule: r.rule, tier: r.tier,
       tierName: es ? TIER_ES[r.tier] : TIER_EN[r.tier],
       pts: spec.rounds[i],
@@ -385,7 +475,9 @@
         d.setAttribute("cy", (cy + dy).toFixed(1));
         d.setAttribute("r", dr.toFixed(1));
         d.setAttribute("class", "rb-dot");
-        d.setAttribute("fill", p.fill ? "#ffffff" : INK[p.color].stroke);
+        d.setAttribute("fill", p.fill ? "#ffffff" : INK[p.color].fill);
+        d.setAttribute("stroke", p.fill ? INK[p.color].stroke : "#fffaf3");
+        d.setAttribute("stroke-width", "1.6");
         g.append(d);
       }
     }
@@ -403,15 +495,16 @@
     if (p.shape === "circle") { el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r); }
     else if (p.shape === "square") {
       el.setAttribute("x", cx - r); el.setAttribute("y", cy - r);
-      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", 3);
+      el.setAttribute("width", r * 2); el.setAttribute("height", r * 2); el.setAttribute("rx", Math.max(4, r * 0.28));
     } else if (p.shape === "triangle") {
       el.setAttribute("points", triangleCoords(cx, cy, r).map(pt => pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" "));
     } else if (p.shape === "star") el.setAttribute("points", starPoints(cx, cy, r));
     else el.setAttribute("d", heartPath(cx, cy, r));
-    el.setAttribute("fill", p.fill ? ink.fill : "#ffffff");
+    el.setAttribute("fill", p.fill ? ink.fill : "#fffdf8");
     el.setAttribute("stroke", p.fill ? ink.stroke : ink.fill);
-    el.setAttribute("stroke-width", p.fill ? "2.5" : "4");
+    el.setAttribute("stroke-width", p.fill ? "2.4" : "3.6");
     el.setAttribute("stroke-linejoin", "round");
+    el.setAttribute("stroke-linecap", "round");
     return el;
   }
   // Neutral generated picture. No image file. Returns null outside a browser.
@@ -529,11 +622,35 @@
         if (optHits.length === 1 && !P(r.options[r.answer])) bad(tag + " alternative " + name + " picks a wrong option only");
       });
     });
+    // Wednesday preview rounds use their own four-round score and must not change the Dec 16 audit above.
+    const seen23 = {};
+    ROUNDS_23.forEach((r, i) => {
+      const tag = "dec23 round " + (i + 1);
+      if (r.tier !== TIERS_23[i]) bad(tag + " tier");
+      if (!RULES[r.rule]) bad(tag + " missing rule");
+      if (!r.explain || !r.explain.en || !r.explain.es) bad(tag + " needs EN and ES explanation");
+      else if (/[0-9]/.test(r.explain.en + r.explain.es)) bad(tag + " explanation has a digit");
+      if (!Array.isArray(r.examples) || r.examples.length !== 3) bad(tag + " needs 3 examples");
+      if (!Array.isArray(r.options) || r.options.length !== 4) bad(tag + " needs 4 options");
+      const cards = (r.examples || []).concat(r.options || []);
+      cards.forEach((c, j) => {
+        if (!validCard(c)) bad(tag + " card " + j + " is not two simple shapes");
+        [c.a, c.b].forEach(p => { if (p && p.pattern) bad(tag + " uses a pattern"); });
+      });
+      cards.map(cardKey).forEach((k, j) => { if (seen23[k]) bad(tag + " repeats a picture also used in " + seen23[k]); else seen23[k] = tag + "#" + j; });
+      const pred = RULES[r.rule];
+      if (pred && r.examples && r.options) {
+        if (!r.examples.every(pred)) bad(tag + " an example breaks the rule");
+        const hits = r.options.filter(pred);
+        if (hits.length !== 1 || !pred(r.options[r.answer])) bad(tag + " must have exactly one matching option");
+      }
+    });
+    if (!DAY_SCORE_23 || DAY_SCORE_23.rounds.join() !== "100,150,200,300" || DAY_SCORE_23.cap !== 750) bad("dec23 score must be 100 / 150 / 200 / 300");
     return problems;
   }
 
   const api = {
-    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
+    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, ROUNDS_23: ROUNDS_23, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
     ROUND_SECS: ROUND_SECS, on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
     describe: describe, svg: svg, demo: demo, DEMO: DEMO, audit: audit, cardKey: cardKey, WORD: WORD
   };
