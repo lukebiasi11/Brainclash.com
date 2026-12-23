@@ -61,6 +61,8 @@ function reactionTapDay(key) {
 function eagleDay(key) {
   // Tuesday 2026-12-22 is Crowd Guess, so Track the Dot stays off that day.
   if (key === "2026-12-22") return false;
+  // Wednesday preview uses Reaction Tap; live Wednesday still follows EagleEye.
+  if (key === "2026-12-23" && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return false;
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
@@ -498,6 +500,8 @@ function baseDailySet(dayKey) {
   applyDraftDec21(dayKey, set);
   // Tuesday 2026-12-22 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-22 and admin.html.
   applyDraftDec22(dayKey, set);
+  // Unapproved Wednesday 2026-12-23 draft. Live play never takes this path: only ?preview=2026-12-23, or admin.html.
+  applyDraftDec23(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -534,6 +538,21 @@ function applyDraftDec22(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-22");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-22");
   set.anagram = stampDraft(D.en.anagram, null, "2026-12-22");
+  return set;
+}
+function draftDec23On(dayKey) {
+  if (dayKey !== "2026-12-23" || typeof window === "undefined" || !window.DRAFT_DEC23) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-23\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec23(dayKey, set) {
+  if (!draftDec23On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC23;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-23");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-23");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-23");
+  set.wordFlip = stampDraft(D.en.wordFlip, D.es.wordFlip, "2026-12-23");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -3322,6 +3341,8 @@ function runCityGame(plan, part1Earned) {
 }
 function thinkFastReaction() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
+  // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to Reaction Tap (no part 1). Inert without ?preview=.
+  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runReactionGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runReactionGame(plan, earned));
   // Dec 18 draft: Think Fast is only Reaction Tap (1,000). It opens on the Reaction Tap directions card, and Start goes
   // straight into the game, like the Dec 17 Memory Match directions card.
