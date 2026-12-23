@@ -32,34 +32,39 @@
       {
         type: "reveal",
         kind: "celebrity",
-        visual: "🏀",
-        prompt: "Name this basketball star from her career clues.",
+        visual: "⚽",
+        prompt: "Name this soccer star from his career clues.",
         clues: [
-          "She starred at South Carolina and was named Most Outstanding Player of the 2017 Final Four.",
-          "Las Vegas took her first overall in the 2018 WNBA Draft, and she was Rookie of the Year.",
-          "She has won multiple WNBA MVP awards and led the Aces to league titles."
+          "He began his club career at Manchester United, won major trophies there, and later played for Real Madrid.",
+          "He captained England, became famous for bending free kicks, and later moved to the LA Galaxy.",
+          "He is married to Victoria Beckham, known as Posh Spice, and is a co-owner of Inter Miami."
         ],
-        answer: "A'ja Wilson",
+        answer: "David Beckham",
         accept: [
-          "A'ja Wilson",
-          "Aja Wilson",
-          "Aja",
-          "A'ja",
-          "Aja Willson",
-          "Aja Wilsen",
-          "Asia Wilson"
+          "David Beckham",
+          "Beckham",
+          "David",
+          "Dave Beckham",
+          "David Beckam",
+          "David Bekham",
+          "David Beckhamm",
+          "Sir David Beckham",
+          "David Robert Joseph Beckham"
         ],
-        exactOnly: ["Aja", "A'ja"],
+        exactOnly: ["David", "Beckham"],
         wrong: [
-          "breanna stewart",
-          "diana taurasi",
-          "sue bird",
-          "caitlin clark",
-          "candace parker",
-          "wilson",
-          "aja wilson's mom"
+          "odell beckham",
+          "odell beckham jr",
+          "odell beckham junior",
+          "victoria beckham",
+          "posh spice",
+          "cristiano ronaldo",
+          "lionel messi",
+          "wayne rooney",
+          "steven gerrard",
+          "frank lampard"
         ],
-        explain: "A'ja Wilson led South Carolina to the 2017 NCAA title and was named Final Four Most Outstanding Player. The Las Vegas Aces drafted her first overall in 2018, and she was Rookie of the Year. She has won multiple WNBA MVP awards and championships with the Aces (NCAA.com; WNBA; Las Vegas Aces)."
+        explain: "David Beckham began his senior career at Manchester United, where he won six Premier League titles and the 1999 Champions League, then played for Real Madrid and won La Liga. He captained England, was famous for bending free kicks, and later played for the LA Galaxy. He married Victoria Beckham, formerly Posh Spice, in 1999 and is a co-owner of Inter Miami (Manchester United; Real Madrid; England Football; MLS; Wikipedia)."
       },
       {
         type: "mc",
@@ -126,13 +131,13 @@
     },
     sports: [
       {
-        prompt: "Identifica a esta estrella del baloncesto por las pistas de su carrera.",
+        prompt: "Identifica a esta estrella del fútbol por las pistas de su carrera.",
         clues: [
-          "Brilló en South Carolina y fue nombrada la jugadora más destacada del Final Four de 2017.",
-          "Las Vegas la eligió primera en el draft de la WNBA de 2018, y fue la novata del año.",
-          "Ha ganado varios premios MVP de la WNBA y llevó a las Aces a títulos de la liga."
+          "Empezó su carrera en el Manchester United, ganó títulos importantes allí y después jugó en el Real Madrid.",
+          "Fue capitán de Inglaterra, se hizo famoso por sus tiros libres con curva y más tarde pasó al LA Galaxy.",
+          "Está casado con Victoria Beckham, conocida como Posh Spice, y es copropietario del Inter Miami."
         ],
-        explain: "A'ja Wilson llevó a South Carolina al título de la NCAA de 2017 y fue nombrada la jugadora más destacada del Final Four. Las Vegas Aces la eligieron primera en el draft de 2018, y fue la novata del año. Ha ganado varios premios MVP de la WNBA y campeonatos con las Aces (NCAA.com; WNBA; Las Vegas Aces)."
+        explain: "David Beckham empezó su carrera profesional en el Manchester United, donde ganó seis títulos de la Premier League y la Champions League de 1999, y después jugó en el Real Madrid y ganó La Liga. Fue capitán de Inglaterra, se hizo famoso por sus tiros libres con curva y más tarde jugó en el LA Galaxy. Se casó con Victoria Beckham, antes Posh Spice, en 1999 y es copropietario del Inter Miami (Manchester United; Real Madrid; England Football; MLS; Wikipedia)."
       },
       {
         q: "¿Qué actriz interpretó a Elle Woods, la estudiante amante de la moda que sigue a su ex a la facultad de Derecho de Harvard, en Legally Blonde?",

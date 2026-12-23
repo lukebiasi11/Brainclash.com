@@ -47,7 +47,7 @@ t("DAY_OVERRIDES still has no Wednesday pin", live.DAY_OVERRIDES[D] == null, tru
 const set = preview.BCDaily.getDailySet(D);
 t("preview Wednesday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "The Alhambra, Granada, Spain@37.177,-3.59 | Ha Long Bay, Vietnam@20.9101,107.1839");
 t("preview timeline years and theme", [set.history.theme, set.history.events.map(e => e[2]).join(), set.history.events.map(e => e[1]).join(" | ")].join(" || "), "Summer blockbusters hit theaters || 1996,2007,2014,2017,2021 || Independence Day hits theaters | Transformers hits theaters | Guardians of the Galaxy hits theaters | Wonder Woman hits theaters | Shang-Chi and the Legend of the Ten Rings hits theaters");
-t("preview Spotlight 1 is A'ja Wilson", [set.sports[0].type, set.sports[0].answer, set.sports[0].clues.length].join(" | "), "reveal | A'ja Wilson | 3");
+t("preview Spotlight 1 is David Beckham", [set.sports[0].type, set.sports[0].visual, set.sports[0].answer, set.sports[0].clues.length, set.sports[0].prompt, set.sports[0].clues[0], set.sports[0].clues[2]].join(" | "), "reveal | ⚽ | David Beckham | 3 | Name this soccer star from his career clues. | He began his club career at Manchester United, won major trophies there, and later played for Real Madrid. | He is married to Victoria Beckham, known as Posh Spice, and is a co-owner of Inter Miami.");
 t("preview Spotlight 2 is Reese Witherspoon", [set.sports[1].type, set.sports[1].options[set.sports[1].a], set.sports[1].q].join(" | "), "mc | Reese Witherspoon | Which actress played Elle Woods, the fashion-loving student who follows her ex to Harvard Law, in Legally Blonde?");
 t("preview Spotlight 3 matches singers to songs", [set.sports[2].type, set.sports[2].left.join(" | "), set.sports[2].right[set.sports[2].pairs[0]], set.sports[2].right[set.sports[2].pairs[1]], set.sports[2].right[set.sports[2].pairs[2]], set.sports[2].right[set.sports[2].pairs[3]]].join(" || "), "match || Bruno Mars | Dua Lipa | Harry Styles | Lizzo || That's What I Like || Levitating || As It Was || About Damn Time");
 t("preview Word Nerd is Unscramble, the day after Anagram Rush", [set.wordGame.id, set.wordFlip.map(w => w[0]).join(",")].join(" | "), "flip | ANCHOR,VELVET,FALCON,MOSAIC,CITADEL,BLIZZARD");
@@ -55,19 +55,19 @@ t("preview Think Fast is the chessboard guesstimate plus Reaction Tap, not Crowd
 t("preview does not reuse the Mount Rushmore nose guesstimate", /Rushmore|nose/i.test(preview.ThinkRiddle.plan(D, "en").guess.q), false);
 
 const setEs = previewEs.BCDaily.getDailySet(D);
-t("Spanish preview pins, theme, Spotlight, Unscramble and guesstimate", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].prompt, setEs.sports[1].q, setEs.sports[2].left[3], setEs.wordFlip[0][0], previewEs.ThinkRiddle.plan(D, "es").guess.q].join(" | "), "La Alhambra, Granada, España | Bahía de Ha Long, Vietnam | Éxitos de verano en el cine | Identifica a esta estrella del baloncesto por las pistas de su carrera. | ¿Qué actriz interpretó a Elle Woods, la estudiante amante de la moda que sigue a su ex a la facultad de Derecho de Harvard, en Legally Blonde? | Lizzo | ANCLA | Estimación: ¿Cuántas casillas tiene un tablero de ajedrez estándar?");
+t("Spanish preview pins, theme, Spotlight, Unscramble and guesstimate", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].prompt, setEs.sports[0].clues[2], setEs.sports[1].q, setEs.sports[2].left[3], setEs.wordFlip[0][0], previewEs.ThinkRiddle.plan(D, "es").guess.q].join(" | "), "La Alhambra, Granada, España | Bahía de Ha Long, Vietnam | Éxitos de verano en el cine | Identifica a esta estrella del fútbol por las pistas de su carrera. | Está casado con Victoria Beckham, conocida como Posh Spice, y es copropietario del Inter Miami. | ¿Qué actriz interpretó a Elle Woods, la estudiante amante de la moda que sigue a su ex a la facultad de Derecho de Harvard, en Legally Blonde? | Lizzo | ANCLA | Estimación: ¿Cuántas casillas tiene un tablero de ajedrez estándar?");
 t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "37.177 | 107.1839 | 1996,2007,2014,2017,2021");
 t("Spanish live Wednesday stays the fallback Mumbai pin", liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, live.BCDaily.getDailySet(D).worldRush.pins[0].name === "Mumbai, India" ? liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name : "unexpected");
 
 const A = preview.Answers;
 const opts = { aliases: set.sports[0].accept, exactOnly: set.sports[0].exactOnly, q: set.sports[0].prompt, person: true, wrong: set.sports[0].wrong };
-t("A'ja Wilson answers: full name, no apostrophe, and a close misspelling", ["A'ja Wilson", "Aja Wilson", "aja wilson", "Aja Willson"].map(s => !!A.checkAnswer(s, [set.sports[0].answer], opts)), [true, true, true, true]);
-t("A'ja Wilson rejects a nearby wrong name", !!A.checkAnswer("Breanna Stewart", [set.sports[0].answer], opts), false);
+t("David Beckham answers: full name, surname, and a close misspelling", ["David Beckham", "Beckham", "david beckham", "David Beckam", "Dave Beckham"].map(s => !!A.checkAnswer(s, [set.sports[0].answer], opts)), [true, true, true, true, true]);
+t("David Beckham rejects Odell Beckham Jr. and a nearby wrong name", ["Odell Beckham Jr.", "Cristiano Ronaldo", "Victoria Beckham"].map(s => !!A.checkAnswer(s, [set.sports[0].answer], opts)), [false, false, false]);
 
 t("admin.html serves the Wednesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.ReactionTap.on(D), admin.EagleEye.on(D)].join(" | "), "The Alhambra, Granada, Spain | guesstimate | true | false");
 t("index loads the Wednesday draft after the Tuesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec23.js?v=dec23a") && index.indexOf("draft-dec23.js") > index.indexOf("draft-dec22.js") && index.indexOf("draft-dec23.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec23.js?v=dec23b") && index.indexOf("draft-dec23.js") > index.indexOf("draft-dec22.js") && index.indexOf("draft-dec23.js") < index.indexOf("app.js?");
 })(), true);
 t("Tuesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec22.js?v=dec22b"), true);
 
