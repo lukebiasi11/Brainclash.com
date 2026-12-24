@@ -2105,6 +2105,81 @@ function orderQuestion(body, q, value, seconds, done) {
 
 // Partial credit: match-records scores round(value × correct/n), e.g. 1/4 of 400 = 100.
 const PARTIAL_MATCH = true;
+// Pick-all-that-apply. Each option is one decision: tap it when it belongs, leave it when it does not.
+// Partial credit matches match questions: round(value × correct decisions / option count). Timeout scores 0.
+function multiPickScore(selected, answers, n, value) {
+  const want = new Set(Array.isArray(answers) ? answers : []);
+  const got = new Set(Array.isArray(selected) ? selected : []);
+  let good = 0;
+  for (let i = 0; i < n; i++) if (got.has(i) === want.has(i)) good++;
+  return { good: good, n: n, pts: n ? Math.round(value * good / n) : 0, exact: n > 0 && good === n };
+}
+if (typeof window !== "undefined") window.BCMulti = { score: multiPickScore };
+function multiQuestion(body, q, value, seconds, done) {
+  const options = (q.options || []).slice();
+  const answers = (q.answers || []).slice();
+  const n = options.length;
+  const want = new Set(answers);
+  if (q.visual) body.append(h("div", { class: "visual" }, q.visual));
+  body.append(h("p", { class: "prompt" }, showText(q.q)));
+  body.append(h("p", { class: "drag-hint" }, questionHint(q, "Tap every correct answer, then tap Submit.")));
+  let order = seededOrder(n, session.key + "|multi|" + qText(q.q));
+  if (order.every((v, i) => v === i) && n > 1) order = seededOrder(n, session.key + "|multi|" + qText(q.q) + "|reshuffle");
+  if (order.every((v, i) => v === i) && n > 1) { const o = order.slice(); [o[0], o[n - 1]] = [o[n - 1], o[0]]; order = o; }
+  const picked = new Set();
+  let locked = false;
+  const opts = h("div", { class: "options multi-options", role: "group", "aria-label": showText(q.q) });
+  const buttons = order.map(i => {
+    const b = h("button", { class: "opt multi-opt", type: "button", "aria-pressed": "false" }, showText(options[i]));
+    b.dataset.idx = String(i);
+    b.onclick = () => {
+      if (locked) return;
+      if (picked.has(i)) picked.delete(i); else picked.add(i);
+      const on = picked.has(i);
+      b.classList.toggle("multi-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    };
+    opts.append(b);
+    return b;
+  });
+  body.append(opts);
+  const bar = actionBar(body);
+  const btn = h("button", { class: "btn primary big", type: "button", onclick: () => submit(false) }, tr("Submit"));
+  bar.append(btn);
+  const timer = seconds ? Timer(seconds, () => submit(false, true), body.parentNode.querySelector(".game-head")) : null;
+  function mark(el, kind) {
+    el.disabled = true;
+    el.classList.remove("multi-on");
+    el.classList.add(kind);
+    let markEl = el.querySelector(":scope > .ans-ico");
+    if (!markEl) { markEl = h("span", { class: "ans-ico", "aria-hidden": "true" }); el.prepend(markEl); }
+    markEl.textContent = kind === "wrong" ? "✗" : "✓";
+  }
+  function submit(skipped, timedOut) {
+    if (locked) return;
+    locked = true;
+    timer && timer.stop();
+    btn.remove();
+    body.querySelector(".drag-hint")?.remove();
+    const scored = multiPickScore([...picked], answers, n, value);
+    let pts = 0;
+    if (!skipped && !timedOut) pts = scored.pts;
+    buttons.forEach(b => {
+      const i = +b.dataset.idx;
+      const should = want.has(i), did = picked.has(i);
+      if (did && should) mark(b, "right");
+      else if (did && !should) mark(b, "wrong");
+      else if (!did && should) mark(b, "multi-miss");
+      else { b.disabled = true; b.classList.add("multi-left"); }
+    });
+    const correct = answers.map(i => showText(options[i])).join(", ");
+    body.append(h("p", { class: "muted order-reveal" }, tr("Correct: ") + correct));
+    if (q.explain) body.append(h("p", { class: "muted tf-explain" }, showText(q.explain)));
+    const msg = timedOut ? tr("Time's up. +0") : scored.exact ? tr("Correct! +{0}", pts) : pts > 0 ? tr("{0}/{1} correct → +{2}", scored.good, n, pts) : tr("Not quite. +0");
+    feedback(body, scored.exact && !timedOut ? true : pts > 0 ? null : false, msg);
+    done(pts);
+  }
+}
 // Q3 bracket: who-beat-who — single matchup (two nicknames). Spec allows a "small bracket"; samples are one fork.
 function bracketQuestion(body, q, value, seconds, done) {
   const teams = (q.matchup || q.options || []).slice(0, 2);
@@ -2792,6 +2867,7 @@ function sports() {
     else if (t === "order") orderQuestion(body, q, vals[i], SPORTS_SECONDS, after);
     else if (t === "bracket") bracketQuestion(body, q, vals[i], SPORTS_SECONDS, after);
     else if (t === "match") matchQuestion(body, q, vals[i], SPORTS_SECONDS, after);
+    else if (t === "multi") multiQuestion(body, q, vals[i], SPORTS_SECONDS, after);
     else if (t === "guess") guessQuestion(body, q, vals[i], SPORTS_SECONDS, after, { timeoutZero: true });
     else if (t === "mc") mcQuestion(body, q.q, q.options, q.a, vals[i], SPORTS_SECONDS, after, q.img ? sportsArt(q.img, face.celeb ? tr("Clue") : tr("Sports")) : q.visual);
     else if (q.kind === "common-teammate") {

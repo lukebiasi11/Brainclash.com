@@ -19,15 +19,15 @@
     },
     history: {
       type: "timeline",
-      theme: "Famous landmarks open to the public",
+      theme: "Famous snacks and drinks go on sale",
       events: [
-        ["🌉", "The Akashi Kaikyō Bridge opens to traffic", 1998],
-        ["🏙️", "Taipei 101 opens", 2004],
-        ["🏨", "Marina Bay Sands officially opens", 2010],
-        ["🔭", "The View from The Shard opens to the public", 2013],
-        ["🛣️", "The Hong Kong-Zhuhai-Macau Bridge opens", 2018]
+        ["🥜", "Reese's Peanut Butter Cups go on sale", 1928],
+        ["🍫", "Snickers bars go on sale", 1930],
+        ["🍬", "M&M's candies go on sale", 1941],
+        ["🥔", "Pringles go on sale in the United States", 1968],
+        ["🥤", "Red Bull goes on sale in Austria", 1987]
       ],
-      explain: "The Akashi Kaikyō Bridge in Japan opened to traffic on April 5, 1998 (Honshu-Shikoku Bridge Expressway; Wikipedia). Taipei 101 held its formal opening on December 31, 2004 (Taipei Times; Wikipedia). Marina Bay Sands in Singapore held its official opening on June 23, 2010 (Marina Bay Sands; Wikipedia). The View from The Shard in London opened to the public on February 1, 2013 (The Shard; Wikipedia). The Hong Kong-Zhuhai-Macau Bridge opened to traffic on October 24, 2018 (Hong Kong government; Wikipedia)."
+      explain: "Reese's Peanut Butter Cups were introduced on November 15, 1928 (Hershey; Wikipedia). Mars launched Snickers in 1930 (Mars; Snickers; Wikipedia). M&M's went on sale on March 3, 1941 (Mars). Pringles were first marketed in the United States in 1968 (Wikipedia). Red Bull Energy Drink launched in Austria on April 1, 1987 (Red Bull)."
     },
     sports: [
       {
@@ -65,49 +65,25 @@
         explain: "Cillian Murphy played Thomas Shelby in Peaky Blinders (2013–2022). Florence Pugh played Yelena Belova in Black Widow (2021) and later Marvel projects. Saoirse Ronan played the title role in Lady Bird (2017). Jon Hamm played Don Draper in Mad Men (2007–2015) (BBC; Marvel Studios; A24; AMC; Wikipedia)."
       },
       {
-        type: "reveal",
+        type: "multi",
         kind: "singer",
-        visual: "🎤",
-        prompt: "Name this singer from her career clues.",
-        clues: [
-          "This American singer released the debut album Can't Take Me Home in 2000, led by the hit \"There You Go.\"",
-          "Later No. 1 hits include \"So What\" and \"Raise Your Glass.\"",
-          "She sang the national anthem at Super Bowl LII in 2018."
+        visual: "🎵",
+        q: "Tap all the Michael Jackson songs.",
+        options: [
+          "Billie Jean",
+          "Like a Prayer",
+          "Beat It",
+          "Purple Rain",
+          "Thriller",
+          "Sweet Child O' Mine",
+          "Smooth Criminal"
         ],
-        answer: "P!nk",
-        accept: [
-          "P!nk",
-          "Pink",
-          "P!NK",
-          "PINK",
-          "Alecia Moore",
-          "Alecia Beth Moore",
-          "Alecia Beth Moore Hart",
-          "Alecia Moore Hart",
-          "Pink singer",
-          "PnK",
-          "Pnk"
-        ],
-        exactOnly: [
-          "Pink",
-          "PINK",
-          "PnK",
-          "Pnk"
-        ],
-        wrong: [
-          "alecia",
-          "moore",
-          "pink floyd",
-          "floyd",
-          "christina aguilera",
-          "kelly clarkson",
-          "katy perry",
-          "lady gaga",
-          "there you go",
-          "so what",
-          "raise your glass"
-        ],
-        explain: "P!nk, born Alecia Beth Moore, released Can't Take Me Home in 2000, led by \"There You Go.\" \"So What\" reached No. 1 on the Billboard Hot 100 in 2008, and \"Raise Your Glass\" reached No. 1 in 2010. She sang the national anthem at Super Bowl LII on February 4, 2018 (LaFace; RCA; Billboard; NFL; Wikipedia)."
+        answers: [0, 2, 4, 6],
+        hint: {
+          en: "Tap every song that fits, then tap Submit.",
+          es: "Toca cada canción que corresponda y luego toca Enviar."
+        },
+        explain: "Billie Jean, Beat It, and Thriller are Michael Jackson songs from the album Thriller. Smooth Criminal is from his album Bad. Like a Prayer is by Madonna, Purple Rain is by Prince, and Sweet Child O' Mine is by Guns N' Roses (Michael Jackson official site; Madonna; Prince; Guns N' Roses; Wikipedia)."
       }
     ],
     wordBridge: [
@@ -128,15 +104,15 @@
       ]
     },
     history: {
-      theme: "Famosos monumentos abren al público",
+      theme: "Famosos snacks y bebidas salen a la venta",
       events: [
-        [null, "El puente Akashi Kaikyō se abre al tráfico", null],
-        [null, "Se inaugura Taipei 101", null],
-        [null, "Marina Bay Sands abre oficialmente", null],
-        [null, "The View from The Shard abre al público", null],
-        [null, "Se abre el puente Hong Kong-Zhuhai-Macao", null]
+        [null, "Los Reese's Peanut Butter Cups salen a la venta", null],
+        [null, "Las barras Snickers salen a la venta", null],
+        [null, "Los caramelos M&M's salen a la venta", null],
+        [null, "Las Pringles salen a la venta en Estados Unidos", null],
+        [null, "Red Bull sale a la venta en Austria", null]
       ],
-      explain: "El puente Akashi Kaikyō, en Japón, se abrió al tráfico el 5 de abril de 1998 (Honshu-Shikoku Bridge Expressway; Wikipedia). Taipei 101 celebró su inauguración formal el 31 de diciembre de 2004 (Taipei Times; Wikipedia). Marina Bay Sands, en Singapur, tuvo su apertura oficial el 23 de junio de 2010 (Marina Bay Sands; Wikipedia). The View from The Shard, en Londres, abrió al público el 1 de febrero de 2013 (The Shard; Wikipedia). El puente Hong Kong-Zhuhai-Macao se abrió al tráfico el 24 de octubre de 2018 (gobierno de Hong Kong; Wikipedia)."
+      explain: "Los Reese's Peanut Butter Cups se presentaron el 15 de noviembre de 1928 (Hershey; Wikipedia). Mars lanzó Snickers en 1930 (Mars; Snickers; Wikipedia). Los M&M's salieron a la venta el 3 de marzo de 1941 (Mars). Las Pringles se comercializaron por primera vez en Estados Unidos en 1968 (Wikipedia). Red Bull Energy Drink se lanzó en Austria el 1 de abril de 1987 (Red Bull)."
     },
     sports: [
       {
@@ -167,13 +143,21 @@
         explain: "Cillian Murphy interpretó a Thomas Shelby en Peaky Blinders (2013–2022). Florence Pugh interpretó a Yelena Belova en Black Widow (Viuda Negra, 2021) y en proyectos posteriores de Marvel. Saoirse Ronan interpretó el papel principal en Lady Bird (2017). Jon Hamm interpretó a Don Draper en Mad Men (2007–2015) (BBC; Marvel Studios; A24; AMC; Wikipedia)."
       },
       {
-        prompt: "Identifica a esta cantante por las pistas de su carrera.",
-        clues: [
-          "Esta cantante estadounidense lanzó el álbum debut Can't Take Me Home en 2000, impulsado por el éxito \"There You Go.\"",
-          "Más tarde tuvo éxitos número 1 como \"So What\" y \"Raise Your Glass.\"",
-          "Cantó el himno nacional en el Super Bowl LII en 2018."
+        q: "Toca todas las canciones de Michael Jackson.",
+        options: [
+          "Billie Jean",
+          "Like a Prayer",
+          "Beat It",
+          "Purple Rain",
+          "Thriller",
+          "Sweet Child O' Mine",
+          "Smooth Criminal"
         ],
-        explain: "P!nk, nacida Alecia Beth Moore, lanzó Can't Take Me Home en 2000, impulsado por \"There You Go\". \"So What\" llegó al número 1 del Billboard Hot 100 en 2008, y \"Raise Your Glass\" llegó al número 1 en 2010. Cantó el himno nacional en el Super Bowl LII el 4 de febrero de 2018 (LaFace; RCA; Billboard; NFL; Wikipedia)."
+        hint: {
+          en: "Tap every song that fits, then tap Submit.",
+          es: "Toca cada canción que corresponda y luego toca Enviar."
+        },
+        explain: "Billie Jean, Beat It y Thriller son canciones de Michael Jackson del álbum Thriller. Smooth Criminal es de su álbum Bad. Like a Prayer es de Madonna, Purple Rain es de Prince y Sweet Child O' Mine es de Guns N' Roses (sitio oficial de Michael Jackson; Madonna; Prince; Guns N' Roses; Wikipedia)."
       }
     ],
     wordBridge: [
