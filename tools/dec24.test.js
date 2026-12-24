@@ -69,17 +69,36 @@ t("Spanish preview keeps English pin coordinates and timeline years", [setEs.wor
 t("Spanish live Thursday stays the fallback Munich pin and sequence", [liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, liveEs.ThinkRiddle.partType(D)].join(" | "), "Múnich, Alemania | sequence");
 t("Spanish live Wednesday stays the locked Alhambra pin", liveEs.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].name, "La Alhambra, Granada, España");
 
-t("multi-select scores every option as a pick, with partial credit", (() => {
+t("multi-select partial credit is out of the 4 correct songs", (() => {
   const score = preview.BCMulti.score;
   const answers = set.sports[2].answers;
+  const pts = selected => score(selected, answers, 7, 400).pts;
   return [
-    score(answers, answers, 7, 400).pts,
-    score([0, 2, 4], answers, 7, 400).pts,
-    score([0, 2, 4, 6, 1], answers, 7, 400).pts,
-    score([1, 3, 5], answers, 7, 400).pts,
-    score([], answers, 7, 400).exact
+    pts([]),
+    pts([0]),
+    pts([0, 2]),
+    pts([0, 2, 4]),
+    pts([0, 2, 4, 6]),
+    pts([0, 2, 4, 1]),
+    pts([0, 2, 1]),
+    pts([0, 1, 2, 3, 4, 5, 6]),
+    pts([1, 3, 5])
   ].join(" | ");
-})(), "400 | 343 | 343 | 0 | false");
+})(), "0 | 100 | 200 | 300 | 400 | 200 | 100 | 0 | 0");
+t("multi-select result label counts hits out of 4, never out of 7", (() => {
+  const score = preview.BCMulti.score;
+  const message = preview.BCMulti.message;
+  const answers = set.sports[2].answers;
+  const label = selected => {
+    const scored = score(selected, answers, 7, 400);
+    return message(scored, scored.pts, false);
+  };
+  return [label([0, 2, 4, 6]), label([0, 2]), label([0, 2, 1]), label([]), label([0, 1, 2, 3, 4, 5, 6])].join(" | ");
+})(), "Correct! +400 | 2/4 → +200 | 2/4 · 1 wrong → +100 | 0/4 → +0 | 4/4 · 3 wrong → +0");
+t("Spanish multi-select result strings are present", (() => {
+  const src = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
+  return src.includes('"{0}/{1} → +{2}": "{0}/{1} → +{2}"') && src.includes('"{0}/{1} · {2} wrong → +{3}": "{0}/{1} · {2} incorrectas → +{3}"') && src.includes('"Missed": "Faltó"') && /multi-miss/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && /#FFF4D6/.test(fs.readFileSync(path.join(root, "style.css"), "utf8"));
+})(), true);
 t("Spotlight multi-select is wired and existing types stay in the sports player", (() => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   return app.includes('t === "multi") multiQuestion') && app.includes('t === "order") orderQuestion') && app.includes('t === "match") matchQuestion') && app.includes('t === "mc") mcQuestion') && app.includes('q.type === "reveal"');
@@ -88,7 +107,7 @@ t("Spotlight multi-select is wired and existing types stay in the sports player"
 t("admin.html serves the Thursday draft without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D)].join(" | "), "Leaning Tower of Pisa, Pisa, Italy | false | true | false");
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec24.js?v=dec24d") && index.includes("app.js?v=dec24a") && index.includes("style.css?v=dec24a") && index.includes("i18n.js?v=dec24a") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec24.js?v=dec24d") && index.includes("app.js?v=dec24b") && index.includes("style.css?v=dec24b") && index.includes("i18n.js?v=dec24b") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec23.js?v=dec23d"), true);
 t("Wednesday live pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-23"\] = \{"worldRush":89,"history":90,"sports":88,"wordFlip":16\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);

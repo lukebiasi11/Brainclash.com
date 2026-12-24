@@ -1912,9 +1912,10 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
 
 /* Spotlight pick-all-that-apply. Selected chips stay tappable until Submit. */
 .opt.multi-on{border-color:var(--cyan);box-shadow:0 0 16px #00f0ff44}
-.opt.multi-miss,.opt.multi-miss:disabled{background:#D7F5E1;color:#0B4D27;border:3px dashed #0E7A3E}
-.opt.multi-left:disabled{opacity:.72}
-.multi-options .opt{display:flex;align-items:center}
+.opt.multi-miss,.opt.multi-miss:disabled{background:#FFF4D6;color:#7A4E00;border:3px dashed #C4841D}
+.opt.multi-left:disabled{opacity:.72;background:var(--panel);border-color:var(--line);color:inherit;box-shadow:none}
+.multi-miss-tag{margin-left:auto;font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.multi-options .opt{display:flex;align-items:center;gap:8px}
 
 
 /* Dec 19 UX: the World Rush map is never highlighted or selected (double-tap on phones used to select it and lock panning). */

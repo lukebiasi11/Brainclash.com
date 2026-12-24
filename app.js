@@ -2105,16 +2105,39 @@ function orderQuestion(body, q, value, seconds, done) {
 
 // Partial credit: match-records scores round(value × correct/n), e.g. 1/4 of 400 = 100.
 const PARTIAL_MATCH = true;
-// Pick-all-that-apply. Each option is one decision: tap it when it belongs, leave it when it does not.
-// Partial credit matches match questions: round(value × correct decisions / option count). Timeout scores 0.
+// Pick-all-that-apply. Credit is out of the correct answers only. Unselected decoys earn nothing.
+// A wrong tap cancels one hit. Selecting every option, or getting no hits, scores 0. Timeout scores 0.
 function multiPickScore(selected, answers, n, value) {
   const want = new Set(Array.isArray(answers) ? answers : []);
   const got = new Set(Array.isArray(selected) ? selected : []);
-  let good = 0;
-  for (let i = 0; i < n; i++) if (got.has(i) === want.has(i)) good++;
-  return { good: good, n: n, pts: n ? Math.round(value * good / n) : 0, exact: n > 0 && good === n };
+  const correctCount = want.size;
+  let hits = 0, wrongPicks = 0;
+  got.forEach(i => {
+    if (i < 0 || i >= n) return;
+    if (want.has(i)) hits++;
+    else wrongPicks++;
+  });
+  const selectAll = n > 0 && got.size === n;
+  let pts = 0;
+  if (!selectAll && hits > 0 && correctCount > 0) {
+    const net = Math.max(0, hits - wrongPicks);
+    pts = Math.round(value * (net / correctCount));
+  }
+  return {
+    hits: hits,
+    wrongPicks: wrongPicks,
+    correctCount: correctCount,
+    pts: pts,
+    exact: correctCount > 0 && hits === correctCount && wrongPicks === 0 && !selectAll
+  };
 }
-if (typeof window !== "undefined") window.BCMulti = { score: multiPickScore };
+function multiPickMessage(scored, pts, timedOut) {
+  if (timedOut) return tr("Time's up. +0");
+  if (scored.exact) return tr("Correct! +{0}", pts);
+  if (scored.wrongPicks > 0) return tr("{0}/{1} · {2} wrong → +{3}", scored.hits, scored.correctCount, scored.wrongPicks, pts);
+  return tr("{0}/{1} → +{2}", scored.hits, scored.correctCount, pts);
+}
+if (typeof window !== "undefined") window.BCMulti = { score: multiPickScore, message: multiPickMessage };
 function multiQuestion(body, q, value, seconds, done) {
   const options = (q.options || []).slice();
   const answers = (q.answers || []).slice();
@@ -2153,7 +2176,8 @@ function multiQuestion(body, q, value, seconds, done) {
     el.classList.add(kind);
     let markEl = el.querySelector(":scope > .ans-ico");
     if (!markEl) { markEl = h("span", { class: "ans-ico", "aria-hidden": "true" }); el.prepend(markEl); }
-    markEl.textContent = kind === "wrong" ? "✗" : "✓";
+    markEl.textContent = kind === "wrong" ? "✗" : kind === "multi-miss" ? "" : "✓";
+    if (kind === "multi-miss") el.append(h("span", { class: "multi-miss-tag" }, tr("Missed")));
   }
   function submit(skipped, timedOut) {
     if (locked) return;
@@ -2175,7 +2199,7 @@ function multiQuestion(body, q, value, seconds, done) {
     const correct = answers.map(i => showText(options[i])).join(", ");
     body.append(h("p", { class: "muted order-reveal" }, tr("Correct: ") + correct));
     if (q.explain) body.append(h("p", { class: "muted tf-explain" }, showText(q.explain)));
-    const msg = timedOut ? tr("Time's up. +0") : scored.exact ? tr("Correct! +{0}", pts) : pts > 0 ? tr("{0}/{1} correct → +{2}", scored.good, n, pts) : tr("Not quite. +0");
+    const msg = multiPickMessage(scored, pts, timedOut);
     feedback(body, scored.exact && !timedOut ? true : pts > 0 ? null : false, msg);
     done(pts);
   }
