@@ -24,7 +24,7 @@
    the Memory Match name. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12", "2026-12-17"];
+  const DAYS = ["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12", "2026-12-17", "2026-12-24"];
   const NAME = "Memory Match";
   const PAIRS = 8;
   const COLS = 4;

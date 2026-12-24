@@ -982,6 +982,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-24 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "La Torre inclinada de Pisa, Pisa, Italia"
+  },
+  {
+   "name": "Petra, Jordania"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3290,6 +3303,20 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "Independence Day se estrenó en EE. UU. el 3 de julio de 1996 (20th Century Fox; Box Office Mojo). Transformers se estrenó en EE. UU. el 3 de julio de 2007 (Paramount; Wikipedia). Guardians of the Galaxy se estrenó en EE. UU. el 1 de agosto de 2014 (Marvel Studios; Box Office Mojo). Wonder Woman se estrenó en EE. UU. el 2 de junio de 2017 (Warner Bros.). Shang-Chi y la leyenda de los Diez Anillos se estrenó en EE. UU. el 3 de septiembre de 2021 (Marvel Studios; Box Office Mojo)."
+}
+,
+
+    // 2026-12-24 (locked by Luke).
+{
+ "theme": "Famosos snacks y bebidas salen a la venta",
+ "events": [
+  [null, "Los Reese's Peanut Butter Cups salen a la venta", null],
+  [null, "Las barras Snickers salen a la venta", null],
+  [null, "Los caramelos M&M's salen a la venta", null],
+  [null, "Las Pringles salen a la venta en Estados Unidos", null],
+  [null, "Red Bull sale a la venta en Austria", null]
+ ],
+ "explain": "Los Reese's Peanut Butter Cups se presentaron el 15 de noviembre de 1928 (Hershey; Wikipedia). Mars lanzó Snickers en 1930 (Mars; Snickers; Wikipedia). Los M&M's salieron a la venta el 3 de marzo de 1941 (Mars). Las Pringles se comercializaron por primera vez en Estados Unidos en 1968 (Wikipedia). Red Bull Energy Drink se lanzó en Austria el 1 de abril de 1987 (Red Bull)."
 }
   ], "sports": [
   null,
@@ -6158,6 +6185,35 @@ window.CONTENT_ES = {
    "es": "Toca a un cantante y luego su canción para emparejarlos."
   },
   "explain": "Bruno Mars lanzó \"That's What I Like\" en 2017, \"Levitating\" de Dua Lipa salió en 2020, Harry Styles lanzó \"As It Was\" en 2022 y Lizzo lanzó \"About Damn Time\" en 2022 (Billboard; Wikipedia)."
+ }
+]
+,
+
+    // 2026-12-24 (locked by Luke).
+[
+ {
+  "q": "¿Qué adolescente español fue nombrado Mejor Jugador Joven del torneo en la Eurocopa 2024?",
+  "options": ["Lamine Yamal", "Pedri", "Gavi", "Nico Williams"],
+  "explain": "Lamine Yamal, de España, fue nombrado Mejor Jugador Joven del torneo en la Eurocopa 2024. Marcó en la semifinal contra Francia, y España ganó la final contra Inglaterra (UEFA; Wikipedia)."
+ },
+ {
+  "q": "Relaciona a cada actor con el personaje que interpreta.",
+  "left": ["Cillian Murphy", "Florence Pugh", "Saoirse Ronan", "Jon Hamm"],
+  "right": ["Yelena Belova", "Don Draper", "Thomas Shelby", "Lady Bird"],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Cillian Murphy interpretó a Thomas Shelby en Peaky Blinders (2013–2022). Florence Pugh interpretó a Yelena Belova en Black Widow (Viuda Negra, 2021) y en proyectos posteriores de Marvel. Saoirse Ronan interpretó el papel principal en Lady Bird (2017). Jon Hamm interpretó a Don Draper en Mad Men (2007–2015) (BBC; Marvel Studios; A24; AMC; Wikipedia)."
+ },
+ {
+  "q": "Toca todas las canciones de Michael Jackson.",
+  "options": ["Billie Jean", "Like a Prayer", "Beat It", "Purple Rain", "Thriller", "Sweet Child O' Mine", "Smooth Criminal"],
+  "hint": {
+   "en": "Tap every song that fits, then tap Submit.",
+   "es": "Toca cada canción que corresponda y luego toca Enviar."
+  },
+  "explain": "Billie Jean, Beat It y Thriller son canciones de Michael Jackson del álbum Thriller. Smooth Criminal es de su álbum Bad. Like a Prayer es de Madonna, Purple Rain es de Prince y Sweet Child O' Mine es de Guns N' Roses (sitio oficial de Michael Jackson; Madonna; Prince; Guns N' Roses; Wikipedia)."
  }
 ]
   ], "thinkFast": [

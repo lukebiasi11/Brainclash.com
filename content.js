@@ -1673,6 +1673,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-24 locked by Luke: Leaning Tower of Pisa, Pisa, Italy; Petra, Jordan.
+{
+ "pins": [
+  {
+   "name": "Leaning Tower of Pisa, Pisa, Italy",
+   "lat": 43.7230,
+   "lon": 10.3966
+  },
+  {
+   "name": "Petra, Jordan",
+   "lat": 30.3285,
+   "lon": 35.4444
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3658,6 +3675,21 @@ window.CONTENT = {
   ]
  ],
  "explain": "Independence Day opened in the US on July 3, 1996 (20th Century Fox; Box Office Mojo). Transformers opened in the US on July 3, 2007 (Paramount; Wikipedia). Guardians of the Galaxy opened in the US on August 1, 2014 (Marvel Studios; Box Office Mojo). Wonder Woman opened in the US on June 2, 2017 (Warner Bros.). Shang-Chi and the Legend of the Ten Rings opened in the US on September 3, 2021 (Marvel Studios; Box Office Mojo)."
+}
+,
+
+    // 2026-12-24 locked by Luke: Time Warp, theme "Famous snacks and drinks go on sale".
+{
+ "type": "timeline",
+ "theme": "Famous snacks and drinks go on sale",
+ "events": [
+  ["🥜", "Reese's Peanut Butter Cups go on sale", 1928],
+  ["🍫", "Snickers bars go on sale", 1930],
+  ["🍬", "M&M's candies go on sale", 1941],
+  ["🥔", "Pringles go on sale in the United States", 1968],
+  ["🥤", "Red Bull goes on sale in Austria", 1987]
+ ],
+ "explain": "Reese's Peanut Butter Cups were introduced on November 15, 1928 (Hershey; Wikipedia). Mars launched Snickers in 1930 (Mars; Snickers; Wikipedia). M&M's went on sale on March 3, 1941 (Mars). Pringles were first marketed in the United States in 1968 (Wikipedia). Red Bull Energy Drink launched in Austria on April 1, 1987 (Red Bull)."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7452,6 +7484,46 @@ window.CONTENT = {
   "explain": "Bruno Mars released \"That's What I Like\" in 2017, Dua Lipa's \"Levitating\" came out in 2020, Harry Styles released \"As It Was\" in 2022, and Lizzo released \"About Damn Time\" in 2022 (Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-24 locked by Luke: Spotlight. Q1 Lamine Yamal multiple choice. Q2 actor and character match. Q3 Michael Jackson songs, pick all that apply.
+[
+ {
+  "type": "mc",
+  "visual": "⚽",
+  "q": "Which Spanish teenager was named Young Player of the Tournament at Euro 2024?",
+  "options": ["Lamine Yamal", "Pedri", "Gavi", "Nico Williams"],
+  "a": 0,
+  "explain": "Lamine Yamal of Spain was named Young Player of the Tournament at UEFA Euro 2024. He scored in the semi-final against France, and Spain won the final against England (UEFA; Wikipedia)."
+ },
+ {
+  "type": "match",
+  "kind": "actor",
+  "visual": "🎬",
+  "q": "Match each actor to the character they play.",
+  "left": ["Cillian Murphy", "Florence Pugh", "Saoirse Ronan", "Jon Hamm"],
+  "right": ["Yelena Belova", "Don Draper", "Thomas Shelby", "Lady Bird"],
+  "pairs": [2, 0, 3, 1],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Cillian Murphy played Thomas Shelby in Peaky Blinders (2013–2022). Florence Pugh played Yelena Belova in Black Widow (2021) and later Marvel projects. Saoirse Ronan played the title role in Lady Bird (2017). Jon Hamm played Don Draper in Mad Men (2007–2015) (BBC; Marvel Studios; A24; AMC; Wikipedia)."
+ },
+ {
+  "type": "multi",
+  "kind": "singer",
+  "visual": "🎵",
+  "q": "Tap all the Michael Jackson songs.",
+  "options": ["Billie Jean", "Like a Prayer", "Beat It", "Purple Rain", "Thriller", "Sweet Child O' Mine", "Smooth Criminal"],
+  "answers": [0, 2, 4, 6],
+  "hint": {
+   "en": "Tap every song that fits, then tap Submit.",
+   "es": "Toca cada canción que corresponda y luego toca Enviar."
+  },
+  "explain": "Billie Jean, Beat It, and Thriller are Michael Jackson songs from the album Thriller. Smooth Criminal is from his album Bad. Like a Prayer is by Madonna, Purple Rain is by Prince, and Sweet Child O' Mine is by Guns N' Roses (Michael Jackson official site; Madonna; Prince; Guns N' Roses; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -7809,6 +7881,16 @@ window.CONTENT = {
       ["TEA", "HOLE", "POT"],
       ["ICE", "SODA", "CREAM"],
       ["RIVER", "ROLL", "BANK"]
+    ],
+
+    // 2026-12-24 locked by Luke: Word Bridge. Answers PAPER, BOARD, FISH, DOWN, YARD, BOW.
+    [
+      ["SAND", "WEIGHT", "PAPER"],
+      ["KEY", "GAME", "BOARD"],
+      ["STAR", "BOWL", "FISH"],
+      ["COUNT", "TOWN", "DOWN"],
+      ["BACK", "STICK", "YARD"],
+      ["RAIN", "TIE", "BOW"]
     ]
   ],
   connections: [
@@ -9626,6 +9708,8 @@ window.DAY_OVERRIDES["2026-12-21"] = {"worldRush":87,"history":88,"sports":86,"o
 window.DAY_OVERRIDES["2026-12-22"] = {"worldRush":88,"history":89,"sports":87,"anagram":18};
 // 2026-12-23 locked by Luke: World Rush (The Alhambra, Granada; Ha Long Bay, Vietnam), Time Warp ("Summer blockbusters hit theaters"), Spotlight (David Beckham, Reese Witherspoon, singer and song pairs), Word Nerd Unscramble (ANCHOR, VELVET, FALCON, MOSAIC, CITADEL, BLIZZARD). Think Fast is the chessboard guesstimate (250, THINK_RIDDLES) + Rule Breaker (750; scheduled in rule-breaker.js).
 window.DAY_OVERRIDES["2026-12-23"] = {"worldRush":89,"history":90,"sports":88,"wordFlip":16};
+// 2026-12-24 locked by Luke: World Rush (Leaning Tower of Pisa; Petra, Jordan), Time Warp ("Famous snacks and drinks go on sale"), Spotlight (Lamine Yamal, actor and character match, Michael Jackson songs pick-all), Word Nerd Word Bridge (PAPER, BOARD, FISH, DOWN, YARD, BOW). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
+window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"wordBridge":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

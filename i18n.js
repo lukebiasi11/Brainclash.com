@@ -334,6 +334,11 @@
     "{0} selected. Tap its match on the other side.": "Seleccionaste {0}. Toca su pareja en el otro lado.",
     "Tap a name, then the matching clue. Tap a pair again to unpair. Drag also works.": "Toca un nombre y luego la pista que le corresponde. Toca una pareja otra vez para separarla. También puedes arrastrar.",
     "Correct: ": "Correcto: ", "{0}/{1} correct → +{2}": "{0}/{1} correctas → +{2}",
+    "Tap every correct answer, then tap Submit.": "Toca cada respuesta correcta y luego toca Enviar.",
+    "{0}/{1} → +{2}": "{0}/{1} → +{2}",
+    "{0}/{1} · 1 wrong → +{2}": "{0}/{1} · 1 incorrecta → +{2}",
+    "{0}/{1} · {2} wrong → +{3}": "{0}/{1} · {2} incorrectas → +{3}",
+    "Missed": "Faltó",
     // word games
     "↩ Undo": "↩ Deshacer", "Clear": "Borrar", "Skipped words come back at the end if time remains.": "Las palabras saltadas vuelven al final si queda tiempo.",
     "Word {0}/6 · {1} pts · Score {2}/1,000 pts": "Palabra {0}/6 · {1} pts · Puntaje {2}/1,000 pts", " · {0} left": " · quedan {0}", "Missing word": "Palabra faltante", "Submit": "Enviar",
