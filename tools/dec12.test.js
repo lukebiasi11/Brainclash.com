@@ -106,6 +106,6 @@ t("dec12 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec12 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec12 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/memory-match nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec24e")) && ["memory-match.js"].every(f => index.includes(f + "?v=dec24e")) && index.includes("app.js?v=dec24g") && ["content.js"].every(f => admin.includes(f + "?v=dec24e")) && ["memory-match.js"].every(f => admin.includes(f + "?v=dec24e")) && admin.includes("app.js?v=dec24g") && app.includes('MemoryMatch: "memory-match.js?v=dec24e"'), true);
+t("cache tags: content/app/memory-match nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec24e")) && ["memory-match.js"].every(f => index.includes(f + "?v=dec24e")) && index.includes("app.js?v=dec24h") && ["content.js"].every(f => admin.includes(f + "?v=dec24e")) && ["memory-match.js"].every(f => admin.includes(f + "?v=dec24e")) && admin.includes("app.js?v=dec24h") && app.includes('MemoryMatch: "memory-match.js?v=dec24e"'), true);
 console.log(fail ? `dec12.test.js: ${fail} failed, ${pass} passed` : `dec12.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;
