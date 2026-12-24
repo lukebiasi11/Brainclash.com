@@ -7,7 +7,7 @@ const I = require("../i18n.js");
 let pass = 0, fail = 0;
 const t = (n, ok) => { if (ok) pass++; else { fail++; console.log("FAIL", n); } };
 // Every UI string that was still English in Spanish mode now has a Spanish entry and is routed through tr().
-const keys = ["{0} km away → +{1}", "Time's up — no pin placed → +0", "Zoom in", "Zoom out", "6 puzzles · 60 seconds", "Word Bridge", "Clash complete", "practice", "Still saving…",
+const keys = ["{0} km away → +{1}", "Time's up — no pin placed → +0", "Zoom in", "Zoom out", "6 puzzles · 75 seconds", "Word Bridge", "Clash complete", "practice", "Still saving…",
   "Globe. Drag or use arrow keys to spin, plus and minus to zoom, Enter to drop a pin at the centre crosshair.", "Map data: Natural Earth · Imagery: NASA Blue Marble",
   "Map data: Natural Earth. Imagery: NASA Earth Observatory / Blue Marble: Next Generation (Reto Stöckli).",
   "Not affiliated with or endorsed by any league, team, or player. Team names are trademarks of their owners.",
@@ -18,7 +18,7 @@ t("km feedback has no English template left", !app.includes("km away → +${pts}
 t("no-pin timeout line is translated", app.includes('msg = tr("Time\'s up — no pin placed → +0")'));
 t("globe aria and zoom buttons use tr", app.includes('"aria-label": tr("Zoom in")') && app.includes('"aria-label": tr("Zoom out")') && app.includes('"aria-label": tr("Globe. Drag'));
 t("map credit uses tr", app.includes('tr("Map data: Natural Earth · Imagery: NASA Blue Marble")'));
-t("Word Bridge heading and subtitle use tr", app.includes('screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 60 seconds"))'));
+t("Word Bridge heading and subtitle use tr", app.includes('screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 75 seconds"))'));
 t("end dialog aria-label uses tr", app.includes('"aria-label": tr("Clash complete")'));
 t("practice share text uses tr", app.includes('head += " (" + tr("practice") + ")"') && I.ES["practice"] === "práctica");
 t("footer is swapped only in Spanish mode", /if \(LANG === "es"\) \{[^}]*site-footer/.test(app));
