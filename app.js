@@ -1860,11 +1860,15 @@ function worldRush() {
   };
   doPin();
 }
-// Spotlight decorative emoji "picture" (Luke, Dec 16): a plain emoji string is not a real picture, so skip the
-// cream picture card and its dark offset shadow (the black line above the question) and space the question better.
-const decoVisual = v => typeof v === "string" && v.trim() !== "";
+// Spotlight decorative emoji "picture" (Luke, Dec 16 / Dec 24): a plain emoji, question mark, or visual:true
+// flag is not a real picture, so skip the cream picture card and its dark offset shadow (the black line
+// above the question) and space the question better. Real photos stay on q.img / sportsArt nodes.
+const decoVisual = v => v === true || (typeof v === "string" && v.trim() !== "");
+const spotHasPhoto = q => !!(q && typeof q.img === "string" && q.img.trim());
+const inSpotlight = () => !!(session && session.inProgress === 2);
+const spotPromptClass = (q, alwaysSpot) => "prompt" + (((alwaysSpot || inSpotlight()) && !spotHasPhoto(q)) ? " nopic-q" : "");
 function mcQuestion(body, q, options, answer, value, seconds, done, visual, pinLast) {
-  const noPic = decoVisual(visual); if (noPic) visual = null;
+  const noPic = decoVisual(visual) || (inSpotlight() && !visual); if (noPic) visual = null;
   if (visual) body.append(visual instanceof Node && visual.classList && visual.classList.contains("tf-svg") ? visual : h("div", { class: "visual" }, visual));
   body.append(h("p", { class: "prompt" + (noPic ? " nopic-q" : "") }, showText(q)));
   let over = false;
@@ -2116,7 +2120,8 @@ function orderQuestion(body, q, value, seconds, done) {
   const items = (q.items || []).slice();
   const n = items.length;
   const nameAt = i => showText(items[order[i]]);
-  body.append(h("p", { class: "prompt" }, showText(q.q)));
+  if (spotHasPhoto(q)) body.append(sportsArt(q.img, face.celeb ? tr("Clue") : tr("Sports")));
+  body.append(h("p", { class: spotPromptClass(q, true) }, showText(q.q)));
   const orderFallback = face.orderHint;
   body.append(h("p", { class: "drag-hint" }, questionHint(q, orderFallback)));
   let order = seededOrder(n, session.key + "|order|" + q.q);
@@ -2288,8 +2293,10 @@ function multiQuestion(body, q, value, seconds, done) {
   const answers = (q.answers || []).slice();
   const n = options.length;
   const want = new Set(answers);
-  if (q.visual) body.append(h("div", { class: "visual" }, q.visual));
-  body.append(h("p", { class: "prompt" }, showText(q.q)));
+  // Decorative emoji / question-mark visuals are not pictures (Luke, Dec 24). Keep a real q.img photo.
+  if (spotHasPhoto(q)) body.append(sportsArt(q.img, "Sports"));
+  else if (q.visual && !decoVisual(q.visual)) body.append(q.visual instanceof Node ? q.visual : h("div", { class: "visual" }, q.visual));
+  body.append(h("p", { class: spotPromptClass(q, true) }, showText(q.q)));
   body.append(h("p", { class: "drag-hint" }, questionHint(q, "Tap every correct answer, then tap Submit.")));
   let order = seededOrder(n, session.key + "|multi|" + qText(q.q));
   if (order.every((v, i) => v === i) && n > 1) order = seededOrder(n, session.key + "|multi|" + qText(q.q) + "|reshuffle");
@@ -2358,7 +2365,8 @@ function bracketQuestion(body, q, value, seconds, done) {
   const teams = (q.matchup || q.options || []).slice(0, 2);
   const answer = q.a;
   if (q.round) body.append(h("p", { class: "bracket-round" }, showText(q.round)));
-  body.append(h("p", { class: "prompt" }, showText(q.q)));
+  if (spotHasPhoto(q)) body.append(sportsArt(q.img, "Sports"));
+  body.append(h("p", { class: spotPromptClass(q, true) }, showText(q.q)));
   let over = false, picked = null;
   const fork = h("div", { class: "bracket-fork", "aria-hidden": "true" },
     h("span", { class: "bracket-arm" }), h("span", { class: "bracket-stem" }), h("span", { class: "bracket-cup" }));
@@ -2415,7 +2423,8 @@ function matchQuestion(body, q, value, seconds, done) {
   const right = (q.right || []).slice();
   const pairs = (q.pairs || []).slice(); // pairs[i] = right-index for left[i]
   const n = left.length;
-  body.append(h("p", { class: "prompt" }, showText(q.q)));
+  if (spotHasPhoto(q)) body.append(sportsArt(q.img, face.celeb ? tr("Clue") : tr("Sports")));
+  body.append(h("p", { class: spotPromptClass(q, true) }, showText(q.q)));
   body.append(h("p", { class: "drag-hint" }, questionHint(q, face.matchHint)));
   const live = h("div", { class: "sr-only", "aria-live": "polite", "aria-atomic": "true" });
   // rightOrder[pos] = original right index at display position
@@ -2588,7 +2597,8 @@ function pairQuestion(body, q, value, seconds, done) {
   const n = rounds.length;
   let i = 0, correct = 0, over = false, awaiting = false;
   const pairDiff = typeDiff(q); if (pairDiff) body.append(pairDiff);
-  body.append(h("p", { class: "prompt" }, pairLabel(q.prompt || "")));
+  if (inSpotlight() && spotHasPhoto(q)) body.append(sportsArt(q.img, "Sports"));
+  body.append(h("p", { class: spotPromptClass(q) }, pairLabel(q.prompt || "")));
   const meta = h("p", { class: "pair-meta" });
   const roundQ = h("p", { class: "pair-q" }); // optional per-round question (Dec 15 "Tribute to Liv and Dan"); hidden unless a round has "q"
   const cards = h("div", { class: "pair-cards" });
@@ -2679,7 +2689,8 @@ function revealQuestion(body, q, value, seconds, done) {
   const revealDiff = typeDiff(q); if (revealDiff) body.append(revealDiff);
   body.classList.add("reveal-play", "rv-live");
   const scroll = h("div", { class: "reveal-scroll" });
-  scroll.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
+  if (inSpotlight() && spotHasPhoto(q)) scroll.append(sportsArt(q.img, "Clue"));
+  scroll.append(h("p", { class: spotPromptClass(q) }, showText(q.prompt || "")));
   const list = h("div", { class: "reveal-clues" });
   scroll.append(list);
   body.append(scroll);
@@ -2885,7 +2896,7 @@ function sliderQuestion(body, q, value, seconds, done) {
   const banked = bankedPartial();
   const art = sliderArt(q);
   const sliderDiff = typeDiff(q); if (sliderDiff) body.append(sliderDiff);
-  body.append(h("p", { class: "prompt" }, showText(q.prompt || "")));
+  body.append(h("p", { class: inSpotlight() && !art && !spotHasPhoto(q) ? "prompt nopic-q" : "prompt" }, showText(q.prompt || "")));
   if (art) body.append(h("div", { class: "slider-art" }, art));
   const unit = q.unit ? h("span", { class: "slider-unit" }, tr(q.unit)) : null;
   const val = h("b", { class: "slider-val" }, String(valueNow));
@@ -3063,7 +3074,7 @@ function sports() {
   ask();
 }
 function textQuestion(body, q, answers, value, seconds, done, visual, display, explain, src, tq) {
-  const noPic = decoVisual(visual); if (noPic) visual = null;
+  const noPic = decoVisual(visual) || (inSpotlight() && !visual); if (noPic) visual = null;
   if (visual) body.append(visual instanceof Node && visual.classList && (visual.classList.contains("tf-svg") || visual.classList.contains("ct-clues") || visual.classList.contains("seq-strip")) ? visual : h("div", { class: "visual" }, visual));
   body.append(h("p", { class: "prompt" + (noPic ? " nopic-q" : "") }, showText(q)));
   let over = false;
@@ -3477,7 +3488,8 @@ function puzzlePhoto(src) {
   return img;
 }
 function guessQuestion(body, q, value, seconds, done, gq) {
-  body.append(h("p", { class: "prompt" }, showText(q.q)));
+  if (inSpotlight() && spotHasPhoto(q)) body.append(sportsArt(q.img, "Sports"));
+  body.append(h("p", { class: spotPromptClass(q) }, showText(q.q)));
   let over = false;
   const yearMode = q.exactYear === true || typeof q.yearBand === "number";
   const yearBand = typeof q.yearBand === "number" && isFinite(q.yearBand) ? Math.max(0, q.yearBand) : 0;
