@@ -615,7 +615,7 @@ function scorePop(gain) {
   setTimeout(() => p.remove(), 900);
 }
 // Rule Breaker: the shared pop drops onto the directions, and lifting it covers the score.
-// Sit it in a clear gap, fading in place, so it never crosses the score, BETA, or other text.
+// Sit it in a clear gap, fading in place, so it never crosses the score or other text.
 function placeRulePop(p, score) {
   p.classList.add("pts-side");
   p.style.left = "0px"; p.style.top = "0px"; p.style.visibility = "hidden";
@@ -632,7 +632,7 @@ function placeRulePop(p, score) {
     const b = el.getBoundingClientRect();
     boxes.push({ left: 0, top: b.top - 2, right: innerWidth, bottom: b.bottom + 2 });
   });
-  document.querySelectorAll(".beta, .runtotal").forEach(el => add(el.getBoundingClientRect(), 3));
+  document.querySelectorAll(".runtotal").forEach(el => add(el.getBoundingClientRect(), 3));
   document.querySelectorAll(".game-head h2, .game-head .muted, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
     try {
       const range = document.createRange();

@@ -24,10 +24,9 @@ body{background:radial-gradient(900px 500px at 15% -10%,#3b0a6b 0,transparent 60
   transform:perspective(400px) rotateX(62deg);opacity:.13;mask-image:linear-gradient(transparent,#000 70%);animation:grid 3s linear infinite}
 @keyframes grid{to{background-position:0 60px}}
 button,input{font:inherit;color:inherit}
-.top{display:flex;align-items:center;justify-content:space-between;max-width:var(--maxw);margin:0 auto;padding:14px 16px}
+.top{display:flex;align-items:center;justify-content:center;max-width:var(--maxw);margin:0 auto;padding:14px 16px}
 .brand{font-family:var(--display);color:var(--txt);text-decoration:none;font-size:18px;letter-spacing:1px}
 .brand b{color:var(--yellow);margin-left:6px;font-weight:400;text-shadow:0 0 12px #ffe60088}.bolt{margin-right:6px}
-.beta{font-family:var(--display);font-size:11px;letter-spacing:2px;color:var(--pink);border:2px solid var(--pink);padding:2px 8px;border-radius:var(--r-xs);box-shadow:0 0 12px #ff2fd655,inset 0 0 8px #ff2fd633}
 main{max-width:var(--maxw);margin:0 auto;padding:0 16px 70px}
 main.enter{animation:enter .45s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes enter{from{opacity:0;transform:translateY(18px) scale(.98)}}
@@ -520,7 +519,6 @@ body.in-game .bg-wrap::after{opacity:.0}
 /* top bar */
 .brand{font-family:var(--display);font-size:22px;letter-spacing:.02em;color:var(--ink-bc)}
 .brand b{color:var(--cream);text-shadow:2px 2px 0 var(--ink-bc);-webkit-text-stroke:1px var(--ink-bc)}
-.beta{color:var(--cream);background:var(--ink-bc);border-color:var(--ink-bc);box-shadow:none;font-family:var(--body);font-weight:800}
 /* yellow bolt: SVG asset, emoji kept as text fallback (hidden only when SVG paints) */
 .bolt{display:inline-block;width:20px;height:30px;color:transparent;overflow:hidden;
   background:url(assets/brain-clash-bolt.svg) center/contain no-repeat;animation:flicker 4s infinite}
@@ -752,9 +750,13 @@ body{background:transparent}
 .path .step .nm small:empty{display:none}
 .path .step .ic,.path .step .pts{align-self:center}
 .path .step .pts{flex-shrink:0}
-/* 2:09pm: hide the duplicate nav brand on home (big wordmark present); BETA stays, so the bar keeps its height */
-body:has(.hero:not(.small)) nav.top .brand{visibility:hidden;pointer-events:none}
-body:has(.hero:not(.small)) nav.top{justify-content:flex-end}
+/* Home uses the big wordmark, so the empty top bar is collapsed. */
+body:has(.hero:not(.small)) nav.top{display:none}
+/* Keep the holiday hat on the wordmark fully on screen. */
+@media (min-width: 481px) and (min-height: 521px) {
+  body:has(.hero:not(.small)) main#app,
+  body.hx-homehero main#app { padding-top: 64px; }
+}
 /* ===== 2:12pm: START button copied from R11b .play (ink fill, yellow play, cream Anton, navy offset, sweep) ===== */
 .cta .btn.primary.big{position:relative;overflow:hidden;width:100%;height:100px;min-height:100px;padding:0 12px;border:0;border-radius:0;
   background:#120B2E!important;color:#FFF6E8!important;font-family:Anton,var(--display);font-weight:400;font-size:44px;letter-spacing:.03em;line-height:1;text-transform:uppercase;white-space:nowrap;
@@ -1076,9 +1078,8 @@ body.in-game .game-body>[data-kbfit]>*{height:100%;max-height:100%;width:auto}
   .cta .btn.primary.big.long { font-size: 18px; }
 }
 @media (max-width: 480px), (max-height: 520px) {
-  body:has(.hero:not(.small)) nav.top { min-height: 44px; padding: 0 10px 0 2px; align-items: center; }
-  body:has(.hero:not(.small)) nav.top .brand { display: none; }
   /* Language sits in the header edge: words only, 44px hit target, no center card. */
+  #app:has(> .cta) { position: relative; padding-top: 44px; }
   #app:has(> .cta) > .lang-toggle {
     position: absolute; top: 0; left: 2px; z-index: 6; margin: 0; width: auto;
     border: 0; box-shadow: none; background: transparent; gap: 0;
@@ -1566,8 +1567,7 @@ html.cs-lock,body.cs-lock{overflow:hidden;overscroll-behavior:none}
   -webkit-text-stroke:0}
 .hero.hx-clashart::after{display:none}
 .hero .tag.hx-nob{text-decoration:none!important;animation:none}
-body.hx-homehero nav.top .brand{visibility:hidden;pointer-events:none}
-body.hx-homehero nav.top{justify-content:flex-end}
+body.hx-homehero nav.top{display:none}
 body.in-game .game-body>.row.hx-skip{flex-wrap:nowrap;gap:6px}
 body.in-game .game-body>.row.hx-skip .btn{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
 body.hx-mm .top .bolt,body.hx-mm .top .bolt *,body.hx-mm .brand::after,body.hx-mm .logo::after{animation:none!important}
@@ -1595,9 +1595,8 @@ body.hx-mm .top .bolt,body.hx-mm .top .bolt *,body.hx-mm .brand::after,body.hx-m
   #app.hx-cta > .cta .my-stats{ order: 4; }
 }
 @media (max-width: 480px), (max-height: 520px) {
-  body.hx-homehero nav.top{ min-height: 44px; padding: 0 10px 0 2px; align-items: center; }
-  body.hx-homehero nav.top .brand{ display: none; }
-  /* Language sits in the header edge: words only, 44px hit target, no center card. */ #app.hx-cta > .lang-toggle{
+  /* Language sits in the header edge: words only, 44px hit target, no center card. */ #app.hx-cta{ position: relative; padding-top: 44px; }
+  #app.hx-cta > .lang-toggle{
     position: absolute; top: 0; left: 2px; z-index: 6; margin: 0; width: auto;
     border: 0; box-shadow: none; background: transparent; gap: 0;
   }

@@ -61,7 +61,7 @@ t("card rules have Spanish", types.every(k => ES[cards[k].rule]));
 t("Think Fast Memory Match and Reaction Tap keep their own How to play cards", /function memoryDirectionsCard/.test(app) && /function reactionDirectionsCard/.test(app) && /How to play/.test(app.slice(app.indexOf("function memoryDirectionsCard"), app.indexOf("function memoryDirectionsCard") + 800)));
 t("Slice It, Crowd Guess, and Rule Breaker still open on How to play", /How to play/.test(read("slice-it.js")) && /How to play/.test(read("crowd-guess.js")) && /directionsCard\(\)/.test(app));
 t("howto CSS is present", /\.howto-card\{/.test(css) && /\.howto-line\{/.test(css) && /\.howto-example\{/.test(css));
-t("cache keys bumped for the directions fix", index.includes("app.js?v=dec24h") && index.includes("i18n.js?v=dec24f") && index.includes("style.css?v=dec24g") && !index.includes("app.js?v=dec24e"));
+t("cache keys bumped for the directions fix", index.includes("app.js?v=dec24i") && index.includes("i18n.js?v=dec24f") && index.includes("style.css?v=dec24h") && !index.includes("app.js?v=dec24e"));
 t("Dec 24 live answers stay locked", /wordBridge":17/.test(read("content.js")) && /PAPER, BOARD, FISH, DOWN, YARD, BOW/.test(read("content.js")));
 t("Word Bridge timer is 75 seconds everywhere it is shown", /WG_SECS = \{ flip: 60, bridge: 75,/.test(app) && /Timer\(WG_SECS\.bridge/.test(app) && /6 puzzles · 75 seconds/.test(app) && /Finish the first word, start the second · 75s/.test(app) && ES["6 puzzles · 75 seconds"] === "6 acertijos · 75 segundos" && ES["Finish the first word, start the second · 75s"] === "Termina la primera palabra, empieza la segunda · 75 s");
 
