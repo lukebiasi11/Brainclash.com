@@ -88,10 +88,13 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     const start = [...document.querySelectorAll("button")].find(b => /Start|Empezar/.test(b.textContent || ""));
     const r = start && start.getBoundingClientRect();
     const timer = document.querySelector(".timer-text");
+    const line = document.querySelector(".howto-line, .si-dir-line, .rb-dirs, .cg-howto-line");
+    const lineSize = line ? parseFloat(getComputedStyle(line).fontSize) : 0;
+    const tagSize = tag ? parseFloat(getComputedStyle(tag).fontSize) : 0;
     return {
       how: /How to play|Cómo jugar/i.test(document.body.innerText || ""),
       tag: tag ? tag.textContent : "",
-      text: (document.body.innerText || "").replace(/\\s+/g, " ").slice(0, 900),
+      text: (document.body.innerText || "").replace(/\\s+/g, " ").slice(0, 1200),
       example: !!document.querySelector("[data-example=bridge]"),
       flower: /FLOWER/.test(document.body.innerText || ""),
       sunflower: /SUNFLOWER/.test(document.body.innerText || ""),
@@ -101,7 +104,8 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       start: !!start,
       startVisible: !!(r && r.bottom <= innerHeight + 2 && r.top >= 0),
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2,
-      title: (document.querySelector(".game-head h2") || {}).textContent || ""
+      title: (document.querySelector(".game-head h2") || {}).textContent || "",
+      lineSize, tagSize
     };
   })()`);
   async function clickStart() {
@@ -128,7 +132,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       await open("/index.html?preview=2026-12-24&only=slot4&dgtest&intros=real&lang=" + lang, w, h, mobile);
       const card = await snap();
       const howOk = lang === "es" ? /Cómo jugar/i.test(card.tag + " " + card.text) : /How to play/i.test(card.tag + " " + card.text);
-      if (card.how && howOk && card.example && card.flower && card.sunflower && card.secs75 && card.start && !card.bridgePlay && !card.timer && !card.overflow) pass(label + " returning player sees Word Bridge How to play before the timer");
+      if (card.how && howOk && card.example && card.flower && card.sunflower && card.secs75 && card.start && card.startVisible && card.lineSize >= 17 && card.tagSize >= 26 && !card.bridgePlay && !card.timer && !card.overflow) pass(label + " returning player sees Word Bridge How to play before the timer");
       else fail(label + " Word Bridge directions", card);
       if (lang === "en" && /PAPER|BOARD|FISH|DOWN|YARD|BOW/.test(card.text) && card.example) fail(label + " example leaked a live answer", card.text);
       await shot("word-bridge-" + lang + "-" + w + "x" + h + ".png");
@@ -146,7 +150,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       await ev(`DGTest.at("2026-12-24", ${i})`);
       await sleep(450);
       const card = await snap();
-      if (card.how && !card.timer) pass("full day section " + (i + 1) + " shows How to play before the timer: " + card.title);
+      if (card.how && !card.timer && card.startVisible && card.lineSize >= 17) pass("full day section " + (i + 1) + " shows How to play before the timer: " + card.title);
       else fail("full day section " + (i + 1), card);
       await shot("full-day-howto-" + (i + 1) + ".png");
     }
@@ -154,7 +158,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await ev(`DGTest.at("2026-12-24", 3)`);
     await sleep(450);
     const afterSpot = await snap();
-    if (afterSpot.how && afterSpot.example && afterSpot.flower && !afterSpot.timer && !afterSpot.bridgePlay) pass("after Spotlight, Word Bridge still opens on How to play");
+    if (afterSpot.how && afterSpot.example && afterSpot.flower && !afterSpot.timer && !afterSpot.bridgePlay && afterSpot.startVisible) pass("after Spotlight, Word Bridge still opens on How to play");
     else fail("Spotlight to Word Nerd", afterSpot);
     await shot("spotlight-to-word-bridge.png");
 
@@ -165,7 +169,6 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       ["2026-12-21", 3, "Imposter"],
       ["2026-12-22", 3, "Anagram Rush"],
       ["2026-12-24", 4, "Memory Match"],
-      ["2026-12-18", 4, "Reaction Tap"],
       ["2026-12-16", 4, "Rule Breaker"],
       ["2026-12-20", 4, "Slice It"],
       ["2026-12-22", 4, "Crowd Guess"],
@@ -183,6 +186,23 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       if ((card.how || /How to play|Rule Breaker|Slice It|Crowd Guess/i.test(text)) && !card.timer) pass(name + " " + day + " opens on How to play");
       else fail(name + " " + day, card);
       await shot("mode-" + name.replace(/\s+/g, "-") + "-" + day + ".png");
+    }
+
+    const memoryViews = [
+      ["en", 1280, 800, false],
+      ["en", 390, 844, true],
+      ["en", 375, 667, true],
+      ["es", 390, 844, true],
+      ["es", 1280, 800, false]
+    ];
+    for (const [lang, w, h, mobile] of memoryViews) {
+      const label = "Memory Match " + lang + " " + w + "x" + h;
+      await open("/index.html?preview=2026-12-24&only=slot5&dgtest&intros=real&lang=" + lang, w, h, mobile);
+      const card = await snap();
+      const pairs = lang === "es" ? /parejas de objetos iguales/.test(card.text) && /Toca dos cartas/.test(card.text) : /pairs of matching items/.test(card.text) && /Click or tap two cards/.test(card.text);
+      if (card.how && pairs && card.start && card.startVisible && card.lineSize >= 17 && !card.timer && !card.overflow) pass(label + " directions name the pairs and keep Start visible");
+      else fail(label, card);
+      await shot("memory-match-" + lang + "-" + w + "x" + h + ".png");
     }
 
     if (cdp.errors.length) fail("JS errors", cdp.errors.slice(0, 5));

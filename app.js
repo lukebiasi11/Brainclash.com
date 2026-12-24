@@ -1105,15 +1105,15 @@ function introTypeFor(i) {
   return "think:" + slot;
 }
 const INTRO_CARDS = {
-  "world": { tag: "How to play", rule: "Drop a pin as close as you can. Closest pins score more.", chips: ["⏱ 45 s per pin"] },
+  "world": { tag: "How to play", rule: "Spin the globe, put the crosshair on your guess, then tap Lock in.", chips: ["⏱ 45 s per pin"] },
   "history": { tag: "How to play", rule: "Drag the picture cards into time order, earliest first.", chips: ["⏱ 45 s per round"] },
-  "sports": { tag: "How to play", rule: "Three questions. Later questions are worth more.", chips: ["3 questions"] },
+  "sports": { tag: "How to play", rule: "Read each question, then tap, match, pick, or order.", chips: ["3 questions"] },
   "word:flip": { tag: "How to play", rule: "Read the hint. Tap letters to spell the word.", chips: [] },
   "word:bridge": { tag: "How to play", rule: "One word finishes the first word and starts the second.", chips: [] },
   "word:conn": { tag: "How to play", rule: "Sort 9 words into 3 groups of 3.", chips: [] },
   "word:odd": { tag: "How to play", rule: "Tap the word that does not belong.", chips: [] },
   "word:anag": { tag: "How to play", rule: "Make words from the six letters.", chips: [] },
-  "think:memory": { tag: "How to play", rule: "Peek, then match all 8 pairs.", chips: ["⏱ 60 s"] },
+  "think:memory": { tag: "How to play", rule: "Click or tap two cards to match each pair of items.", chips: ["⏱ 60 s"] },
   "think:city": { tag: "How to play", rule: "Double-tap each difference to mark it.", chips: ["⏱ 45 s"] },
   "think:tap": { tag: "How to play", rule: "Tap the blue circles before they vanish.", chips: ["3 rounds"] },
   "think:eagle": { tag: "How to play", rule: "Cup Shuffle: tap the cup with the ball. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
@@ -1201,68 +1201,88 @@ function nodeText(n) {
   if (kids && kids.length) return Array.prototype.map.call(kids, nodeText).join(" ");
   return n.textContent || "";
 }
+function memoryHowtoLines(key) {
+  const hard = window.MemoryMatch && MemoryMatch.hardOn ? MemoryMatch.hardOn(key) : true;
+  return [
+    tr("The board hides 8 pairs of matching items, face down."),
+    tr("You get 1.5 seconds to see every card. Memorize where each pair is."),
+    tr("Click or tap two cards. If they show the same item, they stay face up. If they do not match, they flip back."),
+    tr("Match every pair and clear the board before 60 seconds run out."),
+    hard
+      ? tr("Each pair is worth points. Your first 2 misses are free; after that each miss costs 100. Up to 1,000 points.")
+      : tr("Each pair is 100 points. Clear the board for up to 200 more from time left. After 4 free misses, each miss costs 15. Up to 1,000 points.")
+  ];
+}
+function howtoList(texts) {
+  const list = h("ol", { class: "howto-lines howto-steps" });
+  (texts || []).forEach(text => { if (text) list.append(h("li", { class: "howto-line" }, text)); });
+  return list;
+}
 function howtoLines(i, type) {
   const key = session && session.key;
   if (i === 0) {
     const plan = worldPlan(session && session.set && session.set.worldRush);
     if (plan.count === 2 && !plan.third) return [
-      tr("Spin the globe. Put the ✛ on your guess, then tap Lock in."),
-      tr("45 seconds per pin. Closer pins score more, up to {0} each.", plan.each),
-      tr("A pin 4,000 km or farther scores 0.")
+      tr("Spin the globe until the crosshair sits on your guess, then tap Lock in."),
+      tr("You have 45 seconds for each of the 2 pins."),
+      tr("Closer pins score more, up to {0} points each.", plan.each),
+      tr("A pin 4,000 km or farther from the place scores 0.")
     ];
     return [
-      tr("Spin the globe. Put the ✛ on your guess, then tap Lock in."),
-      tr("Two pins, 45 seconds each. Closer pins score more, up to 450 each."),
-      tr("Then one geography question, worth 100. 20 seconds.")
+      tr("Spin the globe until the crosshair sits on your guess, then tap Lock in."),
+      tr("You have 45 seconds for each of the 2 pins. Closer pins score more, up to 450 each."),
+      tr("Then answer one geography question, worth 100 points. You have 20 seconds.")
     ];
   }
   if (i === 1) {
     const rounds = historyPlan(session && session.set && session.set.history);
     if (rounds.length === 1 && rounds[0].solo) return [
-      tr("Drag the 5 picture cards into time order, earliest first."),
-      tr("One round, 45 seconds, up to 1,000 points."),
-      tr("Partial credit for every pair in the right order.")
+      tr("Drag the 5 picture cards into time order."),
+      tr("Put the earliest event first and the latest event last."),
+      tr("You have 45 seconds. This round is worth up to 1,000 points."),
+      tr("You still get partial credit for every pair that is in the right order.")
     ];
     return [
       tr("Drag the picture cards into time order, earliest first."),
+      tr("Put the earliest event first and the latest event last."),
       tr("Round 1: 4 cards, 45 seconds, 400 points."),
       tr("Round 2: 5 cards, 45 seconds, 600 points."),
-      tr("Partial credit for every pair in the right order.")
+      tr("You still get partial credit for every pair that is in the right order.")
     ];
   }
   if (i === 2) {
     const sportsDay = session && session.set && Array.isArray(session.set.sports) ? session.set.sports : [];
     const celeb = sportsDay.some(q => q && CELEB_KINDS.has(q.kind));
     return [
-      celeb ? tr("Three questions about athletes or celebrities.") : tr("Three questions, easy to hard."),
-      tr("Worth 250, then 350, then 400 points."),
-      tr("Matching and ordering give partial credit."),
-      tr("45 seconds per question.")
+      celeb ? tr("Three questions about athletes or celebrities. Read each one, then answer.") : tr("Three questions, from easier to harder. Read each one, then answer."),
+      tr("Tap one choice, match pairs, tap every correct choice, reveal clues, or drag items into order."),
+      tr("The questions are worth 250, then 350, then 400 points."),
+      tr("Matching and ordering give partial credit. You have 45 seconds per question.")
     ];
   }
   if (i === 3) {
     const id = wordGameFor(session.day).id;
     if (id === "flip") return [
-      tr("Read the hint. Tap the letters to spell the word."),
-      tr("Six words, 60 seconds."),
-      tr("First 4 words are 150 points. Last 2 are 200."),
+      tr("Read the hint, then tap the letters in order to spell the word."),
+      tr("You get 6 words and 60 seconds."),
+      tr("The first 4 words are 150 points. The last 2 are 200."),
       tr("Skip sends a word to the end if time remains.")
     ];
     if (id === "bridge") return [
       LANG === "es" ? tr("This game is in English.") : null,
       tr("Type the one word that finishes the first word and starts the second."),
       tr("It is not a word that blends both meanings."),
-      tr("Six puzzles, 75 seconds. First 4 are 150 points. Last 2 are 200.")
+      tr("You get 6 puzzles and 75 seconds. The first 4 are 150 points. The last 2 are 200.")
     ].filter(Boolean);
     if (id === "conn") return [
-      tr("Tap 3 words that belong together, then Submit."),
-      tr("Find 3 groups. Groups are worth 300, 300, and 400."),
-      tr("Three wrong guesses ends the round. 90 seconds.")
+      tr("Tap 3 words that belong together, then tap Submit."),
+      tr("Find all 3 groups of 3. The groups are worth 300, 300, and 400 points."),
+      tr("3 wrong guesses ends the round. You have 90 seconds.")
     ];
     if (id === "odd") return [
-      tr("Four words appear. Tap the one that does not belong."),
-      tr("Eight puzzles, 60 seconds."),
-      tr("First 4 are 100 points. Last 4 are 150.")
+      tr("Four words appear. Tap the one word that does not belong."),
+      tr("You get 8 puzzles and 60 seconds."),
+      tr("The first 4 puzzles are 100 points. The last 4 are 150.")
     ];
     const mode = window.Answers && Answers.anagramMode(key);
     const scoreLine = mode === "dec22"
@@ -1274,8 +1294,8 @@ function howtoLines(i, type) {
       : tr("3 letters = 10, 4 = 25, 5 = 50, 6 = 100.");
     return [
       LANG === "es" ? tr("This game is in English.") : null,
-      tr("Make as many 3–6 letter words as you can from the six letters."),
-      tr("60 seconds. Wrong guesses cost nothing."),
+      tr("Tap letters to make as many 3–6 letter words as you can, then Submit."),
+      tr("You have 60 seconds. Wrong guesses cost nothing."),
       scoreLine
     ].filter(Boolean);
   }
@@ -1283,17 +1303,64 @@ function howtoLines(i, type) {
     const info = riddleIntroInfo(type);
     const lines = [];
     if (info && info.rule) lines.push(info.rule);
-    const extraText = nodeText(introText("think")).replace(/\s+/g, " ").trim();
-    if (extraText && lines.every(line => extraText.indexOf(line) < 0 && line.indexOf(extraText) < 0)) lines.push(extraText);
+    if (memoryMatchDay(key)) memoryHowtoLines(key).forEach(line => lines.push(line));
+    else if (cityStreetDay(key)) {
+      lines.push(tr("Two pictures stay on screen. Find the 8 differences between them."));
+      lines.push(tr("Double-tap each difference to mark it. A single tap does not count."));
+    } else if (reactionTapDay(key)) {
+      lines.push(tr("Blue circles pop up and shrink. Tap each blue circle before it vanishes."));
+      lines.push(tr("Red circles are decoys. Tapping a red circle costs points."));
+    } else if (sliceItDay(key)) {
+      lines.push(tr("Drag one straight line across the shape to split it into two equal halves."));
+      lines.push(tr("You can move the line as often as you like. Lifting your finger does not lock it in."));
+      lines.push(tr("Tap Confirm when the cut looks even."));
+    } else if (crowdGuessDay(key)) {
+      lines.push(tr("Watch the crowd flash for a few seconds, then it hides."));
+      lines.push(tr("Guess how many dots you saw. Some rounds ask for every dot. Other rounds ask for one color."));
+      lines.push(tr("Drag the slider to your guess. It starts at 0. Then lock it in."));
+    } else if (ruleBreakerDay(key)) {
+      lines.push(tr("Each round shows 3 example pictures that follow a secret rule."));
+      lines.push(tr("Look at the 4 choices and tap the one picture that follows the same rule."));
+    } else {
+      const extraText = nodeText(introText("think")).replace(/\s+/g, " ").trim();
+      if (extraText && lines.every(line => extraText.indexOf(line) < 0 && line.indexOf(extraText) < 0)) lines.push(extraText);
+    }
     lines.push(tr("Worth up to ") + (catCapFor(key, 4) === 1000 ? tr("1,000 points") : tr("{0} points", fmt(catCapFor(key, 4)))) + ".");
     return lines.length ? lines : [tr("Read the directions, then tap Start.")];
   }
-  if (memoryMatchDay(key) && window.MemoryMatch && MemoryMatch.introFor) {
-    return [MemoryMatch.introFor(catCapFor(key, 4), LANG === "es", key), tr("Worth up to ") + tr("1,000 points") + "."];
+  if (memoryMatchDay(key)) return memoryHowtoLines(key);
+  if (cityStreetDay(key)) return [
+    tr("Two pictures stay on screen. Find the 8 differences between them."),
+    tr("Double-tap each difference to mark it. A single tap does not count."),
+    tr("You have 45 seconds. Up to 1,000 points.")
+  ];
+  if (reactionTapDay(key)) return [
+    tr("Blue circles pop up and shrink. Tap each blue circle before it vanishes."),
+    tr("Red circles are decoys. Tapping a red circle costs points."),
+    tr("There are 3 rounds, worth up to 1,000 points.")
+  ];
+  if (pathRecallDay(key) || (window.EagleEye && EagleEye.on && EagleEye.on(key))) {
+    if (window.EagleEye && EagleEye.soloPath && EagleEye.soloPath(key)) return [
+      tr("Watch the squares light up, then tap them back in the same order."),
+      tr("A wrong tap ends the round. Later rounds add more squares."),
+      tr("Up to 1,000 points.")
+    ];
+    if (pathRecallDay(key)) return [
+      tr("Watch the path light up one square at a time, then tap the squares in the same order."),
+      tr("Then Track the Dot: follow the orange dots and tap them when they stop."),
+      tr("Up to 1,000 points.")
+    ];
+    return [
+      tr("Cup Shuffle: watch the cup with the ball, then tap that cup when the cups stop."),
+      tr("Track the Dot: follow the orange dots and tap them when they stop."),
+      tr("Up to 1,000 points.")
+    ];
   }
-  const thinkText = nodeText(introText("think")).replace(/\s+/g, " ").trim();
-  if (thinkText) return [thinkText, tr("Worth up to ") + tr("1,000 points") + "."];
-  return [tr("Read the directions, then tap Start.")];
+  return [
+    tr("Two puzzles. Read each one, then type or tap your answer."),
+    tr("You get one submission for each puzzle."),
+    tr("Up to 1,000 points.")
+  ];
 }
 function howtoExample(i) {
   if (i !== 3) return null;
@@ -1343,8 +1410,7 @@ function introCard(i, type, mode, go) {
   const chips = (info.chips || []).map(s => h("span", { class: "wg-chip" }, tr(s)));
   if (wg) chips.unshift(h("span", { class: "wg-chip" }, "⏱ " + tr("{0} seconds", WG_SECS[wg.id])));
   chips.push(h("span", { class: "wg-chip" }, cap === 1000 ? tr("Up to 1,000 pts") : tr("Up to {0} pts", fmt(cap))));
-  const lines = h("div", { class: "howto-lines" });
-  howtoLines(i, type).forEach(text => { if (text) lines.append(h("p", { class: "howto-line" }, text)); });
+  const lines = howtoList(howtoLines(i, type));
   const card = h("div", { class: "intro intro1 howto-card", "data-intro-type": type },
     h("div", { class: "big-ic intro1__ic" }, ic(c.icon, c.img)),
     wg ? h("div", { class: "intro1__name" }, wg.name) : null,
@@ -1447,8 +1513,8 @@ function runNext() {
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
   if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
-  // Preview-only: skip=part1 on Crowd Guess opens that game's own directions card, with no riddle intro in front of it.
-  if (i === 4 && crowdGuessDay(session.key) && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  // Preview-only: skip=part1, or only=slot5, opens Slice It / Crowd Guess on that game's own directions card.
+  if (i === 4 && PREVIEW_KEY && (crowdGuessDay(session.key) || sliceItDay(session.key)) && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
   if (i === 2 && PREVIEW_KEY && session.previewOnly === 3 && /[?&]q=[23]\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return sports(); }
   catIntro(i, go);
@@ -3635,9 +3701,11 @@ function reactionDirectionsCard(start) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
   const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card" });
   card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
-  card.append(h("p", { class: "howto-line" }, tr("Tap the blue circles before they vanish. Red ones are decoys.")));
-  card.append(h("p", { class: "howto-line" }, tr("3 rounds. Up to 1,000 points.")));
-  card.append(h("p", { class: "muted" }, tr(ReactionTap.introFor ? ReactionTap.introFor(session && session.key) : ReactionTap.INTRO)));
+  card.append(howtoList([
+    tr("Blue circles pop up and shrink. Tap each blue circle before it vanishes."),
+    tr("Red circles are decoys. Tapping a red circle costs points."),
+    tr("There are 3 rounds, worth up to 1,000 points.")
+  ]));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -3703,9 +3771,7 @@ function memoryDirectionsCard(start) {
     card.append(h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
       h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es && MM.PEEK_LINE_ES ? MM.PEEK_LINE_ES : tr(MM.PEEK_LINE))));
   }
-  card.append(h("p", { class: "howto-line" }, tr("Tap two cards at a time to find a pair.")));
-  card.append(h("p", { class: "howto-line" }, tr("60 seconds. Up to 1,000 points.")));
-  card.append(h("p", { class: "muted" }, MM && MM.introFor ? MM.introFor(1000, es, session && session.key) : ""));
+  card.append(howtoList(memoryHowtoLines(session && session.key)));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -3844,7 +3910,7 @@ function runSlot5(kind) {
 }
 function thinkFastSliceIt() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
-  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runSliceGame(plan, 0);
+  if (plan && PREVIEW_KEY && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) return runSliceGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runSliceGame(plan, earned));
   return runSliceGame(null, 0);
 }
@@ -3877,7 +3943,7 @@ function runSliceGame(plan, riddleEarned) {
 }
 function thinkFastCrowdGuess() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
-  if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runCrowdGuess(plan, 0);
+  if (plan && PREVIEW_KEY && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) return runCrowdGuess(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runCrowdGuess(plan, earned));
   return runCrowdGuess(null, 0);
 }
@@ -3953,7 +4019,7 @@ function runRuleBreaker(rplan, riddleEarned) {
     const play = h("div", { class: "rb-play rb-demo rb-board" });
     play.append(h("p", { class: "rb-brand" }, tr("Rule Breaker")));
     play.append(h("p", { class: "intro1__tag" }, tr("How to play")));
-    play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.")));
+    play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 example pictures that follow a secret rule. Look at the 4 choices and tap the one picture that follows the same rule. Later rounds are worth more.")));
     play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", RuleBreaker.ROUND_SECS || 25)));
     play.append(h("p", { class: "rb-kicker" }, tr("Example: {0}", d.rule)));
     const examples = h("div", { class: "rb-examples", role: "group", "aria-label": tr("Examples") });
@@ -5904,6 +5970,12 @@ function fitScreen() {
   // MVP clue screen manages its own layout (compact clue chips + visual viewport). The generic zoom / scrollIntoView pass
   // is what zoomed the clues and scrolled the header and timer away when the keyboard opened or a clue was added.
   if (body.classList.contains("rv-live")) { body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; }); return; }
+  // How to play cards keep the larger type. If the card is taller than the screen, scroll it and keep Start visible.
+  if (body.querySelector(".howto-card, .mm-directions, .si-directions, .rb-howto") || body.classList.contains("cg-howto") || body.classList.contains("si-howto")) {
+    body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });
+    body.classList.add("fit-scroll");
+    return;
+  }
   // 375x667 order results only. Time Warp ordering keeps the fit pass, same as main, so all five cards stay tappable.
   if (innerWidth === 375 && innerHeight === 667 && body.querySelector(":scope > .order-reveal")) {
     body.querySelectorAll("[data-fitz]").forEach(k => { k.style.zoom = ""; delete k.dataset.fitz; });

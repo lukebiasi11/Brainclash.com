@@ -89,7 +89,7 @@ t("stairs riddle accepts Spanish variants", ["escaleras", "escalera", "las escal
 t("admin.html serves the Tuesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.CrowdGuess.on(D), admin.RuleBreaker.on(D)].join(" | "), "The Alamo, San Antonio, Texas, USA | riddle | true | false");
 t("index loads the Tuesday draft after fallback and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec22.js?v=dec22b") && index.includes("crowd-guess.js?v=dec22g") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec22.js?v=dec22b") && index.includes("crowd-guess.js?v=dec24h") && index.indexOf("draft-dec22.js") > index.indexOf("fallback-day.js") && index.indexOf("crowd-guess.js") < index.indexOf("app.js?") && index.indexOf("draft-dec22.js") < index.indexOf("app.js?");
 })(), true);
 t("Monday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec21.js?v=dec21h"), true);
 

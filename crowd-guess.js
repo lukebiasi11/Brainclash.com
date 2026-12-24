@@ -192,10 +192,12 @@
       ".cg-result.bad{background:#fee2e2;color:#991b1b}",
       ".cg-dirs{margin:0 0 8px;font-weight:700;line-height:1.35}",
       ".cg-pts{margin:6px 0 0;text-align:center;font-weight:800;font-size:13px}",
-      ".cg-howto .intro1{gap:4px}",
-      ".cg-howto .intro1__ic{transform:scale(.62);margin:-18px 0 -10px}",
-      ".cg-howto-lines{width:100%;max-width:420px;margin:0;text-align:left}",
-      ".cg-howto-line{margin:0 0 2px;font-weight:800;line-height:1.25;font-size:15px}",
+      ".cg-howto .intro1{gap:10px}",
+      ".cg-howto .intro1__ic{display:none}",
+      ".cg-howto .intro1__tag{font-size:clamp(28px,7.2vw,38px);line-height:1.12}",
+      ".cg-howto .intro1__rule{font-size:19px;line-height:1.4;font-weight:800}",
+      ".cg-howto-lines{width:100%;max-width:520px;margin:0;text-align:left}",
+      ".cg-howto-line{margin:0 0 10px;font-weight:800;line-height:1.42;font-size:18px}",
       ".cg-example{width:100%;max-width:260px;margin:2px auto 0;padding:6px 8px 4px;border:2px solid #1F2C7A;border-radius:16px;background:#fff}",
       ".cg-example-kicker{margin:0 0 2px;text-align:center;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}",
       ".cg-example-stage{max-height:72px;aspect-ratio:1/0.55}",
@@ -204,8 +206,8 @@
       ".cg-example .slider-val{font-size:24px}",
       ".cg-example .slider-range{pointer-events:none;margin:0;height:32px;min-height:32px}",
       "@media (max-width:420px){.cg-stage{max-height:min(40vh,260px)}.cg-live.cg-guessing .cg-stage{max-height:min(26vh,170px)}.cg-live.cg-answered .cg-stage{max-height:min(28vh,190px)}}",
-      "@media (max-height:820px){.cg-stage{max-height:min(36vh,240px)}.cg-live.cg-guessing .cg-stage{max-height:min(24vh,160px)}.cg-live.cg-answered .cg-stage{max-height:min(26vh,180px)}.cg-prompt{margin:0 0 4px}.cg-chip{margin:0 auto 4px}.cg-example-stage{max-height:64px}.cg-howto-line{font-size:14px}.cg-howto .intro1__ic{transform:scale(.52);margin:-22px 0 -14px}}",
-      "@media (max-width:420px){.cg-example{max-width:230px}.cg-example-stage{max-height:60px}.cg-howto-line{font-size:14px}}"
+      "@media (max-height:820px){.cg-stage{max-height:min(36vh,240px)}.cg-live.cg-guessing .cg-stage{max-height:min(24vh,160px)}.cg-live.cg-answered .cg-stage{max-height:min(26vh,180px)}.cg-prompt{margin:0 0 4px}.cg-chip{margin:0 auto 4px}.cg-example-stage{max-height:64px}.cg-howto-line{font-size:18px}}",
+      "@media (max-width:420px){.cg-example{max-width:230px}.cg-example-stage{max-height:60px}.cg-howto-line{font-size:18px}}"
     ].join("");
     document.head.appendChild(s);
   }
@@ -256,17 +258,17 @@
       stopClocks();
       const body = env.screen(null, tr("Crowd Guess · {0} pts", cap));
       body.classList.add("cg-live", "cg-howto");
-      const card = node("div", "intro intro1 cg-intro");
+      const card = node("div", "intro intro1 cg-intro howto-card");
       card.setAttribute("data-intro-type", "think:crowd-guess");
       card.append(node("div", "big-ic intro1__ic", "🧠"));
       card.append(node("p", "intro1__tag", tr("How to play")));
       card.append(node("p", "intro1__rule", tr("Watch the flash. Then guess.")));
       const lines = node("div", "cg-howto-lines");
       [
-        tr("4 rounds."),
+        tr("There are 4 rounds."),
         tr("Each crowd flashes for 2.5–3.5 seconds, then hides."),
-        tr("Guess every dot, or only the asked color."),
-        tr("The slider starts at 0."),
+        tr("Guess how many dots you saw. Some rounds ask for every dot. Other rounds ask for one color."),
+        tr("Drag the slider to your guess. It starts at 0. Then lock it in."),
         tr("Closer guesses score more, up to {0} points.", cap)
       ].forEach(text => lines.append(node("p", "cg-howto-line", text)));
       card.append(lines);

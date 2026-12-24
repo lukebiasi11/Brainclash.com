@@ -158,16 +158,16 @@
       const directionsScreen = () => {
         const body = env.screen("🧠 " + tr("Think Fast"), tr("Slice It · {0} pts", cap));
         body.classList.add("si-live", "si-howto");
-        const card = node("div", "si-directions");
+        const card = node("div", "si-directions howto-card");
         card.append(node("p", "si-dir-title", tr("How to play")));
         const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "si-svg si-example", role: "img" });
         paintExample(svg, tr);
         card.append(svg);
         const split = splitOf(EXAMPLE.poly, EXAMPLE.a, EXAMPLE.b);
         card.append(node("p", "si-example-cap", tr("Example: this line splits the shape into {0}% and {1}%.", Math.round(split.p1), 100 - Math.round(split.p1))));
-        card.append(node("p", "si-dir-line", tr("Drag one straight line across the shape.")));
-        card.append(node("p", "si-dir-line", tr("Adjust the line as often as you like. Lifting your finger does not lock it in.")));
-        card.append(node("p", "si-dir-line", tr("Tap Confirm to lock the cut.")));
+        card.append(node("p", "si-dir-line", tr("Drag one straight line across the shape to split it into two equal halves.")));
+        card.append(node("p", "si-dir-line", tr("You can move the line as often as you like. Lifting your finger does not lock it in.")));
+        card.append(node("p", "si-dir-line", tr("Tap Confirm when the cut looks even.")));
         card.append(node("p", "si-dir-pts", tr("Four rounds, worth {0}, {1}, {2} and {3} points.", roundPts[0], roundPts[1], roundPts[2], roundPts[3])));
         body.append(card);
         const bar = env.actionBar(body);
