@@ -68,7 +68,7 @@ t("Memory Match directions name the pairs and the two-card tap", /function memor
 t("Slice It, Crowd Guess, and Rule Breaker still open on How to play", /How to play/.test(read("slice-it.js")) && /How to play/.test(read("crowd-guess.js")) && /directionsCard\(\)/.test(app));
 t("howto CSS is present and larger than the old 15px lines", /\.howto-card\{/.test(css) && /\.howto-line\{/.test(css) && /\.howto-example\{/.test(css) && /\.howto-line\{[^}]*font-size:19px/.test(css) && /\.howto-card \.intro1__tag\{[^}]*clamp\(28px/.test(css));
 t("short screens no longer shrink How to play lines to 14px", !/@media \(max-height:700px\)\{\.howto-line\{font-size:14px/.test(css));
-t("cache keys bumped for the larger directions cards", index.includes("app.js?v=dec24h") && index.includes("i18n.js?v=dec24h") && index.includes("style.css?v=dec24h") && index.includes("slice-it.js?v=dec24h") && index.includes("crowd-guess.js?v=dec24h") && !index.includes("app.js?v=dec24g"));
+t("cache keys bumped for the larger directions cards", index.includes("app.js?v=dec24j") && index.includes("i18n.js?v=dec24j") && index.includes("style.css?v=dec24j") && index.includes("slice-it.js?v=dec24j") && index.includes("crowd-guess.js?v=dec24j") && index.includes("content.js?v=dec24i") && !index.includes("app.js?v=dec24i"));
 t("Dec 24 live answers stay locked", /wordBridge":17/.test(read("content.js")) && /PAPER, BOARD, FISH, DOWN, YARD, BOW/.test(read("content.js")));
 t("Word Bridge timer is 75 seconds everywhere it is shown", /WG_SECS = \{ flip: 60, bridge: 75,/.test(app) && /Timer\(WG_SECS\.bridge/.test(app) && /Finish the first word, start the second · 75s/.test(app) && ES["Finish the first word, start the second · 75s"] === "Termina la primera palabra, empieza la segunda · 75 s");
 

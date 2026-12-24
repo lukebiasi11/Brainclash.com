@@ -59,7 +59,7 @@ const DAY = "2026-12-16";
       const b = el.getBoundingClientRect();
       boxes.push({ l: 0, t: b.top, r: innerWidth, b: b.bottom, name: el.className || "line" });
     });
-    document.querySelectorAll(".beta, .runtotal, .game-head h2, .game-head .muted, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
+    document.querySelectorAll(".runtotal, .game-head h2, .game-head .muted, .rb-prompt, .rb-kicker, .rb-keys").forEach(el => {
       const range = document.createRange();
       try { range.selectNodeContents(el); } catch (e) { return; }
       for (const b of range.getClientRects()) if (b.width > 0 && b.height > 0) boxes.push({ l: b.left, t: b.top, r: b.right, b: b.bottom, name: (el.className && String(el.className)) || el.tagName });
