@@ -56,10 +56,10 @@
     return /[?&]preview=2026-12-24\b/.test(search) || /admin\.html$/i.test(path);
   }
   function esOf(key) {
+    if (draftDec24On(key)) return {};
     if (draftDec21On(key) && root.DRAFT_DEC21.thinkEs) return root.DRAFT_DEC21.thinkEs;
     if (draftDec22On(key) && root.DRAFT_DEC22.thinkEs) return root.DRAFT_DEC22.thinkEs;
     if (draftDec23On(key) && root.DRAFT_DEC23.thinkEs) return root.DRAFT_DEC23.thinkEs;
-    if (draftDec24On(key) && root.DRAFT_DEC24.thinkEs) return root.DRAFT_DEC24.thinkEs;
     const f = root && root.FallbackDay; return tableEs()[key] || (f && typeof f.thinkEs === "function" ? f.thinkEs(key) : null) || {};
   }
   // Part-1 types a Think Fast day can open with (later days can rotate these):
@@ -71,7 +71,9 @@
     return PART_TYPES.indexOf(p) >= 0 ? p : "riddle";
   }
   function entry(key) {
-    const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec24On(key) && root.DRAFT_DEC24.think) || table()[key] || fb(key)) : null;
+    // Thursday 2026-12-24 preview is Memory Match alone. Do not fall through to the live fallback sequence.
+    if (draftDec24On(key)) return null;
+    const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || table()[key] || fb(key)) : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;
     if (partTypeOf(e) === "sequence" && !(Array.isArray(e.seq) && e.seq.length >= 3 && e.seq.every(n => Number.isFinite(Number(n))))) return null;

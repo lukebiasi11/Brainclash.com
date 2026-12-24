@@ -1,7 +1,8 @@
 /* DRAFT preview for Thursday 2026-12-24. Not approved by Luke. Do not merge.
    Loaded by index.html and admin.html. Live play (no ?preview=2026-12-24) never reads this file's
-   questions: app.js and think-riddle.js apply them only for the Thursday preview link, and on admin.html.
-   Wednesday 2026-12-23 and every earlier date stay on the live schedule. Unpinned Thursday stays the fallback. */
+   questions: app.js applies them only for the Thursday preview link, and on admin.html.
+   Wednesday 2026-12-23 and every earlier date stay on the live schedule. Unpinned Thursday stays the fallback.
+   Think Fast on this preview is Memory Match alone, worth 1,000. There is no part-1 riddle. */
 (function (root) {
   "use strict";
   const HINT_MATCH = {
@@ -18,15 +19,15 @@
     },
     history: {
       type: "timeline",
-      theme: "Family animated hits open in theaters",
+      theme: "Famous landmarks open to the public",
       events: [
-        ["🧊", "Ice Age hits theaters", 2002],
-        ["🦓", "Madagascar hits theaters", 2005],
-        ["🐉", "How to Train Your Dragon hits theaters", 2010],
-        ["🦊", "Zootopia hits theaters", 2016],
-        ["🕷️", "Spider-Man: Into the Spider-Verse hits theaters", 2018]
+        ["🌉", "The Akashi Kaikyō Bridge opens to traffic", 1998],
+        ["🏙️", "Taipei 101 opens", 2004],
+        ["🏨", "Marina Bay Sands officially opens", 2010],
+        ["🔭", "The View from The Shard opens to the public", 2013],
+        ["🛣️", "The Hong Kong-Zhuhai-Macau Bridge opens", 2018]
       ],
-      explain: "Ice Age opened in the US on March 15, 2002 (20th Century Fox; Box Office Mojo). Madagascar opened in the US on May 27, 2005 (DreamWorks Animation; Box Office Mojo). How to Train Your Dragon opened in the US on March 26, 2010 (DreamWorks Animation; Box Office Mojo). Zootopia opened in the US on March 4, 2016 (Walt Disney Animation Studios; Box Office Mojo). Spider-Man: Into the Spider-Verse opened in the US on December 14, 2018 (Sony Pictures Animation; Box Office Mojo)."
+      explain: "The Akashi Kaikyō Bridge in Japan opened to traffic on April 5, 1998 (Honshu-Shikoku Bridge Expressway; Wikipedia). Taipei 101 held its formal opening on December 31, 2004 (Taipei Times; Wikipedia). Marina Bay Sands in Singapore held its official opening on June 23, 2010 (Marina Bay Sands; Wikipedia). The View from The Shard in London opened to the public on February 1, 2013 (The Shard; Wikipedia). The Hong Kong-Zhuhai-Macau Bridge opened to traffic on October 24, 2018 (Hong Kong government; Wikipedia)."
     },
     sports: [
       {
@@ -48,66 +49,74 @@
         visual: "🎬",
         q: "Match each actor to the character they play.",
         left: [
-          "Gary Oldman",
-          "Toni Collette",
-          "Paul Giamatti",
-          "Michelle Yeoh"
+          "Cillian Murphy",
+          "Florence Pugh",
+          "Saoirse Ronan",
+          "Jon Hamm"
         ],
         right: [
-          "Annie Graham",
-          "Evelyn Wang",
-          "George Smiley",
-          "Miles Raymond"
+          "Yelena Belova",
+          "Don Draper",
+          "Thomas Shelby",
+          "Lady Bird"
         ],
         pairs: [2, 0, 3, 1],
         hint: HINT_MATCH,
-        explain: "Gary Oldman played George Smiley in Tinker Tailor Soldier Spy (2011). Toni Collette played Annie Graham in Hereditary (2018). Paul Giamatti played Miles Raymond in Sideways (2004). Michelle Yeoh played Evelyn Wang in Everything Everywhere All at Once (2022) (Focus Features; A24; Searchlight; A24; Wikipedia)."
+        explain: "Cillian Murphy played Thomas Shelby in Peaky Blinders (2013–2022). Florence Pugh played Yelena Belova in Black Widow (2021) and later Marvel projects. Saoirse Ronan played the title role in Lady Bird (2017). Jon Hamm played Don Draper in Mad Men (2007–2015) (BBC; Marvel Studios; A24; AMC; Wikipedia)."
       },
       {
         type: "reveal",
         kind: "singer",
         visual: "🎤",
-        prompt: "Name this singer from his career clues.",
+        prompt: "Name this singer from her career clues.",
         clues: [
-          "This Irish singer-songwriter broke through in 2013 with a blues-gospel hit that topped charts in several countries.",
-          "The song is a plea titled \"Take Me to Church,\" and the video is set around a forbidden romance.",
-          "He later released the albums Wasteland, Baby! and Unreal Unearth."
+          "This American singer released the debut album Can't Take Me Home in 2000, led by the hit \"There You Go.\"",
+          "Later No. 1 hits include \"So What\" and \"Raise Your Glass.\"",
+          "She sang the national anthem at Super Bowl LII in 2018."
         ],
-        answer: "Hozier",
+        answer: "P!nk",
         accept: [
-          "Hozier",
-          "Andrew Hozier",
-          "Andrew Hozier-Byrne",
-          "Andrew Hozier Byrne",
-          "Hozier Byrne",
-          "Hosier",
-          "Hoizer",
-          "Hozzier",
-          "Hozie"
+          "P!nk",
+          "Pink",
+          "P!NK",
+          "PINK",
+          "Alecia Moore",
+          "Alecia Beth Moore",
+          "Alecia Beth Moore Hart",
+          "Alecia Moore Hart",
+          "Pink singer",
+          "PnK",
+          "Pnk"
         ],
-        exactOnly: [],
+        exactOnly: [
+          "Pink",
+          "PINK",
+          "PnK",
+          "Pnk"
+        ],
         wrong: [
-          "andrew",
-          "byrne",
-          "ed sheeran",
-          "lewis capaldi",
-          "sam smith",
-          "noah kahan",
-          "vance joy",
-          "take me to church",
-          "wasteland baby",
-          "unreal unearth"
+          "alecia",
+          "moore",
+          "pink floyd",
+          "floyd",
+          "christina aguilera",
+          "kelly clarkson",
+          "katy perry",
+          "lady gaga",
+          "there you go",
+          "so what",
+          "raise your glass"
         ],
-        explain: "Hozier, born Andrew Hozier-Byrne, broke through in 2013 with \"Take Me to Church.\" He later released Wasteland, Baby! (2019) and Unreal Unearth (2023) (Rubyworks; Island Records; Billboard; Wikipedia)."
+        explain: "P!nk, born Alecia Beth Moore, released Can't Take Me Home in 2000, led by \"There You Go.\" \"So What\" reached No. 1 on the Billboard Hot 100 in 2008, and \"Raise Your Glass\" reached No. 1 in 2010. She sang the national anthem at Super Bowl LII on February 4, 2018 (LaFace; RCA; Billboard; NFL; Wikipedia)."
       }
     ],
     wordBridge: [
       ["SAND", "WEIGHT", "PAPER"],
       ["KEY", "GAME", "BOARD"],
-      ["FLASH", "LIGHT", "BACK"],
+      ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
-      ["SHOW", "BOOK", "CASE"],
-      ["COW", "BOY", "BELL"]
+      ["CLASS", "ROOM", "MATE"],
+      ["SIDE", "WALK", "BOARD"]
     ]
   };
 
@@ -119,15 +128,15 @@
       ]
     },
     history: {
-      theme: "Éxitos animados familiares llegan al cine",
+      theme: "Famosos monumentos abren al público",
       events: [
-        [null, "Ice Age llega a los cines", null],
-        [null, "Madagascar llega a los cines", null],
-        [null, "Cómo entrenar a tu dragón llega a los cines", null],
-        [null, "Zootopia llega a los cines", null],
-        [null, "Spider-Man: un nuevo universo llega a los cines", null]
+        [null, "El puente Akashi Kaikyō se abre al tráfico", null],
+        [null, "Se inaugura Taipei 101", null],
+        [null, "Marina Bay Sands abre oficialmente", null],
+        [null, "The View from The Shard abre al público", null],
+        [null, "Se abre el puente Hong Kong-Zhuhai-Macao", null]
       ],
-      explain: "Ice Age se estrenó en EE. UU. el 15 de marzo de 2002 (20th Century Fox; Box Office Mojo). Madagascar se estrenó en EE. UU. el 27 de mayo de 2005 (DreamWorks Animation; Box Office Mojo). Cómo entrenar a tu dragón se estrenó en EE. UU. el 26 de marzo de 2010 (DreamWorks Animation; Box Office Mojo). Zootopia se estrenó en EE. UU. el 4 de marzo de 2016 (Walt Disney Animation Studios; Box Office Mojo). Spider-Man: un nuevo universo se estrenó en EE. UU. el 14 de diciembre de 2018 (Sony Pictures Animation; Box Office Mojo)."
+      explain: "El puente Akashi Kaikyō, en Japón, se abrió al tráfico el 5 de abril de 1998 (Honshu-Shikoku Bridge Expressway; Wikipedia). Taipei 101 celebró su inauguración formal el 31 de diciembre de 2004 (Taipei Times; Wikipedia). Marina Bay Sands, en Singapur, tuvo su apertura oficial el 23 de junio de 2010 (Marina Bay Sands; Wikipedia). The View from The Shard, en Londres, abrió al público el 1 de febrero de 2013 (The Shard; Wikipedia). El puente Hong Kong-Zhuhai-Macao se abrió al tráfico el 24 de octubre de 2018 (gobierno de Hong Kong; Wikipedia)."
     },
     sports: [
       {
@@ -143,100 +152,39 @@
       {
         q: "Relaciona a cada actor con el personaje que interpreta.",
         left: [
-          "Gary Oldman",
-          "Toni Collette",
-          "Paul Giamatti",
-          "Michelle Yeoh"
+          "Cillian Murphy",
+          "Florence Pugh",
+          "Saoirse Ronan",
+          "Jon Hamm"
         ],
         right: [
-          "Annie Graham",
-          "Evelyn Wang",
-          "George Smiley",
-          "Miles Raymond"
+          "Yelena Belova",
+          "Don Draper",
+          "Thomas Shelby",
+          "Lady Bird"
         ],
         hint: HINT_MATCH,
-        explain: "Gary Oldman interpretó a George Smiley en Tinker Tailor Soldier Spy (El topo, 2011). Toni Collette interpretó a Annie Graham en Hereditary (El legado del diablo, 2018). Paul Giamatti interpretó a Miles Raymond en Sideways (Entre copas, 2004). Michelle Yeoh interpretó a Evelyn Wang en Everything Everywhere All at Once (Todo en todas partes al mismo tiempo, 2022) (Focus Features; A24; Searchlight; A24; Wikipedia)."
+        explain: "Cillian Murphy interpretó a Thomas Shelby en Peaky Blinders (2013–2022). Florence Pugh interpretó a Yelena Belova en Black Widow (Viuda Negra, 2021) y en proyectos posteriores de Marvel. Saoirse Ronan interpretó el papel principal en Lady Bird (2017). Jon Hamm interpretó a Don Draper en Mad Men (2007–2015) (BBC; Marvel Studios; A24; AMC; Wikipedia)."
       },
       {
-        prompt: "Identifica a este cantante por las pistas de su carrera.",
+        prompt: "Identifica a esta cantante por las pistas de su carrera.",
         clues: [
-          "Este cantautor irlandés triunfó en 2013 con un éxito de blues y góspel que llegó a lo más alto de las listas en varios países.",
-          "La canción es una súplica titulada \"Take Me to Church\", y el video gira en torno a un romance prohibido.",
-          "Más tarde lanzó los álbumes Wasteland, Baby! y Unreal Unearth."
+          "Esta cantante estadounidense lanzó el álbum debut Can't Take Me Home en 2000, impulsado por el éxito \"There You Go.\"",
+          "Más tarde tuvo éxitos número 1 como \"So What\" y \"Raise Your Glass.\"",
+          "Cantó el himno nacional en el Super Bowl LII en 2018."
         ],
-        explain: "Hozier, nacido Andrew Hozier-Byrne, triunfó en 2013 con \"Take Me to Church\". Más tarde lanzó Wasteland, Baby! (2019) y Unreal Unearth (2023) (Rubyworks; Island Records; Billboard; Wikipedia)."
+        explain: "P!nk, nacida Alecia Beth Moore, lanzó Can't Take Me Home en 2000, impulsado por \"There You Go\". \"So What\" llegó al número 1 del Billboard Hot 100 en 2008, y \"Raise Your Glass\" llegó al número 1 en 2010. Cantó el himno nacional en el Super Bowl LII el 4 de febrero de 2018 (LaFace; RCA; Billboard; NFL; Wikipedia)."
       }
     ],
     wordBridge: [
       ["SAND", "WEIGHT", "PAPER"],
       ["KEY", "GAME", "BOARD"],
-      ["FLASH", "LIGHT", "BACK"],
+      ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
-      ["SHOW", "BOOK", "CASE"],
-      ["COW", "BOY", "BELL"]
+      ["CLASS", "ROOM", "MATE"],
+      ["SIDE", "WALK", "BOARD"]
     ]
   };
 
-  const think = {
-    pts: 250,
-    q: "I'm tall when I'm young, and I'm short when I'm old. What am I?",
-    answers: [
-      "candle",
-      "a candle",
-      "the candle",
-      "candles",
-      "a wax candle"
-    ],
-    aliases: [
-      "candels",
-      "candel"
-    ],
-    wrong: [
-      "tree",
-      "a tree",
-      "person",
-      "a person",
-      "mountain",
-      "pencil",
-      "a pencil",
-      "crayon",
-      "match",
-      "a match"
-    ],
-    explain: "A candle. It starts tall, then burns down and gets shorter as it grows older."
-  };
-  const thinkEs = {
-    q: "Soy alto cuando soy joven y bajo cuando soy viejo. ¿Qué soy?",
-    answers: [
-      "vela",
-      "una vela",
-      "la vela",
-      "velas",
-      "las velas",
-      "candle",
-      "a candle"
-    ],
-    aliases: [
-      "vela de cera",
-      "una vela de cera"
-    ],
-    wrong: [
-      "arbol",
-      "árbol",
-      "un arbol",
-      "un árbol",
-      "persona",
-      "una persona",
-      "montana",
-      "montaña",
-      "lapiz",
-      "lápiz",
-      "cerillo",
-      "fosforo",
-      "fósforo"
-    ],
-    explain: "Una vela. Empieza alta y se va acortando al quemarse, como si envejeciera."
-  };
-
-  root.DRAFT_DEC24 = { day: "2026-12-24", approved: false, en: en, es: es, think: think, thinkEs: thinkEs };
+  root.DRAFT_DEC24 = { day: "2026-12-24", approved: false, en: en, es: es };
 })(typeof window !== "undefined" ? window : globalThis);

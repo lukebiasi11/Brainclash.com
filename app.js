@@ -3422,7 +3422,13 @@ function thinkFastMemory() {
   return runMemoryGame(null, 0);
 }
 // Days whose Think Fast is Memory Match alone and opens on its directions card.
-function memoryDirectionsDay(key) { return key === "2026-12-17"; }
+function previewDec24Memory(key) {
+  if (key !== "2026-12-24") return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-24\b/.test(search) || /admin\.html$/i.test(path);
+}
+function memoryDirectionsDay(key) { return key === "2026-12-17" || previewDec24Memory(key); }
 function memoryDirectionsCard(start) {
   const es = LANG === "es";
   const MM = window.MemoryMatch;
