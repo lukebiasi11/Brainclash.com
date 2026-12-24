@@ -110,11 +110,32 @@ t("Spotlight multi-select is wired and existing types stay in the sports player"
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   return app.includes('t === "multi") multiQuestion') && app.includes('t === "order") orderQuestion') && app.includes('t === "match") matchQuestion') && app.includes('t === "mc") mcQuestion') && app.includes('q.type === "reveal"');
 })(), true);
+t("no-photo Spotlight questions omit the placeholder picture card, icon/question mark, and black line", (() => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  const multi = app.slice(app.indexOf("function multiQuestion"), app.indexOf("function bracketQuestion"));
+  const match = app.slice(app.indexOf("function matchQuestion"), app.indexOf("function playNewType"));
+  const order = app.slice(app.indexOf("function orderQuestion"), app.indexOf("function multiQuestion"));
+  const reveal = app.slice(app.indexOf("function revealQuestion"), app.indexOf("function sliderQuestion"));
+  const mc = app.slice(app.indexOf("function mcQuestion"), app.indexOf("function mcQuestion") + 700);
+  const text = app.slice(app.indexOf("function textQuestion"), app.indexOf("function textQuestion") + 500);
+  return set.sports.every(q => !q.img)
+    && /decoVisual/.test(app)
+    && /function multiQuestion[\s\S]*decoVisual\(q\.visual\)/.test(app)
+    && !/function multiQuestion[\s\S]{0,500}if \(q\.visual\) body\.append\(h\("div", \{ class: "visual" \}, q\.visual\)\)/.test(app)
+    && /spotPromptClass\(q, true\)/.test(multi)
+    && /spotPromptClass\(q, true\)/.test(match)
+    && /spotPromptClass\(q, true\)/.test(order)
+    && /spotPromptClass\(q\)/.test(reveal)
+    && /inSpotlight\(\) && !visual/.test(mc)
+    && /inSpotlight\(\) && !visual/.test(text)
+    && /body\.in-game \.prompt\.nopic-q/.test(css);
+})(), true);
 
 t("admin.html serves the Thursday draft without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D)].join(" | "), "Leaning Tower of Pisa, Pisa, Italy | false | true | false");
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec24.js?v=dec24e") && index.includes("app.js?v=dec24f") && index.includes("style.css?v=dec24f") && index.includes("i18n.js?v=dec24f") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec24.js?v=dec24e") && index.includes("app.js?v=dec24g") && index.includes("style.css?v=dec24g") && index.includes("i18n.js?v=dec24f") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec23.js?v=dec23d"), true);
 t("Wednesday live pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-23"\] = \{"worldRush":89,"history":90,"sports":88,"wordFlip":16\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
