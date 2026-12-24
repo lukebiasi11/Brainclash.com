@@ -75,7 +75,7 @@ t("David Beckham rejects Odell Beckham Jr. and a nearby wrong name", ["Odell Bec
 t("admin.html serves the Wednesday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.RuleBreaker.on(D), admin.ReactionTap.on(D), admin.EagleEye.on(D)].join(" | "), "The Alhambra, Granada, Spain | guesstimate | true | false | false");
 t("index loads the Wednesday draft after the Tuesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec23.js?v=dec23d") && index.includes("content.js?v=dec24e") && index.indexOf("draft-dec23.js") > index.indexOf("draft-dec22.js") && index.indexOf("draft-dec23.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec23.js?v=dec23d") && index.includes("content.js?v=dec24i") && index.indexOf("draft-dec23.js") > index.indexOf("draft-dec22.js") && index.indexOf("draft-dec23.js") < index.indexOf("app.js?");
 })(), true);
 t("Tuesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec22.js?v=dec22b"), true);
 

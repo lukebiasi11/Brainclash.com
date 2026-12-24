@@ -3246,6 +3246,22 @@ function bridgeHit(puzzle, raw) {
   if (bridgeDict().has(v) && !answers.includes(v)) return false;
   return answers.some(a => bridgeClose(v, a));
 }
+// Close-spelling banner names the listed answer that actually matched, including an optional 4th answer.
+function bridgeShown(puzzle, raw) {
+  const listed = (puzzle || []).slice(2).filter(s => typeof s === "string" && s.trim());
+  if (!listed.length) return "";
+  const fold = s => norm(s).toUpperCase().replace(/ /g, "");
+  const typed = fold(raw);
+  const answers = listed.map(fold);
+  const left = fold(puzzle[0]), right = fold(puzzle[1]);
+  const hit = listed.find((s, idx) => {
+    const a = answers[idx];
+    if (typed === a) return true;
+    if (answers.length > 1 && (typed === left + a || typed === a + right)) return true;
+    return bridgeClose(typed, a);
+  });
+  return String(hit || listed[0]).toUpperCase();
+}
 function wordBridge() {
   const list = session.set.wordBridge;
   const body = screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 75 seconds"));
@@ -3264,7 +3280,7 @@ function wordBridge() {
     if (over || busy) return; // lock during the win animation: a double Enter must not score twice / skip a puzzle
     if (!norm(input.value).replace(/ /g, "")) return;
     // A miss can be retried for points, so the banner does not reveal the missing word.
-    if (bridgeHit(list[i], input.value)) { busy = true; total += val(i); track(total); res[i] = true; paintTyped(input, true); const shownWord = String((list[i].slice(2).find(s => typeof s === "string" && s.trim()) || "")).toUpperCase(); answerBanner(body, { ok: true, quiet: true, pts: val(i), extra: bridgeExact(list[i], input.value) ? "" : tr("Correct spelling: {0}", shownWord) }); puzzle.classList.add("win"); setTimeout(() => { busy = false; if (!body.isConnected) return; puzzle.classList.remove("win"); adv(); }, 300); }
+    if (bridgeHit(list[i], input.value)) { busy = true; total += val(i); track(total); res[i] = true; paintTyped(input, true); const shownWord = bridgeShown(list[i], input.value); answerBanner(body, { ok: true, quiet: true, pts: val(i), extra: bridgeExact(list[i], input.value) ? "" : tr("Correct spelling: {0}", shownWord) }); puzzle.classList.add("win"); setTimeout(() => { busy = false; if (!body.isConnected) return; puzzle.classList.remove("win"); adv(); }, 300); }
     else { paintTyped(input, false); answerBanner(body, { ok: false, reveal: false, quiet: true }); form.classList.add("shake"); setTimeout(() => form.classList.remove("shake"), 400); input.select(); }
   };
   const adv = () => { if (over) return; queue.shift(); if (!queue.length) end(); else draw(); };

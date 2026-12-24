@@ -87,7 +87,7 @@
     ],
     wordBridge: [
       ["SAND", "WEIGHT", "PAPER"],
-      ["KEY", "GAME", "BOARD"],
+      ["KEY", "GAME", "BOARD", "WORD"],
       ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
       ["BACK", "STICK", "YARD"],
@@ -161,7 +161,7 @@
     ],
     wordBridge: [
       ["SAND", "WEIGHT", "PAPER"],
-      ["KEY", "GAME", "BOARD"],
+      ["KEY", "GAME", "BOARD", "WORD"],
       ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
       ["BACK", "STICK", "YARD"],
