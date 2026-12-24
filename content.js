@@ -7884,9 +7884,10 @@ window.CONTENT = {
     ],
 
     // 2026-12-24 locked by Luke: Word Bridge. Answers PAPER, BOARD, FISH, DOWN, YARD, BOW.
+    // KEY / GAME also accepts WORD (KEYWORD / WORD GAME), same optional 4th-answer slot as Nov 9 CHECK / DROP.
     [
       ["SAND", "WEIGHT", "PAPER"],
-      ["KEY", "GAME", "BOARD"],
+      ["KEY", "GAME", "BOARD", "WORD"],
       ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
       ["BACK", "STICK", "YARD"],
