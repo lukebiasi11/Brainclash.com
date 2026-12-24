@@ -1921,8 +1921,12 @@ body.in-game .prompt.nopic-q{margin:22px 0 18px;padding:0 4px;line-height:1.18}
 .opt.wrong .multi-box{background:#B3122E;border-color:#B3122E;color:#fff}
 .opt.multi-miss,.opt.multi-miss:disabled{background:#FFF4D6;color:#7A4E00;border:3px dashed #C4841D}
 .opt.multi-miss .multi-box{background:#FFF4D6;border:2.5px dashed #C4841D;color:#7A4E00}
-.opt.multi-left:disabled{opacity:.72;background:#D9501F;border-color:#B8401A;color:var(--ink-bc);box-shadow:none}
+.opt.multi-left:disabled{opacity:.72;background:#F7FBFF;border:2px solid var(--ink-bc);color:var(--ink-bc);box-shadow:none}
 .multi-miss-tag{margin-left:auto;font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+/* Christmas theme paints every .opt after style.css, so the selected card needs the same html.xmas prefix. */
+html.xmas .opt.multi-on,html.xmas .opt.multi-on:hover:not(:disabled){background:#FFF4C8;color:var(--ink-bc);border:3px solid var(--ink-bc);box-shadow:4px 4px 0 var(--ink-bc)}
+html.xmas .opt.multi-miss,html.xmas .opt.multi-miss:disabled{background:#FFF4D6;color:#7A4E00;border:3px dashed #C4841D;box-shadow:none}
+html.xmas .opt.multi-left:disabled{opacity:.72;background:#F7FBFF;color:var(--ink-bc);border:2px solid var(--ink-bc);box-shadow:none}
 
 
 /* Dec 19 UX: the World Rush map is never highlighted or selected (double-tap on phones used to select it and lock panning). */
