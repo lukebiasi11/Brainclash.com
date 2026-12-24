@@ -12,7 +12,6 @@ html.xmas .bg-wrap{box-shadow:inset 0 0 90px rgba(255,255,255,.85),inset 0 -60px
 html.xmas .bg-wrap::before{background:radial-gradient(#fff 1.5px,transparent 2px) 0 0/16px 16px;opacity:.5}
 html.xmas .bg-wrap::after{background:repeating-linear-gradient(115deg,#ffffff22 0 2px,transparent 2px 14px),radial-gradient(#ffffff66 1.6px,transparent 2.2px) 0 0/14px 14px,var(--xm-red)}
 html.xmas .brand b{color:#fff}
-html.xmas .beta{background:var(--xm-pine);border-color:var(--xm-pine);color:#fff}
 /* hero + santa hat perched on the D */
 html.xmas .logo span{color:#fff}
 html.xmas .xm-hat{position:absolute;left:0;top:0;width:0;height:0;background:url(assets/xmas/hat.svg) 0 0/100% 100% no-repeat;pointer-events:none}
