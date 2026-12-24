@@ -107,7 +107,7 @@ function catsFor(key) {
 }
 const WORD_GAMES = [
   { id: "flip", name: "Unscramble", sub: "Unscramble 6 words from hints · 60s" },
-  { id: "bridge", name: "Word Bridge", sub: "Finish the first word, start the second · 60s" },
+  { id: "bridge", name: "Word Bridge", sub: "Finish the first word, start the second · 75s" },
   { id: "conn", name: "Clusters", sub: "Find 3 groups of 3 · 90s" },
   { id: "odd", name: "Imposter", sub: "Spot the word that doesn't fit · 60s" },
   { id: "anag", name: "Anagram Rush", sub: "Make words from 6 letters · 60s" }
@@ -1063,12 +1063,12 @@ function commitCat(score, detail) {
   if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
 }
-const WG_SECS = { flip: 60, bridge: 60, conn: 90, odd: 60, anag: 60 };
-// ---- first-time intros (Batch 3): each game type's intro card shows once per device ----
-// Seen flags live in localStorage ("dg-intros-seen"). If storage is blocked nothing is remembered,
-// so the card simply shows every time (rules are never lost). Preview, tester, automation, admin and
-// ?dgtest runs keep the old always-on intro screen; ?intros=force shows the new card every time without
-// saving, and ?intros=real makes a tester/automation run behave like a normal player (for previews).
+const WG_SECS = { flip: 60, bridge: 75, conn: 90, odd: 60, anag: 60 };
+// ---- section How to play cards ----
+// Live play used to hide these after the first visit ("dg-intros-seen"). Returning players then
+// landed on Word Bridge with no directions and a running clock. Every section now shows its
+// How to play card on every run, before the questions and before any timer starts.
+// Seen flags stay in localStorage so older tests and ?intros=real still have a map to read.
 const INTRO_SEEN_KEY = "dg-intros-seen";
 const INTRO_PARAM = (location.search.match(/[?&]intros=(force|real)\b/) || [])[1] || "";
 let introNoHowto = false; // slot-5 modules skip their own second rules screen when the intro card covers it
@@ -1105,20 +1105,20 @@ function introTypeFor(i) {
   return "think:" + slot;
 }
 const INTRO_CARDS = {
-  "world": { tag: "Drop pins. Closest wins.", rule: "Spin the globe, put the ✛ on your guess, then Lock in. 45 seconds a pin.", chips: ["⏱ 45 s per pin"] },
-  "history": { tag: "Put history in order.", rule: "Drag the picture cards, earliest first. 45 seconds a round.", chips: ["⏱ 45 s per round"] },
-  "sports": { tag: "Three questions. Rising stakes.", rule: "Worth 250, 350, then 400 points. Matching and ordering give partial credit.", chips: ["3 questions"] },
-  "word:flip": { tag: "Unscramble the word.", rule: "Read the hint, tap the letters to spell it. Six words, 60 seconds.", chips: [] },
-  "word:bridge": { tag: "Find the middle word.", rule: "It ends the first word and starts the second: SUN _ HOUSE → LIGHT. Six puzzles.", chips: [] },
-  "word:conn": { tag: "Sort 9 words into 3 groups.", rule: "Three words per group. Three wrong guesses ends the round.", chips: [] },
-  "word:odd": { tag: "Spot the odd one out.", rule: "Tap the word that doesn't belong. Eight sets of four.", chips: [] },
-  "word:anag": { tag: "Words from six letters.", rule: "Make as many 3–6 letter words as you can. Wrong guesses cost nothing.", chips: [] },
-  "think:memory": { tag: "Peek, then match.", rule: "You get a 1.5-second peek, then the cards flip. Find all 8 pairs in 60 seconds.", chips: ["⏱ 60 s"] },
-  "think:city": { tag: "Spot the differences.", rule: "Double-tap a difference to mark it. Eight differences, 45 seconds.", chips: ["⏱ 45 s"] },
-  "think:tap": { tag: "Tap before they vanish.", rule: "Tap the blue circles before they shrink away. Red ones are decoys.", chips: ["3 rounds"] },
-  "think:eagle": { tag: "Watch closely.", rule: "Cup Shuffle: tap the cup with the ball. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
-  "think:path": { tag: "Watch, then retrace.", rule: "Path Recall: tap the squares in order. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
-  "think:puzzles": { tag: "Two brain puzzles.", rule: "One submission each, worth 400 and 600 points.", chips: ["2 puzzles"] }
+  "world": { tag: "How to play", rule: "Drop a pin as close as you can. Closest pins score more.", chips: ["⏱ 45 s per pin"] },
+  "history": { tag: "How to play", rule: "Drag the picture cards into time order, earliest first.", chips: ["⏱ 45 s per round"] },
+  "sports": { tag: "How to play", rule: "Three questions. Later questions are worth more.", chips: ["3 questions"] },
+  "word:flip": { tag: "How to play", rule: "Read the hint. Tap letters to spell the word.", chips: [] },
+  "word:bridge": { tag: "How to play", rule: "One word finishes the first word and starts the second.", chips: [] },
+  "word:conn": { tag: "How to play", rule: "Sort 9 words into 3 groups of 3.", chips: [] },
+  "word:odd": { tag: "How to play", rule: "Tap the word that does not belong.", chips: [] },
+  "word:anag": { tag: "How to play", rule: "Make words from the six letters.", chips: [] },
+  "think:memory": { tag: "How to play", rule: "Peek, then match all 8 pairs.", chips: ["⏱ 60 s"] },
+  "think:city": { tag: "How to play", rule: "Double-tap each difference to mark it.", chips: ["⏱ 45 s"] },
+  "think:tap": { tag: "How to play", rule: "Tap the blue circles before they vanish.", chips: ["3 rounds"] },
+  "think:eagle": { tag: "How to play", rule: "Cup Shuffle: tap the cup with the ball. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
+  "think:path": { tag: "How to play", rule: "Path Recall: tap the squares in order. Track the Dot: tap the orange dots.", chips: ["2 puzzles"] },
+  "think:puzzles": { tag: "How to play", rule: "Two puzzles. One submission each.", chips: ["2 puzzles"] }
 };
 // Intro card for a riddle day. Built from the day's split so the numbers always match THINK_RIDDLES[day].pts.
 function riddleIntroInfo(type) {
@@ -1188,12 +1188,150 @@ function tapShield(ms) {
   setTimeout(() => { if (s.remove) s.remove(); }, ms || 500);
 }
 function catIntro(i, start) {
-  const mode = introMode();
-  if (mode === "legacy") { introNoHowto = false; return catIntroLegacy(i, start); }
+  // Always show How to play. Do not skip because this device has seen the card before.
   const type = introTypeFor(i);
-  const go = () => { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); start(); };
-  if (mode === "once" && introSeen(type)) { tapShield(500); return go(); }
-  introCard(i, type, mode, go);
+  const go = () => { introNoHowto = false; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); start(); };
+  introCard(i, type, "always", go);
+}
+function nodeText(n) {
+  if (n == null || n === false) return "";
+  if (typeof n === "string" || typeof n === "number") return String(n);
+  if (n.nodeType === 3) return n.nodeValue || n.textContent || "";
+  const kids = n.childNodes && n.childNodes.length ? n.childNodes : n.children;
+  if (kids && kids.length) return Array.prototype.map.call(kids, nodeText).join(" ");
+  return n.textContent || "";
+}
+function howtoLines(i, type) {
+  const key = session && session.key;
+  if (i === 0) {
+    const plan = worldPlan(session && session.set && session.set.worldRush);
+    if (plan.count === 2 && !plan.third) return [
+      tr("Spin the globe. Put the ✛ on your guess, then tap Lock in."),
+      tr("45 seconds per pin. Closer pins score more, up to {0} each.", plan.each),
+      tr("A pin 4,000 km or farther scores 0.")
+    ];
+    return [
+      tr("Spin the globe. Put the ✛ on your guess, then tap Lock in."),
+      tr("Two pins, 45 seconds each. Closer pins score more, up to 450 each."),
+      tr("Then one geography question, worth 100. 20 seconds.")
+    ];
+  }
+  if (i === 1) {
+    const rounds = historyPlan(session && session.set && session.set.history);
+    if (rounds.length === 1 && rounds[0].solo) return [
+      tr("Drag the 5 picture cards into time order, earliest first."),
+      tr("One round, 45 seconds, up to 1,000 points."),
+      tr("Partial credit for every pair in the right order.")
+    ];
+    return [
+      tr("Drag the picture cards into time order, earliest first."),
+      tr("Round 1: 4 cards, 45 seconds, 400 points."),
+      tr("Round 2: 5 cards, 45 seconds, 600 points."),
+      tr("Partial credit for every pair in the right order.")
+    ];
+  }
+  if (i === 2) {
+    const sportsDay = session && session.set && Array.isArray(session.set.sports) ? session.set.sports : [];
+    const celeb = sportsDay.some(q => q && CELEB_KINDS.has(q.kind));
+    return [
+      celeb ? tr("Three questions about athletes or celebrities.") : tr("Three questions, easy to hard."),
+      tr("Worth 250, then 350, then 400 points."),
+      tr("Matching and ordering give partial credit."),
+      tr("45 seconds per question.")
+    ];
+  }
+  if (i === 3) {
+    const id = wordGameFor(session.day).id;
+    if (id === "flip") return [
+      tr("Read the hint. Tap the letters to spell the word."),
+      tr("Six words, 60 seconds."),
+      tr("First 4 words are 150 points. Last 2 are 200."),
+      tr("Skip sends a word to the end if time remains.")
+    ];
+    if (id === "bridge") return [
+      LANG === "es" ? tr("This game is in English.") : null,
+      tr("Type the one word that finishes the first word and starts the second."),
+      tr("It is not a word that blends both meanings."),
+      tr("Six puzzles, 75 seconds. First 4 are 150 points. Last 2 are 200.")
+    ].filter(Boolean);
+    if (id === "conn") return [
+      tr("Tap 3 words that belong together, then Submit."),
+      tr("Find 3 groups. Groups are worth 300, 300, and 400."),
+      tr("Three wrong guesses ends the round. 90 seconds.")
+    ];
+    if (id === "odd") return [
+      tr("Four words appear. Tap the one that does not belong."),
+      tr("Eight puzzles, 60 seconds."),
+      tr("First 4 are 100 points. Last 4 are 150.")
+    ];
+    const mode = window.Answers && Answers.anagramMode(key);
+    const scoreLine = mode === "dec22"
+      ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points.")
+      : mode === "eased"
+      ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 80% of the common-word points.")
+      : window.Answers && Answers.anagramStrict(key)
+      ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 92.5% of the common-word points.")
+      : tr("3 letters = 10, 4 = 25, 5 = 50, 6 = 100.");
+    return [
+      LANG === "es" ? tr("This game is in English.") : null,
+      tr("Make as many 3–6 letter words as you can from the six letters."),
+      tr("60 seconds. Wrong guesses cost nothing."),
+      scoreLine
+    ].filter(Boolean);
+  }
+  if (riddleDay(key)) {
+    const info = riddleIntroInfo(type);
+    const lines = [];
+    if (info && info.rule) lines.push(info.rule);
+    const extraText = nodeText(introText("think")).replace(/\s+/g, " ").trim();
+    if (extraText && lines.every(line => extraText.indexOf(line) < 0 && line.indexOf(extraText) < 0)) lines.push(extraText);
+    lines.push(tr("Worth up to ") + (catCapFor(key, 4) === 1000 ? tr("1,000 points") : tr("{0} points", fmt(catCapFor(key, 4)))) + ".");
+    return lines.length ? lines : [tr("Read the directions, then tap Start.")];
+  }
+  if (memoryMatchDay(key) && window.MemoryMatch && MemoryMatch.introFor) {
+    return [MemoryMatch.introFor(catCapFor(key, 4), LANG === "es", key), tr("Worth up to ") + tr("1,000 points") + "."];
+  }
+  const thinkText = nodeText(introText("think")).replace(/\s+/g, " ").trim();
+  if (thinkText) return [thinkText, tr("Worth up to ") + tr("1,000 points") + "."];
+  return [tr("Read the directions, then tap Start.")];
+}
+function howtoExample(i) {
+  if (i !== 3) return null;
+  const id = wordGameFor(session.day).id;
+  if (id === "bridge") {
+    const box = h("div", { class: "howto-example", "data-example": "bridge" });
+    box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    const row = h("div", { class: "bridge howto-bridge", "aria-hidden": "true" },
+      h("span", {}, "SUN"), h("span", { class: "gap" }, "FLOWER"), h("span", {}, "POT"));
+    box.append(row);
+    box.append(h("p", { class: "howto-example__cap" }, tr("SUN + FLOWER = SUNFLOWER. FLOWER + POT = FLOWERPOT.")));
+    return box;
+  }
+  if (id === "flip") {
+    const box = h("div", { class: "howto-example", "data-example": "flip" });
+    box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    box.append(h("p", { class: "howto-example__cap" }, tr("Hint: a citrus fruit. Letters: N M O L E. Answer: LEMON.")));
+    return box;
+  }
+  if (id === "conn") {
+    const box = h("div", { class: "howto-example", "data-example": "conn" });
+    box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    box.append(h("p", { class: "howto-example__cap" }, tr("RED, BLUE, GREEN are one group: colors.")));
+    return box;
+  }
+  if (id === "odd") {
+    const box = h("div", { class: "howto-example", "data-example": "odd" });
+    box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    box.append(h("p", { class: "howto-example__cap" }, tr("APPLE, PEAR, CARROT, BANANA. Carrot does not belong.")));
+    return box;
+  }
+  if (id === "anag") {
+    const box = h("div", { class: "howto-example", "data-example": "anag" });
+    box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    box.append(h("p", { class: "howto-example__cap" }, tr("Letters PLANET can make PLAN, LANE, and PLANET.")));
+    return box;
+  }
+  return null;
 }
 function introCard(i, type, mode, go) {
   const c = catsFor(session.key)[i];
@@ -1202,23 +1340,29 @@ function introCard(i, type, mode, go) {
   const info = riddleIntroInfo(type) || INTRO_CARDS[type] || INTRO_CARDS["think:puzzles"];
   const body = screen(c.icon + " " + c.name, wg ? tr("Rotates daily · today's format below") : null);
   const cap = catCapFor(session.key, i);
-  const chips = info.chips.map(s => h("span", { class: "wg-chip" }, tr(s)));
+  const chips = (info.chips || []).map(s => h("span", { class: "wg-chip" }, tr(s)));
   if (wg) chips.unshift(h("span", { class: "wg-chip" }, "⏱ " + tr("{0} seconds", WG_SECS[wg.id])));
   chips.push(h("span", { class: "wg-chip" }, cap === 1000 ? tr("Up to 1,000 pts") : tr("Up to {0} pts", fmt(cap))));
-  body.append(h("div", { class: "intro intro1", "data-intro-type": type },
+  const lines = h("div", { class: "howto-lines" });
+  howtoLines(i, type).forEach(text => { if (text) lines.append(h("p", { class: "howto-line" }, text)); });
+  const card = h("div", { class: "intro intro1 howto-card", "data-intro-type": type },
     h("div", { class: "big-ic intro1__ic" }, ic(c.icon, c.img)),
     wg ? h("div", { class: "intro1__name" }, wg.name) : null,
-    h("p", { class: "intro1__tag" }, tr(info.tag)),
-    h("p", { class: "intro1__rule" }, tr(info.rule)),
-    h("div", { class: "intro1__chips" }, chips),
-    h("details", { class: "intro1__more" }, h("summary", {}, tr("Full rules")), introText(["world", "history", "sports", "word", "think"][i]))));
+    h("p", { class: "intro1__tag" }, tr("How to play")),
+    lines,
+    howtoExample(i),
+    h("div", { class: "intro1__chips" }, chips));
+  if (i === 4 && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
+    card.insertBefore(h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
+      h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, tr(MemoryMatch.PEEK_LINE))), lines);
+  }
+  body.append(card);
   const bar = actionBar(body);
-  bar.classList.add("has-skip");
   const born = performance.now();
   let done = false;
-  const finish = () => { if (done) return; done = true; if (mode === "once") introMarkSeen(type); go(); };
+  const finish = () => { if (done) return; done = true; go(); };
   nextBtn(bar, tr("Start {0}", name), finish, 700);
-  bar.append(h("button", { type: "button", class: "btn ghost intro-skip", onclick: () => { if (performance.now() - born < 700) return; finish(); } }, tr("Skip")));
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
 function catIntroLegacy(i, start) {
   const c = catsFor(session.key)[i];
@@ -1257,7 +1401,7 @@ function introText(id) {
       ? tr("Three questions of rising difficulty: 250, 350, then 400 points. They can be about athletes or celebrities: actors, singers, artists, and reality TV. Matching and ordering questions give partial credit for each one you get right.")
       : tr("Three questions of rising difficulty: 250, 350, then 400 points. Matching and ordering questions give partial credit for each one you get right."),
     word: { flip: tr("Unscramble 6 medium–hard words using the hint (definition, synonym, antonym or riddle). Tap letters to spell; correct answers auto-advance. First 4 words 150 pts, last 2 worth 200. 60 seconds."),
-      bridge: tr("Find the middle word that finishes the first word and starts the second, e.g. SUN _ HOUSE → LIGHT (sunlight, lighthouse). It is NOT a word that blends both meanings. 6 puzzles: the first 4 are worth 150 pts, the last 2 are worth 200. 60 seconds."),
+      bridge: tr("Find the middle word that finishes the first word and starts the second, e.g. SUN _ HOUSE → LIGHT (sunlight, lighthouse). It is NOT a word that blends both meanings. 6 puzzles: the first 4 are worth 150 pts, the last 2 are worth 200. 75 seconds."),
       conn: tr("Sort 9 words into 3 groups of 3. Groups are worth 300, 300 and 400. Three wrong guesses ends the round. 90 seconds."),
       odd: tr("8 sets of four words — tap the one that doesn't belong. 4 medium (100 pts) then 4 hard (150 pts). 60 seconds."),
       anag: (window.Answers && Answers.anagramMode(session.key) === "dec22"
@@ -3093,7 +3237,7 @@ function bridgeHit(puzzle, raw) {
 }
 function wordBridge() {
   const list = session.set.wordBridge;
-  const body = screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 60 seconds"));
+  const body = screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 75 seconds"));
   let i = 0, total = 0, over = false, busy = false; const res = [];
   const val = k => k < 4 ? 150 : 200;
   const prog = h("div", { class: "prog" }), puzzle = h("div", { class: "bridge" });
@@ -3119,7 +3263,7 @@ function wordBridge() {
     body.append(h("ul", { class: "review" }, list.map((p, k) => { const [a, b] = p, w = p.slice(2).filter(s => typeof s === "string" && s.trim()).join("/"); return h("li", { class: res[k] ? "ok" : "no" }, `${res[k] ? "✓" : "✗"} ${a} ${w} · ${w} ${b}`); })));
     catDone(body, total, "bridge");
   };
-  const timer = Timer(60, end, body.parentNode.querySelector(".game-head"));
+  const timer = Timer(WG_SECS.bridge, end, body.parentNode.querySelector(".game-head"));
   draw();
 }
 
@@ -3477,7 +3621,10 @@ function thinkFastReaction() {
 function reactionDirectionsDay(key) { return key === "2026-12-18"; }
 function reactionDirectionsCard(start) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
-  const card = h("div", { class: "mm-intro mm-directions rt-directions" });
+  const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card" });
+  card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
+  card.append(h("p", { class: "howto-line" }, tr("Tap the blue circles before they vanish. Red ones are decoys.")));
+  card.append(h("p", { class: "howto-line" }, tr("3 rounds. Up to 1,000 points.")));
   card.append(h("p", { class: "muted" }, tr(ReactionTap.introFor ? ReactionTap.introFor(session && session.key) : ReactionTap.INTRO)));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
@@ -3538,11 +3685,14 @@ function memoryDirectionsCard(start) {
   const es = LANG === "es";
   const MM = window.MemoryMatch;
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Memory Match · {0} pts", 1000));
-  const card = h("div", { class: "mm-intro mm-directions" });
+  const card = h("div", { class: "mm-intro mm-directions howto-card" });
+  card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
   if (MM && MM.PEEK_LINE) {
     card.append(h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
       h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es && MM.PEEK_LINE_ES ? MM.PEEK_LINE_ES : tr(MM.PEEK_LINE))));
   }
+  card.append(h("p", { class: "howto-line" }, tr("Tap two cards at a time to find a pair.")));
+  card.append(h("p", { class: "howto-line" }, tr("60 seconds. Up to 1,000 points.")));
   card.append(h("p", { class: "muted" }, MM && MM.introFor ? MM.introFor(1000, es, session && session.key) : ""));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
@@ -3790,6 +3940,7 @@ function runRuleBreaker(rplan, riddleEarned) {
     body.classList.add("rb-live", "rb-howto");
     const play = h("div", { class: "rb-play rb-demo rb-board" });
     play.append(h("p", { class: "rb-brand" }, tr("Rule Breaker")));
+    play.append(h("p", { class: "intro1__tag" }, tr("How to play")));
     play.append(h("p", { class: "rb-dirs" }, tr("Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.")));
     play.append(h("p", { class: "rb-pts" }, plan.rounds.map((r, j) => tr("Round {0}", j + 1) + ": " + r.pts).join(" · ") + " = " + plan.slot1 + " · " + tr("⏱ {0} seconds per round", RuleBreaker.ROUND_SECS || 25)));
     play.append(h("p", { class: "rb-kicker" }, tr("Example: {0}", d.rule)));

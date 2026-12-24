@@ -13,7 +13,7 @@ const I18N = require("../i18n.js");
 const ES = I18N.ES;
 
 // Pure helpers, evaluated against a stub store and location.
-const start = app.indexOf("// ---- first-time intros (Batch 3)");
+const start = app.indexOf("// ---- section How to play cards ----");
 const end = app.indexOf("const INTRO_CARDS");
 t("intro helpers are in app.js", start > 0 && end > start);
 function sandbox(opts) {
@@ -71,21 +71,22 @@ types.forEach(k => { strings.push(cards[k].tag, cards[k].rule, ...cards[k].chips
 strings.push("Full rules", "Skip", "Up to {0} pts", "Up to 1,000 pts");
 const missing = strings.filter(s => !Object.prototype.hasOwnProperty.call(ES, s));
 t("every card string has a Spanish line", missing.length === 0, missing.join(" | "));
+t("every card tag is How to play", types.every(k => cards[k].tag === "How to play"));
 t("Cup Shuffle copy stays on think:eagle", cards["think:eagle"].rule.indexOf("Cup Shuffle") >= 0 && cards["think:eagle"].rule.indexOf("Path Recall") < 0);
 t("Path Recall copy is on think:path", cards["think:path"].rule.indexOf("Path Recall") >= 0 && cards["think:path"].rule.indexOf("Track the Dot") >= 0 && cards["think:path"].rule.indexOf("Cup Shuffle") < 0);
 t("card hooks are one short line", types.every(k => cards[k].tag.length <= 40 && cards[k].rule.length <= 110), types.filter(k => cards[k].tag.length > 40 || cards[k].rule.length > 110).join());
 
 // Wiring.
-t("catIntro routes legacy runs to the old screen", /function catIntro\(i, start\) \{\s*const mode = introMode\(\);\s*if \(mode === "legacy"\) \{ introNoHowto = false; return catIntroLegacy\(i, start\); \}/.test(app));
-t("a seen type skips straight to the game behind a tap shield", /if \(mode === "once" && introSeen\(type\)\) \{ tapShield\(500\); return go\(\); \}/.test(app));
-t("Start and Skip are armed after 700 ms (double-tap NEXT cannot skip the card)", /nextBtn\(bar, tr\("Start \{0\}", name\), finish, 700\)/.test(app) && /performance\.now\(\) - born < 700/.test(app) && /armMs \|\| 300/.test(app));
-t("the seen flag is written only when the card is dismissed in once mode", /const finish = \(\) => \{ if \(done\) return; done = true; if \(mode === "once"\) introMarkSeen\(type\); go\(\); \}/.test(app));
+t("catIntro always shows the How to play card, even for returning players", /function catIntro\(i, start\) \{\s*\/\/ Always show How to play[\s\S]*introCard\(i, type, "always", go\);/.test(app) && !/if \(mode === "once" && introSeen\(type\)\)/.test(app));
+t("a seen type no longer skips straight to the game", !/introSeen\(type\)\) \{ tapShield\(500\); return go\(\); \}/.test(app));
+t("Start is armed after 700 ms (double-tap NEXT cannot skip the card)", /nextBtn\(bar, tr\("Start \{0\}", name\), finish, 700\)/.test(app) && /armMs \|\| 300/.test(app));
+t("the How to play card has no Skip control", !/intro-skip/.test(app.slice(app.indexOf("function introCard"), app.indexOf("function catIntroLegacy"))));
 t("slot-5 envs pass skipHowto (the 4 part-2 games; Rule Breaker has its own screens)", (app.match(/skipHowto: introNoHowto/g) || []).length === 4);
 ["eagle-eye.js", "reaction-tap.js", "city-street.js"].forEach(f => t(f + " skips its own rules screen when told", /env && env\.skipHowto/.test(read(f))));
 t("memory-match has no second rules screen to skip", !/skipHowto/.test(read("memory-match.js")));
 t("Reduce Motion: opacity-only fade for the card", /@media \(prefers-reduced-motion:reduce\)\{\.intro1__ic,\.intro1__name,\.intro1__tag,\.intro1__rule,\.intro1__chips\{animation:intro1-fade \.25s ease-out both!important\}\}/.test(css));
 t("tap shield covers the screen and ignores touches", /\.tap-shield\{position:fixed;inset:0;z-index:5000/.test(css) && /function tapShield/.test(app));
-t("cache key is dec8b on app, content, i18n, city-street and style; reaction-tap stays dec7a; eagle-eye stays int3c", index.includes("app.js?v=dec24e") && admin.includes("app.js?v=dec24e") && ["i18n.js"].every(f => index.includes(f + "?v=dec24e") && admin.includes(f + "?v=dec24e")) && index.includes("style.css?v=dec24e") && index.includes("reaction-tap.js?v=dec23a") && admin.includes("reaction-tap.js?v=dec23a") && ["eagle-eye.js"].every(f => index.includes(f + "?v=dec23c") && admin.includes(f + "?v=dec23c")) && index.includes("city-street.js?v=dec8b") && index.includes("memory-match.js?v=dec24e") && index.includes("content.js?v=dec24e"));
+t("cache key is dec8b on app, content, i18n, city-street and style; reaction-tap stays dec7a; eagle-eye stays int3c", index.includes("app.js?v=dec24f") && admin.includes("app.js?v=dec24f") && ["i18n.js"].every(f => index.includes(f + "?v=dec24f") && admin.includes(f + "?v=dec24f")) && index.includes("style.css?v=dec24f") && index.includes("reaction-tap.js?v=dec23a") && admin.includes("reaction-tap.js?v=dec23a") && ["eagle-eye.js"].every(f => index.includes(f + "?v=dec23c") && admin.includes(f + "?v=dec23c")) && index.includes("city-street.js?v=dec8b") && index.includes("memory-match.js?v=dec24e") && index.includes("content.js?v=dec24e"));
 t("old keys are gone", !/v=int3a/.test(index) && !/v=int3a/.test(admin) && !/v=int3b/.test(index) && !/v=int3b/.test(admin) && !/v=stk3b/.test(index) && !/v=stk3b/.test(admin) && !/style\.css\?v=int3c/.test(index) && !/app\.js\?v=int3c/.test(index) && !/i18n\.js\?v=int3c/.test(index) && !/style\.css\?v=d6cl1/.test(index) && !/app\.js\?v=d6cl1/.test(index) && !/i18n\.js\?v=d6cl1/.test(index) && !/style\.css\?v=d6pr6/.test(index) && !/app\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6pr6/.test(index) && !/eagle-eye\.js\?v=d6cl1/.test(index) && !/eagle-eye\.js\?v=rm1a/.test(index));
 if (bad) { console.log(bad + " failed"); process.exit(1); }
 console.log("all passed");
