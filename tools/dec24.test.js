@@ -95,9 +95,14 @@ t("multi-select result label counts hits out of 4, never out of 7", (() => {
   };
   return [label([0, 2, 4, 6]), label([0, 2]), label([0, 2, 1]), label([]), label([0, 1, 2, 3, 4, 5, 6])].join(" | ");
 })(), "Correct! +400 | 2/4 → +200 | 2/4 · 1 wrong → +100 | 0/4 → +0 | 4/4 · 3 wrong → +0");
+t("multi-select options include a checkbox square that fills when selected", (() => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  return app.includes('class: "multi-box"') && css.includes(".opt.multi-on .multi-box{background:var(--navy)") && css.includes('.opt.multi-on .multi-box::after{content:"✓"}') && css.includes("background:#FFF4C8");
+})(), true);
 t("Spanish multi-select result strings are present", (() => {
   const src = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
-  return src.includes('"{0}/{1} → +{2}": "{0}/{1} → +{2}"') && src.includes('"{0}/{1} · {2} wrong → +{3}": "{0}/{1} · {2} incorrectas → +{3}"') && src.includes('"Missed": "Faltó"') && /multi-miss/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && /#FFF4D6/.test(fs.readFileSync(path.join(root, "style.css"), "utf8"));
+  return src.includes('"{0}/{1} → +{2}": "{0}/{1} → +{2}"') && src.includes('"{0}/{1} · 1 wrong → +{2}": "{0}/{1} · 1 incorrecta → +{2}"') && src.includes('"{0}/{1} · {2} wrong → +{3}": "{0}/{1} · {2} incorrectas → +{3}"') && src.includes('"Missed": "Faltó"') && /multi-miss/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && /#FFF4D6/.test(fs.readFileSync(path.join(root, "style.css"), "utf8"));
 })(), true);
 t("Spotlight multi-select is wired and existing types stay in the sports player", (() => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
@@ -107,7 +112,7 @@ t("Spotlight multi-select is wired and existing types stay in the sports player"
 t("admin.html serves the Thursday draft without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D)].join(" | "), "Leaning Tower of Pisa, Pisa, Italy | false | true | false");
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec24.js?v=dec24d") && index.includes("app.js?v=dec24b") && index.includes("style.css?v=dec24b") && index.includes("i18n.js?v=dec24b") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec24.js?v=dec24d") && index.includes("app.js?v=dec24c") && index.includes("style.css?v=dec24c") && index.includes("i18n.js?v=dec24c") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec23.js?v=dec23d"), true);
 t("Wednesday live pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-23"\] = \{"worldRush":89,"history":90,"sports":88,"wordFlip":16\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);

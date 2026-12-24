@@ -336,6 +336,7 @@
     "Correct: ": "Correcto: ", "{0}/{1} correct → +{2}": "{0}/{1} correctas → +{2}",
     "Tap every correct answer, then tap Submit.": "Toca cada respuesta correcta y luego toca Enviar.",
     "{0}/{1} → +{2}": "{0}/{1} → +{2}",
+    "{0}/{1} · 1 wrong → +{2}": "{0}/{1} · 1 incorrecta → +{2}",
     "{0}/{1} · {2} wrong → +{3}": "{0}/{1} · {2} incorrectas → +{3}",
     "Missed": "Faltó",
     // word games

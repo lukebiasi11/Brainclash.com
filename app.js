@@ -2134,7 +2134,8 @@ function multiPickScore(selected, answers, n, value) {
 function multiPickMessage(scored, pts, timedOut) {
   if (timedOut) return tr("Time's up. +0");
   if (scored.exact) return tr("Correct! +{0}", pts);
-  if (scored.wrongPicks > 0) return tr("{0}/{1} · {2} wrong → +{3}", scored.hits, scored.correctCount, scored.wrongPicks, pts);
+  if (scored.wrongPicks === 1) return tr("{0}/{1} · 1 wrong → +{2}", scored.hits, scored.correctCount, pts);
+  if (scored.wrongPicks > 1) return tr("{0}/{1} · {2} wrong → +{3}", scored.hits, scored.correctCount, scored.wrongPicks, pts);
   return tr("{0}/{1} → +{2}", scored.hits, scored.correctCount, pts);
 }
 if (typeof window !== "undefined") window.BCMulti = { score: multiPickScore, message: multiPickMessage };
@@ -2153,7 +2154,9 @@ function multiQuestion(body, q, value, seconds, done) {
   let locked = false;
   const opts = h("div", { class: "options multi-options", role: "group", "aria-label": showText(q.q) });
   const buttons = order.map(i => {
-    const b = h("button", { class: "opt multi-opt", type: "button", "aria-pressed": "false" }, showText(options[i]));
+    const b = h("button", { class: "opt multi-opt", type: "button", "aria-pressed": "false" },
+      h("span", { class: "multi-box", "aria-hidden": "true" }),
+      h("span", { class: "multi-label" }, showText(options[i])));
     b.dataset.idx = String(i);
     b.onclick = () => {
       if (locked) return;
@@ -2178,6 +2181,8 @@ function multiQuestion(body, q, value, seconds, done) {
     if (!markEl) { markEl = h("span", { class: "ans-ico", "aria-hidden": "true" }); el.prepend(markEl); }
     markEl.textContent = kind === "wrong" ? "✗" : kind === "multi-miss" ? "" : "✓";
     if (kind === "multi-miss") el.append(h("span", { class: "multi-miss-tag" }, tr("Missed")));
+    const box = el.querySelector(".multi-box");
+    if (box) box.textContent = kind === "wrong" ? "✗" : kind === "multi-miss" ? "" : kind === "right" ? "✓" : "";
   }
   function submit(skipped, timedOut) {
     if (locked) return;
