@@ -502,7 +502,7 @@ function baseDailySet(dayKey) {
   applyDraftDec22(dayKey, set);
   // Wednesday 2026-12-23 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-23 and admin.html.
   applyDraftDec23(dayKey, set);
-  // Unapproved Thursday 2026-12-24 draft. Live play never takes this path: only ?preview=2026-12-24, or admin.html.
+  // Thursday 2026-12-24 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-24 and admin.html.
   applyDraftDec24(dayKey, set);
   return set;
 }
@@ -3533,7 +3533,7 @@ function previewDec24Memory(key) {
   const path = (typeof location !== "undefined" && location.pathname) || "";
   return /[?&]preview=2026-12-24\b/.test(search) || /admin\.html$/i.test(path);
 }
-function memoryDirectionsDay(key) { return key === "2026-12-17" || previewDec24Memory(key); }
+function memoryDirectionsDay(key) { return key === "2026-12-17" || key === "2026-12-24"; }
 function memoryDirectionsCard(start) {
   const es = LANG === "es";
   const MM = window.MemoryMatch;
@@ -3633,7 +3633,7 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=nopic1",
+  MemoryMatch: "memory-match.js?v=dec24e",
   EagleEye: "eagle-eye.js?v=dec23c",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec23a"

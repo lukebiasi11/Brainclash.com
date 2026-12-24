@@ -1,8 +1,7 @@
-/* DRAFT preview for Thursday 2026-12-24. Not approved by Luke. Do not merge.
-   Loaded by index.html and admin.html. Live play (no ?preview=2026-12-24) never reads this file's
-   questions: app.js applies them only for the Thursday preview link, and on admin.html.
-   Wednesday 2026-12-23 and every earlier date stay on the live schedule. Unpinned Thursday stays the fallback.
-   Think Fast on this preview is Memory Match alone, worth 1,000. There is no part-1 riddle. */
+/* Thursday 2026-12-24 locked by Luke. The live schedule reads the pinned set in content.js.
+   This file stays loaded so ?preview=2026-12-24 and admin.html still overlay the same approved questions.
+   Wednesday 2026-12-23 and every earlier date stay on the live schedule.
+   Think Fast is Memory Match alone, worth 1,000. There is no part-1 riddle. */
 (function (root) {
   "use strict";
   const HINT_MATCH = {
@@ -170,5 +169,5 @@
     ]
   };
 
-  root.DRAFT_DEC24 = { day: "2026-12-24", approved: false, en: en, es: es };
+  root.DRAFT_DEC24 = { day: "2026-12-24", approved: true, en: en, es: es };
 })(typeof window !== "undefined" ? window : globalThis);

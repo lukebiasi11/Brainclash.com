@@ -42,7 +42,7 @@ const setEs = esCtx.getDailySet(D);
 // ---------- Overrides ----------
 t("dec18 overrides", JSON.stringify(o), JSON.stringify({ worldRush: 84, history: 85, sports: 83, wordFlip: 15 }));
 t("dec17/16 overrides unchanged", [O["2026-12-17"], O["2026-12-16"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":83,"history":84,"sports":82,"anagram":17}', '{"worldRush":82,"history":83,"sports":81,"oddOneOut":16}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.wordFlip.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length, E.wordFlip.length].join(), "90,91,89,17|90,91,89,17");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.wordFlip.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length, E.wordFlip.length].join(), "91,92,90,17|91,92,90,17");
 t("dec18 set carries the pinned content (not the fallback reserve)", [set.worldRush === C.worldRush[84], set.history === C.history[85], set.sports === C.sports[83], set.wordFlip === C.wordFlip[15], !set.worldRush.__rid, !set.history.__rid, !set.sports.__rid].join(), "true,true,true,true,true,true,true");
 
 // ---------- World Rush ----------
@@ -121,7 +121,7 @@ t("dec18 Reaction Tap uses standard timing and is worth the full 1,000 (250 + 37
 t("dec18 Reaction Tap: a perfect game scores 1,000 and the rounds scale only when a part 1 is present", [RT.scoreTotal([250, 375, 375]), RT.scoreRound(12, 12, 0, RT.roundPts({ day: D }, 0)), RT.roundPts({ gamePts: 750 }, 0)].join(), "1000,250,187.5");
 t("dec18 slot 5 name is Reaction Tap and slot cap is 1,000", [sandbox.DGScore.slot5Name(D), sandbox.DGTest && sandbox.DGTest.cap ? sandbox.DGTest.cap(D, 4) : "n/a"].join(" | "), "Reaction Tap | 1000");
 t("dec18 Think Fast is Reaction Tap alone, opened by its directions card; Think Fast skips the category intro (like Dec 17 Memory Match)", [/reactionDirectionsDay\(session && session\.key\)\) return reactionDirectionsCard\(\(\) => runReactionGame\(null, 0, true\)\)/.test(app), /i === 4 && reactionDirectionsDay\(session\.key\)/.test(app), /function reactionDirectionsDay\(key\) \{ return key === "2026-12-18"; \}/.test(app), /nextBtn\(actionBar\(body\), tr\("Start →"\)/.test(app.slice(app.indexOf("function reactionDirectionsCard"))), /skipHowto: introNoHowto \|\| !!skipHowto/.test(app)].join(), "true,true,true,true,true");
-t("dec17 Memory Match directions card unchanged", [/function memoryDirectionsDay\(key\) \{ return key === "2026-12-17"; \}/.test(app), MM.on("2026-12-17")].join(), "true,true");
+t("dec17 Memory Match directions card unchanged", [/function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24"; \}/.test(app), MM.on("2026-12-17")].join(), "true,true");
 t("Reaction Tap days before Dec 18 are unchanged (Dec 10, Dec 13 still Reaction Tap; Dec 16, Dec 17 not)", [RT.on("2026-12-10"), RT.on("2026-12-13"), RT.on("2026-12-16"), RT.on("2026-12-17")].join(), "true,true,false,false");
 let day = 0; for (let i = 0; i < 5; i++) day += sandbox.DGTest && sandbox.DGTest.cap ? sandbox.DGTest.cap(D, i) : 1000;
 t("dec18 Reaction Tap drift: enabled only on 2026-12-18, round 1 static, round 3 faster than round 2, directions mention drifting", [RT.driftOn(D), RT.driftOn("2026-12-13"), RT.driftSpeedFor(0, "good", RT.driftFor(D)), RT.driftSpeedFor(2, "good", RT.driftFor(D)) > RT.driftSpeedFor(1, "good", RT.driftFor(D)), RT.introFor(D) === RT.DRIFT_INTRO].join(), "true,false,0,true,true");

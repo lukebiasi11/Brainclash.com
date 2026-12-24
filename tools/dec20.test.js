@@ -38,7 +38,7 @@ const setEs = esCtx.getDailySet(D);
 
 t("dec20 overrides", JSON.stringify(O[D]), JSON.stringify({ worldRush: 86, history: 87, sports: 85, connections: 18 }));
 t("dec19 overrides unchanged", JSON.stringify(O["2026-12-19"]), JSON.stringify({ worldRush: 85, history: 86, sports: 84, wordBridge: 16 }));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.connections.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length, E.connections.length].join(), "90,91,89,19|90,91,89,19");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length, C.connections.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length, E.connections.length].join(), "91,92,90,19|91,92,90,19");
 t("dec20 set is pinned, not the fallback reserve", [set.worldRush === C.worldRush[86], set.history === C.history[87], set.sports === C.sports[85], set.connections === C.connections[18], !set.worldRush.__rid].join(), "true,true,true,true,true");
 t("dec20 never falls back to the old question set", [set.worldRush === C.worldRush[6], set.history === C.history[6], set.sports === C.sports[6]].join(), "false,false,false");
 

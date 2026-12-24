@@ -1,6 +1,6 @@
-/* 2026-12-24 DRAFT preview. Not approved. Live Thursday stays the current-format fallback (Dec 10 reuse).
-   ?preview=2026-12-24 and admin.html overlay the draft in English and Spanish.
-   Wednesday 2026-12-23 stays locked. Think Fast preview is Memory Match alone, 1,000, with no riddle.
+/* 2026-12-24 locked by Luke. Live Thursday serves the pinned set in English and Spanish.
+   ?preview=2026-12-24 and admin.html overlay the same approved questions.
+   Wednesday 2026-12-23 stays locked. Think Fast is Memory Match alone, 1,000, with no riddle.
    node tools/dec24.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -37,13 +37,15 @@ const previewEs = load("?preview=2026-12-24&dgtest&lang=es", "es");
 const admin = load("", "en", "/admin.html");
 const D = "2026-12-24";
 
-t("live Thursday still reuses the Dec 10 Munich and Sagrada Família pins", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Munich, Germany | Sagrada Família, Barcelona, Spain");
-t("live Thursday still reuses the Dec 10 Time Warp theme", live.BCDaily.getDailySet(D).history.theme, "Headlines the whole world remembers");
-t("live Thursday Think Fast is still the reused sequence plus Memory Match", [live.ThinkRiddle.partType(D), live.ThinkRiddle.plan(D, "en").sequence.answers[0], live.MemoryMatch.on(D), live.ReactionTap.on(D), live.RuleBreaker.on(D)].join(" | "), "sequence | 56 | true | false | false");
+t("live Thursday serves the locked World Rush", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan");
+t("live Thursday serves the locked Time Warp theme", live.BCDaily.getDailySet(D).history.theme, "Famous snacks and drinks go on sale");
+t("live Thursday Think Fast is Memory Match alone, 1,000, with no riddle", [live.ThinkRiddle.on(D), live.ThinkRiddle.gamePts(D), live.MemoryMatch.on(D), live.MemoryMatch.dayPlan(D).cap, live.ReactionTap.on(D), live.RuleBreaker.on(D)].join(" | "), "false | 1000 | true | 1000 | false | false");
+t("live Thursday Word Nerd is the locked Word Bridge", [live.BCDaily.getDailySet(D).wordGame.id, live.BCDaily.getDailySet(D).wordBridge.map(w => w[2]).join(","), live.DAY_OVERRIDES[D].wordBridge].join(" | "), "bridge | PAPER,BOARD,FISH,DOWN,YARD,BOW | 17");
+t("live Thursday Spotlight is Yamal, the actor match, and the Michael Jackson multi-select", [live.BCDaily.getDailySet(D).sports[0].options[0], live.BCDaily.getDailySet(D).sports[1].left.join(","), live.BCDaily.getDailySet(D).sports[2].type, live.BCDaily.getDailySet(D).sports[2].answers.join(",")].join(" | "), "Lamine Yamal | Cillian Murphy,Florence Pugh,Saoirse Ronan,Jon Hamm | multi | 0,2,4,6");
 t("live Wednesday Dec 23 is unchanged", live.BCDaily.getDailySet("2026-12-23").worldRush.pins.map(p => p.name).join(" | "), "The Alhambra, Granada, Spain | Ha Long Bay, Vietnam");
 t("live Tuesday Dec 22 is unchanged", live.BCDaily.getDailySet("2026-12-22").worldRush.pins.map(p => p.name).join(" | "), "The Alamo, San Antonio, Texas, USA | Kingston, Jamaica");
 t("preview of Wednesday does not pick up the Thursday draft", load("?preview=2026-12-23&dgtest").BCDaily.getDailySet("2026-12-23").history.theme, "Summer blockbusters hit theaters");
-t("DAY_OVERRIDES still has no Thursday pin", live.DAY_OVERRIDES[D] == null, true);
+t("DAY_OVERRIDES pins Thursday", JSON.stringify(live.DAY_OVERRIDES[D]), JSON.stringify({ worldRush: 90, history: 91, sports: 89, wordBridge: 17 }));
 t("THINK_RIDDLES still has no Thursday live entry", live.THINK_RIDDLES[D] == null, true);
 
 const set = preview.BCDaily.getDailySet(D);
@@ -66,7 +68,7 @@ t("preview does not reuse Hozier, Gary Oldman, or the animated-movie timeline", 
 const setEs = previewEs.BCDaily.getDailySet(D);
 t("Spanish preview pins, theme, Spotlight and Word Bridge", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[1].left[3], setEs.sports[2].q, setEs.sports[2].type, setEs.sports[2].answers.join(","), setEs.wordBridge[2].join("-"), previewEs.ThinkRiddle.on(D)].join(" | "), "La Torre inclinada de Pisa, Pisa, Italia | Petra, Jordania | Famosos snacks y bebidas salen a la venta | ¿Qué adolescente español fue nombrado Mejor Jugador Joven del torneo en la Eurocopa 2024? | Jon Hamm | Toca todas las canciones de Michael Jackson. | multi | 0,2,4,6 | STAR-BOWL-FISH | false");
 t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "43.723 | 35.4444 | 1928,1930,1941,1968,1987");
-t("Spanish live Thursday stays the fallback Munich pin and sequence", [liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, liveEs.ThinkRiddle.partType(D)].join(" | "), "Múnich, Alemania | sequence");
+t("Spanish live Thursday serves the locked pins, theme, and Michael Jackson prompt", [liveEs.BCDaily.getDailySet(D).worldRush.pins[0].name, liveEs.BCDaily.getDailySet(D).worldRush.pins[1].name, liveEs.BCDaily.getDailySet(D).history.theme, liveEs.BCDaily.getDailySet(D).sports[2].q, liveEs.ThinkRiddle.on(D), liveEs.MemoryMatch.on(D)].join(" | "), "La Torre inclinada de Pisa, Pisa, Italia | Petra, Jordania | Famosos snacks y bebidas salen a la venta | Toca todas las canciones de Michael Jackson. | false | true");
 t("Spanish live Wednesday stays the locked Alhambra pin", liveEs.BCDaily.getDailySet("2026-12-23").worldRush.pins[0].name, "La Alhambra, Granada, España");
 
 t("multi-select partial credit is out of the 4 correct songs", (() => {
@@ -112,11 +114,12 @@ t("Spotlight multi-select is wired and existing types stay in the sports player"
 t("admin.html serves the Thursday draft without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D)].join(" | "), "Leaning Tower of Pisa, Pisa, Italy | false | true | false");
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec24.js?v=dec24d") && index.includes("app.js?v=dec24c") && index.includes("style.css?v=dec24d") && index.includes("i18n.js?v=dec24c") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec24.js?v=dec24e") && index.includes("app.js?v=dec24e") && index.includes("style.css?v=dec24e") && index.includes("i18n.js?v=dec24e") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec23.js?v=dec23d"), true);
 t("Wednesday live pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-23"\] = \{"worldRush":89,"history":90,"sports":88,"wordFlip":16\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
-t("preview Thursday opens Memory Match on its directions card, like Dec 17", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| previewDec24Memory\(key\); \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("live Thursday opens Memory Match on its directions card, like Dec 17", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("Thursday draft is marked approved", preview.DRAFT_DEC24.approved, true);
 
 t("new pins stay 25 km from every previously used live pin", (() => {
   const hav = preview.FallbackDay.hav;
@@ -137,7 +140,7 @@ t("preview timeline events are not in the archive used list", set.history.events
   const key = preview.FallbackDay.norm(e[1]);
   return live.RESERVE_USED.events.indexOf(key) < 0 && live.RESERVE_USED.events.indexOf(e[2] + "|" + key.slice(0, 18)) < 0;
 }), true);
-t("preview draft is marked unapproved", preview.DRAFT_DEC24.approved, false);
+t("live Thursday pin lock is in content.js", /DAY_OVERRIDES\["2026-12-24"\] = \{"worldRush":90,"history":91,"sports":89,"wordBridge":17\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
 
 if (fail) process.exitCode = 1;
 console.log("dec24.test.js: " + (fail ? fail + " failed, " : "all pass (") + pass + (fail ? " passed" : ")"));
