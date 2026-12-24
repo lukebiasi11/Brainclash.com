@@ -115,8 +115,8 @@
       ["KEY", "GAME", "BOARD"],
       ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
-      ["CLASS", "ROOM", "MATE"],
-      ["SIDE", "WALK", "BOARD"]
+      ["BACK", "STICK", "YARD"],
+      ["RAIN", "TIE", "BOW"]
     ]
   };
 
@@ -181,8 +181,8 @@
       ["KEY", "GAME", "BOARD"],
       ["STAR", "BOWL", "FISH"],
       ["COUNT", "TOWN", "DOWN"],
-      ["CLASS", "ROOM", "MATE"],
-      ["SIDE", "WALK", "BOARD"]
+      ["BACK", "STICK", "YARD"],
+      ["RAIN", "TIE", "BOW"]
     ]
   };
 
