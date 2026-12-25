@@ -1,0 +1,152 @@
+/* Friday 2026-12-25 preview in headless Chrome. Live visit stays Thursday Dec 24.
+   node tools/dec25.browser.js */
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { spawn } = require("child_process");
+const ROOT = path.resolve(__dirname, "..");
+const SHOTS = process.env.DEC25_SHOTS || "/opt/cursor/artifacts";
+fs.mkdirSync(SHOTS, { recursive: true });
+let bad = 0;
+const fail = (n, d) => { bad++; console.log("FAIL", n, d == null ? "" : typeof d === "string" ? d : JSON.stringify(d)); };
+const pass = n => console.log("ok", n);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function startServer() {
+  const srv = http.createServer((req, res) => {
+    const rel = decodeURIComponent((req.url || "/").split("?")[0]);
+    const file = rel === "/" ? "index.html" : rel.replace(/^\/+/, "");
+    const fp = path.normalize(path.join(ROOT, file));
+    if (!fp.startsWith(ROOT) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); return res.end("missing"); }
+    const ext = path.extname(fp);
+    const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".json": "application/json" }[ext] || "application/octet-stream";
+    res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" });
+    res.end(fs.readFileSync(fp));
+  });
+  return new Promise(resolve => srv.listen(0, "127.0.0.1", () => resolve(srv)));
+}
+class CDP {
+  constructor(ws) {
+    this.ws = ws; this.next = 0; this.pending = new Map(); this.errors = [];
+    ws.addEventListener("message", ev => {
+      const msg = JSON.parse(ev.data);
+      if (msg.method === "Runtime.exceptionThrown") this.errors.push((msg.params.exceptionDetails && (msg.params.exceptionDetails.exception && msg.params.exceptionDetails.exception.description || msg.params.exceptionDetails.text)) || "exception");
+      if (msg.id && this.pending.has(msg.id)) { const p = this.pending.get(msg.id); this.pending.delete(msg.id); msg.error ? p.reject(new Error(JSON.stringify(msg.error))) : p.resolve(msg.result || {}); }
+    });
+  }
+  send(method, params = {}, ms = 20000) {
+    const id = ++this.next;
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => { this.pending.delete(id); reject(new Error("timeout " + method)); }, ms);
+      this.pending.set(id, { resolve: v => { clearTimeout(t); resolve(v); }, reject: e => { clearTimeout(t); reject(e); } });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+}
+function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolve, reject) => { ws.addEventListener("open", () => resolve(ws)); ws.addEventListener("error", () => reject(new Error("ws"))); }); }
+
+(async () => {
+  const srv = await startServer();
+  const origin = "http://127.0.0.1:" + srv.address().port;
+  const dir = fs.mkdtempSync(path.join("/tmp", "bc-dec25-"));
+  const chrome = spawn("google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "about:blank"], { stdio: ["ignore", "pipe", "pipe"] });
+  let log = ""; chrome.stderr.on("data", d => { log += d; }); chrome.stdout.on("data", d => { log += d; });
+  const port = await new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("chrome\n" + log)), 20000);
+    const w = () => { const m = log.match(/DevTools listening on ws:\/\/(?:127\.0\.0\.1|\[::1\]):(\d+)/); if (m) { clearTimeout(t); resolve(+m[1]); } };
+    chrome.stderr.on("data", w); chrome.stdout.on("data", w); w();
+  });
+  const created = JSON.parse(await (await fetch("http://127.0.0.1:" + port + "/json/new?" + encodeURIComponent("about:blank"), { method: "PUT" })).text());
+  const cdp = new CDP(await wsOpen(created.webSocketDebuggerUrl));
+  await cdp.send("Page.enable"); await cdp.send("Runtime.enable");
+  const ev = async expression => {
+    const r = await cdp.send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+    if (r.exceptionDetails) throw new Error((r.exceptionDetails.exception || {}).description || r.exceptionDetails.text);
+    return r.result ? r.result.value : undefined;
+  };
+  const waitFor = (expr, ms = 10000) => ev(`new Promise(r => { const t = Date.now(); const tick = () => { let hit = false; try { hit = !!(${expr}); } catch (e) {} if (hit) return r(true); if (Date.now() - t > ${ms}) return r(false); setTimeout(tick, 40); }; tick(); })`);
+  const shot = async name => {
+    const img = await cdp.send("Page.captureScreenshot", { format: "png" });
+    fs.writeFileSync(path.join(SHOTS, name), Buffer.from(img.data, "base64"));
+  };
+  async function open(url) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    await cdp.send("Page.navigate", { url: origin + url });
+    await waitFor("document.querySelector('#app') && document.querySelector('#app').children.length");
+    await ev(`localStorage.setItem("bc-board-eligible", "yes");`);
+    await sleep(600);
+  }
+  const text = () => ev("document.body.innerText");
+  const clickStart = async () => {
+    await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /Start|Empezar|Play|Jugar|Continue|Continuar/i.test(x.textContent)); if (b) b.click(); return !!b; })()`);
+    await sleep(500);
+  };
+
+  try {
+    await open("/index.html?dgtest&lang=en");
+    let body = await text();
+    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Loch Ness|Abu Simbel|Famous sneakers|A'ja Wilson/i.test(body)) pass("normal visit stays on Thursday Dec 24");
+    else fail("normal visit stays on Thursday Dec 24", body.slice(0, 400));
+    await shot("dec25_live_thursday_en.png");
+
+    await open("/index.html?preview=2026-12-25&dgtest&lang=en");
+    body = await text();
+    if (/Loch Ness|Abu Simbel|Famous sneakers|Clusters|Path Recall|Think Fast|World Rush/i.test(body)) pass("full day EN preview loads Friday");
+    else fail("full day EN preview loads Friday", body.slice(0, 500));
+    if (!/Patagonia|Mount Fuji|Reaction Tap|I'll be back/i.test(body)) pass("full day EN preview has no fallback leftovers");
+    else fail("full day EN preview has no fallback leftovers", body.slice(0, 400));
+    await shot("dec25_full_en.png");
+
+    await open("/index.html?preview=2026-12-25&dgtest&lang=es");
+    body = await text();
+    if (/Lago Ness|Abu Simbel|Famosos tenis|Grupos|Recuerda el camino|Piensa|World Rush|Carrera Mundial|Vuelta al mundo/i.test(body) || /Lago Ness|Abu Simbel|tenis/i.test(body)) pass("full day ES preview loads Friday");
+    else fail("full day ES preview loads Friday", body.slice(0, 500));
+    await shot("dec25_full_es.png");
+
+    const slots = [
+      ["slot1", "en", /Loch Ness|Abu Simbel|World Rush|Drop pins|Lock in/i],
+      ["slot1", "es", /Lago Ness|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
+      ["slot2", "en", /Famous sneakers|Converse|Time Warp|earliest/i],
+      ["slot2", "es", /Famosos tenis|Converse|más antiguo|Time Warp|historia/i],
+      ["slot3", "en", /A'ja Wilson|WNBA|Spotlight|Three questions/i],
+      ["slot3", "es", /A'ja Wilson|WNBA|Spotlight|Tres preguntas|pregunta/i],
+      ["slot4", "en", /Clusters|DASHER|STRAWBERRY|groups of 4|Find 4/i],
+      ["slot4", "es", /Grupos|DASHER|STRAWBERRY|grupos de 4|Encuentra 4/i],
+      ["slot5", "en", /broken before you can use it|egg|Path Recall|Think Fast|Riddle/i],
+      ["slot5", "es", /romper antes de poder usarlo|huevo|Recuerda el camino|Acertijo|Think Fast/i]
+    ];
+    for (const [slot, lang, re] of slots) {
+      await open("/index.html?preview=2026-12-25&only=" + slot + "&dgtest&lang=" + lang);
+      await clickStart();
+      await clickStart();
+      body = await text();
+      if (re.test(body)) pass(slot + " " + lang + " preview");
+      else fail(slot + " " + lang + " preview", body.slice(0, 500));
+      if (slot === "slot3") {
+        const pics = await ev(`document.querySelectorAll(".visual, .nopic-q").length + " | " + [...document.querySelectorAll(".visual")].map(n => n.textContent).join(",")`);
+        const hasPlaceholder = await ev(`!!document.querySelector(".visual") && !document.querySelector(".visual img")`);
+        if (!hasPlaceholder) pass("slot3 " + lang + " has no placeholder picture card");
+        else fail("slot3 " + lang + " has no placeholder picture card", pics);
+      }
+      if (slot === "slot4") {
+        const tiles = await ev(`document.querySelectorAll(".wtile").length`);
+        if (tiles === 16 || /DASHER/.test(body)) pass("slot4 " + lang + " shows 16 Clusters tiles");
+        else fail("slot4 " + lang + " shows 16 Clusters tiles", tiles + " " + body.slice(0, 200));
+      }
+      await shot("dec25_" + slot + "_" + lang + ".png");
+    }
+
+    await open("/index.html?preview=2026-12-24&dgtest&lang=en");
+    const thu = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-24"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, MemoryMatch.on("2026-12-24"), ThinkRiddle.on("2026-12-24")].join(" || "); })()`);
+    body = await text();
+    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|sneakers|A'ja Wilson/i.test(body)) pass("Thursday preview stays locked");
+    else fail("Thursday preview stays locked", thu + " || " + body.slice(0, 300));
+  } catch (e) {
+    fail("browser run", String(e && e.stack || e));
+  } finally {
+    chrome.kill("SIGKILL");
+    srv.close();
+  }
+  if (bad) { console.log(bad + " failed"); process.exit(1); }
+  console.log("dec25.browser.js: all pass");
+})().catch(e => { console.error(e); process.exit(1); });

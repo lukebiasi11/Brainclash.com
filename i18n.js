@@ -134,7 +134,7 @@
     "Next round →": "Siguiente ronda →",
     "Unscramble": "Descifra", "Word Bridge": "Puente de Palabras", "Clusters": "Grupos", "Imposter": "Impostor", "Anagram Rush": "Anagramas Exprés",
     "Unscramble 6 words from hints · 60s": "Descifra 6 palabras con pistas · 60 s", "Finish the first word, start the second · 75s": "Termina la primera palabra, empieza la segunda · 75 s",
-    "Find 3 groups of 3 · 90s": "Encuentra 3 grupos de 3 · 90 s", "Spot the word that doesn't fit · 60s": "Detecta la palabra que no encaja · 60 s", "Make words from 6 letters · 60s": "Forma palabras con 6 letras · 60 s",
+    "Find 3 groups of 3 · 90s": "Encuentra 3 grupos de 3 · 90 s", "Find {0} groups of {1} · 90 seconds": "Encuentra {0} grupos de {1} · 90 segundos", "Tap {0} words that belong together, then Submit.": "Toca {0} palabras que van juntas y luego Enviar.", "Find {0} groups. Groups are worth {1}.": "Encuentra {0} grupos. Los grupos valen {1}.", "Sort {0} words into {1} groups of {2}. Groups are worth {3}. Three wrong guesses ends the round. 90 seconds.": "Ordena {0} palabras en {1} grupos de {2}. Los grupos valen {3}. Tres errores terminan la ronda. 90 segundos.", "Spot the word that doesn't fit · 60s": "Detecta la palabra que no encaja · 60 s", "Make words from 6 letters · 60s": "Forma palabras con 6 letras · 60 s",
     // home
     "5": "5", " categories.": " categorías.", "1": "1", " shot a day.": " intento al día.", "5,000": "5,000", " points on the line.": " puntos en juego.",
     "You've finished today's Clash: ": "Ya terminaste el Clash de hoy: ", "View results": "Ver resultados", "Continue the Clash": "Continuar el Clash", "Start the Clash": "Empezar el Clash",
