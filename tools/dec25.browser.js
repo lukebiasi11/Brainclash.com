@@ -106,8 +106,8 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     const slots = [
       ["slot1", "en", /Loch Ness|Abu Simbel|World Rush|Drop pins|Lock in/i],
       ["slot1", "es", /Lago Ness|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
-      ["slot2", "en", /Famous sneakers|Converse|Time Warp|earliest/i],
-      ["slot2", "es", /Famosos tenis|Converse|más antiguo|Time Warp|historia/i],
+      ["slot2", "en", /Christmas favorites|Rockefeller|Rudolph|Time Warp|earliest/i],
+      ["slot2", "es", /favoritos de Navidad|Rockefeller|Rudolph|más antiguo|Time Warp|historia/i],
       ["slot3", "en", /A'ja Wilson|WNBA|Spotlight|Three questions/i],
       ["slot3", "es", /A'ja Wilson|WNBA|Spotlight|Tres preguntas|pregunta/i],
       ["slot4", "en", /Clusters|DASHER|STRAWBERRY|groups of 4|Find 4/i],
@@ -128,10 +128,18 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
         if (!hasPlaceholder) pass("slot3 " + lang + " has no placeholder picture card");
         else fail("slot3 " + lang + " has no placeholder picture card", pics);
       }
+      if (slot === "slot2") {
+        await ev(`(() => { const line=document.querySelector(".timeline"); if(!line) return false; [...line.querySelectorAll(".card")].sort((a,b)=>Number(a.dataset.ev)-Number(b.dataset.ev)).forEach(c=>line.appendChild(c)); return true; })()`);
+        await ev(`(() => { const b=[...document.querySelectorAll("button")].find(x=>/Lock in order|Confirmar orden/i.test(x.textContent)); if(b) b.click(); return !!b; })()`);
+        await sleep(500);
+        body = await text();
+        if (/1,?000|1000/.test(body) && /5 of 5|5 de 5/.test(body)) pass("slot2 " + lang + " exact Time Warp order scores 1,000");
+        else fail("slot2 " + lang + " exact Time Warp order scores 1,000", body.slice(0, 500));
+      }
       if (slot === "slot4") {
         const tiles = await ev(`document.querySelectorAll(".wtile").length`);
-        if (tiles === 16 || /DASHER/.test(body)) pass("slot4 " + lang + " shows 16 Clusters tiles");
-        else fail("slot4 " + lang + " shows 16 Clusters tiles", tiles + " " + body.slice(0, 200));
+        if (tiles === 9 || /DASHER/.test(body)) pass("slot4 " + lang + " shows 9 Clusters tiles");
+        else fail("slot4 " + lang + " shows 9 Clusters tiles", tiles + " " + body.slice(0, 200));
       }
       await shot("dec25_" + slot + "_" + lang + ".png");
     }
@@ -139,7 +147,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await open("/index.html?preview=2026-12-24&dgtest&lang=en");
     const thu = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-24"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, MemoryMatch.on("2026-12-24"), ThinkRiddle.on("2026-12-24")].join(" || "); })()`);
     body = await text();
-    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|sneakers|A'ja Wilson/i.test(body)) pass("Thursday preview stays locked");
+    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|Christmas favorites|A'ja Wilson/i.test(body)) pass("Thursday preview stays locked");
     else fail("Thursday preview stays locked", thu + " || " + body.slice(0, 300));
   } catch (e) {
     fail("browser run", String(e && e.stack || e));

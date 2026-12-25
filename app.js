@@ -2038,6 +2038,10 @@ function history() {
     const timer = Timer(rd.secs, () => submit(false), body.parentNode.querySelector(".game-head"));
     function submit(skipped) {
       if (locked) return; locked = true; timer.stop(); btn.remove(); bar.querySelector(".skip-btn")?.remove();
+      // Grade the cards the player can see. `order` starts as the shuffle and is updated by drag
+      // and arrow keys; reading the timeline again here keeps a visually correct lineup from being
+      // scored against a stale shuffle if that sync was missed.
+      syncOrder();
       const scored = timelineScore(rd.events, order, rd.max);
       const good = scored.good, pairs = scored.pairs;
       const pts = skipped ? 0 : scored.pts;

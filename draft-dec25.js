@@ -15,20 +15,20 @@
     worldRush: {
       pins: [
         { name: "Loch Ness, Scotland", lat: 57.3229, lon: -4.4244 },
-        { name: "Abu Simbel, Egypt", lat: 22.3372, lon: 31.6258 }
+        { name: "Sharm El Sheikh, Egypt", lat: 27.9158, lon: 34.3300 }
       ]
     },
     history: {
       type: "timeline",
-      theme: "Famous sneakers go on sale",
+      theme: "Christmas favorites arrive",
       events: [
-        ["👟", "Converse All Star sneakers go on sale", 1917],
-        ["🏀", "Adidas Superstar sneakers go on sale", 1969],
-        ["⭐", "Nike Air Force 1 sneakers go on sale", 1982],
-        ["🐐", "Air Jordan 1 sneakers go on sale", 1985],
-        ["💨", "Nike Air Max 1 sneakers go on sale", 1987]
+        ["🎄", "Rockefeller Center lights its first Christmas tree", 1931],
+        ["🦌", "Gene Autry releases \"Rudolph the Red-Nosed Reindeer\"", 1949],
+        ["📺", "A Charlie Brown Christmas premieres on TV", 1965],
+        ["🎅", "National Lampoon's Christmas Vacation hits theaters", 1989],
+        ["🚂", "The Polar Express hits theaters", 2004]
       ],
-      explain: "Converse introduced the All Star basketball shoe in 1917 (Converse; Wikipedia). Adidas released the Superstar in 1969 (Adidas; Wikipedia). Nike released the Air Force 1 in 1982 (Nike; Wikipedia). Nike released the Air Jordan 1 on April 1, 1985 (Nike; Wikipedia). Nike released the Air Max 1, the first Nike shoe with visible Air, in 1987 (Nike; Wikipedia)."
+      explain: "Rockefeller Center lit its first Christmas tree in December 1931 (Rockefeller Center; Wikipedia). Gene Autry released \"Rudolph the Red-Nosed Reindeer\" in 1949 (Billboard; Wikipedia). A Charlie Brown Christmas premiered on CBS on December 9, 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation opened in the US on December 1, 1989 (Warner Bros.; Box Office Mojo). The Polar Express opened in the US on November 10, 2004 (Warner Bros.; Box Office Mojo)."
     },
     sports: [
       {
@@ -48,9 +48,9 @@
         kind: "actor",
         prompt: "Name this actress from her career clues.",
         clues: [
-          "She won the Academy Award for Best Actress for playing an aspiring actress in the musical La La Land.",
-          "She later won Best Actress again for playing a woman brought back to life after a strange surgery in Poor Things.",
-          "She also starred as a high-school outcast in Easy A and as tennis champion Billie Jean King in Battle of the Sexes."
+          "She won the Academy Award for Best Actress for playing Mia, an aspiring actress, in the musical La La Land.",
+          "She also starred in the teen comedy Superbad, her breakout high-school role.",
+          "She was the main actress in Easy A, and later starred in Poor Things."
         ],
         answer: "Emma Stone",
         accept: [
@@ -72,11 +72,12 @@
           "la la land",
           "poor things",
           "easy a",
-          "billie jean king",
+          "superbad",
+          "poor things",
           "jennifer lawrence",
           "emma stone watson"
         ],
-        explain: "Emma Stone won Best Actress for La La Land at the 89th Academy Awards in 2017 and again for Poor Things at the 96th Academy Awards in 2024. She also starred in Easy A (2010) and played Billie Jean King in Battle of the Sexes (2017) (Academy of Motion Picture Arts and Sciences; Wikipedia)."
+        explain: "Emma Stone won Best Actress for playing Mia in La La Land at the 89th Academy Awards in 2017. She had a breakout role in Superbad (2007), starred as the lead in Easy A (2010), and later won Best Actress again for Poor Things at the 96th Academy Awards in 2024 (Academy of Motion Picture Arts and Sciences; Wikipedia)."
       },
       {
         type: "match",
@@ -101,10 +102,9 @@
     ],
     connections: {
       groups: [
-        { name: "Santa's reindeer", words: ["DASHER", "DANCER", "PRANCER", "CUPID"], pts: 200 },
-        { name: "Berries", words: ["STRAWBERRY", "BLUEBERRY", "BLACKBERRY", "RASPBERRY"], pts: 250 },
-        { name: "Chess pieces", words: ["KING", "QUEEN", "KNIGHT", "BISHOP"], pts: 250 },
-        { name: "___ LIGHT", words: ["FLASH", "SPOT", "HEAD", "MOON"], pts: 300 }
+        { name: "Santa's reindeer", words: ["DASHER", "DANCER", "PRANCER"], pts: 300 },
+        { name: "Berries", words: ["STRAWBERRY", "BLUEBERRY", "RASPBERRY"], pts: 300 },
+        { name: "___ LIGHT", words: ["FLASH", "SPOT", "HEAD"], pts: 400 }
       ]
     }
   };
@@ -113,19 +113,19 @@
     worldRush: {
       pins: [
         { name: "Lago Ness, Escocia" },
-        { name: "Abu Simbel, Egipto" }
+        { name: "Sharm El Sheikh, Egipto" }
       ]
     },
     history: {
-      theme: "Famosos tenis salen a la venta",
+      theme: "Llegan los favoritos de Navidad",
       events: [
-        [null, "Los tenis Converse All Star salen a la venta", null],
-        [null, "Los tenis Adidas Superstar salen a la venta", null],
-        [null, "Los tenis Nike Air Force 1 salen a la venta", null],
-        [null, "Los tenis Air Jordan 1 salen a la venta", null],
-        [null, "Los tenis Nike Air Max 1 salen a la venta", null]
+        [null, "El Rockefeller Center enciende su primer árbol de Navidad", null],
+        [null, "Gene Autry lanza \"Rudolph the Red-Nosed Reindeer\"", null],
+        [null, "A Charlie Brown Christmas se estrena en la televisión", null],
+        [null, "National Lampoon's Christmas Vacation llega a los cines", null],
+        [null, "The Polar Express llega a los cines", null]
       ],
-      explain: "Converse presentó el tenis de básquetbol All Star en 1917 (Converse; Wikipedia). Adidas lanzó el Superstar en 1969 (Adidas; Wikipedia). Nike lanzó el Air Force 1 en 1982 (Nike; Wikipedia). Nike lanzó el Air Jordan 1 el 1 de abril de 1985 (Nike; Wikipedia). Nike lanzó el Air Max 1, el primer tenis Nike con Air visible, en 1987 (Nike; Wikipedia)."
+      explain: "El Rockefeller Center encendió su primer árbol de Navidad en diciembre de 1931 (Rockefeller Center; Wikipedia). Gene Autry lanzó \"Rudolph the Red-Nosed Reindeer\" en 1949 (Billboard; Wikipedia). A Charlie Brown Christmas se estrenó en CBS el 9 de diciembre de 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation se estrenó en EE. UU. el 1 de diciembre de 1989 (Warner Bros.; Box Office Mojo). The Polar Express se estrenó en EE. UU. el 10 de noviembre de 2004 (Warner Bros.; Box Office Mojo)."
     },
     sports: [
       {
@@ -141,9 +141,9 @@
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
         clues: [
-          "Ganó el Óscar a mejor actriz por interpretar a una actriz aspirante en el musical La La Land.",
-          "Más tarde volvió a ganar el Óscar a mejor actriz por interpretar a una mujer que vuelve a la vida después de una cirugía extraña en Poor Things.",
-          "También protagonizó Easy A como una marginada de la secundaria e interpretó a la campeona de tenis Billie Jean King en Battle of the Sexes."
+          "Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land.",
+          "También actuó en la comedia adolescente Superbad, su papel revelación de secundaria.",
+          "Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things."
         ],
         answer: "Emma Stone",
         accept: [
@@ -163,10 +163,11 @@
           "la la land",
           "poor things",
           "easy a",
-          "billie jean king",
+          "superbad",
+          "poor things",
           "jennifer lawrence"
         ],
-        explain: "Emma Stone ganó el Óscar a mejor actriz por La La Land en la 89.ª ceremonia, en 2017, y otra vez por Poor Things en la 96.ª ceremonia, en 2024. También protagonizó Easy A (2010) e interpretó a Billie Jean King en Battle of the Sexes (La batalla de los sexos, 2017) (Academia; Wikipedia)."
+        explain: "Emma Stone ganó el Óscar a mejor actriz por interpretar a Mia en La La Land en la 89.ª ceremonia, en 2017. Tuvo un papel revelación en Superbad (2007), fue la protagonista de Easy A (2010) y más tarde volvió a ganar el Óscar a mejor actriz por Poor Things en la 96.ª ceremonia, en 2024 (Academia; Wikipedia)."
       },
       {
         q: "Relaciona a cada cantante con su canción.",
@@ -188,10 +189,9 @@
     ],
     connections: {
       groups: [
-        { name: "Renos de Santa", words: ["DASHER", "DANCER", "PRANCER", "CUPID"], pts: 200 },
-        { name: "Bayas", words: ["STRAWBERRY", "BLUEBERRY", "BLACKBERRY", "RASPBERRY"], pts: 250 },
-        { name: "Piezas de ajedrez", words: ["KING", "QUEEN", "KNIGHT", "BISHOP"], pts: 250 },
-        { name: "___ LIGHT", words: ["FLASH", "SPOT", "HEAD", "MOON"], pts: 300 }
+        { name: "Renos de Santa", words: ["DASHER", "DANCER", "PRANCER"], pts: 300 },
+        { name: "Bayas", words: ["STRAWBERRY", "BLUEBERRY", "RASPBERRY"], pts: 300 },
+        { name: "___ LIGHT", words: ["FLASH", "SPOT", "HEAD"], pts: 400 }
       ]
     }
   };
