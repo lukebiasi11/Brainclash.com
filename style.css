@@ -1676,7 +1676,7 @@ body.in-game .game-body>.mm-play{flex:1 1 auto;min-height:0;display:flex;flex-di
 @media (prefers-reduced-motion:reduce){.mm-inner,.mm-face{transition:none}.mm-time.low{animation:none}}
 /* No press-shrink on cards (no :active transform), and the app header score does not bump on Memory Match days (see thinkFastMemory). */
 .mm-card:active{transform:none}
-.mm-peek-callout{margin:10px 0 8px;padding:10px 12px;border:3px solid var(--navy,#1F2C7A);border-radius:12px;background:var(--bolt,#F2C230);color:var(--navy,#1F2C7A);font-size:17px;line-height:1.35;text-align:left;box-shadow:3px 3px 0 var(--navy,#1F2C7A)}
+.mm-peek-callout{margin:10px 0 8px;padding:12px 14px;border:3px solid var(--navy,#1F2C7A);border-radius:12px;background:var(--bolt,#F2C230);color:var(--navy,#1F2C7A);font-size:19px;line-height:1.4;text-align:left;box-shadow:3px 3px 0 var(--navy,#1F2C7A)}
 .mm-peek-callout b{font-weight:800}.mm-peek-ic{font-size:1.15em}
 /* Nothing blinks while Memory Match is on screen, including the header bolt's flicker. */
 body:has(.mm-play) .top .bolt,body:has(.mm-play) .top .bolt *,body:has(.mm-play) .brand::after,body:has(.mm-play) .logo::after{animation:none!important}
@@ -1818,8 +1818,8 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 
 /* Rule Breaker directions card (worked example) before round 1. */
 .rb-brand{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd}
-.rb-dirs{margin:2px 0 4px;font-size:13px;line-height:1.3;font-weight:700;color:#f8fafc}
-.rb-pts{margin:0 0 6px;font-size:12px;font-weight:800;color:#cbd5e1}
+.rb-dirs{margin:4px 0 8px;font-size:18px;line-height:1.42;font-weight:700;color:#f8fafc}
+.rb-pts{margin:0 0 8px;font-size:15px;font-weight:800;color:#cbd5e1;line-height:1.35}
 .rb-why{margin:8px 0 0;padding:6px 10px;border-radius:999px;font-size:12px;line-height:1.3;font-weight:800;color:#065f46;background:#ecfdf5;border:1px solid #6ee7b7}
 .rb-demo .rb-demo-opt{cursor:default;padding-top:16px}
 .rb-demo .rb-examples .rb-svg{max-height:58px}
@@ -1962,21 +1962,32 @@ body.in-game .game-body.tw-done > .tw-answer,body.in-game .game-body.tw-done > .
 .si-result.bad{background:#fee2e2;color:#991b1b}
 .si-confirm{min-height:44px}
 .si-directions{width:100%;max-width:420px;margin:0 auto}
-.si-dir-title{margin:0 0 4px;text-align:center;font-weight:800;font-size:16px}
-.si-example{max-height:132px;margin:0 auto 4px}
-.si-example-cap{margin:0 0 6px;text-align:center;font-size:13px;font-weight:800;line-height:1.25}
-.si-dir-line{margin:0 0 4px;font-size:14px;line-height:1.28;font-weight:700}
-.si-dir-pts{margin:4px 0 0;text-align:center;font-size:13px;font-weight:800}
-/* Always-on How to play cards: short lines, time, scoring, and a worked example. */
-.howto-card{width:100%;max-width:420px;margin:0 auto}
+.si-dir-title{margin:0 0 8px;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(26px,6.6vw,34px);line-height:1.12;text-transform:uppercase}
+.si-example{max-height:132px;margin:0 auto 6px}
+.si-example-cap{margin:0 0 10px;text-align:center;font-size:17px;font-weight:800;line-height:1.4}
+.si-dir-line{margin:0 0 10px;font-size:18px;line-height:1.42;font-weight:700}
+.si-dir-pts{margin:8px 0 0;text-align:center;font-size:17px;font-weight:800;line-height:1.35}
+/* Always-on How to play cards: larger type, numbered steps, and a worked example. */
+.howto-card{width:100%;max-width:520px;margin:0 auto;padding:16px 16px 12px;gap:12px}
 .howto-card .intro1__ic{display:none}
-.howto-lines{width:100%;text-align:left;margin:2px 0 0}
-.howto-line{margin:0 0 6px;font-size:15px;line-height:1.3;font-weight:700}
-.howto-example{width:100%;margin:4px 0 2px;padding:8px 10px;background:#fff;border:2px solid var(--navy,#1F2C7A);text-align:center}
-.howto-example__kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.howto-example__cap{margin:6px 0 0;font-size:14px;line-height:1.3;font-weight:800}
-.howto-bridge{margin:0 auto;max-width:100%;flex-wrap:nowrap;font-size:clamp(18px,6vw,28px)}
+.howto-card .intro1__tag{font-size:clamp(28px,7.2vw,38px);line-height:1.12;letter-spacing:.02em}
+.howto-card .intro1__name{font-size:clamp(26px,7vw,34px)}
+.howto-lines{width:100%;text-align:left;margin:4px 0 0;padding:0 0 0 1.4em}
+ol.howto-lines{list-style:decimal}
+.howto-line{margin:0 0 12px;font-size:19px;line-height:1.45;font-weight:700}
+.howto-example{width:100%;margin:8px 0 4px;padding:12px 14px;background:#fff;border:2px solid var(--navy,#1F2C7A);text-align:center}
+.howto-example__kicker{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.howto-example__cap{margin:8px 0 0;font-size:17px;line-height:1.4;font-weight:800}
+.howto-bridge{margin:0 auto;max-width:100%;flex-wrap:nowrap;font-size:clamp(20px,6vw,30px)}
 .howto-bridge .gap{min-width:4.6em;padding:2px 10px}
-body.in-game .game-body:has(.howto-card),body.in-game .game-body:has(.mm-directions),body.in-game .game-body:has(.si-directions),body.in-game .game-body:has(.rb-howto){overflow-y:auto}
-@media (max-height:700px){.howto-line{font-size:14px;margin:0 0 4px}.howto-example{padding:6px 8px}.howto-card .intro1__name{font-size:24px}}
+.howto-card .intro1__chips .wg-chip{font-size:15px;padding:6px 12px}
+.mm-peek-callout{font-size:19px;line-height:1.4;padding:12px 14px}
+.rb-dirs{font-size:18px;line-height:1.42}
+.rb-pts{font-size:15px;line-height:1.35}
+body.in-game .game-body:has(> .howto-card),body.in-game .game-body:has(> .mm-directions),body.in-game .game-body:has(> .si-directions),body.in-game .game-body:has(> .rb-howto),body.in-game .game-body.cg-howto,body.in-game .game-body.si-howto{overflow:hidden;display:flex;flex-direction:column}
+body.in-game .game-body:has(> .howto-card) > .howto-card,body.in-game .game-body:has(> .mm-directions) > .mm-directions,body.in-game .game-body:has(> .si-directions) > .si-directions,body.in-game .game-body:has(> .rb-board) > .rb-board,body.in-game .game-body.cg-howto > .howto-card,body.in-game .game-body.si-howto > .si-directions{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+body.in-game .game-body:has(> .howto-card) > .action-bar,body.in-game .game-body:has(> .mm-directions) > .action-bar,body.in-game .game-body:has(> .si-directions) > .action-bar,body.in-game .game-body:has(> .rb-howto) > .action-bar,body.in-game .game-body.cg-howto > .action-bar,body.in-game .game-body.si-howto > .action-bar{position:relative;flex:none;margin-top:8px;padding-top:8px;background:transparent}
+@media (max-width:420px){.howto-line{font-size:18px;line-height:1.42;margin:0 0 10px}.howto-card{padding:14px 12px 10px}.mm-peek-callout{font-size:18px}}
+@media (min-width:900px){.howto-line{font-size:21px;line-height:1.5}.howto-card{padding:22px 24px 16px}.howto-example__cap{font-size:18px}}
+@media (max-height:700px){.howto-line{font-size:18px;line-height:1.4;margin:0 0 9px}.howto-example{padding:10px 12px}.howto-card .intro1__name{font-size:26px}.howto-card .intro1__tag{font-size:28px}}
 

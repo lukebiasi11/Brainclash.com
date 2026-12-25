@@ -109,7 +109,7 @@ const strings = [
   "Type your answer to the riddle ({0} points, {1} seconds). Then play Rule Breaker for up to {2} points.",
   "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Rule Breaker, worth up to {2} points.",
   "Rule Breaker is five rounds. Each round shows three pictures that follow a secret rule, then four pictures. Tap the one picture that follows the rule. One tap each, 25 seconds per round. The rounds are worth {0}, {1}, {2}, {3} and {4} points.", "⏱ {0} seconds per round",
-  "Each round shows 3 examples that follow a secret rule. Pick the one choice that follows the same rule. Later rounds are worth more.", "Start →",
+  "Each round shows 3 example pictures that follow a secret rule. Look at the 4 choices and tap the one picture that follows the same rule. Later rounds are worth more.", "Start →",
   "Round {0} of {1} · {2} · {3} pts",
   "Examples", "Choices", "Picture {0}", "Choice {0}", "Next round →",
   "⌨️ A–D or 1–4 · Enter or Space",

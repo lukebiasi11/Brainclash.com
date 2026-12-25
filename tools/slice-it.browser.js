@@ -105,8 +105,9 @@ async function ev(cdp, expression, ms) {
   else fail("Sunday Spotlight Q1", sp.slice(0, 500));
   await shot("sunday_fleetwood_mac_375.png");
 
-  await open("/index.html?preview=" + DAY + "&only=slot5&dgtest&lang=en");
-  await sleep(400);
+  await open("/index.html?preview=" + DAY + "&dgtest&lang=en");
+  await ev(cdp, `DGTest.at("${DAY}", 4)`);
+  await sleep(900);
   await clickText("/Start/");
   await sleep(500);
   const rd = await ev(cdp, `document.body.innerText`);
@@ -119,7 +120,7 @@ async function ev(cdp, expression, ms) {
   await clickText("/Next: Slice It|Slice It|Córtalo/");
   await sleep(600);
   const dirs = await ev(cdp, `(() => { const card = document.querySelector(".si-directions"); const start = [...document.querySelectorAll("button")].some(b => /Start|Empezar/.test(b.textContent)); const text = document.body.innerText; return { card: !!card, example: !!document.querySelector(".si-example"), start, confirm: !!document.querySelector(".si-confirm"), skip: !!document.querySelector(".skip-btn") || /\\bSkip\\b|\\bSaltar\\b/.test(text), text, width: document.documentElement.clientWidth, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2 }; })()`);
-  if (dirs.card && dirs.example && dirs.start && !dirs.confirm && !dirs.skip && /How to play/.test(dirs.text) && /Lifting your finger does not lock it in/.test(dirs.text) && /Tap Confirm/.test(dirs.text) && !dirs.overflow) pass("English directions card shows the example and Start, and fits the phone");
+  if (dirs.card && dirs.example && dirs.start && !dirs.confirm && !dirs.skip && /How to play/i.test(dirs.text) && /Lifting your finger does not lock it in/.test(dirs.text) && /Tap Confirm/.test(dirs.text) && !dirs.overflow) pass("English directions card shows the example and Start, and fits the phone");
   else fail("directions card", dirs);
   await shot("sunday_slice_it_directions_375.png");
   await clickText("/Start/");
@@ -251,8 +252,9 @@ async function ev(cdp, expression, ms) {
   chrome.kill();
   await sleep(400);
   await launch(9378);
-  await open("/index.html?preview=" + DAY + "&only=slot5&dgtest&lang=es");
-  await sleep(400);
+  await open("/index.html?preview=" + DAY + "&dgtest&lang=es");
+  await ev(cdp, `DGTest.at("${DAY}", 4)`);
+  await sleep(900);
   await clickText("/Empezar|Start/");
   await sleep(400);
   await ev(cdp, `(() => { const i = document.querySelector("input.txt"); if (i) { i.value = "mapa"; document.querySelector("form.answer").requestSubmit(); } })()`);

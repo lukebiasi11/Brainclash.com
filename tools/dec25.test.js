@@ -98,7 +98,7 @@ t("Emma Stone rejects Emma Watson and a nearby wrong name", ["Emma Watson", "Rya
 t("admin.html serves the Friday set without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.EagleEye.dayPlan(D).cap, admin.ReactionTap.on(D)].join(" | "), "Aberdeen, Scotland | false | true | 1000 | false");
 t("index loads the Friday draft after the Thursday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec25.js?v=dec25o") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("think-riddle.js?v=dec25b") && index.includes("eagle-eye.js?v=dec25b") && index.includes("reaction-tap.js?v=dec25b") && index.includes("content.js?v=dec25o") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec25.js?v=dec25o") && index.includes("app.js?v=dec25g") && index.includes("style.css?v=dec25g") && index.includes("think-riddle.js?v=dec25b") && index.includes("eagle-eye.js?v=dec25b") && index.includes("reaction-tap.js?v=dec25b") && index.includes("content.js?v=dec25o") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
 })(), true);
 t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec24.js?v=dec24i"), true);
 t("Friday draft is marked approved and matches the locked set", preview.DRAFT_DEC25.approved, true);
