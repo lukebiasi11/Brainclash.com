@@ -1274,7 +1274,7 @@ function howtoLines(i, type) {
     if (id === "conn") {
       const groups = (session.set.connections && session.set.connections.groups) || [];
       const n = (groups[0] && groups[0].words && groups[0].words.length) || 3;
-      if (n === 3) return [
+      if (n === 3 && groups.length === 3) return [
         tr("Tap 3 words that belong together, then Submit."),
         tr("Find 3 groups. Groups are worth 300, 300, and 400."),
         tr("Three wrong guesses ends the round. 90 seconds.")
@@ -1399,7 +1399,7 @@ function catIntroLegacy(i, start) {
     body.append(h("div", { class: "wg-intro" },
       h("small", { class: "wg-intro__label" }, tr("Today's word game")),
       h("div", { class: "wg-intro__name" }, wg.name),
-      h("p", { class: "wg-intro__sub" }, wg.sub),
+      h("p", { class: "wg-intro__sub" }, wg.id === "conn" && session.set && session.set.connections && session.set.connections.groups ? tr("Find {0} groups of {1} · 90 seconds", session.set.connections.groups.length, (session.set.connections.groups[0].words || []).length || 3) : wg.sub),
       h("div", { class: "wg-intro__chips" }, h("span", { class: "wg-chip" }, "⏱ " + tr("{0} seconds", WG_SECS[wg.id])), h("span", { class: "wg-chip" }, tr("Up to 1,000 pts"))),
       h("div", { class: "wg-intro__how" }, h("b", {}, tr("How it works")), introText("word"))));
     nextBtn(actionBar(body), tr("Start {0}", wg.name), () => { session.inProgress = i; session.partial = 0; session.partialCat = i; save(); start(); });
@@ -1432,7 +1432,7 @@ function introText(id) {
       conn: (() => {
         const groups = (session.set.connections && session.set.connections.groups) || [];
         const n = (groups[0] && groups[0].words && groups[0].words.length) || 3;
-        if (n === 3) return tr("Sort 9 words into 3 groups of 3. Groups are worth 300, 300 and 400. Three wrong guesses ends the round. 90 seconds.");
+        if (n === 3 && groups.length === 3) return tr("Sort 9 words into 3 groups of 3. Groups are worth 300, 300 and 400. Three wrong guesses ends the round. 90 seconds.");
         const total = groups.reduce((s, g) => s + ((g.words && g.words.length) || 0), 0) || 16;
         const pts = groups.map(g => g.pts).join(", ");
         return tr("Sort {0} words into {1} groups of {2}. Groups are worth {3}. Three wrong guesses ends the round. 90 seconds.", total, groups.length || 4, n, pts);
@@ -3346,9 +3346,9 @@ function connections() {
   const set = session.set.connections;
   const groupSize = (set.groups[0] && set.groups[0].words && set.groups[0].words.length) || 3;
   const groupCount = set.groups.length;
-  const body = screen("📝 " + tr("Clusters"), groupSize === 3 ? tr("Find 3 groups of 3 · 90 seconds") : tr("Find {0} groups of {1} · 90 seconds", groupCount, groupSize));
+  const body = screen("📝 " + tr("Clusters"), tr("Find {0} groups of {1} · 90 seconds", groupCount, groupSize));
   let words = shuffle(set.groups.flatMap(g => g.words), rng(session.day)), sel = [], found = [], mistakes = 0, total = 0, over = false;
-  const solved = h("div", { class: "solved" }), grid = h("div", { class: groupSize === 4 ? "grid4" : "grid3" }), info = h("div", { class: "prog" });
+  const solved = h("div", { class: "solved" }), grid = h("div", { class: (groupSize === 4 ? "grid4" : "grid3") + (set.groups.flatMap(g => g.words).length > 9 ? " many" : "") }), info = h("div", { class: "prog" });
   // Secondary controls: small outline pills in their own row under the grid (visibly unlike the word tiles);
   // Submit is the primary action in the bottom bar.
   const ctrls = h("div", { class: "pill-row" },

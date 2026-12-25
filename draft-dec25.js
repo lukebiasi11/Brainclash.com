@@ -33,15 +33,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which first baseman hit a walk-off grand slam in Game 1 and was named MVP of the 2024 World Series?",
+        q: "Which English midfielder joined Real Madrid from Borussia Dortmund in 2023?",
         options: [
-          "Pete Alonso",
-          "Freddie Freeman",
-          "Matt Olson",
-          "Paul Goldschmidt"
+          "Harry Kane",
+          "Jude Bellingham",
+          "Kevin De Bruyne",
+          "Robert Lewandowski"
         ],
         a: 1,
-        explain: "Freddie Freeman hit a walk-off grand slam in the 10th inning of Game 1 of the 2024 World Series and was named World Series MVP as the Los Angeles Dodgers beat the New York Yankees (MLB.com; Wikipedia)."
+        explain: "Jude Bellingham left Borussia Dortmund and joined Real Madrid in June 2023. Harry Kane joined Bayern Munich that summer, Kevin De Bruyne stayed at Manchester City, and Robert Lewandowski stayed at Barcelona (Real Madrid; Wikipedia)."
       },
       {
         type: "reveal",
@@ -102,9 +102,10 @@
     ],
     connections: {
       groups: [
-        { name: "FIRE ___", words: ["PLACE", "WORKS", "FLY"], pts: 300 },
-        { name: "Birds", words: ["HERON", "PELICAN", "PARROT"], pts: 300 },
-        { name: "Parts of a house", words: ["DOOR", "ROOF", "WALL"], pts: 400 }
+        { name: "Musical instruments", words: ["TUBA", "BUGLE", "HORN"], pts: 200 },
+        { name: "Things with horns", words: ["BULL", "RHINO", "RAM"], pts: 250 },
+        { name: "Birds", words: ["HERON", "PELICAN", "PARROT"], pts: 250 },
+        { name: "Parts of a plane", words: ["WING", "TAIL", "ENGINE"], pts: 300 }
       ]
     }
   };
@@ -129,14 +130,14 @@
     },
     sports: [
       {
-        q: "¿Qué primera base conectó un grand slam para ganar el Juego 1 y fue nombrado MVP de la Serie Mundial de 2024?",
+        q: "¿Qué mediocampista inglés llegó al Real Madrid procedente del Borussia Dortmund en 2023?",
         options: [
-          "Pete Alonso",
-          "Freddie Freeman",
-          "Matt Olson",
-          "Paul Goldschmidt"
+          "Harry Kane",
+          "Jude Bellingham",
+          "Kevin De Bruyne",
+          "Robert Lewandowski"
         ],
-        explain: "Freddie Freeman conectó un grand slam para ganar el Juego 1 de la Serie Mundial de 2024 en la décima entrada y fue nombrado MVP de la Serie Mundial cuando los Dodgers de Los Ángeles vencieron a los Yankees de Nueva York (MLB.com; Wikipedia)."
+        explain: "Jude Bellingham dejó el Borussia Dortmund y llegó al Real Madrid en junio de 2023. Harry Kane se fue al Bayern Múnich ese verano, Kevin De Bruyne se quedó en el Manchester City y Robert Lewandowski se quedó en el Barcelona (Real Madrid; Wikipedia)."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
@@ -189,9 +190,10 @@
     ],
     connections: {
       groups: [
-        { name: "FIRE ___", words: ["PLACE", "WORKS", "FLY"], pts: 300 },
-        { name: "Aves", words: ["HERON", "PELICAN", "PARROT"], pts: 300 },
-        { name: "Partes de una casa", words: ["DOOR", "ROOF", "WALL"], pts: 400 }
+        { name: "Instrumentos musicales", words: ["TUBA", "BUGLE", "HORN"], pts: 200 },
+        { name: "Cosas con cuernos", words: ["BULL", "RHINO", "RAM"], pts: 250 },
+        { name: "Aves", words: ["HERON", "PELICAN", "PARROT"], pts: 250 },
+        { name: "Partes de un avión", words: ["WING", "TAIL", "ENGINE"], pts: 300 }
       ]
     }
   };
