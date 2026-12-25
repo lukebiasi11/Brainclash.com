@@ -52,18 +52,19 @@ t("preview timeline years and theme", [set.history.theme, set.history.events.map
 t("preview Time Warp scores a perfect stored order at 1,000", preview.DGScore.timelineScore(set.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("Time Warp submit reads the visible card order before scoring", /function submit\(skipped\) \{[\s\S]*syncOrder\(\);[\s\S]*timelineScore\(rd\.events, order, rd\.max\)/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("preview timeline years strictly increase", set.history.events.every((e, i, all) => i === 0 || e[2] > all[i - 1][2]), true);
-t("preview Spotlight is A'ja Wilson, Emma Stone, and a singer-song match", [set.sports[0].type, set.sports[0].options[set.sports[0].a], set.sports[1].type, set.sports[1].answer, set.sports[2].type, set.sports[2].left.join(",")].join(" | "), "mc | A'ja Wilson | reveal | Emma Stone | match | John Legend,Sam Smith,Lana Del Rey,Shawn Mendes");
+t("preview Spotlight is Freddie Freeman, Emma Stone, and a singer-song match", [set.sports[0].type, set.sports[0].q, set.sports[0].options.join(" | "), set.sports[0].options[set.sports[0].a], set.sports[1].type, set.sports[1].answer, set.sports[2].type, set.sports[2].left.join(",")].join(" || "), "mc || Which first baseman hit a walk-off grand slam in Game 1 and was named MVP of the 2024 World Series? || Pete Alonso | Freddie Freeman | Matt Olson | Paul Goldschmidt || Freddie Freeman || reveal || Emma Stone || match || John Legend,Sam Smith,Lana Del Rey,Shawn Mendes");
 t("preview Spotlight has three distinct styles", set.sports.map(q => q.type).join(","), "mc,reveal,match");
 t("preview Spotlight has no Which came first and no multi-select", set.sports.some(q => /which came first/i.test(q.q || q.prompt || "") || q.type === "multi"), false);
 t("Emma Stone clues never name Emma or Stone", [set.sports[1].prompt].concat(set.sports[1].clues).some(s => /\bemma\b|\bstone\b/i.test(s)), false);
-t("preview Word Nerd is 3 Clusters groups of 3", [set.wordGame.id, set.connections.groups.length, set.connections.groups.every(g => g.words.length === 3), set.connections.groups.map(g => g.words.join("/")).join(" | "), set.connections.groups.map(g => g.pts).join("+")].join(" || "), "conn || 3 || true || DASHER/DANCER/PRANCER | STRAWBERRY/BLUEBERRY/RASPBERRY | FLASH/SPOT/HEAD || 300+300+400");
+t("preview Word Nerd is 3 Clusters groups of 3", [set.wordGame.id, set.connections.groups.length, set.connections.groups.every(g => g.words.length === 3), set.connections.groups.map(g => g.name + ":" + g.words.join("/")).join(" | "), set.connections.groups.map(g => g.pts).join("+")].join(" || "), "conn || 3 || true || FIRE ___:PLACE/WORKS/FLY | Birds:HERON/PELICAN/PARROT | Parts of a house:DOOR/ROOF/WALL || 300+300+400");
+t("preview Clusters baits FLY toward birds and PLACE toward the house", [set.connections.groups[0].words.includes("FLY"), set.connections.groups[1].words.includes("FLY"), set.connections.groups[0].words.includes("PLACE"), set.connections.groups[2].words.includes("PLACE")].join(" | "), "true | false | true | false");
 t("preview Clusters has 9 distinct words", new Set(set.connections.groups.flatMap(g => g.words)).size, 9);
 t("preview Think Fast is the egg riddle plus Path Recall, not Reaction Tap or a number sequence", [preview.ThinkRiddle.partType(D), preview.ThinkRiddle.riddlePts(D), preview.ThinkRiddle.gamePts(D), preview.ThinkRiddle.plan(D, "en").riddle.q, preview.ThinkRiddle.plan(D, "en").riddle.answers[0], preview.EagleEye.on(D), preview.EagleEye.soloPath(D), preview.EagleEye.dayPlan(D).cap, preview.ReactionTap.on(D), preview.MemoryMatch.on(D), preview.RuleBreaker.on(D)].join(" | "), "riddle | 250 | 750 | What has to be broken before you can use it? | an egg | true | true | 750 | false | false | false");
 t("preview draft does not reuse the Dec 25 fallback lineup", /Patagonia|Mount Fuji|Unforgettable sports moments|I'll be back|1, 2, 6, 15, 31|Reaction Tap/i.test(JSON.stringify(preview.DRAFT_DEC25) + preview.ThinkRiddle.plan(D, "en").riddle.q), false);
 t("preview Spotlight has no real photo, so no picture card is required", set.sports.every(q => !q.img), true);
 
 const setEs = previewEs.BCDaily.getDailySet(D);
-t("Spanish preview pins, theme, Spotlight, Clusters and riddle", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[1].clues[1], setEs.sports[1].clues[2], setEs.sports[2].left[3], setEs.connections.groups[0].name, previewEs.ThinkRiddle.plan(D, "es").riddle.q].join(" | "), "Lago Ness, Escocia | Sharm El Sheikh, Egipto | Llegan los favoritos de Navidad | ¿Qué estrella de Las Vegas Aces fue nombrada MVP de la WNBA en 2020, 2022 y 2024? | Identifica a esta actriz por las pistas de su carrera. | Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land. | También actuó en la comedia adolescente Superbad, su papel revelación de secundaria. | Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things. | Shawn Mendes | Renos de Santa | ¿Qué hay que romper antes de poder usarlo?");
+t("Spanish preview pins, theme, Spotlight, Clusters and riddle", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options.join(" | "), setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[1].clues[1], setEs.sports[1].clues[2], setEs.sports[2].left[3], setEs.connections.groups[0].name, setEs.connections.groups[1].name, setEs.connections.groups.map(g => g.words.join("/")).join(" | "), previewEs.ThinkRiddle.plan(D, "es").riddle.q].join(" | "), "Lago Ness, Escocia | Sharm El Sheikh, Egipto | Llegan los favoritos de Navidad | ¿Qué primera base conectó un grand slam para ganar el Juego 1 y fue nombrado MVP de la Serie Mundial de 2024? | Pete Alonso | Freddie Freeman | Matt Olson | Paul Goldschmidt | Freddie Freeman | Identifica a esta actriz por las pistas de su carrera. | Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land. | También actuó en la comedia adolescente Superbad, su papel revelación de secundaria. | Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things. | Shawn Mendes | FIRE ___ | Aves | PLACE/WORKS/FLY | HERON/PELICAN/PARROT | DOOR/ROOF/WALL | ¿Qué hay que romper antes de poder usarlo?");
 t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "57.3229 | 34.33 | 1931,1949,1965,1989,2004");
 t("Spanish Time Warp scores a perfect stored order at 1,000", previewEs.DGScore.timelineScore(setEs.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("Spanish Emma Stone clues never name Emma or Stone", [setEs.sports[1].prompt].concat(setEs.sports[1].clues).some(s => /\bemma\b|\bstone\b/i.test(s)), false);
@@ -79,7 +80,7 @@ t("egg riddle accepts egg and rejects a promise", ["an egg", "egg", "a promise"]
 t("admin.html serves the Friday draft without a preview query", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.partType(D), admin.EagleEye.on(D), admin.ReactionTap.on(D)].join(" | "), "Loch Ness, Scotland | riddle | true | false");
 t("index loads the Friday draft after the Thursday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec25.js?v=dec25b") && index.includes("app.js?v=dec25b") && index.includes("think-riddle.js?v=dec25a") && index.includes("eagle-eye.js?v=dec25a") && index.includes("reaction-tap.js?v=dec25a") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec25.js?v=dec25c") && index.includes("app.js?v=dec25b") && index.includes("think-riddle.js?v=dec25a") && index.includes("eagle-eye.js?v=dec25a") && index.includes("reaction-tap.js?v=dec25a") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
 })(), true);
 t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec24.js?v=dec24i"), true);
 t("Friday draft is marked unapproved", preview.DRAFT_DEC25.approved, false);
@@ -109,17 +110,34 @@ t("preview timeline events are not in the archive used list", set.history.events
   const key = preview.FallbackDay.norm(e[1]);
   return live.RESERVE_USED.events.indexOf(key) < 0 && live.RESERVE_USED.events.indexOf(e[2] + "|" + key.slice(0, 18)) < 0;
 }), true);
-t("preview Clusters words were not used on an earlier live Clusters day", (() => {
+t("preview Clusters words were not used on an earlier live or reserve Clusters set in English or Spanish", (() => {
   const used = new Set();
+  const add = groups => (groups || []).forEach(g => (g.words || []).forEach(w => used.add(String(w).toUpperCase())));
   const { addDays } = require("./schedule-dump.js");
   for (let d = "2026-10-23"; d <= "2026-12-24"; d = addDays(d, 1)) {
-    const groups = (live.BCDaily.getDailySet(d).connections && live.BCDaily.getDailySet(d).connections.groups) || [];
-    groups.forEach(g => (g.words || []).forEach(w => used.add(String(w).toUpperCase())));
+    add(live.BCDaily.getDailySet(d).connections && live.BCDaily.getDailySet(d).connections.groups);
+    add(liveEs.BCDaily.getDailySet(d).connections && liveEs.BCDaily.getDailySet(d).connections.groups);
   }
-  (live.RESERVE_BANK.word.conn.en.groups || []).forEach(g => (g.words || []).forEach(w => used.add(String(w).toUpperCase())));
+  const pull = (file, marker) => {
+    const text = fs.readFileSync(path.join(root, file), "utf8");
+    const start = text.indexOf(marker);
+    const slice = text.slice(start, start + 20000);
+    for (const m of slice.matchAll(/"?words"?\s*:\s*\[([^\]]+)\]/g)) {
+      for (const w of m[1].matchAll(/"([^"]+)"/g)) used.add(w[1].toUpperCase());
+    }
+  };
+  pull("content.js", "  connections: [");
+  pull("content.es.js", ' "connections": [');
+  add(live.RESERVE_BANK.word.conn.en.groups);
+  add(live.RESERVE_BANK.word.conn.es.groups);
   return set.connections.groups.flatMap(g => g.words).filter(w => used.has(w));
 })(), []);
 t("preview does not reuse Iguazu, Easter Island, Patagonia or Mount Fuji", /Iguazu|Iguazú|Easter Island|Isla de Pascua|Patagonia|Mount Fuji|Monte Fuji/i.test(JSON.stringify(set.worldRush)), false);
+t("Freddie Freeman and the 2024 World Series MVP question were unused on earlier live days, reserve, and the archive", (() => {
+  const fs = require("fs");
+  const blob = ["content.js", "content.es.js", "reserve.js", "reserve-used.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
+  return !/Freddie Freeman|Pete Alonso|Matt Olson|Paul Goldschmidt|2024 World Series|walk-off grand slam/i.test(blob);
+})(), true);
 
 if (fail) process.exitCode = 1;
 console.log("dec25.test.js: " + (fail ? fail + " failed, " : "all pass (") + pass + (fail ? " passed" : ")"));

@@ -33,15 +33,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which Las Vegas Aces star was named WNBA MVP in 2020, 2022, and 2024?",
+        q: "Which first baseman hit a walk-off grand slam in Game 1 and was named MVP of the 2024 World Series?",
         options: [
-          "A'ja Wilson",
-          "Breanna Stewart",
-          "Sabrina Ionescu",
-          "Napheesa Collier"
+          "Pete Alonso",
+          "Freddie Freeman",
+          "Matt Olson",
+          "Paul Goldschmidt"
         ],
-        a: 0,
-        explain: "A'ja Wilson of the Las Vegas Aces was named WNBA MVP in 2020, 2022, and 2024. She also won Finals MVP when the Aces won the championship in 2022 and 2023 (WNBA; Wikipedia)."
+        a: 1,
+        explain: "Freddie Freeman hit a walk-off grand slam in the 10th inning of Game 1 of the 2024 World Series and was named World Series MVP as the Los Angeles Dodgers beat the New York Yankees (MLB.com; Wikipedia)."
       },
       {
         type: "reveal",
@@ -102,9 +102,9 @@
     ],
     connections: {
       groups: [
-        { name: "Santa's reindeer", words: ["DASHER", "DANCER", "PRANCER"], pts: 300 },
-        { name: "Berries", words: ["STRAWBERRY", "BLUEBERRY", "RASPBERRY"], pts: 300 },
-        { name: "___ LIGHT", words: ["FLASH", "SPOT", "HEAD"], pts: 400 }
+        { name: "FIRE ___", words: ["PLACE", "WORKS", "FLY"], pts: 300 },
+        { name: "Birds", words: ["HERON", "PELICAN", "PARROT"], pts: 300 },
+        { name: "Parts of a house", words: ["DOOR", "ROOF", "WALL"], pts: 400 }
       ]
     }
   };
@@ -129,14 +129,14 @@
     },
     sports: [
       {
-        q: "¿Qué estrella de Las Vegas Aces fue nombrada MVP de la WNBA en 2020, 2022 y 2024?",
+        q: "¿Qué primera base conectó un grand slam para ganar el Juego 1 y fue nombrado MVP de la Serie Mundial de 2024?",
         options: [
-          "A'ja Wilson",
-          "Breanna Stewart",
-          "Sabrina Ionescu",
-          "Napheesa Collier"
+          "Pete Alonso",
+          "Freddie Freeman",
+          "Matt Olson",
+          "Paul Goldschmidt"
         ],
-        explain: "A'ja Wilson, de Las Vegas Aces, fue nombrada MVP de la WNBA en 2020, 2022 y 2024. También ganó el MVP de las Finales cuando las Aces fueron campeonas en 2022 y 2023 (WNBA; Wikipedia)."
+        explain: "Freddie Freeman conectó un grand slam para ganar el Juego 1 de la Serie Mundial de 2024 en la décima entrada y fue nombrado MVP de la Serie Mundial cuando los Dodgers de Los Ángeles vencieron a los Yankees de Nueva York (MLB.com; Wikipedia)."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
@@ -189,9 +189,9 @@
     ],
     connections: {
       groups: [
-        { name: "Renos de Santa", words: ["DASHER", "DANCER", "PRANCER"], pts: 300 },
-        { name: "Bayas", words: ["STRAWBERRY", "BLUEBERRY", "RASPBERRY"], pts: 300 },
-        { name: "___ LIGHT", words: ["FLASH", "SPOT", "HEAD"], pts: 400 }
+        { name: "FIRE ___", words: ["PLACE", "WORKS", "FLY"], pts: 300 },
+        { name: "Aves", words: ["HERON", "PELICAN", "PARROT"], pts: 300 },
+        { name: "Partes de una casa", words: ["DOOR", "ROOF", "WALL"], pts: 400 }
       ]
     }
   };
