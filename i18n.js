@@ -134,7 +134,7 @@
     "Next round →": "Siguiente ronda →",
     "Unscramble": "Descifra", "Word Bridge": "Puente de Palabras", "Clusters": "Grupos", "Imposter": "Impostor", "Anagram Rush": "Anagramas Exprés",
     "Unscramble 6 words from hints · 60s": "Descifra 6 palabras con pistas · 60 s", "Finish the first word, start the second · 75s": "Termina la primera palabra, empieza la segunda · 75 s",
-    "Find 3 groups of 3 · 90s": "Encuentra 3 grupos de 3 · 90 s", "Spot the word that doesn't fit · 60s": "Detecta la palabra que no encaja · 60 s", "Make words from 6 letters · 60s": "Forma palabras con 6 letras · 60 s",
+    "Find 3 groups of 3 · 90s": "Encuentra 3 grupos de 3 · 90 s", "Find {0} groups of {1} · 90 seconds": "Encuentra {0} grupos de {1} · 90 segundos", "Tap {0} words that belong together, then Submit.": "Toca {0} palabras que van juntas y luego Enviar.", "Find {0} groups. Groups are worth {1}.": "Encuentra {0} grupos. Los grupos valen {1}.", "Sort {0} words into {1} groups of {2}. Groups are worth {3}. Three wrong guesses ends the round. 90 seconds.": "Ordena {0} palabras en {1} grupos de {2}. Los grupos valen {3}. Tres errores terminan la ronda. 90 segundos.", "Spot the word that doesn't fit · 60s": "Detecta la palabra que no encaja · 60 s", "Make words from 6 letters · 60s": "Forma palabras con 6 letras · 60 s",
     // home
     "5": "5", " categories.": " categorías.", "1": "1", " shot a day.": " intento al día.", "5,000": "5,000", " points on the line.": " puntos en juego.",
     "You've finished today's Clash: ": "Ya terminaste el Clash de hoy: ", "View results": "Ver resultados", "Continue the Clash": "Continuar el Clash", "Start the Clash": "Empezar el Clash",
@@ -842,7 +842,9 @@
     "The first 4 words are 150 points. The last 2 are 200.": "Las primeras 4 palabras valen 150. Las últimas 2 valen 200.",
     "You get 6 puzzles and 75 seconds. The first 4 are 150 points. The last 2 are 200.": "Tienes 6 acertijos y 75 segundos. Los primeros 4 valen 150. Los últimos 2 valen 200.",
     "Tap 3 words that belong together, then tap Submit.": "Toca 3 palabras que van juntas y luego toca Enviar.",
+    "Tap {0} words that belong together, then tap Submit.": "Toca {0} palabras que van juntas y luego toca Enviar.",
     "Find all 3 groups of 3. The groups are worth 300, 300, and 400 points.": "Encuentra los 3 grupos de 3. Los grupos valen 300, 300 y 400 puntos.",
+    "Find all {0} groups of {1}. The groups are worth {2} points.": "Encuentra los {0} grupos de {1}. Los grupos valen {2} puntos.",
     "3 wrong guesses ends the round. You have 90 seconds.": "3 errores terminan la ronda. Tienes 90 segundos.",
     "Four words appear. Tap the one word that does not belong.": "Aparecen cuatro palabras. Toca la única palabra que no pertenece.",
     "You get 8 puzzles and 60 seconds.": "Tienes 8 acertijos y 60 segundos.",

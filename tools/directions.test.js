@@ -32,6 +32,8 @@ const need = [
   "Read the hint, then tap the letters in order to spell the word.",
   "Hint: a citrus fruit. Letters: N M O L E. Answer: LEMON.",
   "Tap 3 words that belong together, then tap Submit.",
+  "Tap {0} words that belong together, then tap Submit.",
+  "Find all {0} groups of {1}. The groups are worth {2} points.",
   "RED, BLUE, GREEN are one group: colors.",
   "Four words appear. Tap the one word that does not belong.",
   "APPLE, PEAR, CARROT, BANANA. Carrot does not belong.",
@@ -68,7 +70,9 @@ t("Memory Match directions name the pairs and the two-card tap", /function memor
 t("Slice It, Crowd Guess, and Rule Breaker still open on How to play", /How to play/.test(read("slice-it.js")) && /How to play/.test(read("crowd-guess.js")) && /directionsCard\(\)/.test(app));
 t("howto CSS is present and larger than the old 15px lines", /\.howto-card\{/.test(css) && /\.howto-line\{/.test(css) && /\.howto-example\{/.test(css) && /\.howto-line\{[^}]*font-size:19px/.test(css) && /\.howto-card \.intro1__tag\{[^}]*clamp\(28px/.test(css));
 t("short screens no longer shrink How to play lines to 14px", !/@media \(max-height:700px\)\{\.howto-line\{font-size:14px/.test(css));
-t("cache keys bumped for the larger directions cards", index.includes("app.js?v=dec24j") && index.includes("i18n.js?v=dec24j") && index.includes("style.css?v=dec24j") && index.includes("slice-it.js?v=dec24j") && index.includes("crowd-guess.js?v=dec24j") && index.includes("content.js?v=dec24i") && !index.includes("app.js?v=dec24i"));
+t("cache keys bumped for the larger directions cards", index.includes("app.js?v=dec25g") && index.includes("i18n.js?v=dec25g") && index.includes("style.css?v=dec25g") && index.includes("slice-it.js?v=dec25g") && index.includes("crowd-guess.js?v=dec25g") && index.includes("content.js?v=dec25o") && index.includes("reserve.js?v=dec25o") && !index.includes("app.js?v=dec25f"));
+t("Clusters directions follow the day's group count", /Find all \{0\} groups of \{1\}\. The groups are worth \{2\} points\./.test(app) && /groups\.length === 3/.test(app));
+t("Friday Path Recall opens on its own directions card", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25"; \}/.test(app) && /data-directions": "path"/.test(app) && /pathDirectionsDay\(session\.key\)/.test(app));
 t("Dec 24 live answers stay locked", /wordBridge":17/.test(read("content.js")) && /PAPER, BOARD, FISH, DOWN, YARD, BOW/.test(read("content.js")));
 t("Word Bridge timer is 75 seconds everywhere it is shown", /WG_SECS = \{ flip: 60, bridge: 75,/.test(app) && /Timer\(WG_SECS\.bridge/.test(app) && /Finish the first word, start the second · 75s/.test(app) && ES["Finish the first word, start the second · 75s"] === "Termina la primera palabra, empieza la segunda · 75 s");
 

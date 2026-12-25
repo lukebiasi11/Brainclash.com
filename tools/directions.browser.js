@@ -174,7 +174,9 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       ["2026-12-22", 4, "Crowd Guess"],
       ["2026-12-09", 4, "riddle Memory"],
       ["2026-12-04", 4, "City Street"],
-      ["2026-12-06", 4, "Path Recall"]
+      ["2026-12-06", 4, "Path Recall"],
+      ["2026-12-25", 3, "Clusters"],
+      ["2026-12-25", 4, "Friday Path Recall"]
     ];
     for (const [day, slot, name] of modes) {
       await open("/index.html?preview=" + day + "&dgtest&intros=real&lang=en", 375, 667, true);
@@ -204,6 +206,39 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       else fail(label, card);
       await shot("memory-match-" + lang + "-" + w + "x" + h + ".png");
     }
+
+    // Friday Dec 25: Think Fast is Path Recall alone. The directions card must not mention a riddle.
+    await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);
+    await ev(`DGTest.at("2026-12-25", 4)`);
+    await sleep(500);
+    const friday = await ev(`(() => {
+      const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+      const line = document.querySelector(".howto-line");
+      const start = [...document.querySelectorAll("button")].find(b => /Start|Empezar/.test(b.textContent || ""));
+      const r = start && start.getBoundingClientRect();
+      return {
+        path: !!document.querySelector('[data-directions="path"]'),
+        how: /How to play/i.test(text),
+        squares: /path light up|squares light up|tap the squares/i.test(text),
+        riddle: /riddle|Brain Teaser|adivinanza/i.test(text),
+        cards: document.querySelectorAll(".howto-card, .mm-directions").length,
+        lineSize: line ? parseFloat(getComputedStyle(line).fontSize) : 0,
+        startVisible: !!(r && r.bottom <= innerHeight + 2 && r.top >= 0),
+        timer: !!(document.querySelector(".timer-text")),
+        text: text.slice(0, 500)
+      };
+    })()`);
+    if (friday.path && friday.how && friday.squares && !friday.riddle && friday.cards === 1 && friday.lineSize >= 17 && friday.startVisible && !friday.timer) pass("Friday Dec 25 Think Fast shows only the Path Recall directions card");
+    else fail("Friday Dec 25 Path Recall directions", friday);
+    await shot("friday-path-recall-directions.png");
+
+    await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);
+    await ev(`DGTest.at("2026-12-25", 3)`);
+    await sleep(450);
+    const clusters = await snap();
+    if (clusters.how && /4 groups of 3/.test(clusters.text) && /250, 250, 250, 250/.test(clusters.text) && !clusters.timer && clusters.lineSize >= 17) pass("Friday Dec 25 Clusters directions name 4 groups of 3 worth 250 each");
+    else fail("Friday Dec 25 Clusters directions", clusters);
+    await shot("friday-clusters-directions.png");
 
     if (cdp.errors.length) fail("JS errors", cdp.errors.slice(0, 5));
     else pass("no JS errors");
