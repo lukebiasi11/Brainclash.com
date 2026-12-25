@@ -88,6 +88,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
+  if (key === "2026-12-25") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -504,6 +505,8 @@ function baseDailySet(dayKey) {
   applyDraftDec23(dayKey, set);
   // Thursday 2026-12-24 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-24 and admin.html.
   applyDraftDec24(dayKey, set);
+  // Friday 2026-12-25 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-25 and admin.html.
+  applyDraftDec25(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -570,6 +573,21 @@ function applyDraftDec24(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-24");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-24");
   set.wordBridge = stampDraft(D.en.wordBridge, D.es.wordBridge, "2026-12-24");
+  return set;
+}
+function draftDec25On(dayKey) {
+  if (dayKey !== "2026-12-25" || typeof window === "undefined" || !window.DRAFT_DEC25) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-25\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec25(dayKey, set) {
+  if (!draftDec25On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC25;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-25");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-25");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-25");
+  set.connections = stampDraft(D.en.connections, D.es.connections, "2026-12-25");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1254,11 +1272,21 @@ function howtoLines(i, type) {
       tr("It is not a word that blends both meanings."),
       tr("Six puzzles, 75 seconds. First 4 are 150 points. Last 2 are 200.")
     ].filter(Boolean);
-    if (id === "conn") return [
-      tr("Tap 3 words that belong together, then Submit."),
-      tr("Find 3 groups. Groups are worth 300, 300, and 400."),
-      tr("Three wrong guesses ends the round. 90 seconds.")
-    ];
+    if (id === "conn") {
+      const groups = (session.set.connections && session.set.connections.groups) || [];
+      const n = (groups[0] && groups[0].words && groups[0].words.length) || 3;
+      if (n === 3 && groups.length === 3) return [
+        tr("Tap 3 words that belong together, then Submit."),
+        tr("Find 3 groups. Groups are worth 300, 300, and 400."),
+        tr("Three wrong guesses ends the round. 90 seconds.")
+      ];
+      const pts = groups.map(g => g.pts).join(", ");
+      return [
+        tr("Tap {0} words that belong together, then Submit.", n),
+        tr("Find {0} groups. Groups are worth {1}.", groups.length || 4, pts),
+        tr("Three wrong guesses ends the round. 90 seconds.")
+      ];
+    }
     if (id === "odd") return [
       tr("Four words appear. Tap the one that does not belong."),
       tr("Eight puzzles, 60 seconds."),
@@ -1372,7 +1400,7 @@ function catIntroLegacy(i, start) {
     body.append(h("div", { class: "wg-intro" },
       h("small", { class: "wg-intro__label" }, tr("Today's word game")),
       h("div", { class: "wg-intro__name" }, wg.name),
-      h("p", { class: "wg-intro__sub" }, wg.sub),
+      h("p", { class: "wg-intro__sub" }, wg.id === "conn" && session.set && session.set.connections && session.set.connections.groups ? tr("Find {0} groups of {1} · 90 seconds", session.set.connections.groups.length, (session.set.connections.groups[0].words || []).length || 3) : wg.sub),
       h("div", { class: "wg-intro__chips" }, h("span", { class: "wg-chip" }, "⏱ " + tr("{0} seconds", WG_SECS[wg.id])), h("span", { class: "wg-chip" }, tr("Up to 1,000 pts"))),
       h("div", { class: "wg-intro__how" }, h("b", {}, tr("How it works")), introText("word"))));
     nextBtn(actionBar(body), tr("Start {0}", wg.name), () => { session.inProgress = i; session.partial = 0; session.partialCat = i; save(); start(); });
@@ -1402,7 +1430,14 @@ function introText(id) {
       : tr("Three questions of rising difficulty: 250, 350, then 400 points. Matching and ordering questions give partial credit for each one you get right."),
     word: { flip: tr("Unscramble 6 medium–hard words using the hint (definition, synonym, antonym or riddle). Tap letters to spell; correct answers auto-advance. First 4 words 150 pts, last 2 worth 200. 60 seconds."),
       bridge: tr("Find the middle word that finishes the first word and starts the second, e.g. SUN _ HOUSE → LIGHT (sunlight, lighthouse). It is NOT a word that blends both meanings. 6 puzzles: the first 4 are worth 150 pts, the last 2 are worth 200. 75 seconds."),
-      conn: tr("Sort 9 words into 3 groups of 3. Groups are worth 300, 300 and 400. Three wrong guesses ends the round. 90 seconds."),
+      conn: (() => {
+        const groups = (session.set.connections && session.set.connections.groups) || [];
+        const n = (groups[0] && groups[0].words && groups[0].words.length) || 3;
+        if (n === 3 && groups.length === 3) return tr("Sort 9 words into 3 groups of 3. Groups are worth 300, 300 and 400. Three wrong guesses ends the round. 90 seconds.");
+        const total = groups.reduce((s, g) => s + ((g.words && g.words.length) || 0), 0) || 16;
+        const pts = groups.map(g => g.pts).join(", ");
+        return tr("Sort {0} words into {1} groups of {2}. Groups are worth {3}. Three wrong guesses ends the round. 90 seconds.", total, groups.length || 4, n, pts);
+      })(),
       odd: tr("8 sets of four words — tap the one that doesn't belong. 4 medium (100 pts) then 4 hard (150 pts). 60 seconds."),
       anag: (window.Answers && Answers.anagramMode(session.key) === "dec22"
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points. No penalty for wrong guesses.")
@@ -1446,7 +1481,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only: skip=part1 on Crowd Guess opens that game's own directions card, with no riddle intro in front of it.
   if (i === 4 && crowdGuessDay(session.key) && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
@@ -2004,6 +2039,10 @@ function history() {
     const timer = Timer(rd.secs, () => submit(false), body.parentNode.querySelector(".game-head"));
     function submit(skipped) {
       if (locked) return; locked = true; timer.stop(); btn.remove(); bar.querySelector(".skip-btn")?.remove();
+      // Grade the cards the player can see. `order` starts as the shuffle and is updated by drag
+      // and arrow keys; reading the timeline again here keeps a visually correct lineup from being
+      // scored against a stale shuffle if that sync was missed.
+      syncOrder();
       const scored = timelineScore(rd.events, order, rd.max);
       const good = scored.good, pairs = scored.pairs;
       const pts = skipped ? 0 : scored.pts;
@@ -3306,9 +3345,11 @@ function clustersOneAway(groups, selected) {
 }
 function connections() {
   const set = session.set.connections;
-  const body = screen("📝 " + tr("Clusters"), tr("Find 3 groups of 3 · 90 seconds"));
+  const groupSize = (set.groups[0] && set.groups[0].words && set.groups[0].words.length) || 3;
+  const groupCount = set.groups.length;
+  const body = screen("📝 " + tr("Clusters"), tr("Find {0} groups of {1} · 90 seconds", groupCount, groupSize));
   let words = shuffle(set.groups.flatMap(g => g.words), rng(session.day)), sel = [], found = [], mistakes = 0, total = 0, over = false;
-  const solved = h("div", { class: "solved" }), grid = h("div", { class: "grid3" }), info = h("div", { class: "prog" });
+  const solved = h("div", { class: "solved" }), grid = h("div", { class: (groupSize === 4 ? "grid4" : "grid3") + (set.groups.flatMap(g => g.words).length > 9 ? " many" : "") }), info = h("div", { class: "prog" });
   // Secondary controls: small outline pills in their own row under the grid (visibly unlike the word tiles);
   // Submit is the primary action in the bottom bar.
   const ctrls = h("div", { class: "pill-row" },
@@ -3329,14 +3370,14 @@ function connections() {
     const key = words.join("|");
     if (key !== gridKey) {
       gridKey = key; grid.innerHTML = "";
-      words.forEach(w => grid.append(h("button", { class: "wtile", "data-w": w, onclick: () => { if (over) return; if (sel.includes(w)) sel = sel.filter(x => x !== w); else if (sel.length < 3) sel.push(w); draw(); } }, w)));
+      words.forEach(w => grid.append(h("button", { class: "wtile", "data-w": w, onclick: () => { if (over) return; if (sel.includes(w)) sel = sel.filter(x => x !== w); else if (sel.length < groupSize) sel.push(w); draw(); } }, w)));
     }
     [...grid.children].forEach(b => b.classList.toggle("sel", sel.includes(b.dataset.w)));
-    const cs = $("#csub"); if (cs) cs.disabled = sel.length !== 3;
+    const cs = $("#csub"); if (cs) cs.disabled = sel.length !== groupSize;
   };
   const submit = () => {
     const g = set.groups.find(g => g.words.every(w => sel.includes(w)));
-    if (g) { found.push(g); total += g.pts; track(total); words = words.filter(w => !g.words.includes(w)); sel = []; if (found.length === 3) return end(); }
+    if (g) { found.push(g); total += g.pts; track(total); words = words.filter(w => !g.words.includes(w)); sel = []; if (found.length === groupCount) return end(); }
     else { mistakes++; const one = clustersOneAway(set.groups, sel); grid.classList.add("shake"); setTimeout(() => grid.classList.remove("shake"), 400); if (one) feedbackTmp(tr("One away!")); sel = []; if (mistakes >= 3) return end(); }
     draw();
   };
@@ -3569,7 +3610,22 @@ function thinkFastPerception() {
   // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to the Brain Teaser game (no part 1). Inert without ?preview=.
   if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runPerceptionGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runPerceptionGame(plan, earned));
+  // Friday 2026-12-25: Path Recall alone, 1,000. Opens on the Path Recall directions card only.
+  if (pathDirectionsDay(session && session.key)) return pathDirectionsCard(() => runPerceptionGame(null, 0));
   return runPerceptionGame(null, 0);
+}
+function pathDirectionsDay(key) { return key === "2026-12-25"; }
+function pathDirectionsCard(start) {
+  const es = LANG === "es";
+  const how = (window.EagleEye && EagleEye.firstHow) ? EagleEye.firstHow(session && session.key, es) : ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 1 square, and each round adds one, up to 14. A wrong tap ends it."];
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Path Recall · {0} pts", 1000));
+  const card = h("div", { class: "mm-intro mm-directions howto-card", "data-directions": "path" });
+  card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
+  how.forEach(line => card.append(h("p", { class: "howto-line" }, es ? line : tr(line))));
+  card.append(h("p", { class: "howto-line" }, tr("Up to 1,000 points.")));
+  body.append(card);
+  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
 // Brain Teaser (Path Recall, then Track the Dot) alone (1,000 on older days), or after part 1 on a riddle-style day
 // (the day's own plan is worth gamePts, e.g. 750; part 1's points are banked first and the saved detail is "250/612").
@@ -3812,9 +3868,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec24e",
-  EagleEye: "eagle-eye.js?v=dec23c",
+  EagleEye: "eagle-eye.js?v=dec25b",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec23a"
+  ReactionTap: "reaction-tap.js?v=dec25b"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

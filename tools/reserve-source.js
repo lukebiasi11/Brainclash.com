@@ -422,4 +422,25 @@ const word2 = {
     en: { letters: "CASTLE", valid: ["ace","aces","act","acts","ale","alec","alecs","ales","als","alt","alts","ate","ates","case","cast","caste","castle","cat","cate","cates","cats","cel","cels","celt","celts","cesta","clast","cleat","cleats","east","eat","eats","eclat","eclats","els","eta","etas","lac","lace","laces","lacs","las","lase","last","lat","late","lats","lea","leas","least","lest","let","lets","sac","sae","sal","sale","salt","sat","sate","scale","scat","sea","seal","seat","sec","sect","sel","set","seta","setal","slat","slate","stale","steal","stela","tace","taces","tae","tael","taels","talc","talcs","tale","tales","tas","tea","teal","teals","teas","tel","tela","tels","tesla"],
       common: ["castle","scale","slate","stale","steal","least","case","cast","east","eat","eats","ace","aces","act","acts","cat","cats","ale","ales","lace","laces","late","last","salt","sale","seal","seat","tale","tales","teal","tea","teas","let","lets","set","sat","sea","talc"] } }
 };
-module.exports = { wr, hist, sports, think, word, word2 };
+// Banked for a future date. Not part of the 7 fallback Spotlight days, so the fallback never deals it.
+const banked = [
+  {
+    id: "rsv-bank-mcenroe",
+    approved: false,
+    subjects: ["John McEnroe"],
+    styles: ["multiple-choice"],
+    en: {
+      type: "mc",
+      q: "Which tennis star is famous for fiery arguments with chair umpires and for shouting \"You cannot be serious!\" at Wimbledon in 1981?",
+      options: ["Pete Sampras", "John McEnroe", "Boris Becker", "Jimmy Connors"],
+      a: 1,
+      explain: "John McEnroe was famous for arguing with chair umpires. At Wimbledon in 1981 he shouted \"You cannot be serious!\" after a linesman's call in his first-round match against Tom Gullikson (Wimbledon; Wikipedia)."
+    },
+    es: {
+      q: "¿Qué estrella del tenis es famosa por discutir con los jueces de silla y por gritar \"You cannot be serious!\" en Wimbledon en 1981?",
+      options: ["Pete Sampras", "John McEnroe", "Boris Becker", "Jimmy Connors"],
+      explain: "John McEnroe era famoso por discutir con los jueces de silla. En Wimbledon, en 1981, gritó \"You cannot be serious!\" después de una decisión de un juez de línea en su partido de primera ronda contra Tom Gullikson (Wimbledon; Wikipedia)."
+    }
+  }
+];
+module.exports = { wr, hist, sports, think, word, word2, banked };

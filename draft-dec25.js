@@ -1,0 +1,208 @@
+/* Friday 2026-12-25, locked by Luke. The live schedule in content.js is the source of truth.
+   This file still matches that locked set on ?preview=2026-12-25 and admin.html.
+   Thursday 2026-12-24 and every earlier date stay on the live schedule.
+   Think Fast is Path Recall alone, 1,000, with no riddle. */
+(function (root) {
+  "use strict";
+  const HINT_MATCH = {
+    en: "Tap a singer, then their song, to pair them.",
+    es: "Toca a un cantante y luego su canción para emparejarlos."
+  };
+
+  const en = {
+    worldRush: {
+      pins: [
+        { name: "Aberdeen, Scotland", lat: 57.1497, lon: -2.0943 },
+        { name: "Alexandria, Egypt", lat: 31.2001, lon: 29.9187 }
+      ]
+    },
+    history: {
+      type: "timeline",
+      theme: "Christmas favorites arrive",
+      events: [
+        ["🎄", "Rockefeller Center lights its first Christmas tree", 1931],
+        ["🦌", "Gene Autry releases \"Rudolph the Red-Nosed Reindeer\"", 1949],
+        ["📺", "A Charlie Brown Christmas premieres on TV", 1965],
+        ["🎅", "National Lampoon's Christmas Vacation hits theaters", 1989],
+        ["🚂", "The Polar Express hits theaters", 2004]
+      ],
+      explain: "Rockefeller Center lit its first Christmas tree in December 1931 (Rockefeller Center; Wikipedia). Gene Autry released \"Rudolph the Red-Nosed Reindeer\" in 1949 (Billboard; Wikipedia). A Charlie Brown Christmas premiered on CBS on December 9, 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation opened in the US on December 1, 1989 (Warner Bros.; Box Office Mojo). The Polar Express opened in the US on November 10, 2004 (Warner Bros.; Box Office Mojo)."
+    },
+    sports: [
+      {
+        type: "mc",
+        q: "Which Formula 1 driver won a record 19 races in a single season in 2023?",
+        options: [
+          "Lewis Hamilton",
+          "Max Verstappen",
+          "Charles Leclerc",
+          "Lando Norris"
+        ],
+        a: 1,
+        explain: "Max Verstappen won 19 of 22 Grands Prix for Red Bull Racing in 2023, breaking his own single-season F1 record of 15 wins from 2022."
+      },
+      {
+        type: "reveal",
+        kind: "actor",
+        prompt: "Name this actress from her career clues.",
+        clues: [
+          "She won the Academy Award for Best Actress for playing Mia, an aspiring actress, in the musical La La Land.",
+          "She also starred in the teen comedy Superbad, her breakout high-school role.",
+          "She was the main actress in Easy A, and later starred in Poor Things."
+        ],
+        answer: "Emma Stone",
+        accept: [
+          "Emma Stone",
+          "Emma",
+          "Emily Stone",
+          "Emma Stonee",
+          "Emma Stonne",
+          "Emma Ston",
+          "Emma Stones",
+          "Ema Stone",
+          "Emma Stnoe",
+          "Emma Stome",
+          "Emma Stoen"
+        ],
+        exactOnly: ["Emma"],
+        wrong: [
+          "stone",
+          "emma watson",
+          "emma roberts",
+          "emma thompson",
+          "ryan gosling",
+          "la la land",
+          "poor things",
+          "easy a",
+          "superbad",
+          "poor things",
+          "jennifer lawrence",
+          "emma stone watson"
+        ],
+        explain: "Emma Stone won Best Actress for playing Mia in La La Land at the 89th Academy Awards in 2017. She had a breakout role in Superbad (2007), starred as the lead in Easy A (2010), and later won Best Actress again for Poor Things at the 96th Academy Awards in 2024 (Academy of Motion Picture Arts and Sciences; Wikipedia)."
+      },
+      {
+        type: "match",
+        kind: "singer",
+        q: "Match each singer to their song.",
+        left: [
+          "John Legend",
+          "Sam Smith",
+          "Lana Del Rey",
+          "Shawn Mendes"
+        ],
+        right: [
+          "Video Games",
+          "In My Blood",
+          "Ordinary People",
+          "Too Good at Goodbyes"
+        ],
+        pairs: [2, 3, 0, 1],
+        hint: HINT_MATCH,
+        explain: "John Legend released \"Ordinary People\" in 2004 on Get Lifted. Lana Del Rey released \"Video Games\" in 2011. Sam Smith released \"Too Good at Goodbyes\" in 2017. Shawn Mendes released \"In My Blood\" in 2018 (Billboard; Wikipedia)."
+      }
+    ],
+    connections: {
+      groups: [
+        { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
+        { name: "Types of trees", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
+        { name: "Winter weather", words: ["SLEET", "BLIZZARD", "FROST"], pts: 250 },
+        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 250 }
+      ]
+    }
+  };
+
+  const es = {
+    worldRush: {
+      pins: [
+        { name: "Aberdeen, Escocia" },
+        { name: "Alejandría, Egipto" }
+      ]
+    },
+    history: {
+      theme: "Llegan los favoritos de Navidad",
+      events: [
+        [null, "El Rockefeller Center enciende su primer árbol de Navidad", null],
+        [null, "Gene Autry lanza \"Rudolph the Red-Nosed Reindeer\"", null],
+        [null, "A Charlie Brown Christmas se estrena en la televisión", null],
+        [null, "National Lampoon's Christmas Vacation llega a los cines", null],
+        [null, "The Polar Express llega a los cines", null]
+      ],
+      explain: "El Rockefeller Center encendió su primer árbol de Navidad en diciembre de 1931 (Rockefeller Center; Wikipedia). Gene Autry lanzó \"Rudolph the Red-Nosed Reindeer\" en 1949 (Billboard; Wikipedia). A Charlie Brown Christmas se estrenó en CBS el 9 de diciembre de 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation se estrenó en EE. UU. el 1 de diciembre de 1989 (Warner Bros.; Box Office Mojo). The Polar Express se estrenó en EE. UU. el 10 de noviembre de 2004 (Warner Bros.; Box Office Mojo)."
+    },
+    sports: [
+      {
+        q: "¿Qué piloto de Fórmula 1 ganó un récord de 19 carreras en una sola temporada en 2023?",
+        options: [
+          "Lewis Hamilton",
+          "Max Verstappen",
+          "Charles Leclerc",
+          "Lando Norris"
+        ],
+        explain: "Max Verstappen ganó 19 de 22 Grandes Premios con Red Bull Racing en 2023, y rompió su propio récord de 15 victorias en una sola temporada de F1, de 2022."
+      },
+      {
+        prompt: "Identifica a esta actriz por las pistas de su carrera.",
+        clues: [
+          "Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land.",
+          "También actuó en la comedia adolescente Superbad, su papel revelación de secundaria.",
+          "Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things."
+        ],
+        answer: "Emma Stone",
+        accept: [
+          "Emma Stone",
+          "Emma",
+          "Emily Stone",
+          "Emma Stonee",
+          "Emma Stonne",
+          "Emma Ston",
+          "Ema Stone",
+          "Emma Stnoe",
+          "Emma Stome",
+          "Emma Stoen"
+        ],
+        exactOnly: ["Emma"],
+        wrong: [
+          "stone",
+          "emma watson",
+          "emma roberts",
+          "ryan gosling",
+          "la la land",
+          "poor things",
+          "easy a",
+          "superbad",
+          "poor things",
+          "jennifer lawrence"
+        ],
+        explain: "Emma Stone ganó el Óscar a mejor actriz por interpretar a Mia en La La Land en la 89.ª ceremonia, en 2017. Tuvo un papel revelación en Superbad (2007), fue la protagonista de Easy A (2010) y más tarde volvió a ganar el Óscar a mejor actriz por Poor Things en la 96.ª ceremonia, en 2024 (Academia; Wikipedia)."
+      },
+      {
+        q: "Relaciona a cada cantante con su canción.",
+        left: [
+          "John Legend",
+          "Sam Smith",
+          "Lana Del Rey",
+          "Shawn Mendes"
+        ],
+        right: [
+          "Video Games",
+          "In My Blood",
+          "Ordinary People",
+          "Too Good at Goodbyes"
+        ],
+        hint: HINT_MATCH,
+        explain: "John Legend lanzó \"Ordinary People\" en 2004, en Get Lifted. Lana Del Rey lanzó \"Video Games\" en 2011. Sam Smith lanzó \"Too Good at Goodbyes\" en 2017. Shawn Mendes lanzó \"In My Blood\" en 2018 (Billboard; Wikipedia)."
+      }
+    ],
+    connections: {
+      groups: [
+        { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
+        { name: "Tipos de árboles", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
+        { name: "Clima de invierno", words: ["SLEET", "BLIZZARD", "FROST"], pts: 250 },
+        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 250 }
+      ]
+    }
+  };
+
+  root.DRAFT_DEC25 = { day: "2026-12-25", approved: true, en: en, es: es };
+})(typeof window !== "undefined" ? window : globalThis);
