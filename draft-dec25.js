@@ -60,7 +60,11 @@
           "Emma Stonee",
           "Emma Stonne",
           "Emma Ston",
-          "Emma Stones"
+          "Emma Stones",
+          "Ema Stone",
+          "Emma Stnoe",
+          "Emma Stome",
+          "Emma Stoen"
         ],
         exactOnly: ["Emma"],
         wrong: [
@@ -102,9 +106,9 @@
     ],
     connections: {
       groups: [
-        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 200 },
-        { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
-        { name: "PAPER ___", words: ["BACK", "WEIGHT", "TRAIL"], pts: 250 },
+        { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 200 },
+        { name: "Types of trees", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
+        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 250 },
         { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
       ]
     }
@@ -153,7 +157,11 @@
           "Emily Stone",
           "Emma Stonee",
           "Emma Stonne",
-          "Emma Ston"
+          "Emma Ston",
+          "Ema Stone",
+          "Emma Stnoe",
+          "Emma Stome",
+          "Emma Stoen"
         ],
         exactOnly: ["Emma"],
         wrong: [
@@ -190,9 +198,9 @@
     ],
     connections: {
       groups: [
-        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 200 },
-        { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
-        { name: "PAPER ___", words: ["BACK", "WEIGHT", "TRAIL"], pts: 250 },
+        { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 200 },
+        { name: "Tipos de árboles", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
+        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 250 },
         { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
       ]
     }
