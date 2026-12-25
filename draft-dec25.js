@@ -13,7 +13,7 @@
     worldRush: {
       pins: [
         { name: "Loch Ness, Scotland", lat: 57.3229, lon: -4.4244 },
-        { name: "Aswan, Egypt", lat: 24.0889, lon: 32.8998 }
+        { name: "Alexandria, Egypt", lat: 31.2001, lon: 29.9187 }
       ]
     },
     history: {
@@ -31,15 +31,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which tennis star beat Bobby Riggs in the 1973 match known as the Battle of the Sexes?",
+        q: "Which Formula 1 team is famous for its red cars and is based in Maranello, Italy?",
         options: [
-          "Chris Evert",
-          "Billie Jean King",
-          "Margaret Court",
-          "Evonne Goolagong"
+          "Mercedes",
+          "Ferrari",
+          "McLaren",
+          "Red Bull Racing"
         ],
         a: 1,
-        explain: "Billie Jean King beat Bobby Riggs in straight sets, 6-4, 6-3, 6-3, in the Battle of the Sexes at the Houston Astrodome on September 20, 1973 (Billie Jean King; Wikipedia)."
+        explain: "Ferrari, the team from Maranello, Italy, races in red and is the most successful team in Formula 1 history (Ferrari; Formula 1; Wikipedia)."
       },
       {
         type: "reveal",
@@ -116,7 +116,7 @@
     worldRush: {
       pins: [
         { name: "Lago Ness, Escocia" },
-        { name: "Asuán, Egipto" }
+        { name: "Alejandría, Egipto" }
       ]
     },
     history: {
@@ -132,14 +132,14 @@
     },
     sports: [
       {
-        q: "¿Qué estrella del tenis venció a Bobby Riggs en el partido de 1973 conocido como la Batalla de los sexos?",
+        q: "¿Qué equipo de Fórmula 1 es famoso por sus autos rojos y tiene su sede en Maranello, Italia?",
         options: [
-          "Chris Evert",
-          "Billie Jean King",
-          "Margaret Court",
-          "Evonne Goolagong"
+          "Mercedes",
+          "Ferrari",
+          "McLaren",
+          "Red Bull Racing"
         ],
-        explain: "Billie Jean King venció a Bobby Riggs en sets corridos, 6-4, 6-3, 6-3, en la Batalla de los sexos en el Astrodome de Houston el 20 de septiembre de 1973 (Billie Jean King; Wikipedia)."
+        explain: "Ferrari, el equipo de Maranello, Italia, corre de rojo y es el equipo más exitoso en la historia de la Fórmula 1 (Ferrari; Fórmula 1; Wikipedia)."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",

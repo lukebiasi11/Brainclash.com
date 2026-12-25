@@ -1692,7 +1692,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-25 locked by Luke: Loch Ness, Scotland; Aswan, Egypt.
+    // 2026-12-25 locked by Luke: Loch Ness, Scotland; Alexandria, Egypt. Luke chose Alexandria even though it was used on Nov 18.
 {
  "pins": [
   {
@@ -1701,9 +1701,9 @@ window.CONTENT = {
    "lon": -4.4244
   },
   {
-   "name": "Aswan, Egypt",
-   "lat": 24.0889,
-   "lon": 32.8998
+   "name": "Alexandria, Egypt",
+   "lat": 31.2001,
+   "lon": 29.9187
   }
  ]
 }
@@ -7578,19 +7578,19 @@ window.CONTENT = {
 ]
 ,
 
-    // 2026-12-25 locked by Luke: Spotlight. Q1 Billie Jean King multiple choice. Q2 Emma Stone reveal. Q3 singer and song match.
+    // 2026-12-25 locked by Luke: Spotlight. Q1 Ferrari multiple choice. Q2 Emma Stone reveal. Q3 singer and song match.
 [
  {
   "type": "mc",
-  "q": "Which tennis star beat Bobby Riggs in the 1973 match known as the Battle of the Sexes?",
+  "q": "Which Formula 1 team is famous for its red cars and is based in Maranello, Italy?",
   "options": [
-   "Chris Evert",
-   "Billie Jean King",
-   "Margaret Court",
-   "Evonne Goolagong"
+   "Mercedes",
+   "Ferrari",
+   "McLaren",
+   "Red Bull Racing"
   ],
   "a": 1,
-  "explain": "Billie Jean King beat Bobby Riggs in straight sets, 6-4, 6-3, 6-3, in the Battle of the Sexes at the Houston Astrodome on September 20, 1973 (Billie Jean King; Wikipedia)."
+  "explain": "Ferrari, the team from Maranello, Italy, races in red and is the most successful team in Formula 1 history (Ferrari; Formula 1; Wikipedia)."
  },
  {
   "type": "reveal",
@@ -9892,7 +9892,7 @@ window.DAY_OVERRIDES["2026-12-22"] = {"worldRush":88,"history":89,"sports":87,"a
 window.DAY_OVERRIDES["2026-12-23"] = {"worldRush":89,"history":90,"sports":88,"wordFlip":16};
 // 2026-12-24 locked by Luke: World Rush (Leaning Tower of Pisa; Petra, Jordan), Time Warp ("Famous snacks and drinks go on sale"), Spotlight (Lamine Yamal, actor and character match, Michael Jackson songs pick-all), Word Nerd Word Bridge (PAPER, BOARD, FISH, DOWN, YARD, BOW). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"wordBridge":17};
-// 2026-12-25 locked by Luke: World Rush (Loch Ness; Aswan), Time Warp ("Christmas favorites arrive"), Spotlight (Billie Jean King, Emma Stone, singer and song pairs), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+// 2026-12-25 locked by Luke: World Rush (Loch Ness; Alexandria, Luke override of the Nov 18 repeat), Time Warp ("Christmas favorites arrive"), Spotlight (Ferrari, Emma Stone, singer and song pairs), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"connections":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

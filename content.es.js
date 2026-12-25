@@ -1004,7 +1004,7 @@ window.CONTENT_ES = {
    "name": "Lago Ness, Escocia"
   },
   {
-   "name": "Asuán, Egipto"
+   "name": "Alejandría, Egipto"
   }
  ]
 }
@@ -6268,14 +6268,14 @@ window.CONTENT_ES = {
     // 2026-12-25 (locked by Luke).
 [
  {
-  "q": "¿Qué estrella del tenis venció a Bobby Riggs en el partido de 1973 conocido como la Batalla de los sexos?",
+  "q": "¿Qué equipo de Fórmula 1 es famoso por sus autos rojos y tiene su sede en Maranello, Italia?",
   "options": [
-   "Chris Evert",
-   "Billie Jean King",
-   "Margaret Court",
-   "Evonne Goolagong"
+   "Mercedes",
+   "Ferrari",
+   "McLaren",
+   "Red Bull Racing"
   ],
-  "explain": "Billie Jean King venció a Bobby Riggs en sets corridos, 6-4, 6-3, 6-3, en la Batalla de los sexos en el Astrodome de Houston el 20 de septiembre de 1973 (Billie Jean King; Wikipedia)."
+  "explain": "Ferrari, el equipo de Maranello, Italia, corre de rojo y es el equipo más exitoso en la historia de la Fórmula 1 (Ferrari; Fórmula 1; Wikipedia)."
  },
  {
   "prompt": "Identifica a esta actriz por las pistas de su carrera.",
