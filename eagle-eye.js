@@ -118,6 +118,11 @@
       first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
     },
+    // 12/25 (locked by Luke): Path Recall alone, Simon-style, 14 steps on a 3 x 4 grid, 1,000 by the table. No riddle.
+    "2026-12-25": {
+      first: "path", path: 1000, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [1000], score: "table" }
+    },
     // 12/14: Track the Dot alone (dotsOnly), 750 = 375 + 375, after the Dec 14 riddle. Difficulty = the hardened 12/06 Track the Dot.
     "2026-12-14": {
       first: "dots", dotsOnly: true, path: 0, track: [375, 375], scale: 1, dayTotal: null, tier: 2,
@@ -129,18 +134,8 @@
       ]
     }
   };
-  // Friday 2026-12-25 preview only. Live Friday stays on the fallback game until the day is pinned.
-  const DAY_SCORE_25 = {
-    first: "path", path: 750, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
-    pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [750], score: "table" }
-  };
-  function previewDec25(key) {
-    if (key !== "2026-12-25") return false;
-    const loc = (root && root.location) || {};
-    return /[?&]preview=2026-12-25\b/.test(loc.search || "") || /admin\.html$/i.test(loc.pathname || "");
-  }
   // Current-format fallback (fallback-day.js) can schedule Track the Dot or Path Recall on a date that is not in DAY_SCORE.
-  function specFor(key) { if (previewDec25(key)) return DAY_SCORE_25; return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null; }
+  function specFor(key) { return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null; }
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
   function firstKind(key, spec) {
     if (spec && spec.dotsOnly) return "dots"; // Dec 14: Track the Dot alone
@@ -314,7 +309,7 @@
   }
   // Monday 2026-12-21 is City Street, and Tuesday 2026-12-22 is Crowd Guess, so Track the Dot does not run those days.
   // Monday is City Street, Tuesday is Crowd Guess, and Wednesday is Rule Breaker, so Track the Dot / Path Recall stay off those days.
-  function on(key) { if (previewDec25(key)) return true; if (key === "2026-12-21" || key === "2026-12-22" || key === "2026-12-23") return false; return !!specFor(key); }
+  function on(key) { if (key === "2026-12-21" || key === "2026-12-22" || key === "2026-12-23") return false; return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
     const pts = POINTS.slice();

@@ -995,6 +995,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-25 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "Lago Ness, Escocia"
+  },
+  {
+   "name": "Asuán, Egipto"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3317,6 +3330,40 @@ window.CONTENT_ES = {
   [null, "Red Bull sale a la venta en Austria", null]
  ],
  "explain": "Los Reese's Peanut Butter Cups se presentaron el 15 de noviembre de 1928 (Hershey; Wikipedia). Mars lanzó Snickers en 1930 (Mars; Snickers; Wikipedia). Los M&M's salieron a la venta el 3 de marzo de 1941 (Mars). Las Pringles se comercializaron por primera vez en Estados Unidos en 1968 (Wikipedia). Red Bull Energy Drink se lanzó en Austria el 1 de abril de 1987 (Red Bull)."
+}
+,
+
+    // 2026-12-25 (locked by Luke).
+{
+ "theme": "Llegan los favoritos de Navidad",
+ "events": [
+  [
+   null,
+   "El Rockefeller Center enciende su primer árbol de Navidad",
+   null
+  ],
+  [
+   null,
+   "Gene Autry lanza \"Rudolph the Red-Nosed Reindeer\"",
+   null
+  ],
+  [
+   null,
+   "A Charlie Brown Christmas se estrena en la televisión",
+   null
+  ],
+  [
+   null,
+   "National Lampoon's Christmas Vacation llega a los cines",
+   null
+  ],
+  [
+   null,
+   "The Polar Express llega a los cines",
+   null
+  ]
+ ],
+ "explain": "El Rockefeller Center encendió su primer árbol de Navidad en diciembre de 1931 (Rockefeller Center; Wikipedia). Gene Autry lanzó \"Rudolph the Red-Nosed Reindeer\" en 1949 (Billboard; Wikipedia). A Charlie Brown Christmas se estrenó en CBS el 9 de diciembre de 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation se estrenó en EE. UU. el 1 de diciembre de 1989 (Warner Bros.; Box Office Mojo). The Polar Express se estrenó en EE. UU. el 10 de noviembre de 2004 (Warner Bros.; Box Office Mojo)."
 }
   ], "sports": [
   null,
@@ -6216,6 +6263,78 @@ window.CONTENT_ES = {
   "explain": "Billie Jean, Beat It y Thriller son canciones de Michael Jackson del álbum Thriller. Smooth Criminal es de su álbum Bad. Like a Prayer es de Madonna, Purple Rain es de Prince y Sweet Child O' Mine es de Guns N' Roses (sitio oficial de Michael Jackson; Madonna; Prince; Guns N' Roses; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-25 (locked by Luke).
+[
+ {
+  "q": "¿Qué estrella del tenis venció a Bobby Riggs en el partido de 1973 conocido como la Batalla de los sexos?",
+  "options": [
+   "Chris Evert",
+   "Billie Jean King",
+   "Margaret Court",
+   "Evonne Goolagong"
+  ],
+  "explain": "Billie Jean King venció a Bobby Riggs en sets corridos, 6-4, 6-3, 6-3, en la Batalla de los sexos en el Astrodome de Houston el 20 de septiembre de 1973 (Billie Jean King; Wikipedia)."
+ },
+ {
+  "prompt": "Identifica a esta actriz por las pistas de su carrera.",
+  "clues": [
+   "Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land.",
+   "También actuó en la comedia adolescente Superbad, su papel revelación de secundaria.",
+   "Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things."
+  ],
+  "answer": "Emma Stone",
+  "accept": [
+   "Emma Stone",
+   "Emma",
+   "Emily Stone",
+   "Emma Stonee",
+   "Emma Stonne",
+   "Emma Ston",
+   "Ema Stone",
+   "Emma Stnoe",
+   "Emma Stome",
+   "Emma Stoen"
+  ],
+  "exactOnly": [
+   "Emma"
+  ],
+  "wrong": [
+   "stone",
+   "emma watson",
+   "emma roberts",
+   "ryan gosling",
+   "la la land",
+   "poor things",
+   "easy a",
+   "superbad",
+   "poor things",
+   "jennifer lawrence"
+  ],
+  "explain": "Emma Stone ganó el Óscar a mejor actriz por interpretar a Mia en La La Land en la 89.ª ceremonia, en 2017. Tuvo un papel revelación en Superbad (2007), fue la protagonista de Easy A (2010) y más tarde volvió a ganar el Óscar a mejor actriz por Poor Things en la 96.ª ceremonia, en 2024 (Academia; Wikipedia)."
+ },
+ {
+  "q": "Relaciona a cada cantante con su canción.",
+  "left": [
+   "John Legend",
+   "Sam Smith",
+   "Lana Del Rey",
+   "Shawn Mendes"
+  ],
+  "right": [
+   "Video Games",
+   "In My Blood",
+   "Ordinary People",
+   "Too Good at Goodbyes"
+  ],
+  "hint": {
+   "en": "Tap a singer, then their song, to pair them.",
+   "es": "Toca a un cantante y luego su canción para emparejarlos."
+  },
+  "explain": "John Legend lanzó \"Ordinary People\" en 2004, en Get Lifted. Lana Del Rey lanzó \"Video Games\" en 2011. Sam Smith lanzó \"Too Good at Goodbyes\" en 2017. Shawn Mendes lanzó \"In My Blood\" en 2018 (Billboard; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -7576,6 +7695,48 @@ window.CONTENT_ES = {
      }
     ]
    }
+,
+  // 2026-12-25 (locked by Luke).
+  {
+    "groups": [
+      {
+        "name": "Jerga para dinero",
+        "words": [
+          "DOUGH",
+          "BREAD",
+          "BUCKS"
+        ],
+        "pts": 250
+      },
+      {
+        "name": "Tipos de árboles",
+        "words": [
+          "PALM",
+          "MAPLE",
+          "BIRCH"
+        ],
+        "pts": 250
+      },
+      {
+        "name": "Clima de invierno",
+        "words": [
+          "SLEET",
+          "BLIZZARD",
+          "FROST"
+        ],
+        "pts": 250
+      },
+      {
+        "name": "BLACK ___",
+        "words": [
+          "MAIL",
+          "BELT",
+          "JACK"
+        ],
+        "pts": 250
+      }
+    ]
+  }
  ],
  "oddOneOut": [
   null,

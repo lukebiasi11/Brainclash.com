@@ -1,9 +1,7 @@
-/* DRAFT preview for Friday 2026-12-25. Not approved by Luke.
-   Loaded by index.html and admin.html. Live play (no ?preview=2026-12-25) never reads this file's
-   questions: app.js, think-riddle.js, eagle-eye.js and reaction-tap.js apply them only for the
-   Friday preview link, and on admin.html.
+/* Friday 2026-12-25, locked by Luke. The live schedule in content.js is the source of truth.
+   This file still matches that locked set on ?preview=2026-12-25 and admin.html.
    Thursday 2026-12-24 and every earlier date stay on the live schedule.
-   Think Fast is a riddle (250) plus Path Recall (750). */
+   Think Fast is Path Recall alone, 1,000, with no riddle. */
 (function (root) {
   "use strict";
   const HINT_MATCH = {
@@ -15,7 +13,7 @@
     worldRush: {
       pins: [
         { name: "Loch Ness, Scotland", lat: 57.3229, lon: -4.4244 },
-        { name: "Sharm El Sheikh, Egypt", lat: 27.9158, lon: 34.3300 }
+        { name: "Aswan, Egypt", lat: 24.0889, lon: 32.8998 }
       ]
     },
     history: {
@@ -33,15 +31,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which tennis star won Wimbledon in 1992 and later married Steffi Graf?",
+        q: "Which tennis star beat Bobby Riggs in the 1973 match known as the Battle of the Sexes?",
         options: [
-          "Pete Sampras",
-          "Andre Agassi",
-          "Boris Becker",
-          "Jim Courier"
+          "Chris Evert",
+          "Billie Jean King",
+          "Margaret Court",
+          "Evonne Goolagong"
         ],
         a: 1,
-        explain: "Andre Agassi won the 1992 Wimbledon men's singles title, beating Goran Ivanisevic in the final, and married fellow tennis champion Steffi Graf in 2001 (Wimbledon; ATP; Wikipedia)."
+        explain: "Billie Jean King beat Bobby Riggs in straight sets, 6-4, 6-3, 6-3, in the Battle of the Sexes at the Houston Astrodome on September 20, 1973 (Billie Jean King; Wikipedia)."
       },
       {
         type: "reveal",
@@ -106,10 +104,10 @@
     ],
     connections: {
       groups: [
-        { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 200 },
+        { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
         { name: "Types of trees", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
         { name: "Winter weather", words: ["SLEET", "BLIZZARD", "FROST"], pts: 250 },
-        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
+        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 250 }
       ]
     }
   };
@@ -118,7 +116,7 @@
     worldRush: {
       pins: [
         { name: "Lago Ness, Escocia" },
-        { name: "Sharm El Sheikh, Egipto" }
+        { name: "Asuán, Egipto" }
       ]
     },
     history: {
@@ -134,14 +132,14 @@
     },
     sports: [
       {
-        q: "¿Qué estrella del tenis ganó Wimbledon en 1992 y más tarde se casó con Steffi Graf?",
+        q: "¿Qué estrella del tenis venció a Bobby Riggs en el partido de 1973 conocido como la Batalla de los sexos?",
         options: [
-          "Pete Sampras",
-          "Andre Agassi",
-          "Boris Becker",
-          "Jim Courier"
+          "Chris Evert",
+          "Billie Jean King",
+          "Margaret Court",
+          "Evonne Goolagong"
         ],
-        explain: "Andre Agassi ganó el título individual masculino de Wimbledon en 1992, al vencer a Goran Ivanisevic en la final, y se casó con la también campeona de tenis Steffi Graf en 2001 (Wimbledon; ATP; Wikipedia)."
+        explain: "Billie Jean King venció a Bobby Riggs en sets corridos, 6-4, 6-3, 6-3, en la Batalla de los sexos en el Astrodome de Houston el 20 de septiembre de 1973 (Billie Jean King; Wikipedia)."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
@@ -198,30 +196,13 @@
     ],
     connections: {
       groups: [
-        { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 200 },
+        { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
         { name: "Tipos de árboles", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
         { name: "Clima de invierno", words: ["SLEET", "BLIZZARD", "FROST"], pts: 250 },
-        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
+        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 250 }
       ]
     }
   };
 
-  const think = {
-    part: "riddle",
-    pts: 250,
-    q: "What has to be broken before you can use it?",
-    answers: ["an egg", "egg", "eggs", "the egg", "a egg"],
-    aliases: ["eggshell", "an eggshell"],
-    wrong: ["glass", "a glass", "promise", "a promise", "heart", "a heart", "code", "a code", "record", "news"],
-    explain: "An egg. You have to crack it open before you can cook it or eat what is inside."
-  };
-  const thinkEs = {
-    q: "¿Qué hay que romper antes de poder usarlo?",
-    answers: ["un huevo", "huevo", "el huevo", "huevos", "un huevo de gallina"],
-    aliases: ["cascaron", "un cascaron", "cáscara de huevo"],
-    wrong: ["vaso", "un vaso", "promesa", "una promesa", "corazon", "un corazon", "codigo", "record", "noticia"],
-    explain: "Un huevo. Hay que romperlo para poder cocinarlo o comer lo que tiene dentro."
-  };
-
-  root.DRAFT_DEC25 = { day: "2026-12-25", approved: false, en: en, es: es, think: think, thinkEs: thinkEs };
+  root.DRAFT_DEC25 = { day: "2026-12-25", approved: true, en: en, es: es };
 })(typeof window !== "undefined" ? window : globalThis);

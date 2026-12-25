@@ -1,4 +1,4 @@
-/* Friday 2026-12-25 preview in headless Chrome. Live visit stays Thursday Dec 24.
+/* Friday 2026-12-25 locked set in headless Chrome. A normal visit stays Thursday Dec 24 until midnight ET.
    node tools/dec25.browser.js */
 const http = require("http");
 const fs = require("fs");
@@ -85,7 +85,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
   try {
     await open("/index.html?dgtest&lang=en");
     let body = await text();
-    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Loch Ness|Sharm El Sheikh|Christmas favorites|Andre Agassi/i.test(body)) pass("normal visit stays on Thursday Dec 24");
+    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Loch Ness|Aswan|Christmas favorites|Billie Jean King/i.test(body)) pass("normal visit stays on Thursday Dec 24");
     else fail("normal visit stays on Thursday Dec 24", body.slice(0, 400));
     await shot("dec25_live_thursday_en.png");
 
@@ -108,17 +108,19 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       ["slot1", "es", /Lago Ness|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
       ["slot2", "en", /Christmas favorites|Rockefeller|Rudolph|Time Warp|earliest/i],
       ["slot2", "es", /favoritos de Navidad|Rockefeller|Rudolph|más antiguo|Time Warp|historia/i],
-      ["slot3", "en", /Andre Agassi|Wimbledon|Steffi Graf|Spotlight|Three questions/i],
-      ["slot3", "es", /Andre Agassi|Wimbledon|Steffi Graf|Spotlight|Tres preguntas|pregunta/i],
+      ["slot3", "en", /Billie Jean King|Battle of the Sexes|Bobby Riggs|Spotlight|Three questions/i],
+      ["slot3", "es", /Billie Jean King|Batalla de los sexos|Bobby Riggs|Spotlight|Tres preguntas|pregunta/i],
       ["slot4", "en", /Clusters|SLEET|DOUGH|MAPLE|Find 4 groups of 3/i],
       ["slot4", "es", /Grupos|SLEET|DOUGH|MAPLE|Encuentra 4 grupos de 3/i],
-      ["slot5", "en", /broken before you can use it|egg|Path Recall|Think Fast|Riddle/i],
-      ["slot5", "es", /romper antes de poder usarlo|huevo|Recuerda el camino|Acertijo|Think Fast/i]
+      ["slot5", "en", /Path Recall|Watch the squares|How to play|1,000/i],
+      ["slot5", "es", /Recuerda el camino|casillas|Cómo jugar|1,000|1000/i]
     ];
     for (const [slot, lang, re] of slots) {
       await open("/index.html?preview=2026-12-25&only=" + slot + "&dgtest&lang=" + lang);
-      await clickStart();
-      await clickStart();
+      if (slot !== "slot5") {
+        await clickStart();
+        await clickStart();
+      }
       body = await text();
       if (re.test(body)) pass(slot + " " + lang + " preview");
       else fail(slot + " " + lang + " preview", body.slice(0, 500));
@@ -127,6 +129,17 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
         const hasPlaceholder = await ev(`!!document.querySelector(".visual") && !document.querySelector(".visual img")`);
         if (!hasPlaceholder) pass("slot3 " + lang + " has no placeholder picture card");
         else fail("slot3 " + lang + " has no placeholder picture card", pics);
+      }
+      if (slot === "slot5") {
+        const cards = await ev(`document.querySelectorAll(".howto-card").length + " | " + document.body.innerText`);
+        const plan = await ev(`(() => { const p = EagleEye.dayPlan("2026-12-25"); return [ThinkRiddle.on("2026-12-25"), p && p.cap, p && p.firstPts, EagleEye.soloPath("2026-12-25")].join("|"); })()`);
+        if (/^1 \|/.test(cards) && /Path Recall|Recuerda el camino/.test(cards) && !/riddle|acertijo|egg|huevo|Track the Dot|Brain Teaser|Rompecocos|broken before|romper antes/i.test(cards) && plan === "false|1000|1000|true") pass("slot5 " + lang + " shows only the Path Recall directions card for 1,000");
+        else fail("slot5 " + lang + " shows only the Path Recall directions card for 1,000", plan + " || " + String(cards).slice(0, 400));
+        await clickStart();
+        body = await text();
+        const board = await ev(`document.querySelectorAll(".pr-cell, .ee-cell, [data-path]").length`);
+        if (/Path Recall|Recuerda el camino/.test(body) && !/riddle|acertijo|egg|huevo|broken before|romper antes/i.test(body)) pass("slot5 " + lang + " starts Path Recall");
+        else fail("slot5 " + lang + " starts Path Recall", body.slice(0, 400) + " cells " + board);
       }
       if (slot === "slot2") {
         await ev(`(() => { const line=document.querySelector(".timeline"); if(!line) return false; [...line.querySelectorAll(".card")].sort((a,b)=>Number(a.dataset.ev)-Number(b.dataset.ev)).forEach(c=>line.appendChild(c)); return true; })()`);
@@ -162,8 +175,11 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await open("/index.html?preview=2026-12-24&dgtest&lang=en");
     const thu = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-24"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, MemoryMatch.on("2026-12-24"), ThinkRiddle.on("2026-12-24")].join(" || "); })()`);
     body = await text();
-    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|Christmas favorites|Andre Agassi/i.test(body)) pass("Thursday preview stays locked");
+    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|Christmas favorites|Billie Jean King/i.test(body)) pass("Thursday preview stays locked");
     else fail("Thursday preview stays locked", thu + " || " + body.slice(0, 300));
+    const fri = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-25"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, s.sports[0].options[s.sports[0].a], s.connections.groups.map(g => g.pts).join("/"), ThinkRiddle.on("2026-12-25"), EagleEye.dayPlan("2026-12-25").cap].join(" || "); })()`);
+    if (fri === "Loch Ness, Scotland | Aswan, Egypt || Christmas favorites arrive || Billie Jean King || 250/250/250/250 || false || 1000") pass("live Friday set is locked without a preview query");
+    else fail("live Friday set is locked without a preview query", fri);
   } catch (e) {
     fail("browser run", String(e && e.stack || e));
   } finally {

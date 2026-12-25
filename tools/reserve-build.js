@@ -21,7 +21,8 @@ const bank = {
   sports: S.sports.map(x => flag({ id: x.id, subjects: x.subjects, styles: x.styles, en: x.en, es: x.es })),
   think: S.think.map(x => flag({ id: x.id, part: x.part, en: x.en, es: x.es })),
   word: {},
-  word2: {}
+  word2: {},
+  banked: (S.banked || []).map(x => flag(x))
 };
 for (const id of Object.keys(S.word)) { const w = S.word[id]; bank.word[id] = flag({ id: w.id, game: id, en: w.en, es: w.es || null }); }
 for (const id of Object.keys(S.word2 || {})) { const w = S.word2[id]; bank.word2[id] = flag({ id: w.id, game: id, en: w.en, es: w.es || null }); }

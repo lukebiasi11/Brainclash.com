@@ -88,6 +88,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
+  if (key === "2026-12-25") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -504,7 +505,7 @@ function baseDailySet(dayKey) {
   applyDraftDec23(dayKey, set);
   // Thursday 2026-12-24 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-24 and admin.html.
   applyDraftDec24(dayKey, set);
-  // Unapproved Friday 2026-12-25 draft. Live play never takes this path: only ?preview=2026-12-25, or admin.html.
+  // Friday 2026-12-25 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-25 and admin.html.
   applyDraftDec25(dayKey, set);
   return set;
 }
@@ -1480,7 +1481,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only: skip=part1 on Crowd Guess opens that game's own directions card, with no riddle intro in front of it.
   if (i === 4 && crowdGuessDay(session.key) && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
@@ -3609,7 +3610,22 @@ function thinkFastPerception() {
   // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to the Brain Teaser game (no part 1). Inert without ?preview=.
   if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runPerceptionGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runPerceptionGame(plan, earned));
+  // Friday 2026-12-25: Path Recall alone, 1,000. Opens on the Path Recall directions card only.
+  if (pathDirectionsDay(session && session.key)) return pathDirectionsCard(() => runPerceptionGame(null, 0));
   return runPerceptionGame(null, 0);
+}
+function pathDirectionsDay(key) { return key === "2026-12-25"; }
+function pathDirectionsCard(start) {
+  const es = LANG === "es";
+  const how = (window.EagleEye && EagleEye.firstHow) ? EagleEye.firstHow(session && session.key, es) : ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 1 square, and each round adds one, up to 14. A wrong tap ends it."];
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Path Recall · {0} pts", 1000));
+  const card = h("div", { class: "mm-intro mm-directions howto-card", "data-directions": "path" });
+  card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
+  how.forEach(line => card.append(h("p", { class: "howto-line" }, es ? line : tr(line))));
+  card.append(h("p", { class: "howto-line" }, tr("Up to 1,000 points.")));
+  body.append(card);
+  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
 // Brain Teaser (Path Recall, then Track the Dot) alone (1,000 on older days), or after part 1 on a riddle-style day
 // (the day's own plan is worth gamePts, e.g. 750; part 1's points are banked first and the saved detail is "250/612").
@@ -3852,9 +3868,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec24e",
-  EagleEye: "eagle-eye.js?v=dec25a",
+  EagleEye: "eagle-eye.js?v=dec25b",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec25a"
+  ReactionTap: "reaction-tap.js?v=dec25b"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

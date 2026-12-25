@@ -1690,6 +1690,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-25 locked by Luke: Loch Ness, Scotland; Aswan, Egypt.
+{
+ "pins": [
+  {
+   "name": "Loch Ness, Scotland",
+   "lat": 57.3229,
+   "lon": -4.4244
+  },
+  {
+   "name": "Aswan, Egypt",
+   "lat": 24.0889,
+   "lon": 32.8998
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3690,6 +3707,41 @@ window.CONTENT = {
   ["🥤", "Red Bull goes on sale in Austria", 1987]
  ],
  "explain": "Reese's Peanut Butter Cups were introduced on November 15, 1928 (Hershey; Wikipedia). Mars launched Snickers in 1930 (Mars; Snickers; Wikipedia). M&M's went on sale on March 3, 1941 (Mars). Pringles were first marketed in the United States in 1968 (Wikipedia). Red Bull Energy Drink launched in Austria on April 1, 1987 (Red Bull)."
+}
+,
+
+    // 2026-12-25 locked by Luke: Time Warp, theme "Christmas favorites arrive".
+{
+ "type": "timeline",
+ "theme": "Christmas favorites arrive",
+ "events": [
+  [
+   "🎄",
+   "Rockefeller Center lights its first Christmas tree",
+   1931
+  ],
+  [
+   "🦌",
+   "Gene Autry releases \"Rudolph the Red-Nosed Reindeer\"",
+   1949
+  ],
+  [
+   "📺",
+   "A Charlie Brown Christmas premieres on TV",
+   1965
+  ],
+  [
+   "🎅",
+   "National Lampoon's Christmas Vacation hits theaters",
+   1989
+  ],
+  [
+   "🚂",
+   "The Polar Express hits theaters",
+   2004
+  ]
+ ],
+ "explain": "Rockefeller Center lit its first Christmas tree in December 1931 (Rockefeller Center; Wikipedia). Gene Autry released \"Rudolph the Red-Nosed Reindeer\" in 1949 (Billboard; Wikipedia). A Charlie Brown Christmas premiered on CBS on December 9, 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation opened in the US on December 1, 1989 (Warner Bros.; Box Office Mojo). The Polar Express opened in the US on November 10, 2004 (Warner Bros.; Box Office Mojo)."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7524,6 +7576,93 @@ window.CONTENT = {
   "explain": "Billie Jean, Beat It, and Thriller are Michael Jackson songs from the album Thriller. Smooth Criminal is from his album Bad. Like a Prayer is by Madonna, Purple Rain is by Prince, and Sweet Child O' Mine is by Guns N' Roses (Michael Jackson official site; Madonna; Prince; Guns N' Roses; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-25 locked by Luke: Spotlight. Q1 Billie Jean King multiple choice. Q2 Emma Stone reveal. Q3 singer and song match.
+[
+ {
+  "type": "mc",
+  "q": "Which tennis star beat Bobby Riggs in the 1973 match known as the Battle of the Sexes?",
+  "options": [
+   "Chris Evert",
+   "Billie Jean King",
+   "Margaret Court",
+   "Evonne Goolagong"
+  ],
+  "a": 1,
+  "explain": "Billie Jean King beat Bobby Riggs in straight sets, 6-4, 6-3, 6-3, in the Battle of the Sexes at the Houston Astrodome on September 20, 1973 (Billie Jean King; Wikipedia)."
+ },
+ {
+  "type": "reveal",
+  "kind": "actor",
+  "prompt": "Name this actress from her career clues.",
+  "clues": [
+   "She won the Academy Award for Best Actress for playing Mia, an aspiring actress, in the musical La La Land.",
+   "She also starred in the teen comedy Superbad, her breakout high-school role.",
+   "She was the main actress in Easy A, and later starred in Poor Things."
+  ],
+  "answer": "Emma Stone",
+  "accept": [
+   "Emma Stone",
+   "Emma",
+   "Emily Stone",
+   "Emma Stonee",
+   "Emma Stonne",
+   "Emma Ston",
+   "Emma Stones",
+   "Ema Stone",
+   "Emma Stnoe",
+   "Emma Stome",
+   "Emma Stoen"
+  ],
+  "exactOnly": [
+   "Emma"
+  ],
+  "wrong": [
+   "stone",
+   "emma watson",
+   "emma roberts",
+   "emma thompson",
+   "ryan gosling",
+   "la la land",
+   "poor things",
+   "easy a",
+   "superbad",
+   "poor things",
+   "jennifer lawrence",
+   "emma stone watson"
+  ],
+  "explain": "Emma Stone won Best Actress for playing Mia in La La Land at the 89th Academy Awards in 2017. She had a breakout role in Superbad (2007), starred as the lead in Easy A (2010), and later won Best Actress again for Poor Things at the 96th Academy Awards in 2024 (Academy of Motion Picture Arts and Sciences; Wikipedia)."
+ },
+ {
+  "type": "match",
+  "kind": "singer",
+  "q": "Match each singer to their song.",
+  "left": [
+   "John Legend",
+   "Sam Smith",
+   "Lana Del Rey",
+   "Shawn Mendes"
+  ],
+  "right": [
+   "Video Games",
+   "In My Blood",
+   "Ordinary People",
+   "Too Good at Goodbyes"
+  ],
+  "pairs": [
+   2,
+   3,
+   0,
+   1
+  ],
+  "hint": {
+   "en": "Tap a singer, then their song, to pair them.",
+   "es": "Toca a un cantante y luego su canción para emparejarlos."
+  },
+  "explain": "John Legend released \"Ordinary People\" in 2004 on Get Lifted. Lana Del Rey released \"Video Games\" in 2011. Sam Smith released \"Too Good at Goodbyes\" in 2017. Shawn Mendes released \"In My Blood\" in 2018 (Billboard; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8148,6 +8287,48 @@ window.CONTENT = {
             "JELLY"
           ],
           "pts": 400
+        }
+      ]
+    }
+,
+    // 2026-12-25 locked by Luke: Clusters. Slang for money, Types of trees, Winter weather, BLACK ___. 250 points each.
+    {
+      "groups": [
+        {
+          "name": "Slang for money",
+          "words": [
+            "DOUGH",
+            "BREAD",
+            "BUCKS"
+          ],
+          "pts": 250
+        },
+        {
+          "name": "Types of trees",
+          "words": [
+            "PALM",
+            "MAPLE",
+            "BIRCH"
+          ],
+          "pts": 250
+        },
+        {
+          "name": "Winter weather",
+          "words": [
+            "SLEET",
+            "BLIZZARD",
+            "FROST"
+          ],
+          "pts": 250
+        },
+        {
+          "name": "BLACK ___",
+          "words": [
+            "MAIL",
+            "BELT",
+            "JACK"
+          ],
+          "pts": 250
         }
       ]
     }
@@ -9711,6 +9892,8 @@ window.DAY_OVERRIDES["2026-12-22"] = {"worldRush":88,"history":89,"sports":87,"a
 window.DAY_OVERRIDES["2026-12-23"] = {"worldRush":89,"history":90,"sports":88,"wordFlip":16};
 // 2026-12-24 locked by Luke: World Rush (Leaning Tower of Pisa; Petra, Jordan), Time Warp ("Famous snacks and drinks go on sale"), Spotlight (Lamine Yamal, actor and character match, Michael Jackson songs pick-all), Word Nerd Word Bridge (PAPER, BOARD, FISH, DOWN, YARD, BOW). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"wordBridge":17};
+// 2026-12-25 locked by Luke: World Rush (Loch Ness; Aswan), Time Warp ("Christmas favorites arrive"), Spotlight (Billie Jean King, Emma Stone, singer and song pairs), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"connections":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

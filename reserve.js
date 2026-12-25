@@ -2831,5 +2831,39 @@ window.RESERVE_BANK = {
    },
    "es": null
   }
- }
+ },
+ "banked": [
+  {
+   "approved": false,
+   "id": "rsv-bank-mcenroe",
+   "subjects": [
+    "John McEnroe"
+   ],
+   "styles": [
+    "multiple-choice"
+   ],
+   "en": {
+    "type": "mc",
+    "q": "Which tennis star is famous for fiery arguments with chair umpires and for shouting \"You cannot be serious!\" at Wimbledon in 1981?",
+    "options": [
+     "Pete Sampras",
+     "John McEnroe",
+     "Boris Becker",
+     "Jimmy Connors"
+    ],
+    "a": 1,
+    "explain": "John McEnroe was famous for arguing with chair umpires. At Wimbledon in 1981 he shouted \"You cannot be serious!\" after a linesman's call in his first-round match against Tom Gullikson (Wimbledon; Wikipedia)."
+   },
+   "es": {
+    "q": "¿Qué estrella del tenis es famosa por discutir con los jueces de silla y por gritar \"You cannot be serious!\" en Wimbledon en 1981?",
+    "options": [
+     "Pete Sampras",
+     "John McEnroe",
+     "Boris Becker",
+     "Jimmy Connors"
+    ],
+    "explain": "John McEnroe era famoso por discutir con los jueces de silla. En Wimbledon, en 1981, gritó \"You cannot be serious!\" después de una decisión de un juez de línea en su partido de primera ronda contra Tom Gullikson (Wimbledon; Wikipedia)."
+   }
+  }
+ ]
 };

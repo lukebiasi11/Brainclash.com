@@ -79,8 +79,8 @@
     return PART_TYPES.indexOf(p) >= 0 ? p : "riddle";
   }
   function entry(key) {
-    // Thursday 2026-12-24 is Memory Match alone. Do not fall through to the fallback sequence.
-    if (key === "2026-12-24") return null;
+    // Thursday 2026-12-24 is Memory Match alone. Friday 2026-12-25 is Path Recall alone. Do not fall through to the fallback sequence.
+    if (key === "2026-12-24" || key === "2026-12-25") return null;
     const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec25On(key) && root.DRAFT_DEC25.think) || table()[key] || fb(key)) : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;
