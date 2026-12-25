@@ -110,8 +110,8 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       ["slot2", "es", /favoritos de Navidad|Rockefeller|Rudolph|más antiguo|Time Warp|historia/i],
       ["slot3", "en", /Andre Agassi|Wimbledon|Steffi Graf|Spotlight|Three questions/i],
       ["slot3", "es", /Andre Agassi|Wimbledon|Steffi Graf|Spotlight|Tres preguntas|pregunta/i],
-      ["slot4", "en", /Clusters|TURKEY|DOUGH|MAPLE|Find 4 groups of 3/i],
-      ["slot4", "es", /Grupos|TURKEY|DOUGH|MAPLE|Encuentra 4 grupos de 3/i],
+      ["slot4", "en", /Clusters|SLEET|DOUGH|MAPLE|Find 4 groups of 3/i],
+      ["slot4", "es", /Grupos|SLEET|DOUGH|MAPLE|Encuentra 4 grupos de 3/i],
       ["slot5", "en", /broken before you can use it|egg|Path Recall|Think Fast|Riddle/i],
       ["slot5", "es", /romper antes de poder usarlo|huevo|Recuerda el camino|Acertijo|Think Fast/i]
     ];
@@ -138,7 +138,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       }
       if (slot === "slot4") {
         const board = await ev(`(() => { const tiles=[...document.querySelectorAll(".wtile")]; const grid=document.querySelector(".grid3, .grid4"); return { tiles: tiles.length, words: tiles.map(t => t.textContent).sort().join(","), grid: grid && grid.className, cols: grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0, overflow: document.documentElement.scrollWidth > window.innerWidth + 2 }; })()`);
-        if (board.tiles === 12 && /TURKEY/.test(board.words) && /DOUGH/.test(board.words) && /MAPLE/.test(board.words) && /JACK/.test(board.words) && board.cols === 3 && !board.overflow && /Find 4 groups of 3|Encuentra 4 grupos de 3/.test(body)) pass("slot4 " + lang + " shows 12 Clusters tiles in a 3-column grid");
+        if (board.tiles === 12 && /SLEET/.test(board.words) && /DOUGH/.test(board.words) && /MAPLE/.test(board.words) && /JACK/.test(board.words) && board.cols === 3 && !board.overflow && /Find 4 groups of 3|Encuentra 4 grupos de 3/.test(body)) pass("slot4 " + lang + " shows 12 Clusters tiles in a 3-column grid");
         else fail("slot4 " + lang + " shows 12 Clusters tiles in a 3-column grid", JSON.stringify(board) + " " + body.slice(0, 240));
         await ev(`(() => { ["DOUGH","BREAD","BUCKS"].forEach(w => { const b=[...document.querySelectorAll(".wtile")].find(x => x.textContent === w); if (b) b.click(); }); const s=[...document.querySelectorAll("button")].find(x => /Submit|Enviar/i.test(x.textContent)); if (s) s.click(); })()`);
         await sleep(400);

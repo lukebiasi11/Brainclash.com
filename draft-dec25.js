@@ -108,7 +108,7 @@
       groups: [
         { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 200 },
         { name: "Types of trees", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
-        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 250 },
+        { name: "Winter weather", words: ["SLEET", "BLIZZARD", "FROST"], pts: 250 },
         { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
       ]
     }
@@ -200,7 +200,7 @@
       groups: [
         { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 200 },
         { name: "Tipos de árboles", words: ["PALM", "MAPLE", "BIRCH"], pts: 250 },
-        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 250 },
+        { name: "Clima de invierno", words: ["SLEET", "BLIZZARD", "FROST"], pts: 250 },
         { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
       ]
     }
