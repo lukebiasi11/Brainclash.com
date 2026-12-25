@@ -54,7 +54,7 @@ t("preview timeline years and theme", [set.history.theme, set.history.events.map
 t("preview Time Warp scores a perfect stored order at 1,000", preview.DGScore.timelineScore(set.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("Time Warp submit reads the visible card order before scoring", /function submit\(skipped\) \{[\s\S]*syncOrder\(\);[\s\S]*timelineScore\(rd\.events, order, rd\.max\)/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("preview timeline years strictly increase", set.history.events.every((e, i, all) => i === 0 || e[2] > all[i - 1][2]), true);
-t("preview Spotlight is Ayrton Senna, Emma Stone, and a singer-song match", [set.sports[0].type, set.sports[0].q, set.sports[0].options.join(" | "), set.sports[0].options[set.sports[0].a], set.sports[1].type, set.sports[1].answer, set.sports[2].type, set.sports[2].left.join(",")].join(" || "), "mc || Which driver won the Monaco Grand Prix a record six times? || Michael Schumacher | Ayrton Senna | Lewis Hamilton | Alain Prost || Ayrton Senna || reveal || Emma Stone || match || John Legend,Sam Smith,Lana Del Rey,Shawn Mendes");
+t("preview Spotlight is Max Verstappen, Emma Stone, and a singer-song match", [set.sports[0].type, set.sports[0].q, set.sports[0].options.join(" | "), set.sports[0].options[set.sports[0].a], set.sports[1].type, set.sports[1].answer, set.sports[2].type, set.sports[2].left.join(",")].join(" || "), "mc || Which Formula 1 driver won a record 19 races in a single season in 2023? || Lewis Hamilton | Max Verstappen | Charles Leclerc | Lando Norris || Max Verstappen || reveal || Emma Stone || match || John Legend,Sam Smith,Lana Del Rey,Shawn Mendes");
 t("preview Spotlight Q1 is not baseball, Agassi, McEnroe, or Billie Jean King", /baseball|World Series|MLB|first baseman|Freddie Freeman|Andre Agassi|John McEnroe|McEnroe|Billie Jean King/i.test(set.sports[0].q + " " + set.sports[0].options.join(" ") + " " + set.sports[0].explain), false);
 t("preview Spotlight has three distinct styles", set.sports.map(q => q.type).join(","), "mc,reveal,match");
 t("preview Spotlight has no Which came first and no multi-select", set.sports.some(q => /which came first/i.test(q.q || q.prompt || "") || q.type === "multi"), false);
@@ -81,7 +81,7 @@ t("preview draft does not reuse the Dec 25 fallback lineup", /Patagonia|Mount Fu
 t("preview Spotlight has no real photo, so no picture card is required", set.sports.every(q => !q.img), true);
 
 const setEs = previewEs.BCDaily.getDailySet(D);
-t("Spanish preview pins, theme, Spotlight and Clusters", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options.join(" | "), setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[1].clues[1], setEs.sports[1].clues[2], setEs.sports[2].left[3], setEs.connections.groups[0].name, setEs.connections.groups[1].name, setEs.connections.groups.map(g => g.words.join("/")).join(" | "), setEs.connections.groups.map(g => g.pts).join("/")].join(" | "), "Aberdeen, Escocia | Alejandría, Egipto | Llegan los favoritos de Navidad | ¿Qué piloto ganó el Gran Premio de Mónaco un récord de seis veces? | Michael Schumacher | Ayrton Senna | Lewis Hamilton | Alain Prost | Ayrton Senna | Identifica a esta actriz por las pistas de su carrera. | Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land. | También actuó en la comedia adolescente Superbad, su papel revelación de secundaria. | Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things. | Shawn Mendes | Jerga para dinero | Tipos de árboles | DOUGH/BREAD/BUCKS | PALM/MAPLE/BIRCH | SLEET/BLIZZARD/FROST | MAIL/BELT/JACK | 250/250/250/250");
+t("Spanish preview pins, theme, Spotlight and Clusters", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options.join(" | "), setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[1].clues[1], setEs.sports[1].clues[2], setEs.sports[2].left[3], setEs.connections.groups[0].name, setEs.connections.groups[1].name, setEs.connections.groups.map(g => g.words.join("/")).join(" | "), setEs.connections.groups.map(g => g.pts).join("/")].join(" | "), "Aberdeen, Escocia | Alejandría, Egipto | Llegan los favoritos de Navidad | ¿Qué piloto de Fórmula 1 ganó un récord de 19 carreras en una sola temporada en 2023? | Lewis Hamilton | Max Verstappen | Charles Leclerc | Lando Norris | Max Verstappen | Identifica a esta actriz por las pistas de su carrera. | Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land. | También actuó en la comedia adolescente Superbad, su papel revelación de secundaria. | Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things. | Shawn Mendes | Jerga para dinero | Tipos de árboles | DOUGH/BREAD/BUCKS | PALM/MAPLE/BIRCH | SLEET/BLIZZARD/FROST | MAIL/BELT/JACK | 250/250/250/250");
 t("Spanish live Friday serves the same locked Spotlight question", liveEs.BCDaily.getDailySet(D).sports[0].q, setEs.sports[0].q);
 t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "57.1497 | 29.9187 | 1931,1949,1965,1989,2004");
 t("Spanish Time Warp scores a perfect stored order at 1,000", previewEs.DGScore.timelineScore(setEs.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
@@ -98,7 +98,7 @@ t("Emma Stone rejects Emma Watson and a nearby wrong name", ["Emma Watson", "Rya
 t("admin.html serves the Friday set without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.EagleEye.dayPlan(D).cap, admin.ReactionTap.on(D)].join(" | "), "Aberdeen, Scotland | false | true | 1000 | false");
 t("index loads the Friday draft after the Thursday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec25.js?v=dec25n") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("think-riddle.js?v=dec25b") && index.includes("eagle-eye.js?v=dec25b") && index.includes("reaction-tap.js?v=dec25b") && index.includes("content.js?v=dec25n") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec25.js?v=dec25o") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("think-riddle.js?v=dec25b") && index.includes("eagle-eye.js?v=dec25b") && index.includes("reaction-tap.js?v=dec25b") && index.includes("content.js?v=dec25o") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
 })(), true);
 t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec24.js?v=dec24i"), true);
 t("Friday draft is marked approved and matches the locked set", preview.DRAFT_DEC25.approved, true);
@@ -162,10 +162,16 @@ t("preview Clusters words were not used on an earlier live or reserve Clusters s
   return set.connections.groups.flatMap(g => g.words).filter(w => used.has(w));
 })(), []);
 t("preview does not reuse Iguazu, Easter Island, Patagonia or Mount Fuji", /Iguazu|Iguazú|Easter Island|Isla de Pascua|Patagonia|Mount Fuji|Monte Fuji/i.test(JSON.stringify(set.worldRush)), false);
-t("the Senna Monaco question and Aberdeen were unused on earlier live days, reserve, and the archive", (() => {
-  const before = ["content.js", "content.es.js"].map(f => fs.readFileSync(path.join(root, f), "utf8").split("2026-12-25")[0]).join("\n");
+t("the Verstappen 19-wins question is unused, and Aberdeen stays unused; an earlier Verstappen mention does not block this exact question", (() => {
+  const withoutFriday = text => text
+    .replace(/Which Formula 1 driver won a record 19 races in a single season in 2023\?[\s\S]*?15 wins from 2022\./g, "")
+    .replace(/¿Qué piloto de Fórmula 1 ganó un récord de 19 carreras en una sola temporada en 2023\?[\s\S]*?de 2022\./g, "")
+    .replace(/Aberdeen, Scotland/g, "")
+    .replace(/Aberdeen, Escocia/g, "");
+  const earlier = ["content.js", "content.es.js"].map(f => withoutFriday(fs.readFileSync(path.join(root, f), "utf8"))).join("\n");
   const rest = fs.readFileSync(path.join(root, "reserve-used.js"), "utf8") + fs.readFileSync(path.join(root, "reserve.js"), "utf8");
-  return !/Ayrton Senna|Senna|Aberdeen/i.test(before) && !/Ayrton Senna|Senna|Aberdeen/i.test(rest);
+  const questionUnused = !/record 19 races in a single season in 2023|19 carreras en una sola temporada en 2023/i.test(earlier + rest);
+  return questionUnused && !/Aberdeen, Scotland|Aberdeen, Escocia/i.test(earlier) && !/Aberdeen/i.test(rest) && /Max Verstappen/.test(earlier);
 })(), true);
 t("the McEnroe outburst question is banked in reserve.js and is not Friday's Spotlight", (() => {
   const bank = fs.readFileSync(path.join(root, "reserve.js"), "utf8");

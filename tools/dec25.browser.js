@@ -85,7 +85,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
   try {
     await open("/index.html?dgtest&lang=en");
     let body = await text();
-    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Aberdeen|Alexandria|Christmas favorites|Ayrton Senna/i.test(body)) pass("normal visit stays on Thursday Dec 24");
+    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Aberdeen|Alexandria|Christmas favorites|Max Verstappen/i.test(body)) pass("normal visit stays on Thursday Dec 24");
     else fail("normal visit stays on Thursday Dec 24", body.slice(0, 400));
     await shot("dec25_live_thursday_en.png");
 
@@ -108,8 +108,8 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       ["slot1", "es", /Aberdeen|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
       ["slot2", "en", /Christmas favorites|Rockefeller|Rudolph|Time Warp|earliest/i],
       ["slot2", "es", /favoritos de Navidad|Rockefeller|Rudolph|más antiguo|Time Warp|historia/i],
-      ["slot3", "en", /Ayrton Senna|Monaco Grand Prix|six times|Spotlight|Three questions/i],
-      ["slot3", "es", /Ayrton Senna|Gran Premio de Mónaco|seis veces|Spotlight|Tres preguntas|pregunta/i],
+      ["slot3", "en", /Max Verstappen|19 races|single season|Spotlight|Three questions/i],
+      ["slot3", "es", /Max Verstappen|19 carreras|temporada|Spotlight|Tres preguntas|pregunta/i],
       ["slot4", "en", /Clusters|SLEET|DOUGH|MAPLE|Find 4 groups of 3/i],
       ["slot4", "es", /Grupos|SLEET|DOUGH|MAPLE|Encuentra 4 grupos de 3/i],
       ["slot5", "en", /Path Recall|Watch the squares|How to play|1,000/i],
@@ -175,10 +175,10 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await open("/index.html?preview=2026-12-24&dgtest&lang=en");
     const thu = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-24"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, MemoryMatch.on("2026-12-24"), ThinkRiddle.on("2026-12-24")].join(" || "); })()`);
     body = await text();
-    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Aberdeen|Christmas favorites|Ayrton Senna/i.test(body)) pass("Thursday preview stays locked");
+    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Aberdeen|Christmas favorites|Max Verstappen/i.test(body)) pass("Thursday preview stays locked");
     else fail("Thursday preview stays locked", thu + " || " + body.slice(0, 300));
     const fri = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-25"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, s.sports[0].options[s.sports[0].a], s.connections.groups.map(g => g.pts).join("/"), ThinkRiddle.on("2026-12-25"), EagleEye.dayPlan("2026-12-25").cap].join(" || "); })()`);
-    if (fri === "Aberdeen, Scotland | Alexandria, Egypt || Christmas favorites arrive || Ayrton Senna || 250/250/250/250 || false || 1000") pass("live Friday set is locked without a preview query");
+    if (fri === "Aberdeen, Scotland | Alexandria, Egypt || Christmas favorites arrive || Max Verstappen || 250/250/250/250 || false || 1000") pass("live Friday set is locked without a preview query");
     else fail("live Friday set is locked without a preview query", fri);
   } catch (e) {
     fail("browser run", String(e && e.stack || e));

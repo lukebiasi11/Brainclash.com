@@ -6268,14 +6268,14 @@ window.CONTENT_ES = {
     // 2026-12-25 (locked by Luke).
 [
  {
-  "q": "¿Qué piloto ganó el Gran Premio de Mónaco un récord de seis veces?",
+  "q": "¿Qué piloto de Fórmula 1 ganó un récord de 19 carreras en una sola temporada en 2023?",
   "options": [
-   "Michael Schumacher",
-   "Ayrton Senna",
    "Lewis Hamilton",
-   "Alain Prost"
+   "Max Verstappen",
+   "Charles Leclerc",
+   "Lando Norris"
   ],
-  "explain": "Ayrton Senna ganó el Gran Premio de Mónaco seis veces, en 1987 y de 1989 a 1993. Ese es el récord de más victorias en Mónaco (Fórmula 1; Wikipedia)."
+  "explain": "Max Verstappen ganó 19 de 22 Grandes Premios con Red Bull Racing en 2023, y rompió su propio récord de 15 victorias en una sola temporada de F1, de 2022."
  },
  {
   "prompt": "Identifica a esta actriz por las pistas de su carrera.",

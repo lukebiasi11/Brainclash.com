@@ -31,15 +31,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which driver won the Monaco Grand Prix a record six times?",
+        q: "Which Formula 1 driver won a record 19 races in a single season in 2023?",
         options: [
-          "Michael Schumacher",
-          "Ayrton Senna",
           "Lewis Hamilton",
-          "Alain Prost"
+          "Max Verstappen",
+          "Charles Leclerc",
+          "Lando Norris"
         ],
         a: 1,
-        explain: "Ayrton Senna won the Monaco Grand Prix six times, in 1987 and from 1989 through 1993. That is the record for most wins at Monaco (Formula 1; Wikipedia)."
+        explain: "Max Verstappen won 19 of 22 Grands Prix for Red Bull Racing in 2023, breaking his own single-season F1 record of 15 wins from 2022."
       },
       {
         type: "reveal",
@@ -132,14 +132,14 @@
     },
     sports: [
       {
-        q: "¿Qué piloto ganó el Gran Premio de Mónaco un récord de seis veces?",
+        q: "¿Qué piloto de Fórmula 1 ganó un récord de 19 carreras en una sola temporada en 2023?",
         options: [
-          "Michael Schumacher",
-          "Ayrton Senna",
           "Lewis Hamilton",
-          "Alain Prost"
+          "Max Verstappen",
+          "Charles Leclerc",
+          "Lando Norris"
         ],
-        explain: "Ayrton Senna ganó el Gran Premio de Mónaco seis veces, en 1987 y de 1989 a 1993. Ese es el récord de más victorias en Mónaco (Fórmula 1; Wikipedia)."
+        explain: "Max Verstappen ganó 19 de 22 Grandes Premios con Red Bull Racing en 2023, y rompió su propio récord de 15 victorias en una sola temporada de F1, de 2022."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
