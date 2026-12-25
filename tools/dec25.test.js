@@ -41,7 +41,7 @@ const THU = "2026-12-24";
 t("live Thursday stays the locked Pisa and Petra set", live.BCDaily.getDailySet(THU).worldRush.pins.map(p => p.name).join(" | "), "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan");
 t("live Thursday Time Warp stays snacks and drinks", live.BCDaily.getDailySet(THU).history.theme, "Famous snacks and drinks go on sale");
 t("live Thursday Think Fast stays Memory Match alone", [live.ThinkRiddle.on(THU), live.MemoryMatch.on(THU), live.EagleEye.on(THU), live.ReactionTap.on(THU)].join(" | "), "false | true | false | false");
-t("live Friday serves the locked Loch Ness and Alexandria pins", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Loch Ness, Scotland | Alexandria, Egypt");
+t("live Friday serves the locked Aberdeen and Alexandria pins", live.BCDaily.getDailySet(D).worldRush.pins.map(p => p.name).join(" | "), "Aberdeen, Scotland | Alexandria, Egypt");
 t("live Friday Time Warp is Christmas favorites arrive", live.BCDaily.getDailySet(D).history.theme, "Christmas favorites arrive");
 t("preview of Thursday does not pick up the Friday set", load("?preview=2026-12-24&dgtest").BCDaily.getDailySet(THU).history.theme, "Famous snacks and drinks go on sale");
 t("DAY_OVERRIDES pins Thursday and Friday", [JSON.stringify(live.DAY_OVERRIDES[THU]), JSON.stringify(live.DAY_OVERRIDES[D])].join(" | "), JSON.stringify({ worldRush: 90, history: 91, sports: 89, wordBridge: 17 }) + " | " + JSON.stringify({ worldRush: 91, history: 92, sports: 90, connections: 19 }));
@@ -49,12 +49,12 @@ t("THINK_RIDDLES still has no Friday live entry", live.THINK_RIDDLES[D] == null,
 t("live Friday matches the preview overlay", live.BCDaily.getDailySet(D).sports[0].q, preview.BCDaily.getDailySet(D).sports[0].q);
 
 const set = preview.BCDaily.getDailySet(D);
-t("preview Friday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Loch Ness, Scotland@57.3229,-4.4244 | Alexandria, Egypt@31.2001,29.9187");
+t("preview Friday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Aberdeen, Scotland@57.1497,-2.0943 | Alexandria, Egypt@31.2001,29.9187");
 t("preview timeline years and theme", [set.history.theme, set.history.events.map(e => e[2]).join(), set.history.events.map(e => e[1]).join(" | ")].join(" || "), "Christmas favorites arrive || 1931,1949,1965,1989,2004 || Rockefeller Center lights its first Christmas tree | Gene Autry releases \"Rudolph the Red-Nosed Reindeer\" | A Charlie Brown Christmas premieres on TV | National Lampoon's Christmas Vacation hits theaters | The Polar Express hits theaters");
 t("preview Time Warp scores a perfect stored order at 1,000", preview.DGScore.timelineScore(set.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("Time Warp submit reads the visible card order before scoring", /function submit\(skipped\) \{[\s\S]*syncOrder\(\);[\s\S]*timelineScore\(rd\.events, order, rd\.max\)/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("preview timeline years strictly increase", set.history.events.every((e, i, all) => i === 0 || e[2] > all[i - 1][2]), true);
-t("preview Spotlight is Ferrari, Emma Stone, and a singer-song match", [set.sports[0].type, set.sports[0].q, set.sports[0].options.join(" | "), set.sports[0].options[set.sports[0].a], set.sports[1].type, set.sports[1].answer, set.sports[2].type, set.sports[2].left.join(",")].join(" || "), "mc || Which Formula 1 team is famous for its red cars and is based in Maranello, Italy? || Mercedes | Ferrari | McLaren | Red Bull Racing || Ferrari || reveal || Emma Stone || match || John Legend,Sam Smith,Lana Del Rey,Shawn Mendes");
+t("preview Spotlight is Ayrton Senna, Emma Stone, and a singer-song match", [set.sports[0].type, set.sports[0].q, set.sports[0].options.join(" | "), set.sports[0].options[set.sports[0].a], set.sports[1].type, set.sports[1].answer, set.sports[2].type, set.sports[2].left.join(",")].join(" || "), "mc || Which driver won the Monaco Grand Prix a record six times? || Michael Schumacher | Ayrton Senna | Lewis Hamilton | Alain Prost || Ayrton Senna || reveal || Emma Stone || match || John Legend,Sam Smith,Lana Del Rey,Shawn Mendes");
 t("preview Spotlight Q1 is not baseball, Agassi, McEnroe, or Billie Jean King", /baseball|World Series|MLB|first baseman|Freddie Freeman|Andre Agassi|John McEnroe|McEnroe|Billie Jean King/i.test(set.sports[0].q + " " + set.sports[0].options.join(" ") + " " + set.sports[0].explain), false);
 t("preview Spotlight has three distinct styles", set.sports.map(q => q.type).join(","), "mc,reveal,match");
 t("preview Spotlight has no Which came first and no multi-select", set.sports.some(q => /which came first/i.test(q.q || q.prompt || "") || q.type === "multi"), false);
@@ -81,9 +81,9 @@ t("preview draft does not reuse the Dec 25 fallback lineup", /Patagonia|Mount Fu
 t("preview Spotlight has no real photo, so no picture card is required", set.sports.every(q => !q.img), true);
 
 const setEs = previewEs.BCDaily.getDailySet(D);
-t("Spanish preview pins, theme, Spotlight and Clusters", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options.join(" | "), setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[1].clues[1], setEs.sports[1].clues[2], setEs.sports[2].left[3], setEs.connections.groups[0].name, setEs.connections.groups[1].name, setEs.connections.groups.map(g => g.words.join("/")).join(" | "), setEs.connections.groups.map(g => g.pts).join("/")].join(" | "), "Lago Ness, Escocia | Alejandría, Egipto | Llegan los favoritos de Navidad | ¿Qué equipo de Fórmula 1 es famoso por sus autos rojos y tiene su sede en Maranello, Italia? | Mercedes | Ferrari | McLaren | Red Bull Racing | Ferrari | Identifica a esta actriz por las pistas de su carrera. | Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land. | También actuó en la comedia adolescente Superbad, su papel revelación de secundaria. | Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things. | Shawn Mendes | Jerga para dinero | Tipos de árboles | DOUGH/BREAD/BUCKS | PALM/MAPLE/BIRCH | SLEET/BLIZZARD/FROST | MAIL/BELT/JACK | 250/250/250/250");
+t("Spanish preview pins, theme, Spotlight and Clusters", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options.join(" | "), setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].prompt, setEs.sports[1].clues[0], setEs.sports[1].clues[1], setEs.sports[1].clues[2], setEs.sports[2].left[3], setEs.connections.groups[0].name, setEs.connections.groups[1].name, setEs.connections.groups.map(g => g.words.join("/")).join(" | "), setEs.connections.groups.map(g => g.pts).join("/")].join(" | "), "Aberdeen, Escocia | Alejandría, Egipto | Llegan los favoritos de Navidad | ¿Qué piloto ganó el Gran Premio de Mónaco un récord de seis veces? | Michael Schumacher | Ayrton Senna | Lewis Hamilton | Alain Prost | Ayrton Senna | Identifica a esta actriz por las pistas de su carrera. | Ganó el Óscar a mejor actriz por interpretar a Mia, una actriz aspirante, en el musical La La Land. | También actuó en la comedia adolescente Superbad, su papel revelación de secundaria. | Fue la actriz principal de Easy A, y más tarde protagonizó Poor Things. | Shawn Mendes | Jerga para dinero | Tipos de árboles | DOUGH/BREAD/BUCKS | PALM/MAPLE/BIRCH | SLEET/BLIZZARD/FROST | MAIL/BELT/JACK | 250/250/250/250");
 t("Spanish live Friday serves the same locked Spotlight question", liveEs.BCDaily.getDailySet(D).sports[0].q, setEs.sports[0].q);
-t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "57.3229 | 29.9187 | 1931,1949,1965,1989,2004");
+t("Spanish preview keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "57.1497 | 29.9187 | 1931,1949,1965,1989,2004");
 t("Spanish Time Warp scores a perfect stored order at 1,000", previewEs.DGScore.timelineScore(setEs.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("Spanish Emma Stone clues never name Emma or Stone", [setEs.sports[1].prompt].concat(setEs.sports[1].clues).some(s => /\bemma\b|\bstone\b/i.test(s)), false);
 t("English Emma Stone clues follow La La Land, Superbad, then Easy A", set.sports[1].clues.join(" | "), "She won the Academy Award for Best Actress for playing Mia, an aspiring actress, in the musical La La Land. | She also starred in the teen comedy Superbad, her breakout high-school role. | She was the main actress in Easy A, and later starred in Poor Things.");
@@ -95,10 +95,10 @@ t("Emma Stone answers: full name, first name, and close misspellings", ["Emma St
 t("Emma Stone exact-only matching applies only to the first name Emma", set.sports[1].exactOnly.join(","), "Emma");
 t("Spanish Emma Stone accepts the same close misspellings", ["Emma Stone", "Ema Stone", "Emma Stnoe", "Emma Stome"].map(s => !!previewEs.Answers.checkAnswer(s, [setEs.sports[1].answer], { aliases: setEs.sports[1].accept, exactOnly: setEs.sports[1].exactOnly, q: setEs.sports[1].prompt, person: true, wrong: setEs.sports[1].wrong })), [true, true, true, true]);
 t("Emma Stone rejects Emma Watson and a nearby wrong name", ["Emma Watson", "Ryan Gosling", "Jennifer Lawrence"].map(s => !!A.checkAnswer(s, [set.sports[1].answer], opts)), [false, false, false]);
-t("admin.html serves the Friday set without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.EagleEye.dayPlan(D).cap, admin.ReactionTap.on(D)].join(" | "), "Loch Ness, Scotland | false | true | 1000 | false");
+t("admin.html serves the Friday set without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.EagleEye.dayPlan(D).cap, admin.ReactionTap.on(D)].join(" | "), "Aberdeen, Scotland | false | true | 1000 | false");
 t("index loads the Friday draft after the Thursday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec25.js?v=dec25m") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("think-riddle.js?v=dec25b") && index.includes("eagle-eye.js?v=dec25b") && index.includes("reaction-tap.js?v=dec25b") && index.includes("content.js?v=dec25m") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec25.js?v=dec25n") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("think-riddle.js?v=dec25b") && index.includes("eagle-eye.js?v=dec25b") && index.includes("reaction-tap.js?v=dec25b") && index.includes("content.js?v=dec25n") && index.indexOf("draft-dec25.js") > index.indexOf("draft-dec24.js") && index.indexOf("draft-dec25.js") < index.indexOf("app.js?");
 })(), true);
 t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec24.js?v=dec24i"), true);
 t("Friday draft is marked approved and matches the locked set", preview.DRAFT_DEC25.approved, true);
@@ -124,7 +124,7 @@ t("Luke explicitly reused Alexandria, and every other new pin stays 25 km from p
   }
   return "clear";
 })(), "clear");
-t("the Alexandria override is the Nov 18 pin, and Loch Ness is still checked", (() => {
+t("the Alexandria override is the Nov 18 pin, and Aberdeen is still checked", (() => {
   const hav = preview.FallbackDay.hav;
   const alex = set.worldRush.pins[1];
   let reused = false;
@@ -133,7 +133,7 @@ t("the Alexandria override is the Nov 18 pin, and Loch Ness is still checked", (
     for (const p of live.BCDaily.getDailySet(d).worldRush.pins || []) if (hav(alex.lat, alex.lon, p.lat, p.lon) < 25) reused = d + " " + p.name;
   }
   return [alex.name, reused, set.worldRush.pins[0].name].join(" | ");
-})(), "Alexandria, Egypt | 2026-11-18 Alexandria, Egypt | Loch Ness, Scotland");
+})(), "Alexandria, Egypt | 2026-11-18 Alexandria, Egypt | Aberdeen, Scotland");
 t("preview timeline events are not in the archive used list", set.history.events.every(e => {
   const key = preview.FallbackDay.norm(e[1]);
   return live.RESERVE_USED.events.indexOf(key) < 0 && live.RESERVE_USED.events.indexOf(e[2] + "|" + key.slice(0, 18)) < 0;
@@ -162,10 +162,10 @@ t("preview Clusters words were not used on an earlier live or reserve Clusters s
   return set.connections.groups.flatMap(g => g.words).filter(w => used.has(w));
 })(), []);
 t("preview does not reuse Iguazu, Easter Island, Patagonia or Mount Fuji", /Iguazu|Iguazú|Easter Island|Isla de Pascua|Patagonia|Mount Fuji|Monte Fuji/i.test(JSON.stringify(set.worldRush)), false);
-t("the Ferrari Maranello question was unused on earlier live days, reserve, and the archive", (() => {
+t("the Senna Monaco question and Aberdeen were unused on earlier live days, reserve, and the archive", (() => {
   const before = ["content.js", "content.es.js"].map(f => fs.readFileSync(path.join(root, f), "utf8").split("2026-12-25")[0]).join("\n");
   const rest = fs.readFileSync(path.join(root, "reserve-used.js"), "utf8") + fs.readFileSync(path.join(root, "reserve.js"), "utf8");
-  return !/Maranello/i.test(before) && !/Maranello/i.test(rest) && !/red cars and is based in Maranello/i.test(before);
+  return !/Ayrton Senna|Senna|Aberdeen/i.test(before) && !/Ayrton Senna|Senna|Aberdeen/i.test(rest);
 })(), true);
 t("the McEnroe outburst question is banked in reserve.js and is not Friday's Spotlight", (() => {
   const bank = fs.readFileSync(path.join(root, "reserve.js"), "utf8");

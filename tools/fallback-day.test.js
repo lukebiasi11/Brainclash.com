@@ -199,7 +199,7 @@ ok("reserve days are used first (Dec 16 to Dec 23 are pinned, and the 7 reserve 
 const playedRes = dates.map(d => { const s = EN.BCDaily.getDailySet(d); return !!s[wordSlot[s.wordGame.id]].__rid; });
 t("Word Nerd: Dec 24 onward plays an archived set, not a reserve set", [playedRes[0], playedRes.some(x => x)], [false, false]);
 t("Word Nerd: Dec 22 plays the locked BREATH Anagram Rush set and Dec 23 the locked Unscramble set", [EN.BCDaily.getDailySet("2026-12-22").anagram.letters, EN.DAY_OVERRIDES["2026-12-22"].anagram, EN.BCDaily.getDailySet("2026-12-23").wordFlip.map(w => w[0]).join(","), EN.DAY_OVERRIDES["2026-12-23"].wordFlip], ["BREATH", 18, "ANCHOR,VELVET,FALCON,MOSAIC,CITADEL,BLIZZARD", 16]);
-t("pinned date Dec 24 is the locked Pisa set, Dec 25 is the locked Loch Ness set, and fallback date Dec 26 reuses an archived day", [EN.BCDaily.getDailySet("2026-12-24").worldRush.pins[0].name, EN.BCDaily.getDailySet("2026-12-25").worldRush.pins[0].name, !!EN.BCDaily.getDailySet("2026-12-25").worldRush.__rid, !!EN.BCDaily.getDailySet("2026-12-26").worldRush.__rid], ["Leaning Tower of Pisa, Pisa, Italy", "Loch Ness, Scotland", false, false]);
+t("pinned date Dec 24 is the locked Pisa set, Dec 25 is the locked Aberdeen set, and fallback date Dec 26 reuses an archived day", [EN.BCDaily.getDailySet("2026-12-24").worldRush.pins[0].name, EN.BCDaily.getDailySet("2026-12-25").worldRush.pins[0].name, !!EN.BCDaily.getDailySet("2026-12-25").worldRush.__rid, !!EN.BCDaily.getDailySet("2026-12-26").worldRush.__rid], ["Leaning Tower of Pisa, Pisa, Italy", "Aberdeen, Scotland", false, false]);
 t("Dec 26 to Dec 30 Think Fast part 1 never repeats yesterday", (() => { const parts = dates.slice(0, 5).map(d => EN.ThinkRiddle.plan(d, "en").part); return parts.every((p, i) => i === 0 || p !== parts[i - 1]); })(), true);
 // Spanish for the first fallback day
 {
@@ -227,7 +227,7 @@ t("Dec 26 to Dec 30 Think Fast part 1 never repeats yesterday", (() => { const p
   t("a Rule Breaker day is native: no fallback Think Fast, no hidden part-2 game, thinkFast list untouched", [sb.FallbackDay.think("2026-12-26"), sb.FallbackDay.game("2026-12-26"), sb.BCDaily.getDailySet("2026-12-26").thinkFast.length > 0], [null, null, true]);
   const nxt = sb.ThinkRiddle.plan("2026-12-27", "en"), prv = sb.ThinkRiddle.plan("2026-12-16", "en");
   t("days either side of a Rule Breaker day still get a 250 + 750 fallback day", [prv.riddlePts, prv.gamePts, nxt.riddlePts, nxt.gamePts], [250, 750, 250, 750]);
-  t("Dec 26 WR, TW and Spotlight still come from the fallback, and Dec 25 stays the locked Loch Ness set", [!!sb.BCDaily.getDailySet("2026-12-26").history.__rid || sb.BCDaily.getDailySet("2026-12-26").history.theme !== "Christmas favorites arrive", sb.BCDaily.getDailySet("2026-12-25").worldRush.pins[0].name], [true, "Loch Ness, Scotland"]);
+  t("Dec 26 WR, TW and Spotlight still come from the fallback, and Dec 25 stays the locked Aberdeen set", [!!sb.BCDaily.getDailySet("2026-12-26").history.__rid || sb.BCDaily.getDailySet("2026-12-26").history.theme !== "Christmas favorites arrive", sb.BCDaily.getDailySet("2026-12-25").worldRush.pins[0].name], [true, "Aberdeen, Scotland"]);
 }
 // Reserve out: the fallback still never uses old-pool content
 {
@@ -247,7 +247,7 @@ t("Dec 26 to Dec 30 Think Fast part 1 never repeats yesterday", (() => { const p
   }
   t("reserve empty: every date still resolves to an archived current-format day (never the old pool), 250 + 750, part 1 never repeats", badDays, []);
   t("reserve empty: Dec 26 is an archived current-format day (Dec 16 to Dec 25 are pinned)", [!!sb.BCDaily.getDailySet(FROM).worldRush.__rid, sb.CONTENT.worldRush.indexOf(sb.BCDaily.getDailySet(FROM).worldRush) >= 0, sb.CONTENT.history.indexOf(sb.BCDaily.getDailySet(FROM).history) >= 0], [false, true, true]);
-  t("reserve empty: Dec 24 stays the locked Pisa set, Dec 25 stays the locked Loch Ness set", [sb.BCDaily.getDailySet("2026-12-24").worldRush.pins[0].name, sb.BCDaily.getDailySet("2026-12-25").worldRush.pins[0].name], ["Leaning Tower of Pisa, Pisa, Italy", "Loch Ness, Scotland"]);
+  t("reserve empty: Dec 24 stays the locked Pisa set, Dec 25 stays the locked Aberdeen set", [sb.BCDaily.getDailySet("2026-12-24").worldRush.pins[0].name, sb.BCDaily.getDailySet("2026-12-25").worldRush.pins[0].name], ["Leaning Tower of Pisa, Pisa, Italy", "Aberdeen, Scotland"]);
 }
 // Items the archive says were used are skipped
 {

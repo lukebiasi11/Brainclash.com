@@ -1001,7 +1001,7 @@ window.CONTENT_ES = {
 {
  "pins": [
   {
-   "name": "Lago Ness, Escocia"
+   "name": "Aberdeen, Escocia"
   },
   {
    "name": "Alejandría, Egipto"
@@ -6268,14 +6268,14 @@ window.CONTENT_ES = {
     // 2026-12-25 (locked by Luke).
 [
  {
-  "q": "¿Qué equipo de Fórmula 1 es famoso por sus autos rojos y tiene su sede en Maranello, Italia?",
+  "q": "¿Qué piloto ganó el Gran Premio de Mónaco un récord de seis veces?",
   "options": [
-   "Mercedes",
-   "Ferrari",
-   "McLaren",
-   "Red Bull Racing"
+   "Michael Schumacher",
+   "Ayrton Senna",
+   "Lewis Hamilton",
+   "Alain Prost"
   ],
-  "explain": "Ferrari, el equipo de Maranello, Italia, corre de rojo y es el equipo más exitoso en la historia de la Fórmula 1 (Ferrari; Fórmula 1; Wikipedia)."
+  "explain": "Ayrton Senna ganó el Gran Premio de Mónaco seis veces, en 1987 y de 1989 a 1993. Ese es el récord de más victorias en Mónaco (Fórmula 1; Wikipedia)."
  },
  {
   "prompt": "Identifica a esta actriz por las pistas de su carrera.",

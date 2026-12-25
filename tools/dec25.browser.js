@@ -85,13 +85,13 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
   try {
     await open("/index.html?dgtest&lang=en");
     let body = await text();
-    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Loch Ness|Alexandria|Christmas favorites|Ferrari/i.test(body)) pass("normal visit stays on Thursday Dec 24");
+    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Aberdeen|Alexandria|Christmas favorites|Ayrton Senna/i.test(body)) pass("normal visit stays on Thursday Dec 24");
     else fail("normal visit stays on Thursday Dec 24", body.slice(0, 400));
     await shot("dec25_live_thursday_en.png");
 
     await open("/index.html?preview=2026-12-25&dgtest&lang=en");
     body = await text();
-    if (/Loch Ness|Abu Simbel|Famous sneakers|Clusters|Path Recall|Think Fast|World Rush/i.test(body)) pass("full day EN preview loads Friday");
+    if (/Aberdeen|Abu Simbel|Famous sneakers|Clusters|Path Recall|Think Fast|World Rush/i.test(body)) pass("full day EN preview loads Friday");
     else fail("full day EN preview loads Friday", body.slice(0, 500));
     if (!/Patagonia|Mount Fuji|Reaction Tap|I'll be back/i.test(body)) pass("full day EN preview has no fallback leftovers");
     else fail("full day EN preview has no fallback leftovers", body.slice(0, 400));
@@ -99,17 +99,17 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
 
     await open("/index.html?preview=2026-12-25&dgtest&lang=es");
     body = await text();
-    if (/Lago Ness|Abu Simbel|Famosos tenis|Grupos|Recuerda el camino|Piensa|World Rush|Carrera Mundial|Vuelta al mundo/i.test(body) || /Lago Ness|Abu Simbel|tenis/i.test(body)) pass("full day ES preview loads Friday");
+    if (/Aberdeen|Abu Simbel|Famosos tenis|Grupos|Recuerda el camino|Piensa|World Rush|Carrera Mundial|Vuelta al mundo/i.test(body) || /Aberdeen|Abu Simbel|tenis/i.test(body)) pass("full day ES preview loads Friday");
     else fail("full day ES preview loads Friday", body.slice(0, 500));
     await shot("dec25_full_es.png");
 
     const slots = [
-      ["slot1", "en", /Loch Ness|Abu Simbel|World Rush|Drop pins|Lock in/i],
-      ["slot1", "es", /Lago Ness|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
+      ["slot1", "en", /Aberdeen|Abu Simbel|World Rush|Drop pins|Lock in/i],
+      ["slot1", "es", /Aberdeen|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
       ["slot2", "en", /Christmas favorites|Rockefeller|Rudolph|Time Warp|earliest/i],
       ["slot2", "es", /favoritos de Navidad|Rockefeller|Rudolph|más antiguo|Time Warp|historia/i],
-      ["slot3", "en", /Ferrari|Maranello|Formula 1|Spotlight|Three questions/i],
-      ["slot3", "es", /Ferrari|Maranello|Fórmula 1|Spotlight|Tres preguntas|pregunta/i],
+      ["slot3", "en", /Ayrton Senna|Monaco Grand Prix|six times|Spotlight|Three questions/i],
+      ["slot3", "es", /Ayrton Senna|Gran Premio de Mónaco|seis veces|Spotlight|Tres preguntas|pregunta/i],
       ["slot4", "en", /Clusters|SLEET|DOUGH|MAPLE|Find 4 groups of 3/i],
       ["slot4", "es", /Grupos|SLEET|DOUGH|MAPLE|Encuentra 4 grupos de 3/i],
       ["slot5", "en", /Path Recall|Watch the squares|How to play|1,000/i],
@@ -175,10 +175,10 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await open("/index.html?preview=2026-12-24&dgtest&lang=en");
     const thu = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-24"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, MemoryMatch.on("2026-12-24"), ThinkRiddle.on("2026-12-24")].join(" || "); })()`);
     body = await text();
-    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|Christmas favorites|Ferrari/i.test(body)) pass("Thursday preview stays locked");
+    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Aberdeen|Christmas favorites|Ayrton Senna/i.test(body)) pass("Thursday preview stays locked");
     else fail("Thursday preview stays locked", thu + " || " + body.slice(0, 300));
     const fri = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-25"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, s.sports[0].options[s.sports[0].a], s.connections.groups.map(g => g.pts).join("/"), ThinkRiddle.on("2026-12-25"), EagleEye.dayPlan("2026-12-25").cap].join(" || "); })()`);
-    if (fri === "Loch Ness, Scotland | Alexandria, Egypt || Christmas favorites arrive || Ferrari || 250/250/250/250 || false || 1000") pass("live Friday set is locked without a preview query");
+    if (fri === "Aberdeen, Scotland | Alexandria, Egypt || Christmas favorites arrive || Ayrton Senna || 250/250/250/250 || false || 1000") pass("live Friday set is locked without a preview query");
     else fail("live Friday set is locked without a preview query", fri);
   } catch (e) {
     fail("browser run", String(e && e.stack || e));

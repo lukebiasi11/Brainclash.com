@@ -1692,13 +1692,13 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-25 locked by Luke: Loch Ness, Scotland; Alexandria, Egypt. Luke chose Alexandria even though it was used on Nov 18.
+    // 2026-12-25 locked by Luke: Aberdeen, Scotland; Alexandria, Egypt. Luke chose Alexandria even though it was used on Nov 18.
 {
  "pins": [
   {
-   "name": "Loch Ness, Scotland",
-   "lat": 57.3229,
-   "lon": -4.4244
+   "name": "Aberdeen, Scotland",
+   "lat": 57.1497,
+   "lon": -2.0943
   },
   {
    "name": "Alexandria, Egypt",
@@ -7578,19 +7578,19 @@ window.CONTENT = {
 ]
 ,
 
-    // 2026-12-25 locked by Luke: Spotlight. Q1 Ferrari multiple choice. Q2 Emma Stone reveal. Q3 singer and song match.
+    // 2026-12-25 locked by Luke: Spotlight. Q1 Ayrton Senna Monaco multiple choice. Q2 Emma Stone reveal. Q3 singer and song match.
 [
  {
   "type": "mc",
-  "q": "Which Formula 1 team is famous for its red cars and is based in Maranello, Italy?",
+  "q": "Which driver won the Monaco Grand Prix a record six times?",
   "options": [
-   "Mercedes",
-   "Ferrari",
-   "McLaren",
-   "Red Bull Racing"
+   "Michael Schumacher",
+   "Ayrton Senna",
+   "Lewis Hamilton",
+   "Alain Prost"
   ],
   "a": 1,
-  "explain": "Ferrari, the team from Maranello, Italy, races in red and is the most successful team in Formula 1 history (Ferrari; Formula 1; Wikipedia)."
+  "explain": "Ayrton Senna won the Monaco Grand Prix six times, in 1987 and from 1989 through 1993. That is the record for most wins at Monaco (Formula 1; Wikipedia)."
  },
  {
   "type": "reveal",
@@ -9892,7 +9892,7 @@ window.DAY_OVERRIDES["2026-12-22"] = {"worldRush":88,"history":89,"sports":87,"a
 window.DAY_OVERRIDES["2026-12-23"] = {"worldRush":89,"history":90,"sports":88,"wordFlip":16};
 // 2026-12-24 locked by Luke: World Rush (Leaning Tower of Pisa; Petra, Jordan), Time Warp ("Famous snacks and drinks go on sale"), Spotlight (Lamine Yamal, actor and character match, Michael Jackson songs pick-all), Word Nerd Word Bridge (PAPER, BOARD, FISH, DOWN, YARD, BOW). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"wordBridge":17};
-// 2026-12-25 locked by Luke: World Rush (Loch Ness; Alexandria, Luke override of the Nov 18 repeat), Time Warp ("Christmas favorites arrive"), Spotlight (Ferrari, Emma Stone, singer and song pairs), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+// 2026-12-25 locked by Luke: World Rush (Aberdeen; Alexandria, Luke override of the Nov 18 repeat), Time Warp ("Christmas favorites arrive"), Spotlight (Ayrton Senna, Emma Stone, singer and song pairs), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"connections":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

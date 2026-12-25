@@ -136,7 +136,7 @@ t("no-photo Spotlight questions omit the placeholder picture card, icon/question
 t("admin.html serves the Thursday draft without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D)].join(" | "), "Leaning Tower of Pisa, Pisa, Italy | false | true | false");
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec24.js?v=dec24i") && index.includes("content.js?v=dec25m") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("i18n.js?v=dec25a") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec24.js?v=dec24i") && index.includes("content.js?v=dec25n") && index.includes("app.js?v=dec25f") && index.includes("style.css?v=dec25e") && index.includes("i18n.js?v=dec25a") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec23.js?v=dec23d"), true);
 t("Wednesday live pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-23"\] = \{"worldRush":89,"history":90,"sports":88,"wordFlip":16\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);

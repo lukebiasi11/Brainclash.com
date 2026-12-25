@@ -12,7 +12,7 @@
   const en = {
     worldRush: {
       pins: [
-        { name: "Loch Ness, Scotland", lat: 57.3229, lon: -4.4244 },
+        { name: "Aberdeen, Scotland", lat: 57.1497, lon: -2.0943 },
         { name: "Alexandria, Egypt", lat: 31.2001, lon: 29.9187 }
       ]
     },
@@ -31,15 +31,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which Formula 1 team is famous for its red cars and is based in Maranello, Italy?",
+        q: "Which driver won the Monaco Grand Prix a record six times?",
         options: [
-          "Mercedes",
-          "Ferrari",
-          "McLaren",
-          "Red Bull Racing"
+          "Michael Schumacher",
+          "Ayrton Senna",
+          "Lewis Hamilton",
+          "Alain Prost"
         ],
         a: 1,
-        explain: "Ferrari, the team from Maranello, Italy, races in red and is the most successful team in Formula 1 history (Ferrari; Formula 1; Wikipedia)."
+        explain: "Ayrton Senna won the Monaco Grand Prix six times, in 1987 and from 1989 through 1993. That is the record for most wins at Monaco (Formula 1; Wikipedia)."
       },
       {
         type: "reveal",
@@ -115,7 +115,7 @@
   const es = {
     worldRush: {
       pins: [
-        { name: "Lago Ness, Escocia" },
+        { name: "Aberdeen, Escocia" },
         { name: "Alejandría, Egipto" }
       ]
     },
@@ -132,14 +132,14 @@
     },
     sports: [
       {
-        q: "¿Qué equipo de Fórmula 1 es famoso por sus autos rojos y tiene su sede en Maranello, Italia?",
+        q: "¿Qué piloto ganó el Gran Premio de Mónaco un récord de seis veces?",
         options: [
-          "Mercedes",
-          "Ferrari",
-          "McLaren",
-          "Red Bull Racing"
+          "Michael Schumacher",
+          "Ayrton Senna",
+          "Lewis Hamilton",
+          "Alain Prost"
         ],
-        explain: "Ferrari, el equipo de Maranello, Italia, corre de rojo y es el equipo más exitoso en la historia de la Fórmula 1 (Ferrari; Fórmula 1; Wikipedia)."
+        explain: "Ayrton Senna ganó el Gran Premio de Mónaco seis veces, en 1987 y de 1989 a 1993. Ese es el récord de más victorias en Mónaco (Fórmula 1; Wikipedia)."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
