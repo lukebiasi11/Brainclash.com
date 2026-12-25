@@ -1,0 +1,458 @@
+{
+ "schema": 1,
+ "date": "2026-12-04",
+ "gameNumber": 43,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 70,
+  "history": 71,
+  "sports": 69,
+  "wordBridge": 14
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 70,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Sydney, Australia",
+      "lat": -33.869,
+      "lon": 151.209
+     },
+     {
+      "name": "Auburn, Alabama",
+      "lat": 32.61,
+      "lon": -85.481
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Sídney, Australia",
+      "lat": -33.869,
+      "lon": 151.209
+     },
+     {
+      "name": "Auburn, Alabama",
+      "lat": 32.61,
+      "lon": -85.481
+     }
+    ]
+   },
+   "summary": "Sydney, Australia + Auburn, Alabama"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 71,
+   "format": "timeline-5",
+   "theme": "From a falling-block classic to a building craze",
+   "events": [
+    {
+     "emoji": "🧱",
+     "event": "Tetris is created",
+     "year": 1984
+    },
+    {
+     "emoji": "💨",
+     "event": "Sonic the Hedgehog is released",
+     "year": 1991
+    },
+    {
+     "emoji": "🪖",
+     "event": "Halo: Combat Evolved is released",
+     "year": 2001
+    },
+    {
+     "emoji": "🎾",
+     "event": "The Nintendo Wii is released in the US",
+     "year": 2006
+    },
+    {
+     "emoji": "⛏️",
+     "event": "Minecraft 1.0 is officially released",
+     "year": 2011
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "From a falling-block classic to a building craze",
+    "events": [
+     [
+      "🧱",
+      "Tetris is created",
+      1984
+     ],
+     [
+      "💨",
+      "Sonic the Hedgehog is released",
+      1991
+     ],
+     [
+      "🪖",
+      "Halo: Combat Evolved is released",
+      2001
+     ],
+     [
+      "🎾",
+      "The Nintendo Wii is released in the US",
+      2006
+     ],
+     [
+      "⛏️",
+      "Minecraft 1.0 is officially released",
+      2011
+     ]
+    ],
+    "explain": "Alexey Pajitnov completed the first playable version of Tetris on June 6, 1984, in Moscow (WIRED; Reuters; Tetris.com). Sonic the Hedgehog was released for Sega's 16-bit console in 1991 (North America and Europe on June 23, 1991; Japan on July 26, 1991; Sega official history; Famitsu). Halo: Combat Evolved was released for Xbox in the US on Nov 15, 2001 (Microsoft; MobyGames). The Nintendo Wii launched in the US on Nov 19, 2006 (Nintendo official launch details; BBC). Minecraft Java Edition 1.0.0 was officially released on Nov 18, 2011, at MineCon (Minecraft Wiki; Xbox Wire)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De un clásico de bloques que caen a una fiebre por construir",
+    "events": [
+     [
+      "🧱",
+      "Se crea Tetris",
+      1984
+     ],
+     [
+      "💨",
+      "Sale Sonic the Hedgehog",
+      1991
+     ],
+     [
+      "🪖",
+      "Sale Halo: Combat Evolved",
+      2001
+     ],
+     [
+      "🎾",
+      "Sale la Nintendo Wii en EE. UU.",
+      2006
+     ],
+     [
+      "⛏️",
+      "Se lanza oficialmente Minecraft 1.0",
+      2011
+     ]
+    ],
+    "explain": "Alexey Pajitnov terminó la primera versión jugable de Tetris el 6 de junio de 1984 en Moscú (WIRED; Reuters; Tetris.com). Sonic the Hedgehog salió para la consola de 16 bits de Sega en 1991 (el lanzamiento en Norteamérica y Europa fue el 23 de junio de 1991; en Japón, el 26 de julio de 1991; historia oficial de Sega; Famitsu). Halo: Combat Evolved salió para Xbox en EE. UU. el 15 de noviembre de 2001 (Microsoft). La Nintendo Wii se lanzó en EE. UU. el 19 de noviembre de 2006 (Nintendo; BBC). Minecraft Java Edition 1.0.0 se lanzó oficialmente el 18 de noviembre de 2011, en la MineCon (Minecraft Wiki)."
+   },
+   "summary": "From a falling-block classic to a building craze: Tetris is created 1984; Sonic the Hedgehog is released 1991; Halo: Combat Evolved is released 2001; The Nintendo Wii is released in the US 2006; Minecraft 1.0 is officially released 2011"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 69,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which boxer became the youngest heavyweight champion in history in 19…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which American actress starred in Pretty Woman and won a Best Actress…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Sidney Crosby"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which boxer became the youngest heavyweight champion in history in 1986, at age 20?",
+     "options": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "George Foreman",
+      "Evander Holyfield"
+     ],
+     "a": 0,
+     "answers": [
+      "mike tyson"
+     ],
+     "aliases": [
+      "michael tyson",
+      "michael gerard tyson",
+      "iron mike",
+      "iron mike tyson",
+      "michael tisen",
+      "mike tysen",
+      "tyson"
+     ],
+     "wrong": [
+      "mike",
+      "neil tyson",
+      "neil degrasse tyson",
+      "muhammad ali",
+      "ali",
+      "george foreman",
+      "foreman",
+      "evander holyfield",
+      "holyfield",
+      "tyson gay"
+     ],
+     "explain": "Mike Tyson won the WBC heavyweight title on Nov 22, 1986, in Las Vegas, stopping Trevor Berbick at 20 years old, and remains the youngest world heavyweight champion (Guinness World Records; BoxRec, list updated Sept 11, 2026)."
+    },
+    {
+     "type": "text",
+     "q": "Which American actress starred in Pretty Woman and won a Best Actress Oscar for playing Erin Brockovich?",
+     "answers": [
+      "julia roberts"
+     ],
+     "aliases": [
+      "julie roberts",
+      "julia robert",
+      "julia robarts",
+      "julia roberts",
+      "roberts"
+     ],
+     "wrong": [
+      "julia",
+      "erin brockovich",
+      "pretty woman",
+      "sandra bullock",
+      "meg ryan",
+      "julianne moore",
+      "julia louis dreyfus"
+     ],
+     "explain": "Julia Roberts starred in Pretty Woman (1990) and won the Academy Award for Best Actress for Erin Brockovich at the 73rd Academy Awards in 2001 (Academy of Motion Picture Arts and Sciences)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this hockey star.",
+     "clues": [
+      "He is a Canadian center and longtime captain of the Pittsburgh Penguins.",
+      "He was the first overall pick in 2005 and helped the Penguins win the Stanley Cup in 2009, 2016, and 2017.",
+      "He wears No. 87 and is often called \"Sid the Kid.\""
+     ],
+     "answer": "Sidney Crosby",
+     "accept": [
+      "Sidney Crosby",
+      "Crosby",
+      "Sid Crosby",
+      "Sidney Patrick Crosby",
+      "Sid the Kid",
+      "SidtheKid"
+     ],
+     "wrong": [
+      "sidney",
+      "evgeni malkin",
+      "malkin",
+      "penguins",
+      "pittsburgh",
+      "wayne gretzky",
+      "gretzky"
+     ],
+     "explain": "Sidney Crosby, captain of the Pittsburgh Penguins, was the first overall pick in the 2005 NHL Draft and won the Stanley Cup in 2009, 2016, and 2017 (NHL.com)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué boxeador se convirtió en 1986, a los 20 años, en el campeón de peso pesado más joven de la historia?",
+     "options": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "George Foreman",
+      "Evander Holyfield"
+     ],
+     "a": 0,
+     "answers": [
+      "mike tyson"
+     ],
+     "aliases": [
+      "michael tyson",
+      "michael gerard tyson",
+      "iron mike",
+      "iron mike tyson",
+      "michael tisen",
+      "mike tysen",
+      "tyson"
+     ],
+     "wrong": [
+      "mike",
+      "neil tyson",
+      "neil degrasse tyson",
+      "muhammad ali",
+      "ali",
+      "george foreman",
+      "foreman",
+      "evander holyfield",
+      "holyfield",
+      "tyson gay"
+     ],
+     "explain": "Mike Tyson ganó el título de peso pesado del CMB el 22 de noviembre de 1986, en Las Vegas, al noquear a Trevor Berbick a los 20 años, y sigue siendo el campeón mundial de peso pesado más joven (Guinness World Records; BoxRec, lista actualizada el 11 de septiembre de 2026)."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué actriz estadounidense protagonizó Pretty Woman y ganó el Óscar a mejor actriz por interpretar a Erin Brockovich?",
+     "answers": [
+      "julia roberts"
+     ],
+     "aliases": [
+      "julie roberts",
+      "julia robert",
+      "julia robarts",
+      "roberts",
+      "roberts"
+     ],
+     "wrong": [
+      "julia",
+      "erin brockovich",
+      "pretty woman",
+      "sandra bullock",
+      "meg ryan",
+      "julianne moore",
+      "julia louis dreyfus"
+     ],
+     "explain": "Julia Roberts protagonizó Pretty Woman (1990) y ganó el Óscar a mejor actriz por Erin Brockovich en la 73.ª ceremonia de los Óscar, en 2001 (Academia)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta estrella del hockey.",
+     "clues": [
+      "Es un centro canadiense y capitán de larga data de los Pittsburgh Penguins.",
+      "Fue la primera selección del draft de 2005 y ayudó a los Penguins a ganar la Copa Stanley en 2009, 2016 y 2017.",
+      "Usa el número 87 y a menudo lo llaman \"Sid the Kid\"."
+     ],
+     "answer": "Sidney Crosby",
+     "accept": [
+      "Sidney Crosby",
+      "Crosby",
+      "Sid Crosby",
+      "Sidney Patrick Crosby",
+      "Sid the Kid",
+      "SidtheKid"
+     ],
+     "wrong": [
+      "sidney",
+      "evgeni malkin",
+      "malkin",
+      "penguins",
+      "pittsburgh",
+      "wayne gretzky",
+      "gretzky"
+     ],
+     "explain": "Sidney Crosby, capitán de los Pittsburgh Penguins, fue la primera selección del draft de la NHL de 2005 y ganó la Copa Stanley en 2009, 2016 y 2017 (NHL.com)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which boxer became the youngest heavyweight champ… | typed-answer: Which American actress starred in Pretty Woman an… | reveal-ladder: Sidney Crosby"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordBridge",
+   "poolIndex": 14,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "ROAD",
+     "BUSTER",
+     "BLOCK"
+    ],
+    [
+     "MOUSE",
+     "DOOR",
+     "TRAP"
+    ],
+    [
+     "DUST",
+     "CAKE",
+     "PAN"
+    ],
+    [
+     "SOY",
+     "BAG",
+     "BEAN"
+    ],
+    [
+     "BLOOD",
+     "GUN",
+     "SHOT"
+    ],
+    [
+     "DRIFT",
+     "PECKER",
+     "WOOD"
+    ]
+   ],
+   "es": [
+    [
+     "ROAD",
+     "BUSTER",
+     "BLOCK"
+    ],
+    [
+     "MOUSE",
+     "DOOR",
+     "TRAP"
+    ],
+    [
+     "DUST",
+     "CAKE",
+     "PAN"
+    ],
+    [
+     "SOY",
+     "BAG",
+     "BEAN"
+    ],
+    [
+     "BLOOD",
+     "GUN",
+     "SHOT"
+    ],
+    [
+     "DRIFT",
+     "PECKER",
+     "WOOD"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: ROAD-BUSTER-BLOCK, MOUSE-DOOR-TRAP, DUST-CAKE-PAN, SOY-BAG-BEAN, BLOOD-GUN-SHOT, DRIFT-PECKER-WOOD"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "City Street",
+    "points": 1000,
+    "plan": {
+     "cap": 1000,
+     "dayTotal": null,
+     "diffs": 8,
+     "time": 45000,
+     "find": 100
+    }
+   },
+   "summary": "City Street (1,000)",
+   "slotName": "City Street"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

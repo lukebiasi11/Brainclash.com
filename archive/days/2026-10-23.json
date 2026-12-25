@@ -1,0 +1,646 @@
+{
+ "schema": 1,
+ "date": "2026-10-23",
+ "gameNumber": 1,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 13,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Dubai, UAE",
+      "lat": 25.2,
+      "lon": 55.27
+     },
+     {
+      "name": "Rio de Janeiro, Brazil",
+      "lat": -22.91,
+      "lon": -43.17
+     }
+    ],
+    "mc": {
+     "q": "What is the capital of New Zealand?",
+     "options": [
+      "Auckland",
+      "Queenstown",
+      "Christchurch",
+      "Wellington"
+     ],
+     "a": 3
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Dubai, UAE",
+      "lat": 25.2,
+      "lon": 55.27
+     },
+     {
+      "name": "Rio de Janeiro, Brazil",
+      "lat": -22.91,
+      "lon": -43.17
+     }
+    ],
+    "mc": {
+     "q": "What is the capital of New Zealand?",
+     "options": [
+      "Auckland",
+      "Queenstown",
+      "Christchurch",
+      "Wellington"
+     ],
+     "a": 3
+    }
+   },
+   "summary": "Dubai, UAE + Rio de Janeiro, Brazil"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 13,
+   "format": "two-timelines",
+   "theme": "Companies / Revolutions",
+   "events": [
+    {
+     "emoji": "🚙",
+     "event": "Ford Motor Company founded",
+     "year": 1903
+    },
+    {
+     "emoji": "🏰",
+     "event": "Disney founded",
+     "year": 1923
+    },
+    {
+     "emoji": "🪟",
+     "event": "Microsoft founded",
+     "year": 1975
+    },
+    {
+     "emoji": "🎞️",
+     "event": "Netflix founded",
+     "year": 1997
+    },
+    {
+     "emoji": "⚔️",
+     "event": "English Civil War begins",
+     "year": 1642
+    },
+    {
+     "emoji": "👑",
+     "event": "Glorious Revolution",
+     "year": 1688
+    },
+    {
+     "emoji": "🇭🇹",
+     "event": "Haitian Revolution begins",
+     "year": 1791
+    },
+    {
+     "emoji": "🇲🇽",
+     "event": "Mexican War of Independence begins",
+     "year": 1810
+    },
+    {
+     "emoji": "🔥",
+     "event": "Revolutions of 1848 begin",
+     "year": 1848
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Companies",
+     "events": [
+      [
+       "🚙",
+       "Ford Motor Company founded",
+       1903,
+       "hist-d14-r1-e1"
+      ],
+      [
+       "🏰",
+       "Disney founded",
+       1923,
+       "hist-d14-r1-e2"
+      ],
+      [
+       "🪟",
+       "Microsoft founded",
+       1975,
+       "hist-d14-r1-e3"
+      ],
+      [
+       "🎞️",
+       "Netflix founded",
+       1997,
+       "hist-d14-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Revolutions",
+     "events": [
+      [
+       "⚔️",
+       "English Civil War begins",
+       1642,
+       "hist-d14-r2-e1"
+      ],
+      [
+       "👑",
+       "Glorious Revolution",
+       1688,
+       "hist-d14-r2-e2"
+      ],
+      [
+       "🇭🇹",
+       "Haitian Revolution begins",
+       1791,
+       "hist-d14-r2-e3"
+      ],
+      [
+       "🇲🇽",
+       "Mexican War of Independence begins",
+       1810,
+       "hist-d14-r2-e4"
+      ],
+      [
+       "🔥",
+       "Revolutions of 1848 begin",
+       1848,
+       "hist-d14-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Companies",
+     "events": [
+      [
+       "🚙",
+       "Ford Motor Company founded",
+       1903,
+       "hist-d14-r1-e1"
+      ],
+      [
+       "🏰",
+       "Disney founded",
+       1923,
+       "hist-d14-r1-e2"
+      ],
+      [
+       "🪟",
+       "Microsoft founded",
+       1975,
+       "hist-d14-r1-e3"
+      ],
+      [
+       "🎞️",
+       "Netflix founded",
+       1997,
+       "hist-d14-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Revolutions",
+     "events": [
+      [
+       "⚔️",
+       "English Civil War begins",
+       1642,
+       "hist-d14-r2-e1"
+      ],
+      [
+       "👑",
+       "Glorious Revolution",
+       1688,
+       "hist-d14-r2-e2"
+      ],
+      [
+       "🇭🇹",
+       "Haitian Revolution begins",
+       1791,
+       "hist-d14-r2-e3"
+      ],
+      [
+       "🇲🇽",
+       "Mexican War of Independence begins",
+       1810,
+       "hist-d14-r2-e4"
+      ],
+      [
+       "🔥",
+       "Revolutions of 1848 begin",
+       1848,
+       "hist-d14-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Companies: Ford Motor Company founded 1903; Disney founded 1923; Microsoft founded 1975; Netflix founded 1997 || Revolutions: English Civil War begins 1642; Glorious Revolution 1688; Haitian Revolution begins 1791; Mexican War of Independence begins 1810;…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 13,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "How many rings are on the Olympic flag?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Logo clue: NFL team with three four-pointed star shapes (hypocycloids…"
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Bob Beamon's famous 1968 Olympic long jump happened in which city?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏅",
+     "img": "sports-d14-q1",
+     "q": "How many rings are on the Olympic flag?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d14-q2",
+     "q": "Logo clue: NFL team with three four-pointed star shapes (hypocycloids) on one side of the helmet, plays in Pittsburgh.",
+     "answers": [
+      "pittsburgh steelers",
+      "steelers"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🦘",
+     "img": "sports-d14-q3",
+     "q": "Bob Beamon's famous 1968 Olympic long jump happened in which city?",
+     "answers": [
+      "mexico city"
+     ],
+     "noSurname": true,
+     "aliases": [
+      "ciudad de mexico",
+      "cdmx"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏅",
+     "img": "sports-d14-q1",
+     "q": "How many rings are on the Olympic flag?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 1
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d14-q2",
+     "q": "Logo clue: NFL team with three four-pointed star shapes (hypocycloids) on one side of the helmet, plays in Pittsburgh.",
+     "answers": [
+      "pittsburgh steelers",
+      "steelers"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🦘",
+     "img": "sports-d14-q3",
+     "q": "Bob Beamon's famous 1968 Olympic long jump happened in which city?",
+     "answers": [
+      "mexico city"
+     ],
+     "noSurname": true,
+     "aliases": [
+      "ciudad de mexico",
+      "cdmx"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: How many rings are on the Olympic flag? | typed-answer: Logo clue: NFL team with three four-pointed star… | typed-answer: Bob Beamon's famous 1968 Olympic long jump happen…"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "anagram",
+   "poolIndex": 2,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "GARDEN",
+    "valid": [
+     "danger",
+     "gander",
+     "garden",
+     "ranged",
+     "anger",
+     "grade",
+     "grand",
+     "raged",
+     "range",
+     "redan",
+     "regna",
+     "aged",
+     "ager",
+     "dang",
+     "dare",
+     "darn",
+     "dean",
+     "dear",
+     "drag",
+     "dreg",
+     "earn",
+     "egad",
+     "gaed",
+     "gaen",
+     "gane",
+     "gear",
+     "gnar",
+     "grad",
+     "gran",
+     "nard",
+     "near",
+     "nerd",
+     "rage",
+     "rand",
+     "rang",
+     "read",
+     "rend",
+     "age",
+     "and",
+     "ane",
+     "are",
+     "dag",
+     "den",
+     "ear",
+     "end",
+     "eng",
+     "era",
+     "erg",
+     "ern",
+     "gad",
+     "gae",
+     "gan",
+     "gar",
+     "ged",
+     "gen",
+     "nae",
+     "nag",
+     "rad",
+     "rag",
+     "ran",
+     "red",
+     "reg"
+    ],
+    "common": [
+     "danger",
+     "garden",
+     "anger",
+     "grade",
+     "grand",
+     "range",
+     "aged",
+     "dare",
+     "dean",
+     "dear",
+     "drag",
+     "earn",
+     "gear",
+     "grad",
+     "near",
+     "rage",
+     "rand",
+     "read",
+     "age",
+     "and",
+     "are",
+     "den",
+     "ear",
+     "end",
+     "era",
+     "ran",
+     "red"
+    ]
+   },
+   "es": {
+    "letters": "GARDEN",
+    "valid": [
+     "danger",
+     "gander",
+     "garden",
+     "ranged",
+     "anger",
+     "grade",
+     "grand",
+     "raged",
+     "range",
+     "redan",
+     "regna",
+     "aged",
+     "ager",
+     "dang",
+     "dare",
+     "darn",
+     "dean",
+     "dear",
+     "drag",
+     "dreg",
+     "earn",
+     "egad",
+     "gaed",
+     "gaen",
+     "gane",
+     "gear",
+     "gnar",
+     "grad",
+     "gran",
+     "nard",
+     "near",
+     "nerd",
+     "rage",
+     "rand",
+     "rang",
+     "read",
+     "rend",
+     "age",
+     "and",
+     "ane",
+     "are",
+     "dag",
+     "den",
+     "ear",
+     "end",
+     "eng",
+     "era",
+     "erg",
+     "ern",
+     "gad",
+     "gae",
+     "gan",
+     "gar",
+     "ged",
+     "gen",
+     "nae",
+     "nag",
+     "rad",
+     "rag",
+     "ran",
+     "red",
+     "reg"
+    ],
+    "common": [
+     "danger",
+     "garden",
+     "anger",
+     "grade",
+     "grand",
+     "range",
+     "aged",
+     "dare",
+     "dean",
+     "dear",
+     "drag",
+     "earn",
+     "gear",
+     "grad",
+     "near",
+     "rage",
+     "rand",
+     "read",
+     "age",
+     "and",
+     "are",
+     "den",
+     "ear",
+     "end",
+     "era",
+     "ran",
+     "red"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters GARDEN"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 3,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "math",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "guess",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "You buy a bike for $60, sell it for $70, buy it back for $80 and sell it again for $90. How much profit did you make overall, in dollars?",
+     "answers": [
+      "20",
+      "$20",
+      "20 dollars"
+     ],
+     "wrong": [
+      "10",
+      "$10"
+     ],
+     "explain": "−60 + 70 − 80 + 90 = +20"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many minutes are in a (non-leap) year?",
+     "answer": 525600,
+     "unit": "minutes",
+     "explain": "365 × 24 × 60 = 525,600 (yes, like the song from Rent)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "You buy a bike for $60, sell it for $70, buy it back for $80 and sell it again for $90. How much profit did you make overall, in dollars?",
+     "answers": [
+      "20",
+      "$20",
+      "20 dollars"
+     ],
+     "wrong": [
+      "10",
+      "$10"
+     ],
+     "explain": "−60 + 70 − 80 + 90 = +20"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many minutes are in a (non-leap) year?",
+     "answer": 525600,
+     "unit": "minutes",
+     "explain": "365 × 24 × 60 = 525,600 (yes, like the song from Rent)"
+    }
+   ],
+   "summary": "Brain Teaser pool #3: math: You buy a bike for $60, sell it for $70, buy it back f… | guesstimate: Guesstimate: how many minutes are in a (non-leap) year?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "medium",
+ "notes": [
+  "Launch week before the first commit in this repo (2026-10-27): resolved from the FROZEN as-played schedule in app.js and the current text of those pool entries; the as-aired text could not be diffed against history."
+ ]
+}

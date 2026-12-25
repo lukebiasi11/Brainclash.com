@@ -1,0 +1,527 @@
+{
+ "schema": 1,
+ "date": "2026-12-01",
+ "gameNumber": 40,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 67,
+  "history": 68,
+  "sports": 66,
+  "oddOneOut": 13
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 67,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Yosemite National Park, California, USA",
+      "lat": 37.743,
+      "lon": -119.576
+     },
+     {
+      "name": "Santorini, Greece",
+      "lat": 36.42,
+      "lon": 25.432
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Parque Nacional de Yosemite, California, EE. UU.",
+      "lat": 37.743,
+      "lon": -119.576
+     },
+     {
+      "name": "Santorini, Grecia",
+      "lat": 36.42,
+      "lon": 25.432
+     }
+    ]
+   },
+   "summary": "Yosemite National Park, California, USA + Santorini, Greece"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 68,
+   "format": "timeline-5",
+   "theme": "From a rock opera to a streaming smash",
+   "events": [
+    {
+     "emoji": "🎤",
+     "event": "Queen's \"Bohemian Rhapsody\" is released",
+     "year": 1975
+    },
+    {
+     "emoji": "📺",
+     "event": "Seinfeld premieres",
+     "year": 1989
+    },
+    {
+     "emoji": "🕶️",
+     "event": "The Matrix hits theaters",
+     "year": 1999
+    },
+    {
+     "emoji": "🧪",
+     "event": "Breaking Bad premieres",
+     "year": 2008
+    },
+    {
+     "emoji": "🚲",
+     "event": "Stranger Things premieres on Netflix",
+     "year": 2016
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "From a rock opera to a streaming smash",
+    "events": [
+     [
+      "🎤",
+      "Queen's \"Bohemian Rhapsody\" is released",
+      1975
+     ],
+     [
+      "📺",
+      "Seinfeld premieres",
+      1989
+     ],
+     [
+      "🕶️",
+      "The Matrix hits theaters",
+      1999
+     ],
+     [
+      "🧪",
+      "Breaking Bad premieres",
+      2008
+     ],
+     [
+      "🚲",
+      "Stranger Things premieres on Netflix",
+      2016
+     ]
+    ],
+    "explain": "Queen released \"Bohemian Rhapsody\" as a single on Oct 31, 1975 (Official Charts; Billboard). Seinfeld's pilot aired on NBC on July 5, 1989 (Paley Center; Library of Congress). The Matrix opened in the US on March 31, 1999 (AFI Catalog; HISTORY.com). Breaking Bad premiered on AMC on Jan 20, 2008 (AMC). Stranger Things premiered on Netflix on July 15, 2016 (Netflix Tudum; Entertainment Weekly)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De una ópera rock a un éxito en streaming",
+    "events": [
+     [
+      "🎤",
+      "Sale \"Bohemian Rhapsody\" de Queen",
+      1975
+     ],
+     [
+      "📺",
+      "Se estrena Seinfeld",
+      1989
+     ],
+     [
+      "🕶️",
+      "The Matrix llega a los cines",
+      1999
+     ],
+     [
+      "🧪",
+      "Se estrena Breaking Bad",
+      2008
+     ],
+     [
+      "🚲",
+      "Se estrena Stranger Things en Netflix",
+      2016
+     ]
+    ],
+    "explain": "Queen lanzó \"Bohemian Rhapsody\" como sencillo el 31 de octubre de 1975 (Official Charts; Billboard). El episodio piloto de Seinfeld se emitió en NBC el 5 de julio de 1989 (Paley Center; Biblioteca del Congreso). The Matrix se estrenó en EE. UU. el 31 de marzo de 1999 (catálogo AFI; HISTORY.com). Breaking Bad se estrenó en AMC el 20 de enero de 2008 (AMC). Stranger Things se estrenó en Netflix el 15 de julio de 2016 (Netflix Tudum; Entertainment Weekly)."
+   },
+   "summary": "From a rock opera to a streaming smash: Queen's \"Bohemian Rhapsody\" is released 1975; Seinfeld premieres 1989; The Matrix hits theaters 1999; Breaking Bad premieres 2008; Stranger Things premieres on Netflix 2016"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 66,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which baseball star won American League MVP in 2023 and National Leag…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which British singer released the 2011 smash album \"21,\" with the hit…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Denzel Washington"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which baseball star won American League MVP in 2023 and National League MVP in 2024, and is famous as a two-way pitcher and hitter?",
+     "options": [
+      "Shohei Ohtani",
+      "Mike Trout",
+      "Aaron Judge",
+      "Mookie Betts"
+     ],
+     "a": 0,
+     "explain": "Shohei Ohtani won the AL MVP in 2023 with the Angels and the NL MVP in 2024 with the Dodgers, both unanimously (BBWAA; MLB.com). He is famous as a two-way pitcher and hitter."
+    },
+    {
+     "type": "text",
+     "q": "Which British singer released the 2011 smash album \"21,\" with the hits \"Rolling in the Deep\" and \"Someone Like You\"?",
+     "answers": [
+      "adele",
+      "adele adkins"
+     ],
+     "aliases": [
+      "adele laurie blue adkins",
+      "adele addkins",
+      "adel"
+     ],
+     "exactOnly": [
+      "adele"
+     ],
+     "wrong": [
+      "dua lipa",
+      "beyonce",
+      "beyoncé",
+      "lady gaga",
+      "rihanna",
+      "taylor swift",
+      "amy winehouse",
+      "sade",
+      "21"
+     ],
+     "explain": "Adele's album \"21\" was released on Jan 24, 2011 and includes \"Rolling in the Deep\" and \"Someone Like You\" (Official Charts; XL Recordings)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this actor.",
+     "clues": [
+      "He is an American actor who has won two Academy Awards, including Best Actor for playing a crooked LAPD detective.",
+      "He starred in Malcolm X, Remember the Titans, and The Equalizer.",
+      "His first name is Denzel."
+     ],
+     "answer": "Denzel Washington",
+     "accept": [
+      "Denzel Washington",
+      "Denzel",
+      "Denzell Washington",
+      "Denzel Wasington",
+      "Denzil Washington",
+      "Denzel Washinton"
+     ],
+     "wrong": [
+      "will smith",
+      "morgan freeman",
+      "samuel l jackson",
+      "samuel l. jackson",
+      "denzel ward",
+      "washington",
+      "george washington",
+      "training day",
+      "the equalizer",
+      "malcolm x",
+      "idris elba"
+     ],
+     "explain": "Denzel Washington won the Academy Award for Best Actor for Training Day (2002 Oscars) and also starred in Malcolm X, Remember the Titans, and The Equalizer (Academy of Motion Picture Arts and Sciences)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué estrella del béisbol ganó el MVP de la Liga Americana en 2023 y el MVP de la Liga Nacional en 2024, y es famoso como lanzador y bateador a la vez?",
+     "options": [
+      "Shohei Ohtani",
+      "Mike Trout",
+      "Aaron Judge",
+      "Mookie Betts"
+     ],
+     "a": 0,
+     "explain": "Shohei Ohtani ganó el MVP de la Liga Americana en 2023 con los Angels y el MVP de la Liga Nacional en 2024 con los Dodgers, ambos por unanimidad (BBWAA; MLB.com). Es famoso como lanzador y bateador a la vez."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué cantante británica lanzó en 2011 el exitoso álbum \"21\", con los éxitos \"Rolling in the Deep\" y \"Someone Like You\"?",
+     "answers": [
+      "adele",
+      "adele adkins"
+     ],
+     "aliases": [
+      "adele laurie blue adkins",
+      "adele addkins",
+      "adel"
+     ],
+     "exactOnly": [
+      "adele"
+     ],
+     "wrong": [
+      "dua lipa",
+      "beyonce",
+      "beyoncé",
+      "lady gaga",
+      "rihanna",
+      "taylor swift",
+      "amy winehouse",
+      "sade",
+      "21"
+     ],
+     "explain": "El álbum \"21\" de Adele salió el 24 de enero de 2011 e incluye \"Rolling in the Deep\" y \"Someone Like You\" (Official Charts; XL Recordings)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a este actor.",
+     "clues": [
+      "Es un actor estadounidense que ha ganado dos Óscar, entre ellos el de mejor actor por interpretar a un detective corrupto de la policía de Los Ángeles.",
+      "Protagonizó Malcolm X, Remember the Titans y The Equalizer.",
+      "Su nombre de pila es Denzel."
+     ],
+     "answer": "Denzel Washington",
+     "accept": [
+      "Denzel Washington",
+      "Denzel",
+      "Denzell Washington",
+      "Denzel Wasington",
+      "Denzil Washington",
+      "Denzel Washinton"
+     ],
+     "wrong": [
+      "will smith",
+      "morgan freeman",
+      "samuel l jackson",
+      "samuel l. jackson",
+      "denzel ward",
+      "washington",
+      "george washington",
+      "training day",
+      "the equalizer",
+      "malcolm x",
+      "idris elba"
+     ],
+     "explain": "Denzel Washington ganó el Óscar a mejor actor por Training Day (Oscars de 2002) y también protagonizó Malcolm X, Remember the Titans y The Equalizer (Academia de Artes y Ciencias Cinematográficas)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which baseball star won American League MVP in 20… | typed-answer: Which British singer released the 2011 smash albu… | reveal-ladder: Denzel Washington"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "oddOneOut",
+   "poolIndex": 13,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Cheetah",
+      "Hyena",
+      "Leopard",
+      "Jaguar"
+     ],
+     "odd": 1,
+     "why": "A hyena isn't a big cat; the others are all in the cat family"
+    },
+    {
+     "words": [
+      "Latte",
+      "Espresso",
+      "Cappuccino",
+      "Smoothie"
+     ],
+     "odd": 3,
+     "why": "A smoothie isn't a coffee drink"
+    },
+    {
+     "words": [
+      "Atom",
+      "Neutron",
+      "Proton",
+      "Electron"
+     ],
+     "odd": 0,
+     "why": "An atom isn't a subatomic particle; it is made of the other three"
+    },
+    {
+     "words": [
+      "Fedora",
+      "Beret",
+      "Scarf",
+      "Beanie"
+     ],
+     "odd": 2,
+     "why": "A scarf isn't a hat"
+    },
+    {
+     "words": [
+      "Brie",
+      "Sourdough",
+      "Cheddar",
+      "Gouda"
+     ],
+     "odd": 1,
+     "why": "Sourdough is a bread; the others are cheeses"
+    },
+    {
+     "words": [
+      "Square",
+      "Rectangle",
+      "Triangle",
+      "Cube"
+     ],
+     "odd": 3,
+     "why": "A cube is three-dimensional; the others are flat shapes"
+    },
+    {
+     "words": [
+      "Boeing",
+      "Chevrolet",
+      "Ford",
+      "Toyota"
+     ],
+     "odd": 0,
+     "why": "Boeing makes airplanes, not cars"
+    },
+    {
+     "words": [
+      "Poached",
+      "Fried",
+      "Toasted",
+      "Scrambled"
+     ],
+     "odd": 2,
+     "prompt": "Which is not a way to cook eggs?",
+     "why": "Toasted isn't a way to cook eggs; the others are"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Guepardo",
+      "Hiena",
+      "Leopardo",
+      "Jaguar"
+     ],
+     "odd": 1,
+     "why": "La hiena no es un gran felino; los demás sí pertenecen a la familia de los gatos"
+    },
+    {
+     "words": [
+      "Latte",
+      "Espresso",
+      "Capuchino",
+      "Batido"
+     ],
+     "odd": 3,
+     "why": "El batido no es una bebida de café"
+    },
+    {
+     "words": [
+      "Átomo",
+      "Neutrón",
+      "Protón",
+      "Electrón"
+     ],
+     "odd": 0,
+     "why": "El átomo no es una partícula subatómica; está formado por las otras tres"
+    },
+    {
+     "words": [
+      "Fedora",
+      "Boina",
+      "Bufanda",
+      "Gorro"
+     ],
+     "odd": 2,
+     "why": "La bufanda no es un sombrero"
+    },
+    {
+     "words": [
+      "Brie",
+      "Masa madre",
+      "Cheddar",
+      "Gouda"
+     ],
+     "odd": 1,
+     "why": "La masa madre es un pan; los demás son quesos"
+    },
+    {
+     "words": [
+      "Cuadrado",
+      "Rectángulo",
+      "Triángulo",
+      "Cubo"
+     ],
+     "odd": 3,
+     "why": "El cubo es tridimensional; los demás son formas planas"
+    },
+    {
+     "words": [
+      "Boeing",
+      "Chevrolet",
+      "Ford",
+      "Toyota"
+     ],
+     "odd": 0,
+     "why": "Boeing fabrica aviones, no coches"
+    },
+    {
+     "words": [
+      "Escalfado",
+      "Frito",
+      "Tostado",
+      "Revuelto"
+     ],
+     "odd": 2,
+     "prompt": "¿Cuál no es una forma de cocinar huevos?",
+     "why": "Tostado no es una forma de cocinar huevos; las demás sí lo son"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Hyena, Smoothie, Atom, Scarf, Sourdough, Cube, Boeing, Toasted (odd ones)"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Memory Match",
+    "points": 1000,
+    "plan": {
+     "cap": 1000,
+     "dayTotal": null,
+     "pairs": 8,
+     "time": 60000
+    }
+   },
+   "summary": "Memory Match (1,000)",
+   "slotName": "Memory Match"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

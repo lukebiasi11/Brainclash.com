@@ -1,0 +1,764 @@
+{
+ "schema": 1,
+ "date": "2026-11-21",
+ "gameNumber": 30,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 58,
+  "history": 58,
+  "sports": 54,
+  "thinkFast": 61,
+  "oddOneOut": 12
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 58,
+   "format": "pins+pair",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Land's End, England",
+      "lat": 50.07,
+      "lon": -5.71
+     },
+     {
+      "name": "Cancún, Mexico",
+      "lat": 21.16,
+      "lon": -86.85
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": {
+      "en": "Which is taller?",
+      "es": "¿Cuál es más alto?"
+     },
+     "rounds": [
+      {
+       "left": {
+        "en": "An African elephant",
+        "es": "Un elefante africano"
+       },
+       "right": {
+        "en": "A giraffe",
+        "es": "Una jirafa"
+       },
+       "correct": "right",
+       "note": "The giraffe is the tallest living land animal; an elephant's shoulder height is about 3 to 3.4 m."
+      },
+      {
+       "left": {
+        "en": "A basketball hoop (rim)",
+        "es": "Un aro de baloncesto"
+       },
+       "right": {
+        "en": "A men's volleyball net (top)",
+        "es": "La red de voleibol masculino (borde superior)"
+       },
+       "correct": "left",
+       "note": "A basketball rim is 10 feet (3.05 m) above the court. The top of a men's volleyball net is 2.43 m."
+      },
+      {
+       "left": {
+        "en": "One World Trade Center",
+        "es": "El One World Trade Center"
+       },
+       "right": {
+        "en": "The Christ the Redeemer statue",
+        "es": "La estatua del Cristo Redentor"
+       },
+       "correct": "left",
+       "note": "One World Trade Center: 541 m (1,776 ft). Christ the Redeemer: a 30 m statue on an 8 m pedestal."
+      },
+      {
+       "left": {
+        "en": "Mount Whitney",
+        "es": "El monte Whitney"
+       },
+       "right": {
+        "en": "Denali",
+        "es": "Denali"
+       },
+       "correct": "right",
+       "note": "Denali 6,190 m vs Mount Whitney 4,421 m."
+      },
+      {
+       "left": {
+        "en": "Tokyo Skytree",
+        "es": "La Tokyo Skytree"
+       },
+       "right": {
+        "en": "The CN Tower",
+        "es": "La Torre CN"
+       },
+       "correct": "left",
+       "note": "Tokyo Skytree 634 m vs CN Tower 553 m."
+      }
+     ],
+     "explain": "Heights from Wikipedia. Mountains are compared by height above sea level."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Land's End, Inglaterra",
+      "lat": 50.07,
+      "lon": -5.71
+     },
+     {
+      "name": "Cancún, Mexico",
+      "lat": 21.16,
+      "lon": -86.85
+     }
+    ],
+    "pair": {
+     "type": "pair",
+     "prompt": "¿Cuál es más alto?",
+     "rounds": [
+      {
+       "left": "Un elefante africano",
+       "right": "Una jirafa",
+       "correct": "right",
+       "note": "The giraffe is the tallest living land animal; an elephant's shoulder height is about 3 to 3.4 m."
+      },
+      {
+       "left": "Un aro de baloncesto",
+       "right": "La red de voleibol masculino (borde superior)",
+       "correct": "left",
+       "note": "A basketball rim is 10 feet (3.05 m) above the court. The top of a men's volleyball net is 2.43 m."
+      },
+      {
+       "left": "El One World Trade Center",
+       "right": "La estatua del Cristo Redentor",
+       "correct": "left",
+       "note": "One World Trade Center: 541 m (1,776 ft). Christ the Redeemer: a 30 m statue on an 8 m pedestal."
+      },
+      {
+       "left": "El monte Whitney",
+       "right": "Denali",
+       "correct": "right",
+       "note": "Denali 6,190 m vs Mount Whitney 4,421 m."
+      },
+      {
+       "left": "La Tokyo Skytree",
+       "right": "La Torre CN",
+       "correct": "left",
+       "note": "Tokyo Skytree 634 m vs CN Tower 553 m."
+      }
+     ],
+     "explain": "Heights from Wikipedia. Mountains are compared by height above sea level."
+    }
+   },
+   "summary": "Land's End, England + Cancún, Mexico"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 58,
+   "format": "two-timelines",
+   "theme": "Time capsule / Toys and gadgets",
+   "events": [
+    {
+     "emoji": "🥤",
+     "event": "The soft drink Dr Pepper is first sold",
+     "year": 1885
+    },
+    {
+     "emoji": "🍪",
+     "event": "Ruth Wakefield's Toll House cookie recipe appears in her cookbook",
+     "year": 1938
+    },
+    {
+     "emoji": "📼",
+     "event": "VHS video recorders go on sale in the United States",
+     "year": 1977
+    },
+    {
+     "emoji": "🟩",
+     "event": "The word game Wordle is released and goes viral",
+     "year": 2021
+    },
+    {
+     "emoji": "🥔",
+     "event": "Mr. Potato Head goes on sale",
+     "year": 1952
+    },
+    {
+     "emoji": "🏎️",
+     "event": "Mattel introduces Hot Wheels",
+     "year": 1968
+    },
+    {
+     "emoji": "🎎",
+     "event": "Coleco produces the first Cabbage Patch Kids dolls",
+     "year": 1982
+    },
+    {
+     "emoji": "🦉",
+     "event": "Furby is released",
+     "year": 1998
+    },
+    {
+     "emoji": "🕹️",
+     "event": "Nintendo Switch is released",
+     "year": 2017
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Time capsule",
+     "events": [
+      [
+       "🥤",
+       "The soft drink Dr Pepper is first sold",
+       1885
+      ],
+      [
+       "🍪",
+       "Ruth Wakefield's Toll House cookie recipe appears in her cookbook",
+       1938
+      ],
+      [
+       "📼",
+       "VHS video recorders go on sale in the United States",
+       1977
+      ],
+      [
+       "🟩",
+       "The word game Wordle is released and goes viral",
+       2021
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Toys and gadgets",
+     "events": [
+      [
+       "🥔",
+       "Mr. Potato Head goes on sale",
+       1952
+      ],
+      [
+       "🏎️",
+       "Mattel introduces Hot Wheels",
+       1968
+      ],
+      [
+       "🎎",
+       "Coleco produces the first Cabbage Patch Kids dolls",
+       1982
+      ],
+      [
+       "🦉",
+       "Furby is released",
+       1998
+      ],
+      [
+       "🕹️",
+       "Nintendo Switch is released",
+       2017
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Cápsula del tiempo",
+     "events": [
+      [
+       "🥤",
+       "El refresco Dr Pepper sale a la venta por primera vez",
+       1885
+      ],
+      [
+       "🍪",
+       "La receta de galletas Toll House de Ruth Wakefield aparece en su libro de cocina",
+       1938
+      ],
+      [
+       "📼",
+       "Las videocaseteras VHS salen a la venta en Estados Unidos",
+       1977
+      ],
+      [
+       "🟩",
+       "Se lanza el juego de palabras Wordle y se vuelve viral",
+       2021
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Juguetes y aparatos",
+     "events": [
+      [
+       "🥔",
+       "El Sr. Cara de Papa sale a la venta",
+       1952
+      ],
+      [
+       "🏎️",
+       "Mattel presenta Hot Wheels",
+       1968
+      ],
+      [
+       "🎎",
+       "Coleco produce las primeras muñecas Cabbage Patch Kids",
+       1982
+      ],
+      [
+       "🦉",
+       "Sale a la venta el Furby",
+       1998
+      ],
+      [
+       "🕹️",
+       "Sale a la venta la Nintendo Switch",
+       2017
+      ]
+     ]
+    }
+   },
+   "summary": "Time capsule: The soft drink Dr Pepper is first sold 1885; Ruth Wakefield's Toll House cookie recipe appears in her cookbook 1938; VHS video re… || Toys and gadgets: Mr. Potato Head goes on sale 1952; Mattel introduces Hot Wheels 1968; Coleco produces the first Cabbage Patch Kids dolls 1982; Fu…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 54,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "In the hit TV show \"Ted Lasso,\" an American football coach is hired t…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Kevin Durant"
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Put the three Triple Crown horse races in the order they ar…"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "In the hit TV show \"Ted Lasso,\" an American football coach is hired to coach which sport in England?",
+     "options": [
+      "Soccer",
+      "Rugby",
+      "Cricket",
+      "Ice hockey"
+     ],
+     "a": 0,
+     "explain": "Ted Lasso coaches A.F.C. Richmond, an English soccer (football) club."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this NBA star.",
+     "clues": [
+      "He was the second overall pick in the 2007 NBA draft after one season at Texas.",
+      "He won NBA Finals MVP in both 2017 and 2018 with the Golden State Warriors.",
+      "He won the 2014 NBA MVP award and has four Olympic gold medals with Team USA."
+     ],
+     "answer": "Kevin Durant",
+     "accept": [
+      "Kevin Durant",
+      "Durant",
+      "Kevin",
+      "Kevin Wayne Durant",
+      "Kevin Durrant",
+      "Kevin Durent",
+      "Durrant",
+      "KD"
+     ],
+     "explain": "Durant went No. 2 in 2007, won Finals MVP in 2017 and 2018 with Golden State, won the 2014 MVP award, and has four Olympic golds (2012, 2016, 2020, 2024).",
+     "exactOnly": [
+      "Kevin",
+      "KD"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put the three Triple Crown horse races in the order they are run each spring.",
+     "items": [
+      "Kentucky Derby",
+      "Preakness Stakes",
+      "Belmont Stakes"
+     ],
+     "explain": "The Kentucky Derby is run first, then the Preakness Stakes, then the Belmont Stakes.",
+     "hint": {
+      "en": "Drag the races into the order they are run, first race at the top.",
+      "es": "Arrastra las carreras en el orden en que se corren, la primera arriba."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "In the hit TV show \"Ted Lasso,\" an American football coach is hired to coach which sport in England?",
+     "options": [
+      "Soccer",
+      "Rugby",
+      "Cricket",
+      "Ice hockey"
+     ],
+     "a": 0,
+     "explain": "Ted Lasso coaches A.F.C. Richmond, an English soccer (football) club."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this NBA star.",
+     "clues": [
+      "He was the second overall pick in the 2007 NBA draft after one season at Texas.",
+      "He won NBA Finals MVP in both 2017 and 2018 with the Golden State Warriors.",
+      "He won the 2014 NBA MVP award and has four Olympic gold medals with Team USA."
+     ],
+     "answer": "Kevin Durant",
+     "accept": [
+      "Kevin Durant",
+      "Durant",
+      "Kevin",
+      "Kevin Wayne Durant",
+      "Kevin Durrant",
+      "Kevin Durent",
+      "Durrant",
+      "KD"
+     ],
+     "explain": "Durant went No. 2 in 2007, won Finals MVP in 2017 and 2018 with Golden State, won the 2014 MVP award, and has four Olympic golds (2012, 2016, 2020, 2024).",
+     "exactOnly": [
+      "Kevin",
+      "KD"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put the three Triple Crown horse races in the order they are run each spring.",
+     "items": [
+      "Kentucky Derby",
+      "Preakness Stakes",
+      "Belmont Stakes"
+     ],
+     "explain": "The Kentucky Derby is run first, then the Preakness Stakes, then the Belmont Stakes.",
+     "hint": "Arrastra las carreras en el orden en que se corren, la primera arriba."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: In the hit TV show \"Ted Lasso,\" an American footb… | reveal-ladder: Kevin Durant | team-path-order: Put the three Triple Crown horse races in the ord…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "oddOneOut",
+   "poolIndex": 12,
+   "game": "Imposter",
+   "gameId": "odd",
+   "en": [
+    {
+     "words": [
+      "Dawn",
+      "Equinox",
+      "Noon",
+      "Dusk"
+     ],
+     "odd": 1,
+     "why": "An equinox is a date in the year; the others are times of day"
+    },
+    {
+     "words": [
+      "Velvet",
+      "Corduroy",
+      "Tweed",
+      "Saffron"
+     ],
+     "odd": 3,
+     "why": "Saffron is a spice; the others are fabrics"
+    },
+    {
+     "words": [
+      "Spade",
+      "Shovel",
+      "Rake",
+      "Thimble"
+     ],
+     "odd": 3,
+     "why": "A thimble is a sewing tool; the others are garden tools"
+    },
+    {
+     "words": [
+      "Marinate",
+      "Boil",
+      "Blanch",
+      "Poach"
+     ],
+     "odd": 0,
+     "why": "Marinate uses no heat; the others cook food in hot liquid"
+    },
+    {
+     "words": [
+      "Dictionary",
+      "Thesaurus",
+      "Encyclopedia",
+      "Kaleidoscope"
+     ],
+     "odd": 3,
+     "why": "A kaleidoscope is a toy; the others are reference books"
+    },
+    {
+     "words": [
+      "Jefferson",
+      "Hamilton",
+      "Madison",
+      "Monroe"
+     ],
+     "odd": 1,
+     "why": "Alexander Hamilton was never president; the others were"
+    },
+    {
+     "words": [
+      "Thermometer",
+      "Telescope",
+      "Barometer",
+      "Anemometer"
+     ],
+     "odd": 1,
+     "why": "A telescope views stars; the others measure the weather"
+    },
+    {
+     "words": [
+      "Caterpillar",
+      "Maggot",
+      "Grub",
+      "Butterfly"
+     ],
+     "odd": 3,
+     "why": "A butterfly is an adult insect; the others are larvae"
+    }
+   ],
+   "es": [
+    {
+     "words": [
+      "Dawn",
+      "Equinox",
+      "Noon",
+      "Dusk"
+     ],
+     "odd": 1,
+     "why": "An equinox is a date in the year; the others are times of day"
+    },
+    {
+     "words": [
+      "Velvet",
+      "Corduroy",
+      "Tweed",
+      "Saffron"
+     ],
+     "odd": 3,
+     "why": "Saffron is a spice; the others are fabrics"
+    },
+    {
+     "words": [
+      "Spade",
+      "Shovel",
+      "Rake",
+      "Thimble"
+     ],
+     "odd": 3,
+     "why": "A thimble is a sewing tool; the others are garden tools"
+    },
+    {
+     "words": [
+      "Marinate",
+      "Boil",
+      "Blanch",
+      "Poach"
+     ],
+     "odd": 0,
+     "why": "Marinate uses no heat; the others cook food in hot liquid"
+    },
+    {
+     "words": [
+      "Dictionary",
+      "Thesaurus",
+      "Encyclopedia",
+      "Kaleidoscope"
+     ],
+     "odd": 3,
+     "why": "A kaleidoscope is a toy; the others are reference books"
+    },
+    {
+     "words": [
+      "Jefferson",
+      "Hamilton",
+      "Madison",
+      "Monroe"
+     ],
+     "odd": 1,
+     "why": "Alexander Hamilton was never president; the others were"
+    },
+    {
+     "words": [
+      "Thermometer",
+      "Telescope",
+      "Barometer",
+      "Anemometer"
+     ],
+     "odd": 1,
+     "why": "A telescope views stars; the others measure the weather"
+    },
+    {
+     "words": [
+      "Caterpillar",
+      "Maggot",
+      "Grub",
+      "Butterfly"
+     ],
+     "odd": 3,
+     "why": "A butterfly is an adult insect; the others are larvae"
+    }
+   ],
+   "esSameAsEn": false,
+   "summary": "Imposter: Equinox, Saffron, Thimble, Marinate, Kaleidoscope, Hamilton, Telescope, Butterfly (odd ones)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 61,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "cat": null
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "Two friends played five games of checkers. Each of them won the same number of games, and none of the games ended in a tie, and every game was played to the end. How is that possible?",
+     "options": [
+      "One game was never finished",
+      "They weren't playing against each other",
+      "One of them won a game twice",
+      "They switched sides halfway through"
+     ],
+     "a": 1,
+     "explain": "They each played other opponents, not each other. Five games can't split evenly between two players with no ties, so the two friends can't have been playing one another."
+    },
+    {
+     "kind": "riddle",
+     "q": "It was given to you for free, it belongs only to you, and you never lose it, yet other people use it far more often than you do. What is it?",
+     "answers": [
+      "your name",
+      "name",
+      "my name",
+      "a name",
+      "tu nombre",
+      "nombre",
+      "mi nombre",
+      "el nombre"
+     ],
+     "aliases": [
+      "ur name",
+      "one's name",
+      "your first name",
+      "first name",
+      "the name",
+      "names",
+      "su nombre",
+      "un nombre",
+      "tu nombre propio"
+     ],
+     "wrong": [
+      "phone number",
+      "address",
+      "birthday",
+      "número de teléfono",
+      "dirección",
+      "cumpleaños"
+     ],
+     "explain": "Your name. Your parents gave it to you for free, it's yours alone, but other people say, write and call out your name far more often than you do."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "Dos amigos jugaron cinco partidas de damas. Cada uno ganó el mismo número de partidas, y ninguna terminó en empate, y todas las partidas se terminaron. ¿Cómo es posible?",
+     "options": [
+      "Una partida nunca se terminó",
+      "No estaban jugando uno contra el otro",
+      "Uno de ellos ganó una partida dos veces",
+      "Cambiaron de lado a la mitad"
+     ],
+     "a": 1,
+     "explain": "Cada uno jugó contra otras personas, no entre ellos. Cinco partidas no se pueden repartir por igual entre dos jugadores sin empates, así que los dos amigos no pudieron jugar uno contra el otro."
+    },
+    {
+     "kind": "riddle",
+     "q": "Te lo dieron gratis, es solo tuyo y nunca lo pierdes, pero los demás lo usan mucho más que tú. ¿Qué es?",
+     "answers": [
+      "your name",
+      "name",
+      "my name",
+      "a name",
+      "tu nombre",
+      "nombre",
+      "mi nombre",
+      "el nombre"
+     ],
+     "aliases": [
+      "ur name",
+      "one's name",
+      "your first name",
+      "first name",
+      "the name",
+      "names",
+      "su nombre",
+      "un nombre",
+      "tu nombre propio"
+     ],
+     "wrong": [
+      "phone number",
+      "address",
+      "birthday",
+      "número de teléfono",
+      "dirección",
+      "cumpleaños"
+     ],
+     "explain": "Tu nombre. Tus papás te lo dieron gratis y es solo tuyo, pero los demás dicen, escriben y llaman tu nombre mucho más seguido que tú."
+    }
+   ],
+   "summary": "Brain Teaser pool #61: logic: Two friends played five games of checkers. Each of the… | riddle: It was given to you for free, it belongs only to you,…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

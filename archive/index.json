@@ -1,0 +1,709 @@
+{
+ "schema": 1,
+ "generated": "tools/archive-build.js --index-only",
+ "count": 54,
+ "days": [
+  {
+   "date": "2026-10-23",
+   "gameNumber": 1,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Dubai, UAE + Rio de Janeiro, Brazil",
+    "timeWarp": "Companies: Ford Motor Company founded 1903; Disney founded 1923; Microsoft founded 1975; Netflix founded 1997 || Revolutions: English Civil War begins 1642; Glorious Revolution 1688; Haitian Revolution begins 1791; Mexican War of Independence begins 1810;…",
+    "spotlight": "multiple-choice: How many rings are on the Olympic flag? | typed-answer: Logo clue: NFL team with three four-pointed star… | typed-answer: Bob Beamon's famous 1968 Olympic long jump happen…",
+    "wordNerd": "Anagram Rush: letters GARDEN",
+    "thinkFast": "Brain Teaser pool #3: math: You buy a bike for $60, sell it for $70, buy it back f… | guesstimate: Guesstimate: how many minutes are in a (non-leap) year?"
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "gameNumber": 2,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Athens, Greece + Singapore",
+    "timeWarp": "Disasters: Great Fire of London 1666; Krakatoa erupts 1883; San Francisco earthquake 1906; Hindenburg disaster 1937 || Women's history: Seneca Falls Convention 1848; New Zealand grants women the vote 1893; Amelia Earhart flies solo across the Atlantic 1932; Valenti…",
+    "spotlight": "multiple-choice: In the NBA, a made shot from beyond the arc is wo… | typed-answer: Silhouette clue: Lakers/Bucks center famous for t… | typed-answer: Which country won the first FIFA Women's World Cu…",
+    "wordNerd": "Unscramble: PLANET, ANCIENT, MIRROR, HARBOR, GENUINE, WHISPER",
+    "thinkFast": "Brain Teaser pool #4: sequence: What letter comes next? O, T, T, F, F, S, S, E, ___ | illusion: Which orange centre circle is bigger?"
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "gameNumber": 3,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Stockholm, Sweden + Bogotá, Colombia",
+    "timeWarp": "Communication: Morse sends \"What hath God wrought\" 1844; First transatlantic telegraph cable 1858; Marconi's transatlantic radio signal 1901; Fi… || Medieval: Viking raid on Lindisfarne 793; First Crusade begins 1096; Hundred Years' War begins 1337; Joan of Arc executed 1431; Treaty of T…",
+    "spotlight": "multiple-choice: The Stanley Cup is awarded in which sport? | typed-answer: Fill in the blank: Lou Gehrig's nickname was \"The… | typed-answer: Which player won the \"Golden Slam\" (all four majo…",
+    "wordNerd": "Word Bridge: BIRTH-LIGHT-DAY, RAIN-STRING-BOW, SNOW-PARK-BALL, KEY-BOOK-NOTE, DOOR-HOP-BELL, HEART-THROUGH-BREAK",
+    "thinkFast": "Brain Teaser pool #5: logic: Alex is Blair's brother. Blair is Casey's sister. Case… | riddle: What goes up but never comes down?"
+   }
+  },
+  {
+   "date": "2026-10-26",
+   "gameNumber": 4,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Addis Ababa, Ethiopia + Chicago, USA",
+    "timeWarp": "Sports moments: Babe Ruth hits 60 home runs 1927; Jesse Owens wins 4 golds in Berlin 1936; Jackie Robinson's MLB debut 1947; Bannister's four-min… || Cold War: NATO founded 1949; Korean War begins 1950; Bay of Pigs invasion 1961; Nixon visits China 1972; Soviet Union dissolves 1991",
+    "spotlight": "multiple-choice: How long is a marathon? | typed-answer: Logo clue: MLB team with a pair of socks in its l… | typed-answer: Who won the first-ever NBA MVP award (1955–56 sea…",
+    "wordNerd": "Clusters: Shades of blue (NAVY/TEAL/COBALT); Coffee drinks (LATTE/MOCHA/CORTADO); ___ ball (FOOT/BASKET/SNOW)",
+    "thinkFast": "Brain Teaser pool #6: math: Divide 30 by one half, then add 10. What do you get? | guesstimate: Guesstimate: how many keys (white + black) are on a st…"
+   }
+  },
+  {
+   "date": "2026-10-27",
+   "gameNumber": 5,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Beijing, China + Dublin, Ireland",
+    "timeWarp": "Video games: Pong released 1972; Pac-Man released 1980; Game Boy released 1989; PlayStation released (Japan) 1994 || Renaissance & Reformation: Sistine Chapel ceiling completed 1512; Luther's 95 Theses 1517; Shakespeare born 1564; King James Bible published 1611; Mayflower…",
+    "spotlight": "multiple-choice: Sumo wrestling originated in which country? | typed-answer: Which team won Super Bowl I? | typed-answer: In what year did Roger Federer win his first Wimb…",
+    "wordNerd": "Imposter: Mango, Water, Barcelona, Tennis, Bat, Carrot, Kilimanjaro, Picasso (odd ones)",
+    "thinkFast": "Brain Teaser pool #7: q: What comes next? 2, 6, 12, 20, 30, ___ | q: A bat and a ball cost $1.10 total. The bat costs $1.00…"
+   }
+  },
+  {
+   "date": "2026-10-28",
+   "gameNumber": 6,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Tbilisi, Georgia + Asunción, Paraguay",
+    "timeWarp": "Modern inventions: Telephone patented 1876; Edison's light bulb 1879; Wright brothers' first flight 1903; First TV demonstration 1926 || World history: Black Death reaches Europe 1347; Columbus reaches the Americas 1492; Declaration of Independence 1776; Eiffel Tower completed 188…",
+    "spotlight": "multiple-choice: Which team won Super Bowl LVIII (Feb 2024)? | typed-answer: Silhouette clue: NBA forward, 6'9\", taken No. 1 o… | typed-answer: Who holds MLB's career home run record (762)?",
+    "wordNerd": "Anagram Rush: letters SILVER",
+    "thinkFast": "Brain Teaser pool #0: math: It takes 6 minutes to saw a log into 3 pieces. At the… | guesstimate: Guesstimate: how many bones are in a typical adult hum…"
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "gameNumber": 7,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Tashkent, Uzbekistan + Lusaka, Zambia",
+    "timeWarp": "Brands: Coca-Cola invented 1886; McDonald brothers open their first restaurant 1940; Apple founded 1976; Google founded 1998 || Wars & revolutions: Battle of Hastings 1066; Magna Carta signed 1215; American Revolution begins 1775; Storming of the Bastille 1789; World War I beg…",
+    "spotlight": "multiple-choice: Which country won the 2022 FIFA World Cup? | typed-answer: Logo clue: NFL team, star on the helmet, plays in… | typed-answer: Which man has won the most Grand Slam singles tit…",
+    "wordNerd": "Unscramble: TICKET, GENTLE, HIDDEN, BUTTON, KITCHEN, FREEDOM",
+    "thinkFast": "Brain Teaser pool #1: sequence: What comes next? 1, 2, 5, 14, 41, ___ | illusion: Which horizontal line is longer?"
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "gameNumber": 8,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Valletta, Malta + Kampala, Uganda",
+    "timeWarp": "Technology: Gutenberg printing press 1440; First steam locomotive 1804; Marconi's first wireless transmissions 1895; World Wide Web invented… || Great discoveries: Galileo's telescope 1609; Newton's Principia 1687; Darwin's Origin of Species 1859; Curie discovers radium 1898; Penicillin disco…",
+    "spotlight": "multiple-choice: How many players does each NHL team have on the i… | typed-answer: Silhouette clue: golfer famous for the red Sunday… | typed-answer: Fill in the blank: Wilt Chamberlain scored ___ po…",
+    "wordNerd": "Word Bridge: HILL-SOIL-TOP, PASS-SMITH-WORD, CAMP-PLACE-FIRE, DOOR-LADDER-STEP, RAIN-TAIL-COAT, HEAD-STAND-BAND",
+    "thinkFast": "Brain Teaser pool #2: logic: Three boxes are labelled APPLES, ORANGES and MIXED, an… | riddle: I have a thumb and four fingers, but I'm not alive. Wh…"
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "gameNumber": 9,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Windhoek, Namibia + Riga, Latvia",
+    "timeWarp": "Sports history: First modern Olympics 1896; First FIFA World Cup 1930; First Super Bowl 1967; Michael Jordan's first title 1991 || Ancient & medieval: Great Pyramid of Giza built -2560; Founding of Rome (legend) -753; Julius Caesar assassinated -44; Fall of Western Rome 476; Marc…",
+    "spotlight": "multiple-choice: Which franchise has Michael Jordan's six NBA titl… | typed-answer: Logo clue: MLB team with interlocking 'NY', 27 Wo… | typed-answer: Which QB has the most Super Bowl wins (7)?",
+    "wordNerd": "Clusters: Breads (BAGEL/BAGUETTE/BRIOCHE); Board games (MONOPOLY/SCRABBLE/CLUE); ___ board (CLIP/SURF/DART)",
+    "thinkFast": "Brain Teaser pool #8: sequence: What comes next? 2, 6, 7, 21, 22, 66, ___ | illusion: Which line is longer, A or B?"
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "gameNumber": 10,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Vilnius, Lithuania + Quito, Ecuador",
+    "timeWarp": "Classic novels: Frankenstein published 1818; Alice's Adventures in Wonderland published 1865; Dracula published 1897; The Great Gatsby published… || Renaissance to pirates: Michelangelo's David completed 1504; Anne Boleyn beheaded 1536; Shakespeare's Globe Theatre opens 1599; Salem witch trials begin…",
+    "spotlight": "typed-answer: The NFL's championship trophy, awarded to the Sup… | typed-answer: This bar shows the NFL's all-time career rushing… | bracket: Joe Namath's Jets were 18-point underdogs. Who wo…",
+    "wordNerd": "Imposter: Salmon, Mile, Willow, Gallon, Windows, Anubis, Serengeti, Nylon (odd ones)",
+    "thinkFast": "Brain Teaser pool #41: logic: You are facing north. You turn right, then right again… | illusion: Which curved orange band is bigger?"
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "gameNumber": 11,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Tallinn, Estonia + Maputo, Mozambique",
+    "timeWarp": "Movie classics: The Wizard of Oz released 1939; Psycho released 1960; The Godfather released 1972; Back to the Future released 1985 || Growing America: Battle of the Alamo 1836; First transcontinental railroad completed 1869; Grand Canyon becomes a national park 1919; Mount Rushmo…",
+    "spotlight": "guess: In what year did the Chicago Cubs win the World S… | typed-answer: Diagram: Atlanta Olympics, women's team gymnastic… | match: Match each legend to their famous record.",
+    "wordNerd": "Anagram Rush: letters MARKET",
+    "thinkFast": "Brain Teaser pool #42: math: A $100 jacket gets a 10% price rise. Then the new pric… | riddle: What has one head, one foot and four legs?"
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "gameNumber": 12,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Bishkek, Kyrgyzstan + Suva, Fiji",
+    "timeWarp": "Pop music: Aretha Franklin releases \"Respect\" 1967; Michael Jackson's Thriller released 1982; Spice Girls release \"Wannabe\" 1996; Taylor Swi… || Crowns: Henry VIII becomes king 1509; Elizabeth I crowned 1559; King Charles I executed 1649; Napoleon crowned Emperor 1804; Queen Victor…",
+    "spotlight": "multiple-choice: Exactly one statement is false. Which? | typed-answer: Red and white: an Original Six NHL team from Detr… | team-path-order: Charles Barkley",
+    "wordNerd": "Unscramble: GALAXY, SIMPLE, TEAPOT, WEALTHY, BICYCLE, OBVIOUS",
+    "thinkFast": "Brain Teaser pool #43: sequence: What letter comes next? A, Z, B, Y, C, ___ | guesstimate: Guesstimate: how many legs do 12 spiders have altogeth…"
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "gameNumber": 13,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Las Vegas, Nevada, USA + Vientiane, Laos",
+    "timeWarp": "Space age: Apollo 13's \"Houston, we've had a problem\" 1970; Challenger disaster 1986; First crew moves into the ISS 2000; Curiosity rover la… || Shots that shook the world: Abraham Lincoln assassinated 1865; Archduke Franz Ferdinand assassinated 1914; John F. Kennedy assassinated 1963; John Lennon kil…",
+    "spotlight": "multiple-choice: Which happened first? | typed-answer: No. 7 — Denver Broncos quarterback famous for \"Th… | multiple-choice: Who won more NBA championships as a player?",
+    "wordNerd": "Word Bridge: BIRD-TUB-BATH, PINE-SAUCE-APPLE, SCARE-BAR-CROW, TOWN-SCHOOL-HOME, SOUND-SUIT-TRACK, NECK-BREAKER-TIE",
+    "thinkFast": "Brain Teaser pool #44: logic: In a family, each girl has as many brothers as sisters… | illusion: Which orange dot is bigger?"
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "gameNumber": 14,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Yerevan, Armenia + Seattle, Washington, USA",
+    "timeWarp": "Disney movies: Disney's Cinderella released 1950; Mary Poppins released 1964; Disney's Aladdin released 1992; Frozen released 2013 || Art moments: Leonardo finishes The Last Supper 1498; Rembrandt paints The Night Watch 1642; Grant Wood paints American Gothic 1930; Warhol sho…",
+    "spotlight": "typed-answer: In ten-pin bowling, what is a perfect game score? | typed-answer: This bar shows 714 career home runs, the MLB reco… | bracket: A last-second field goal went wide right. Who won…",
+    "wordNerd": "Clusters: Ocean animals (SHARK/SEAL/WALRUS); NBA team names (HEAT/MAGIC/JAZZ); ___fish (STAR/SWORD/GOLD)",
+    "thinkFast": "Brain Teaser pool #45: math: Half of a number is 8 more than a quarter of it. What… | riddle: I have hands but I can't clap, and a face but I can't…"
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "gameNumber": 15,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Skopje, North Macedonia + La Paz, Bolivia",
+    "timeWarp": "Modern America: Prohibition begins 1920; Rosa Parks arrested in Montgomery 1955; Nixon resigns the presidency 1974; September 11 attacks 2001 || War and peace: American Civil War ends 1865; World War I ends 1918; World War II begins in Europe 1939; Falklands War 1982; Iraq War begins 2003",
+    "spotlight": "guess: In what year did Atlanta host the Summer Olympics? | typed-answer: Diagram: 1988 World Series Game 1, bottom of the… | match: Match each legend to their record.",
+    "wordNerd": "Imposter: Walnut, Montreal, Rockies, Monday, Mozart, Brass, Havana, Sonnet (odd ones)",
+    "thinkFast": "Brain Teaser pool #46: sequence: What comes next? 1, 2, 3, 6, 11, 20, ___ | guesstimate: Guesstimate: add up the days in every month that has 3…"
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "gameNumber": 16,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Tirana, Albania + Honolulu, Hawaii, USA",
+    "timeWarp": "Landmarks: Big Ben's clock tower completed 1859; Hollywood Sign put up 1923; Seattle's Space Needle opens 1962; London Eye opens 2000 || Tech milestones: Bíró patents the ballpoint pen 1938; First Polaroid instant camera sold 1948; First barcode scanned at a checkout 1974; Bitcoin l…",
+    "spotlight": "multiple-choice: In tennis, what is a 40–40 score called? | typed-answer: Blue and orange: the NHL team from Alberta's capi… | typed-answer: Name the one player who was a teammate (same team…",
+    "wordNerd": "Anagram Rush: letters TRAVEL",
+    "thinkFast": "Brain Teaser pool #47: logic: You have 9 coins that look the same, but one is lighte… | riddle: I have a ring but no finger, and I can call but I have…"
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "gameNumber": 17,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Vienna, Austria + Melbourne, Australia",
+    "timeWarp": "TV landmarks: Star Trek premieres 1966; M*A*S*H finale airs 1983; The Sopranos premieres 1999; Game of Thrones premieres 2011 || Famous books: Robinson Crusoe published 1719; A Christmas Carol published 1843; First Sherlock Holmes story published 1887; The Hobbit publishe…",
+    "spotlight": "multiple-choice: Which happened first? | typed-answer: No. 4 — Green Bay Packers quarterback, the only p… | typed-answer: In an ordinary singles tennis rally (not wheelcha…",
+    "wordNerd": "Unscramble: PUMPKIN, RAINBOW, GIRAFFE, PICKLE, CACTUS, WALRUS",
+    "thinkFast": "Brain Teaser pool #19: q: An ice-cream shop has vanilla, chocolate, strawberry a… | q: Ava, Ben and Cy finish a race with no ties. Ava isn’t…"
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "gameNumber": 18,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Lisbon, Portugal + Hong Kong",
+    "timeWarp": "Explorers & discoveries: Marco Polo leaves medieval Venice on his journey to Asia 1271; The expedition begun by Magellan completes the first voyage around… || Famous battles: Bunker Hill: colonial militia face British troops near Boston early in the American Revolution. 1775; Yorktown: British surrender…",
+    "spotlight": "multiple-choice: Which player beat Dominique Wilkins in the 1988 N… | typed-answer: Houston Rockets legend Hakeem ___ was nicknamed “… | typed-answer: Which two-sport star played baseball for the Kans…",
+    "wordNerd": "Word Bridge: NEWS-CLIP-PAPER, RAIN-BOX-CHECK-DROP, QUICK-PIT-SAND, WING-TOE-TIP, BUS-WATCH-STOP, SPACE-WRECK-SHIP",
+    "thinkFast": "Brain Teaser pool #20: q: You cut ONE corner off a square card with a straight c… | q: Which five-letter word means a line of waiting people…"
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "gameNumber": 19,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "New York City, USA + Kuala Lumpur, Malaysia",
+    "timeWarp": "Blockbusters: King Kong released 1933; E.T. released 1982; The Lion King released 1994; Avatar released 2009 || Women who made history: Florence Nightingale opens her nursing school 1860; Mother Teresa founds the Missionaries of Charity 1950; Indira Gandhi becomes…",
+    "spotlight": "multiple-choice: In what year did the Boston Red Sox win the World… | typed-answer: In 1999, Brandi ___ scored the USA’s winning Wome… | typed-answer: After the Knicks and Seattle SuperSonics, Patrick…",
+    "wordNerd": "Clusters: ___ bank (RIVER/MEMORY/PIGGY); ___ jacket (DUST/LIFE/STRAIT); Things with teeth (COMB/ZIPPER/GEAR)",
+    "thinkFast": "Brain Teaser pool #21: q: A concert ticket has a two-digit seat number. Its digi… | q: In how many different orders can 5 different books be…"
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "gameNumber": 20,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Budapest, Hungary + Shanghai, China",
+    "timeWarp": "Pop-culture debuts: Superman debuts in Action Comics #1 1938; Peanuts comic strip debuts 1950; First Pokémon games released 1996; Fortnite released 2… || Animated movie milestones: Disney’s original animated Pinocchio is released 1940; Disney’s original animated The Little Mermaid is released 1989; Finding Ne…",
+    "spotlight": "multiple-choice: Exactly one statement is false. Which? | typed-answer: Blue and white: an Original Six NHL team from Tor… | typed-answer: Which NBA legend nicknamed “The Mailman” finished…",
+    "wordNerd": "Imposter: Chicken, Hockey, RIVER, SAID, Tempo, Ganges, Platypus, Pixel (odd ones)",
+    "thinkFast": "Brain Teaser pool #22: q: What common illness has a name that is also the opposi… | q: The day before yesterday was Thursday. What day will i…"
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "gameNumber": 21,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Machu Picchu, Peru + Jerusalem",
+    "timeWarp": "American events: The Erie Canal opens 1825; The US buys Alaska from Russia 1867; Mount St. Helens erupts 1980; Hurricane Katrina hits the Gulf Coa… || Great journeys: Hannibal crosses the Alps with his army -218; Zheng He sets sail on his first treasure voyage 1405; Magellan's expedition complet…",
+    "spotlight": "either-or-pair: Over or Under? Pick the true side.: Tom Brady won… | typed-answer: Which NFL team's rowdy end-zone fans are known as… | match: Match each NFL legend to the team he is best know…",
+    "wordNerd": "Anagram Rush: letters STABLE",
+    "thinkFast": "Brain Teaser pool #48: logic: Sam says: \"Tia is lying.\" Tia says: \"Uma is lying.\" Um… | illusion: Which labeled segment on the right continues the diago…"
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "gameNumber": 22,
+   "status": "live",
+   "source": "rotation",
+   "summary": {
+    "worldRush": "Venice, Italy + Kyoto, Japan",
+    "timeWarp": "Sky discoveries: Uranus discovered 1781; Neptune discovered 1846; Pluto discovered 1930; Pluto reclassified as a dwarf planet 2006 || Books that changed minds: Adam Smith's The Wealth of Nations 1776; The Communist Manifesto 1848; The Diary of Anne Frank published 1947; Rachel Carson's Si…",
+    "spotlight": "typed-answer: A \"hole in one\" happens in which sport? | typed-answer: This bar shows 755 career home runs — the MLB rec… | match: Match each Olympian to their feat.",
+    "wordNerd": "Unscramble: PYRAMID, NIMBLE, ARRIVE, SPONGE, LANTERN, EXPAND",
+    "thinkFast": "Brain Teaser pool #24: q: A shirt costs $40 after a 20% discount. What was the o… | q: Five people each shake hands once with every other per…"
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "gameNumber": 23,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Key West, Florida, USA + New Orleans, Louisiana, USA",
+    "timeWarp": "Fun favorites: Ford introduces the Mustang 1964; The sports network ESPN launches 1979; The Fresh Prince of Bel-Air premieres on NBC 1990; The M… || Famous firsts and big moments: Wonder Woman debuts in All Star Comics 1941; Sam Walton opens the first Walmart in Rogers, Arkansas 1962; The Muppet Show premier…",
+    "spotlight": "multiple-choice: Which NFL star co-hosts the hit podcast \"New Heig… | reveal-ladder: Muhammad Ali | match: Match each sports star to his famous nickname.",
+    "wordNerd": "Word Bridge: PEA-CRACKER-NUT, MICRO-LENGTH-WAVE, EVER-HOUSE-GREEN, SAFE-RAIL-GUARD, BULL-TONE-RING, WEEK-POINT-END",
+    "thinkFast": "Brain Teaser pool #49: logic: Priya, Ben and Zoe each own exactly one pet: a cat, a… | guesstimate: Guesstimate: how many jelly beans are in the jar?"
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "gameNumber": 24,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Banff National Park, Alberta, Canada + Istanbul, Türkiye",
+    "timeWarp": "Brands and fun favorites: Edwin Perkins creates Kool-Aid 1927; Earl Tupper introduces Tupperware 1946; Jeopardy! premieres on NBC 1964; Angry Birds is rele… || Fun firsts and crazes: The Switchback Railway, Coney Island's first roller coaster, opens 1884; Peter Pan premieres on stage in London 1904; Gatorade is…",
+    "spotlight": "multiple-choice: Which team selected French star Victor Wembanyama… | reveal-ladder: Patrick Mahomes | team-path-order: Put these Summer Olympics host cities in order, e…",
+    "wordNerd": "Clusters: Things with a neck (SHIRT/VASE/FLASK); Things with a face (CLOCK/CLIFF/DICE); Things with a bridge (NOSE/GLASSES/SONG)",
+    "thinkFast": "Brain Teaser pool #50: logic: On an island, knights always tell the truth and knaves… | riddle: What begins with the letter E, ends with the letter E,…"
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "gameNumber": 25,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Angkor Wat, Cambodia + Nairobi, Kenya",
+    "timeWarp": "American milestones: Nathan's Famous opens as a hot dog stand on Coney Island 1916; The Little Rock Nine enroll at Central High School 1957; The first… || American snapshots: Mark Twain publishes The Adventures of Tom Sawyer 1876; Gold is discovered in the Klondike 1896; Kleenex is first sold, as a cold…",
+    "spotlight": "either-or-pair: Over or Under? Pick the true side.: The Montreal… | reveal-ladder: Alex Ovechkin | multiple-choice: What is the name of the machine that resurfaces t…",
+    "wordNerd": "Imposter: Siamese, Beetle, Tricycle, Rib, Parallelogram, Furlong, Titicaca, Newton (odd ones)",
+    "thinkFast": "Brain Teaser pool #51: logic: Which number is the odd one out? | illusion: Are the gray lines between the rows of tiles straight…"
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "gameNumber": 26,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Crater Lake, Oregon, USA + Neuschwanstein Castle, Germany",
+    "timeWarp": "American history: Levi Strauss and Jacob Davis receive a patent for blue jeans 1873; The Pledge of Allegiance is first recited by schoolchildren 18… || Turning points: The Gunpowder Plot against Parliament 1605; The Great Plague of London begins 1665; Treaty of Paris ends the American Revolutiona…",
+    "spotlight": "multiple-choice: Which sweet treat, served with cream, is a famous… | multiple-choice: Which tennis star won the 2022 US Open at age 19… | match: Match each tennis star to the country they play o…",
+    "wordNerd": "Anagram Rush: letters PLAYER",
+    "thinkFast": "Brain Teaser pool #52: logic: Three friends are each either honest (always tells the… | guesstimate: Guesstimate: how many marbles are in the jar?"
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "gameNumber": 27,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Cappadocia, Türkiye + Alexandria, Egypt",
+    "timeWarp": "Women who made history: Helen Keller learns the word \"water\" with her teacher Anne Sullivan 1887; Marie Curie becomes the first woman to win a Nobel Priz… || Trailblazers through the ages: Cleopatra, the last queen of Egypt, dies -30; Catherine the Great takes the Russian throne 1762; Harriet Tubman escapes slavery 1…",
+    "spotlight": "either-or-pair: Which came first?: Kathrine Switzer runs the Bost… | reveal-ladder: Danica Patrick | team-path-order: Put these athletes in order of when each won her…",
+    "wordNerd": "Unscramble: LIBRARY, PRIVATE, MAGAZINE, CALENDAR, AMBULANCE, LANDSCAPE",
+    "thinkFast": "Brain Teaser pool #53: logic: At a kite stall, every kite is red, yellow or pink. No… | illusion: How many differences are there between the top picture…"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "gameNumber": 28,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Puerto Rico (main island), Caribbean + Jeju Island, South Korea",
+    "timeWarp": "Movies and TV: The Flintstones premieres as the first prime-time animated series 1960; Willy Wonka & the Chocolate Factory is released 1971; Hom… || Screen history: Gone with the Wind is released 1939; Scooby-Doo, Where Are You! premieres 1969; Ghostbusters is released 1984; SpongeBob SquarePa…",
+    "spotlight": "multiple-choice: In casual golf, what is a \"mulligan\"? | reveal-ladder: Ray Lewis | team-path-order: Put these quarterbacks in order of when each firs…",
+    "wordNerd": "Word Bridge: KICK-SHORE-OFF, NICK-SAKE-NAME, CARE-STYLE-FREE, SNAKE-TIGHT-SKIN, COPY-FULLY-RIGHT, GRAND-PIECE-MASTER",
+    "thinkFast": "Brain Teaser pool #54: logic: Four friends sit side by side in a row of four seats.… | guesstimate: Guesstimate: how many beads are in the jar?"
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "gameNumber": 29,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Torres del Paine, Chile + Redwood National Park, California, USA",
+    "timeWarp": "Snacks and sips: Oreo cookies are introduced 1912; Twinkies are introduced 1930; The Big Mac is introduced 1967; Starbucks starts selling the Pump… || Famous openings: John Adams becomes the first president to live in the White House 1800; The capstone is placed atop the Washington Monument 1884;…",
+    "spotlight": "either-or-pair: Which came first?: Evel Knievel tries to jump a c… | multiple-choice: Which fast-growing paddle sport is played with a… | match: Match each star to her or his sport.",
+    "wordNerd": "Clusters: Cartoon chasers (TOM/SYLVESTER/COYOTE); Their prey (JERRY/TWEETY/ROADRUNNER); Other cartoon birds (DONALD/ZAZU/SCROOGE)",
+    "thinkFast": "Brain Teaser pool #60: logic: Four friends ran a race with no ties. Omar beat Leo. L… | illusion: Which gray square is darker?"
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "gameNumber": 30,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Land's End, England + Cancún, Mexico",
+    "timeWarp": "Time capsule: The soft drink Dr Pepper is first sold 1885; Ruth Wakefield's Toll House cookie recipe appears in her cookbook 1938; VHS video re… || Toys and gadgets: Mr. Potato Head goes on sale 1952; Mattel introduces Hot Wheels 1968; Coleco produces the first Cabbage Patch Kids dolls 1982; Fu…",
+    "spotlight": "multiple-choice: In the hit TV show \"Ted Lasso,\" an American footb… | reveal-ladder: Kevin Durant | team-path-order: Put the three Triple Crown horse races in the ord…",
+    "wordNerd": "Imposter: Equinox, Saffron, Thimble, Marinate, Kaleidoscope, Hamilton, Telescope, Butterfly (odd ones)",
+    "thinkFast": "Brain Teaser pool #61: logic: Two friends played five games of checkers. Each of the… | riddle: It was given to you for free, it belongs only to you,…"
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "gameNumber": 31,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Cape Canaveral, Florida (the Space Coast rocket launch site) + Okavango Delta, Botswana",
+    "timeWarp": "Rivals and showdowns: Seabiscuit beats War Admiral in their match race 1938; Marvel launches the Fantastic Four to compete with DC's Justice League 196… || Pop-culture favorites: Popeye the Sailor Man first appears in a newspaper comic strip 1929; Play-Doh goes on sale as a toy 1956; The Happy Meal goes nat…",
+    "spotlight": "typed-answer: Which former NFL tight end won four Super Bowls,… | reveal-ladder: Michael Strahan | bracket: Host Brazil faced Germany. Which team won, 7-1?",
+    "wordNerd": "Anagram Rush: letters SEARCH",
+    "thinkFast": "Brain Teaser pool #65: logic: A truck gets stuck under a low bridge. It's only 2 cm… | riddle: What kind of tree can you carry in your hand?"
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "gameNumber": 32,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Zion National Park, Utah, USA + Glacier National Park, Montana, USA",
+    "timeWarp": "Games and sports: James Naismith invents basketball 1891; The team that becomes the Harlem Globetrotters starts playing in Chicago 1926; The NBA is… || History's big moments: Paul Revere makes his famous midnight ride 1775; Charlie Chaplin's 'Little Tramp' first appears on movie screens 1914; The United…",
+    "spotlight": "typed-answer: Which college football program's teams are nickna… | reveal-ladder: Tim Tebow | team-path-order: Put these Heisman Trophy winners in order, earlie…",
+    "wordNerd": "Unscramble: BUFFALO, VINTAGE, NECKLACE, WILDLIFE, WAREHOUSE, ASTRONAUT",
+    "thinkFast": "Brain Teaser pool #63: logic: PICTURE: an equation built from matchsticks reads 5 +… | riddle: Sailors throw me out when they need me and pull me bac…"
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "gameNumber": 33,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Plymouth Rock, Massachusetts, USA + Naples, Italy",
+    "timeWarp": "Thanksgiving roots: The Pilgrims' harvest feast at Plymouth 1621; President George Washington issues the first Thanksgiving proclamation under the Co… || Kitchen helpers: Josephine Cochrane patents the first successful dishwasher 1886; KitchenAid introduces its first stand mixer 1919; The first nons…",
+    "spotlight": "multiple-choice: What is the popular name for the foot races that… | reveal-ladder: John Madden | team-path-order: Put these sports stars in order of birth year, ol…",
+    "wordNerd": "Word Bridge: WAR-WELL-FARE, FLOOD-KEEPER-GATE, WEST-ROBE-WARD, LIVE-PILE-STOCK, SHORT-THROAT-CUT, HIND-SEEING-SIGHT",
+    "thinkFast": "Brain Teaser pool #64: logic: You throw a ball as hard as you can. It stops, then co… | riddle: I'm a bird named after a country, and I'm usually serv…"
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "gameNumber": 34,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Hudson Bay, Canada + Mont-Saint-Michel, France",
+    "timeWarp": "Hits everyone remembers: High School Musical premieres on TV 2006; Shakira's \"Waka Waka\" becomes the official World Cup song 2010; The \"Harlem Shake\" dance video craze goes viral 2013; Luis Fonsi and Daddy Yankee release \"Despacito\" 2017; Squid Game premieres and becomes a worldwide…",
+    "spotlight": "multiple-choice: Which superstar singer's fans call themselves the… | typed-answer: Which NBA star holds the record for the most thre… | reveal-ladder: Canelo Álvarez",
+    "wordNerd": "Clusters: Musical instruments (TRUMPET/HARP/DRUM); Pasta shapes (PENNE/FUSILLI/ORZO); Greek letters (DELTA/SIGMA/OMEGA)",
+    "thinkFast": "Brain Teaser pool #26: q: What is the sum of the interior angles of a hexagon, i… | q: A doctor gives you 3 pills and says to take one every…"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "gameNumber": 35,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Mount Rushmore, South Dakota, USA + Cliffs of Moher, Ireland",
+    "timeWarp": "Games, movies and a mega hit: The first Guitar Hero video game comes out 2005; Kung Fu Panda hits movie theaters 2008; Candy Crush Saga is released 2012; Mad Max: Fury Road hits theaters 2015; \"Old Town Road\" breaks the US chart record for most weeks at No. 1 2019",
+    "spotlight": "multiple-choice: Which NBA star is famous for his huge beard and t… | typed-answer: Which fiery British chef hosts Hell's Kitchen and… | reveal-ladder: John Cena",
+    "wordNerd": "Imposter: Spoon, Oak, Violin, Mediterranean, Oxygen, HTML, Biceps, Vesuvius (odd ones)",
+    "thinkFast": "Cup Shuffle + Track the Dot (1,000)"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "gameNumber": 36,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Niagara Falls, USA/Canada + Phuket, Thailand",
+    "timeWarp": "Viral videos to chart-toppers: The \"Charlie Bit My Finger\" video is posted online 2007; Justin Bieber releases \"Baby\" 2010; Flappy Bird is pulled from app stores at the height of its popularity 2014; Fidget spinners become the must-have toy craze 2017; Olivia Rodrigo releases \"drivers lice…",
+    "spotlight": "multiple-choice: Which pop star calls her fans her \"Little Monster… | typed-answer: Which Iowa star became NCAA Division I basketball… | reveal-ladder: Conor McGregor",
+    "wordNerd": "Anagram Rush: letters FOREST",
+    "thinkFast": "Cup Shuffle + Track the Dot (1,000)"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "gameNumber": 37,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Baja California Peninsula, Mexico + Big Sur, California, USA",
+    "timeWarp": "Apps, memes and a gaming craze: Hannah Montana premieres on TV 2006; WhatsApp launches 2009; Grumpy Cat becomes an internet star 2012; \"The Dress\" splits the internet: blue and black, or white and gold? 2015; Animal Crossing: New Horizons comes out 2020",
+    "spotlight": "multiple-choice: Which tennis star, born in Japan, has won four Gr… | typed-answer: Which reality TV star, famous from Keeping Up wit… | reveal-ladder: Tyreek Hill",
+    "wordNerd": "Unscramble: GLACIER, VACANT, MODEST, KETTLE, PILGRIM, PUZZLE",
+    "thinkFast": "Cup Shuffle + Track the Dot (1,000)"
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "gameNumber": 38,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Nova Scotia, Canada + Valley of the Kings, Egypt",
+    "timeWarp": "Songs, swipes and superstars: Rihanna releases \"Umbrella\" 2007; Fruit Ninja is released for phones 2010; Mark Ronson and Bruno Mars release \"Uptown Funk\" 2014; Ed Sheeran releases \"Shape of You\" 2017; KPop Demon Hunters becomes a worldwide hit 2025",
+    "spotlight": "multiple-choice: Which actor plays secret agent Ethan Hunt in the… | typed-answer: Which spooky WWE legend, known as \"The Deadman\",… | reveal-ladder: Jake Paul",
+    "wordNerd": "Word Bridge: GUEST-WORK-HOUSE, SUN-POT-FLOWER, RAIN-PROOF-WATER, BATTLE-YARD-SHIP, BAG-LINE-PIPE, SILVER-HOUSE-WARE",
+    "thinkFast": "Reaction Tap (1,000)"
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "gameNumber": 39,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Outer Banks, North Carolina, USA + Isle of Skye, Scotland",
+    "timeWarp": "From Pokémon to a royal wedding: Pokémon arrives in the US 1998; Pixar's WALL-E hits theaters 2008; Temple Run comes out on phones 2011; The first Apple Watch goes on sale 2015; Prince Harry marries Meghan Markle 2018",
+    "spotlight": "multiple-choice: Which singer released the 2022 smash album \"Un Ve… | typed-answer: Which actor starred as Jack in Titanic and later… | reveal-ladder: Marshawn Lynch",
+    "wordNerd": "Clusters: Fruits (CHERRY/PEACH/PLUM); Rivers (NILE/MISSISSIPPI/COLORADO); Companies (APPLE/AMAZON/TARGET)",
+    "thinkFast": "City Street (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "gameNumber": 40,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Yosemite National Park, California, USA + Santorini, Greece",
+    "timeWarp": "From a rock opera to a streaming smash: Queen's \"Bohemian Rhapsody\" is released 1975; Seinfeld premieres 1989; The Matrix hits theaters 1999; Breaking Bad premieres 2008; Stranger Things premieres on Netflix 2016",
+    "spotlight": "multiple-choice: Which baseball star won American League MVP in 20… | typed-answer: Which British singer released the 2011 smash albu… | reveal-ladder: Denzel Washington",
+    "wordNerd": "Imposter: Hyena, Smoothie, Atom, Scarf, Sourdough, Cube, Boeing, Toasted (odd ones)",
+    "thinkFast": "Memory Match (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "gameNumber": 41,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Chichen Itza, Mexico + Table Mountain, Cape Town, South Africa",
+    "timeWarp": "From an underdog boxer to a Top Gun reunion: Rocky hits theaters 1976; Die Hard hits theaters 1988; Gladiator hits theaters 2000; Inception hits theaters 2010; Top Gun: Maverick hits theaters 2022",
+    "spotlight": "multiple-choice: Which British Formula One driver won his first wo… | reveal-ladder: Whitney Houston | reveal-ladder: Robert Downey Jr.",
+    "wordNerd": "Anagram Rush: letters PLEASE",
+    "thinkFast": "Cup Shuffle + Track the Dot (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "gameNumber": 42,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Sahara Desert, Africa + Minneapolis, Minnesota",
+    "timeWarp": "Holiday screen favorites: It's a Wonderful Life hits theaters 1946; A Christmas Story hits theaters 1983; Mariah Carey releases \"All I Want for Christmas Is You\" 1994; How the Grinch Stole Christmas hits theaters 2000; Elf hits theaters 2003",
+    "spotlight": "multiple-choice: Which actor plays the armored bounty hunter in Th… | typed-answer: Which Denver Nuggets center was named NBA Finals… | reveal-ladder: Elton John",
+    "wordNerd": "Unscramble: HORIZON, CANDLE, LOYAL, CRYSTAL, HARVEST, LIGHTHOUSE",
+    "thinkFast": "Reaction Tap (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "gameNumber": 43,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Sydney, Australia + Auburn, Alabama",
+    "timeWarp": "From a falling-block classic to a building craze: Tetris is created 1984; Sonic the Hedgehog is released 1991; Halo: Combat Evolved is released 2001; The Nintendo Wii is released in the US 2006; Minecraft 1.0 is officially released 2011",
+    "spotlight": "multiple-choice: Which boxer became the youngest heavyweight champ… | typed-answer: Which American actress starred in Pretty Woman an… | reveal-ladder: Sidney Crosby",
+    "wordNerd": "Word Bridge: ROAD-BUSTER-BLOCK, MOUSE-DOOR-TRAP, DUST-CAKE-PAN, SOY-BAG-BEAN, BLOOD-GUN-SHOT, DRIFT-PECKER-WOOD",
+    "thinkFast": "City Street (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "gameNumber": 44,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Florence, Italy + Arches National Park, Utah, USA",
+    "timeWarp": "From a material-world smash to a whistled hit: Madonna releases \"Like a Virgin\" 1984; Nirvana releases Nevermind 1991; Britney Spears releases the single \"...Baby One More Time\" 1998; American Idol premieres on Fox 2002; Pharrell Williams releases \"Happy\" 2013",
+    "spotlight": "multiple-choice: Which gymnast has won the most Olympic and World… | typed-answer: Which Detroit rapper won an Oscar for the song \"L… | reveal-ladder: Robin Williams",
+    "wordNerd": "Clusters: U.S. presidents (LINCOLN/GRANT/FORD); U.S. coins (DOLLAR/PENNY/QUARTER); Ford vehicles (MUSTANG/BRONCO/EXPLORER)",
+    "thinkFast": "Memory Match (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "gameNumber": 45,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Porto, Portugal + Acadia National Park, Maine, USA",
+    "timeWarp": "From a dinosaur blockbuster to a Dark Knight: Jurassic Park hits theaters 1993; Titanic hits theaters 1997; The Lord of the Rings: The Fellowship of the Ring hits theaters 2001; Finding Nemo hits theaters 2003; The Dark Knight hits theaters 2008",
+    "spotlight": "multiple-choice: Which Canadian actor stars as the wisecracking Ma… | typed-answer: Which Boston Red Sox slugger, nicknamed \"Big Papi… | reveal-ladder: Stevie Wonder",
+    "wordNerd": "Imposter: Moana, Crocodile, Spider-Man, Surfing, Hogwarts, Parsley, Tetris, Peanut (odd ones)",
+    "thinkFast": "Path Recall + Track the Dot (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "gameNumber": 46,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Bruges, Belgium + Monument Valley, Arizona, USA",
+    "timeWarp": "From a time-traveling DeLorean to a Hollywood biopic: Back to the Future hits theaters 1985; Forrest Gump hits theaters 1994; The Office premieres on NBC 2005; The Avengers hits theaters 2012; Oppenheimer hits theaters 2023",
+    "spotlight": "multiple-choice: Which artist's 2016 album Starboy debuted at No.… | typed-answer: Which American actress played Katniss in The Hung… | reveal-ladder: Chloe Kim",
+    "wordNerd": "Anagram Rush: letters ORANGE",
+    "thinkFast": "Reaction Tap (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "gameNumber": 47,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Hallstatt, Austria + Nashville, Tennessee, USA",
+    "timeWarp": "From a warrior heroine to a plumber's big-screen jump: Disney's Mulan hits theaters 1998; Mean Girls hits theaters 2004; Shark Tank premieres on ABC 2009; Crazy Rich Asians hits theaters 2018; The Super Mario Bros. Movie hits theaters 2023",
+    "spotlight": "multiple-choice: Which U.S. midfielder scored a hat-trick, includi… | typed-answer: Which singer starred as Disney Channel's Hannah M… | reveal-ladder: Margot Robbie",
+    "wordNerd": "Unscramble: SLEIGH, CAUTIOUS, TRANQUIL, ECLIPSE, AVALANCHE, FROSTBITE",
+    "thinkFast": "City Street (1,000)"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "gameNumber": 48,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Mumbai, India + Moscow, Russia",
+    "timeWarp": "From a music-sharing shock to a new social app: Napster launches 1999; Apple opens the iTunes Music Store 2003; First Android phone goes on sale 2008; Disney+ launches in the US 2019; Threads launches 2023",
+    "spotlight": "match: Match each actor to the film in which he played B… | reveal-ladder: Alex Rodriguez | order: Put these Drake albums in order of release, earli…",
+    "wordNerd": "Word Bridge: BUMBLE-HIVE-BEE, CHAIN-MILL-SAW, WORLD-SPREAD-WIDE, GIRL-SHIPS-FRIEND, CROSS-SHIELD-WIND, GINGER-WINNER-BREAD",
+    "thinkFast": "riddle (250): What gets bigger the more you take away from it? + Memory Match (750)"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "gameNumber": 49,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Munich, Germany + Sagrada Família, Barcelona, Spain",
+    "timeWarp": "Headlines the whole world remembers: Dolly the sheep is born, the first mammal cloned from an adult cell 1996; France wins the World Cup on home soil, beating Brazil 3-0 in the final 1998; The world celebrates the start of the new millennium 2000; U.S. forces kill Osama bin Laden in Pakistan 201…",
+    "spotlight": "match: Holiday hits: match each singer to the Christmas… | career-path: Odell Beckham Jr. | order: Put these Dwayne Johnson movies in order of relea…",
+    "wordNerd": "Clusters: Christmas decorations (WREATH/GARLAND/ORNAMENT); SNOW ___ (FLAKE/CONE/ANGEL); Things that melt (ICE CUBE/SNOW/POPSICLE)",
+    "thinkFast": "guesstimate (250): Guesstimate: How long is George Washington's nose on Mount Rushmore? + Reaction Tap (750)"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "gameNumber": 50,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Patagonia, Argentina + Mount Fuji, Japan",
+    "timeWarp": "Unforgettable sports moments: The U.S. \"Dream Team\" of NBA stars wins Olympic basketball gold in Barcelona 1992; The U.S. women win the World Cup on penalty kicks, sealed by Brandi Chastain's famous shot 1999; Michael Phelps wins a record eight gold medals at one Olympics 2008; The Chicag…",
+    "spotlight": "multiple-choice: Who said it? \"I'll be back.\" Which action star ma… | match: Match each athlete to the feat they're known for. | career-path: Justin Timberlake",
+    "wordNerd": "Imposter: Risotto, Gravity, Georgia, Renaissance, Pterodactyl, Jane Eyre, Spicy, Strawberry (odd ones)",
+    "thinkFast": "sequence (250): What number comes next in this sequence? + Path Recall (750)"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "gameNumber": 51,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Taj Mahal, India + Dubrovnik, Croatia",
+    "timeWarp": "Modern space milestones: The International Space Station welcomes its first crew 2000; Pluto is reclassified as a dwarf planet 2006; NASA's Curiosity rover lands on Mars 2012; The first image of a black hole is released 2019; The James Webb Space Telescope releases its first deep-fie…",
+    "spotlight": "order: Put these hit songs in order of release, earliest… | match: Match each star to the TV comedy they starred in. | career-path: Tony Romo",
+    "wordNerd": "Anagram Rush: letters WINTER",
+    "thinkFast": "riddle (250): The more of me there is, the less you see. What am I? + Memory Match (750)"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "gameNumber": 52,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Great Wall of China (Badaling), China + Milford Sound, New Zealand",
+    "timeWarp": "Toy crazes: Bratz dolls hit stores 2001; Webkinz plush pets launch 2005; Zhu Zhu Pets robotic hamsters launch 2009; Hatchimals sell out for the holidays 2016; Bitzee digital pets launch 2023",
+    "spotlight": "order: Put these hit songs in order of release, earliest… | match: Match each star to the movie or show they're famo… | career-path: Kawhi Leonard",
+    "wordNerd": "Unscramble: CASTLE, BRIGHT, SILENT, GARDEN, JOURNEY, FORTUNE",
+    "thinkFast": "guesstimate (250): Guesstimate: How tall is the Statue of Liberty from the ground to the… + Reaction Tap (750)"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "gameNumber": 53,
+   "status": "live",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Bali, Indonesia + Salar de Uyuni, Bolivia",
+    "timeWarp": "News stories the world followed: President Bill Clinton is impeached by the House of Representatives 1998; Saddam Hussein is captured by US forces 2003; Michael Jackson dies 2009; A huge earthquake and tsunami strike Japan 2011; Donald Trump is elected US president for the first time 2016",
+    "spotlight": "either-or-pair: Which came first?: Taylor Swift releases \"Love St… | reveal-ladder: Zendaya | career-path: Mohamed Salah",
+    "wordNerd": "Word Bridge: HOT-HOUSE-DOG, OVER-PHONE-HEAD, SUN-HOUSE-LIGHT, LAND-DOWN-MARK, FOOT-POINT-BALL, TOOTH-POCKET-PICK",
+    "thinkFast": "riddle (250): What is always in front of you, but you can never see it? + Track the Dot (750)"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "gameNumber": 54,
+   "status": "draft-pending",
+   "source": "pinned",
+   "summary": {
+    "worldRush": "Great Barrier Reef, Australia + Lucerne, Switzerland",
+    "timeWarp": "Moments the world watched: The Supreme Court ends the Florida recount, settling the Bush-Gore presidential election 2000; The Beijing Summer Olympics open with a spectacular ceremony 2008; All 33 trapped Chilean miners are rescued after 69 days underground 2010; A total solar eclipse s…",
+    "spotlight": "either-or-pair: Tribute to Liv and Dan: congrats to the newlyweds… | reveal-ladder: Ed Sheeran | order: Put these Lionel Messi milestones in order, earli…",
+    "wordNerd": "Clusters: SUN ___ (FLOWER/BURN/DIAL); Parts of a flower (PETAL/STEM/BUD); Things with a dial (COMPASS/RADIO/SAFE)",
+    "thinkFast": "guesstimate (250): Guesstimate: How many miles is it around the Earth at the equator? + Path Recall (750)"
+   }
+  }
+ ]
+}

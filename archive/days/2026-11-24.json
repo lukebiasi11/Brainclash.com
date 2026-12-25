@@ -1,0 +1,599 @@
+{
+ "schema": 1,
+ "date": "2026-11-24",
+ "gameNumber": 33,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 57,
+  "history": 61,
+  "sports": 57,
+  "thinkFast": 64,
+  "wordBridge": 13
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 57,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Plymouth Rock, Massachusetts, USA",
+      "lat": 41.96,
+      "lon": -70.66
+     },
+     {
+      "name": "Naples, Italy",
+      "lat": 40.84,
+      "lon": 14.25
+     }
+    ],
+    "mc": {
+     "type": "mc",
+     "q": "Which of these Thanksgiving table foods is native to North America?",
+     "options": [
+      "Wheat",
+      "Cranberries",
+      "Peas",
+      "Carrots"
+     ],
+     "a": 1,
+     "explain": "Cranberries are native to eastern North America. Wheat comes from Southwest Asia, peas from the Mediterranean region and southwest Asia, and carrots from Europe and Southwestern Asia."
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Plymouth Rock, Massachusetts, USA",
+      "lat": 41.96,
+      "lon": -70.66
+     },
+     {
+      "name": "Naples, Italy",
+      "lat": 40.84,
+      "lon": 14.25
+     }
+    ],
+    "mc": {
+     "type": "mc",
+     "q": "Which of these Thanksgiving table foods is native to North America?",
+     "options": [
+      "Wheat",
+      "Cranberries",
+      "Peas",
+      "Carrots"
+     ],
+     "a": 1,
+     "explain": "Cranberries are native to eastern North America. Wheat comes from Southwest Asia, peas from the Mediterranean region and southwest Asia, and carrots from Europe and Southwestern Asia."
+    }
+   },
+   "summary": "Plymouth Rock, Massachusetts, USA + Naples, Italy"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 61,
+   "format": "two-timelines",
+   "theme": "Thanksgiving roots / Kitchen helpers",
+   "events": [
+    {
+     "emoji": "🌽",
+     "event": "The Pilgrims' harvest feast at Plymouth",
+     "year": 1621
+    },
+    {
+     "emoji": "📜",
+     "event": "President George Washington issues the first Thanksgiving proclamation under the Constitution",
+     "year": 1789
+    },
+    {
+     "emoji": "🎩",
+     "event": "Abraham Lincoln proclaims a national day of Thanksgiving",
+     "year": 1863
+    },
+    {
+     "emoji": "🎈",
+     "event": "Macy's holds its first Thanksgiving Day Parade",
+     "year": 1924
+    },
+    {
+     "emoji": "🍽️",
+     "event": "Josephine Cochrane patents the first successful dishwasher",
+     "year": 1886
+    },
+    {
+     "emoji": "🥣",
+     "event": "KitchenAid introduces its first stand mixer",
+     "year": 1919
+    },
+    {
+     "emoji": "🍳",
+     "event": "The first nonstick Teflon frying pans are made",
+     "year": 1954
+    },
+    {
+     "emoji": "🥕",
+     "event": "Cuisinart food processors are introduced",
+     "year": 1973
+    },
+    {
+     "emoji": "🍟",
+     "event": "Philips launches the Airfryer, popularizing air fryers",
+     "year": 2010
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Thanksgiving roots",
+     "events": [
+      [
+       "🌽",
+       "The Pilgrims' harvest feast at Plymouth",
+       1621
+      ],
+      [
+       "📜",
+       "President George Washington issues the first Thanksgiving proclamation under the Constitution",
+       1789
+      ],
+      [
+       "🎩",
+       "Abraham Lincoln proclaims a national day of Thanksgiving",
+       1863
+      ],
+      [
+       "🎈",
+       "Macy's holds its first Thanksgiving Day Parade",
+       1924
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Kitchen helpers",
+     "events": [
+      [
+       "🍽️",
+       "Josephine Cochrane patents the first successful dishwasher",
+       1886
+      ],
+      [
+       "🥣",
+       "KitchenAid introduces its first stand mixer",
+       1919
+      ],
+      [
+       "🍳",
+       "The first nonstick Teflon frying pans are made",
+       1954
+      ],
+      [
+       "🥕",
+       "Cuisinart food processors are introduced",
+       1973
+      ],
+      [
+       "🍟",
+       "Philips launches the Airfryer, popularizing air fryers",
+       2010
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Los orígenes de Acción de Gracias",
+     "events": [
+      [
+       "🌽",
+       "El banquete de cosecha de los Peregrinos en Plymouth",
+       1621
+      ],
+      [
+       "📜",
+       "El presidente George Washington emite la primera proclamación de Acción de Gracias bajo la Constitución",
+       1789
+      ],
+      [
+       "🎩",
+       "Abraham Lincoln proclama un día nacional de Acción de Gracias",
+       1863
+      ],
+      [
+       "🎈",
+       "Macy's realiza su primer Desfile del Día de Acción de Gracias",
+       1924
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Ayudantes de cocina",
+     "events": [
+      [
+       "🍽️",
+       "Josephine Cochrane patenta el primer lavavajillas exitoso",
+       1886
+      ],
+      [
+       "🥣",
+       "KitchenAid presenta su primera batidora de pedestal",
+       1919
+      ],
+      [
+       "🍳",
+       "Se fabrican los primeros sartenes antiadherentes de teflón",
+       1954
+      ],
+      [
+       "🥕",
+       "Se presentan los procesadores de alimentos Cuisinart",
+       1973
+      ],
+      [
+       "🍟",
+       "Philips lanza la Airfryer y populariza las freidoras de aire",
+       2010
+      ]
+     ]
+    }
+   },
+   "summary": "Thanksgiving roots: The Pilgrims' harvest feast at Plymouth 1621; President George Washington issues the first Thanksgiving proclamation under the Co… || Kitchen helpers: Josephine Cochrane patents the first successful dishwasher 1886; KitchenAid introduces its first stand mixer 1919; The first nons…"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 57,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "What is the popular name for the foot races that many towns hold on T…"
+    },
+    {
+     "slot": 2,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "John Madden"
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Put these sports stars in order of birth year, oldest first."
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "What is the popular name for the foot races that many towns hold on Thanksgiving morning?",
+     "options": [
+      "Turkey Trot",
+      "Jingle Bell Run",
+      "Firecracker 5K",
+      "Valentine's Dash"
+     ],
+     "a": 0,
+     "explain": "Turkey trots are footraces, usually long-distance, held on or around Thanksgiving Day in the United States."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this football icon.",
+     "clues": [
+      "He won Super Bowl XI as head coach of the Oakland Raiders.",
+      "On Thanksgiving broadcasts he handed out turkey drumsticks to winners and drew plays with a telestrator.",
+      "The long-running EA football video game series carries his name."
+     ],
+     "answer": "John Madden",
+     "accept": [
+      "John Madden",
+      "Madden",
+      "John",
+      "John Earl Madden",
+      "Jon Madden",
+      "Maden"
+     ],
+     "explain": "Madden won Super Bowl XI with the Raiders, became a legendary broadcaster, and lent his name to the Madden NFL video games.",
+     "exactOnly": [
+      "John"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put these sports stars in order of birth year, oldest first.",
+     "items": [
+      "Scottie Pippen",
+      "Floyd Mayweather",
+      "Alex Morgan",
+      "Kylian Mbappé"
+     ],
+     "explain": "Pippen was born in 1965, Mayweather in 1977, Morgan in 1989 and Mbappé in 1998.",
+     "hint": {
+      "en": "Drag the stars into order by birth year, oldest at the top.",
+      "es": "Arrastra a las estrellas en orden por año de nacimiento, la más veterana arriba."
+     },
+     "es": {
+      "q": "Ordena a estas estrellas del deporte por año de nacimiento, de la más veterana a la más joven.",
+      "items": [
+       "Scottie Pippen",
+       "Floyd Mayweather",
+       "Alex Morgan",
+       "Kylian Mbappé"
+      ],
+      "explain": "Pippen nació en 1965, Mayweather en 1977, Morgan en 1989 y Mbappé en 1998."
+     }
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "What is the popular name for the foot races that many towns hold on Thanksgiving morning?",
+     "options": [
+      "Turkey Trot",
+      "Jingle Bell Run",
+      "Firecracker 5K",
+      "Valentine's Dash"
+     ],
+     "a": 0,
+     "explain": "Turkey trots are footraces, usually long-distance, held on or around Thanksgiving Day in the United States."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this football icon.",
+     "clues": [
+      "He won Super Bowl XI as head coach of the Oakland Raiders.",
+      "On Thanksgiving broadcasts he handed out turkey drumsticks to winners and drew plays with a telestrator.",
+      "The long-running EA football video game series carries his name."
+     ],
+     "answer": "John Madden",
+     "accept": [
+      "John Madden",
+      "Madden",
+      "John",
+      "John Earl Madden",
+      "Jon Madden",
+      "Maden"
+     ],
+     "explain": "Madden won Super Bowl XI with the Raiders, became a legendary broadcaster, and lent his name to the Madden NFL video games.",
+     "exactOnly": [
+      "John"
+     ]
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Ordena a estas estrellas del deporte por año de nacimiento, de la más veterana a la más joven.",
+     "items": [
+      "Scottie Pippen",
+      "Floyd Mayweather",
+      "Alex Morgan",
+      "Kylian Mbappé"
+     ],
+     "explain": "Pippen nació en 1965, Mayweather en 1977, Morgan en 1989 y Mbappé en 1998.",
+     "hint": "Arrastra a las estrellas en orden por año de nacimiento, la más veterana arriba.",
+     "es": {
+      "q": "Ordena a estas estrellas del deporte por año de nacimiento, de la más veterana a la más joven.",
+      "items": [
+       "Scottie Pippen",
+       "Floyd Mayweather",
+       "Alex Morgan",
+       "Kylian Mbappé"
+      ],
+      "explain": "Pippen nació en 1965, Mayweather en 1977, Morgan en 1989 y Mbappé en 1998."
+     }
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: What is the popular name for the foot races that… | reveal-ladder: John Madden | team-path-order: Put these sports stars in order of birth year, ol…"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "wordBridge",
+   "poolIndex": 13,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "WAR",
+     "WELL",
+     "FARE"
+    ],
+    [
+     "FLOOD",
+     "KEEPER",
+     "GATE"
+    ],
+    [
+     "WEST",
+     "ROBE",
+     "WARD"
+    ],
+    [
+     "LIVE",
+     "PILE",
+     "STOCK"
+    ],
+    [
+     "SHORT",
+     "THROAT",
+     "CUT"
+    ],
+    [
+     "HIND",
+     "SEEING",
+     "SIGHT"
+    ]
+   ],
+   "es": [
+    [
+     "WAR",
+     "WELL",
+     "FARE"
+    ],
+    [
+     "FLOOD",
+     "KEEPER",
+     "GATE"
+    ],
+    [
+     "WEST",
+     "ROBE",
+     "WARD"
+    ],
+    [
+     "LIVE",
+     "PILE",
+     "STOCK"
+    ],
+    [
+     "SHORT",
+     "THROAT",
+     "CUT"
+    ],
+    [
+     "HIND",
+     "SEEING",
+     "SIGHT"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: WAR-WELL-FARE, FLOOD-KEEPER-GATE, WEST-ROBE-WARD, LIVE-PILE-STOCK, SHORT-THROAT-CUT, HIND-SEEING-SIGHT"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "thinkFast",
+   "poolIndex": 64,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "cat": null
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "You throw a ball as hard as you can. It stops, then comes straight back to you, and nothing touches it: no wall, no net, no string, no person. How?",
+     "options": [
+      "You threw it straight up",
+      "The wind pushed it back",
+      "It's a special boomerang ball",
+      "It bounced off the ceiling"
+     ],
+     "a": 0,
+     "explain": "You threw it straight up. Gravity stops it and brings it right back down to you."
+    },
+    {
+     "kind": "riddle",
+     "q": "I'm a bird named after a country, and I'm usually served stuffed. What am I?",
+     "answers": [
+      "turkey",
+      "pavo",
+      "un pavo",
+      "el pavo"
+     ],
+     "aliases": [
+      "a turkey",
+      "the turkey",
+      "turkeys",
+      "turky",
+      "turkey bird",
+      "pavos",
+      "guajolote",
+      "chompipe"
+     ],
+     "wrong": [
+      "chicken",
+      "duck",
+      "goose",
+      "canary",
+      "peacock",
+      "pheasant",
+      "pollo",
+      "pato",
+      "ganso",
+      "canario",
+      "pavo real",
+      "faisán"
+     ],
+     "explain": "A turkey. It shares its name with the country Turkey, and it's often roasted with stuffing."
+    }
+   ],
+   "es": [
+    {
+     "kind": "logic",
+     "type": "mc",
+     "q": "Lanzas una pelota con todas tus fuerzas. Se detiene y regresa directo a ti, y nada la toca: ni una pared, ni una red, ni un hilo, ni una persona. ¿Cómo?",
+     "options": [
+      "La lanzaste hacia arriba",
+      "El viento la regresó",
+      "Es una pelota bumerán especial",
+      "Rebotó en el techo"
+     ],
+     "a": 0,
+     "explain": "La lanzaste hacia arriba. La gravedad la frena y la hace caer de vuelta hacia ti."
+    },
+    {
+     "kind": "riddle",
+     "q": "En inglés me llamo igual que un país, y casi siempre me sirven relleno. ¿Qué ave soy?",
+     "answers": [
+      "turkey",
+      "pavo",
+      "un pavo",
+      "el pavo"
+     ],
+     "aliases": [
+      "a turkey",
+      "the turkey",
+      "turkeys",
+      "turky",
+      "turkey bird",
+      "pavos",
+      "guajolote",
+      "chompipe"
+     ],
+     "wrong": [
+      "chicken",
+      "duck",
+      "goose",
+      "canary",
+      "peacock",
+      "pheasant",
+      "pollo",
+      "pato",
+      "ganso",
+      "canario",
+      "pavo real",
+      "faisán"
+     ],
+     "explain": "Un pavo. En inglés se llama turkey, igual que el país Turquía (Turkey), y a menudo se asa relleno."
+    }
+   ],
+   "summary": "Brain Teaser pool #64: logic: You throw a ball as hard as you can. It stops, then co… | riddle: I'm a bird named after a country, and I'm usually serv…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

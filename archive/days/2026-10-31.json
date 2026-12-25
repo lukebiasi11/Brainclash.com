@@ -1,0 +1,532 @@
+{
+ "schema": 1,
+ "date": "2026-10-31",
+ "gameNumber": 9,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 3,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Windhoek, Namibia",
+      "lat": -22.57,
+      "lon": 17.08
+     },
+     {
+      "name": "Riga, Latvia",
+      "lat": 56.95,
+      "lon": 24.11
+     }
+    ],
+    "mc": {
+     "q": "Which mountain range forms much of the border between France and Spain?",
+     "options": [
+      "Alps",
+      "Apennines",
+      "Pyrenees",
+      "Carpathians"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Windhoek, Namibia",
+      "lat": -22.57,
+      "lon": 17.08
+     },
+     {
+      "name": "Riga, Latvia",
+      "lat": 56.95,
+      "lon": 24.11
+     }
+    ],
+    "mc": {
+     "q": "Which mountain range forms much of the border between France and Spain?",
+     "options": [
+      "Alps",
+      "Apennines",
+      "Pyrenees",
+      "Carpathians"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Windhoek, Namibia + Riga, Latvia"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 3,
+   "format": "two-timelines",
+   "theme": "Sports history / Ancient & medieval",
+   "events": [
+    {
+     "emoji": "🏛️",
+     "event": "First modern Olympics",
+     "year": 1896
+    },
+    {
+     "emoji": "⚽",
+     "event": "First FIFA World Cup",
+     "year": 1930
+    },
+    {
+     "emoji": "🏈",
+     "event": "First Super Bowl",
+     "year": 1967
+    },
+    {
+     "emoji": "🏀",
+     "event": "Michael Jordan's first title",
+     "year": 1991
+    },
+    {
+     "emoji": "🔺",
+     "event": "Great Pyramid of Giza built",
+     "year": -2560
+    },
+    {
+     "emoji": "🏛️",
+     "event": "Founding of Rome (legend)",
+     "year": -753
+    },
+    {
+     "emoji": "🗡️",
+     "event": "Julius Caesar assassinated",
+     "year": -44
+    },
+    {
+     "emoji": "🏰",
+     "event": "Fall of Western Rome",
+     "year": 476
+    },
+    {
+     "emoji": "🧭",
+     "event": "Marco Polo reaches China",
+     "year": 1275
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Sports history",
+     "events": [
+      [
+       "🏛️",
+       "First modern Olympics",
+       1896,
+       "hist-d4-r1-e1"
+      ],
+      [
+       "⚽",
+       "First FIFA World Cup",
+       1930,
+       "hist-d4-r1-e2"
+      ],
+      [
+       "🏈",
+       "First Super Bowl",
+       1967,
+       "hist-d4-r1-e3"
+      ],
+      [
+       "🏀",
+       "Michael Jordan's first title",
+       1991,
+       "hist-d4-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Ancient & medieval",
+     "events": [
+      [
+       "🔺",
+       "Great Pyramid of Giza built",
+       -2560,
+       "hist-d4-r2-e1"
+      ],
+      [
+       "🏛️",
+       "Founding of Rome (legend)",
+       -753,
+       "hist-d4-r2-e2"
+      ],
+      [
+       "🗡️",
+       "Julius Caesar assassinated",
+       -44,
+       "hist-d4-r2-e3"
+      ],
+      [
+       "🏰",
+       "Fall of Western Rome",
+       476,
+       "hist-d4-r2-e4"
+      ],
+      [
+       "🧭",
+       "Marco Polo reaches China",
+       1275,
+       "hist-d4-r2-e5"
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Sports history",
+     "events": [
+      [
+       "🏛️",
+       "First modern Olympics",
+       1896,
+       "hist-d4-r1-e1"
+      ],
+      [
+       "⚽",
+       "First FIFA World Cup",
+       1930,
+       "hist-d4-r1-e2"
+      ],
+      [
+       "🏈",
+       "First Super Bowl",
+       1967,
+       "hist-d4-r1-e3"
+      ],
+      [
+       "🏀",
+       "Michael Jordan's first title",
+       1991,
+       "hist-d4-r1-e4"
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Ancient & medieval",
+     "events": [
+      [
+       "🔺",
+       "Great Pyramid of Giza built",
+       -2560,
+       "hist-d4-r2-e1"
+      ],
+      [
+       "🏛️",
+       "Founding of Rome (legend)",
+       -753,
+       "hist-d4-r2-e2"
+      ],
+      [
+       "🗡️",
+       "Julius Caesar assassinated",
+       -44,
+       "hist-d4-r2-e3"
+      ],
+      [
+       "🏰",
+       "Fall of Western Rome",
+       476,
+       "hist-d4-r2-e4"
+      ],
+      [
+       "🧭",
+       "Marco Polo reaches China",
+       1275,
+       "hist-d4-r2-e5"
+      ]
+     ]
+    }
+   },
+   "summary": "Sports history: First modern Olympics 1896; First FIFA World Cup 1930; First Super Bowl 1967; Michael Jordan's first title 1991 || Ancient & medieval: Great Pyramid of Giza built -2560; Founding of Rome (legend) -753; Julius Caesar assassinated -44; Fall of Western Rome 476; Marc…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 3,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which franchise has Michael Jordan's six NBA titles?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Logo clue: MLB team with interlocking 'NY', 27 World Series titles."
+    },
+    {
+     "slot": 3,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which QB has the most Super Bowl wins (7)?"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "visual": "🏀",
+     "img": "sports-d4-q1",
+     "q": "Which franchise has Michael Jordan's six NBA titles?",
+     "options": [
+      "Lakers",
+      "Celtics",
+      "Bulls",
+      "Pistons"
+     ],
+     "a": 2
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d4-q2",
+     "q": "Logo clue: MLB team with interlocking 'NY', 27 World Series titles.",
+     "answers": [
+      "new york yankees",
+      "yankees"
+     ],
+     "aliases": [
+      "ny yankees",
+      "yanks",
+      "new york"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🏈",
+     "img": "sports-d4-q3",
+     "q": "Which QB has the most Super Bowl wins (7)?",
+     "answers": [
+      "tom brady",
+      "brady"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "visual": "🏀",
+     "img": "sports-d4-q1",
+     "q": "Which franchise has Michael Jordan's six NBA titles?",
+     "options": [
+      "Lakers",
+      "Celtics",
+      "Bulls",
+      "Pistons"
+     ],
+     "a": 2
+    },
+    {
+     "type": "text",
+     "visual": "🛡️❓",
+     "img": "sports-d4-q2",
+     "q": "Logo clue: MLB team with interlocking 'NY', 27 World Series titles.",
+     "answers": [
+      "new york yankees",
+      "yankees"
+     ],
+     "aliases": [
+      "ny yankees",
+      "yanks",
+      "new york"
+     ]
+    },
+    {
+     "type": "text",
+     "visual": "🏈",
+     "img": "sports-d4-q3",
+     "q": "Which QB has the most Super Bowl wins (7)?",
+     "answers": [
+      "tom brady",
+      "brady"
+     ]
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "multiple-choice: Which franchise has Michael Jordan's six NBA titl… | typed-answer: Logo clue: MLB team with interlocking 'NY', 27 Wo… | typed-answer: Which QB has the most Super Bowl wins (7)?"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "connections",
+   "poolIndex": 2,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Breads",
+      "words": [
+       "BAGEL",
+       "BAGUETTE",
+       "BRIOCHE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Board games",
+      "words": [
+       "MONOPOLY",
+       "SCRABBLE",
+       "CLUE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ board",
+      "words": [
+       "CLIP",
+       "SURF",
+       "DART"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Breads",
+      "words": [
+       "BAGEL",
+       "BAGUETTE",
+       "BRIOCHE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Board games",
+      "words": [
+       "MONOPOLY",
+       "SCRABBLE",
+       "CLUE"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "___ board",
+      "words": [
+       "CLIP",
+       "SURF",
+       "DART"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Breads (BAGEL/BAGUETTE/BRIOCHE); Board games (MONOPOLY/SCRABBLE/CLUE); ___ board (CLIP/SURF/DART)"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 8,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "sequence",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "illusion",
+     "type": "mc",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What comes next? 2, 6, 7, 21, 22, 66, ___",
+     "answers": [
+      "67"
+     ],
+     "aliases": [
+      "sixty seven",
+      "sixty-seven"
+     ],
+     "wrong": [
+      "198",
+      "68"
+     ],
+     "explain": "The steps alternate: ×3, then +1. 66 + 1 = 67"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-05",
+     "q": "Which line is longer, A or B?",
+     "options": [
+      "Line A",
+      "Line B",
+      "They are exactly the same length"
+     ],
+     "a": 2,
+     "explain": "Both lines are exactly the same length. Upright lines look longer than flat ones (vertical-horizontal illusion)"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What comes next? 2, 6, 7, 21, 22, 66, ___",
+     "answers": [
+      "67"
+     ],
+     "aliases": [
+      "sixty seven",
+      "sixty-seven"
+     ],
+     "wrong": [
+      "198",
+      "68"
+     ],
+     "explain": "The steps alternate: ×3, then +1. 66 + 1 = 67"
+    },
+    {
+     "cat": "fun",
+     "type": "mc",
+     "kind": "illusion",
+     "img": "illusion-05",
+     "q": "Which line is longer, A or B?",
+     "options": [
+      "Line A",
+      "Line B",
+      "They are exactly the same length"
+     ],
+     "a": 2,
+     "explain": "Both lines are exactly the same length. Upright lines look longer than flat ones (vertical-horizontal illusion)"
+    }
+   ],
+   "summary": "Brain Teaser pool #8: sequence: What comes next? 2, 6, 7, 21, 22, 66, ___ | illusion: Which line is longer, A or B?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": [
+  "Pool indexes match the code as it stood at the end of this day. The Spotlight text was edited in place after the day aired; the archive holds the latest text."
+ ]
+}

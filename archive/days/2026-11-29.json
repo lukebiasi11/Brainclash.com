@@ -1,0 +1,400 @@
+{
+ "schema": 1,
+ "date": "2026-11-29",
+ "gameNumber": 38,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 65,
+  "history": 66,
+  "sports": 64
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 65,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Nova Scotia, Canada",
+      "lat": 45,
+      "lon": -63
+     },
+     {
+      "name": "Valley of the Kings, Egypt",
+      "lat": 25.74,
+      "lon": 32.6
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Nueva Escocia, Canadá",
+      "lat": 45,
+      "lon": -63
+     },
+     {
+      "name": "Valle de los Reyes, Egipto",
+      "lat": 25.74,
+      "lon": 32.6
+     }
+    ]
+   },
+   "summary": "Nova Scotia, Canada + Valley of the Kings, Egypt"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 66,
+   "format": "timeline-5",
+   "theme": "Songs, swipes and superstars",
+   "events": [
+    {
+     "emoji": "☂️",
+     "event": "Rihanna releases \"Umbrella\"",
+     "year": 2007
+    },
+    {
+     "emoji": "🍉",
+     "event": "Fruit Ninja is released for phones",
+     "year": 2010
+    },
+    {
+     "emoji": "🎺",
+     "event": "Mark Ronson and Bruno Mars release \"Uptown Funk\"",
+     "year": 2014
+    },
+    {
+     "emoji": "💃",
+     "event": "Ed Sheeran releases \"Shape of You\"",
+     "year": 2017
+    },
+    {
+     "emoji": "🗡️",
+     "event": "KPop Demon Hunters becomes a worldwide hit",
+     "year": 2025
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "Songs, swipes and superstars",
+    "events": [
+     [
+      "☂️",
+      "Rihanna releases \"Umbrella\"",
+      2007
+     ],
+     [
+      "🍉",
+      "Fruit Ninja is released for phones",
+      2010
+     ],
+     [
+      "🎺",
+      "Mark Ronson and Bruno Mars release \"Uptown Funk\"",
+      2014
+     ],
+     [
+      "💃",
+      "Ed Sheeran releases \"Shape of You\"",
+      2017
+     ],
+     [
+      "🗡️",
+      "KPop Demon Hunters becomes a worldwide hit",
+      2025
+     ]
+    ],
+    "explain": "\"Umbrella\" came out March 29, 2007; Fruit Ninja was released April 20, 2010; \"Uptown Funk\" came out Nov 10, 2014; \"Shape of You\" came out Jan 6, 2017; KPop Demon Hunters premiered in June 2025."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "Canciones, apps y superestrellas",
+    "events": [
+     [
+      "☂️",
+      "Rihanna lanza \"Umbrella\"",
+      2007
+     ],
+     [
+      "🍉",
+      "Sale Fruit Ninja para celulares",
+      2010
+     ],
+     [
+      "🎺",
+      "Mark Ronson y Bruno Mars lanzan \"Uptown Funk\"",
+      2014
+     ],
+     [
+      "💃",
+      "Ed Sheeran lanza \"Shape of You\"",
+      2017
+     ],
+     [
+      "🗡️",
+      "Las guerreras K-pop (KPop Demon Hunters) se convierte en un éxito mundial",
+      2025
+     ]
+    ],
+    "explain": "\"Umbrella\" salió el 29 de marzo de 2007; Fruit Ninja salió el 20 de abril de 2010; \"Uptown Funk\" salió el 10 de noviembre de 2014; \"Shape of You\" salió el 6 de enero de 2017; Las guerreras K-pop se estrenó en junio de 2025."
+   },
+   "summary": "Songs, swipes and superstars: Rihanna releases \"Umbrella\" 2007; Fruit Ninja is released for phones 2010; Mark Ronson and Bruno Mars release \"Uptown Funk\" 2014; Ed Sheeran releases \"Shape of You\" 2017; KPop Demon Hunters becomes a worldwide hit 2025"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 64,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which actor plays secret agent Ethan Hunt in the Mission: Impossible…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which spooky WWE legend, known as \"The Deadman\", wrestled for the com…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": "celebrity",
+     "subject": "Jake Paul"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which actor plays secret agent Ethan Hunt in the Mission: Impossible movies?",
+     "options": [
+      "Keanu Reeves",
+      "Brad Pitt",
+      "Tom Cruise",
+      "Tom Hanks"
+     ],
+     "a": 2,
+     "explain": "Tom Cruise has played Ethan Hunt in the Mission: Impossible series since 1996, often doing his own stunts."
+    },
+    {
+     "type": "text",
+     "q": "Which spooky WWE legend, known as \"The Deadman\", wrestled for the company from 1990 until he retired in 2020?",
+     "answers": [
+      "the undertaker",
+      "undertaker"
+     ],
+     "aliases": [
+      "undertaker the deadman",
+      "the undertacker",
+      "undertacker",
+      "the under taker",
+      "under taker",
+      "taker",
+      "the deadman undertaker",
+      "mark calaway"
+     ],
+     "wrong": [
+      "kane",
+      "hulk hogan",
+      "stone cold steve austin",
+      "triple h",
+      "deadman"
+     ],
+     "explain": "Mark Calaway joined WWE (then the WWF) as the Undertaker in 1990 and retired in 2020 after three decades as \"The Deadman\"."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "prompt": "Name this internet star turned boxer.",
+     "clues": [
+      "He first got famous making short comedy videos on Vine.",
+      "He turned pro as a boxer in 2020.",
+      "His older brother Logan is also a famous YouTuber."
+     ],
+     "answer": "Jake Paul",
+     "accept": [
+      "Jake Paul",
+      "Jake Joseph Paul",
+      "Jake Pual",
+      "Jake Pall",
+      "Jake Paull",
+      "Jacob Paul"
+     ],
+     "explain": "Jake Paul built his fame on Vine and YouTube before becoming a pro boxer in 2020; his brother is Logan Paul."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué actor interpreta al agente secreto Ethan Hunt en las películas de Misión imposible?",
+     "options": [
+      "Keanu Reeves",
+      "Brad Pitt",
+      "Tom Cruise",
+      "Tom Hanks"
+     ],
+     "a": 2,
+     "explain": "Tom Cruise interpreta a Ethan Hunt en la saga Misión imposible desde 1996 y a menudo hace sus propias escenas de riesgo."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué tenebrosa leyenda de la WWE, conocida como \"The Deadman\" (El Hombre Muerto), luchó para la empresa desde 1990 hasta su retiro en 2020?",
+     "answers": [
+      "the undertaker",
+      "undertaker"
+     ],
+     "aliases": [
+      "undertaker the deadman",
+      "the undertacker",
+      "undertacker",
+      "the under taker",
+      "under taker",
+      "taker",
+      "the deadman undertaker",
+      "mark calaway"
+     ],
+     "wrong": [
+      "kane",
+      "hulk hogan",
+      "stone cold steve austin",
+      "triple h",
+      "deadman"
+     ],
+     "explain": "Mark Calaway llegó a la WWE (entonces WWF) como el Undertaker en 1990 y se retiró en 2020 tras tres décadas como \"The Deadman\"."
+    },
+    {
+     "type": "reveal",
+     "kind": "celebrity",
+     "prompt": "Identifica a esta estrella de internet convertida en boxeador.",
+     "clues": [
+      "Primero se hizo famoso con videos cortos de comedia en Vine.",
+      "Debutó como boxeador profesional en 2020.",
+      "Su hermano mayor, Logan, también es un youtuber famoso."
+     ],
+     "answer": "Jake Paul",
+     "accept": [
+      "Jake Paul",
+      "Jake Joseph Paul",
+      "Jake Pual",
+      "Jake Pall",
+      "Jake Paull",
+      "Jacob Paul"
+     ],
+     "explain": "Jake Paul se hizo famoso en Vine y YouTube antes de volverse boxeador profesional en 2020; su hermano es Logan Paul."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which actor plays secret agent Ethan Hunt in the… | typed-answer: Which spooky WWE legend, known as \"The Deadman\",… | reveal-ladder: Jake Paul"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "fresh-queue",
+   "poolList": "wordBridge",
+   "poolIndex": 6,
+   "game": "Word Bridge",
+   "gameId": "bridge",
+   "en": [
+    [
+     "GUEST",
+     "WORK",
+     "HOUSE"
+    ],
+    [
+     "SUN",
+     "POT",
+     "FLOWER"
+    ],
+    [
+     "RAIN",
+     "PROOF",
+     "WATER"
+    ],
+    [
+     "BATTLE",
+     "YARD",
+     "SHIP"
+    ],
+    [
+     "BAG",
+     "LINE",
+     "PIPE"
+    ],
+    [
+     "SILVER",
+     "HOUSE",
+     "WARE"
+    ]
+   ],
+   "es": [
+    [
+     "GUEST",
+     "WORK",
+     "HOUSE"
+    ],
+    [
+     "SUN",
+     "POT",
+     "FLOWER"
+    ],
+    [
+     "RAIN",
+     "PROOF",
+     "WATER"
+    ],
+    [
+     "BATTLE",
+     "YARD",
+     "SHIP"
+    ],
+    [
+     "BAG",
+     "LINE",
+     "PIPE"
+    ],
+    [
+     "SILVER",
+     "HOUSE",
+     "WARE"
+    ]
+   ],
+   "esSameAsEn": true,
+   "summary": "Word Bridge: GUEST-WORK-HOUSE, SUN-POT-FLOWER, RAIN-PROOF-WATER, BATTLE-YARD-SHIP, BAG-LINE-PIPE, SILVER-HOUSE-WARE"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Reaction Tap",
+    "points": 1000,
+    "plan": {
+     "rounds": [
+      250,
+      375,
+      375
+     ],
+     "cap": 1000,
+     "dayTotal": null,
+     "hard": true
+    }
+   },
+   "summary": "Reaction Tap (1,000)",
+   "slotName": "Reaction Tap"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

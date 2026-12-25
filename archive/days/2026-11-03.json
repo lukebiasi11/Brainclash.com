@@ -1,0 +1,524 @@
+{
+ "schema": 1,
+ "date": "2026-11-03",
+ "gameNumber": 12,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 34,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Bishkek, Kyrgyzstan",
+      "lat": 42.87,
+      "lon": 74.61
+     },
+     {
+      "name": "Suva, Fiji",
+      "lat": -18.14,
+      "lon": 178.44
+     }
+    ],
+    "mc": {
+     "q": "Easter Island (Rapa Nui) belongs to which country?",
+     "options": [
+      "Peru",
+      "Chile",
+      "New Zealand",
+      "Ecuador"
+     ],
+     "a": 1
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Biskek, Kirguistán",
+      "lat": 42.87,
+      "lon": 74.61
+     },
+     {
+      "name": "Suva, Fiyi",
+      "lat": -18.14,
+      "lon": 178.44
+     }
+    ],
+    "mc": {
+     "q": "¿A qué país pertenece la Isla de Pascua (Rapa Nui)?",
+     "options": [
+      "Perú",
+      "Chile",
+      "Nueva Zelanda",
+      "Ecuador"
+     ],
+     "a": 1
+    }
+   },
+   "summary": "Bishkek, Kyrgyzstan + Suva, Fiji"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 34,
+   "format": "two-timelines",
+   "theme": "Pop music / Crowns",
+   "events": [
+    {
+     "emoji": "🎶",
+     "event": "Aretha Franklin releases \"Respect\"",
+     "year": 1967
+    },
+    {
+     "emoji": "🕺",
+     "event": "Michael Jackson's Thriller released",
+     "year": 1982
+    },
+    {
+     "emoji": "🎤",
+     "event": "Spice Girls release \"Wannabe\"",
+     "year": 1996
+    },
+    {
+     "emoji": "🎵",
+     "event": "Taylor Swift releases her debut album",
+     "year": 2006
+    },
+    {
+     "emoji": "👑",
+     "event": "Henry VIII becomes king",
+     "year": 1509
+    },
+    {
+     "emoji": "💎",
+     "event": "Elizabeth I crowned",
+     "year": 1559
+    },
+    {
+     "emoji": "🪓",
+     "event": "King Charles I executed",
+     "year": 1649
+    },
+    {
+     "emoji": "🦅",
+     "event": "Napoleon crowned Emperor",
+     "year": 1804
+    },
+    {
+     "emoji": "🌸",
+     "event": "Queen Victoria crowned",
+     "year": 1838
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Pop music",
+     "events": [
+      [
+       "🎶",
+       "Aretha Franklin releases \"Respect\"",
+       1967
+      ],
+      [
+       "🕺",
+       "Michael Jackson's Thriller released",
+       1982
+      ],
+      [
+       "🎤",
+       "Spice Girls release \"Wannabe\"",
+       1996
+      ],
+      [
+       "🎵",
+       "Taylor Swift releases her debut album",
+       2006
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Crowns",
+     "events": [
+      [
+       "👑",
+       "Henry VIII becomes king",
+       1509
+      ],
+      [
+       "💎",
+       "Elizabeth I crowned",
+       1559
+      ],
+      [
+       "🪓",
+       "King Charles I executed",
+       1649
+      ],
+      [
+       "🦅",
+       "Napoleon crowned Emperor",
+       1804
+      ],
+      [
+       "🌸",
+       "Queen Victoria crowned",
+       1838
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Música pop",
+     "events": [
+      [
+       "🎶",
+       "Aretha Franklin lanza \"Respect\"",
+       1967
+      ],
+      [
+       "🕺",
+       "Sale Thriller de Michael Jackson",
+       1982
+      ],
+      [
+       "🎤",
+       "Las Spice Girls lanzan \"Wannabe\"",
+       1996
+      ],
+      [
+       "🎵",
+       "Taylor Swift lanza su primer álbum",
+       2006
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Coronas",
+     "events": [
+      [
+       "👑",
+       "Enrique VIII se convierte en rey",
+       1509
+      ],
+      [
+       "💎",
+       "Coronan a Isabel I",
+       1559
+      ],
+      [
+       "🪓",
+       "Ejecutan al rey Carlos I",
+       1649
+      ],
+      [
+       "🦅",
+       "Napoleón es coronado emperador",
+       1804
+      ],
+      [
+       "🌸",
+       "Coronan a la reina Victoria",
+       1838
+      ]
+     ]
+    }
+   },
+   "summary": "Pop music: Aretha Franklin releases \"Respect\" 1967; Michael Jackson's Thriller released 1982; Spice Girls release \"Wannabe\" 1996; Taylor Swi… || Crowns: Henry VIII becomes king 1509; Elizabeth I crowned 1559; King Charles I executed 1649; Napoleon crowned Emperor 1804; Queen Victor…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 34,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": "true-false",
+     "subject": "Exactly one statement is false. Which?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "color-swatch",
+     "subject": "Red and white: an Original Six NHL team from Detroit. Name the team."
+    },
+    {
+     "slot": 3,
+     "style": "team-path-order",
+     "type": "order",
+     "kind": "team-path",
+     "subject": "Charles Barkley"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "kind": "true-false",
+     "q": "Exactly one statement is false. Which?",
+     "options": [
+      "Bill Russell won 11 NBA championships as a player",
+      "Bill Russell won all his titles with the Los Angeles Lakers"
+     ],
+     "a": 1,
+     "explain": "Russell won 11 titles — all with the Boston Celtics."
+    },
+    {
+     "type": "text",
+     "kind": "color-swatch",
+     "visual": true,
+     "img": "sports-m01-d3-q2",
+     "q": "Red and white: an Original Six NHL team from Detroit. Name the team.",
+     "answers": [
+      "red wings",
+      "detroit red wings"
+     ],
+     "aliases": [
+      "redwings"
+     ],
+     "wrong": [
+      "detroit",
+      "pistons",
+      "tigers",
+      "lions"
+     ],
+     "explain": "The Detroit Red Wings."
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Put Charles Barkley's NBA teams in order, first to last.",
+     "items": [
+      "76ers",
+      "Suns",
+      "Rockets"
+     ],
+     "explain": "Drafted by the Philadelphia 76ers, then the Phoenix Suns, then the Houston Rockets."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "kind": "true-false",
+     "q": "Exactamente una afirmación es falsa. ¿Cuál?",
+     "options": [
+      "Bill Russell ganó 11 campeonatos de la NBA como jugador",
+      "Bill Russell ganó todos sus títulos con los Lakers de Los Ángeles"
+     ],
+     "a": 1,
+     "explain": "Russell ganó 11 títulos, todos con los Boston Celtics."
+    },
+    {
+     "type": "text",
+     "kind": "color-swatch",
+     "visual": true,
+     "img": "sports-m01-d3-q2",
+     "q": "Rojo y blanco: uno de los \"Original Six\" de la NHL, de Detroit. ¿Cómo se llama el equipo?",
+     "answers": [
+      "red wings",
+      "detroit red wings",
+      "red wings de detroit"
+     ],
+     "aliases": [
+      "redwings",
+      "alas rojas"
+     ],
+     "wrong": [
+      "detroit",
+      "pistons",
+      "tigers",
+      "lions",
+      "rojo",
+      "rojo y blanco"
+     ],
+     "explain": "Los Detroit Red Wings."
+    },
+    {
+     "type": "order",
+     "kind": "team-path",
+     "q": "Ordena los equipos de la NBA de Charles Barkley, del primero al último.",
+     "items": [
+      "76ers",
+      "Suns",
+      "Rockets"
+     ],
+     "explain": "Seleccionado por los Philadelphia 76ers, luego los Phoenix Suns y después los Houston Rockets."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Exactly one statement is false. Which? | typed-answer: Red and white: an Original Six NHL team from Detr… | team-path-order: Charles Barkley"
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordFlip",
+   "poolIndex": 9,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "GALAXY",
+     "definition",
+     "Huge system of stars, like the Milky Way"
+    ],
+    [
+     "SIMPLE",
+     "antonym",
+     "Opposite of complicated"
+    ],
+    [
+     "TEAPOT",
+     "riddle",
+     "I'm short and stout, with a handle and a spout"
+    ],
+    [
+     "WEALTHY",
+     "synonym",
+     "Rich, affluent"
+    ],
+    [
+     "BICYCLE",
+     "definition",
+     "Two-wheeled vehicle you pedal"
+    ],
+    [
+     "OBVIOUS",
+     "synonym",
+     "Clear, plain to see"
+    ]
+   ],
+   "es": [
+    [
+     "GALAXIA",
+     "definition",
+     "Enorme sistema de estrellas, como la Vía Láctea"
+    ],
+    [
+     "SENCILLO",
+     "antonym",
+     "Lo contrario de complicado"
+    ],
+    [
+     "PARAGUAS",
+     "riddle",
+     "Me abro cuando llueve y me cierro cuando sale el sol"
+    ],
+    [
+     "FAMOSO",
+     "synonym",
+     "Célebre, conocido por todos"
+    ],
+    [
+     "TRACTOR",
+     "definition",
+     "Vehículo pesado que jala el arado en el campo"
+    ],
+    [
+     "EVIDENTE",
+     "synonym",
+     "Claro, obvio"
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: GALAXY, SIMPLE, TEAPOT, WEALTHY, BICYCLE, OBVIOUS"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 43,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "sequence",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "guesstimate",
+     "type": "guess",
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "What letter comes next? A, Z, B, Y, C, ___",
+     "answers": [
+      "x"
+     ],
+     "aliases": [
+      "letter x",
+      "the letter x"
+     ],
+     "textOnly": true,
+     "wrong": [
+      "d",
+      "w"
+     ],
+     "explain": "Two alphabets take turns, one forwards (A, B, C) and one backwards (Z, Y, then X)"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Guesstimate: how many legs do 12 spiders have altogether?",
+     "answer": 96,
+     "unit": "legs",
+     "explain": "Spiders have 8 legs: 12 × 8 = 96 (Britannica, \"spider\")"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "sequence",
+     "q": "¿Qué letra sigue? A, Z, B, Y, C, ___",
+     "answers": [
+      "x"
+     ],
+     "aliases": [
+      "letra x",
+      "la letra x",
+      "letter x",
+      "the letter x",
+      "equis",
+      "la equis"
+     ],
+     "textOnly": true,
+     "wrong": [
+      "d",
+      "w"
+     ],
+     "explain": "Se turnan dos abecedarios, uno hacia adelante (A, B, C) y otro hacia atrás (Z, Y y luego X)"
+    },
+    {
+     "cat": "fun",
+     "type": "guess",
+     "kind": "guesstimate",
+     "q": "Calcula a ojo: ¿cuántas patas tienen 12 arañas en total?",
+     "answer": 96,
+     "unit": "patas",
+     "explain": "Las arañas tienen 8 patas: 12 × 8 = 96 (Britannica, \"spider\")"
+    }
+   ],
+   "summary": "Brain Teaser pool #43: sequence: What letter comes next? A, Z, B, Y, C, ___ | guesstimate: Guesstimate: how many legs do 12 spiders have altogeth…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

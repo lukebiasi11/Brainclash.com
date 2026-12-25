@@ -1,0 +1,412 @@
+{
+ "schema": 1,
+ "date": "2026-12-05",
+ "gameNumber": 44,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 71,
+  "history": 72,
+  "sports": 70,
+  "connections": 15
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 71,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Florence, Italy",
+      "lat": 43.773,
+      "lon": 11.257
+     },
+     {
+      "name": "Arches National Park, Utah, USA",
+      "lat": 38.744,
+      "lon": -109.499
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Florencia, Italia",
+      "lat": 43.773,
+      "lon": 11.257
+     },
+     {
+      "name": "Parque Nacional Arches, Utah, EE. UU.",
+      "lat": 38.744,
+      "lon": -109.499
+     }
+    ]
+   },
+   "summary": "Florence, Italy + Arches National Park, Utah, USA"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 72,
+   "format": "timeline-5",
+   "theme": "From a material-world smash to a whistled hit",
+   "events": [
+    {
+     "emoji": "👗",
+     "event": "Madonna releases \"Like a Virgin\"",
+     "year": 1984
+    },
+    {
+     "emoji": "🎸",
+     "event": "Nirvana releases Nevermind",
+     "year": 1991
+    },
+    {
+     "emoji": "🎀",
+     "event": "Britney Spears releases the single \"...Baby One More Time\"",
+     "year": 1998
+    },
+    {
+     "emoji": "🎤",
+     "event": "American Idol premieres on Fox",
+     "year": 2002
+    },
+    {
+     "emoji": "😄",
+     "event": "Pharrell Williams releases \"Happy\"",
+     "year": 2013
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "From a material-world smash to a whistled hit",
+    "events": [
+     [
+      "👗",
+      "Madonna releases \"Like a Virgin\"",
+      1984
+     ],
+     [
+      "🎸",
+      "Nirvana releases Nevermind",
+      1991
+     ],
+     [
+      "🎀",
+      "Britney Spears releases the single \"...Baby One More Time\"",
+      1998
+     ],
+     [
+      "🎤",
+      "American Idol premieres on Fox",
+      2002
+     ],
+     [
+      "😄",
+      "Pharrell Williams releases \"Happy\"",
+      2013
+     ]
+    ],
+    "explain": "Madonna released the single \"Like a Virgin\" on Oct 31, 1984; the album of the same name followed on Nov 12, 1984 (Madonna official discography archives; Wikipedia). Nirvana's Nevermind was released on Sept 24, 1991 (Sub Pop; Grammy.com; Billboard). Britney Spears released \"...Baby One More Time\" as a single on Sept 29, 1998 (Grammy.com; Legacy Recordings). American Idol premiered on Fox on June 11, 2002 (Grammy.com; Variety). Pharrell Williams's \"Happy,\" from the Despicable Me 2 soundtrack, was released as a single in 2013 (widely cited official single date Nov 21, 2013)."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De un éxito del mundo material a un hit silbado",
+    "events": [
+     [
+      "👗",
+      "Madonna lanza \"Like a Virgin\"",
+      1984
+     ],
+     [
+      "🎸",
+      "Nirvana lanza Nevermind",
+      1991
+     ],
+     [
+      "🎀",
+      "Britney Spears lanza el sencillo \"...Baby One More Time\"",
+      1998
+     ],
+     [
+      "🎤",
+      "Se estrena American Idol en Fox",
+      2002
+     ],
+     [
+      "😄",
+      "Pharrell Williams lanza \"Happy\"",
+      2013
+     ]
+    ],
+    "explain": "Madonna lanzó el sencillo \"Like a Virgin\" el 31 de octubre de 1984; el álbum del mismo nombre salió el 12 de noviembre de 1984. Nevermind de Nirvana se lanzó el 24 de septiembre de 1991 (Sub Pop; Grammy.com; Billboard). Britney Spears lanzó \"...Baby One More Time\" como sencillo el 29 de septiembre de 1998 (Grammy.com; Legacy Recordings). American Idol se estrenó en Fox el 11 de junio de 2002 (Grammy.com; Variety). \"Happy\" de Pharrell Williams, de la banda sonora de Despicable Me 2, se lanzó como sencillo en 2013 (a menudo se cita el 21 de noviembre de 2013)."
+   },
+   "summary": "From a material-world smash to a whistled hit: Madonna releases \"Like a Virgin\" 1984; Nirvana releases Nevermind 1991; Britney Spears releases the single \"...Baby One More Time\" 1998; American Idol premieres on Fox 2002; Pharrell Williams releases \"Happy\" 2013"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 70,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which gymnast has won the most Olympic and World Championship medals…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which Detroit rapper won an Oscar for the song \"Lose Yourself\" from t…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Robin Williams"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which gymnast has won the most Olympic and World Championship medals combined?",
+     "options": [
+      "Gabby Douglas",
+      "Simone Biles",
+      "Nadia Comăneci",
+      "Mary Lou Retton"
+     ],
+     "a": 1,
+     "explain": "Simone Biles has 41 medals: 11 Olympic and 30 World Championship, the most in gymnastics history."
+    },
+    {
+     "type": "text",
+     "q": "Which Detroit rapper won an Oscar for the song \"Lose Yourself\" from the movie 8 Mile?",
+     "answers": [
+      "eminem",
+      "marshall mathers"
+     ],
+     "aliases": [
+      "slim shady",
+      "marshall bruce mathers",
+      "marshall bruce mathers iii",
+      "m&m"
+     ],
+     "exactOnly": [
+      "eminem"
+     ],
+     "wrong": [
+      "8 mile",
+      "lose yourself",
+      "dr dre",
+      "50 cent",
+      "marshall",
+      "mathers"
+     ],
+     "explain": "Eminem, born Marshall Mathers, won the Academy Award for Best Original Song for \"Lose Yourself\" from 8 Mile at the 75th Academy Awards in 2003 (Academy of Motion Picture Arts and Sciences)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this actor.",
+     "clues": [
+      "He starred as the title character in Mrs. Doubtfire.",
+      "He voiced the Genie in Aladdin (1992).",
+      "His first name is Robin."
+     ],
+     "answer": "Robin Williams",
+     "accept": [
+      "Robin Williams",
+      "Williams",
+      "Robin William",
+      "Robin Wiliams",
+      "Robyn Williams",
+      "Robin Willams"
+     ],
+     "wrong": [
+      "robin",
+      "doubtfire",
+      "mrs doubtfire",
+      "genie",
+      "aladdin",
+      "tom hanks",
+      "jim carrey"
+     ],
+     "explain": "Robin Williams starred in Mrs. Doubtfire (1993) and voiced the Genie in Disney's Aladdin (1992) (Academy of Motion Picture Arts and Sciences; Disney)."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué gimnasta ha ganado más medallas en total entre Juegos Olímpicos y Campeonatos Mundiales?",
+     "options": [
+      "Gabby Douglas",
+      "Simone Biles",
+      "Nadia Comăneci",
+      "Mary Lou Retton"
+     ],
+     "a": 1,
+     "explain": "Simone Biles tiene 41 medallas: 11 olímpicas y 30 de Campeonatos Mundiales, las más de la historia de la gimnasia."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué rapero de Detroit ganó un Óscar por la canción \"Lose Yourself\" de la película 8 Mile?",
+     "answers": [
+      "eminem",
+      "marshall mathers"
+     ],
+     "aliases": [
+      "slim shady",
+      "marshall bruce mathers",
+      "marshall bruce mathers iii",
+      "m&m"
+     ],
+     "exactOnly": [
+      "eminem"
+     ],
+     "wrong": [
+      "8 mile",
+      "lose yourself",
+      "dr dre",
+      "50 cent",
+      "marshall",
+      "mathers"
+     ],
+     "explain": "Eminem, nacido Marshall Mathers, ganó el Óscar a mejor canción original por \"Lose Yourself\", de 8 Mile, en la 75.ª ceremonia de los Óscar, en 2003 (Academia)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a este actor.",
+     "clues": [
+      "Protagonizó el papel principal en Mrs. Doubtfire.",
+      "Dio voz al Genio en la versión original en inglés de Aladdín (1992).",
+      "Su nombre de pila es Robin."
+     ],
+     "answer": "Robin Williams",
+     "accept": [
+      "Robin Williams",
+      "Williams",
+      "Robin William",
+      "Robin Wiliams",
+      "Robyn Williams",
+      "Robin Willams"
+     ],
+     "wrong": [
+      "robin",
+      "doubtfire",
+      "mrs doubtfire",
+      "genio",
+      "aladdin",
+      "aladdín",
+      "tom hanks",
+      "jim carrey"
+     ],
+     "explain": "Robin Williams protagonizó Mrs. Doubtfire (1993) y dio voz al Genio en la versión original en inglés de Aladdín (1992) (Academia; Disney)."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which gymnast has won the most Olympic and World… | typed-answer: Which Detroit rapper won an Oscar for the song \"L… | reveal-ladder: Robin Williams"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "connections",
+   "poolIndex": 15,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "U.S. presidents",
+      "words": [
+       "LINCOLN",
+       "GRANT",
+       "FORD"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "U.S. coins",
+      "words": [
+       "DOLLAR",
+       "PENNY",
+       "QUARTER"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Ford vehicles",
+      "words": [
+       "MUSTANG",
+       "BRONCO",
+       "EXPLORER"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Presidentes de EE. UU.",
+      "words": [
+       "LINCOLN",
+       "GRANT",
+       "FORD"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Monedas de EE. UU.",
+      "words": [
+       "DÓLAR",
+       "CENTAVO",
+       "CUARTO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Vehículos Ford",
+      "words": [
+       "MUSTANG",
+       "BRONCO",
+       "EXPLORER"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: U.S. presidents (LINCOLN/GRANT/FORD); U.S. coins (DOLLAR/PENNY/QUARTER); Ford vehicles (MUSTANG/BRONCO/EXPLORER)"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "Memory Match",
+    "points": 1000,
+    "plan": {
+     "cap": 1000,
+     "dayTotal": null,
+     "pairs": 8,
+     "time": 60000
+    }
+   },
+   "summary": "Memory Match (1,000)",
+   "slotName": "Memory Match"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

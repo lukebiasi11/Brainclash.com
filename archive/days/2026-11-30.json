@@ -1,0 +1,458 @@
+{
+ "schema": 1,
+ "date": "2026-11-30",
+ "gameNumber": 39,
+ "status": "live",
+ "source": "pinned",
+ "dayOverrides": {
+  "worldRush": 66,
+  "history": 67,
+  "sports": 65,
+  "connections": 14
+ },
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "worldRush",
+   "poolIndex": 66,
+   "format": "pins",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Outer Banks, North Carolina, USA",
+      "lat": 35.23,
+      "lon": -75.53
+     },
+     {
+      "name": "Isle of Skye, Scotland",
+      "lat": 57.3,
+      "lon": -6.2
+     }
+    ]
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Outer Banks, Carolina del Norte, EE. UU.",
+      "lat": 35.23,
+      "lon": -75.53
+     },
+     {
+      "name": "Isla de Skye, Escocia",
+      "lat": 57.3,
+      "lon": -6.2
+     }
+    ]
+   },
+   "summary": "Outer Banks, North Carolina, USA + Isle of Skye, Scotland"
+  },
+  "timeWarp": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "history",
+   "poolIndex": 67,
+   "format": "timeline-5",
+   "theme": "From Pokémon to a royal wedding",
+   "events": [
+    {
+     "emoji": "⚡",
+     "event": "Pokémon arrives in the US",
+     "year": 1998
+    },
+    {
+     "emoji": "🤖",
+     "event": "Pixar's WALL-E hits theaters",
+     "year": 2008
+    },
+    {
+     "emoji": "🏃",
+     "event": "Temple Run comes out on phones",
+     "year": 2011
+    },
+    {
+     "emoji": "⌚",
+     "event": "The first Apple Watch goes on sale",
+     "year": 2015
+    },
+    {
+     "emoji": "👰",
+     "event": "Prince Harry marries Meghan Markle",
+     "year": 2018
+    }
+   ],
+   "en": {
+    "type": "timeline",
+    "theme": "From Pokémon to a royal wedding",
+    "events": [
+     [
+      "⚡",
+      "Pokémon arrives in the US",
+      1998
+     ],
+     [
+      "🤖",
+      "Pixar's WALL-E hits theaters",
+      2008
+     ],
+     [
+      "🏃",
+      "Temple Run comes out on phones",
+      2011
+     ],
+     [
+      "⌚",
+      "The first Apple Watch goes on sale",
+      2015
+     ],
+     [
+      "👰",
+      "Prince Harry marries Meghan Markle",
+      2018
+     ]
+    ],
+    "explain": "Pokémon Red and Blue were released in the US on Sept 28, 1998; WALL-E opened June 2008; Temple Run came out Aug 2011; the Apple Watch went on sale April 2015; Harry and Meghan married May 19, 2018."
+   },
+   "es": {
+    "type": "timeline",
+    "theme": "De Pokémon a una boda real",
+    "events": [
+     [
+      "⚡",
+      "Pokémon llega a EE. UU.",
+      1998
+     ],
+     [
+      "🤖",
+      "Llega a los cines WALL-E de Pixar",
+      2008
+     ],
+     [
+      "🏃",
+      "Sale Temple Run para celulares",
+      2011
+     ],
+     [
+      "⌚",
+      "Sale a la venta el primer Apple Watch",
+      2015
+     ],
+     [
+      "👰",
+      "El príncipe Harry se casa con Meghan Markle",
+      2018
+     ]
+    ],
+    "explain": "Pokémon Rojo y Pokémon Azul salieron en EE. UU. el 28 de septiembre de 1998; WALL-E se estrenó en junio de 2008; Temple Run salió en agosto de 2011; el Apple Watch salió a la venta en abril de 2015; Harry y Meghan se casaron el 19 de mayo de 2018."
+   },
+   "summary": "From Pokémon to a royal wedding: Pokémon arrives in the US 1998; Pixar's WALL-E hits theaters 2008; Temple Run comes out on phones 2011; The first Apple Watch goes on sale 2015; Prince Harry marries Meghan Markle 2018"
+  },
+  "spotlight": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "sports",
+   "poolIndex": 65,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "multiple-choice",
+     "type": "mc",
+     "kind": null,
+     "subject": "Which singer released the 2022 smash album \"Un Verano Sin Ti\"?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": null,
+     "subject": "Which actor starred as Jack in Titanic and later won a Best Actor Osc…"
+    },
+    {
+     "slot": 3,
+     "style": "reveal-ladder",
+     "type": "reveal",
+     "kind": null,
+     "subject": "Marshawn Lynch"
+    }
+   ],
+   "en": [
+    {
+     "type": "mc",
+     "q": "Which singer released the 2022 smash album \"Un Verano Sin Ti\"?",
+     "options": [
+      "J Balvin",
+      "Karol G",
+      "Peso Pluma",
+      "Bad Bunny"
+     ],
+     "a": 3,
+     "explain": "Bad Bunny's \"Un Verano Sin Ti\" was the most successful album in the world in 2022."
+    },
+    {
+     "type": "text",
+     "q": "Which actor starred as Jack in Titanic and later won a Best Actor Oscar for The Revenant?",
+     "answers": [
+      "leonardo dicaprio",
+      "leo dicaprio",
+      "leonardo di caprio",
+      "leo di caprio",
+      "dicaprio"
+     ],
+     "aliases": [
+      "leonardo de caprio",
+      "leo de caprio",
+      "leonardo decaprio",
+      "leo decaprio",
+      "leonardo di-caprio",
+      "leonardo di'caprio",
+      "leonard dicaprio",
+      "leonado dicaprio",
+      "leonardo dicapri",
+      "leonardo dicaprioo",
+      "leonardo di capri",
+      "leonardo",
+      "leo"
+     ],
+     "exactOnly": [
+      "leonardo",
+      "leo"
+     ],
+     "wrong": [
+      "leonardo da vinci",
+      "da vinci",
+      "davinci",
+      "kate winslet",
+      "jack dawson",
+      "jack",
+      "brad pitt",
+      "tom hanks",
+      "tom cruise",
+      "johnny depp",
+      "matt damon",
+      "titanic"
+     ],
+     "explain": "Leonardo DiCaprio starred as Jack Dawson in Titanic (1997) and won the Academy Award for Best Actor for The Revenant (2015)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Name this football star.",
+     "clues": [
+      "He is an American professional football running back, famous for running over tacklers.",
+      "He became famous for snacking on Skittles during games.",
+      "His nickname is \"Beast Mode.\""
+     ],
+     "answer": "Marshawn Lynch",
+     "accept": [
+      "Marshawn Lynch",
+      "Marshawn",
+      "Beast Mode",
+      "Beastmode",
+      "Beast-Mode",
+      "Marshawn Lynch Beast Mode",
+      "Marshawnn Lynch",
+      "Marshawn Linch",
+      "Marshawn Lunch",
+      "Marshaun Lynch",
+      "Marsawn Lynch"
+     ],
+     "wrong": [
+      "adrian peterson",
+      "ezekiel elliott",
+      "frank gore",
+      "marshall faulk",
+      "david lynch",
+      "lynch"
+     ],
+     "explain": "Marshawn Lynch, nicknamed \"Beast Mode,\" is an American professional football running back known for his powerful running style and for snacking on Skittles during games."
+    }
+   ],
+   "es": [
+    {
+     "type": "mc",
+     "q": "¿Qué cantante lanzó en 2022 el exitoso álbum \"Un verano sin ti\"?",
+     "options": [
+      "J Balvin",
+      "Karol G",
+      "Peso Pluma",
+      "Bad Bunny"
+     ],
+     "a": 3,
+     "explain": "\"Un verano sin ti\" de Bad Bunny fue el álbum más exitoso del mundo en 2022."
+    },
+    {
+     "type": "text",
+     "q": "¿Qué actor interpretó a Jack en Titanic y más tarde ganó el Óscar a mejor actor por El renacido?",
+     "answers": [
+      "leonardo dicaprio",
+      "leo dicaprio",
+      "leonardo di caprio",
+      "leo di caprio",
+      "dicaprio"
+     ],
+     "aliases": [
+      "leonardo de caprio",
+      "leo de caprio",
+      "leonardo decaprio",
+      "leo decaprio",
+      "leonardo di-caprio",
+      "leonardo di'caprio",
+      "leonard dicaprio",
+      "leonado dicaprio",
+      "leonardo dicapri",
+      "leonardo dicaprioo",
+      "leonardo di capri",
+      "leonardo",
+      "leo"
+     ],
+     "exactOnly": [
+      "leonardo",
+      "leo"
+     ],
+     "wrong": [
+      "leonardo da vinci",
+      "da vinci",
+      "davinci",
+      "kate winslet",
+      "jack dawson",
+      "jack",
+      "brad pitt",
+      "tom hanks",
+      "tom cruise",
+      "johnny depp",
+      "matt damon",
+      "titanic"
+     ],
+     "explain": "Leonardo DiCaprio interpretó a Jack Dawson en Titanic (1997) y ganó el Óscar a mejor actor por El renacido (2015)."
+    },
+    {
+     "type": "reveal",
+     "prompt": "Identifica a esta estrella del fútbol americano.",
+     "clues": [
+      "Es un corredor estadounidense de fútbol americano profesional, famoso por arrollar a la defensa.",
+      "Se hizo famoso por comer Skittles durante los partidos.",
+      "Su apodo es \"Beast Mode\"."
+     ],
+     "answer": "Marshawn Lynch",
+     "accept": [
+      "Marshawn Lynch",
+      "Marshawn",
+      "Beast Mode",
+      "Beastmode",
+      "Beast-Mode",
+      "Marshawn Lynch Beast Mode",
+      "Marshawnn Lynch",
+      "Marshawn Linch",
+      "Marshawn Lunch",
+      "Marshaun Lynch",
+      "Marsawn Lynch"
+     ],
+     "wrong": [
+      "adrian peterson",
+      "ezekiel elliott",
+      "frank gore",
+      "marshall faulk",
+      "david lynch",
+      "lynch"
+     ],
+     "explain": "Marshawn Lynch, apodado \"Beast Mode\", es un corredor estadounidense de fútbol americano profesional, conocido por su estilo de carrera poderoso y por comer Skittles durante los partidos."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "multiple-choice: Which singer released the 2022 smash album \"Un Ve… | typed-answer: Which actor starred as Jack in Titanic and later… | reveal-ladder: Marshawn Lynch"
+  },
+  "wordNerd": {
+   "source": "pinned",
+   "via": "DAY_OVERRIDES",
+   "poolList": "connections",
+   "poolIndex": 14,
+   "game": "Clusters",
+   "gameId": "conn",
+   "en": {
+    "groups": [
+     {
+      "name": "Fruits",
+      "words": [
+       "CHERRY",
+       "PEACH",
+       "PLUM"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Rivers",
+      "words": [
+       "NILE",
+       "MISSISSIPPI",
+       "COLORADO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Companies",
+      "words": [
+       "APPLE",
+       "AMAZON",
+       "TARGET"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "es": {
+    "groups": [
+     {
+      "name": "Frutas",
+      "words": [
+       "CEREZA",
+       "DURAZNO",
+       "CIRUELA"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Ríos",
+      "words": [
+       "NILO",
+       "MISISIPI",
+       "COLORADO"
+      ],
+      "pts": 300
+     },
+     {
+      "name": "Empresas",
+      "words": [
+       "APPLE",
+       "AMAZON",
+       "TARGET"
+      ],
+      "pts": 400
+     }
+    ]
+   },
+   "esSameAsEn": false,
+   "summary": "Clusters: Fruits (CHERRY/PEACH/PLUM); Rivers (NILE/MISSISSIPPI/COLORADO); Companies (APPLE/AMAZON/TARGET)"
+  },
+  "thinkFast": {
+   "format": "game-only",
+   "source": "rotation-slot",
+   "part1": null,
+   "part2": {
+    "game": "City Street",
+    "points": 1000,
+    "plan": {
+     "cap": 1000,
+     "dayTotal": null,
+     "diffs": 8,
+     "time": 45000,
+     "find": 100
+    }
+   },
+   "summary": "City Street (1,000)",
+   "slotName": "City Street"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

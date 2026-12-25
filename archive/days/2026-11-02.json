@@ -1,0 +1,688 @@
+{
+ "schema": 1,
+ "date": "2026-11-02",
+ "gameNumber": 11,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 33,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Tallinn, Estonia",
+      "lat": 59.44,
+      "lon": 24.75
+     },
+     {
+      "name": "Maputo, Mozambique",
+      "lat": -25.97,
+      "lon": 32.57
+     }
+    ],
+    "mc": {
+     "q": "The Maya city of Chichén Itzá is in which country?",
+     "options": [
+      "Guatemala",
+      "Belize",
+      "Mexico",
+      "Honduras"
+     ],
+     "a": 2
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Tallín, Estonia",
+      "lat": 59.44,
+      "lon": 24.75
+     },
+     {
+      "name": "Maputo, Mozambique",
+      "lat": -25.97,
+      "lon": 32.57
+     }
+    ],
+    "mc": {
+     "q": "¿En qué país está la ciudad maya de Chichén Itzá?",
+     "options": [
+      "Guatemala",
+      "Belice",
+      "México",
+      "Honduras"
+     ],
+     "a": 2
+    }
+   },
+   "summary": "Tallinn, Estonia + Maputo, Mozambique"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 33,
+   "format": "two-timelines",
+   "theme": "Movie classics / Growing America",
+   "events": [
+    {
+     "emoji": "🌈",
+     "event": "The Wizard of Oz released",
+     "year": 1939
+    },
+    {
+     "emoji": "🚿",
+     "event": "Psycho released",
+     "year": 1960
+    },
+    {
+     "emoji": "🌹",
+     "event": "The Godfather released",
+     "year": 1972
+    },
+    {
+     "emoji": "⏰",
+     "event": "Back to the Future released",
+     "year": 1985
+    },
+    {
+     "emoji": "🏚️",
+     "event": "Battle of the Alamo",
+     "year": 1836
+    },
+    {
+     "emoji": "🚂",
+     "event": "First transcontinental railroad completed",
+     "year": 1869
+    },
+    {
+     "emoji": "🏜️",
+     "event": "Grand Canyon becomes a national park",
+     "year": 1919
+    },
+    {
+     "emoji": "🗿",
+     "event": "Mount Rushmore completed",
+     "year": 1941
+    },
+    {
+     "emoji": "🌺",
+     "event": "Hawaii becomes a state",
+     "year": 1959
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Movie classics",
+     "events": [
+      [
+       "🌈",
+       "The Wizard of Oz released",
+       1939
+      ],
+      [
+       "🚿",
+       "Psycho released",
+       1960
+      ],
+      [
+       "🌹",
+       "The Godfather released",
+       1972
+      ],
+      [
+       "⏰",
+       "Back to the Future released",
+       1985
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Growing America",
+     "events": [
+      [
+       "🏚️",
+       "Battle of the Alamo",
+       1836
+      ],
+      [
+       "🚂",
+       "First transcontinental railroad completed",
+       1869
+      ],
+      [
+       "🏜️",
+       "Grand Canyon becomes a national park",
+       1919
+      ],
+      [
+       "🗿",
+       "Mount Rushmore completed",
+       1941
+      ],
+      [
+       "🌺",
+       "Hawaii becomes a state",
+       1959
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Clásicos del cine",
+     "events": [
+      [
+       "🌈",
+       "Se estrena El mago de Oz",
+       1939
+      ],
+      [
+       "🚿",
+       "Se estrena Psicosis",
+       1960
+      ],
+      [
+       "🌹",
+       "Se estrena El padrino",
+       1972
+      ],
+      [
+       "⏰",
+       "Se estrena Volver al futuro",
+       1985
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Estados Unidos crece",
+     "events": [
+      [
+       "🏚️",
+       "Batalla de El Álamo",
+       1836
+      ],
+      [
+       "🚂",
+       "Se completa el primer ferrocarril transcontinental",
+       1869
+      ],
+      [
+       "🏜️",
+       "El Gran Cañón se convierte en parque nacional",
+       1919
+      ],
+      [
+       "🗿",
+       "Se termina el Monte Rushmore",
+       1941
+      ],
+      [
+       "🌺",
+       "Hawái se convierte en estado",
+       1959
+      ]
+     ]
+    }
+   },
+   "summary": "Movie classics: The Wizard of Oz released 1939; Psycho released 1960; The Godfather released 1972; Back to the Future released 1985 || Growing America: Battle of the Alamo 1836; First transcontinental railroad completed 1869; Grand Canyon becomes a national park 1919; Mount Rushmo…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 33,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "guess",
+     "type": "guess",
+     "kind": "year-guess",
+     "subject": "In what year did the Chicago Cubs win the World Series, ending a 108-…"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "moment",
+     "subject": "Diagram: Atlanta Olympics, women's team gymnastics — a U.S. gymnast l…"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each legend to their famous record."
+    }
+   ],
+   "en": [
+    {
+     "type": "guess",
+     "kind": "year-guess",
+     "q": "In what year did the Chicago Cubs win the World Series, ending a 108-year drought?",
+     "answer": 2016,
+     "unit": "year",
+     "exactYear": true,
+     "explain": "The Cubs beat Cleveland in the 2016 World Series."
+    },
+    {
+     "type": "text",
+     "kind": "moment",
+     "visual": true,
+     "img": "sports-m01-d2-q2",
+     "q": "Diagram: Atlanta Olympics, women's team gymnastics — a U.S. gymnast lands her vault on an injured ankle to clinch team gold. Who?",
+     "answers": [
+      "kerri strug",
+      "strug"
+     ],
+     "aliases": [
+      "kerry strug",
+      "keri strug"
+     ],
+     "wrong": [
+      "kerri"
+     ],
+     "explain": "Kerri Strug's vault on an injured ankle clinched gold for the U.S. team."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Match each legend to their famous record.",
+     "left": [
+      "Joe DiMaggio",
+      "Serena Williams",
+      "Peyton Manning",
+      "Rocky Marciano"
+     ],
+     "right": [
+      "Only heavyweight champ to retire undefeated",
+      "56-game hitting streak",
+      "Five NFL MVP awards",
+      "23 Grand Slam singles titles"
+     ],
+     "pairs": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "explain": "DiMaggio's 56-game streak (1941); Serena's 23 major singles titles; Manning's record five MVPs; Marciano retired unbeaten."
+    }
+   ],
+   "es": [
+    {
+     "type": "guess",
+     "kind": "year-guess",
+     "q": "¿En qué año ganaron los Chicago Cubs la Serie Mundial y acabaron con una sequía de 108 años?",
+     "answer": 2016,
+     "unit": "año",
+     "exactYear": true,
+     "explain": "Los Cubs vencieron a Cleveland en la Serie Mundial de 2016."
+    },
+    {
+     "type": "text",
+     "kind": "moment",
+     "visual": true,
+     "img": "sports-m01-d2-q2",
+     "q": "Diagrama: Juegos Olímpicos de Atlanta, gimnasia por equipos femenina — una gimnasta estadounidense cae de su salto sobre un tobillo lesionado y asegura el oro para su equipo. ¿Quién es?",
+     "answers": [
+      "kerri strug",
+      "strug"
+     ],
+     "aliases": [
+      "kerry strug",
+      "keri strug"
+     ],
+     "wrong": [
+      "kerri"
+     ],
+     "explain": "El salto de Kerri Strug con el tobillo lesionado aseguró el oro para Estados Unidos."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Relaciona a cada leyenda con su récord famoso.",
+     "left": [
+      "Joe DiMaggio",
+      "Serena Williams",
+      "Peyton Manning",
+      "Rocky Marciano"
+     ],
+     "right": [
+      "Único campeón de peso pesado que se retiró invicto",
+      "Racha de 56 juegos seguidos con hit",
+      "Cinco premios MVP de la NFL",
+      "23 títulos de Grand Slam en individuales"
+     ],
+     "pairs": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "explain": "La racha de 56 juegos de DiMaggio (1941); los 23 títulos de Grand Slam de Serena; los cinco MVP de Manning, récord; Marciano se retiró invicto."
+    }
+   ],
+   "distinctStyles": true,
+   "summary": "guess: In what year did the Chicago Cubs win the World S… | typed-answer: Diagram: Atlanta Olympics, women's team gymnastic… | match: Match each legend to their famous record."
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "anagram",
+   "poolIndex": 7,
+   "game": "Anagram Rush",
+   "gameId": "anag",
+   "en": {
+    "letters": "MARKET",
+    "valid": [
+     "market",
+     "armet",
+     "maker",
+     "mater",
+     "ramet",
+     "taker",
+     "tamer",
+     "kame",
+     "kart",
+     "make",
+     "mare",
+     "mark",
+     "mart",
+     "mate",
+     "meat",
+     "merk",
+     "meta",
+     "rake",
+     "rate",
+     "ream",
+     "take",
+     "tame",
+     "tare",
+     "teak",
+     "team",
+     "tear",
+     "term",
+     "tram",
+     "trek",
+     "are",
+     "ark",
+     "arm",
+     "art",
+     "ate",
+     "ear",
+     "eat",
+     "era",
+     "eta",
+     "kae",
+     "kat",
+     "kea",
+     "mae",
+     "mar",
+     "mat",
+     "met",
+     "ram",
+     "rat",
+     "rem",
+     "ret",
+     "tae",
+     "tam",
+     "tar",
+     "tea"
+    ],
+    "common": [
+     "market",
+     "maker",
+     "make",
+     "mark",
+     "mart",
+     "mate",
+     "meat",
+     "rate",
+     "take",
+     "team",
+     "tear",
+     "term",
+     "trek",
+     "are",
+     "arm",
+     "art",
+     "ate",
+     "ear",
+     "eat",
+     "era",
+     "mat",
+     "met",
+     "ram",
+     "rat",
+     "tar",
+     "tea"
+    ]
+   },
+   "es": {
+    "letters": "MARKET",
+    "valid": [
+     "market",
+     "armet",
+     "maker",
+     "mater",
+     "ramet",
+     "taker",
+     "tamer",
+     "kame",
+     "kart",
+     "make",
+     "mare",
+     "mark",
+     "mart",
+     "mate",
+     "meat",
+     "merk",
+     "meta",
+     "rake",
+     "rate",
+     "ream",
+     "take",
+     "tame",
+     "tare",
+     "teak",
+     "team",
+     "tear",
+     "term",
+     "tram",
+     "trek",
+     "are",
+     "ark",
+     "arm",
+     "art",
+     "ate",
+     "ear",
+     "eat",
+     "era",
+     "eta",
+     "kae",
+     "kat",
+     "kea",
+     "mae",
+     "mar",
+     "mat",
+     "met",
+     "ram",
+     "rat",
+     "rem",
+     "ret",
+     "tae",
+     "tam",
+     "tar",
+     "tea"
+    ],
+    "common": [
+     "market",
+     "maker",
+     "make",
+     "mark",
+     "mart",
+     "mate",
+     "meat",
+     "rate",
+     "take",
+     "team",
+     "tear",
+     "term",
+     "trek",
+     "are",
+     "arm",
+     "art",
+     "ate",
+     "ear",
+     "eat",
+     "era",
+     "mat",
+     "met",
+     "ram",
+     "rat",
+     "tar",
+     "tea"
+    ]
+   },
+   "esSameAsEn": true,
+   "summary": "Anagram Rush: letters MARKET"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 42,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": "math",
+     "type": null,
+     "cat": "thinking"
+    },
+    {
+     "kind": "riddle",
+     "type": null,
+     "cat": "fun"
+    }
+   ],
+   "en": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "A $100 jacket gets a 10% price rise. Then the new price is cut by 10%. What is the final price, in dollars?",
+     "answers": [
+      "99",
+      "$99",
+      "99 dollars"
+     ],
+     "aliases": [
+      "ninety nine",
+      "ninetynine",
+      "ninety-nine",
+      "ninety nine dollars",
+      "$99.00",
+      "99.00"
+     ],
+     "wrong": [
+      "100",
+      "$100",
+      "101",
+      "98"
+     ],
+     "explain": "+10% makes $110. 10% of $110 is $11, so the final price is $99, not $100"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "What has one head, one foot and four legs?",
+     "answers": [
+      "bed",
+      "a bed"
+     ],
+     "aliases": [
+      "beds",
+      "the bed",
+      "bedframe",
+      "bed frame",
+      "a bed frame"
+     ],
+     "explain": "A bed: a headboard, a footboard and four legs"
+    }
+   ],
+   "es": [
+    {
+     "cat": "thinking",
+     "kind": "math",
+     "q": "Una chamarra de $100 sube de precio un 10%. Luego el nuevo precio baja un 10%. ¿Cuál es el precio final, en dólares?",
+     "answers": [
+      "99",
+      "$99",
+      "99 dollars",
+      "99 dólares",
+      "99 dolares"
+     ],
+     "aliases": [
+      "ninety nine",
+      "ninetynine",
+      "ninety-nine",
+      "ninety nine dollars",
+      "$99.00",
+      "99.00",
+      "noventa y nueve",
+      "noventa y nueve dólares",
+      "noventa y nueve dolares"
+     ],
+     "wrong": [
+      "100",
+      "$100",
+      "101",
+      "98",
+      "cien"
+     ],
+     "explain": "+10% da $110. El 10% de $110 es $11, así que el precio final es $99, no $100"
+    },
+    {
+     "cat": "fun",
+     "kind": "riddle",
+     "q": "¿Qué tiene cabecera y pies, y además cuatro patas?",
+     "answers": [
+      "cama",
+      "una cama",
+      "la cama",
+      "bed",
+      "a bed"
+     ],
+     "aliases": [
+      "camas",
+      "base de cama",
+      "beds",
+      "the bed",
+      "bedframe",
+      "bed frame",
+      "a bed frame"
+     ],
+     "explain": "Una cama: cabecera, piecera y cuatro patas",
+     "wrong": [
+      "casa",
+      "la casa",
+      "una casa"
+     ]
+    }
+   ],
+   "summary": "Brain Teaser pool #42: math: A $100 jacket gets a 10% price rise. Then the new pric… | riddle: What has one head, one foot and four legs?",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}

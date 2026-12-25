@@ -1,0 +1,538 @@
+{
+ "schema": 1,
+ "date": "2026-11-13",
+ "gameNumber": 22,
+ "status": "live",
+ "source": "rotation",
+ "dayOverrides": null,
+ "dayMax": 5000,
+ "categories": {
+  "worldRush": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "worldRush",
+   "poolIndex": 44,
+   "format": "pins+mc",
+   "points": "2 pins x 500 (pin scoring by distance)",
+   "en": {
+    "pins": [
+     {
+      "name": "Venice, Italy",
+      "lat": 45.44,
+      "lon": 12.34
+     },
+     {
+      "name": "Kyoto, Japan",
+      "lat": 35.01,
+      "lon": 135.77
+     }
+    ],
+    "mc": {
+     "q": "Mont Blanc, the highest peak in the Alps, sits on the border of Italy and which country?",
+     "options": [
+      "Switzerland",
+      "France",
+      "Austria",
+      "Germany"
+     ],
+     "a": 1
+    }
+   },
+   "es": {
+    "pins": [
+     {
+      "name": "Venice, Italy",
+      "lat": 45.44,
+      "lon": 12.34
+     },
+     {
+      "name": "Kyoto, Japan",
+      "lat": 35.01,
+      "lon": 135.77
+     }
+    ],
+    "mc": {
+     "q": "Mont Blanc, the highest peak in the Alps, sits on the border of Italy and which country?",
+     "options": [
+      "Switzerland",
+      "France",
+      "Austria",
+      "Germany"
+     ],
+     "a": 1
+    }
+   },
+   "summary": "Venice, Italy + Kyoto, Japan"
+  },
+  "timeWarp": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "history",
+   "poolIndex": 44,
+   "format": "two-timelines",
+   "theme": "Sky discoveries / Books that changed minds",
+   "events": [
+    {
+     "emoji": "🔭",
+     "event": "Uranus discovered",
+     "year": 1781
+    },
+    {
+     "emoji": "🪐",
+     "event": "Neptune discovered",
+     "year": 1846
+    },
+    {
+     "emoji": "❄️",
+     "event": "Pluto discovered",
+     "year": 1930
+    },
+    {
+     "emoji": "📉",
+     "event": "Pluto reclassified as a dwarf planet",
+     "year": 2006
+    },
+    {
+     "emoji": "💰",
+     "event": "Adam Smith's The Wealth of Nations",
+     "year": 1776
+    },
+    {
+     "emoji": "📕",
+     "event": "The Communist Manifesto",
+     "year": 1848
+    },
+    {
+     "emoji": "📔",
+     "event": "The Diary of Anne Frank published",
+     "year": 1947
+    },
+    {
+     "emoji": "🐦",
+     "event": "Rachel Carson's Silent Spring",
+     "year": 1962
+    },
+    {
+     "emoji": "🌌",
+     "event": "Hawking's A Brief History of Time",
+     "year": 1988
+    }
+   ],
+   "en": {
+    "r1": {
+     "theme": "Sky discoveries",
+     "events": [
+      [
+       "🔭",
+       "Uranus discovered",
+       1781
+      ],
+      [
+       "🪐",
+       "Neptune discovered",
+       1846
+      ],
+      [
+       "❄️",
+       "Pluto discovered",
+       1930
+      ],
+      [
+       "📉",
+       "Pluto reclassified as a dwarf planet",
+       2006
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Books that changed minds",
+     "events": [
+      [
+       "💰",
+       "Adam Smith's The Wealth of Nations",
+       1776
+      ],
+      [
+       "📕",
+       "The Communist Manifesto",
+       1848
+      ],
+      [
+       "📔",
+       "The Diary of Anne Frank published",
+       1947
+      ],
+      [
+       "🐦",
+       "Rachel Carson's Silent Spring",
+       1962
+      ],
+      [
+       "🌌",
+       "Hawking's A Brief History of Time",
+       1988
+      ]
+     ]
+    }
+   },
+   "es": {
+    "r1": {
+     "theme": "Sky discoveries",
+     "events": [
+      [
+       "🔭",
+       "Uranus discovered",
+       1781
+      ],
+      [
+       "🪐",
+       "Neptune discovered",
+       1846
+      ],
+      [
+       "❄️",
+       "Pluto discovered",
+       1930
+      ],
+      [
+       "📉",
+       "Pluto reclassified as a dwarf planet",
+       2006
+      ]
+     ]
+    },
+    "r2": {
+     "theme": "Books that changed minds",
+     "events": [
+      [
+       "💰",
+       "Adam Smith's The Wealth of Nations",
+       1776
+      ],
+      [
+       "📕",
+       "The Communist Manifesto",
+       1848
+      ],
+      [
+       "📔",
+       "The Diary of Anne Frank published",
+       1947
+      ],
+      [
+       "🐦",
+       "Rachel Carson's Silent Spring",
+       1962
+      ],
+      [
+       "🌌",
+       "Hawking's A Brief History of Time",
+       1988
+      ]
+     ]
+    }
+   },
+   "summary": "Sky discoveries: Uranus discovered 1781; Neptune discovered 1846; Pluto discovered 1930; Pluto reclassified as a dwarf planet 2006 || Books that changed minds: Adam Smith's The Wealth of Nations 1776; The Communist Manifesto 1848; The Diary of Anne Frank published 1947; Rachel Carson's Si…"
+  },
+  "spotlight": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "sports",
+   "poolIndex": 44,
+   "questions": [
+    {
+     "slot": 1,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "fill",
+     "subject": "A \"hole in one\" happens in which sport?"
+    },
+    {
+     "slot": 2,
+     "style": "typed-answer",
+     "type": "text",
+     "kind": "stat-chart",
+     "subject": "This bar shows 755 career home runs — the MLB record for 33 years, se…"
+    },
+    {
+     "slot": 3,
+     "style": "match",
+     "type": "match",
+     "kind": "match-records",
+     "subject": "Match each Olympian to their feat."
+    }
+   ],
+   "en": [
+    {
+     "type": "text",
+     "kind": "fill",
+     "q": "A \"hole in one\" happens in which sport?",
+     "answers": [
+      "golf"
+     ],
+     "aliases": [
+      "mini golf",
+      "minigolf"
+     ],
+     "wrong": [
+      "hole",
+      "one",
+      "billiards",
+      "pool"
+     ],
+     "explain": "A hole in one is a golf shot that goes straight into the cup from the tee."
+    },
+    {
+     "type": "text",
+     "kind": "stat-chart",
+     "visual": true,
+     "img": "sports-m01-d13-q2",
+     "q": "This bar shows 755 career home runs — the MLB record for 33 years, set by the Braves slugger who passed Babe Ruth. Who?",
+     "answers": [
+      "hank aaron",
+      "aaron"
+     ],
+     "aliases": [
+      "henry aaron",
+      "hammerin hank"
+     ],
+     "wrong": [
+      "babe ruth",
+      "ruth",
+      "hank"
+     ],
+     "explain": "Hank Aaron's 755 stood as the record until 2007."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Match each Olympian to their feat.",
+     "left": [
+      "Florence Griffith Joyner",
+      "Michael Johnson",
+      "Jackie Joyner-Kersee",
+      "Greg Louganis"
+     ],
+     "right": [
+      "Hit his head on the board, still won gold (1988)",
+      "Won the 200 m and 400 m at one Olympics",
+      "Heptathlon and long jump golds at Seoul 1988",
+      "100 m in 10.49 seconds"
+     ],
+     "pairs": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "explain": "Flo-Jo ran 10.49 (1988); Johnson won the 200/400 double in Atlanta 1996; Joyner-Kersee won heptathlon and long jump gold in 1988; Louganis struck his head in Seoul and still won."
+    }
+   ],
+   "es": [
+    {
+     "type": "text",
+     "kind": "fill",
+     "q": "A \"hole in one\" happens in which sport?",
+     "answers": [
+      "golf"
+     ],
+     "aliases": [
+      "mini golf",
+      "minigolf"
+     ],
+     "wrong": [
+      "hole",
+      "one",
+      "billiards",
+      "pool"
+     ],
+     "explain": "A hole in one is a golf shot that goes straight into the cup from the tee."
+    },
+    {
+     "type": "text",
+     "kind": "stat-chart",
+     "visual": true,
+     "img": "sports-m01-d13-q2",
+     "q": "This bar shows 755 career home runs — the MLB record for 33 years, set by the Braves slugger who passed Babe Ruth. Who?",
+     "answers": [
+      "hank aaron",
+      "aaron"
+     ],
+     "aliases": [
+      "henry aaron",
+      "hammerin hank"
+     ],
+     "wrong": [
+      "babe ruth",
+      "ruth",
+      "hank"
+     ],
+     "explain": "Hank Aaron's 755 stood as the record until 2007."
+    },
+    {
+     "type": "match",
+     "kind": "match-records",
+     "q": "Match each Olympian to their feat.",
+     "left": [
+      "Florence Griffith Joyner",
+      "Michael Johnson",
+      "Jackie Joyner-Kersee",
+      "Greg Louganis"
+     ],
+     "right": [
+      "Hit his head on the board, still won gold (1988)",
+      "Won the 200 m and 400 m at one Olympics",
+      "Heptathlon and long jump golds at Seoul 1988",
+      "100 m in 10.49 seconds"
+     ],
+     "pairs": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "explain": "Flo-Jo ran 10.49 (1988); Johnson won the 200/400 double in Atlanta 1996; Joyner-Kersee won heptathlon and long jump gold in 1988; Louganis struck his head in Seoul and still won."
+    }
+   ],
+   "distinctStyles": false,
+   "summary": "typed-answer: A \"hole in one\" happens in which sport? | typed-answer: This bar shows 755 career home runs — the MLB rec… | match: Match each Olympian to their feat."
+  },
+  "wordNerd": {
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "wordFlip",
+   "poolIndex": 5,
+   "game": "Unscramble",
+   "gameId": "flip",
+   "en": [
+    [
+     "PYRAMID",
+     "definition",
+     "Ancient Egyptian tomb with triangular sides"
+    ],
+    [
+     "NIMBLE",
+     "synonym",
+     "Agile, quick on your feet"
+    ],
+    [
+     "ARRIVE",
+     "antonym",
+     "Opposite of depart"
+    ],
+    [
+     "SPONGE",
+     "riddle",
+     "I'm full of holes but still hold water"
+    ],
+    [
+     "LANTERN",
+     "definition",
+     "Portable case that holds a light"
+    ],
+    [
+     "EXPAND",
+     "antonym",
+     "Opposite of shrink"
+    ]
+   ],
+   "es": [
+    [
+     "PYRAMID",
+     "definition",
+     "Ancient Egyptian tomb with triangular sides"
+    ],
+    [
+     "NIMBLE",
+     "synonym",
+     "Agile, quick on your feet"
+    ],
+    [
+     "ARRIVE",
+     "antonym",
+     "Opposite of depart"
+    ],
+    [
+     "SPONGE",
+     "riddle",
+     "I'm full of holes but still hold water"
+    ],
+    [
+     "LANTERN",
+     "definition",
+     "Portable case that holds a light"
+    ],
+    [
+     "EXPAND",
+     "antonym",
+     "Opposite of shrink"
+    ]
+   ],
+   "esSameAsEn": false,
+   "summary": "Unscramble: PYRAMID, NIMBLE, ARRIVE, SPONGE, LANTERN, EXPAND"
+  },
+  "thinkFast": {
+   "format": "pool-brain-benders",
+   "source": "rotation",
+   "via": "frozen-schedule",
+   "poolList": "thinkFast",
+   "poolIndex": 24,
+   "part1": null,
+   "part2": null,
+   "questions": [
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    },
+    {
+     "kind": null,
+     "type": null,
+     "cat": null
+    }
+   ],
+   "en": [
+    {
+     "q": "A shirt costs $40 after a 20% discount. What was the original price, in dollars?",
+     "answers": [
+      "50",
+      "$50",
+      "50 dollars"
+     ],
+     "explain": "80% of $50 = $40"
+    },
+    {
+     "q": "Five people each shake hands once with every other person. How many handshakes happen?",
+     "answers": [
+      "10",
+      "ten"
+     ],
+     "explain": "5 × 4 ÷ 2"
+    }
+   ],
+   "es": [
+    {
+     "q": "A shirt costs $40 after a 20% discount. What was the original price, in dollars?",
+     "answers": [
+      "50",
+      "$50",
+      "50 dollars"
+     ],
+     "explain": "80% of $50 = $40"
+    },
+    {
+     "q": "Five people each shake hands once with every other person. How many handshakes happen?",
+     "answers": [
+      "10",
+      "ten"
+     ],
+     "explain": "5 × 4 ÷ 2"
+    }
+   ],
+   "summary": "Brain Teaser pool #24: q: A shirt costs $40 after a 20% discount. What was the o… | q: Five people each shake hands once with every other per…",
+   "slotName": "Think Fast"
+  }
+ },
+ "confidence": "high",
+ "notes": []
+}
