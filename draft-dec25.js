@@ -33,15 +33,15 @@
     sports: [
       {
         type: "mc",
-        q: "Which English midfielder joined Real Madrid from Borussia Dortmund in 2023?",
+        q: "Which tennis star won Wimbledon in 1992 and later married Steffi Graf?",
         options: [
-          "Harry Kane",
-          "Jude Bellingham",
-          "Kevin De Bruyne",
-          "Robert Lewandowski"
+          "Pete Sampras",
+          "Andre Agassi",
+          "Boris Becker",
+          "Jim Courier"
         ],
         a: 1,
-        explain: "Jude Bellingham left Borussia Dortmund and joined Real Madrid in June 2023. Harry Kane joined Bayern Munich that summer, Kevin De Bruyne stayed at Manchester City, and Robert Lewandowski stayed at Barcelona (Real Madrid; Wikipedia)."
+        explain: "Andre Agassi won the 1992 Wimbledon men's singles title, beating Goran Ivanisevic in the final, and married fellow tennis champion Steffi Graf in 2001 (Wimbledon; ATP; Wikipedia)."
       },
       {
         type: "reveal",
@@ -102,10 +102,10 @@
     ],
     connections: {
       groups: [
-        { name: "Musical instruments", words: ["TUBA", "BUGLE", "HORN"], pts: 200 },
-        { name: "Things with horns", words: ["BULL", "RHINO", "RAM"], pts: 250 },
-        { name: "Birds", words: ["HERON", "PELICAN", "PARROT"], pts: 250 },
-        { name: "Parts of a plane", words: ["WING", "TAIL", "ENGINE"], pts: 300 }
+        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 200 },
+        { name: "Slang for money", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
+        { name: "PAPER ___", words: ["BACK", "WEIGHT", "TRAIL"], pts: 250 },
+        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
       ]
     }
   };
@@ -130,14 +130,14 @@
     },
     sports: [
       {
-        q: "¿Qué mediocampista inglés llegó al Real Madrid procedente del Borussia Dortmund en 2023?",
+        q: "¿Qué estrella del tenis ganó Wimbledon en 1992 y más tarde se casó con Steffi Graf?",
         options: [
-          "Harry Kane",
-          "Jude Bellingham",
-          "Kevin De Bruyne",
-          "Robert Lewandowski"
+          "Pete Sampras",
+          "Andre Agassi",
+          "Boris Becker",
+          "Jim Courier"
         ],
-        explain: "Jude Bellingham dejó el Borussia Dortmund y llegó al Real Madrid en junio de 2023. Harry Kane se fue al Bayern Múnich ese verano, Kevin De Bruyne se quedó en el Manchester City y Robert Lewandowski se quedó en el Barcelona (Real Madrid; Wikipedia)."
+        explain: "Andre Agassi ganó el título individual masculino de Wimbledon en 1992, al vencer a Goran Ivanisevic en la final, y se casó con la también campeona de tenis Steffi Graf en 2001 (Wimbledon; ATP; Wikipedia)."
       },
       {
         prompt: "Identifica a esta actriz por las pistas de su carrera.",
@@ -190,10 +190,10 @@
     ],
     connections: {
       groups: [
-        { name: "Instrumentos musicales", words: ["TUBA", "BUGLE", "HORN"], pts: 200 },
-        { name: "Cosas con cuernos", words: ["BULL", "RHINO", "RAM"], pts: 250 },
-        { name: "Aves", words: ["HERON", "PELICAN", "PARROT"], pts: 250 },
-        { name: "Partes de un avión", words: ["WING", "TAIL", "ENGINE"], pts: 300 }
+        { name: "COLD ___", words: ["SHOULDER", "TURKEY", "SNAP"], pts: 200 },
+        { name: "Jerga para dinero", words: ["DOUGH", "BREAD", "BUCKS"], pts: 250 },
+        { name: "PAPER ___", words: ["BACK", "WEIGHT", "TRAIL"], pts: 250 },
+        { name: "BLACK ___", words: ["MAIL", "BELT", "JACK"], pts: 300 }
       ]
     }
   };

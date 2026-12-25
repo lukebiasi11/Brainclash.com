@@ -85,7 +85,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
   try {
     await open("/index.html?dgtest&lang=en");
     let body = await text();
-    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Loch Ness|Sharm El Sheikh|Christmas favorites|Jude Bellingham/i.test(body)) pass("normal visit stays on Thursday Dec 24");
+    if (/Leaning Tower of Pisa|Petra|Famous snacks|Memory Match|Thursday|Word Bridge/i.test(body) && !/Loch Ness|Sharm El Sheikh|Christmas favorites|Andre Agassi/i.test(body)) pass("normal visit stays on Thursday Dec 24");
     else fail("normal visit stays on Thursday Dec 24", body.slice(0, 400));
     await shot("dec25_live_thursday_en.png");
 
@@ -108,10 +108,10 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       ["slot1", "es", /Lago Ness|Abu Simbel|Pon pines|Confirma|World Rush|Carrera/i],
       ["slot2", "en", /Christmas favorites|Rockefeller|Rudolph|Time Warp|earliest/i],
       ["slot2", "es", /favoritos de Navidad|Rockefeller|Rudolph|más antiguo|Time Warp|historia/i],
-      ["slot3", "en", /Jude Bellingham|Real Madrid|Dortmund|Spotlight|Three questions/i],
-      ["slot3", "es", /Jude Bellingham|Real Madrid|Dortmund|Spotlight|Tres preguntas|pregunta/i],
-      ["slot4", "en", /Clusters|HORN|WING|Find 4 groups of 3/i],
-      ["slot4", "es", /Grupos|HORN|WING|Encuentra 4 grupos de 3/i],
+      ["slot3", "en", /Andre Agassi|Wimbledon|Steffi Graf|Spotlight|Three questions/i],
+      ["slot3", "es", /Andre Agassi|Wimbledon|Steffi Graf|Spotlight|Tres preguntas|pregunta/i],
+      ["slot4", "en", /Clusters|TURKEY|DOUGH|BLACK|Find 4 groups of 3/i],
+      ["slot4", "es", /Grupos|TURKEY|DOUGH|BLACK|Encuentra 4 grupos de 3/i],
       ["slot5", "en", /broken before you can use it|egg|Path Recall|Think Fast|Riddle/i],
       ["slot5", "es", /romper antes de poder usarlo|huevo|Recuerda el camino|Acertijo|Think Fast/i]
     ];
@@ -138,12 +138,12 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       }
       if (slot === "slot4") {
         const board = await ev(`(() => { const tiles=[...document.querySelectorAll(".wtile")]; const grid=document.querySelector(".grid3, .grid4"); return { tiles: tiles.length, words: tiles.map(t => t.textContent).sort().join(","), grid: grid && grid.className, cols: grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0, overflow: document.documentElement.scrollWidth > window.innerWidth + 2 }; })()`);
-        if (board.tiles === 12 && /HORN/.test(board.words) && /WING/.test(board.words) && /ENGINE/.test(board.words) && board.cols === 3 && !board.overflow && /Find 4 groups of 3|Encuentra 4 grupos de 3/.test(body)) pass("slot4 " + lang + " shows 12 Clusters tiles in a 3-column grid");
+        if (board.tiles === 12 && /TURKEY/.test(board.words) && /DOUGH/.test(board.words) && /JACK/.test(board.words) && board.cols === 3 && !board.overflow && /Find 4 groups of 3|Encuentra 4 grupos de 3/.test(body)) pass("slot4 " + lang + " shows 12 Clusters tiles in a 3-column grid");
         else fail("slot4 " + lang + " shows 12 Clusters tiles in a 3-column grid", JSON.stringify(board) + " " + body.slice(0, 240));
-        await ev(`(() => { ["TUBA","BUGLE","HORN"].forEach(w => { const b=[...document.querySelectorAll(".wtile")].find(x => x.textContent === w); if (b) b.click(); }); const s=[...document.querySelectorAll("button")].find(x => /Submit|Enviar/i.test(x.textContent)); if (s) s.click(); })()`);
+        await ev(`(() => { ["DOUGH","BREAD","BUCKS"].forEach(w => { const b=[...document.querySelectorAll(".wtile")].find(x => x.textContent === w); if (b) b.click(); }); const s=[...document.querySelectorAll("button")].find(x => /Submit|Enviar/i.test(x.textContent)); if (s) s.click(); })()`);
         await sleep(400);
         const solved = await ev(`document.querySelectorAll(".group").length + " | " + document.body.innerText`);
-        if (/^1 \|/.test(solved) && /TUBA/.test(solved) && /HORN/.test(solved)) pass("slot4 " + lang + " accepts a correct 3-word group");
+        if (/^1 \|/.test(solved) && /DOUGH/.test(solved) && /BUCKS/.test(solved)) pass("slot4 " + lang + " accepts a correct 3-word group");
         else fail("slot4 " + lang + " accepts a correct 3-word group", String(solved).slice(0, 240));
       }
       await shot("dec25_" + slot + "_" + lang + ".png");
@@ -162,7 +162,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await open("/index.html?preview=2026-12-24&dgtest&lang=en");
     const thu = await ev(`(() => { const s = BCDaily.getDailySet("2026-12-24"); return [s.worldRush.pins.map(p => p.name).join(" | "), s.history.theme, MemoryMatch.on("2026-12-24"), ThinkRiddle.on("2026-12-24")].join(" || "); })()`);
     body = await text();
-    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|Christmas favorites|Jude Bellingham/i.test(body)) pass("Thursday preview stays locked");
+    if (thu === "Leaning Tower of Pisa, Pisa, Italy | Petra, Jordan || Famous snacks and drinks go on sale || true || false" && !/Loch Ness|Christmas favorites|Andre Agassi/i.test(body)) pass("Thursday preview stays locked");
     else fail("Thursday preview stays locked", thu + " || " + body.slice(0, 300));
   } catch (e) {
     fail("browser run", String(e && e.stack || e));
