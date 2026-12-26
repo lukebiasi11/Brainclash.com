@@ -296,7 +296,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
         const seenTimes = dots.map(el => Number(el.dataset.seenAt));
         const oldest = seenTimes.length ? Math.min.apply(null, seenTimes) : now;
         const newest = seenTimes.length ? Math.max.apply(null, seenTimes) : now;
-        const holdBurst = dots.length >= 2 && dots.length < 3 && (newest - oldest) <= 330 && (now - oldest) < 560;
+        const holdBurst = dots.length >= 2 && dots.length < 3 && (newest - oldest) <= 330 && (now - oldest) < 640;
         if (!holdBurst) {
           dots.filter(el => el.dataset.kind === "good" && (dots.length >= 2 || now - Number(el.dataset.seenAt) >= 280)).forEach(el => { el.click(); tapped++; });
         }
@@ -324,9 +324,9 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await sleep(400);
     const liveHome = await ev(`(() => {
       const text = (document.body.innerText || "").replace(/\\s+/g, " ");
-      return { text: text.slice(0, 500), friday: /Aberdeen|Christmas favorites|Path Recall|Clusters|Max Verstappen/i.test(text), saturday: /Kilimanjaro|Landmark albums|Peyton Manning|Rihanna/i.test(text) };
+      return { text: text.slice(0, 500), friday: /Friday, December 25|Aberdeen|Christmas favorites|Path Recall|Max Verstappen/i.test(text), saturday: /Saturday, December 26|IMPOSTER/i.test(text) };
     })()`);
-    if (liveHome.friday && !liveHome.saturday) pass("a normal visit still shows Friday Dec 25");
+    if (liveHome.saturday && !liveHome.friday) pass("a normal visit shows Saturday Dec 26");
     else fail("normal visit day", liveHome);
 
     await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);

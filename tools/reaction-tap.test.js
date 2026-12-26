@@ -251,7 +251,11 @@ t(JSON.stringify(RT.planRound("reaction|2026-12-18", 2, 340, 380, RT.timingFor("
   t(layouts.every(l => maxAlive(l) <= 3), "12/26 never shows more than 3 targets at once");
   t(layouts[1] && maxAlive(layouts[1]) === 3 && maxAlive(layouts[2]) === 3, "12/26 rounds 2 and 3 reach 3 live targets during triples");
   t(layouts[0].circles.slice(0, 3).every(c => c.kind === "good" && !c.pair) && layouts[1].circles.slice(0, 3).every(c => c.kind === "good" && !c.pair) && layouts[2].circles.slice(0, 3).every(c => c.kind === "good" && !c.pair), "12/26 opens each round on crisp single blues");
-  t(RT.TWIST_ROUNDS[0].life < 900 && RT.TWIST_ROUNDS[1].life < 750 && RT.TWIST_ROUNDS[2].life < 600, "12/26 lifetimes are tighter than dec26e");
+  t(RT.TWIST_ROUNDS[0].life === 840 && RT.TWIST_ROUNDS[0].every === 600 && RT.TWIST_ROUNDS[0].pairGap === 280, "12/26 round 1 is 840 ms life, singles every 600 ms, pair gap 280 ms");
+  t(RT.TWIST_ROUNDS[1].life === 720 && RT.TWIST_ROUNDS[1].every === 520 && RT.TWIST_ROUNDS[1].pairGap === 270 && RT.TWIST_ROUNDS[1].tripleGap === 280, "12/26 round 2 is 720 ms life, singles every 520 ms, pair 270 / triple 280");
+  t(RT.TWIST_ROUNDS[2].life === 600 && RT.TWIST_ROUNDS[2].every === 440 && RT.TWIST_ROUNDS[2].pairGap === 250 && RT.TWIST_ROUNDS[2].tripleGap === 260, "12/26 round 3 is 600 ms life, singles every 440 ms, pair 250 / triple 260");
+  t(RT.TWIST_ROUNDS[0].life + RT.TWIST_ROUNDS[0].pairLifeBonus === 1020 && RT.TWIST_ROUNDS[1].life + RT.TWIST_ROUNDS[1].pairLifeBonus === 900 && RT.TWIST_ROUNDS[2].life + RT.TWIST_ROUNDS[2].pairLifeBonus === 760, "12/26 double-blue lives are 1020 / 900 / 760");
+  t(RT.TWIST_ROUNDS[1].life + RT.TWIST_ROUNDS[1].tripleLifeBonus === 1000 && RT.TWIST_ROUNDS[2].life + RT.TWIST_ROUNDS[2].tripleLifeBonus === 900, "12/26 triple-blue lives are 1000 in round 2 and 900 in round 3");
   function bursts(layout, kind) {
     const groups = [];
     layout.circles.forEach(c => {
@@ -285,8 +289,8 @@ t(JSON.stringify(RT.planRound("reaction|2026-12-18", 2, 340, 380, RT.timingFor("
         const gap1 = g[1].at - g[0].at, gap2 = g[2].at - g[1].at;
         const live3 = g[2].at < g[0].at + g[0].life;
         if (!(gap1 === spec.tripleGap && gap2 === spec.tripleGap && live3)) tripleOk = false;
-        if (ri === 1 && !(gap1 >= 240 && gap1 <= 280)) tripleOk = false;
-        if (ri === 2 && !(gap1 >= 220 && gap1 <= 260)) tripleOk = false;
+        if (ri === 1 && gap1 !== 280) tripleOk = false;
+        if (ri === 2 && gap1 !== 260) tripleOk = false;
         g.filter(c => c.kind === "good").forEach(c => { if (c.life !== spec.life + spec.tripleLifeBonus) lifeOk = false; });
       });
     });
@@ -300,8 +304,8 @@ t(JSON.stringify(RT.planRound("reaction|2026-12-18", 2, 340, 380, RT.timingFor("
       }
     }
   });
-  t(pairOk && RT.TWIST_ROUNDS[0].pairGap < 300, "12/26 staggered pairs use a tighter gap than dec26e and stay overlapped");
-  t(tripleOk, "12/26 triples stagger 240-280 ms in round 2 and 220-260 ms in round 3, with 3 live at once");
+  t(pairOk && RT.TWIST_ROUNDS[0].pairGap === 280 && RT.TWIST_ROUNDS[1].pairGap === 270 && RT.TWIST_ROUNDS[2].pairGap === 250, "12/26 staggered pairs use 280 / 270 / 250 ms gaps and stay overlapped");
+  t(tripleOk, "12/26 triples stagger 280 ms in round 2 and 260 ms in round 3, with 3 live at once");
   t(lifeOk, "12/26 double-blue and triple-blue bursts keep a lifetime cushion");
   t(sepOk && layouts.every(inside), "12/26 simultaneous targets stay generously separated and inside the arena");
   t(RT.scoreTotal(layouts.map((l, i) => RT.scoreRound(blues[i], blues[i], 0, RT.TWIST_ROUNDS[i].pts))) === 1000, "12/26 hitting every blue with no red taps scores 1,000");

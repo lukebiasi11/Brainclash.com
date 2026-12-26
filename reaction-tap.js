@@ -81,9 +81,10 @@
   };
   const DRIFT_INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. In rounds 2 and 3 they start drifting, and red decoys cross their path: tapping red costs points. Up to 1,000 points.";
   // 2026-12-26 only. Same blue counts, sizes, and 250/375/375 scoring as standard.
-  // Brisker than dec26e: shorter lives, overlapping singles, reds from Round 1,
-  // staggered doubles, and staggered triples. At most 3 targets are live at once.
-  const PAIR_GAP = 250;
+  // Same dec26f structure, with a slight ease: a little more life and slightly
+  // gentler spawn/stagger gaps. Reds from Round 1, staggered doubles and triples.
+  // At most 3 targets are live at once.
+  const PAIR_GAP = 280;
   const PAIR_LIFE_BONUS = 180;
   const TRIPLE_LIFE_BONUS = 280;
   const SINGLE_CLEAR = 50;
@@ -95,9 +96,9 @@
     bbr: ["good", "good", "bad"]
   };
   const TWIST_ROUNDS = [
-    { targets: 12, life: 760, every: 540, size: 60, decoys: 3, pts: 250, pairGap: 250, tripleGap: 250, pairLifeBonus: 180, tripleLifeBonus: 240, clear: 50, seq: ["good", "good", "good", "bb", "good", "bad", "bb", "good", "br", "good", "bad", "good"] },
-    { targets: 14, life: 640, every: 460, size: 48, decoys: 5, pts: 375, pairGap: 250, tripleGap: 260, pairLifeBonus: 180, tripleLifeBonus: 280, clear: 50, seq: ["good", "good", "good", "bb", "bad", "br", "good", "bbr", "good", "bb", "rr", "good", "good"] },
-    { targets: 16, life: 520, every: 380, size: 38, decoys: 7, pts: 375, pairGap: 230, tripleGap: 240, pairLifeBonus: 160, tripleLifeBonus: 300, clear: 40, seq: ["good", "good", "good", "bb", "bbb", "rr", "br", "good", "good", "bbr", "good", "bb", "rr", "bad"] }
+    { targets: 12, life: 840, every: 600, size: 60, decoys: 3, pts: 250, pairGap: 280, tripleGap: 280, pairLifeBonus: 180, tripleLifeBonus: 240, clear: 50, seq: ["good", "good", "good", "bb", "good", "bad", "bb", "good", "br", "good", "bad", "good"] },
+    { targets: 14, life: 720, every: 520, size: 48, decoys: 5, pts: 375, pairGap: 270, tripleGap: 280, pairLifeBonus: 180, tripleLifeBonus: 280, clear: 50, seq: ["good", "good", "good", "bb", "bad", "br", "good", "bbr", "good", "bb", "rr", "good", "good"] },
+    { targets: 16, life: 600, every: 440, size: 38, decoys: 7, pts: 375, pairGap: 250, tripleGap: 260, pairLifeBonus: 160, tripleLifeBonus: 300, clear: 40, seq: ["good", "good", "good", "bb", "bbb", "rr", "br", "good", "good", "bbr", "good", "bb", "rr", "bad"] }
   ];
   function twistOn(key) { return key === "2026-12-26"; }
   function roundsFor(key) { return twistOn(key) ? TWIST_ROUNDS : ROUNDS; }
