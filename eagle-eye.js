@@ -134,8 +134,28 @@
       ]
     }
   };
+  // Preview/admin only. Kept off DAY_SCORE so live Saturday still uses the fallback plan.
+  const DRAFT_DAY_SCORE = {
+    "2026-12-26": {
+      first: "dots", dotsOnly: true, path: 0, track: [500, 500], scale: 1, dayTotal: null, tier: 2,
+      partial: [200],
+      trackPlay: [
+        { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
+        { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
+      ]
+    }
+  };
+  function draftDec26Preview() {
+    const loc = root.location || {};
+    const search = loc.search || "";
+    const path = loc.pathname || "";
+    return /[?&]preview=2026-12-26\b/.test(search) || /admin\.html$/i.test(path);
+  }
   // Current-format fallback (fallback-day.js) can schedule Track the Dot or Path Recall on a date that is not in DAY_SCORE.
-  function specFor(key) { return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null; }
+  function specFor(key) {
+    if (key === "2026-12-26") return draftDec26Preview() ? DRAFT_DAY_SCORE[key] : ((root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null);
+    return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null;
+  }
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
   function firstKind(key, spec) {
     if (spec && spec.dotsOnly) return "dots"; // Dec 14: Track the Dot alone

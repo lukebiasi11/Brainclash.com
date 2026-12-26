@@ -15,7 +15,7 @@ t("index loads the champion script and styles", index.includes("champ-preview.js
 t("golden recognition stays off on Dec 20 and starts on Dec 21", Champ.liveOn("2026-12-20") === false && Champ.liveOn("2026-12-21") === true && Champ.liveOn("2026-12-22") === true);
 t("golden preview includes crown art for the home brains", fs.readFileSync(path.join(__dirname, "..", "champ-preview.js"), "utf8").includes("champ-crown.svg") && fs.existsSync(path.join(__dirname, "..", "assets", "champ-crown.svg")));
 t("preview script loads after app.js", index.indexOf("champ-preview.js") > index.indexOf("app.js?v="));
-t("live cache tags stay on the merged main versions", index.includes("app.js?v=dec26a") && index.includes("answers.js?v=dec22d") && index.includes("leaderboard.js?v=fillname2") && index.includes("i18n.js?v=dec26a"));
+t("live cache tags stay on the merged main versions", index.includes("app.js?v=dec26b") && index.includes("answers.js?v=dec22d") && index.includes("leaderboard.js?v=fillname2") && index.includes("i18n.js?v=dec26a"));
 t("autocorrect confirmation from main stays in the game", fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8").includes("Confirm and lock in") && fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8").includes("Keep my spelling"));
 
 t("each design has its own preview parameter", ["popup", "banner", "gold", "crown", "ribbon", "ideas"].every(id => Champ.ideaFromSearch("?champ=" + id) === id));

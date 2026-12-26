@@ -232,6 +232,39 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     else fail("Friday Dec 25 Path Recall directions", friday);
     await shot("friday-path-recall-directions.png");
 
+    // Saturday Dec 26 preview: Track the Dot alone. Only the Track the Dot directions card, no riddle.
+    await open("/index.html?preview=2026-12-26&only=slot5&dgtest&intros=real&lang=en", 390, 844, true);
+    await sleep(500);
+    const saturday = await ev(`(() => {
+      const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+      const line = document.querySelector(".howto-line");
+      const start = [...document.querySelectorAll("button")].find(b => /Start|Empezar/.test(b.textContent || ""));
+      const r = start && start.getBoundingClientRect();
+      return {
+        dots: !!document.querySelector('[data-directions="dots"]'),
+        how: /How to play/i.test(text),
+        track: /orange dots/i.test(text),
+        riddle: /riddle|coin|head and a tail|Brain Teaser/i.test(text),
+        cards: document.querySelectorAll(".howto-card, .mm-directions").length,
+        lineSize: line ? parseFloat(getComputedStyle(line).fontSize) : 0,
+        startVisible: !!(r && r.bottom <= innerHeight + 2 && r.top >= 0),
+        timer: !!(document.querySelector(".timer-text")),
+        text: text.slice(0, 600)
+      };
+    })()`);
+    if (saturday.dots && saturday.how && saturday.track && !saturday.riddle && saturday.cards === 1 && saturday.lineSize >= 17 && saturday.startVisible && !saturday.timer) pass("Saturday Dec 26 slot5 shows only the Track the Dot directions card");
+    else fail("Saturday Dec 26 Track the Dot directions", saturday);
+    await shot("saturday-track-the-dot-directions.png");
+    await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /Start/.test(x.textContent || "")); if (b) b.click(); return !!b; })()`);
+    await sleep(700);
+    const playing = await ev(`(() => {
+      const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+      return { text: text.slice(0, 400), riddle: /riddle|head and a tail|coin/i.test(text), track: /Track the Dot|orange/i.test(text), score: /1,000|1000/.test(text) };
+    })()`);
+    if (playing.track && !playing.riddle) pass("Saturday Dec 26 Start opens Track the Dot, not a riddle");
+    else fail("Saturday Dec 26 Track the Dot start", playing);
+    await shot("saturday-track-the-dot-play.png");
+
     await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);
     await ev(`DGTest.at("2026-12-25", 3)`);
     await sleep(450);

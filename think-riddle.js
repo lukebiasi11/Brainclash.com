@@ -71,6 +71,7 @@
   }
   function esOf(key) {
     if (key === "2026-12-24") return {};
+    if (draftDec26On(key)) return {};
     if (draftDec21On(key) && root.DRAFT_DEC21.thinkEs) return root.DRAFT_DEC21.thinkEs;
     if (draftDec22On(key) && root.DRAFT_DEC22.thinkEs) return root.DRAFT_DEC22.thinkEs;
     if (draftDec23On(key) && root.DRAFT_DEC23.thinkEs) return root.DRAFT_DEC23.thinkEs;
@@ -89,7 +90,9 @@
   function entry(key) {
     // Thursday 2026-12-24 is Memory Match alone. Friday 2026-12-25 is Path Recall alone. Do not fall through to the fallback sequence.
     if (key === "2026-12-24" || key === "2026-12-25") return null;
-    const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec25On(key) && root.DRAFT_DEC25.think) || (draftDec26On(key) && root.DRAFT_DEC26.think) || table()[key] || fb(key)) : null;
+    // Saturday 2026-12-26 preview/admin is Track the Dot alone. Live Saturday still uses the fallback riddle.
+    if (draftDec26On(key)) return null;
+    const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec25On(key) && root.DRAFT_DEC25.think) || table()[key] || fb(key)) : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;
     if (partTypeOf(e) === "sequence" && !(Array.isArray(e.seq) && e.seq.length >= 3 && e.seq.every(n => Number.isFinite(Number(n))))) return null;
