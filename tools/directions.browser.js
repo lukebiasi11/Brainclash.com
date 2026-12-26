@@ -271,31 +271,44 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await sleep(400);
     await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /Start/.test(x.textContent || "")); if (b) b.click(); return !!b; })()`);
     const twistStarted = Date.now();
-    const twist = { sawArena: false, maxLive: 0, pairs: 0, overlap: 0, minSep: 999, tapped: 0, text: "", ms: 0 };
+    const twist = { sawArena: false, maxLive: 0, pairs: 0, triples: 0, overlap: 0, minSep: 999, tapped: 0, text: "", ms: 0 };
     while (Date.now() - twistStarted < 90000) {
       const sample = await ev(`(() => {
         const dots = [...document.querySelectorAll(".rt-dot")].filter(el => el.dataset.hit !== "1");
-        let overlap = 0, minSep = 999, pairs = 0;
-        if (dots.length === 2) {
-          pairs = 1;
-          const a = dots[0].getBoundingClientRect(), b = dots[1].getBoundingClientRect();
-          const dist = Math.hypot((a.left + a.right) / 2 - (b.left + b.right) / 2, (a.top + a.bottom) / 2 - (b.top + b.bottom) / 2);
-          minSep = dist;
-          if (dist < (a.width + b.width) / 2) overlap = 1;
+        let overlap = 0, minSep = 999, pairs = 0, triples = 0;
+        if (dots.length >= 2) {
+          if (dots.length === 2) pairs = 1;
+          if (dots.length >= 3) triples = 1;
+          for (let i = 0; i < dots.length; i++) {
+            for (let j = i + 1; j < dots.length; j++) {
+              const a = dots[i].getBoundingClientRect(), b = dots[j].getBoundingClientRect();
+              const dist = Math.hypot((a.left + a.right) / 2 - (b.left + b.right) / 2, (a.top + a.bottom) / 2 - (b.top + b.bottom) / 2);
+              if (dist < minSep) minSep = dist;
+              if (dist < (a.width + b.width) / 2) overlap = 1;
+            }
+          }
         }
         let tapped = 0;
-        // Wait briefly before tapping so a staggered pair can appear and be measured.
+        // Hold a close-staggered burst so a pair or triple can fully appear and be measured.
+        // Overlapping singles spawn farther apart, so they still get tapped before they expire.
         const now = performance.now();
         dots.forEach(el => { if (!el.dataset.seenAt) el.dataset.seenAt = String(now); });
-        dots.filter(el => el.dataset.kind === "good" && (dots.length === 2 || now - Number(el.dataset.seenAt) >= 360)).forEach(el => { el.click(); tapped++; });
+        const seenTimes = dots.map(el => Number(el.dataset.seenAt));
+        const oldest = seenTimes.length ? Math.min.apply(null, seenTimes) : now;
+        const newest = seenTimes.length ? Math.max.apply(null, seenTimes) : now;
+        const holdBurst = dots.length >= 2 && dots.length < 3 && (newest - oldest) <= 330 && (now - oldest) < 640;
+        if (!holdBurst) {
+          dots.filter(el => el.dataset.kind === "good" && (dots.length >= 2 || now - Number(el.dataset.seenAt) >= 280)).forEach(el => { el.click(); tapped++; });
+        }
         const text = (document.body.innerText || "").replace(/\\s+/g, " ");
-        return { arena: !!document.querySelector(".rt-arena"), live: dots.length, pairs, overlap, minSep, tapped, text: text.slice(0, 400), done: /Reaction Tap · \\+\\d+/.test(text) };
+        return { arena: !!document.querySelector(".rt-arena"), live: dots.length, pairs, triples, overlap, minSep, tapped, text: text.slice(0, 400), done: /Reaction Tap · \\+\\d+/.test(text) };
       })()`);
       if (sample.arena) twist.sawArena = true;
       if (sample.live > twist.maxLive) twist.maxLive = sample.live;
       twist.pairs += sample.pairs;
+      twist.triples += sample.triples;
       twist.overlap += sample.overlap;
-      if (sample.pairs && sample.minSep < twist.minSep) twist.minSep = sample.minSep;
+      if ((sample.pairs || sample.triples) && sample.minSep < twist.minSep) twist.minSep = sample.minSep;
       twist.tapped += sample.tapped;
       twist.text = sample.text;
       if (sample.done) break;
@@ -303,7 +316,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     }
     twist.ms = Date.now() - twistStarted;
     twist.minSep = Math.round(twist.minSep);
-    if (twist.sawArena && twist.maxLive <= 2 && twist.pairs > 0 && twist.overlap === 0 && twist.minSep >= 60 && /Reaction Tap · \+1000/.test(twist.text)) pass("Saturday Dec 26 Reaction Tap plays clean pairs and scores 1,000");
+    if (twist.sawArena && twist.maxLive <= 3 && twist.maxLive >= 3 && twist.pairs > 0 && twist.triples > 0 && twist.overlap === 0 && twist.minSep >= 70 && /Reaction Tap · \+1000/.test(twist.text)) pass("Saturday Dec 26 Reaction Tap plays clean pairs and triples and scores 1,000");
     else fail("Saturday Dec 26 Reaction Tap twist play", twist);
     await shot("saturday-reaction-tap-twist-score.png");
 
@@ -311,9 +324,9 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await sleep(400);
     const liveHome = await ev(`(() => {
       const text = (document.body.innerText || "").replace(/\\s+/g, " ");
-      return { text: text.slice(0, 500), friday: /Aberdeen|Christmas favorites|Path Recall|Clusters|Max Verstappen/i.test(text), saturday: /Kilimanjaro|Landmark albums|Peyton Manning|Rihanna/i.test(text) };
+      return { text: text.slice(0, 500), friday: /Friday, December 25|Aberdeen|Christmas favorites|Path Recall|Max Verstappen/i.test(text), saturday: /Saturday, December 26|IMPOSTER/i.test(text) };
     })()`);
-    if (liveHome.friday && !liveHome.saturday) pass("a normal visit still shows Friday Dec 25");
+    if (liveHome.saturday && !liveHome.friday) pass("a normal visit shows Saturday Dec 26");
     else fail("normal visit day", liveHome);
 
     await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);

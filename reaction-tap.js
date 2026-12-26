@@ -81,15 +81,24 @@
   };
   const DRIFT_INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. In rounds 2 and 3 they start drifting, and red decoys cross their path: tapping red costs points. Up to 1,000 points.";
   // 2026-12-26 only. Same blue counts, sizes, and 250/375/375 scoring as standard.
-  // Early beats are single targets. Later beats add 3 staggered double-blue pairs, 1 blue+red trap pair,
-  // one extra red in rounds 2 and 3, and two back-to-back red pairs. At most 2 targets are live at once.
-  const PAIR_GAP = 300;
-  const PAIR_LIFE_BONUS = 120;
-  const SINGLE_CLEAR = 80;
+  // Same dec26f structure, with a slight ease: a little more life and slightly
+  // gentler spawn/stagger gaps. Reds from Round 1, staggered doubles and triples.
+  // At most 3 targets are live at once.
+  const PAIR_GAP = 280;
+  const PAIR_LIFE_BONUS = 180;
+  const TRIPLE_LIFE_BONUS = 280;
+  const SINGLE_CLEAR = 50;
+  const TWIST_BURST = {
+    bb: ["good", "good"],
+    br: ["good", "bad"],
+    rr: ["bad", "bad"],
+    bbb: ["good", "good", "good"],
+    bbr: ["good", "good", "bad"]
+  };
   const TWIST_ROUNDS = [
-    { targets: 12, life: 900, size: 60, decoys: 0, pts: 250, seq: ["good", "good", "good", "good", "good", "bb", "good", "good", "good", "good", "good"] },
-    { targets: 14, life: 750, size: 48, decoys: 3, pts: 375, seq: ["good", "good", "good", "good", "good", "bb", "good", "bad", "bad", "good", "good", "br", "good", "good", "good"] },
-    { targets: 16, life: 600, size: 38, decoys: 5, pts: 375, seq: ["good", "good", "good", "good", "good", "good", "bb", "good", "bad", "good", "bad", "bad", "good", "good", "good", "good", "good", "bad", "good", "bad"] }
+    { targets: 12, life: 840, every: 600, size: 60, decoys: 3, pts: 250, pairGap: 280, tripleGap: 280, pairLifeBonus: 180, tripleLifeBonus: 240, clear: 50, seq: ["good", "good", "good", "bb", "good", "bad", "bb", "good", "br", "good", "bad", "good"] },
+    { targets: 14, life: 720, every: 520, size: 48, decoys: 5, pts: 375, pairGap: 270, tripleGap: 280, pairLifeBonus: 180, tripleLifeBonus: 280, clear: 50, seq: ["good", "good", "good", "bb", "bad", "br", "good", "bbr", "good", "bb", "rr", "good", "good"] },
+    { targets: 16, life: 600, every: 440, size: 38, decoys: 7, pts: 375, pairGap: 250, tripleGap: 260, pairLifeBonus: 160, tripleLifeBonus: 300, clear: 40, seq: ["good", "good", "good", "bb", "bbb", "rr", "br", "good", "good", "bbr", "good", "bb", "rr", "bad"] }
   ];
   function twistOn(key) { return key === "2026-12-26"; }
   function roundsFor(key) { return twistOn(key) ? TWIST_ROUNDS : ROUNDS; }
@@ -209,20 +218,35 @@
   }
   function rngFor(seed, name) { return mulberry32(xmur3(String(seed) + "|" + name)()); }
 
+  function twistBurstLife(spec, kind, step) {
+    if (kind !== "good") return spec.life;
+    if (step === "bbb" || step === "bbr") return spec.life + (spec.tripleLifeBonus || TRIPLE_LIFE_BONUS);
+    if (step === "bb" || step === "br") return spec.life + (spec.pairLifeBonus || PAIR_LIFE_BONUS);
+    return spec.life;
+  }
+  function twistBurstGap(spec, step) {
+    if (step === "bbb" || step === "bbr") return spec.tripleGap || spec.pairGap || PAIR_GAP;
+    return spec.pairGap || PAIR_GAP;
+  }
   function twistSpawns(spec) {
     const out = [];
     let t = LEAD_MS;
-    (spec.seq || []).forEach(step => {
-      if (step === "bb" || step === "br") {
-        const lifeA = step === "bb" ? spec.life + PAIR_LIFE_BONUS : spec.life;
-        const lifeB = step === "bb" ? spec.life + PAIR_LIFE_BONUS : spec.life;
-        out.push({ kind: "good", at: t, life: lifeA, pair: step });
-        out.push({ kind: step === "bb" ? "good" : "bad", at: t + PAIR_GAP, life: lifeB, pair: step });
-        // lifeA and lifeB match for both pair kinds; the second target is the one that ends the pair.
-        t = t + PAIR_GAP + lifeB + SINGLE_CLEAR;
+    const seq = spec.seq || [];
+    const clear = spec.clear != null ? spec.clear : SINGLE_CLEAR;
+    seq.forEach((step, i) => {
+      const burst = TWIST_BURST[step];
+      if (burst) {
+        const gap = twistBurstGap(spec, step);
+        burst.forEach((kind, n) => {
+          out.push({ kind: kind, at: t + n * gap, life: twistBurstLife(spec, kind, step), pair: step });
+        });
+        const last = out[out.length - 1];
+        t = last.at + last.life + clear;
       } else {
         out.push({ kind: step, at: t, life: spec.life, pair: null });
-        t = t + spec.life + SINGLE_CLEAR;
+        const next = seq[i + 1];
+        if (next && TWIST_BURST[next]) t = t + spec.life + clear;
+        else t = t + (spec.every || (spec.life + clear));
       }
     });
     return out;
@@ -235,7 +259,7 @@
       let best = null;
       let bestClash = Infinity;
       let bestDist = -1;
-      for (let attempt = 0; attempt < 64; attempt++) {
+      for (let attempt = 0; attempt < 96; attempt++) {
         const x = rad + rng() * (w - spec.size);
         const y = rad + rng() * (h - spec.size);
         let clash = 0;
@@ -245,7 +269,7 @@
           const overlaps = s.at < other.at + other.life && other.at < s.at + s.life;
           if (!overlaps) continue;
           const dist = Math.hypot(other.x - x, other.y - y);
-          const need = pairGap ? (hit / 2 + hitSize(other.size) / 2 + 28) : (rad + other.r + 8);
+          const need = pairGap ? (hit / 2 + hitSize(other.size) / 2 + 44) : (rad + other.r + 8);
           if (dist < need) clash += need - dist;
           if (dist < nearest) nearest = dist;
         }
@@ -254,7 +278,7 @@
           bestDist = nearest;
           best = { x: x, y: y };
         }
-        if (clash === 0 && (!pairGap || nearest >= hit + 36 || nearest === Infinity)) break;
+        if (clash === 0 && (!pairGap || nearest >= hit + 52 || nearest === Infinity)) break;
       }
       placed.push({
         kind: s.kind, at: s.at, life: s.life, size: spec.size, r: rad,
@@ -717,7 +741,8 @@
     DRIFT: DRIFT, DAY_DRIFT: DAY_DRIFT, DRIFT_INTRO: DRIFT_INTRO,
     HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
     TWIST_ROUNDS: TWIST_ROUNDS, PAIR_GAP: PAIR_GAP, PAIR_LIFE_BONUS: PAIR_LIFE_BONUS,
-    twistOn: twistOn, roundsFor: roundsFor,
+    TRIPLE_LIFE_BONUS: TRIPLE_LIFE_BONUS, TWIST_BURST: TWIST_BURST,
+    twistOn: twistOn, roundsFor: roundsFor, twistSpawns: twistSpawns,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, scaleOf: scaleOf, roundPts: roundPts,
     timingFor: timingFor, driftFor: driftFor, driftOn: driftOn, driftSpeedFor: driftSpeedFor, introFor: introFor,
     lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize, hitSizeFor: hitSizeFor,
