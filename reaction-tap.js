@@ -50,7 +50,7 @@
     "2026-12-10": "standard", // riddle day: Reaction Tap is worth the slot minus the riddle (750), see env.gamePts
     "2026-12-13": "standard" // guesstimate day: Reaction Tap is worth the slot minus the guesstimate (750), see env.gamePts
     ,"2026-12-18": "standard" // DRAFT: Reaction Tap alone, worth the full 1,000 (no part 1), like Dec 17 Memory Match
-    ,"2026-12-26": "standard" // locked by Luke: Reaction Tap alone, worth the full 1,000 (no part 1), like Dec 18
+    ,"2026-12-26": "standard" // locked by Luke: Reaction Tap alone, worth the full 1,000 (no part 1). Light twist below; earlier dates stay on ROUNDS.
     // Example for a later date: "2026-12-06": "gentle"
   };
   const DAYS = Object.keys(DAY_TIMING);
@@ -80,6 +80,19 @@
     "2026-12-18": "arcade"
   };
   const DRIFT_INTRO = "Three rounds. Circles pop up and shrink to nothing. Tap each blue one before it vanishes. In rounds 2 and 3 they start drifting, and red decoys cross their path: tapping red costs points. Up to 1,000 points.";
+  // 2026-12-26 only. Same blue counts, sizes, and 250/375/375 scoring as standard.
+  // Early beats are single targets. Later beats add 3 staggered double-blue pairs, 1 blue+red trap pair,
+  // one extra red in rounds 2 and 3, and two back-to-back red pairs. At most 2 targets are live at once.
+  const PAIR_GAP = 300;
+  const PAIR_LIFE_BONUS = 120;
+  const SINGLE_CLEAR = 80;
+  const TWIST_ROUNDS = [
+    { targets: 12, life: 900, size: 60, decoys: 0, pts: 250, seq: ["good", "good", "good", "good", "good", "bb", "good", "good", "good", "good", "good"] },
+    { targets: 14, life: 750, size: 48, decoys: 3, pts: 375, seq: ["good", "good", "good", "good", "good", "bb", "good", "bad", "bad", "good", "good", "br", "good", "good", "good"] },
+    { targets: 16, life: 600, size: 38, decoys: 5, pts: 375, seq: ["good", "good", "good", "good", "good", "good", "bb", "good", "bad", "good", "bad", "bad", "good", "good", "good", "good", "good", "bad", "good", "bad"] }
+  ];
+  function twistOn(key) { return key === "2026-12-26"; }
+  function roundsFor(key) { return twistOn(key) ? TWIST_ROUNDS : ROUNDS; }
 
   // Current-format fallback (fallback-day.js) can schedule Reaction Tap on a date that is not in DAYS.
   function fbOn(key) { return !!(root.FallbackDay && typeof root.FallbackDay.game === "function" && root.FallbackDay.game(key) === "reaction"); }
@@ -93,7 +106,7 @@
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function dayPlan(key) {
     if (!on(key)) return null;
-    const rounds = ROUNDS.map(r => r.pts);
+    const rounds = roundsFor(key).map(r => r.pts);
     return { rounds: rounds, cap: rounds.reduce((a, b) => a + b, 0), dayTotal: null, hard: true };
   }
   function timingFor(key) {
@@ -163,7 +176,7 @@
     const timing = timingFor(key);
     return {
       key: key,
-      rounds: ROUNDS.map(r => Object.assign({}, r, { life: lifeFor(r, timing), every: everyFor(r, timing) })),
+      rounds: roundsFor(key).map(r => Object.assign({}, r, { life: lifeFor(r, timing), every: r.every == null ? null : everyFor(r, timing) })),
       cap: plan.cap,
       dayTotal: null,
       timing: timing.id
@@ -196,16 +209,76 @@
   }
   function rngFor(seed, name) { return mulberry32(xmur3(String(seed) + "|" + name)()); }
 
-  function planRound(seed, index, width, height, timing, drift) {
-    const spec = ROUNDS[index];
+  function twistSpawns(spec) {
+    const out = [];
+    let t = LEAD_MS;
+    (spec.seq || []).forEach(step => {
+      if (step === "bb" || step === "br") {
+        const lifeA = step === "bb" ? spec.life + PAIR_LIFE_BONUS : spec.life;
+        const lifeB = step === "bb" ? spec.life + PAIR_LIFE_BONUS : spec.life;
+        out.push({ kind: "good", at: t, life: lifeA, pair: step });
+        out.push({ kind: step === "bb" ? "good" : "bad", at: t + PAIR_GAP, life: lifeB, pair: step });
+        // lifeA and lifeB match for both pair kinds; the second target is the one that ends the pair.
+        t = t + PAIR_GAP + lifeB + SINGLE_CLEAR;
+      } else {
+        out.push({ kind: step, at: t, life: spec.life, pair: null });
+        t = t + spec.life + SINGLE_CLEAR;
+      }
+    });
+    return out;
+  }
+  function placeCircles(spawns, spec, w, h, rng, pairGap) {
+    const placed = [];
+    const rad = spec.size / 2;
+    const hit = hitSize(spec.size);
+    spawns.forEach(s => {
+      let best = null;
+      let bestClash = Infinity;
+      let bestDist = -1;
+      for (let attempt = 0; attempt < 64; attempt++) {
+        const x = rad + rng() * (w - spec.size);
+        const y = rad + rng() * (h - spec.size);
+        let clash = 0;
+        let nearest = Infinity;
+        for (let p = 0; p < placed.length; p++) {
+          const other = placed[p];
+          const overlaps = s.at < other.at + other.life && other.at < s.at + s.life;
+          if (!overlaps) continue;
+          const dist = Math.hypot(other.x - x, other.y - y);
+          const need = pairGap ? (hit / 2 + hitSize(other.size) / 2 + 28) : (rad + other.r + 8);
+          if (dist < need) clash += need - dist;
+          if (dist < nearest) nearest = dist;
+        }
+        if (clash < bestClash || (clash === bestClash && nearest > bestDist)) {
+          bestClash = clash;
+          bestDist = nearest;
+          best = { x: x, y: y };
+        }
+        if (clash === 0 && (!pairGap || nearest >= hit + 36 || nearest === Infinity)) break;
+      }
+      placed.push({
+        kind: s.kind, at: s.at, life: s.life, size: spec.size, r: rad,
+        x: best.x, y: best.y, pair: s.pair || null
+      });
+    });
+    return placed;
+  }
+  function planRound(seed, index, width, height, timing, drift, day) {
+    const twist = twistOn(day);
+    const spec = (twist ? TWIST_ROUNDS : ROUNDS)[index];
     if (!spec) return null;
     const usedTiming = timing || TIMING.standard;
     const life = lifeFor(spec, usedTiming);
-    const every = everyFor(spec, usedTiming);
+    const every = spec.every == null ? null : everyFor(spec, usedTiming);
     const w = Math.max(spec.size, Number(width) || 340);
     const h = Math.max(spec.size, Number(height) || 280);
     const rad = spec.size / 2;
     const rng = rngFor(seed, "round" + index);
+    if (twist) {
+      const spawns = twistSpawns(spec);
+      const placed = placeCircles(spawns, spec, w, h, rng, true);
+      return { index: index, spec: spec, width: w, height: h, life: life, every: every, timing: usedTiming.id, drift: null, twist: true, circles: placed };
+    }
     const total = spec.targets + spec.decoys;
     // Same cadence as the practice Page: decoys take evenly spaced slots,
     // and the first two circles are never red.
@@ -457,7 +530,7 @@
 
   async function playRound(env, ui, index, seed, clockIn) {
     const clock = clockIn || makeClock();
-    const spec = ROUNDS[index];
+    const spec = roundsFor(env && env.day)[index];
     setRoundHead(env, index);
     const arena = ui.arena;
     if (!connected(arena)) return { hits: 0, reds: 0, raw: 0 };
@@ -465,7 +538,8 @@
     const width = arena.clientWidth || arena.getBoundingClientRect().width || 340;
     const height = arena.clientHeight || arena.getBoundingClientRect().height || 280;
     const drift = driftFor(env && env.day);
-    const plan = planRound(seed, index, width, height, timingFor(env && env.day), drift);
+    const plan = planRound(seed, index, width, height, timingFor(env && env.day), drift, env && env.day);
+    const liveSpec = plan.spec || spec;
     // Re-measured every frame: rotating the phone or the address bar resizing the arena moves
     // the circles with it, so none end up clipped outside the arena.
     let curW = width, curH = height;
@@ -474,8 +548,8 @@
       if (w > 0 && h > 0) { curW = w; curH = h; }
     };
     arena.setAttribute("data-rt-round", String(index + 1));
-    arena.setAttribute("data-rt-targets", String(spec.targets));
-    arena.setAttribute("data-rt-decoys", String(spec.decoys));
+    arena.setAttribute("data-rt-targets", String(liveSpec.targets));
+    arena.setAttribute("data-rt-decoys", String(liveSpec.decoys));
     arena.setAttribute("data-rt-drift", drift ? drift.id : "");
     arena.setAttribute("data-rt-speed", String(driftSpeedFor(index, "good", drift)));
     let hits = 0;
@@ -489,7 +563,7 @@
     function report() {
       if (!env.onRound) return;
       const soFar = env._rtParts ? env._rtParts.slice() : [];
-      soFar[index] = scoreRound(hits, spec.targets, reds, roundPts(env, index));
+      soFar[index] = scoreRound(hits, liveSpec.targets, reds, roundPts(env, index));
       let sum = 0;
       for (let i = 0; i < soFar.length; i++) sum += Number(soFar[i]) || 0;
       env.onRound(sum);
@@ -584,8 +658,8 @@
     if (!clockIn) clock.stop();
     live.forEach(dot => { if (dot.off) dot.off(); });
     arena.querySelectorAll(".rt-dot").forEach(el => el.remove());
-    const raw = scoreRound(hits, spec.targets, reds, roundPts(env, index));
-    return { hits: hits, reds: reds, raw: raw, targets: spec.targets };
+    const raw = scoreRound(hits, liveSpec.targets, reds, roundPts(env, index));
+    return { hits: hits, reds: reds, raw: raw, targets: liveSpec.targets };
   }
 
   function toastLine(env, index, result) {
@@ -642,6 +716,8 @@
     TIMING: TIMING, DAY_TIMING: DAY_TIMING,
     DRIFT: DRIFT, DAY_DRIFT: DAY_DRIFT, DRIFT_INTRO: DRIFT_INTRO,
     HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO,
+    TWIST_ROUNDS: TWIST_ROUNDS, PAIR_GAP: PAIR_GAP, PAIR_LIFE_BONUS: PAIR_LIFE_BONUS,
+    twistOn: twistOn, roundsFor: roundsFor,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, scaleOf: scaleOf, roundPts: roundPts,
     timingFor: timingFor, driftFor: driftFor, driftOn: driftOn, driftSpeedFor: driftSpeedFor, introFor: introFor,
     lifeFor: lifeFor, everyFor: everyFor, visualSize: visualSize, hitSize: hitSize, hitSizeFor: hitSizeFor,

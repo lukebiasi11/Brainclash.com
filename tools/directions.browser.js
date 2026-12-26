@@ -267,6 +267,46 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       await shot("saturday-reaction-tap-" + lang + "-play.png");
     }
 
+    await open("/index.html?preview=2026-12-26&only=slot5&dgtest&intros=real&lang=en", 390, 844, true);
+    await sleep(400);
+    await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /Start/.test(x.textContent || "")); if (b) b.click(); return !!b; })()`);
+    const twistStarted = Date.now();
+    const twist = { sawArena: false, maxLive: 0, pairs: 0, overlap: 0, minSep: 999, tapped: 0, text: "", ms: 0 };
+    while (Date.now() - twistStarted < 90000) {
+      const sample = await ev(`(() => {
+        const dots = [...document.querySelectorAll(".rt-dot")].filter(el => el.dataset.hit !== "1");
+        let overlap = 0, minSep = 999, pairs = 0;
+        if (dots.length === 2) {
+          pairs = 1;
+          const a = dots[0].getBoundingClientRect(), b = dots[1].getBoundingClientRect();
+          const dist = Math.hypot((a.left + a.right) / 2 - (b.left + b.right) / 2, (a.top + a.bottom) / 2 - (b.top + b.bottom) / 2);
+          minSep = dist;
+          if (dist < (a.width + b.width) / 2) overlap = 1;
+        }
+        let tapped = 0;
+        // Wait briefly before tapping so a staggered pair can appear and be measured.
+        const now = performance.now();
+        dots.forEach(el => { if (!el.dataset.seenAt) el.dataset.seenAt = String(now); });
+        dots.filter(el => el.dataset.kind === "good" && (dots.length === 2 || now - Number(el.dataset.seenAt) >= 360)).forEach(el => { el.click(); tapped++; });
+        const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+        return { arena: !!document.querySelector(".rt-arena"), live: dots.length, pairs, overlap, minSep, tapped, text: text.slice(0, 400), done: /Reaction Tap · \\+\\d+/.test(text) };
+      })()`);
+      if (sample.arena) twist.sawArena = true;
+      if (sample.live > twist.maxLive) twist.maxLive = sample.live;
+      twist.pairs += sample.pairs;
+      twist.overlap += sample.overlap;
+      if (sample.pairs && sample.minSep < twist.minSep) twist.minSep = sample.minSep;
+      twist.tapped += sample.tapped;
+      twist.text = sample.text;
+      if (sample.done) break;
+      await sleep(30);
+    }
+    twist.ms = Date.now() - twistStarted;
+    twist.minSep = Math.round(twist.minSep);
+    if (twist.sawArena && twist.maxLive <= 2 && twist.pairs > 0 && twist.overlap === 0 && twist.minSep >= 60 && /Reaction Tap · \+1000/.test(twist.text)) pass("Saturday Dec 26 Reaction Tap plays clean pairs and scores 1,000");
+    else fail("Saturday Dec 26 Reaction Tap twist play", twist);
+    await shot("saturday-reaction-tap-twist-score.png");
+
     await open("/index.html?dgtest&intros=real&lang=en", 390, 844, true);
     await sleep(400);
     const liveHome = await ev(`(() => {
