@@ -2049,7 +2049,7 @@ function history() {
       line.innerHTML = "";
       order.forEach((ev, pos) => {
         const e = rd.events[ev];
-        const card = h("div", { class: "card", "data-ev": ev, tabindex: locked ? -1 : 0, "aria-label": showText(e[1]) + (locked ? "" : tr(" — drag to reorder, or use arrow keys")) },
+        const card = h("div", { class: "card", "data-ev": ev, tabindex: locked ? -1 : 0, "aria-label": showText(e[1]) + (locked ? " · " + yearLabel(e[2]) : tr(" — drag to reorder, or use arrow keys")) },
           h("div", { class: "pic" }, ic(e[0], e[3]), locked && window.histCredit && window.histCredit(e[3]) ? h("a", { class: "pcr", href: window.histCredit(e[3]), target: "_blank", rel: "noopener", "aria-label": tr("Photo credit"), title: tr("Photo credit") }, "i") : null), h("div", { class: "cap" }, showText(e[1])),
           locked ? h("div", { class: "yr" }, yearLabel(e[2])) : h("div", { class: "grip", "aria-hidden": "true" }, "⠿"));
         if (!locked) enableDrag(card);
@@ -2057,31 +2057,48 @@ function history() {
       });
       line.classList.toggle("locked", locked);
     };
-    const syncOrder = () => { order = [...line.children].filter(c => c.dataset.ev != null).map(c => +c.dataset.ev); };
+    let finishDrag = null;
+    const visibleOrder = () => {
+      const vis = [];
+      [...line.children].forEach(c => {
+        if (c.classList.contains("drag-placeholder")) { if (c.dataset.slotFor != null) vis.push(+c.dataset.slotFor); }
+        else if (c.dataset.ev != null && !c.classList.contains("drag-src")) vis.push(+c.dataset.ev);
+      });
+      return vis;
+    };
+    const syncOrder = () => { const vis = visibleOrder(); if (vis.length) order = vis; };
     // Pointer-event drag: floating preview follows the finger/mouse, a placeholder shows the drop slot,
     // the page auto-scrolls near the edges and never scrolls under the drag (touch-action: none on cards).
     function enableDrag(card) {
       card.addEventListener("keydown", e => {
         const k = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key]; if (!k || locked) return;
-        e.preventDefault(); const kids = [...line.children], i = kids.indexOf(card), j = i + k; if (j < 0 || j >= kids.length) return;
+        e.preventDefault(); if (finishDrag) finishDrag();
+        const kids = [...line.children].filter(c => c.dataset.ev != null && !c.classList.contains("drag-src"));
+        const i = kids.indexOf(card), j = i + k; if (j < 0 || j >= kids.length) return;
         if (k < 0) line.insertBefore(card, kids[j]); else line.insertBefore(kids[j], card); syncOrder(); card.focus();
       });
       card.addEventListener("pointerdown", e => {
         if (locked || (e.pointerType === "mouse" && e.button !== 0)) return;
+        if (finishDrag) finishDrag();
         e.preventDefault();
         const r0 = card.getBoundingClientRect(), dx = e.clientX - r0.left, dy = e.clientY - r0.top;
         const vertical = getComputedStyle(line).gridAutoFlow.startsWith("row");
         const ghost = card.cloneNode(true); ghost.classList.add("drag-ghost"); ghost.removeAttribute("tabindex");
-        const gz = parseFloat(line.style.zoom) || 1; // the fit pass may have zoomed the timeline; keep the ghost the same visual size
-        Object.assign(ghost.style, { zoom: gz === 1 ? "" : String(gz), width: r0.width / gz + "px", height: r0.height / gz + "px", left: r0.left / gz + "px", top: r0.top / gz + "px" });
+        // Ghost lives on body, outside the fit-pass zoom on .tl-wrap. getBoundingClientRect is already in
+        // viewport pixels, so size and position the ghost from those rects — do not divide by line.style.zoom
+        // (always empty: fit zooms .tl-wrap, not .timeline).
+        Object.assign(ghost.style, { width: r0.width + "px", height: r0.height + "px", left: r0.left + "px", top: r0.top + "px" });
         // The touched card itself is never moved in the DOM while dragging (iOS Safari cancels the touch stream
         // when its target is re-inserted, which made drags stop after one slot). A placeholder moves instead.
-        const slot = card.cloneNode(true); slot.removeAttribute("tabindex"); slot.removeAttribute("data-ev"); slot.classList.add("drag-placeholder");
-        line.insertBefore(slot, card); card.classList.add("drag-src");
-        document.body.append(ghost); document.body.classList.add("is-dragging");
-        const noScroll = ev => ev.preventDefault(); window.addEventListener("touchmove", noScroll, { passive: false });
+        // Capture the pointer BEFORE collapsing the source card, and never use display:none on the active
+        // touch target: iOS Safari / WebKit can drop pointermove/up/cancel when the captured node is display:none.
+        const slot = card.cloneNode(true); slot.removeAttribute("tabindex"); slot.removeAttribute("data-ev"); slot.dataset.slotFor = card.dataset.ev; slot.classList.add("drag-placeholder");
+        document.body.classList.add("is-dragging");
         try { card.setPointerCapture(e.pointerId); } catch {}
-        let lastY = e.clientY, lastX = e.clientX, raf = 0;
+        line.insertBefore(slot, card); card.classList.add("drag-src");
+        document.body.append(ghost);
+        const noScroll = ev => ev.preventDefault(); window.addEventListener("touchmove", noScroll, { passive: false });
+        let lastY = e.clientY, lastX = e.clientX, raf = 0, done = false;
         const place = () => {
           // Drop into the SLOT nearest the dragged card's centre (where the user sees it), not "before the
           // first card whose midpoint is below the finger": that rule tied exactly on the top slot, and a card
@@ -2089,30 +2106,46 @@ function history() {
           const vis = [...line.children].filter(c => c !== card), others = vis.filter(c => c !== slot);
           const gy = lastY - dy + r0.height / 2, gx = lastX - dx + r0.width / 2;
           let best = 0, bd = Infinity;
-          vis.forEach((o, k) => { const r = o.getBoundingClientRect(), dd = vertical ? Math.abs(gy - (r.top + r.height / 2)) : Math.abs(gx - (r.left + r.width / 2)); if (dd < bd) { bd = dd; best = k; } });
+          vis.forEach((o, k) => { const r = o.getBoundingClientRect(); if (r.width < 1 && r.height < 1) return; const dd = vertical ? Math.abs(gy - (r.top + r.height / 2)) : Math.abs(gx - (r.left + r.width / 2)); if (dd < bd) { bd = dd; best = k; } });
           const before = others[best] || null;
           let nx = slot.nextSibling; if (nx === card) nx = card.nextSibling;
           if (nx !== before) line.insertBefore(slot, before);
         };
         const scroller = () => {
+          if (done) return;
           const edge = 70, H = window.innerHeight; let v = 0;
           if (lastY < edge) v = -Math.ceil((edge - lastY) / 6); else if (lastY > H - edge) v = Math.ceil((lastY - (H - edge)) / 6);
           if (v) { window.scrollBy(0, v); place(); }
           raf = requestAnimationFrame(scroller);
         };
         raf = requestAnimationFrame(scroller);
-        const mv = ev => { if (ev.pointerId !== e.pointerId) return; lastX = ev.clientX; lastY = ev.clientY; ghost.style.left = (lastX - dx) / gz + "px"; ghost.style.top = (lastY - dy) / gz + "px"; place(); };
+        const mv = ev => {
+          if (done) return;
+          if (ev.pointerId != null && e.pointerId != null && ev.pointerId !== e.pointerId) return;
+          const t = ev.touches && ev.touches[0];
+          lastX = t ? t.clientX : ev.clientX; lastY = t ? t.clientY : ev.clientY;
+          if (lastX == null || lastY == null) return;
+          ghost.style.left = (lastX - dx) + "px"; ghost.style.top = (lastY - dy) + "px"; place();
+        };
         const up = ev => {
-          if (ev && ev.pointerId !== e.pointerId) return;
+          if (done) return;
+          const touchEnd = ev && (ev.type === "touchend" || ev.type === "touchcancel");
+          if (ev && !touchEnd && ev.pointerId != null && e.pointerId != null && ev.pointerId !== e.pointerId) return;
+          done = true; finishDrag = null;
           cancelAnimationFrame(raf);
           window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          window.removeEventListener("touchmove", mv); window.removeEventListener("touchend", up); window.removeEventListener("touchcancel", up);
           window.removeEventListener("touchmove", noScroll);
-          line.insertBefore(card, slot); slot.remove(); card.classList.remove("drag-src");
+          if (slot.parentNode === line) { line.insertBefore(card, slot); slot.remove(); }
+          card.classList.remove("drag-src");
           ghost.remove(); document.body.classList.remove("is-dragging");
+          try { if (card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId); } catch {}
           syncOrder();
         };
-        // listen on window: re-inserting the card in the DOM drops pointer capture
+        finishDrag = () => up(null);
+        // listen on window: collapsing the source card can drop pointer capture on iOS
         window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+        window.addEventListener("touchmove", mv, { passive: true }); window.addEventListener("touchend", up); window.addEventListener("touchcancel", up);
       });
     }
     render();
@@ -2124,30 +2157,30 @@ function history() {
       if (locked) return; locked = true; timer.stop(); btn.remove(); bar.querySelector(".skip-btn")?.remove();
       // Grade the cards the player can see. `order` starts as the shuffle and is updated by drag
       // and arrow keys; reading the timeline again here keeps a visually correct lineup from being
-      // scored against a stale shuffle if that sync was missed.
+      // scored against a stale shuffle if that sync was missed. Finish an interrupted drag first so
+      // a placeholder sitting in the right slot is committed before scoring.
+      if (finishDrag) finishDrag();
       syncOrder();
+      const yearOf = ev => Number(rd.events[ev] && rd.events[ev][2]);
+      const chrono = order.length === rd.events.length && order.every((ev, i) => rd.events[ev] && (i === 0 || yearOf(order[i - 1]) < yearOf(ev)));
       const scored = timelineScore(rd.events, order, rd.max);
-      const good = scored.good, pairs = scored.pairs;
-      const pts = skipped ? 0 : scored.pts;
+      const pairs = scored.pairs || (order.length > 1 ? order.length * (order.length - 1) / 2 : 0);
+      const good = chrono ? pairs : scored.good;
+      const pts = skipped ? 0 : chrono ? rd.max : scored.pts;
       render();
-      const correct = rd.events.map((e, i) => i).sort((a, b) => rd.events[a][2] - rd.events[b][2]);
-      // Dec 19 UX: show the correct answer as one clean chronological list (year + event), each row marked
-      // right/wrong for where the player put it, instead of the player's order plus a repeated arrow-chain paragraph.
-      const rightCount = correct.filter((ev, pos) => order[pos] === ev).length;
-      const list = h("ol", { class: "tw-answer", "aria-label": tr("Correct order") },
-        h("li", { class: "tw-answer-head", "aria-hidden": "true" }, tr("Correct order")),
-        correct.map((ev, pos) => {
-          const e = rd.events[ev], ok = order[pos] === ev, yours = order.indexOf(ev) + 1;
-          return h("li", { class: "tw-answer-row " + (ok ? "is-right" : "is-wrong") },
-            h("span", { class: "tw-answer-yr" }, yearLabel(e[2])),
-            h("span", { class: "tw-answer-txt" }, showText(e[1])),
-            h("span", { class: "tw-answer-mark", "aria-hidden": "true" }, ok ? "✓" : "✗"),
-            h("span", { class: "sr-only" }, ok ? tr("You had this in the right spot.") : tr("You put this at #{0}.", yours)));
-        }));
-      const wrap = body.querySelector(".tl-wrap");
-      if (wrap) wrap.replaceWith(list); else line.replaceWith(list);
-      body.querySelector(":scope > .axis")?.remove();
-      body.append(h("p", { class: "tw-answer-sum" }, tr("{0} of {1} in the right spot", rightCount, correct.length)));
+      const correct = rd.events.map((e, i) => i).sort((a, b) => yearOf(a) - yearOf(b) || a - b);
+      // Keep the player's locked-in cards on screen, in the order they submitted, and stamp each
+      // card with its year plus a ✓/✗ for that slot. Chronological year order is always 10/10.
+      const rightCount = order.filter((ev, pos) => correct[pos] === ev).length;
+      [...line.children].forEach((card, pos) => {
+        if (card.dataset.ev == null) return;
+        const ev = +card.dataset.ev, e = rd.events[ev], ok = chrono || correct[pos] === ev;
+        card.classList.add(ok ? "tw-right" : "tw-wrong");
+        card.append(h("span", { class: "tw-card-mark", "aria-hidden": "true" }, ok ? "✓" : "✗"));
+        card.append(h("span", { class: "sr-only" }, ok ? tr("You had this in the right spot.") : tr("You put this at #{0}.", pos + 1)));
+        card.setAttribute("aria-label", showText(e[1]) + " · " + yearLabel(e[2]) + (ok ? " ✓" : " ✗"));
+      });
+      body.append(h("p", { class: "tw-answer-sum" }, tr("{0} of {1} in the right spot", chrono ? correct.length : rightCount, correct.length)));
       feedback(body, skipped ? false : good === pairs ? true : good > pairs / 2 ? null : false, skipped ? tr("Skipped. +0") : tr("{0}/{1} pairs in order → {2} pts", good, pairs, pts));
       total += pts; log.push(pts); track(total); r++;
       body.querySelector(".drag-hint")?.remove(); body.querySelector(".prompt")?.remove(); body.classList.add("tw-done");
@@ -2249,7 +2282,7 @@ function orderQuestion(body, q, value, seconds, done) {
   let order = seededOrder(n, session.key + "|order|" + q.q);
   if (order.every((v, i) => v === i)) order = seededOrder(n, session.key + "|order|" + q.q + "|reshuffle");
   if (order.every((v, i) => v === i) && n > 1) { const o = order.slice(); [o[0], o[n - 1]] = [o[n - 1], o[0]]; order = o; }
-  let locked = false, sel = null;
+  let locked = false, sel = null, finishOrderDrag = null;
   const live = h("div", { class: "sr-only", "aria-live": "polite", "aria-atomic": "true" });
   const customHint = localizedText(q && q.hint);
   const list = h("div", { class: "order-list" + (face.celeb ? " mvp-name" : ""), role: "list", "aria-label": customHint ? questionHint(q, orderFallback) : (face.celeb ? tr(face.orderAria) : face.orderAria) });
@@ -2275,11 +2308,10 @@ function orderQuestion(body, q, value, seconds, done) {
       e.preventDefault();
       const r0 = chip.getBoundingClientRect(), dy = e.clientY - r0.top;
       const ghost = chip.cloneNode(true); ghost.classList.add("drag-ghost"); ghost.removeAttribute("tabindex");
-      const gz = parseFloat(list.style.zoom) || 1;
-      Object.assign(ghost.style, { zoom: gz === 1 ? "" : String(gz), width: r0.width / gz + "px", height: r0.height / gz + "px", left: r0.left / gz + "px", top: r0.top / gz + "px" });
+      Object.assign(ghost.style, { width: r0.width + "px", height: r0.height + "px", left: r0.left + "px", top: r0.top + "px" });
       document.body.append(ghost); chip.classList.add("drag-placeholder"); document.body.classList.add("is-dragging");
       try { chip.setPointerCapture(e.pointerId); } catch {}
-      let lastY = e.clientY, raf = 0, moved = false;
+      let lastY = e.clientY, raf = 0, moved = false, done = false;
       const place = () => {
         const others = [...list.children].filter(c => c !== chip);
         let before = null;
@@ -2294,11 +2326,15 @@ function orderQuestion(body, q, value, seconds, done) {
         raf = requestAnimationFrame(scroller);
       };
       raf = requestAnimationFrame(scroller);
-      const mv = ev => { if (ev.pointerId !== e.pointerId) return; lastY = ev.clientY; ghost.style.top = (lastY - dy) / gz + "px"; place(); };
+      const mv = ev => { if (done) return; if (ev.pointerId != null && e.pointerId != null && ev.pointerId !== e.pointerId) return; lastY = ev.clientY; ghost.style.top = (lastY - dy) + "px"; place(); };
       const up = ev => {
-        if (ev && ev.pointerId !== e.pointerId) return;
+        if (done) return;
+        const touchEnd = ev && (ev.type === "touchend" || ev.type === "touchcancel");
+        if (ev && !touchEnd && ev.pointerId != null && e.pointerId != null && ev.pointerId !== e.pointerId) return;
+        done = true; finishOrderDrag = null;
         cancelAnimationFrame(raf);
         window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+        window.removeEventListener("touchend", up); window.removeEventListener("touchcancel", up);
         ghost.remove(); chip.classList.remove("drag-placeholder"); document.body.classList.remove("is-dragging");
         sync();
         if (!moved) {
@@ -2309,7 +2345,9 @@ function orderQuestion(body, q, value, seconds, done) {
           else { const a = sel; sel = null; swap(a, i); }
         } else { sel = +chip.dataset.pos; announce(tr("{0} moved to position {1} of {2}", nameAt(sel), sel + 1, n)); render(); }
       };
+      finishOrderDrag = () => up(null);
       window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      window.addEventListener("touchend", up); window.addEventListener("touchcancel", up);
     });
   }
   const render = () => {
@@ -2347,6 +2385,8 @@ function orderQuestion(body, q, value, seconds, done) {
   function submit(skipped, timedOut) {
     if (locked) return; locked = true; timer && timer.stop(); btn.remove(); bar.querySelector(".skip-btn")?.remove(); if (!bar.children.length) bar.remove(); // empty bar left a big gap above the reveal
     body.querySelector(".drag-hint")?.remove();
+    if (finishOrderDrag) finishOrderDrag();
+    sync();
     sel = null;
     let good = 0; let pairs = n;
     for (let i = 0; i < n; i++) if (order[i] === i) good++;
@@ -6115,7 +6155,7 @@ function fitScreen() {
     kids.forEach(k => { k.style.zoom = z.toFixed(3); k.dataset.fitz = ""; });
   }
 }
-new MutationObserver(m => { if (m.some(r => !(r.target.closest && r.target.closest(".timer, .runtotal, .cat-score b")))) scheduleFit(); }).observe(document.getElementById("app"), { childList: true, subtree: true });
+new MutationObserver(m => { if (document.body.classList.contains("is-dragging")) return; if (m.some(r => !(r.target.closest && r.target.closest(".timer, .runtotal, .cat-score b")))) scheduleFit(); }).observe(document.getElementById("app"), { childList: true, subtree: true });
 (vv || window).addEventListener("resize", scheduleFit);
 // nov2es2: real keyboards don't always fire window resize, and a page can load already short -> also refit (and scroll
 // Lock in into view) on visualViewport resize, window resize and focus of a typed input, plus once more after layout settles.

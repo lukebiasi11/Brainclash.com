@@ -822,8 +822,9 @@ body.flash-bad::after{box-shadow:inset 0 0 110px rgba(179,18,46,.7)}
 body.in-game .game-body.rb-live.rb-answered{overflow-y:auto}
 .rb-play .kbd-tip,.rb-board .rb-keys{display:block;margin:8px 0 0;color:#e2e8f0;font-weight:700}
 pre.share{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-/* Timeline drag: source card stays in the DOM (hidden) while a placeholder marks the drop slot */
-.timeline .card.drag-src{display:none}
+/* Timeline drag: source card stays in the DOM while a placeholder marks the drop slot.
+   Do not use display:none — iOS Safari can cancel pointer tracking on a hidden capture target. */
+.timeline .card.drag-src{position:absolute;width:0;height:0;min-height:0;margin:0;padding:0;overflow:hidden;opacity:0;border:0;pointer-events:none;visibility:hidden}
 /* Batch 2 (Oct 27) */
 body.in-game .cat-score{margin-bottom:14px}
 .cat-score + .btn.big,.cat-score + .muted + .btn.big{margin-top:14px}
@@ -887,6 +888,18 @@ body.in-game .game-body>.tf-svg.sports-chart + .prompt{margin-top:0}
 .game-body.tw-done .card{padding:4px 6px}
 .game-body.tw-done .card .pic{width:36px}
 .game-body.tw-done .card .pic img.ico,.game-body.tw-done .card .pic .ico{width:32px;height:32px}
+.timeline.locked .card .yr{font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--yellow)}
+.timeline.locked .card.tw-right{border-color:var(--green,#39ff88)}
+.timeline.locked .card.tw-wrong{border-color:var(--red,#ff4d6d)}
+.tw-card-mark{font-weight:900;font-size:18px;line-height:1;min-width:1.1em;text-align:center}
+.timeline.locked .card.tw-right .tw-card-mark{color:var(--green,#39ff88)}
+.timeline.locked .card.tw-wrong .tw-card-mark{color:var(--red,#ff4d6d)}
+@media (max-width:560px){
+  .timeline.locked .card{grid-template-columns:56px 1fr auto auto}
+  .timeline.locked .card .yr{grid-column:3}
+  .timeline.locked .card .tw-card-mark{grid-column:4}
+}
+.game-body.tw-done .timeline.locked .card{grid-template-columns:36px 1fr auto auto}
 .game-body.tw-done>.muted{font-size:12px;line-height:1.35;margin:4px 0}
 .game-body.tw-done .fb{margin:4px 0}
 @media (max-height:700px){.game-body.tw-done .cat-score b{font-size:32px}.game-body.tw-done .cat-score{padding:6px 10px;margin-top:4px}}
