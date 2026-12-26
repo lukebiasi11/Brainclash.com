@@ -25,10 +25,10 @@
         ["🎸", "The Beatles release Abbey Road", 1969],
         ["🕊️", "Fleetwood Mac release Rumours", 1977],
         ["💜", "Prince releases Purple Rain", 1984],
-        ["🤘", "Pearl Jam release Ten", 1991],
+        ["🎤", "Eminem releases The Marshall Mathers LP", 2000],
         ["🎤", "Adele releases 21", 2011]
       ],
-      explain: "The Beatles released Abbey Road in the UK on September 26, 1969 (The Beatles official site; Wikipedia). Fleetwood Mac released Rumours on February 4, 1977 (Warner Bros.; Wikipedia). Prince released Purple Rain on June 25, 1984 (Warner Bros.; Wikipedia). Pearl Jam released Ten on August 27, 1991 (Epic; Wikipedia). Adele released 21 on January 24, 2011 (XL Recordings; Wikipedia). Nirvana's Nevermind was already a Dec 5 Time Warp event, so Ten is the 1991 album on this timeline."
+      explain: "The Beatles released Abbey Road in the UK on September 26, 1969 (The Beatles official site; Wikipedia). Fleetwood Mac released Rumours on February 4, 1977 (Warner Bros.; Wikipedia). Prince released Purple Rain on June 25, 1984 (Warner Bros.; Wikipedia). Eminem released The Marshall Mathers LP on May 23, 2000 (Aftermath; Wikipedia). Adele released 21 on January 24, 2011 (XL Recordings; Wikipedia). Britney Spears' \"...Baby One More Time\" was already a Dec 5 Time Warp event, so The Marshall Mathers LP is the album in that slot."
     },
     sports: [
       {
@@ -161,10 +161,10 @@
         [null, "The Beatles lanzan Abbey Road", null],
         [null, "Fleetwood Mac lanza Rumours", null],
         [null, "Prince lanza Purple Rain", null],
-        [null, "Pearl Jam lanza Ten", null],
+        [null, "Eminem lanza The Marshall Mathers LP", null],
         [null, "Adele lanza 21", null]
       ],
-      explain: "The Beatles lanzaron Abbey Road en el Reino Unido el 26 de septiembre de 1969 (sitio oficial de The Beatles; Wikipedia). Fleetwood Mac lanzó Rumours el 4 de febrero de 1977 (Warner Bros.; Wikipedia). Prince lanzó Purple Rain el 25 de junio de 1984 (Warner Bros.; Wikipedia). Pearl Jam lanzó Ten el 27 de agosto de 1991 (Epic; Wikipedia). Adele lanzó 21 el 24 de enero de 2011 (XL Recordings; Wikipedia). Nevermind, de Nirvana, ya fue un evento de Time Warp el 5 de diciembre, así que Ten es el álbum de 1991 en esta línea de tiempo."
+      explain: "The Beatles lanzaron Abbey Road en el Reino Unido el 26 de septiembre de 1969 (sitio oficial de The Beatles; Wikipedia). Fleetwood Mac lanzó Rumours el 4 de febrero de 1977 (Warner Bros.; Wikipedia). Prince lanzó Purple Rain el 25 de junio de 1984 (Warner Bros.; Wikipedia). Eminem lanzó The Marshall Mathers LP el 23 de mayo de 2000 (Aftermath; Wikipedia). Adele lanzó 21 el 24 de enero de 2011 (XL Recordings; Wikipedia). \"...Baby One More Time\", de Britney Spears, ya fue un evento de Time Warp el 5 de diciembre, así que The Marshall Mathers LP es el álbum de ese espacio."
     },
     sports: [
       {
