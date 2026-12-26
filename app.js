@@ -88,7 +88,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25") return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -507,6 +507,8 @@ function baseDailySet(dayKey) {
   applyDraftDec24(dayKey, set);
   // Friday 2026-12-25 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-25 and admin.html.
   applyDraftDec25(dayKey, set);
+  // Saturday 2026-12-26 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-26 and admin.html.
+  applyDraftDec26(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -588,6 +590,21 @@ function applyDraftDec25(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-25");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-25");
   set.connections = stampDraft(D.en.connections, D.es.connections, "2026-12-25");
+  return set;
+}
+function draftDec26On(dayKey) {
+  if (dayKey !== "2026-12-26" || typeof window === "undefined" || !window.DRAFT_DEC26) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-26\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec26(dayKey, set) {
+  if (!draftDec26On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC26;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-26");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-26");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-26");
+  set.oddOneOut = stampDraft(D.en.oddOneOut, D.es.oddOneOut, "2026-12-26");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -3767,10 +3784,10 @@ function thinkFastReaction() {
   return runReactionGame(null, 0);
 }
 // Days whose Think Fast is Reaction Tap alone and opens on its directions card.
-function reactionDirectionsDay(key) { return key === "2026-12-18"; }
+function reactionDirectionsDay(key) { return key === "2026-12-18" || key === "2026-12-26"; }
 function reactionDirectionsCard(start) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
-  const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card" });
+  const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card", "data-directions": "tap" });
   card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
   card.append(howtoList([
     tr("Blue circles pop up and shrink. Tap each blue circle before it vanishes."),
@@ -3933,9 +3950,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec24e",
-  EagleEye: "eagle-eye.js?v=dec25b",
+  EagleEye: "eagle-eye.js?v=dec26d",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec25b"
+  ReactionTap: "reaction-tap.js?v=dec26e"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

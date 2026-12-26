@@ -11,7 +11,8 @@ const root = path.join(__dirname, "..");
 let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
-t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13,2026-12-18" && RT.on("2026-11-29") && RT.on("2026-12-03") && RT.on("2026-12-07") && !RT.on("2026-12-17") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02") && !RT.on("2026-12-06") && !RT.on("2026-12-16") && RT.on("2026-12-18"), "2026-11-29, 2026-12-03, 2026-12-07 and 2026-12-18 (draft) run Reaction Tap");
+t(RT.DAY === "2026-11-29" && RT.DAYS.join(",") === "2026-11-29,2026-12-03,2026-12-07,2026-12-10,2026-12-13,2026-12-18,2026-12-26" && RT.on("2026-11-29") && RT.on("2026-12-03") && RT.on("2026-12-07") && !RT.on("2026-12-17") && !RT.on("2026-11-28") && !RT.on("2026-11-30") && !RT.on("2026-11-26") && !RT.on("2026-11-27") && !RT.on("2026-12-01") && !RT.on("2026-12-02") && !RT.on("2026-12-06") && !RT.on("2026-12-16") && RT.on("2026-12-18") && RT.on("2026-12-26") && !RT.on("2026-12-25"), "2026-11-29, 2026-12-03, 2026-12-07, 2026-12-18 and 2026-12-26 run Reaction Tap");
+t(RT.DAY_TIMING["2026-12-26"] === "standard" && RT.dayPlan("2026-12-26") && RT.dayPlan("2026-12-26").cap === 1000 && !RT.driftOn("2026-12-26") && !EE.on("2026-12-26"), "2026-12-26 is standard Reaction Tap alone for 1,000, and Eagle Eye stays off");
 t(EE.on("2026-11-26") && EE.on("2026-11-27") && EE.on("2026-11-28") && !EE.on("2026-11-29"), "11/26-11/28 stay on Eagle Eye and 11/29 does not");
 ["2026-11-26", "2026-11-27", "2026-11-28"].forEach(d => t(!RT.on(d) && EE.playFor(d) && EE.playFor(d).cap === 1000, d + " Brain Teaser is unchanged"));
 const plan = RT.dayPlan("2026-11-29");
@@ -108,7 +109,7 @@ const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 t(/nextFrame\(step\)/.test(src) && /requestAnimationFrame\(go\)/.test(src) && /pointerdown/.test(src) && /click/.test(src), "the arena shrinks on a frame loop and takes touch and mouse");
 t(/rt-still/.test(src) && /prefers-reduced-motion/.test(src) && /rt-toast.rt-still\{animation:none/.test(css), "reduced motion stills only the result toasts");
 t(!/rt-dot\{[^}]*animation/.test(css), "the circles are not a CSS animation");
-t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=dec25b") && admin.includes("reaction-tap.js?v=dec25b"), "the page loads reaction-tap.js at dec7a");
+t(/Reaction Tap/.test(index) === false && index.includes("reaction-tap.js?v=dec26e") && admin.includes("reaction-tap.js?v=dec26e"), "the page loads reaction-tap.js at dec7a");
 t(/function slot5Wanted\(key\) \{[\s\S]*CityStreet[\s\S]*ReactionTap[\s\S]*EagleEye/.test(app) && app.indexOf("thinkFastCityStreet") < app.indexOf("thinkFastReaction") && /if \(ready === "city" && window\.CityStreet\) return thinkFastCityStreet\(\);\n  if \(ready === "tap" && window\.ReactionTap\) return thinkFastReaction\(\);\n  if \(ready === "eagle" && window\.EagleEye\) return thinkFastPerception\(\)/.test(app), "slot 5 tries City Street, then Reaction Tap, then Eagle Eye");
 t(/thinkCatName\(p\.day\)/.test(app) && /thinkCatName\(hero && hero\.day/.test(app), "stored results keep the slot-5 name from that day");
 t(/\$\{nice\(k\)\}\. Reaction Tap\. Three rounds/.test(admin) && /Reflejos/.test(admin), "the admin card names Reaction Tap (dated per day; riddle days show the 750 split)");
@@ -235,6 +236,41 @@ let inBounds = true;
 t(inBounds, "all drifting circles bounce and stay strictly inside arena bounds for their entire lifetime");
 t(RT.hitSizeFor(r2d.circles.find(c => c.kind === "good"), d18) === 48 + d18.touchSlop && RT.hitSizeFor(r2d.circles.find(c => c.kind === "bad"), d18) === 48, "drifting blue targets get touch-slop while red decoys stay tight");
 t(RT.scoreTotal([RT.scoreRound(12, 12, 0, 250), RT.scoreRound(14, 14, 0, 375), RT.scoreRound(16, 16, 0, 375)]) === 1000, "drifting targets scoring cap stays 1,000");
+
+// 2026-12-26 light twist only. Earlier dates keep the standard spawn plan.
+t(RT.twistOn("2026-12-26") && !RT.twistOn("2026-12-18") && !RT.twistOn("2026-12-13") && !RT.twistOn("2026-12-07"), "only 2026-12-26 uses the light Reaction Tap twist");
+t(JSON.stringify(RT.planRound("reaction|2026-12-07", 1, 340, 380, RT.timingFor("2026-12-07")).circles) === JSON.stringify(RT.planRound("reaction|2026-12-07", 1, 340, 380, RT.timingFor("2026-12-07"), null, "2026-12-07").circles), "12/07 plan stays the standard layout");
+t(JSON.stringify(RT.planRound("reaction|2026-12-18", 2, 340, 380, RT.timingFor("2026-12-18"), RT.driftFor("2026-12-18")).circles) === JSON.stringify(RT.planRound("reaction|2026-12-18", 2, 340, 380, RT.timingFor("2026-12-18"), RT.driftFor("2026-12-18"), "2026-12-18").circles), "12/18 drift plan stays unchanged");
+{
+  const day = "2026-12-26";
+  const seed26 = "reaction|" + day;
+  const layouts = [0, 1, 2].map(i => RT.planRound(seed26, i, 351, 520, RT.timingFor(day), null, day));
+  const blues = layouts.map(l => l.circles.filter(c => c.kind === "good").length);
+  const reds = layouts.map(l => l.circles.filter(c => c.kind === "bad").length);
+  t(blues.join(",") === "12,14,16" && reds.join(",") === "0,3,5", "12/26 keeps 12/14/16 blues and adds reds to 0/3/5");
+  t(layouts.every(l => maxAlive(l) <= 2), "12/26 never shows more than 2 targets at once");
+  t(maxAlive({ circles: layouts[0].circles.slice(0, 5) }) === 1 && maxAlive({ circles: layouts[1].circles.slice(0, 5) }) === 1 && maxAlive({ circles: layouts[2].circles.slice(0, 6) }) === 1, "12/26 opens each round on single targets");
+  let bb = 0, br = 0, rr = 0, pairOk = true, sepOk = true;
+  layouts.forEach(layout => {
+    for (let i = 0; i < layout.circles.length - 1; i++) {
+      const a = layout.circles[i], b = layout.circles[i + 1];
+      if (a.kind === "bad" && b.kind === "bad") rr++;
+      if (!a.pair || a.pair !== b.pair) continue;
+      if (a.pair === "bb") bb++; else br++;
+      const gap = b.at - a.at;
+      const overlap = a.at < b.at + b.life && b.at < a.at + a.life;
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (!(gap >= 250 && gap <= 350 && overlap)) pairOk = false;
+      if (a.pair === "bb" && !(a.life === layout.life + RT.PAIR_LIFE_BONUS && b.life === layout.life + RT.PAIR_LIFE_BONUS)) pairOk = false;
+      if (dist < RT.hitSize(a.size) + 28) sepOk = false;
+    }
+  });
+  t(bb === 3 && br === 1 && pairOk, "12/26 has 3 staggered double-blue pairs and 1 staggered blue-red trap, 250-350 ms apart");
+  t(rr === 2, "12/26 has exactly 2 back-to-back red pairs");
+  t(sepOk && layouts.every(inside), "12/26 pair targets stay separated and inside the arena");
+  t(RT.scoreTotal(layouts.map((l, i) => RT.scoreRound(blues[i], blues[i], 0, RT.TWIST_ROUNDS[i].pts))) === 1000, "12/26 hitting every blue with no red taps scores 1,000");
+  t(RT.playFor(day).cap === 1000 && RT.playFor(day).rounds.map(r => r.decoys).join(",") === "0,3,5", "12/26 play plan stays capped at 1,000");
+}
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

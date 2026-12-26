@@ -232,6 +232,90 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     else fail("Friday Dec 25 Path Recall directions", friday);
     await shot("friday-path-recall-directions.png");
 
+    // Saturday Dec 26: Reaction Tap alone. Only the Reaction Tap directions card, no riddle.
+    for (const lang of ["en", "es"]) {
+      await open("/index.html?preview=2026-12-26&only=slot5&dgtest&intros=real&lang=" + lang, 390, 844, true);
+      await sleep(500);
+      const saturday = await ev(`(() => {
+        const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+        const line = document.querySelector(".howto-line");
+        const start = [...document.querySelectorAll("button")].find(b => /Start|Empezar/.test(b.textContent || ""));
+        const r = start && start.getBoundingClientRect();
+        return {
+          tap: !!document.querySelector('[data-directions="tap"]'),
+          how: /How to play|Cómo jugar/i.test(text),
+          circles: /blue circle|círculo azul|círculos azules/i.test(text),
+          riddle: /riddle|coin|head and a tail|Brain Teaser|adivinanza|Track the Dot|orange dots|puntos naranjas/i.test(text),
+          cards: document.querySelectorAll(".howto-card, .mm-directions").length,
+          lineSize: line ? parseFloat(getComputedStyle(line).fontSize) : 0,
+          startVisible: !!(r && r.bottom <= innerHeight + 2 && r.top >= 0),
+          timer: !!(document.querySelector(".timer-text")),
+          text: text.slice(0, 600)
+        };
+      })()`);
+      if (saturday.tap && saturday.how && saturday.circles && !saturday.riddle && saturday.cards === 1 && saturday.lineSize >= 17 && saturday.startVisible && !saturday.timer) pass("Saturday Dec 26 " + lang + " slot5 shows only the Reaction Tap directions card");
+      else fail("Saturday Dec 26 " + lang + " Reaction Tap directions", saturday);
+      await shot("saturday-reaction-tap-" + lang + "-directions.png");
+      await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /Start|Empezar/.test(x.textContent || "")); if (b) b.click(); return !!b; })()`);
+      await sleep(900);
+      const playing = await ev(`(() => {
+        const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+        return { text: text.slice(0, 400), riddle: /riddle|head and a tail|coin|adivinanza/i.test(text), tap: /Reaction Tap|blue|azul|circle|círculo/i.test(text), track: /Track the Dot|orange dots/i.test(text), score: /1,000|1000/.test(text) };
+      })()`);
+      if (playing.tap && !playing.riddle && !playing.track) pass("Saturday Dec 26 " + lang + " Start opens Reaction Tap, not a riddle");
+      else fail("Saturday Dec 26 " + lang + " Reaction Tap start", playing);
+      await shot("saturday-reaction-tap-" + lang + "-play.png");
+    }
+
+    await open("/index.html?preview=2026-12-26&only=slot5&dgtest&intros=real&lang=en", 390, 844, true);
+    await sleep(400);
+    await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => /Start/.test(x.textContent || "")); if (b) b.click(); return !!b; })()`);
+    const twistStarted = Date.now();
+    const twist = { sawArena: false, maxLive: 0, pairs: 0, overlap: 0, minSep: 999, tapped: 0, text: "", ms: 0 };
+    while (Date.now() - twistStarted < 90000) {
+      const sample = await ev(`(() => {
+        const dots = [...document.querySelectorAll(".rt-dot")].filter(el => el.dataset.hit !== "1");
+        let overlap = 0, minSep = 999, pairs = 0;
+        if (dots.length === 2) {
+          pairs = 1;
+          const a = dots[0].getBoundingClientRect(), b = dots[1].getBoundingClientRect();
+          const dist = Math.hypot((a.left + a.right) / 2 - (b.left + b.right) / 2, (a.top + a.bottom) / 2 - (b.top + b.bottom) / 2);
+          minSep = dist;
+          if (dist < (a.width + b.width) / 2) overlap = 1;
+        }
+        let tapped = 0;
+        // Wait briefly before tapping so a staggered pair can appear and be measured.
+        const now = performance.now();
+        dots.forEach(el => { if (!el.dataset.seenAt) el.dataset.seenAt = String(now); });
+        dots.filter(el => el.dataset.kind === "good" && (dots.length === 2 || now - Number(el.dataset.seenAt) >= 360)).forEach(el => { el.click(); tapped++; });
+        const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+        return { arena: !!document.querySelector(".rt-arena"), live: dots.length, pairs, overlap, minSep, tapped, text: text.slice(0, 400), done: /Reaction Tap · \\+\\d+/.test(text) };
+      })()`);
+      if (sample.arena) twist.sawArena = true;
+      if (sample.live > twist.maxLive) twist.maxLive = sample.live;
+      twist.pairs += sample.pairs;
+      twist.overlap += sample.overlap;
+      if (sample.pairs && sample.minSep < twist.minSep) twist.minSep = sample.minSep;
+      twist.tapped += sample.tapped;
+      twist.text = sample.text;
+      if (sample.done) break;
+      await sleep(30);
+    }
+    twist.ms = Date.now() - twistStarted;
+    twist.minSep = Math.round(twist.minSep);
+    if (twist.sawArena && twist.maxLive <= 2 && twist.pairs > 0 && twist.overlap === 0 && twist.minSep >= 60 && /Reaction Tap · \+1000/.test(twist.text)) pass("Saturday Dec 26 Reaction Tap plays clean pairs and scores 1,000");
+    else fail("Saturday Dec 26 Reaction Tap twist play", twist);
+    await shot("saturday-reaction-tap-twist-score.png");
+
+    await open("/index.html?dgtest&intros=real&lang=en", 390, 844, true);
+    await sleep(400);
+    const liveHome = await ev(`(() => {
+      const text = (document.body.innerText || "").replace(/\\s+/g, " ");
+      return { text: text.slice(0, 500), friday: /Aberdeen|Christmas favorites|Path Recall|Clusters|Max Verstappen/i.test(text), saturday: /Kilimanjaro|Landmark albums|Peyton Manning|Rihanna/i.test(text) };
+    })()`);
+    if (liveHome.friday && !liveHome.saturday) pass("a normal visit still shows Friday Dec 25");
+    else fail("normal visit day", liveHome);
+
     await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);
     await ev(`DGTest.at("2026-12-25", 3)`);
     await sleep(450);

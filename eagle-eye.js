@@ -135,7 +135,11 @@
     }
   };
   // Current-format fallback (fallback-day.js) can schedule Track the Dot or Path Recall on a date that is not in DAY_SCORE.
-  function specFor(key) { return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null; }
+  function specFor(key) {
+    // Saturday 2026-12-26 is Reaction Tap alone. Track the Dot and Path Recall stay off, live and in preview.
+    if (key === "2026-12-26") return null;
+    return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null;
+  }
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
   function firstKind(key, spec) {
     if (spec && spec.dotsOnly) return "dots"; // Dec 14: Track the Dot alone
@@ -309,7 +313,7 @@
   }
   // Monday 2026-12-21 is City Street, and Tuesday 2026-12-22 is Crowd Guess, so Track the Dot does not run those days.
   // Monday is City Street, Tuesday is Crowd Guess, and Wednesday is Rule Breaker, so Track the Dot / Path Recall stay off those days.
-  function on(key) { if (key === "2026-12-21" || key === "2026-12-22" || key === "2026-12-23") return false; return !!specFor(key); }
+  function on(key) { if (key === "2026-12-21" || key === "2026-12-22" || key === "2026-12-23" || key === "2026-12-26") return false; return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
     const pts = POINTS.slice();
