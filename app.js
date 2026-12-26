@@ -507,6 +507,8 @@ function baseDailySet(dayKey) {
   applyDraftDec24(dayKey, set);
   // Friday 2026-12-25 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-25 and admin.html.
   applyDraftDec25(dayKey, set);
+  // Unapproved Saturday 2026-12-26 draft. Live play never takes this path: only ?preview=2026-12-26, or admin.html.
+  applyDraftDec26(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -588,6 +590,21 @@ function applyDraftDec25(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-25");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-25");
   set.connections = stampDraft(D.en.connections, D.es.connections, "2026-12-25");
+  return set;
+}
+function draftDec26On(dayKey) {
+  if (dayKey !== "2026-12-26" || typeof window === "undefined" || !window.DRAFT_DEC26) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-26\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec26(dayKey, set) {
+  if (!draftDec26On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC26;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-26");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-26");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-26");
+  set.oddOneOut = stampDraft(D.en.oddOneOut, D.es.oddOneOut, "2026-12-26");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today

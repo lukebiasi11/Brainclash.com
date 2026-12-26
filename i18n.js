@@ -663,6 +663,7 @@
     "Sequence · {0} pts · one submission": "Secuencia · {0} pts · un intento",
     "Brain Teaser · {0} pts": "Rompecocos · {0} pts",
     "One number sequence, then a game.": "Una secuencia de números y luego un juego.",
+    "Type your answer to the riddle ({0} points, {1} seconds). Then play Brain Teaser for up to {2} points.": "Escribe tu respuesta a la adivinanza ({0} puntos, {1} segundos). Luego juega Rompecocos por hasta {2} puntos.",
     "Type the next number in the sequence ({0} points, {1} seconds, exact answer only). Then play Brain Teaser for up to {2} points.": "Escribe el siguiente número de la secuencia ({0} puntos, {1} segundos, solo cuenta la respuesta exacta). Luego juega Rompecocos por hasta {2} puntos.",
     "First, a riddle worth {0} points: type your answer in {1} seconds, one submission. Then Brain Teaser, worth up to {2} points.": "Primero, una adivinanza de {0} puntos: escribe tu respuesta en {1} segundos, con un solo intento. Después, Rompecocos, por hasta {2} puntos.",
     "First, a number sequence worth {0} points: type the next number in {1} seconds, one submission, exact answer only. Then Brain Teaser, worth up to {2} points.": "Primero, una secuencia de números de {0} puntos: escribe el siguiente número en {1} segundos, con un solo intento, solo cuenta la respuesta exacta. Después, Rompecocos, por hasta {2} puntos.",
