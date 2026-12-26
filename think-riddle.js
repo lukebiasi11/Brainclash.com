@@ -70,8 +70,7 @@
     return /[?&]preview=2026-12-26\b/.test(search) || /admin\.html$/i.test(path);
   }
   function esOf(key) {
-    if (key === "2026-12-24") return {};
-    if (draftDec26On(key)) return {};
+    if (key === "2026-12-24" || key === "2026-12-26") return {};
     if (draftDec21On(key) && root.DRAFT_DEC21.thinkEs) return root.DRAFT_DEC21.thinkEs;
     if (draftDec22On(key) && root.DRAFT_DEC22.thinkEs) return root.DRAFT_DEC22.thinkEs;
     if (draftDec23On(key) && root.DRAFT_DEC23.thinkEs) return root.DRAFT_DEC23.thinkEs;
@@ -88,10 +87,9 @@
     return PART_TYPES.indexOf(p) >= 0 ? p : "riddle";
   }
   function entry(key) {
-    // Thursday 2026-12-24 is Memory Match alone. Friday 2026-12-25 is Path Recall alone. Do not fall through to the fallback sequence.
-    if (key === "2026-12-24" || key === "2026-12-25") return null;
-    // Saturday 2026-12-26 preview/admin is Track the Dot alone. Live Saturday still uses the fallback riddle.
-    if (draftDec26On(key)) return null;
+    // Thursday 2026-12-24 is Memory Match alone. Friday 2026-12-25 is Path Recall alone. Saturday 2026-12-26 is Reaction Tap alone.
+    // Live, preview, and admin all return null so the fallback riddle cannot appear.
+    if (key === "2026-12-24" || key === "2026-12-25" || key === "2026-12-26") return null;
     const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec25On(key) && root.DRAFT_DEC25.think) || table()[key] || fb(key)) : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;

@@ -1,9 +1,7 @@
-/* DRAFT preview for Saturday 2026-12-26. Not approved by Luke.
-   Loaded by index.html and admin.html. Live play (no ?preview=2026-12-26) never reads this file's
-   questions: app.js and think-riddle.js apply them only for the Saturday preview link, and on admin.html.
+/* Saturday 2026-12-26, locked by Luke. The live schedule in content.js is the source of truth.
+   This file still matches that locked set on ?preview=2026-12-26 and admin.html.
    Friday 2026-12-25 and every earlier date stay on the live schedule.
-   Saturday is not pinned. Without this draft, fallback-day.js would reuse Dec 12.
-   Word Nerd is Imposter. Think Fast is Track the Dot alone, 1,000, with no riddle. */
+   Word Nerd is Imposter. Think Fast is Reaction Tap alone, 1,000, with no riddle. */
 (function (root) {
   "use strict";
   const HINT_MATCH = {
@@ -276,5 +274,5 @@
     ]
   };
 
-  root.DRAFT_DEC26 = { day: "2026-12-26", approved: false, en: en, es: es };
+  root.DRAFT_DEC26 = { day: "2026-12-26", approved: true, en: en, es: es };
 })(typeof window !== "undefined" ? window : globalThis);

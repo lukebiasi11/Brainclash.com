@@ -1008,6 +1008,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-26 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "Monte Kilimanjaro, Tanzania"
+  },
+  {
+   "name": "La Calzada del Gigante, Irlanda del Norte"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3364,6 +3377,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "El Rockefeller Center encendió su primer árbol de Navidad en diciembre de 1931 (Rockefeller Center; Wikipedia). Gene Autry lanzó \"Rudolph the Red-Nosed Reindeer\" en 1949 (Billboard; Wikipedia). A Charlie Brown Christmas se estrenó en CBS el 9 de diciembre de 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation se estrenó en EE. UU. el 1 de diciembre de 1989 (Warner Bros.; Box Office Mojo). The Polar Express se estrenó en EE. UU. el 10 de noviembre de 2004 (Warner Bros.; Box Office Mojo)."
+}
+,
+
+    // 2026-12-26 (locked by Luke).
+{
+ "theme": "Álbumes históricos llegan a las tiendas",
+ "events": [
+  [
+   null,
+   "The Beatles lanzan Abbey Road",
+   null
+  ],
+  [
+   null,
+   "Fleetwood Mac lanza Rumours",
+   null
+  ],
+  [
+   null,
+   "Prince lanza Purple Rain",
+   null
+  ],
+  [
+   null,
+   "Eminem lanza The Marshall Mathers LP",
+   null
+  ],
+  [
+   null,
+   "Adele lanza 21",
+   null
+  ]
+ ],
+ "explain": "The Beatles lanzaron Abbey Road en el Reino Unido el 26 de septiembre de 1969 (sitio oficial de The Beatles; Wikipedia). Fleetwood Mac lanzó Rumours el 4 de febrero de 1977 (Warner Bros.; Wikipedia). Prince lanzó Purple Rain el 25 de junio de 1984 (Warner Bros.; Wikipedia). Eminem lanzó The Marshall Mathers LP el 23 de mayo de 2000 (Aftermath; Wikipedia). Adele lanzó 21 el 24 de enero de 2011 (XL Recordings; Wikipedia). \"...Baby One More Time\", de Britney Spears, ya fue un evento de Time Warp el 5 de diciembre, así que The Marshall Mathers LP es el álbum de ese espacio."
 }
   ], "sports": [
   null,
@@ -6335,6 +6382,70 @@ window.CONTENT_ES = {
   "explain": "John Legend lanzó \"Ordinary People\" en 2004, en Get Lifted. Lana Del Rey lanzó \"Video Games\" en 2011. Sam Smith lanzó \"Too Good at Goodbyes\" en 2017. Shawn Mendes lanzó \"In My Blood\" en 2018 (Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-26 (locked by Luke).
+[
+ {
+  "q": "¿Qué quarterback de la NFL fue el primero en ganar un Super Bowl como titular con dos franquicias distintas?",
+  "options": [
+   "Tom Brady",
+   "Peyton Manning",
+   "Joe Montana",
+   "Brett Favre"
+  ],
+  "explain": "Peyton Manning ganó el Super Bowl XLI con los Indianapolis Colts y el Super Bowl 50 con los Denver Broncos, y fue el primer quarterback titular en ganar un Super Bowl con dos franquicias distintas. Tom Brady lo logró después con los Tampa Bay Buccaneers en el Super Bowl LV, en 2021 (NFL.com; Salón de la Fama del Fútbol Americano Profesional)."
+ },
+ {
+  "q": "Relaciona a cada actor con el personaje que interpreta.",
+  "left": [
+   "Keanu Reeves",
+   "Christian Bale",
+   "Uma Thurman",
+   "Jodie Foster"
+  ],
+  "right": [
+   "Mia Wallace",
+   "Clarice Starling",
+   "Neo",
+   "Patrick Bateman"
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Keanu Reeves interpretó a Neo en The Matrix (Matrix, 1999). Christian Bale interpretó a Patrick Bateman en American Psycho (2000). Uma Thurman interpretó a Mia Wallace en Pulp Fiction (Tiempos violentos, 1994). Jodie Foster interpretó a Clarice Starling en The Silence of the Lambs (El silencio de los inocentes, 1991) (Wikipedia)."
+ },
+ {
+  "prompt": "Identifica a esta cantante por las pistas de su carrera.",
+  "clues": [
+   "Es una cantante de Barbados cuyo álbum debut fue Music of the Sun.",
+   "Saltó a la fama con el éxito \"Umbrella\" y más tarde lanzó \"Diamonds\" y \"We Found Love\".",
+   "Fundó la marca de maquillaje Fenty Beauty."
+  ],
+  "answer": "Rihanna",
+  "accept": [
+   "Rihanna",
+   "Rihanna Fenty",
+   "Robyn Rihanna Fenty",
+   "Rihana",
+   "Rhianna",
+   "Rianna"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "beyonce",
+   "beyoncé",
+   "nicki minaj",
+   "shakira",
+   "alicia keys",
+   "fenty",
+   "fenty beauty",
+   "umbrella"
+  ],
+  "explain": "Rihanna, nacida Robyn Rihanna Fenty en Barbados, lanzó Music of the Sun en 2005, saltó a la fama con \"Umbrella\" en 2007 y más tarde lanzó \"Diamonds\" y \"We Found Love\". Fundó Fenty Beauty en 2017 (sitio oficial de Rihanna; Billboard; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -8237,6 +8348,99 @@ window.CONTENT_ES = {
   "odd": 2,
   "prompt": "¿Cuál de estas NO es una vitamina liposoluble?",
   "why": "La vitamina C se disuelve en agua; las vitaminas A, D y E son liposolubles, igual que la vitamina K (Oficina de Suplementos Dietéticos de los NIH)"
+ }
+]
+,
+
+    // 2026-12-26 (locked by Luke).
+[
+ {
+  "words": [
+   "Helio",
+   "Neón",
+   "Nitrógeno",
+   "Argón"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un gas noble?",
+  "why": "El nitrógeno no es un gas noble; el helio, el neón y el argón sí lo son (IUPAC; Royal Society of Chemistry)"
+ },
+ {
+  "words": [
+   "Pacífico",
+   "Atlántico",
+   "Caribe",
+   "Índico"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es uno de los cinco océanos con nombre?",
+  "why": "El Caribe es un mar; los cinco océanos con nombre son el Pacífico, el Atlántico, el Índico, el Austral y el Ártico (National Geographic; NOAA)"
+ },
+ {
+  "words": [
+   "Rojo",
+   "Verde",
+   "Amarillo",
+   "Azul"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un color primario de la luz?",
+  "why": "Los colores primarios de la luz son rojo, verde y azul; el amarillo se forma al mezclar luz roja y verde"
+ },
+ {
+  "words": [
+   "Hamlet",
+   "Macbeth",
+   "Noche de Reyes",
+   "Otelo"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estas obras de Shakespeare NO es una tragedia?",
+  "why": "Noche de Reyes es una comedia; Hamlet, Macbeth y Otelo son tragedias"
+ },
+ {
+  "words": [
+   "Superior",
+   "Michigan",
+   "Winnipeg",
+   "Erie"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un Gran Lago?",
+  "why": "El lago Winnipeg está en Canadá y no es un Gran Lago; Superior, Michigan y Erie sí lo son, junto con Hurón y Ontario"
+ },
+ {
+  "words": [
+   "Júpiter",
+   "Saturno",
+   "Marte",
+   "Urano"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos planetas NO es un planeta gigante?",
+  "why": "Marte es un planeta rocoso; Júpiter, Saturno y Urano son planetas gigantes (NASA)"
+ },
+ {
+  "words": [
+   "Viola",
+   "Banjo",
+   "Oboe",
+   "Violonchelo"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un instrumento de cuerda?",
+  "why": "El oboe es un instrumento de viento madera; la viola, el banjo y el violonchelo son instrumentos de cuerda"
+ },
+ {
+  "words": [
+   "Chile",
+   "Perú",
+   "Panamá",
+   "Argentina"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos países NO está en Sudamérica?",
+  "why": "Panamá está en Centroamérica; Chile, Perú y Argentina están en Sudamérica"
  }
 ]
 

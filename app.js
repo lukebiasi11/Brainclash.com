@@ -88,8 +88,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25") return "Think Fast";
-  if (dotsDirectionsDay(key)) return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -508,7 +507,7 @@ function baseDailySet(dayKey) {
   applyDraftDec24(dayKey, set);
   // Friday 2026-12-25 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-25 and admin.html.
   applyDraftDec25(dayKey, set);
-  // Unapproved Saturday 2026-12-26 draft. Live play never takes this path: only ?preview=2026-12-26, or admin.html.
+  // Saturday 2026-12-26 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-26 and admin.html.
   applyDraftDec26(dayKey, set);
   return set;
 }
@@ -1565,7 +1564,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key) || i === 4 && dotsDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only: skip=part1, or only=slot5, opens Slice It / Crowd Guess on that game's own directions card.
   if (i === 4 && PREVIEW_KEY && (crowdGuessDay(session.key) || sliceItDay(session.key)) && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
@@ -3696,32 +3695,7 @@ function thinkFastPerception() {
   if (plan) return thinkFastPart1(plan, earned => runPerceptionGame(plan, earned));
   // Friday 2026-12-25: Path Recall alone, 1,000. Opens on the Path Recall directions card only.
   if (pathDirectionsDay(session && session.key)) return pathDirectionsCard(() => runPerceptionGame(null, 0));
-  // Saturday 2026-12-26 preview/admin: Track the Dot alone, 1,000. Opens on the Track the Dot directions card only.
-  if (dotsDirectionsDay(session && session.key)) return dotsDirectionsCard(() => runPerceptionGame(null, 0));
   return runPerceptionGame(null, 0);
-}
-function dotsDirectionsDay(key) {
-  if (key !== "2026-12-26") return false;
-  const search = (typeof location !== "undefined" && location.search) || "";
-  const path = (typeof location !== "undefined" && location.pathname) || "";
-  return /[?&]preview=2026-12-26\b/.test(search) || /admin\.html$/i.test(path);
-}
-function dotsDirectionsCard(start) {
-  const es = LANG === "es";
-  const how = (window.EagleEye && EagleEye.firstHow) ? EagleEye.firstHow(session && session.key, es) : ["Follow the orange dots.", "Tap them when they stop."];
-  const plan = window.EagleEye && EagleEye.dayPlan ? EagleEye.dayPlan(session && session.key) : null;
-  const round = plan && plan.track ? plan.track[0] : 500;
-  const one = plan && plan.partial ? plan.partial[0] : 200;
-  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Track the Dot") + " · " + tr("{0} pts", 1000));
-  const card = h("div", { class: "mm-intro mm-directions howto-card", "data-directions": "dots" });
-  card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
-  card.append(howtoList(how.map(line => es ? line : tr(line)).concat([
-    tr("Two rounds. In each round, finding both orange dots scores {0}, finding one scores {1}, and finding none scores 0.", round, one),
-    tr("Up to 1,000 points.")
-  ])));
-  body.append(card);
-  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
-  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
 function pathDirectionsDay(key) { return key === "2026-12-25"; }
 function pathDirectionsCard(start) {
@@ -3810,10 +3784,10 @@ function thinkFastReaction() {
   return runReactionGame(null, 0);
 }
 // Days whose Think Fast is Reaction Tap alone and opens on its directions card.
-function reactionDirectionsDay(key) { return key === "2026-12-18"; }
+function reactionDirectionsDay(key) { return key === "2026-12-18" || key === "2026-12-26"; }
 function reactionDirectionsCard(start) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
-  const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card" });
+  const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card", "data-directions": "tap" });
   card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
   card.append(howtoList([
     tr("Blue circles pop up and shrink. Tap each blue circle before it vanishes."),
@@ -3976,9 +3950,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec24e",
-  EagleEye: "eagle-eye.js?v=dec26b",
+  EagleEye: "eagle-eye.js?v=dec26d",
   CityStreet: "city-street.js?v=dec8b",
-  ReactionTap: "reaction-tap.js?v=dec25b"
+  ReactionTap: "reaction-tap.js?v=dec26d"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

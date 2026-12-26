@@ -50,6 +50,7 @@
     "2026-12-10": "standard", // riddle day: Reaction Tap is worth the slot minus the riddle (750), see env.gamePts
     "2026-12-13": "standard" // guesstimate day: Reaction Tap is worth the slot minus the guesstimate (750), see env.gamePts
     ,"2026-12-18": "standard" // DRAFT: Reaction Tap alone, worth the full 1,000 (no part 1), like Dec 17 Memory Match
+    ,"2026-12-26": "standard" // locked by Luke: Reaction Tap alone, worth the full 1,000 (no part 1), like Dec 18
     // Example for a later date: "2026-12-06": "gentle"
   };
   const DAYS = Object.keys(DAY_TIMING);
@@ -82,7 +83,7 @@
 
   // Current-format fallback (fallback-day.js) can schedule Reaction Tap on a date that is not in DAYS.
   function fbOn(key) { return !!(root.FallbackDay && typeof root.FallbackDay.game === "function" && root.FallbackDay.game(key) === "reaction"); }
-  // Friday 2026-12-25 is Path Recall alone.
+  // Friday 2026-12-25 is Path Recall alone. Saturday 2026-12-26 is Reaction Tap alone.
   function on(key) { if (key === "2026-12-25") return false; return DAYS.indexOf(key) >= 0 || fbOn(key); }
   // Riddle days pass env.gamePts (for example 750): every round's points scale by gamePts / 1,000 (250/375/375 -> 187.5/281.25/281.25).
   // Any other day has no gamePts and keeps the full 1,000.

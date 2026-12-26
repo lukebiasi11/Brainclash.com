@@ -1707,6 +1707,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-26 locked by Luke: Mount Kilimanjaro, Tanzania; Giant's Causeway, Northern Ireland.
+{
+ "pins": [
+  {
+   "name": "Mount Kilimanjaro, Tanzania",
+   "lat": -3.0674,
+   "lon": 37.3556
+  },
+  {
+   "name": "Giant's Causeway, Northern Ireland",
+   "lat": 55.2408,
+   "lon": -6.5116
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3742,6 +3759,41 @@ window.CONTENT = {
   ]
  ],
  "explain": "Rockefeller Center lit its first Christmas tree in December 1931 (Rockefeller Center; Wikipedia). Gene Autry released \"Rudolph the Red-Nosed Reindeer\" in 1949 (Billboard; Wikipedia). A Charlie Brown Christmas premiered on CBS on December 9, 1965 (CBS; Wikipedia). National Lampoon's Christmas Vacation opened in the US on December 1, 1989 (Warner Bros.; Box Office Mojo). The Polar Express opened in the US on November 10, 2004 (Warner Bros.; Box Office Mojo)."
+}
+,
+
+    // 2026-12-26 locked by Luke: Time Warp, theme "Landmark albums hit record stores".
+{
+ "type": "timeline",
+ "theme": "Landmark albums hit record stores",
+ "events": [
+  [
+   "🎸",
+   "The Beatles release Abbey Road",
+   1969
+  ],
+  [
+   "🕊️",
+   "Fleetwood Mac release Rumours",
+   1977
+  ],
+  [
+   "💜",
+   "Prince releases Purple Rain",
+   1984
+  ],
+  [
+   "🎤",
+   "Eminem releases The Marshall Mathers LP",
+   2000
+  ],
+  [
+   "🎤",
+   "Adele releases 21",
+   2011
+  ]
+ ],
+ "explain": "The Beatles released Abbey Road in the UK on September 26, 1969 (The Beatles official site; Wikipedia). Fleetwood Mac released Rumours on February 4, 1977 (Warner Bros.; Wikipedia). Prince released Purple Rain on June 25, 1984 (Warner Bros.; Wikipedia). Eminem released The Marshall Mathers LP on May 23, 2000 (Aftermath; Wikipedia). Adele released 21 on January 24, 2011 (XL Recordings; Wikipedia). Britney Spears' \"...Baby One More Time\" was already a Dec 5 Time Warp event, so The Marshall Mathers LP is the album in that slot."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7663,6 +7715,83 @@ window.CONTENT = {
   "explain": "John Legend released \"Ordinary People\" in 2004 on Get Lifted. Lana Del Rey released \"Video Games\" in 2011. Sam Smith released \"Too Good at Goodbyes\" in 2017. Shawn Mendes released \"In My Blood\" in 2018 (Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-26 locked by Luke: Spotlight. Q1 Peyton Manning multiple choice. Q2 actor and character match. Q3 Rihanna reveal.
+[
+ {
+  "type": "mc",
+  "q": "Which NFL quarterback was the first to win a Super Bowl as a starter with two different franchises?",
+  "options": [
+   "Tom Brady",
+   "Peyton Manning",
+   "Joe Montana",
+   "Brett Favre"
+  ],
+  "a": 1,
+  "explain": "Peyton Manning won Super Bowl XLI with the Indianapolis Colts and Super Bowl 50 with the Denver Broncos, the first starting quarterback to win a Super Bowl with two different franchises. Tom Brady later did it with the Tampa Bay Buccaneers in Super Bowl LV in 2021 (NFL.com; Pro Football Hall of Fame)."
+ },
+ {
+  "type": "match",
+  "kind": "actor",
+  "q": "Match each actor to the character they play.",
+  "left": [
+   "Keanu Reeves",
+   "Christian Bale",
+   "Uma Thurman",
+   "Jodie Foster"
+  ],
+  "right": [
+   "Mia Wallace",
+   "Clarice Starling",
+   "Neo",
+   "Patrick Bateman"
+  ],
+  "pairs": [
+   2,
+   3,
+   0,
+   1
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Keanu Reeves played Neo in The Matrix (1999). Christian Bale played Patrick Bateman in American Psycho (2000). Uma Thurman played Mia Wallace in Pulp Fiction (1994). Jodie Foster played Clarice Starling in The Silence of the Lambs (1991) (Wikipedia)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this singer from her career clues.",
+  "clues": [
+   "She is a singer from Barbados whose debut album was Music of the Sun.",
+   "She broke through with the hit \"Umbrella\" and later released \"Diamonds\" and \"We Found Love.\"",
+   "She founded the makeup brand Fenty Beauty."
+  ],
+  "answer": "Rihanna",
+  "accept": [
+   "Rihanna",
+   "Rihanna Fenty",
+   "Robyn Rihanna Fenty",
+   "Rihana",
+   "Rhianna",
+   "Rianna",
+   "Rihanna Fenty"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "beyonce",
+   "beyoncé",
+   "nicki minaj",
+   "shakira",
+   "alicia keys",
+   "fenty",
+   "fenty beauty",
+   "umbrella"
+  ],
+  "explain": "Rihanna, born Robyn Rihanna Fenty in Barbados, released Music of the Sun in 2005, broke through with \"Umbrella\" in 2007, and later released \"Diamonds\" and \"We Found Love.\" She founded Fenty Beauty in 2017 (Rihanna official site; Billboard; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8912,6 +9041,99 @@ window.CONTENT = {
   "why": "Vitamin C dissolves in water; vitamins A, D and E are fat-soluble, as is vitamin K (NIH Office of Dietary Supplements)"
  }
 ]
+,
+
+    // 2026-12-26 locked by Luke: Word Nerd Imposter, 8 questions.
+[
+ {
+  "words": [
+   "Helium",
+   "Neon",
+   "Nitrogen",
+   "Argon"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT a noble gas?",
+  "why": "Nitrogen is not a noble gas; helium, neon and argon are noble gases (IUPAC; Royal Society of Chemistry)"
+ },
+ {
+  "words": [
+   "Pacific",
+   "Atlantic",
+   "Caribbean",
+   "Indian"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT one of the five named oceans?",
+  "why": "The Caribbean is a sea; the five named oceans are the Pacific, Atlantic, Indian, Southern and Arctic (National Geographic; NOAA)"
+ },
+ {
+  "words": [
+   "Red",
+   "Green",
+   "Yellow",
+   "Blue"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT a primary color of light?",
+  "why": "The primary colors of light are red, green and blue; yellow is made by mixing red and green light"
+ },
+ {
+  "words": [
+   "Hamlet",
+   "Macbeth",
+   "Twelfth Night",
+   "Othello"
+  ],
+  "odd": 2,
+  "prompt": "Which of these Shakespeare plays is NOT a tragedy?",
+  "why": "Twelfth Night is a comedy; Hamlet, Macbeth and Othello are tragedies"
+ },
+ {
+  "words": [
+   "Superior",
+   "Michigan",
+   "Winnipeg",
+   "Erie"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT a Great Lake?",
+  "why": "Lake Winnipeg is in Canada and is not a Great Lake; Superior, Michigan and Erie are Great Lakes, along with Huron and Ontario"
+ },
+ {
+  "words": [
+   "Jupiter",
+   "Saturn",
+   "Mars",
+   "Uranus"
+  ],
+  "odd": 2,
+  "prompt": "Which of these planets is NOT a giant planet?",
+  "why": "Mars is a rocky planet; Jupiter, Saturn and Uranus are giant planets (NASA)"
+ },
+ {
+  "words": [
+   "Viola",
+   "Banjo",
+   "Oboe",
+   "Cello"
+  ],
+  "odd": 2,
+  "prompt": "Which of these is NOT a string instrument?",
+  "why": "An oboe is a woodwind instrument; a viola, a banjo and a cello are string instruments"
+ },
+ {
+  "words": [
+   "Chile",
+   "Peru",
+   "Panama",
+   "Argentina"
+  ],
+  "odd": 2,
+  "prompt": "Which of these countries is NOT in South America?",
+  "why": "Panama is in Central America; Chile, Peru and Argentina are in South America"
+ }
+]
   ],
   // ---------- 5. THINK FAST ----------
   thinkFast: [
@@ -9894,6 +10116,8 @@ window.DAY_OVERRIDES["2026-12-23"] = {"worldRush":89,"history":90,"sports":88,"w
 window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"wordBridge":17};
 // 2026-12-25 locked by Luke: World Rush (Aberdeen; Alexandria, Luke override of the Nov 18 repeat), Time Warp ("Christmas favorites arrive"), Spotlight (Max Verstappen, Emma Stone, singer and song pairs), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"connections":19};
+// 2026-12-26 locked by Luke: World Rush (Mount Kilimanjaro; Giant's Causeway), Time Warp ("Landmark albums hit record stores"), Spotlight (Peyton Manning, actor and character match, Rihanna), Word Nerd Imposter (8 questions). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
+window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"oddOneOut":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

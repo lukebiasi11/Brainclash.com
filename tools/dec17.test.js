@@ -42,7 +42,7 @@ const setEs = esCtx.getDailySet(D);
 // ---------- Overrides ----------
 t("dec17 overrides", JSON.stringify(o), JSON.stringify({ worldRush: 83, history: 84, sports: 82, anagram: 17 }));
 t("dec16/15/14 overrides unchanged", [O["2026-12-16"], O["2026-12-15"], O["2026-12-14"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":82,"history":83,"sports":81,"oddOneOut":16}', '{"worldRush":81,"history":82,"sports":80,"connections":17}', '{"worldRush":80,"history":81,"sports":79}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "92,93,91|92,93,91");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "93,94,92|93,94,92");
 t("dec17 set carries the pinned content (not the fallback reserve)", [set.worldRush === C.worldRush[83], set.history === C.history[84], set.sports === C.sports[82], !set.worldRush.__rid, !set.history.__rid, !set.sports.__rid].join(), "true,true,true,true,true,true");
 
 // ---------- World Rush ----------
