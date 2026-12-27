@@ -89,6 +89,7 @@
     "Follow the orange dots.": "Sigue los puntos naranjas.",
     "Tap them when they stop.": "Tócalos cuando se detengan.",
     "Cup Shuffle": "Vasos", "Track the Dot": "Sigue el punto",
+    "Track the Dot · {0} pts": "Sigue el punto · {0} pts",
     "Path Recall": "Recuerda el camino",
     "Watch the path light up one square at a time.": "Mira cómo se ilumina el camino, una casilla a la vez.",
     "Then tap the squares in the same order.": "Luego toca las casillas en el mismo orden.",
