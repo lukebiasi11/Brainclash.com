@@ -1724,6 +1724,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-27 draft for Luke: Gateway Arch, St. Louis, USA; Borobudur, Java, Indonesia.
+{
+ "pins": [
+  {
+   "name": "Gateway Arch, St. Louis, USA",
+   "lat": 38.6247,
+   "lon": -90.1848
+  },
+  {
+   "name": "Borobudur, Java, Indonesia",
+   "lat": -7.6079,
+   "lon": 110.2038
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3794,6 +3811,41 @@ window.CONTENT = {
   ]
  ],
  "explain": "The Beatles released Abbey Road in the UK on September 26, 1969 (The Beatles official site; Wikipedia). Fleetwood Mac released Rumours on February 4, 1977 (Warner Bros.; Wikipedia). Prince released Purple Rain on June 25, 1984 (Warner Bros.; Wikipedia). Eminem released The Marshall Mathers LP on May 23, 2000 (Aftermath; Wikipedia). Adele released 21 on January 24, 2011 (XL Recordings; Wikipedia). Britney Spears' \"...Baby One More Time\" was already a Dec 5 Time Warp event, so The Marshall Mathers LP is the album in that slot."
+}
+,
+
+    // 2026-12-27 draft for Luke: Time Warp, theme "Iconic food chains open their first store".
+{
+ "type": "timeline",
+ "theme": "Iconic food chains open their first store",
+ "events": [
+  [
+   "🍔",
+   "In-N-Out Burger opens in Baldwin Park, California",
+   1948
+  ],
+  [
+   "🍩",
+   "Dunkin' Donuts opens in Quincy, Massachusetts",
+   1950
+  ],
+  [
+   "🌮",
+   "Taco Bell opens in Downey, California",
+   1962
+  ],
+  [
+   "🍔",
+   "Wendy's opens in Columbus, Ohio",
+   1969
+  ],
+  [
+   "🌯",
+   "Chipotle opens in Denver, Colorado",
+   1993
+  ]
+ ],
+ "explain": "Harry and Esther Snyder opened the first In-N-Out Burger in Baldwin Park, California, in 1948 (In-N-Out; Wikipedia). William Rosenberg opened Dunkin' Donuts in Quincy, Massachusetts, in 1950, after the shop's earlier Open Kettle name (Dunkin'; Wikipedia). Glen Bell opened the first Taco Bell in Downey, California, in 1962 (Taco Bell; Wikipedia). Dave Thomas opened the first Wendy's in Columbus, Ohio, in 1969 (Wendy's; Wikipedia). Steve Ells opened the first Chipotle Mexican Grill in Denver, Colorado, in 1993 (Chipotle; Wikipedia). McDonald's 1940 San Bernardino opening and Starbucks' 1971 founding were already Time Warp events, so In-N-Out and Wendy's take those slots."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7792,6 +7844,82 @@ window.CONTENT = {
   "explain": "Rihanna, born Robyn Rihanna Fenty in Barbados, released Music of the Sun in 2005, broke through with \"Umbrella\" in 2007, and later released \"Diamonds\" and \"We Found Love.\" She founded Fenty Beauty in 2017 (Rihanna official site; Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-27 draft for Luke: Spotlight. Q1 Chris Evert multiple choice. Q2 Superman actors, pick all that apply. Q3 Johnny Cash reveal.
+[
+ {
+  "type": "mc",
+  "q": "Which tennis player holds the women's record for the most French Open singles titles?",
+  "options": [
+   "Chris Evert",
+   "Justine Henin",
+   "Monica Seles",
+   "Ashleigh Barty"
+  ],
+  "a": 0,
+  "explain": "Chris Evert won the French Open women's singles title seven times, in 1974, 1975, 1979, 1980, 1983, 1985 and 1986, the most of any woman (Roland-Garros; Guinness World Records; Wikipedia)."
+ },
+ {
+  "type": "multi",
+  "kind": "actor",
+  "q": "Which of these actors played the title role in a live-action Superman film?",
+  "options": [
+   "Christopher Reeve",
+   "Jack Nicholson",
+   "Henry Cavill",
+   "Al Pacino",
+   "Brandon Routh",
+   "Robert De Niro"
+  ],
+  "answers": [
+   0,
+   2,
+   4
+  ],
+  "hint": {
+   "en": "Tap every actor that fits, then tap Submit.",
+   "es": "Toca a cada actor que corresponda y luego toca Enviar."
+  },
+  "explain": "Christopher Reeve played Superman in Superman (1978) and its sequels. Brandon Routh played Superman in Superman Returns (2006). Henry Cavill played Superman in Man of Steel (2013) and later DC films. Jack Nicholson, Al Pacino and Robert De Niro have not played the title role in a live-action Superman film (Wikipedia)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this singer from his career clues.",
+  "clues": [
+   "He was a country singer from Arkansas who often performed dressed in black.",
+   "He recorded the hits \"I Walk the Line,\" \"Ring of Fire,\" and \"Folsom Prison Blues.\"",
+   "He was married to June Carter and was inducted into the Country Music Hall of Fame."
+  ],
+  "answer": "Johnny Cash",
+  "accept": [
+   "Johnny Cash",
+   "John Cash",
+   "J. R. Cash",
+   "JR Cash",
+   "John R. Cash",
+   "Johnny Cashh",
+   "Jonny Cash",
+   "Johnny Cashe",
+   "Johnny Cach"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "cash",
+   "johnny",
+   "june carter",
+   "june carter cash",
+   "willie nelson",
+   "waylon jennings",
+   "kris kristofferson",
+   "merle haggard",
+   "ring of fire",
+   "folsom prison"
+  ],
+  "explain": "Johnny Cash, born J. R. Cash in Kingsland, Arkansas, became known as the Man in Black, recorded \"I Walk the Line,\" \"Ring of Fire,\" and \"Folsom Prison Blues,\" married June Carter, and was inducted into the Country Music Hall of Fame in 1980 (Country Music Hall of Fame; Johnny Cash official site; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -10118,6 +10246,8 @@ window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"w
 window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"connections":19};
 // 2026-12-26 locked by Luke: World Rush (Mount Kilimanjaro; Giant's Causeway), Time Warp ("Landmark albums hit record stores"), Spotlight (Peyton Manning, actor and character match, Rihanna), Word Nerd Imposter (8 questions). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
 window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"oddOneOut":18};
+// 2026-12-27 draft for Luke: World Rush (Gateway Arch; Borobudur), Time Warp ("Iconic food chains open their first store"), Spotlight (Chris Evert, Superman actors pick-all, Johnny Cash), Word Nerd Anagram Rush (THREAD, set 19; 1,000 at 60% raw). Think Fast is Track the Dot alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"anagram":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

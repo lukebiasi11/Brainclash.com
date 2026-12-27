@@ -1021,6 +1021,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-27 (draft for Luke).
+{
+ "pins": [
+  {
+   "name": "El Gateway Arch, San Luis, Misuri, EE. UU."
+  },
+  {
+   "name": "Borobudur, Java, Indonesia"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3411,6 +3424,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "The Beatles lanzaron Abbey Road en el Reino Unido el 26 de septiembre de 1969 (sitio oficial de The Beatles; Wikipedia). Fleetwood Mac lanzó Rumours el 4 de febrero de 1977 (Warner Bros.; Wikipedia). Prince lanzó Purple Rain el 25 de junio de 1984 (Warner Bros.; Wikipedia). Eminem lanzó The Marshall Mathers LP el 23 de mayo de 2000 (Aftermath; Wikipedia). Adele lanzó 21 el 24 de enero de 2011 (XL Recordings; Wikipedia). \"...Baby One More Time\", de Britney Spears, ya fue un evento de Time Warp el 5 de diciembre, así que The Marshall Mathers LP es el álbum de ese espacio."
+}
+,
+
+    // 2026-12-27 (draft for Luke).
+{
+ "theme": "Cadenas icónicas de comida abren su primer local",
+ "events": [
+  [
+   null,
+   "In-N-Out Burger abre en Baldwin Park, California",
+   null
+  ],
+  [
+   null,
+   "Dunkin' Donuts abre en Quincy, Massachusetts",
+   null
+  ],
+  [
+   null,
+   "Taco Bell abre en Downey, California",
+   null
+  ],
+  [
+   null,
+   "Wendy's abre en Columbus, Ohio",
+   null
+  ],
+  [
+   null,
+   "Chipotle abre en Denver, Colorado",
+   null
+  ]
+ ],
+ "explain": "Harry y Esther Snyder abrieron el primer In-N-Out Burger en Baldwin Park, California, en 1948 (In-N-Out; Wikipedia). William Rosenberg abrió Dunkin' Donuts en Quincy, Massachusetts, en 1950, después del nombre anterior Open Kettle (Dunkin'; Wikipedia). Glen Bell abrió el primer Taco Bell en Downey, California, en 1962 (Taco Bell; Wikipedia). Dave Thomas abrió el primer Wendy's en Columbus, Ohio, en 1969 (Wendy's; Wikipedia). Steve Ells abrió el primer Chipotle Mexican Grill en Denver, Colorado, en 1993 (Chipotle; Wikipedia). La apertura de McDonald's en San Bernardino en 1940 y la fundación de Starbucks en 1971 ya fueron eventos de Time Warp, así que In-N-Out y Wendy's ocupan esos espacios."
 }
   ], "sports": [
   null,
@@ -6444,6 +6491,71 @@ window.CONTENT_ES = {
    "umbrella"
   ],
   "explain": "Rihanna, nacida Robyn Rihanna Fenty en Barbados, lanzó Music of the Sun en 2005, saltó a la fama con \"Umbrella\" en 2007 y más tarde lanzó \"Diamonds\" y \"We Found Love\". Fundó Fenty Beauty en 2017 (sitio oficial de Rihanna; Billboard; Wikipedia)."
+ }
+]
+,
+
+    // 2026-12-27 (draft for Luke).
+[
+ {
+  "q": "¿Qué tenista tiene el récord femenino de más títulos individuales del Abierto de Francia?",
+  "options": [
+   "Chris Evert",
+   "Justine Henin",
+   "Monica Seles",
+   "Ashleigh Barty"
+  ],
+  "explain": "Chris Evert ganó el título individual femenino del Abierto de Francia siete veces, en 1974, 1975, 1979, 1980, 1983, 1985 y 1986, más que cualquier otra mujer (Roland-Garros; Guinness World Records; Wikipedia)."
+ },
+ {
+  "q": "¿Cuáles de estos actores interpretaron el papel principal en una película de Superman de acción real?",
+  "options": [
+   "Christopher Reeve",
+   "Jack Nicholson",
+   "Henry Cavill",
+   "Al Pacino",
+   "Brandon Routh",
+   "Robert De Niro"
+  ],
+  "hint": {
+   "en": "Tap every actor that fits, then tap Submit.",
+   "es": "Toca a cada actor que corresponda y luego toca Enviar."
+  },
+  "explain": "Christopher Reeve interpretó a Superman en Superman (1978) y sus secuelas. Brandon Routh interpretó a Superman en Superman Returns (2006). Henry Cavill interpretó a Superman en El hombre de acero (Man of Steel, 2013) y en películas posteriores de DC. Jack Nicholson, Al Pacino y Robert De Niro no han interpretado el papel principal en una película de Superman de acción real (Wikipedia)."
+ },
+ {
+  "prompt": "Identifica a este cantante por las pistas de su carrera.",
+  "clues": [
+   "Fue un cantante de country de Arkansas que a menudo actuaba vestido de negro.",
+   "Grabó los éxitos \"I Walk the Line\", \"Ring of Fire\" y \"Folsom Prison Blues\".",
+   "Estuvo casado con June Carter y fue incluido en el Salón de la Fama de la Música Country."
+  ],
+  "answer": "Johnny Cash",
+  "accept": [
+   "Johnny Cash",
+   "John Cash",
+   "J. R. Cash",
+   "JR Cash",
+   "John R. Cash",
+   "Johnny Cashh",
+   "Jonny Cash",
+   "Johnny Cashe",
+   "Johnny Cach"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "cash",
+   "johnny",
+   "june carter",
+   "june carter cash",
+   "willie nelson",
+   "waylon jennings",
+   "kris kristofferson",
+   "merle haggard",
+   "ring of fire",
+   "folsom prison"
+  ],
+  "explain": "Johnny Cash, nacido J. R. Cash en Kingsland, Arkansas, fue conocido como el Hombre de Negro, grabó \"I Walk the Line\", \"Ring of Fire\" y \"Folsom Prison Blues\", se casó con June Carter y fue incluido en el Salón de la Fama de la Música Country en 1980 (Salón de la Fama de la Música Country; sitio oficial de Johnny Cash; Wikipedia)."
  }
 ]
   ], "thinkFast": [
