@@ -82,32 +82,32 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec27a"></script>
-<script src="content.js?v=dec27a"></script>
+<script src="content.js?v=dec27b"></script>
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec27a"></script>
-<script src="i18n.js?v=dec27a"></script>
+<script src="i18n.js?v=dec27b"></script>
 <script src="name-filter.js?v=lb13"></script>
 <script src="leaderboard-config.js?v=sweep3"></script>
 <script src="reserve-used.js?v=nopic1"></script>
 <script src="reserve.js?v=dec25o"></script>
-<script src="fallback-day.js?v=dec22a"></script>
+<script src="fallback-day.js?v=dec27b"></script>
 <script src="draft-dec21.js?v=dec21h"></script>
 <script src="draft-dec22.js?v=dec22b"></script>
 <script src="draft-dec23.js?v=dec23d"></script>
 <script src="draft-dec24.js?v=dec24i"></script>
 <script src="draft-dec25.js?v=dec25o"></script>
 <script src="draft-dec26.js?v=dec26d"></script>
-<script src="draft-dec27.js?v=dec27a"></script>
-<script src="think-riddle.js?v=dec27a"></script>
-<script src="memory-match.js?v=dec24e"></script>
-<script src="eagle-eye.js?v=dec27a"></script>
+<script src="draft-dec27.js?v=dec27b"></script>
+<script src="think-riddle.js?v=dec27b"></script>
+<script src="memory-match.js?v=dec27b"></script>
+<script src="eagle-eye.js?v=dec27b"></script>
 <script src="reaction-tap.js?v=dec26f"></script>
 <script src="city-street.js?v=dec8b"></script>
 <script src="rule-breaker.js?v=dec23c"></script>
 <script src="slice-it.js?v=dec25g"></script>
 <script src="crowd-guess.js?v=dec25g"></script>
-<script src="app.js?v=dec27a"></script>
+<script src="app.js?v=dec27b"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -290,14 +290,15 @@ function cityStreetParts(k) {
 function memoryParts(k) {
   const es = /[?&]lang=es\b/.test(location.search);
   const MM = window.MemoryMatch;
-  const how = (es ? MM.HOW_ES : MM.HOW).join(" ");
+  const peek = MM.peekMs ? (MM.peekMs(k) / 1000).toFixed(1) : "1.5";
+  const how = (es ? MM.HOW_ES : MM.HOW).join(" ").replace(/1\.5/g, peek);
   const cards = MM.playFor(k).cards;
   const rows = [0, 1, 2, 3].map(r => cards.slice(r * 4, r * 4 + 4).map(id => (MM.iconOf(id) || {}).e || "?").join(" "));
   const items = rows.map((row, i) => `<li><span class="tag">row ${i + 1}</span>${esc(row)}</li>`).join("")
     + `<li><span class="tag">how</span>${esc(how)}</li>`;
   const answers = es
-    ? "Memoria. 4x4 (8 parejas), vistazo de 1.5 s, 60 segundos. 100 por pareja; hasta 200 de bono por tiempo si limpias el tablero; después de 4 fallos gratis, −15 por fallo. Hasta 1,000. El día sigue siendo de 5,000."
-    : "Memory Match. 4x4 (8 pairs), 1.5 s peek, 60 seconds. 100 per pair; up to 200 time bonus only for a cleared board; after 4 free misses, −15 per miss. Up to 1,000. The day total stays 5,000.";
+    ? "Memoria. 4x4 (8 parejas), vistazo de " + peek + " s, 60 segundos. 100 por pareja; hasta 200 de bono por tiempo si limpias el tablero; después de 4 fallos gratis, −15 por fallo. Hasta 1,000. El día sigue siendo de 5,000."
+    : "Memory Match. 4x4 (8 pairs), " + peek + " s peek, 60 seconds. 100 per pair; up to 200 time bonus only for a cleared board; after 4 free misses, −15 per miss. Up to 1,000. The day total stays 5,000.";
   return { items, answers: esc(answers) };
 }
 function reactionParts(k) {

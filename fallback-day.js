@@ -4,6 +4,7 @@
    From FROM on (2026-12-16), any category of a day that DAY_OVERRIDES / THINK_RIDDLES / the part-2 game lists do not pin is built
    here, in the current format (docs/current-format.md): World Rush 2 pins, Time Warp 1 timeline of 5, Spotlight 3 questions in 3
    different clue styles, Word Nerd (the 5-game cycle), Think Fast = part 1 (250) + part 2 (750).
+   From 2026-12-27 Track the Dot is retired from fallback part 2.
 
    Content comes from window.RESERVE_BANK (reserve.js): new current-format items, every one "approved": false, kept apart from the old
    pools. The item for a date is chosen by date only (days since FROM), skipping anything the archive says was used
@@ -17,13 +18,13 @@
   const REUSE_DAYS = ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"];
   const WORD_IDS = ["flip", "bridge", "conn", "odd", "anag"];
   const WORD_LIST = { flip: "wordFlip", bridge: "wordBridge", conn: "connections", odd: "oddOneOut", anag: "anagram" };
-  const GAME_ORDER = ["memory", "reaction", "dots", "path"];   // Memory Match, Reaction Tap, Track the Dot, Path Recall
+  const GAME_ORDER = ["memory", "reaction", "path"];   // Memory Match, Reaction Tap, Path Recall. Track the Dot is retired from fallback (Luke, Dec 27).
   const GAME_NAME = { memory: "Memory Match", reaction: "Reaction Tap", dots: "Track the Dot", path: "Path Recall" };
   const MIN_PIN_KM = 25;   // a reserve pin within 25 km of ANY used pin is the same site, so it is skipped. The 300 km spacing is for back-to-back days only (tools/fallback-day.test.js).
   // Dec 16 (PR #227) is pinned: riddle + Rule Breaker (THINK_RIDDLES and RuleBreaker), so the fallback never builds it. Nothing is pinned for a fallback date here.
   const DRAFT_GAME = {};
   const SEQ_GAP = 4;          // a number sequence never has another one in the 4 days before it
-  const GAME_GAP = 3;         // a part-2 game is not reused within the 3 days before it
+  const GAME_GAP = 2;         // a part-2 game is not reused within the 2 days before it (3 games after Track the Dot retired)
   const clone = x => JSON.parse(JSON.stringify(x));
   const epoch = key => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || "")); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : NaN; };
   const keyOfEpoch = d => new Date(d * 864e5).toISOString().slice(0, 10);
@@ -130,8 +131,8 @@
     const prev = [1, 2, 3, 4].map(i => infoOf(e - i));
     const recentGames = prev.slice(0, GAME_GAP).map(p => p.game);
     const cands = candidatesFor(days);
-    // Part 2 has no content of its own (the four games are dealt from the date), so it is picked here: the first game in a date-rotated
-    // order that has not run in the last GAME_GAP days. Part 1 comes from the reserve (or the oldest archived current-format days) and must
+    // Part 2 has no content of its own (the remaining games are dealt from the date), so it is picked here: the first game in a date-rotated
+    // order that has not run in the last GAME_GAP days. Track the Dot is retired. Part 1 comes from the reserve (or the oldest archived current-format days) and must
     // differ from yesterday's type; a number sequence never has another one in the SEQ_GAP days before it.
     const off = days % GAME_ORDER.length;
     let game = null;

@@ -1,9 +1,9 @@
 /* Memory Match, a 4x4 flip-the-cards memory game for slot 5.
    8 pairs of bold object icons, face down. Every player gets the same board:
    the deal is seeded by the date ("memorymatch|YYYY-MM-DD").
-   Flow: the board is shown face up for PEEK_MS (1.5 s), then flipped. The
-   60-second clock starts when the cards flip down. Tap two cards. A match
-   stays up. A miss flips back after MISS_MS (700 ms).
+   Flow: the board is shown face up for the day's peek (1.5 s through 2026-12-26,
+   2.0 s from 2026-12-27), then flipped. The 60-second clock starts when the cards
+   flip down. Tap two cards. A match stays up. A miss flips back after MISS_MS (700 ms).
 
    SCORING (clamped 0-1,000, the category is worth 1,000, the day stays 5,000):
      pairs      = 100 x pairs found                       (max 800)
@@ -24,12 +24,14 @@
    the Memory Match name. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12", "2026-12-17", "2026-12-24"];
+  const DAYS = ["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12", "2026-12-17", "2026-12-24", "2026-12-27"];
   const NAME = "Memory Match";
   const PAIRS = 8;
   const COLS = 4;
   const TIME_MS = 60000;
   const PEEK_MS = 1500;
+  const PEEK_MS_LONG = 2000;
+  const PEEK_FROM = "2026-12-27";
   const PEEK_LEAD_MS = 450;
   const MISS_MS = 700;
   const MATCH_MS = 260;
@@ -73,6 +75,8 @@
   const PEEK_HEAD_ES = "Atención:";
   const PEEK_LINE = "you get 1.5 seconds to see every card before they flip. Memorize fast!";
   const PEEK_LINE_ES = "tienes 1.5 segundos para ver todas las cartas antes de que se volteen. ¡Memoriza rápido!";
+  const PEEK_LINE_LONG = "you get 2.0 seconds to see every card before they flip. Memorize fast!";
+  const PEEK_LINE_LONG_ES = "tienes 2.0 segundos para ver todas las cartas antes de que se volteen. ¡Memoriza rápido!";
   const INTRO = "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is 100 points. Clear the board to earn up to 200 more for time left. Your first 4 misses are free; after that each miss costs 15. Up to 1,000 points.";
   const INTRO_ES = "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale 100 puntos. Si limpias el tablero, ganas hasta 200 más por el tiempo que te sobre. Tus primeros 4 fallos son gratis; después, cada fallo resta 15. Hasta 1,000 puntos.";
 
@@ -84,6 +88,14 @@
     if (!on(key)) return null;
     return { cap: CAP, dayTotal: null, pairs: PAIRS, time: TIME_MS };
   }
+  // Dec 24 and every earlier Memory Match keep the 1.5 s peek. From 2026-12-27 the peek is 2.0 s.
+  function peekMs(day) { return typeof day === "string" && day >= PEEK_FROM ? PEEK_MS_LONG : PEEK_MS; }
+  function peekLine(day, es) {
+    const long = peekMs(day) === PEEK_MS_LONG;
+    if (es) return long ? PEEK_LINE_LONG_ES : PEEK_LINE_ES;
+    return long ? PEEK_LINE_LONG : PEEK_LINE;
+  }
+  function peekSecsLabel(day) { return peekMs(day) === PEEK_MS_LONG ? "2.0" : "1.5"; }
 
   // Deterministic deal. Same seed, same board for everyone.
   function hashStr(s) {
@@ -172,15 +184,16 @@
   // Rules text for the intro card. cap 1,000 gives the long-standing INTRO / INTRO_ES wording.
   function introFor(cap, es, day) {
     const U = unitsFor(cap);
+    const peek = peekSecsLabel(day);
     if (hardOn(day)) {
       return es
-        ? "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale una octava parte de los " + U.cap + " puntos. Un fallo es un par que no coincide: los primeros " + HARD_FREE + " son gratis; después, cada fallo resta " + HARD_COST + " puntos (mínimo 0). No hay bonus de tiempo. Hasta " + U.cap + " puntos."
-        : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is an eighth of the " + U.cap + " points. A miss is two cards that don't match: your first " + HARD_FREE + " misses are free; after that each miss costs " + HARD_COST + " points (never below 0). No time bonus. Up to " + U.cap + " points.";
+        ? "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero " + peek + " segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale una octava parte de los " + U.cap + " puntos. Un fallo es un par que no coincide: los primeros " + HARD_FREE + " son gratis; después, cada fallo resta " + HARD_COST + " puntos (mínimo 0). No hay bonus de tiempo. Hasta " + U.cap + " puntos."
+        : "16 face-down cards hide 8 pairs. You get a " + peek + "-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is an eighth of the " + U.cap + " points. A miss is two cards that don't match: your first " + HARD_FREE + " misses are free; after that each miss costs " + HARD_COST + " points (never below 0). No time bonus. Up to " + U.cap + " points.";
     }
     if (U.cap === CAP) return es ? INTRO_ES : INTRO;
     return es
-      ? "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero 1.5 segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale " + U.pair + " puntos. Si limpias el tablero, ganas hasta " + U.bonus + " más por el tiempo que te sobre. Tus primeros 4 fallos son gratis; después, cada fallo resta " + U.miss + ". Hasta " + U.cap + " puntos."
-      : "16 face-down cards hide 8 pairs. You get a 1.5-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is " + U.pair + " points. Clear the board to earn up to " + U.bonus + " more for time left. Your first 4 misses are free; after that each miss costs " + U.miss + ". Up to " + U.cap + " points.";
+      ? "16 cartas boca abajo esconden 8 parejas. Verás todo el tablero " + peek + " segundos; luego las cartas se voltean y empieza el reloj de 60 segundos. Toca dos cartas a la vez. Cada pareja vale " + U.pair + " puntos. Si limpias el tablero, ganas hasta " + U.bonus + " más por el tiempo que te sobre. Tus primeros 4 fallos son gratis; después, cada fallo resta " + U.miss + ". Hasta " + U.cap + " puntos."
+      : "16 face-down cards hide 8 pairs. You get a " + peek + "-second peek at the whole board, then the cards flip and the 60-second clock starts. Tap two cards at a time. Each pair is " + U.pair + " points. Clear the board to earn up to " + U.bonus + " more for time left. Your first 4 misses are free; after that each miss costs " + U.miss + ". Up to " + U.cap + " points.";
   }
 
   // Pure turn logic, shared by the UI and the tests.
@@ -438,7 +451,7 @@
         state.peeking = true;
         msgEl.textContent = tr("Memorize the board…");
         paint(); paintHud();
-        visibleTimeout(PEEK_MS, () => {
+        visibleTimeout(peekMs(env.day), () => {
           if (!connected(body)) return;
           state.peeking = false;
           state.busy = false;
@@ -464,11 +477,11 @@
   }
 
   const api = {
-    DAYS: DAYS, DAY: DAYS[0], NAME: NAME, PAIRS: PAIRS, COLS: COLS, TIME_MS: TIME_MS, PEEK_MS: PEEK_MS,
+    DAYS: DAYS, DAY: DAYS[0], NAME: NAME, PAIRS: PAIRS, COLS: COLS, TIME_MS: TIME_MS, PEEK_MS: PEEK_MS, PEEK_MS_LONG: PEEK_MS_LONG, PEEK_FROM: PEEK_FROM,
     MISS_MS: MISS_MS, PAIR_PTS: PAIR_PTS, TIME_BONUS: TIME_BONUS, FULL_BONUS_MS: FULL_BONUS_MS,
     URGENT_S: URGENT_S, FREE_MISSES: FREE_MISSES, MISS_COST: MISS_COST, CAP: CAP, REVEAL_MS: REVEAL_MS,
-    ICONS: ICONS, PEEK_HEAD: PEEK_HEAD, PEEK_HEAD_ES: PEEK_HEAD_ES, PEEK_LINE: PEEK_LINE, PEEK_LINE_ES: PEEK_LINE_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
-    on: on, onEpoch: onEpoch, dayPlan: dayPlan, playFor: playFor, deal: deal, seedFor: seedFor, rngFor: rngFor,
+    ICONS: ICONS, PEEK_HEAD: PEEK_HEAD, PEEK_HEAD_ES: PEEK_HEAD_ES, PEEK_LINE: PEEK_LINE, PEEK_LINE_ES: PEEK_LINE_ES, PEEK_LINE_LONG: PEEK_LINE_LONG, PEEK_LINE_LONG_ES: PEEK_LINE_LONG_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
+    on: on, onEpoch: onEpoch, dayPlan: dayPlan, peekMs: peekMs, peekLine: peekLine, playFor: playFor, deal: deal, seedFor: seedFor, rngFor: rngFor,
     clampScore: clampScore, timeBonus: timeBonus, missPenalty: missPenalty, scoreOf: scoreOf, unitsFor: unitsFor, introFor: introFor, hardOn: hardOn, pairsPts: pairsPts, HARD_FROM: HARD_FROM, HARD_FREE: HARD_FREE, HARD_COST: HARD_COST,
     newState: newState, hasNeighbourPair: hasNeighbourPair, canFlip: canFlip, flip: flip, settle: settle, iconOf: iconOf, run: run
   };

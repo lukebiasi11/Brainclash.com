@@ -1726,7 +1726,8 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-27 draft for Luke: Gateway Arch, St. Louis, USA; Borobudur, Java, Indonesia.
+    // 2026-12-27 locked by Luke: Gateway Arch, St. Louis, USA; Blue Lagoon, Grindavik, Iceland.
+    // Mont Saint-Michel was within 25 km of the 2026-11-25 pin, so Pin 2 is Blue Lagoon.
 {
  "pins": [
   {
@@ -1735,9 +1736,9 @@ window.CONTENT = {
    "lon": -90.1848
   },
   {
-   "name": "Borobudur, Java, Indonesia",
-   "lat": -7.6079,
-   "lon": 110.2038
+   "name": "Blue Lagoon, Grindavik, Iceland",
+   "lat": 63.8804,
+   "lon": -22.4495
   }
  ]
 }
@@ -10246,7 +10247,7 @@ window.DAY_OVERRIDES["2026-12-24"] = {"worldRush":90,"history":91,"sports":89,"w
 window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"connections":19};
 // 2026-12-26 locked by Luke: World Rush (Mount Kilimanjaro; Giant's Causeway), Time Warp ("Landmark albums hit record stores"), Spotlight (Peyton Manning, actor and character match, Rihanna), Word Nerd Imposter (8 questions). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
 window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"oddOneOut":18};
-// 2026-12-27 draft for Luke: World Rush (Gateway Arch; Borobudur), Time Warp ("Iconic food chains open their first store"), Spotlight (Chris Evert, Superman actors pick-all, Johnny Cash), Word Nerd Anagram Rush (THREAD, set 19; 1,000 at 60% raw). Think Fast is Track the Dot alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+// 2026-12-27 locked by Luke: World Rush (Gateway Arch; Blue Lagoon, Grindavik, Iceland), Time Warp ("Iconic food chains open their first store"), Spotlight (Chris Evert, Superman actors pick-all, Johnny Cash), Word Nerd Anagram Rush (THREAD, set 19; 1,000 at 60% raw). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"anagram":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

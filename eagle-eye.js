@@ -133,20 +133,13 @@
         { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
       ]
     },
-    // 12/27 draft: Track the Dot alone (dotsOnly / no cups, no Path Recall), 1,000 = 500 + 500. No riddle.
-    "2026-12-27": {
-      first: "dots", dotsOnly: true, noCups: true, path: 0, track: [500, 500], scale: 1, dayTotal: null, tier: 2,
-      trackPlay: [
-        { dots: 11, targets: 2, speed: 340, secs: 6.0, turnSecs: 1.4, weave: false },
-        { dots: 13, targets: 2, speed: 370, secs: 6.5, turnSecs: 1.1, weave: false }
-      ]
-    }
   };
   // Current-format fallback (fallback-day.js) can schedule Track the Dot or Path Recall on a date that is not in DAY_SCORE.
   function specFor(key) {
     // Saturday 2026-12-26 is Reaction Tap alone. Track the Dot and Path Recall stay off, live and in preview.
     if (key === "2026-12-26") return null;
-    // Sunday 2026-12-27 is Track the Dot alone.
+    // Sunday 2026-12-27 is Memory Match alone. Track the Dot stays off, live, preview, and admin.
+    if (key === "2026-12-27") return null;
     return DAY_SCORE[key] || (root.FallbackDay && typeof root.FallbackDay.eagleSpec === "function" ? root.FallbackDay.eagleSpec(key) : null) || null;
   }
   // Puzzle 1 kind. Cup Shuffle can never be scheduled on or after PATH_FROM.
@@ -322,7 +315,7 @@
   }
   // Monday 2026-12-21 is City Street, and Tuesday 2026-12-22 is Crowd Guess, so Track the Dot does not run those days.
   // Monday is City Street, Tuesday is Crowd Guess, and Wednesday is Rule Breaker, so Track the Dot / Path Recall stay off those days.
-  function on(key) { if (key === "2026-12-21" || key === "2026-12-22" || key === "2026-12-23" || key === "2026-12-26") return false; return !!specFor(key); }
+  function on(key) { if (key === "2026-12-21" || key === "2026-12-22" || key === "2026-12-23" || key === "2026-12-26" || key === "2026-12-27") return false; return !!specFor(key); }
   function onEpoch(day) { return on(new Date(day * 864e5).toISOString().slice(0, 10)); }
   function roundPoints(key) {
     const pts = POINTS.slice();
@@ -1502,7 +1495,7 @@
     planPath: planPath, placeDots: placeDots, planTrackSteer: planTrackSteer, scorePath: scorePath, pathSpec: pathSpec, simonShow: simonShow, simonJudge: simonJudge, planSimon: planSimon, simonTableScore: simonTableScore, SIMON_TABLE: SIMON_TABLE, scoreSimon: scoreSimon, PATH_HOW_SIMON: PATH_HOW_SIMON, PATH_HOW_SIMON_ES: PATH_HOW_SIMON_ES, firstName: firstName, firstHow: firstHow,
     DOT_HOW: DOT_HOW, DOT_HOW_ES: DOT_HOW_ES,
     TIERS: TIERS, TRACK: TRACK, POINTS: POINTS,
-    on: on, onEpoch: onEpoch, roundPoints: roundPoints,
+    on: on, onEpoch: onEpoch, specFor: specFor, roundPoints: roundPoints,
     rngFor: rngFor, applyMove: applyMove, makeMoves: makeMoves,
     planCup: planCup, replayBall: replayBall, replayCups: replayCups, scoreTrack: scoreTrack, trackPick: trackPick,
     dayPlan: dayPlan, playFor: playFor, DAY_SCORE: DAY_SCORE,

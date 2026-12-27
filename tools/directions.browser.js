@@ -267,7 +267,7 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
       await shot("saturday-reaction-tap-" + lang + "-play.png");
     }
 
-    // Sunday Dec 27: Track the Dot alone. Only the Track the Dot directions card, no riddle.
+    // Sunday Dec 27: Memory Match alone. Only the Memory Match directions card, no riddle.
     for (const lang of ["en", "es"]) {
       await open("/index.html?preview=2026-12-27&only=slot5&dgtest&intros=real&lang=" + lang, 390, 844, true);
       await sleep(500);
@@ -277,10 +277,11 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
         const start = [...document.querySelectorAll("button")].find(b => /Start|Empezar/.test(b.textContent || ""));
         const r = start && start.getBoundingClientRect();
         return {
-          dot: !!document.querySelector('[data-directions="dot"]'),
+          memory: !!document.querySelector(".mm-directions"),
           how: /How to play|Cómo jugar/i.test(text),
-          dots: /orange dots|puntos naranjas/i.test(text),
-          riddle: /riddle|adivinanza|Path Recall|Reaction Tap|Memory Match/i.test(text),
+          pairs: /pairs of matching items|Click or tap two cards|parejas de objetos iguales|Toca dos cartas/i.test(text),
+          peek: /2\\.0 seconds|2\\.0 segundos/.test(text),
+          riddle: /riddle|adivinanza|Path Recall|Reaction Tap|Track the Dot|orange dots|puntos naranjas/i.test(text),
           cards: document.querySelectorAll(".howto-card, .mm-directions").length,
           lineSize: line ? parseFloat(getComputedStyle(line).fontSize) : 0,
           startVisible: !!(r && r.bottom <= innerHeight + 2 && r.top >= 0),
@@ -288,9 +289,9 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
           text: text.slice(0, 600)
         };
       })()`);
-      if (sunday.dot && sunday.how && sunday.dots && !sunday.riddle && sunday.cards === 1 && sunday.lineSize >= 17 && sunday.startVisible && !sunday.timer) pass("Sunday Dec 27 " + lang + " slot5 shows only the Track the Dot directions card");
-      else fail("Sunday Dec 27 " + lang + " Track the Dot directions", sunday);
-      await shot("sunday-track-the-dot-" + lang + "-directions.png");
+      if (sunday.memory && sunday.how && sunday.pairs && sunday.peek && !sunday.riddle && sunday.cards === 1 && sunday.lineSize >= 17 && sunday.startVisible && !sunday.timer) pass("Sunday Dec 27 " + lang + " slot5 shows only the Memory Match directions card");
+      else fail("Sunday Dec 27 " + lang + " Memory Match directions", sunday);
+      await shot("sunday-memory-match-" + lang + "-directions.png");
     }
 
     await open("/index.html?preview=2026-12-26&only=slot5&dgtest&intros=real&lang=en", 390, 844, true);
@@ -350,9 +351,9 @@ function wsOpen(url) { const ws = new WebSocket(url); return new Promise((resolv
     await sleep(400);
     const liveHome = await ev(`(() => {
       const text = (document.body.innerText || "").replace(/\\s+/g, " ");
-      return { text: text.slice(0, 500), friday: /Friday, December 25|Aberdeen|Christmas favorites|Path Recall|Max Verstappen/i.test(text), saturday: /Saturday, December 26|IMPOSTER/i.test(text) };
+      return { text: text.slice(0, 500), saturday: /Saturday, December 26|IMPOSTER|Kilimanjaro/i.test(text), sunday: /Sunday, December 27|THREAD|Gateway Arch|Blue Lagoon|Memory Match/i.test(text) };
     })()`);
-    if (liveHome.saturday && !liveHome.friday) pass("a normal visit shows Saturday Dec 26");
+    if (liveHome.sunday && !liveHome.saturday) pass("a normal visit shows Sunday Dec 27");
     else fail("normal visit day", liveHome);
 
     await open("/index.html?preview=2026-12-25&dgtest&intros=real&lang=en", 390, 844, true);

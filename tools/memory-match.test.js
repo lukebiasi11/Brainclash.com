@@ -12,7 +12,7 @@ let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
 // Schedule
-t(MM.DAYS.join(",") === "2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17,2026-12-24" && MM.on("2026-12-17") && MM.on("2026-12-24") && !MM.on("2026-12-16") && !MM.on("2026-12-23") && MM.on("2026-12-01") && MM.on("2026-12-05") && MM.on("2026-12-09") && MM.on("2026-12-12") && !MM.on("2026-11-30") && !MM.on("2026-12-02") && !MM.on("2026-12-04") && !MM.on("2026-12-06") && !MM.on("2026-12-08") && !MM.on("2026-12-10"), "only 2026-12-01, 2026-12-05, 2026-12-09, 2026-12-12, 2026-12-17 and 2026-12-24 run Memory Match");
+t(MM.DAYS.join(",") === "2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17,2026-12-24,2026-12-27" && MM.on("2026-12-17") && MM.on("2026-12-24") && MM.on("2026-12-27") && !MM.on("2026-12-16") && !MM.on("2026-12-23") && MM.on("2026-12-01") && MM.on("2026-12-05") && MM.on("2026-12-09") && MM.on("2026-12-12") && !MM.on("2026-11-30") && !MM.on("2026-12-02") && !MM.on("2026-12-04") && !MM.on("2026-12-06") && !MM.on("2026-12-08") && !MM.on("2026-12-10"), "only 2026-12-01, 2026-12-05, 2026-12-09, 2026-12-12, 2026-12-17, 2026-12-24 and 2026-12-27 run Memory Match");
 t(MM.onEpoch(Date.UTC(2026, 11, 1) / 864e5) && !MM.onEpoch(Date.UTC(2026, 10, 30) / 864e5), "onEpoch matches the date");
 t(CS.on("2026-11-30") && !CS.on("2026-12-01"), "11/30 stays City Street");
 t(MM.dayPlan("2026-12-01").cap === 1000 && MM.dayPlan("2026-12-01").dayTotal === null && MM.dayPlan("2026-12-05").cap === 1000 && MM.dayPlan("2026-12-09").cap === 1000 && MM.dayPlan("2026-12-02") === null && MM.dayPlan("2026-12-06") === null, "cap 1,000, no day-total override");
@@ -79,8 +79,8 @@ const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const i18n = fs.readFileSync(path.join(root, "i18n.js"), "utf8");
-t(index.includes('memory-match.js?v=dec24e') && admin.includes('memory-match.js?v=dec24e') && index.indexOf("memory-match.js") < index.indexOf("app.js?v="), "index and admin load memory-match.js at mm1b before app.js");
-t(/MemoryMatch: "memory-match\.js\?v=dec24e"/.test(app), "the slot-5 loader knows memory-match.js");
+t(index.includes('memory-match.js?v=dec27b') && admin.includes('memory-match.js?v=dec27b') && index.indexOf("memory-match.js") < index.indexOf("app.js?v="), "index and admin load memory-match.js at mm1b before app.js");
+t(/MemoryMatch: "memory-match\.js\?v=dec27b"/.test(app), "the slot-5 loader knows memory-match.js");
 t(/if \(ready === "memory" && window\.MemoryMatch\) return thinkFastMemory\(\);/.test(app) && /if \(again === "memory" && window\.MemoryMatch\) return thinkFastMemory\(\);/.test(app), "slot 5 runs Memory Match when it is scheduled");
 t(/"Memory Match": "Memoria"/.test(i18n), "ES label is Memoria");
 for (const line of MM.HOW.concat([MM.INTRO])) t(i18n.includes(JSON.stringify(line) + ":"), "ES string for: " + line.slice(0, 40));
@@ -88,6 +88,7 @@ const es = /"Memory Match": "Memoria"/.test(i18n);
 t(es && i18n.includes(JSON.stringify(MM.INTRO) + ": " + JSON.stringify(MM.INTRO_ES)), "ES intro matches the module copy");
 t(i18n.includes('"Heads up:": "Atención:"') && i18n.includes(JSON.stringify(MM.PEEK_LINE) + ": " + JSON.stringify(MM.PEEK_LINE_ES)), "peek callout has EN and ES");
 t(/1\.5 seconds/.test(MM.PEEK_LINE) && MM.PEEK_MS === 1500 && /1\.5 segundos/.test(MM.PEEK_LINE_ES), "callout states the real 1.5 s peek");
+t(MM.peekMs("2026-12-24") === 1500 && MM.peekMs("2026-12-27") === 2000 && MM.peekMs("2026-12-28") === 2000 && /2\.0 seconds/.test(MM.peekLine("2026-12-27")) && /2\.0 segundos/.test(MM.peekLine("2026-12-27", true)), "Dec 24 keeps the 1.5 s peek; Dec 27 and later use 2.0 s");
 t(/mm-peek-callout/.test(app) && /MemoryMatch\.PEEK_LINE/.test(app), "the intro card renders the peek callout");
 const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
 const mmCss = css.slice(css.indexOf("/* Memory Match, slot-5"));

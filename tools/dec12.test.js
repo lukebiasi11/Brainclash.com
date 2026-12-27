@@ -89,7 +89,7 @@ t("dec12 ES riddle q", rdEs.q, "Cuanto más hay de mí, menos ves. ¿Qué soy?")
 t("dec12 riddle all-or-nothing 250 or 0", [TR.riddleScore(D, true), TR.riddleScore(D, false)].join(), "250,0");
 t("dec11/10/9 part types unchanged", [TR.partType("2026-12-11"), TR.partType("2026-12-10"), TR.partType("2026-12-09")].join(), "sequence,guesstimate,riddle");
 // Memory Match
-t("dec12 Memory Match is scheduled; Dec 10/11 not", [MM.on(D), MM.on("2026-12-10"), MM.on("2026-12-11"), MM.DAYS.join()].join("|"), "true|false|false|2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17,2026-12-24");
+t("dec12 Memory Match is scheduled; Dec 10/11 not", [MM.on(D), MM.on("2026-12-10"), MM.on("2026-12-11"), MM.DAYS.join()].join("|"), "true|false|false|2026-12-01,2026-12-05,2026-12-09,2026-12-12,2026-12-17,2026-12-24,2026-12-27");
 t("dec12 hard scoring (2 free misses, -100 each, no time bonus, pair = cap/8)", [MM.hardOn(D), MM.scoreOf(8, 2, 30000, true, 750, D), MM.scoreOf(8, 3, 30000, true, 750, D), MM.scoreOf(8, 5, 0, true, 750, D), MM.scoreOf(4, 0, 0, false, 750, D)].join(), "true,750,650,450,375");
 const deal12 = MM.deal(MM.seedFor(D)), deal9 = MM.deal(MM.seedFor("2026-12-09"));
 t("dec12 board: 16 cards, 8 pairs", deal12.length === 16 && new Set(deal12.map(c => c.id || c)).size === 8, true);
@@ -106,6 +106,6 @@ t("dec12 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec12 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec12 set has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null), true);
 // Cache tags
-t("cache tags: content/app/memory-match nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec27a")) && ["memory-match.js"].every(f => index.includes(f + "?v=dec24e")) && index.includes("app.js?v=dec27a") && ["content.js"].every(f => admin.includes(f + "?v=dec27a")) && ["memory-match.js"].every(f => admin.includes(f + "?v=dec24e")) && admin.includes("app.js?v=dec27a") && app.includes('MemoryMatch: "memory-match.js?v=dec24e"'), true);
+t("cache tags: content/app/memory-match nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec27b")) && ["memory-match.js"].every(f => index.includes(f + "?v=dec27b")) && index.includes("app.js?v=dec27b") && ["content.js"].every(f => admin.includes(f + "?v=dec27b")) && ["memory-match.js"].every(f => admin.includes(f + "?v=dec27b")) && admin.includes("app.js?v=dec27b") && app.includes('MemoryMatch: "memory-match.js?v=dec27b"'), true);
 console.log(fail ? `dec12.test.js: ${fail} failed, ${pass} passed` : `dec12.test.js: all pass (${pass})`);
 if (fail) process.exitCode = 1;

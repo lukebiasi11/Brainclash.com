@@ -20,6 +20,7 @@
     // Memory Match (slot 5, 2026-12-01)
     "Heads up:": "Atención:",
     "you get 1.5 seconds to see every card before they flip. Memorize fast!": "tienes 1.5 segundos para ver todas las cartas antes de que se volteen. ¡Memoriza rápido!",
+    "you get 2.0 seconds to see every card before they flip. Memorize fast!": "tienes 2.0 segundos para ver todas las cartas antes de que se volteen. ¡Memoriza rápido!",
     "Memory Match": "Memoria",
     "8 pairs · 60 seconds": "8 parejas · 60 segundos",
     "Find 8 pairs · 60 seconds": "Encuentra las 8 parejas · 60 segundos",
@@ -855,6 +856,7 @@
     "You have 60 seconds. Wrong guesses cost nothing.": "Tienes 60 segundos. Los errores no restan.",
     "The board hides 8 pairs of matching items, face down.": "El tablero esconde 8 parejas de objetos iguales, boca abajo.",
     "You get 1.5 seconds to see every card. Memorize where each pair is.": "Tienes 1.5 segundos para ver todas las cartas. Memoriza dónde está cada pareja.",
+    "You get 2.0 seconds to see every card. Memorize where each pair is.": "Tienes 2.0 segundos para ver todas las cartas. Memoriza dónde está cada pareja.",
     "Click or tap two cards. If they show the same item, they stay face up. If they do not match, they flip back.": "Toca dos cartas. Si muestran el mismo objeto, se quedan boca arriba. Si no coinciden, se voltean de nuevo.",
     "Match every pair and clear the board before 60 seconds run out.": "Encuentra cada pareja y limpia el tablero antes de que se acaben los 60 segundos.",
     "Each pair is worth points. Your first 2 misses are free; after that each miss costs 100. Up to 1,000 points.": "Cada pareja vale puntos. Tus primeros 2 fallos son gratis; después, cada fallo resta 100. Hasta 1,000 puntos.",

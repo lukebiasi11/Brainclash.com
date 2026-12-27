@@ -1,7 +1,7 @@
-/* Sunday 2026-12-27 draft for Luke's review. The live schedule in content.js is the source of truth.
-   This file still matches that draft set on ?preview=2026-12-27 and admin.html.
+/* Sunday 2026-12-27 locked by Luke. The live schedule in content.js is the source of truth.
+   This file still matches that locked set on ?preview=2026-12-27 and admin.html.
    Saturday 2026-12-26 and every earlier date stay on the live schedule.
-   Word Nerd is Anagram Rush THREAD. Think Fast is Track the Dot alone, 1,000, with no riddle. */
+   Word Nerd is Anagram Rush THREAD. Think Fast is Memory Match alone, 1,000, with no riddle. */
 (function (root) {
   "use strict";
   const HINT_MULTI = {
@@ -13,7 +13,7 @@
     worldRush: {
       pins: [
         { name: "Gateway Arch, St. Louis, USA", lat: 38.6247, lon: -90.1848 },
-        { name: "Borobudur, Java, Indonesia", lat: -7.6079, lon: 110.2038 }
+        { name: "Blue Lagoon, Grindavik, Iceland", lat: 63.8804, lon: -22.4495 }
       ]
     },
     history: {
@@ -105,7 +105,7 @@
     worldRush: {
       pins: [
         { name: "El Gateway Arch, San Luis, Misuri, EE. UU." },
-        { name: "Borobudur, Java, Indonesia" }
+        { name: "Laguna Azul, Grindavík, Islandia" }
       ]
     },
     history: {
@@ -180,5 +180,5 @@
     ]
   };
 
-  root.DRAFT_DEC27 = { day: "2026-12-27", approved: false, en: en, es: es };
+  root.DRAFT_DEC27 = { day: "2026-12-27", approved: true, en: en, es: es };
 })(typeof window !== "undefined" ? window : globalThis);
