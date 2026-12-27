@@ -96,7 +96,7 @@
   }
   function entry(key) {
     // Thursday 2026-12-24 is Memory Match alone. Friday 2026-12-25 is Path Recall alone. Saturday 2026-12-26 is Reaction Tap alone.
-    // Sunday 2026-12-27 is Track the Dot alone.
+    // Sunday 2026-12-27 is Memory Match alone.
     // Live, preview, and admin all return null so the fallback riddle cannot appear.
     if (key === "2026-12-24" || key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27") return null;
     const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec25On(key) && root.DRAFT_DEC25.think) || table()[key] || fb(key)) : null;

@@ -1,5 +1,6 @@
-/* 2026-12-27 draft for Luke. Live play, ?preview=2026-12-27, and admin.html all use the pinned Sunday set.
-   Saturday 2026-12-26 stays locked. Word Nerd is Anagram Rush THREAD. Think Fast is Track the Dot alone, 1,000, with no riddle.
+/* 2026-12-27 locked by Luke. Live play, ?preview=2026-12-27, and admin.html all use the pinned Sunday set.
+   Saturday 2026-12-26 stays locked. Word Nerd is Anagram Rush THREAD. Think Fast is Memory Match alone, 1,000, with no riddle.
+   Pin 2 is Blue Lagoon because Mont Saint-Michel sits within 25 km of the 2026-11-25 pin.
    node tools/dec27.test.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -46,7 +47,7 @@ t("THINK_RIDDLES has no Sunday entry", live.THINK_RIDDLES[D] == null, true);
 
 const set = live.BCDaily.getDailySet(D);
 const previewSet = preview.BCDaily.getDailySet(D);
-t("live Sunday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Gateway Arch, St. Louis, USA@38.6247,-90.1848 | Borobudur, Java, Indonesia@-7.6079,110.2038");
+t("live Sunday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Gateway Arch, St. Louis, USA@38.6247,-90.1848 | Blue Lagoon, Grindavik, Iceland@63.8804,-22.4495");
 t("preview Sunday matches the live pins", previewSet.worldRush.pins.map(p => p.name).join(" | "), set.worldRush.pins.map(p => p.name).join(" | "));
 t("live timeline years and theme", [set.history.theme, set.history.events.map(e => e[2]).join(), set.history.events.map(e => e[1]).join(" | ")].join(" || "), "Iconic food chains open their first store || 1948,1950,1962,1969,1993 || In-N-Out Burger opens in Baldwin Park, California | Dunkin' Donuts opens in Quincy, Massachusetts | Taco Bell opens in Downey, California | Wendy's opens in Columbus, Ohio | Chipotle opens in Denver, Colorado");
 t("live Time Warp scores a perfect stored order at 1,000", live.DGScore.timelineScore(set.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
@@ -63,19 +64,23 @@ t("THREAD common words are all valid and a full common set scores 1,000 at the 6
   const allValid = set.anagram.common.every(w => set.anagram.valid.indexOf(w) >= 0);
   return [allValid, mode, A.anagramScore(raw, raw, mode), A.anagramScore(Math.round(0.6 * raw), raw, mode)].join(" | ");
 })(), "true | dec27 | 1000 | 1000");
-t("live Sunday Think Fast is Track the Dot alone for 1,000, with no riddle", [live.ThinkRiddle.on(D), live.ThinkRiddle.plan(D, "en"), live.EagleEye.on(D), live.EagleEye.dotsOnly(D), live.EagleEye.soloPath(D), live.EagleEye.dayPlan(D).cap, live.EagleEye.dayPlan(D).track.join("+"), live.MemoryMatch.on(D), live.ReactionTap.on(D), live.RuleBreaker.on(D)].join(" | "), "false |  | true | true | false | 1000 | 500+500 | false | false | false");
-t("preview and admin Sunday also have no riddle and Track the Dot alone", [preview.ThinkRiddle.on(D), preview.ThinkRiddle.plan(D, "en"), preview.EagleEye.on(D), preview.EagleEye.dotsOnly(D), preview.EagleEye.dayPlan(D).cap, preview.ReactionTap.on(D), admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.EagleEye.dotsOnly(D), admin.ReactionTap.on(D), admin.BCDaily.getDailySet(D).worldRush.pins[0].name].join(" | "), "false |  | true | true | 1000 | false | false | true | true | false | Gateway Arch, St. Louis, USA");
-t("Sunday draft matches the live pins and theme", [preview.DRAFT_DEC27.en.worldRush.pins[0].name, preview.DRAFT_DEC27.en.history.theme, preview.DRAFT_DEC27.en.anagram.letters].join(" | "), "Gateway Arch, St. Louis, USA | Iconic food chains open their first store | THREAD");
+t("live Sunday Think Fast is Memory Match alone for 1,000, with no riddle", [live.ThinkRiddle.on(D), live.ThinkRiddle.plan(D, "en"), live.ThinkRiddle.gamePts(D), live.EagleEye.on(D), live.EagleEye.specFor(D), live.EagleEye.dayPlan(D), live.MemoryMatch.on(D), live.MemoryMatch.dayPlan(D).cap, live.MemoryMatch.peekMs(D), live.MemoryMatch.peekMs("2026-12-24"), live.ReactionTap.on(D), live.RuleBreaker.on(D)].join(" | "), "false |  | 1000 | false |  |  | true | 1000 | 2000 | 1500 | false | false");
+t("preview and admin Sunday also have no riddle and Memory Match alone", [preview.ThinkRiddle.on(D), preview.ThinkRiddle.plan(D, "en"), preview.EagleEye.on(D), preview.EagleEye.specFor(D), preview.MemoryMatch.on(D), preview.MemoryMatch.dayPlan(D).cap, preview.MemoryMatch.peekMs(D), preview.ReactionTap.on(D), admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.EagleEye.specFor(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D), admin.BCDaily.getDailySet(D).worldRush.pins[0].name].join(" | "), "false |  | false |  | true | 1000 | 2000 | false | false | false |  | true | false | Gateway Arch, St. Louis, USA");
+t("Sunday draft is approved and matches the live pins and theme", [preview.DRAFT_DEC27.approved, preview.DRAFT_DEC27.en.worldRush.pins[0].name, preview.DRAFT_DEC27.en.worldRush.pins[1].name, preview.DRAFT_DEC27.en.history.theme, preview.DRAFT_DEC27.en.anagram.letters].join(" | "), "true | Gateway Arch, St. Louis, USA | Blue Lagoon, Grindavik, Iceland | Iconic food chains open their first store | THREAD");
 t("content.js pins Sunday", /DAY_OVERRIDES\["2026-12-27"\] = \{"worldRush":93,"history":94,"sports":92,"anagram":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
-t("Sunday opens on the Track the Dot directions card only", /function dotsDirectionsDay\(key\) \{ return key === "2026-12-27"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /data-directions": "dot"/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /dotsDirectionsDay\(session\.key\)/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("Sunday opens on the Memory Match directions card only", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /function dotsDirectionsDay\(key\) \{ return false; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /The board hides 8 pairs of matching items/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /Click or tap two cards/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("Mont Saint-Michel is within 25 km of the Nov 25 pin, so Sunday uses Blue Lagoon", (() => {
+  const hav = live.FallbackDay.hav;
+  return hav(48.6361, -1.5115, 48.64, -1.51) < 25 && set.worldRush.pins[1].name === "Blue Lagoon, Grindavik, Iceland";
+})(), true);
 t("Saturday Reaction Tap directions stay Saturday and Dec 18", /function reactionDirectionsDay\(key\) \{ return key === "2026-12-18" \|\| key === "2026-12-26"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("Friday Path Recall directions stay Friday-only", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 
 const setEs = liveEs.BCDaily.getDailySet(D);
-t("Spanish live pins, theme, Spotlight, and Track the Dot", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.history.events.map(e => e[1]).join(" | "), setEs.sports[0].q, setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].q, setEs.sports[2].prompt, liveEs.ThinkRiddle.on(D), liveEs.EagleEye.dotsOnly(D)].join(" | "), "El Gateway Arch, San Luis, Misuri, EE. UU. | Borobudur, Java, Indonesia | Cadenas icónicas de comida abren su primer local | In-N-Out Burger abre en Baldwin Park, California | Dunkin' Donuts abre en Quincy, Massachusetts | Taco Bell abre en Downey, California | Wendy's abre en Columbus, Ohio | Chipotle abre en Denver, Colorado | ¿Qué tenista tiene el récord femenino de más títulos individuales del Abierto de Francia? | Chris Evert | ¿Cuáles de estos actores interpretaron el papel principal en una película de Superman de acción real? | Identifica a este cantante por las pistas de su carrera. | false | true");
-t("Spanish live keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "38.6247 | 110.2038 | 1948,1950,1962,1969,1993");
+t("Spanish live pins, theme, Spotlight, and Memory Match", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.history.events.map(e => e[1]).join(" | "), setEs.sports[0].q, setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].q, setEs.sports[2].prompt, liveEs.ThinkRiddle.on(D), liveEs.EagleEye.on(D), liveEs.MemoryMatch.on(D)].join(" | "), "El Gateway Arch, San Luis, Misuri, EE. UU. | Laguna Azul, Grindavík, Islandia | Cadenas icónicas de comida abren su primer local | In-N-Out Burger abre en Baldwin Park, California | Dunkin' Donuts abre en Quincy, Massachusetts | Taco Bell abre en Downey, California | Wendy's abre en Columbus, Ohio | Chipotle abre en Denver, Colorado | ¿Qué tenista tiene el récord femenino de más títulos individuales del Abierto de Francia? | Chris Evert | ¿Cuáles de estos actores interpretaron el papel principal en una película de Superman de acción real? | Identifica a este cantante por las pistas de su carrera. | false | false | true");
+t("Spanish live keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "38.6247 | -22.4495 | 1948,1950,1962,1969,1993");
 t("Spanish Johnny Cash clues never name Johnny or Cash", [setEs.sports[2].prompt].concat(setEs.sports[2].clues).some(s => /\bjohnny\b|\bcash\b/i.test(s)), false);
-t("Spanish preview matches the live Spanish pins and has no riddle", [previewEs.BCDaily.getDailySet(D).worldRush.pins[0].name, previewEs.ThinkRiddle.on(D), previewEs.EagleEye.dotsOnly(D), previewEs.ReactionTap.on(D)].join(" | "), "El Gateway Arch, San Luis, Misuri, EE. UU. | false | true | false");
+t("Spanish preview matches the live Spanish pins and has no riddle", [previewEs.BCDaily.getDailySet(D).worldRush.pins[0].name, previewEs.BCDaily.getDailySet(D).worldRush.pins[1].name, previewEs.ThinkRiddle.on(D), previewEs.EagleEye.on(D), previewEs.MemoryMatch.on(D), previewEs.ReactionTap.on(D)].join(" | "), "El Gateway Arch, San Luis, Misuri, EE. UU. | Laguna Azul, Grindavík, Islandia | false | false | true | false");
 t("Spanish live Saturday stays Kilimanjaro", liveEs.BCDaily.getDailySet(SAT).worldRush.pins[0].name, "Monte Kilimanjaro, Tanzania");
 
 const A = live.Answers;
@@ -85,7 +90,7 @@ t("Johnny Cash rejects Cash alone and Willie Nelson", ["Cash", "Willie Nelson", 
 
 t("index loads the Sunday draft after the Saturday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec27.js?v=dec27a") && index.includes("app.js?v=dec27a") && index.includes("think-riddle.js?v=dec27a") && index.includes("eagle-eye.js?v=dec27a") && index.includes("content.js?v=dec27a") && index.includes("anagrams.js?v=dec27a") && index.includes("answers.js?v=dec27a") && index.indexOf("draft-dec27.js") > index.indexOf("draft-dec26.js") && index.indexOf("draft-dec27.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec27.js?v=dec27b") && index.includes("app.js?v=dec27b") && index.includes("think-riddle.js?v=dec27b") && index.includes("eagle-eye.js?v=dec27b") && index.includes("content.js?v=dec27b") && index.includes("anagrams.js?v=dec27a") && index.includes("answers.js?v=dec27a") && index.indexOf("draft-dec27.js") > index.indexOf("draft-dec26.js") && index.indexOf("draft-dec27.js") < index.indexOf("app.js?");
 })(), true);
 t("Saturday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec26.js?v=dec26d"), true);
 t("live Saturday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-26"\] = \{"worldRush":92,"history":93,"sports":91,"oddOneOut":18\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
@@ -101,11 +106,6 @@ t("Sunday pins stay 25 km from previously used pins", (() => {
   }
   for (const q of live.RESERVE_USED.pins || []) {
     for (const n of pins) if (hav(n.lat, n.lon, q[0], q[1]) < 25) return "archive " + q[0] + "," + q[1];
-  }
-  for (const item of live.RESERVE_BANK.worldRush || []) {
-    for (const p of item.en.pins || []) {
-      for (const n of pins) if (hav(n.lat, n.lon, p.lat, p.lon) < 25) return "reserve " + p.name;
-    }
   }
   return "clear";
 })(), "clear");

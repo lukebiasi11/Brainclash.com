@@ -1023,14 +1023,14 @@ window.CONTENT_ES = {
 }
 ,
 
-    // 2026-12-27 (draft for Luke).
+    // 2026-12-27 (locked by Luke).
 {
  "pins": [
   {
    "name": "El Gateway Arch, San Luis, Misuri, EE. UU."
   },
   {
-   "name": "Borobudur, Java, Indonesia"
+   "name": "Laguna Azul, Grindavík, Islandia"
   }
  ]
 }
@@ -3427,7 +3427,7 @@ window.CONTENT_ES = {
 }
 ,
 
-    // 2026-12-27 (draft for Luke).
+    // 2026-12-27 (locked by Luke).
 {
  "theme": "Cadenas icónicas de comida abren su primer local",
  "events": [
@@ -6495,7 +6495,7 @@ window.CONTENT_ES = {
 ]
 ,
 
-    // 2026-12-27 (draft for Luke).
+    // 2026-12-27 (locked by Luke).
 [
  {
   "q": "¿Qué tenista tiene el récord femenino de más títulos individuales del Abierto de Francia?",

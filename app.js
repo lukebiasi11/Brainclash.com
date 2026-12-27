@@ -509,7 +509,7 @@ function baseDailySet(dayKey) {
   applyDraftDec25(dayKey, set);
   // Saturday 2026-12-26 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-26 and admin.html.
   applyDraftDec26(dayKey, set);
-  // Sunday 2026-12-27 draft. Live play uses the pinned set; ?preview=2026-12-27 and admin.html overlay the same draft.
+  // Sunday 2026-12-27 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-27 and admin.html.
   applyDraftDec27(dayKey, set);
   return set;
 }
@@ -1255,9 +1255,12 @@ function nodeText(n) {
 }
 function memoryHowtoLines(key) {
   const hard = window.MemoryMatch && MemoryMatch.hardOn ? MemoryMatch.hardOn(key) : true;
+  const peekLine = window.MemoryMatch && MemoryMatch.peekMs && MemoryMatch.peekMs(key) === 2000
+    ? tr("You get 2.0 seconds to see every card. Memorize where each pair is.")
+    : tr("You get 1.5 seconds to see every card. Memorize where each pair is.");
   return [
     tr("The board hides 8 pairs of matching items, face down."),
-    tr("You get 1.5 seconds to see every card. Memorize where each pair is."),
+    peekLine,
     tr("Click or tap two cards. If they show the same item, they stay face up. If they do not match, they flip back."),
     tr("Match every pair and clear the board before 60 seconds run out."),
     hard
@@ -1481,8 +1484,9 @@ function introCard(i, type, mode, go) {
     howtoExample(i),
     h("div", { class: "intro1__chips" }, chips));
   if (i === 4 && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
+    const peekText = MemoryMatch.peekLine ? MemoryMatch.peekLine(session.key, LANG === "es") : MemoryMatch.PEEK_LINE;
     card.insertBefore(h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
-      h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, tr(MemoryMatch.PEEK_LINE))), lines);
+      h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, LANG === "es" ? peekText : tr(peekText))), lines);
   }
   body.append(card);
   const bar = actionBar(body);
@@ -1565,10 +1569,11 @@ function introText(id) {
       : tr("Two puzzles worth 400 and 600 points, {0} seconds each. You get ONE submission each — think before you lock it in.", THINK_SECS)
   }[id];
   if (id === "think" && memoryMatchDay(session.key) && window.MemoryMatch && MemoryMatch.PEEK_LINE) {
-    // The 1.5 s peek is the whole game: call it out above the rules (Luke, Nov 30).
+    // The peek is the whole game: call it out above the rules (Luke, Nov 30). From Dec 27 the peek is 2.0 s.
+    const peekText = MemoryMatch.peekLine ? MemoryMatch.peekLine(session.key, LANG === "es") : MemoryMatch.PEEK_LINE;
     return h("div", { class: "mm-intro" },
       h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
-        h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, tr(MemoryMatch.PEEK_LINE))),
+        h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, LANG === "es" ? peekText : tr(peekText))),
       h("p", { class: "muted" }, t));
   }
   return h("p", { class: "muted" }, typeof t === "string" ? t : t[wordGameFor(session.day).id]);
@@ -3752,11 +3757,9 @@ function thinkFastPerception() {
   if (plan) return thinkFastPart1(plan, earned => runPerceptionGame(plan, earned));
   // Friday 2026-12-25: Path Recall alone, 1,000. Opens on the Path Recall directions card only.
   if (pathDirectionsDay(session && session.key)) return pathDirectionsCard(() => runPerceptionGame(null, 0));
-  // Sunday 2026-12-27: Track the Dot alone, 1,000. Opens on the Track the Dot directions card only.
-  if (dotsDirectionsDay(session && session.key)) return dotsDirectionsCard(() => runPerceptionGame(null, 0));
   return runPerceptionGame(null, 0);
 }
-function dotsDirectionsDay(key) { return key === "2026-12-27"; }
+function dotsDirectionsDay(key) { return false; }
 function dotsDirectionsCard(start) {
   const es = LANG === "es";
   const how = (window.EagleEye && EagleEye.firstHow) ? EagleEye.firstHow(session && session.key, es) : ["Follow the orange dots.", "Tap them when they stop."];
@@ -3919,7 +3922,7 @@ function previewDec24Memory(key) {
   const path = (typeof location !== "undefined" && location.pathname) || "";
   return /[?&]preview=2026-12-24\b/.test(search) || /admin\.html$/i.test(path);
 }
-function memoryDirectionsDay(key) { return key === "2026-12-17" || key === "2026-12-24"; }
+function memoryDirectionsDay(key) { return key === "2026-12-17" || key === "2026-12-24" || key === "2026-12-27"; }
 function memoryDirectionsCard(start) {
   const es = LANG === "es";
   const MM = window.MemoryMatch;
@@ -3927,8 +3930,9 @@ function memoryDirectionsCard(start) {
   const card = h("div", { class: "mm-intro mm-directions howto-card" });
   card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
   if (MM && MM.PEEK_LINE) {
+    const peekText = MM.peekLine ? MM.peekLine(session && session.key, es) : (es && MM.PEEK_LINE_ES ? MM.PEEK_LINE_ES : MM.PEEK_LINE);
     card.append(h("p", { class: "mm-peek-callout", role: "note" }, h("span", { class: "mm-peek-ic", "aria-hidden": "true" }, "👀"), " ",
-      h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es && MM.PEEK_LINE_ES ? MM.PEEK_LINE_ES : tr(MM.PEEK_LINE))));
+      h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es ? peekText : tr(peekText))));
   }
   card.append(howtoList(memoryHowtoLines(session && session.key)));
   body.append(card);
@@ -4020,8 +4024,8 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec24e",
-  EagleEye: "eagle-eye.js?v=dec27a",
+  MemoryMatch: "memory-match.js?v=dec27b",
+  EagleEye: "eagle-eye.js?v=dec27b",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };
