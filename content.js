@@ -3867,38 +3867,38 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-28 draft for Luke: Time Warp, theme "Classic board games reach store shelves".
+    // 2026-12-28 draft for Luke: Time Warp, theme "Famous theme parks open their gates".
 {
  "type": "timeline",
- "theme": "Classic board games reach store shelves",
+ "theme": "Famous theme parks open their gates",
  "events": [
   [
-   "🍬",
-   "Candy Land goes on sale",
-   1949
+   "🏰",
+   "Walt Disney World opens",
+   1971
   ],
   [
-   "🌍",
-   "Risk goes on sale",
-   1959
+   "🌐",
+   "EPCOT Center opens",
+   1982
   ],
   [
-   "🕺",
-   "Twister goes on sale",
-   1966
+   "🎬",
+   "Universal Studios Florida opens",
+   1990
   ],
   [
-   "🔴",
-   "Connect Four goes on sale in the United States",
-   1974
+   "🎢",
+   "Islands of Adventure opens",
+   1999
   ],
   [
-   "🪵",
-   "Jenga goes on sale",
-   1983
+   "🇭🇰",
+   "Hong Kong Disneyland opens",
+   2005
   ]
  ],
- "explain": "Milton Bradley published Candy Land in 1949, from a game Eleanor Abbott made while recovering in a polio ward (Hasbro; The Strong National Museum of Play). Parker Brothers released Risk in the United States in 1959, after Albert Lamorisse's earlier French edition (Hasbro; Wikipedia). Milton Bradley released Twister in 1966 (Hasbro; Wikipedia). Milton Bradley released Connect Four in the United States in 1974 (Hasbro; Wikipedia). Leslie Scott launched Jenga at the 1983 London Toy Fair, and the first sets went on sale that year (Pokonobe Associates; Wikipedia). Parker Brothers' 1935 Monopoly release was already a Time Warp event, so Candy Land opens this timeline."
+ "explain": "Walt Disney World's Magic Kingdom opened in Florida on October 1, 1971 (Walt Disney World; Wikipedia). EPCOT Center opened at Walt Disney World on October 1, 1982 (Walt Disney World; Wikipedia). Universal Studios Florida opened in Orlando on June 7, 1990 (Universal Orlando; Wikipedia). Islands of Adventure opened next door on May 28, 1999 (Universal Orlando; Wikipedia). Hong Kong Disneyland opened on Lantau Island on September 12, 2005 (Hong Kong Disneyland; Wikipedia). Disneyland's 1955 opening was already a Time Warp event, so this timeline starts with Walt Disney World."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -8298,9 +8298,9 @@ window.CONTENT = {
   "A railed platform projecting from an upper floor of a building"
  ],
  [
-  "PENDULUM",
+  "DINOSAUR",
   "definition",
-  "A suspended weight whose regular swinging regulates some clocks"
+  "A prehistoric reptile that lived millions of years ago"
  ]
 ]
   ],
@@ -10415,7 +10415,7 @@ window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"c
 window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"oddOneOut":18};
 // 2026-12-27 locked by Luke: World Rush (Gateway Arch; Blue Lagoon, Grindavik, Iceland), Time Warp ("Iconic food chains open their first store"), Spotlight (Chris Evert, Superman actors pick-all, Johnny Cash), Word Nerd Anagram Rush (THREAD, set 19; 1,000 at 60% raw). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"anagram":19};
-// 2026-12-28 draft for Luke: World Rush (Graceland, Memphis; Great Blue Hole, Belize), Time Warp ("Classic board games reach store shelves"), Spotlight (Tim Duncan, actor and character match, Freddie Mercury), Word Nerd Unscramble (MELODY, FOSSIL, ENCORE, TUNDRA, BALCONY, PENDULUM). Think Fast is Slice It alone, 1,000, with no riddle (scheduled in slice-it.js).
+// 2026-12-28 draft for Luke: World Rush (Graceland, Memphis; Great Blue Hole, Belize), Time Warp ("Famous theme parks open their gates"), Spotlight (Tim Duncan, actor and character match, Freddie Mercury), Word Nerd Unscramble (MELODY, FOSSIL, ENCORE, TUNDRA, BALCONY, DINOSAUR). Think Fast is Slice It alone, 1,000, with no riddle (scheduled in slice-it.js).
 window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"wordFlip":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

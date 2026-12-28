@@ -3476,35 +3476,35 @@ window.CONTENT_ES = {
 
     // 2026-12-28 (draft for Luke).
 {
- "theme": "Juegos de mesa clásicos llegan a las tiendas",
+ "theme": "Famosos parques temáticos abren sus puertas",
  "events": [
   [
    null,
-   "Candy Land sale a la venta",
+   "Walt Disney World abre sus puertas",
    null
   ],
   [
    null,
-   "Risk sale a la venta",
+   "EPCOT Center abre sus puertas",
    null
   ],
   [
    null,
-   "Twister sale a la venta",
+   "Universal Studios Florida abre sus puertas",
    null
   ],
   [
    null,
-   "Connect Four sale a la venta en Estados Unidos",
+   "Islands of Adventure abre sus puertas",
    null
   ],
   [
    null,
-   "Jenga sale a la venta",
+   "Hong Kong Disneyland abre sus puertas",
    null
   ]
  ],
- "explain": "Milton Bradley publicó Candy Land en 1949, a partir de un juego que Eleanor Abbott creó mientras se recuperaba en una sala de polio (Hasbro; The Strong National Museum of Play). Parker Brothers lanzó Risk en Estados Unidos en 1959, después de la edición francesa anterior de Albert Lamorisse (Hasbro; Wikipedia). Milton Bradley lanzó Twister en 1966 (Hasbro; Wikipedia). Milton Bradley lanzó Connect Four en Estados Unidos en 1974 (Hasbro; Wikipedia). Leslie Scott presentó Jenga en la Feria del Juguete de Londres de 1983, y los primeros juegos salieron a la venta ese año (Pokonobe Associates; Wikipedia). El lanzamiento de Monopoly de Parker Brothers en 1935 ya fue un evento de Time Warp, así que Candy Land abre esta línea de tiempo."
+ "explain": "El Magic Kingdom de Walt Disney World abrió en Florida el 1 de octubre de 1971 (Walt Disney World; Wikipedia). EPCOT Center abrió en Walt Disney World el 1 de octubre de 1982 (Walt Disney World; Wikipedia). Universal Studios Florida abrió en Orlando el 7 de junio de 1990 (Universal Orlando; Wikipedia). Islands of Adventure abrió al lado el 28 de mayo de 1999 (Universal Orlando; Wikipedia). Hong Kong Disneyland abrió en la isla de Lantau el 12 de septiembre de 2005 (Hong Kong Disneyland; Wikipedia). La apertura de Disneyland en 1955 ya fue un evento de Time Warp, así que esta línea de tiempo empieza con Walt Disney World."
 }
   ], "sports": [
   null,
@@ -7753,7 +7753,7 @@ window.CONTENT_ES = {
   [["ANCLA","definition","Gancho pesado que evita que un barco se desplace"],["TERCIOPELO","definition","Tela suave con pelo corto y espeso"],["HALCÓN","definition","Ave de presa rápida, a veces entrenada para cazar"],["MOSAICO","definition","Imagen hecha con pequeñas piezas de azulejo o vidrio de colores"],["CIUDADELA","synonym","Fortaleza; plaza fuerte"],["VENTISCA","definition","Tormenta fuerte de nieve con mucho viento"]]
 ,
   // 2026-12-28 (draft for Luke): Unscramble set 17.
-  [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["PÉNDULO","definition","Peso suspendido cuyo balanceo regular regula algunos relojes"]]
+  [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["DINOSAURIO","definition","Reptil prehistórico que vivió hace millones de años"]]
  ],
  "connections": [
   {

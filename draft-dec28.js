@@ -19,15 +19,15 @@
     },
     history: {
       type: "timeline",
-      theme: "Classic board games reach store shelves",
+      theme: "Famous theme parks open their gates",
       events: [
-        ["🍬", "Candy Land goes on sale", 1949],
-        ["🌍", "Risk goes on sale", 1959],
-        ["🕺", "Twister goes on sale", 1966],
-        ["🔴", "Connect Four goes on sale in the United States", 1974],
-        ["🪵", "Jenga goes on sale", 1983]
+        ["🏰", "Walt Disney World opens", 1971],
+        ["🌐", "EPCOT Center opens", 1982],
+        ["🎬", "Universal Studios Florida opens", 1990],
+        ["🎢", "Islands of Adventure opens", 1999],
+        ["🇭🇰", "Hong Kong Disneyland opens", 2005]
       ],
-      explain: "Milton Bradley published Candy Land in 1949, from a game Eleanor Abbott made while recovering in a polio ward (Hasbro; The Strong National Museum of Play). Parker Brothers released Risk in the United States in 1959, after Albert Lamorisse's earlier French edition (Hasbro; Wikipedia). Milton Bradley released Twister in 1966 (Hasbro; Wikipedia). Milton Bradley released Connect Four in the United States in 1974 (Hasbro; Wikipedia). Leslie Scott launched Jenga at the 1983 London Toy Fair, and the first sets went on sale that year (Pokonobe Associates; Wikipedia). Parker Brothers' 1935 Monopoly release was already a Time Warp event, so Candy Land opens this timeline."
+      explain: "Walt Disney World's Magic Kingdom opened in Florida on October 1, 1971 (Walt Disney World; Wikipedia). EPCOT Center opened at Walt Disney World on October 1, 1982 (Walt Disney World; Wikipedia). Universal Studios Florida opened in Orlando on June 7, 1990 (Universal Orlando; Wikipedia). Islands of Adventure opened next door on May 28, 1999 (Universal Orlando; Wikipedia). Hong Kong Disneyland opened on Lantau Island on September 12, 2005 (Hong Kong Disneyland; Wikipedia). Disneyland's 1955 opening was already a Time Warp event, so this timeline starts with Walt Disney World."
     },
     sports: [
       {
@@ -104,7 +104,7 @@
       ["ENCORE", "riddle", "Applause brings me out after the performers seem to have finished"],
       ["TUNDRA", "definition", "A treeless Arctic region where the ground below the surface stays frozen"],
       ["BALCONY", "definition", "A railed platform projecting from an upper floor of a building"],
-      ["PENDULUM", "definition", "A suspended weight whose regular swinging regulates some clocks"]
+      ["DINOSAUR", "definition", "A prehistoric reptile that lived millions of years ago"]
     ]
   };
 
@@ -116,15 +116,15 @@
       ]
     },
     history: {
-      theme: "Juegos de mesa clásicos llegan a las tiendas",
+      theme: "Famosos parques temáticos abren sus puertas",
       events: [
-        [null, "Candy Land sale a la venta", null],
-        [null, "Risk sale a la venta", null],
-        [null, "Twister sale a la venta", null],
-        [null, "Connect Four sale a la venta en Estados Unidos", null],
-        [null, "Jenga sale a la venta", null]
+        [null, "Walt Disney World abre sus puertas", null],
+        [null, "EPCOT Center abre sus puertas", null],
+        [null, "Universal Studios Florida abre sus puertas", null],
+        [null, "Islands of Adventure abre sus puertas", null],
+        [null, "Hong Kong Disneyland abre sus puertas", null]
       ],
-      explain: "Milton Bradley publicó Candy Land en 1949, a partir de un juego que Eleanor Abbott creó mientras se recuperaba en una sala de polio (Hasbro; The Strong National Museum of Play). Parker Brothers lanzó Risk en Estados Unidos en 1959, después de la edición francesa anterior de Albert Lamorisse (Hasbro; Wikipedia). Milton Bradley lanzó Twister en 1966 (Hasbro; Wikipedia). Milton Bradley lanzó Connect Four en Estados Unidos en 1974 (Hasbro; Wikipedia). Leslie Scott presentó Jenga en la Feria del Juguete de Londres de 1983, y los primeros juegos salieron a la venta ese año (Pokonobe Associates; Wikipedia). El lanzamiento de Monopoly de Parker Brothers en 1935 ya fue un evento de Time Warp, así que Candy Land abre esta línea de tiempo."
+      explain: "El Magic Kingdom de Walt Disney World abrió en Florida el 1 de octubre de 1971 (Walt Disney World; Wikipedia). EPCOT Center abrió en Walt Disney World el 1 de octubre de 1982 (Walt Disney World; Wikipedia). Universal Studios Florida abrió en Orlando el 7 de junio de 1990 (Universal Orlando; Wikipedia). Islands of Adventure abrió al lado el 28 de mayo de 1999 (Universal Orlando; Wikipedia). Hong Kong Disneyland abrió en la isla de Lantau el 12 de septiembre de 2005 (Hong Kong Disneyland; Wikipedia). La apertura de Disneyland en 1955 ya fue un evento de Time Warp, así que esta línea de tiempo empieza con Walt Disney World."
     },
     sports: [
       {
@@ -194,7 +194,7 @@
       ["BIS", "riddle", "El aplauso me hace salir cuando los artistas parecen haber terminado"],
       ["TUNDRA", "definition", "Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],
       ["BALCÓN", "definition", "Plataforma con baranda que sobresale de un piso alto de un edificio"],
-      ["PÉNDULO", "definition", "Peso suspendido cuyo balanceo regular regula algunos relojes"]
+      ["DINOSAURIO", "definition", "Reptil prehistórico que vivió hace millones de años"]
     ]
   };
 
