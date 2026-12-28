@@ -49,18 +49,18 @@
         left: [
           "Russell Crowe",
           "Mark Hamill",
-          "Keira Knightley",
+          "Nicolas Cage",
           "Anthony Hopkins"
         ],
         right: [
           "Hannibal Lecter",
-          "Elizabeth Swann",
+          "Benjamin Gates",
           "Maximus Decimus Meridius",
           "Luke Skywalker"
         ],
         pairs: [2, 3, 1, 0],
         hint: HINT_MATCH,
-        explain: "Russell Crowe played Maximus Decimus Meridius in Gladiator (2000). Mark Hamill played Luke Skywalker in the Star Wars films, starting with the original Star Wars in 1977. Keira Knightley played Elizabeth Swann in Pirates of the Caribbean: The Curse of the Black Pearl (2003) and its sequels. Anthony Hopkins played Hannibal Lecter in The Silence of the Lambs (1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
+        explain: "Russell Crowe played Maximus Decimus Meridius in Gladiator (2000). Mark Hamill played Luke Skywalker in the Star Wars films, starting with the original Star Wars in 1977. Nicolas Cage played Benjamin Gates in National Treasure (2004) and its sequel. Anthony Hopkins played Hannibal Lecter in The Silence of the Lambs (1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
       },
       {
         type: "reveal",
@@ -141,17 +141,17 @@
         left: [
           "Russell Crowe",
           "Mark Hamill",
-          "Keira Knightley",
+          "Nicolas Cage",
           "Anthony Hopkins"
         ],
         right: [
           "Hannibal Lecter",
-          "Elizabeth Swann",
+          "Benjamin Gates",
           "Maximus Decimus Meridius",
           "Luke Skywalker"
         ],
         hint: HINT_MATCH,
-        explain: "Russell Crowe interpretó a Maximus Decimus Meridius en Gladiator (Gladiador, 2000). Mark Hamill interpretó a Luke Skywalker en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. Keira Knightley interpretó a Elizabeth Swann en Pirates of the Caribbean: The Curse of the Black Pearl (Piratas del Caribe: La maldición de la Perla Negra, 2003) y sus secuelas. Anthony Hopkins interpretó a Hannibal Lecter en The Silence of the Lambs (El silencio de los inocentes, 1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
+        explain: "Russell Crowe interpretó a Maximus Decimus Meridius en Gladiator (Gladiador, 2000). Mark Hamill interpretó a Luke Skywalker en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. Nicolas Cage interpretó a Benjamin Gates en National Treasure (La búsqueda, 2004) y su secuela. Anthony Hopkins interpretó a Hannibal Lecter en The Silence of the Lambs (El silencio de los inocentes, 1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
       },
       {
         prompt: "Identifica a este cantante por las pistas de su carrera.",

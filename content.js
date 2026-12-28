@@ -7996,12 +7996,12 @@ window.CONTENT = {
   "left": [
    "Russell Crowe",
    "Mark Hamill",
-   "Keira Knightley",
+   "Nicolas Cage",
    "Anthony Hopkins"
   ],
   "right": [
    "Hannibal Lecter",
-   "Elizabeth Swann",
+   "Benjamin Gates",
    "Maximus Decimus Meridius",
    "Luke Skywalker"
   ],
@@ -8015,7 +8015,7 @@ window.CONTENT = {
    "en": "Tap an actor, then the character they play, to pair them.",
    "es": "Toca a un actor y luego a su personaje para emparejarlos."
   },
-  "explain": "Russell Crowe played Maximus Decimus Meridius in Gladiator (2000). Mark Hamill played Luke Skywalker in the Star Wars films, starting with the original Star Wars in 1977. Keira Knightley played Elizabeth Swann in Pirates of the Caribbean: The Curse of the Black Pearl (2003) and its sequels. Anthony Hopkins played Hannibal Lecter in The Silence of the Lambs (1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
+  "explain": "Russell Crowe played Maximus Decimus Meridius in Gladiator (2000). Mark Hamill played Luke Skywalker in the Star Wars films, starting with the original Star Wars in 1977. Nicolas Cage played Benjamin Gates in National Treasure (2004) and its sequel. Anthony Hopkins played Hannibal Lecter in The Silence of the Lambs (1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
  },
  {
   "type": "reveal",
