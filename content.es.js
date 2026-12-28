@@ -6650,6 +6650,7 @@ window.CONTENT_ES = {
   "accept": [
    "Freddie Mercury",
    "Freddy Mercury",
+   "Fred Mercury",
    "Freddie Mercuri",
    "Freddy Mercuri",
    "Farrokh Bulsara",

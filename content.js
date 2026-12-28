@@ -8030,6 +8030,7 @@ window.CONTENT = {
   "accept": [
    "Freddie Mercury",
    "Freddy Mercury",
+   "Fred Mercury",
    "Freddie Mercuri",
    "Freddy Mercuri",
    "Farrokh Bulsara",

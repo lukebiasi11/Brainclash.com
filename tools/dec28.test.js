@@ -82,11 +82,12 @@ t("Spanish preview matches the live Spanish pins and has no riddle", [previewEs.
 const A = live.Answers;
 const freddie = { aliases: set.sports[2].accept, exactOnly: set.sports[2].exactOnly, q: set.sports[2].prompt, person: true, wrong: set.sports[2].wrong };
 t("Freddie Mercury answers: name and close misspellings", ["Freddie Mercury", "freddie mercury", "Freddy Mercury", "Farrokh Bulsara", "Freddie Mercurry"].map(s => !!A.checkAnswer(s, [set.sports[2].answer], freddie)), [true, true, true, true, true]);
+t("fred mercury is accepted for the Freddie Mercury reveal", !!A.checkAnswer("fred mercury", [set.sports[2].answer], freddie), true);
 t("Freddie Mercury accepts the surname and rejects Freddie alone", ["Mercury", "Freddie", "Brian May"].map(s => !!A.checkAnswer(s, [set.sports[2].answer], freddie)), [true, false, false]);
 
 t("index loads the Monday draft after the Sunday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec28.js?v=dec28b") && index.includes("app.js?v=dec28a") && index.includes("think-riddle.js?v=dec28a") && index.includes("eagle-eye.js?v=dec28a") && index.includes("content.js?v=dec28b") && index.includes("slice-it.js?v=dec28a") && index.includes("style.css?v=dec28a") && index.includes("globe-gl.js?v=dec28a") && index.indexOf("draft-dec28.js") > index.indexOf("draft-dec27.js") && index.indexOf("draft-dec28.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec28.js?v=dec28c") && index.includes("app.js?v=dec28a") && index.includes("think-riddle.js?v=dec28a") && index.includes("eagle-eye.js?v=dec28a") && index.includes("content.js?v=dec28c") && index.includes("slice-it.js?v=dec28a") && index.includes("style.css?v=dec28a") && index.includes("globe-gl.js?v=dec28a") && index.indexOf("draft-dec28.js") > index.indexOf("draft-dec27.js") && index.indexOf("draft-dec28.js") < index.indexOf("app.js?");
 })(), true);
 t("Sunday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec27.js?v=dec27b"), true);
 t("live Sunday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-27"\] = \{"worldRush":93,"history":94,"sports":92,"anagram":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
