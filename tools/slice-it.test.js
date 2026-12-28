@@ -7,7 +7,8 @@ let pass = 0, fail = 0;
 const t = (name, got, exp) => { if (JSON.stringify(got) === JSON.stringify(exp)) pass++; else { fail++; console.log("FAIL", name, "->", JSON.stringify(got), "expected", JSON.stringify(exp)); } };
 const ok = (name, cond) => t(name, !!cond, true);
 
-t("only Dec 20 is scheduled", [SI.on("2026-12-20"), SI.on("2026-12-19"), SI.on("2026-12-21"), SI.on(null)], [true, false, false, false]);
+t("Dec 20 and Dec 28 are scheduled", [SI.on("2026-12-20"), SI.on("2026-12-28"), SI.on("2026-12-19"), SI.on("2026-12-21"), SI.on("2026-12-27"), SI.on(null)], [true, true, false, false, false, false]);
+t("Dec 28 rounds add up to 1,000 and keep Dec 20 on 750", [SI.PTS_28.join("+") + "=" + SI.PTS_28.reduce((a, b) => a + b, 0), SI.ptsFor("2026-12-20").join(), SI.shapesFor("2026-12-20") === SI.SHAPES, SI.SHAPES_28.length, SI.SHAPES_28.every((poly, i) => JSON.stringify(poly) !== JSON.stringify(SI.SHAPES[i]))].join(" | "), "200+233+267+300=1000 | 150,175,200,225 | true | 4 | true");
 t("four rounds add up to 750", SI.PTS.join("+") + "=" + SI.PTS.reduce((a, b) => a + b, 0), "150+175+200+225=750");
 t("later rounds are worth at least as much as earlier ones", SI.PTS.every((p, i) => i === 0 || p >= SI.PTS[i - 1]), true);
 t("four shapes", SI.SHAPES.length, 4);
@@ -28,6 +29,10 @@ function bestDev(poly) {
 SI.SHAPES.forEach((poly, i) => {
   ok("shape " + (i + 1) + " has area", SI.polyArea(poly) > 8);
   ok("shape " + (i + 1) + " can be split within 2 of 50/50", bestDev(poly) <= 2);
+});
+SI.SHAPES_28.forEach((poly, i) => {
+  ok("Dec 28 shape " + (i + 1) + " has area", SI.polyArea(poly) > 8);
+  ok("Dec 28 shape " + (i + 1) + " can be split within 2 of 50/50", bestDev(poly) <= 2);
 });
 const ex = SI.splitOf(SI.EXAMPLE.poly, SI.EXAMPLE.a, SI.EXAMPLE.b);
 ok("directions example is a near 50/50 split", ex && Math.abs(ex.p1 - 50) <= 2);
@@ -115,8 +120,8 @@ ok("directions card comes before round 1", /directionsScreen\(\);/.test(src) && 
 ok("unconfirmed cut is a dotted line with no endpoint circles", /"stroke-dasharray": locked \? "" : "3 2"/.test(src) && /stroke: locked \? "#1a1033" : "#f43f5e"/.test(src) && !/svgEl\("circle"/.test(src));
 ok("endpoint and line drag stay wired without visible circles", /if \(da <= 0\.7\) \{ drag = "a"; return; \}/.test(src) && /if \(db <= 0\.7\) \{ drag = "b"; return; \}/.test(src) && /distToSeg\(p, a, b\) <= 0\.55/.test(src));
 ok("pointerUpKeepsOpen stays true until Confirm", SI.pointerUpKeepsOpen({ confirmed: false }) && !SI.pointerUpKeepsOpen({ confirmed: true }));
-ok("index.html loads slice-it.js at dec20g", /slice-it\.js\?v=dec25g/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")) && !/slice-it\.js\?v=dec20f/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")));
-ok("admin.html loads slice-it.js at dec20g", /slice-it\.js\?v=dec25g/.test(fs.readFileSync(path.join(root, "admin.html"), "utf8")) && !/slice-it\.js\?v=dec20f/.test(fs.readFileSync(path.join(root, "admin.html"), "utf8")));
+ok("index.html loads slice-it.js at dec28a", /slice-it\.js\?v=dec28a/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")) && !/slice-it\.js\?v=dec20f/.test(fs.readFileSync(path.join(root, "index.html"), "utf8")));
+ok("admin.html loads slice-it.js at dec28a", /slice-it\.js\?v=dec28a/.test(fs.readFileSync(path.join(root, "admin.html"), "utf8")) && !/slice-it\.js\?v=dec20f/.test(fs.readFileSync(path.join(root, "admin.html"), "utf8")));
 ok("zero-point message says only 50/50 is full points", /Too uneven for points\. Full points need a 50\/50 split\./.test(src) && !/Full points need a split of 50\/50 or 51\/49/.test(src) && !/within 2% of 50/.test(src));
 ok("Spanish zero-point message says only 50/50 is full points", /Too uneven for points\. Full points need a 50\/50 split\.": "Demasiado desigual para sumar puntos\. Los puntos completos piden un corte de 50\/50\./.test(fs.readFileSync(path.join(root, "i18n.js"), "utf8")) && !/50\/50 or 51\/49/.test(fs.readFileSync(path.join(root, "i18n.js"), "utf8")));
 ok("score uses the rounded displayed percentage", /const shown = Math\.round\(p1\);/.test(src) && /const dev = Math\.abs\(shown - 50\);/.test(src));

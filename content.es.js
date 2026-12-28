@@ -1034,6 +1034,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-28 (draft for Luke).
+{
+ "pins": [
+  {
+   "name": "Graceland, Memphis, Tennessee, EE. UU."
+  },
+  {
+   "name": "El Gran Agujero Azul, Belice"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3458,6 +3471,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "Harry y Esther Snyder abrieron el primer In-N-Out Burger en Baldwin Park, California, en 1948 (In-N-Out; Wikipedia). William Rosenberg abrió Dunkin' Donuts en Quincy, Massachusetts, en 1950, después del nombre anterior Open Kettle (Dunkin'; Wikipedia). Glen Bell abrió el primer Taco Bell en Downey, California, en 1962 (Taco Bell; Wikipedia). Dave Thomas abrió el primer Wendy's en Columbus, Ohio, en 1969 (Wendy's; Wikipedia). Steve Ells abrió el primer Chipotle Mexican Grill en Denver, Colorado, en 1993 (Chipotle; Wikipedia). La apertura de McDonald's en San Bernardino en 1940 y la fundación de Starbucks en 1971 ya fueron eventos de Time Warp, así que In-N-Out y Wendy's ocupan esos espacios."
+}
+,
+
+    // 2026-12-28 (draft for Luke).
+{
+ "theme": "Los gigantes de las redes sociales se lanzan",
+ "events": [
+  [
+   null,
+   "Myspace se lanza",
+   null
+  ],
+  [
+   null,
+   "Facebook se lanza",
+   null
+  ],
+  [
+   null,
+   "Twitter se lanza",
+   null
+  ],
+  [
+   null,
+   "Instagram se lanza",
+   null
+  ],
+  [
+   null,
+   "Snapchat se lanza",
+   null
+  ]
+ ],
+ "explain": "Myspace se lanzó en agosto de 2003 (Wikipedia). Facebook se lanzó como TheFacebook para estudiantes de Harvard el 4 de febrero de 2004 (Meta; Wikipedia). Twitter se fundó en marzo de 2006 y se lanzó al público en julio de 2006 (HISTORY; Wikipedia). Instagram se lanzó en la App Store el 6 de octubre de 2010 (Instagram; Wikipedia). Snapchat se lanzó como Picaboo en julio de 2011 y tomó el nombre Snapchat en septiembre de 2011 (Snap Inc.; Wikipedia)."
 }
   ], "sports": [
   null,
@@ -6558,6 +6605,74 @@ window.CONTENT_ES = {
   "explain": "Johnny Cash, nacido J. R. Cash en Kingsland, Arkansas, fue conocido como el Hombre de Negro, grabó \"I Walk the Line\", \"Ring of Fire\" y \"Folsom Prison Blues\", se casó con June Carter y fue incluido en el Salón de la Fama de la Música Country en 1980 (Salón de la Fama de la Música Country; sitio oficial de Johnny Cash; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-28 (draft for Luke).
+[
+ {
+  "q": "Antes de dedicarse al baloncesto en la adolescencia, ¿en qué deporte esperaba competir Tim Duncan?",
+  "options": [
+   "Tenis",
+   "Natación",
+   "Béisbol",
+   "Atletismo"
+  ],
+  "explain": "Tim Duncan creció nadando de forma competitiva en las Islas Vírgenes de EE. UU. y esperaba nadar en los Juegos Olímpicos. El huracán Hugo destruyó en 1989 la única piscina olímpica de la isla, y él se dedicó al baloncesto en la adolescencia (NBA.com; ESPN; Wikipedia)."
+ },
+ {
+  "q": "Relaciona a cada actor con el personaje que interpreta.",
+  "left": [
+   "Russell Crowe",
+   "Mark Hamill",
+   "Nicolas Cage",
+   "Anthony Hopkins"
+  ],
+  "right": [
+   "Hannibal Lecter",
+   "Benjamin Gates",
+   "Maximus Decimus Meridius",
+   "Luke Skywalker"
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Russell Crowe interpretó a Maximus Decimus Meridius en Gladiator (Gladiador, 2000). Mark Hamill interpretó a Luke Skywalker en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. Nicolas Cage interpretó a Benjamin Gates en National Treasure (La búsqueda, 2004) y su secuela. Anthony Hopkins interpretó a Hannibal Lecter en The Silence of the Lambs (El silencio de los inocentes, 1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
+ },
+ {
+  "prompt": "Identifica a este cantante por las pistas de su carrera.",
+  "clues": [
+   "Nacido en Zanzíbar en 1946, aprendió piano en un internado en India y más tarde cantó \"Bicycle Race.\"",
+   "De joven, como estudiante de arte en Inglaterra, se unió a una banda llamada Smile y convenció a sus miembros de cambiarle el nombre.",
+   "Escribió y cantó \"Killer Queen\", \"Somebody to Love\" y \"Don't Stop Me Now.\""
+  ],
+  "answer": "Freddie Mercury",
+  "accept": [
+   "Freddie Mercury",
+   "Freddy Mercury",
+   "Fred Mercury",
+   "Freddie Mercuri",
+   "Freddy Mercuri",
+   "Farrokh Bulsara",
+   "Freddie Mercuryy",
+   "Freddie Mercurry",
+   "Freddie Mercery"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "freddie",
+   "freddy",
+   "brian may",
+   "roger taylor",
+   "john deacon",
+   "david bowie",
+   "elton john",
+   "bicycle race",
+   "killer queen"
+  ],
+  "explain": "Freddie Mercury, nacido Farrokh Bulsara en Zanzíbar en 1946, aprendió piano en un internado en India, se unió a la banda Smile en Inglaterra y convenció a los demás de cambiarle el nombre, y escribió y cantó \"Bicycle Race\", \"Killer Queen\", \"Somebody to Love\" y \"Don't Stop Me Now\" (sitio oficial de Queen; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -7636,6 +7751,9 @@ window.CONTENT_ES = {
   [["COHETE","riddle","Deja una estela de fuego al despegar"],["HONESTO","riddle","No maquilla los hechos"],["TÍMIDO","riddle","Se queda atrás, sin dar el primer paso"],["PIANO","riddle","Ochenta y ocho piezas en blanco y negro"],["CAÑÓN","riddle","Tallado durante millones de años"],["VELOZ","riddle","Parpadeas y ya pasó"]],
   // 2026-12-23 (locked by Luke): Unscramble set 16.
   [["ANCLA","definition","Gancho pesado que evita que un barco se desplace"],["TERCIOPELO","definition","Tela suave con pelo corto y espeso"],["HALCÓN","definition","Ave de presa rápida, a veces entrenada para cazar"],["MOSAICO","definition","Imagen hecha con pequeñas piezas de azulejo o vidrio de colores"],["CIUDADELA","synonym","Fortaleza; plaza fuerte"],["VENTISCA","definition","Tormenta fuerte de nieve con mucho viento"]]
+,
+  // 2026-12-28 (draft for Luke): Unscramble set 17.
+  [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["DINOSAURIO","definition","Reptil prehistórico que vivió hace millones de años"]]
  ],
  "connections": [
   {

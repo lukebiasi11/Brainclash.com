@@ -64,7 +64,7 @@ float a=clamp((1.-sqrt(r2))*c.z+.5,0.,1.);gl_FragColor=vec4(col*a,a);}`;
   if (!setupGL()) return null;
   let api_stats, tex = gl.createTexture(); let ready = false, big = false, W = 1, H = 1, dpr = 1;
   function load(src, cb) {
-    const img = new Image(); img.onload = () => {
+    const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => {
       gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);

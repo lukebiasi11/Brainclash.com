@@ -88,7 +88,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27") return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -511,6 +511,8 @@ function baseDailySet(dayKey) {
   applyDraftDec26(dayKey, set);
   // Sunday 2026-12-27 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-27 and admin.html.
   applyDraftDec27(dayKey, set);
+  // Monday 2026-12-28 draft. Live play reads the pinned set. ?preview=2026-12-28 and admin.html overlay the same draft.
+  applyDraftDec28(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -622,6 +624,21 @@ function applyDraftDec27(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-27");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-27");
   set.anagram = stampDraft(D.en.anagram, null, "2026-12-27");
+  return set;
+}
+function draftDec28On(dayKey) {
+  if (dayKey !== "2026-12-28" || typeof window === "undefined" || !window.DRAFT_DEC28) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-28\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec28(dayKey, set) {
+  if (!draftDec28On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC28;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-28");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-28");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-28");
+  set.wordFlip = stampDraft(D.en.wordFlip, D.es.wordFlip, "2026-12-28");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1586,7 +1603,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key) || i === 4 && dotsDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key) || i === 4 && dotsDirectionsDay(session.key) || i === 4 && sliceDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only: skip=part1, or only=slot5, opens Slice It / Crowd Guess on that game's own directions card.
   if (i === 4 && PREVIEW_KEY && (crowdGuessDay(session.key) || sliceItDay(session.key)) && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
@@ -4025,7 +4042,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec27b",
-  EagleEye: "eagle-eye.js?v=dec27b",
+  EagleEye: "eagle-eye.js?v=dec28a",
   CityStreet: "city-street.js?v=dec8b",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };
@@ -4071,10 +4088,12 @@ function runSlot5(kind) {
   if (kind === "tap") return thinkFastReaction();
   if (kind === "eagle") return thinkFastPerception();
 }
+function sliceDirectionsDay(key) { return key === "2026-12-28"; }
 function thinkFastSliceIt() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
   if (plan && PREVIEW_KEY && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) return runSliceGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runSliceGame(plan, earned));
+  // Monday 2026-12-28: Slice It alone, 1,000. Opens on the Slice It directions card only.
   return runSliceGame(null, 0);
 }
 function runSliceGame(plan, riddleEarned) {
