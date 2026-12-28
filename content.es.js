@@ -3476,35 +3476,35 @@ window.CONTENT_ES = {
 
     // 2026-12-28 (draft for Luke).
 {
- "theme": "Famosos parques temáticos abren sus puertas",
+ "theme": "Los gigantes de las redes sociales se lanzan",
  "events": [
   [
    null,
-   "Walt Disney World abre sus puertas",
+   "Myspace se lanza",
    null
   ],
   [
    null,
-   "EPCOT Center abre sus puertas",
+   "Facebook se lanza",
    null
   ],
   [
    null,
-   "Universal Studios Florida abre sus puertas",
+   "Twitter se lanza",
    null
   ],
   [
    null,
-   "Islands of Adventure abre sus puertas",
+   "Instagram se lanza",
    null
   ],
   [
    null,
-   "Hong Kong Disneyland abre sus puertas",
+   "Snapchat se lanza",
    null
   ]
  ],
- "explain": "El Magic Kingdom de Walt Disney World abrió en Florida el 1 de octubre de 1971 (Walt Disney World; Wikipedia). EPCOT Center abrió en Walt Disney World el 1 de octubre de 1982 (Walt Disney World; Wikipedia). Universal Studios Florida abrió en Orlando el 7 de junio de 1990 (Universal Orlando; Wikipedia). Islands of Adventure abrió al lado el 28 de mayo de 1999 (Universal Orlando; Wikipedia). Hong Kong Disneyland abrió en la isla de Lantau el 12 de septiembre de 2005 (Hong Kong Disneyland; Wikipedia). La apertura de Disneyland en 1955 ya fue un evento de Time Warp, así que esta línea de tiempo empieza con Walt Disney World."
+ "explain": "Myspace se lanzó en agosto de 2003 (Wikipedia). Facebook se lanzó como TheFacebook para estudiantes de Harvard el 4 de febrero de 2004 (Meta; Wikipedia). Twitter se fundó en marzo de 2006 y se lanzó al público en julio de 2006 (HISTORY; Wikipedia). Instagram se lanzó en la App Store el 6 de octubre de 2010 (Instagram; Wikipedia). Snapchat se lanzó como Picaboo en julio de 2011 y tomó el nombre Snapchat en septiembre de 2011 (Snap Inc.; Wikipedia)."
 }
   ], "sports": [
   null,

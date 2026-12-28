@@ -48,7 +48,7 @@ const set = live.BCDaily.getDailySet(D);
 const previewSet = preview.BCDaily.getDailySet(D);
 t("live Monday pins", set.worldRush.pins.map(p => p.name + "@" + p.lat + "," + p.lon).join(" | "), "Graceland, Memphis, Tennessee, USA@35.0459,-90.0229 | Great Blue Hole, Belize@17.31528,-87.53444");
 t("preview Monday matches the live pins", previewSet.worldRush.pins.map(p => p.name).join(" | "), set.worldRush.pins.map(p => p.name).join(" | "));
-t("live timeline years and theme", [set.history.theme, set.history.events.map(e => e[2]).join(), set.history.events.map(e => e[1]).join(" | ")].join(" || "), "Famous theme parks open their gates || 1971,1982,1990,1999,2005 || Walt Disney World opens | EPCOT Center opens | Universal Studios Florida opens | Islands of Adventure opens | Hong Kong Disneyland opens");
+t("live timeline years and theme", [set.history.theme, set.history.events.map(e => e[2]).join(), set.history.events.map(e => e[1]).join(" | ")].join(" || "), "Social media giants launch || 2003,2004,2006,2010,2011 || Myspace launches | Facebook launches | Twitter launches | Instagram launches | Snapchat launches");
 t("live Time Warp scores a perfect stored order at 1,000", live.DGScore.timelineScore(set.history.events, [0, 1, 2, 3, 4], 1000).pts, 1000);
 t("live timeline years strictly increase", set.history.events.every((e, i, all) => i === 0 || e[2] > all[i - 1][2]), true);
 t("Monday Time Warp is not TV, food chains, movies, albums, Christmas, snacks, consoles, or board games", /TV|food chain|hits theaters|album|Christmas|snack|console|board game/i.test(set.history.theme), false);
@@ -67,15 +67,15 @@ t("Unscramble words are unused earlier racks and each hint is a permutation sour
 })(), "true | true | true");
 t("live Monday Think Fast is Slice It alone for 1,000, with no riddle", [live.ThinkRiddle.on(D), live.ThinkRiddle.plan(D, "en"), live.ThinkRiddle.gamePts(D), live.EagleEye.on(D), live.EagleEye.specFor(D), live.MemoryMatch.on(D), live.SliceIt.on(D), live.SliceIt.ptsFor(D).join("+"), live.ReactionTap.on(D), live.RuleBreaker.on(D)].join(" | "), "false |  | 1000 | false |  | false | true | 200+233+267+300 | false | false");
 t("preview and admin Monday also have no riddle and Slice It alone", [preview.ThinkRiddle.on(D), preview.ThinkRiddle.plan(D, "en"), preview.EagleEye.on(D), preview.SliceIt.on(D), preview.MemoryMatch.on(D), admin.ThinkRiddle.on(D), admin.EagleEye.on(D), admin.SliceIt.on(D), admin.BCDaily.getDailySet(D).worldRush.pins[0].name].join(" | "), "false |  | false | true | false | false | false | true | Graceland, Memphis, Tennessee, USA");
-t("Monday draft is unapproved and matches the live pins and theme", [preview.DRAFT_DEC28.approved, preview.DRAFT_DEC28.en.worldRush.pins[0].name, preview.DRAFT_DEC28.en.worldRush.pins[1].name, preview.DRAFT_DEC28.en.history.theme, preview.DRAFT_DEC28.en.wordFlip.map(w => w[0]).join(",")].join(" | "), "false | Graceland, Memphis, Tennessee, USA | Great Blue Hole, Belize | Famous theme parks open their gates | MELODY,FOSSIL,ENCORE,TUNDRA,BALCONY,DINOSAUR");
+t("Monday draft is unapproved and matches the live pins and theme", [preview.DRAFT_DEC28.approved, preview.DRAFT_DEC28.en.worldRush.pins[0].name, preview.DRAFT_DEC28.en.worldRush.pins[1].name, preview.DRAFT_DEC28.en.history.theme, preview.DRAFT_DEC28.en.wordFlip.map(w => w[0]).join(",")].join(" | "), "false | Graceland, Memphis, Tennessee, USA | Great Blue Hole, Belize | Social media giants launch | MELODY,FOSSIL,ENCORE,TUNDRA,BALCONY,DINOSAUR");
 t("content.js pins Monday", /DAY_OVERRIDES\["2026-12-28"\] = \{"worldRush":94,"history":95,"sports":93,"wordFlip":17\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
 t("Monday opens on the Slice It directions card only", /function sliceDirectionsDay\(key\) \{ return key === "2026-12-28"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /sliceDirectionsDay\(session\.key\)/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("Dec 20 Slice It shapes stay on Dec 20", [live.SliceIt.on("2026-12-20"), JSON.stringify(live.SliceIt.shapesFor("2026-12-20")) === JSON.stringify(live.SliceIt.SHAPES), live.SliceIt.SHAPES_28.every((poly, i) => JSON.stringify(poly) !== JSON.stringify(live.SliceIt.SHAPES[i]))].join(" | "), "true | true | true");
 t("Sunday Memory Match directions stay Sunday", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 
 const setEs = liveEs.BCDaily.getDailySet(D);
-t("Spanish live pins, theme, Spotlight, and Slice It", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options[setEs.sports[0].a], setEs.sports[2].answer, liveEs.ThinkRiddle.on(D), liveEs.SliceIt.on(D)].join(" | "), "Graceland, Memphis, Tennessee, EE. UU. | El Gran Agujero Azul, Belice | Famosos parques temáticos abren sus puertas | Antes de dedicarse al baloncesto en la adolescencia, ¿en qué deporte esperaba competir Tim Duncan? | Natación | Freddie Mercury | false | true");
-t("Spanish live keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "35.0459 | -87.53444 | 1971,1982,1990,1999,2005");
+t("Spanish live pins, theme, Spotlight, and Slice It", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options[setEs.sports[0].a], setEs.sports[2].answer, liveEs.ThinkRiddle.on(D), liveEs.SliceIt.on(D)].join(" | "), "Graceland, Memphis, Tennessee, EE. UU. | El Gran Agujero Azul, Belice | Los gigantes de las redes sociales se lanzan | Antes de dedicarse al baloncesto en la adolescencia, ¿en qué deporte esperaba competir Tim Duncan? | Natación | Freddie Mercury | false | true");
+t("Spanish live keeps English pin coordinates and timeline years", [setEs.worldRush.pins[0].lat, setEs.worldRush.pins[1].lon, setEs.history.events.map(e => e[2]).join()].join(" | "), "35.0459 | -87.53444 | 2003,2004,2006,2010,2011");
 t("Spanish Unscramble word 6 is DINOSAURIO and the English clue never names DINOSAUR", [setEs.wordFlip[5][0], /dinosaur/i.test(set.wordFlip[5][2]), /dinosaurio/i.test(setEs.wordFlip[5][2])].join(" | "), "DINOSAURIO | false | false");
 t("Spanish Freddie Mercury clues never name Freddie or Mercury", [setEs.sports[2].prompt].concat(setEs.sports[2].clues).some(s => /\bfreddie\b|\bfreddy\b|\bmercury\b/i.test(s)), false);
 t("Spanish preview matches the live Spanish pins and has no riddle", [previewEs.BCDaily.getDailySet(D).worldRush.pins[0].name, previewEs.BCDaily.getDailySet(D).worldRush.pins[1].name, previewEs.ThinkRiddle.on(D), previewEs.SliceIt.on(D), previewEs.MemoryMatch.on(D)].join(" | "), "Graceland, Memphis, Tennessee, EE. UU. | El Gran Agujero Azul, Belice | false | true | false");
@@ -88,7 +88,7 @@ t("Freddie Mercury accepts the surname and rejects Freddie alone", ["Mercury", "
 
 t("index loads the Monday draft after the Sunday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec28.js?v=dec28d") && index.includes("app.js?v=dec28a") && index.includes("think-riddle.js?v=dec28a") && index.includes("eagle-eye.js?v=dec28a") && index.includes("content.js?v=dec28d") && index.includes("slice-it.js?v=dec28a") && index.includes("style.css?v=dec28a") && index.includes("globe-gl.js?v=dec28a") && index.indexOf("draft-dec28.js") > index.indexOf("draft-dec27.js") && index.indexOf("draft-dec28.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec28.js?v=dec28e") && index.includes("app.js?v=dec28a") && index.includes("think-riddle.js?v=dec28a") && index.includes("eagle-eye.js?v=dec28a") && index.includes("content.js?v=dec28e") && index.includes("slice-it.js?v=dec28a") && index.includes("style.css?v=dec28a") && index.includes("globe-gl.js?v=dec28a") && index.indexOf("draft-dec28.js") > index.indexOf("draft-dec27.js") && index.indexOf("draft-dec28.js") < index.indexOf("app.js?");
 })(), true);
 t("Sunday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec27.js?v=dec27b"), true);
 t("live Sunday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-27"\] = \{"worldRush":93,"history":94,"sports":92,"anagram":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
@@ -114,12 +114,15 @@ t("Monday pins stay 300 km from Sunday's pins", (() => {
   for (const p of sun) for (const q of set.worldRush.pins) if (hav(p.lat, p.lon, q.lat, q.lon) < 300) bad.push(p.name + " / " + q.name);
   return bad;
 })(), []);
-t("live timeline events are not in the archive used list", set.history.events.every(e => {
+t("live timeline events are not in the archive used list, except Luke's requested social launches", set.history.events.every(e => {
   const key = live.FallbackDay.norm(e[1]);
+  const allowed = ["myspacelaunches", "facebooklaunches", "twitterlaunches", "instagramlaunches", "snapchatlaunches"];
+  if (allowed.indexOf(key) >= 0) return true;
   return live.RESERVE_USED.events.indexOf(key) < 0 && live.RESERVE_USED.events.indexOf(e[2] + "|" + key.slice(0, 18)) < 0;
 }), true);
-t("Monday Time Warp events never appeared on an earlier live timeline", (() => {
-  const names = set.history.events.map(e => live.FallbackDay.norm(e[1]));
+t("Monday Time Warp events never appeared on an earlier live timeline, except Luke's requested social launches", (() => {
+  const allowed = ["myspacelaunches", "facebooklaunches", "twitterlaunches", "instagramlaunches", "snapchatlaunches"];
+  const names = set.history.events.map(e => live.FallbackDay.norm(e[1])).filter(n => allowed.indexOf(n) < 0);
   for (let i = 0; i < 95; i++) {
     const h = live.CONTENT.history[i];
     const evs = [].concat(h.events || [], (h.r1 && h.r1.events) || [], (h.r2 && h.r2.events) || []);

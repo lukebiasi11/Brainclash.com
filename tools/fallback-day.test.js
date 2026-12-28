@@ -228,7 +228,7 @@ t("Dec 29 to Jan 2 Think Fast part 1 never repeats yesterday", (() => { const pa
   t("a Rule Breaker day is native: no fallback Think Fast, no hidden part-2 game, thinkFast list untouched", [sb.FallbackDay.think("2026-12-29"), sb.FallbackDay.game("2026-12-29"), sb.BCDaily.getDailySet("2026-12-29").thinkFast.length > 0], [null, null, true]);
   const nxt = sb.ThinkRiddle.plan("2026-12-30", "en"), prv = sb.ThinkRiddle.plan("2026-12-16", "en");
   t("days either side of a Rule Breaker day still get a 250 + 750 fallback day", [prv.riddlePts, prv.gamePts, nxt.riddlePts, nxt.gamePts], [250, 750, 250, 750]);
-  t("Dec 29 WR, TW and Spotlight still come from the fallback, and Dec 28 stays the draft Graceland set", [!!sb.BCDaily.getDailySet("2026-12-29").history.__rid || sb.BCDaily.getDailySet("2026-12-29").history.theme !== "Famous theme parks open their gates", sb.BCDaily.getDailySet("2026-12-28").worldRush.pins[0].name], [true, "Graceland, Memphis, Tennessee, USA"]);
+  t("Dec 29 WR, TW and Spotlight still come from the fallback, and Dec 28 stays the draft Graceland set", [!!sb.BCDaily.getDailySet("2026-12-29").history.__rid || sb.BCDaily.getDailySet("2026-12-29").history.theme !== "Social media giants launch", sb.BCDaily.getDailySet("2026-12-28").worldRush.pins[0].name], [true, "Graceland, Memphis, Tennessee, USA"]);
 }
 // Reserve out: the fallback still never uses old-pool content
 {
