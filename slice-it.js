@@ -20,10 +20,12 @@
    A line that does not split the shape scores 0 for that round. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-12-20"];
+  const DAYS = ["2026-12-20", "2026-12-28"];
   const NAME = "Slice It";
   const PTS = [150, 175, 200, 225];
+  const PTS_28 = [200, 233, 267, 300];
   const CAP = 750;
+  const CAP_28 = 1000;
   const LEVELS = ["Easy", "Medium", "Hard", "Expert"];
   const LEVELS_ES = ["Fácil", "Media", "Difícil", "Experta"];
   // Round 1 stays the notched opener. Rounds 2–4 are more irregular or concave
@@ -35,6 +37,16 @@
     [[0.35, 0.4], [6.55, 0.5], [6.6, 1.85], [3.05, 1.7], [2.85, 3.55], [5.15, 3.7], [6.5, 5.5], [1.9, 5.5], [0.3, 4.35], [1.7, 3.55], [0.4, 2.2]],
     [[0.4, 5.35], [0.3, 2.7], [1.7, 3.2], [1.35, 0.35], [3.05, 1.9], [4.55, 0.25], [4.2, 2.05], [6.65, 0.85], [5.4, 2.85], [6.55, 4.15], [4.55, 4.05], [5.15, 5.45], [3.15, 4.55], [2.35, 5.5], [1.45, 4.25]]
   ];
+  // Monday 2026-12-28 standalone shapes. Distinct from the Dec 20 set, which stays on 2026-12-20.
+  const SHAPES_28 = [
+    [[0.45, 1.15], [2.05, 0.35], [4.85, 0.4], [6.45, 1.35], [6.35, 2.55], [4.55, 2.15], [4.85, 3.85], [6.4, 4.55], [4.7, 5.45], [2.15, 5.4], [0.4, 4.35], [1.55, 3.15], [0.35, 2.35]],
+    [[0.35, 0.55], [3.15, 0.3], [3.35, 1.85], [6.55, 1.55], [6.45, 3.15], [4.15, 2.95], [4.55, 5.45], [2.05, 5.5], [2.25, 3.55], [0.4, 3.75], [0.55, 2.15]],
+    [[0.4, 0.4], [6.5, 0.55], [6.35, 2.05], [3.55, 1.85], [3.75, 3.35], [6.45, 3.55], [6.3, 5.45], [2.55, 5.4], [2.75, 3.85], [0.45, 4.05], [0.55, 2.35], [2.35, 2.15], [2.15, 1.15]],
+    [[0.5, 2.85], [1.55, 0.4], [2.85, 1.85], [3.55, 0.3], [4.35, 1.95], [6.45, 0.55], [5.35, 2.65], [6.55, 3.85], [4.55, 3.55], [4.85, 5.45], [3.15, 4.15], [1.85, 5.5], [1.95, 3.65], [0.35, 4.35]]
+  ];
+  function shapesFor(key) { return key === "2026-12-28" ? SHAPES_28 : SHAPES; }
+  function ptsFor(key) { return key === "2026-12-28" ? PTS_28 : PTS; }
+  function capFor(key) { return key === "2026-12-28" ? CAP_28 : CAP; }
   // Worked example only. Not one of the four scored shapes.
   const EXAMPLE = {
     poly: [[0.6, 1.5], [3.0, 0.4], [5.4, 1.3], [4.9, 3.8], [2.2, 4.4], [0.4, 3.0]],
@@ -138,12 +150,15 @@
     const tr = env.tr || (s => s);
     const es = !!(env.lang === "es" || (typeof document !== "undefined" && document.documentElement && document.documentElement.lang === "es"));
     const levels = es ? LEVELS_ES : LEVELS;
-    const cap = Number(env.gamePts) > 0 ? Math.round(env.gamePts) : CAP;
-    const scale = cap / CAP;
-    const roundPts = PTS.map(p => Math.round(p * scale));
+    const dayPts = ptsFor(env.day);
+    const dayCap = capFor(env.day);
+    const dayShapes = shapesFor(env.day);
+    const cap = Number(env.gamePts) > 0 ? Math.round(env.gamePts) : dayCap;
+    const scale = cap / dayCap;
+    const roundPts = dayPts.map(p => Math.round(p * scale));
     const drift = cap - roundPts.reduce((a, b) => a + b, 0);
     roundPts[roundPts.length - 1] += drift;
-    const rounds = SHAPES.length;
+    const rounds = dayShapes.length;
 
     return new Promise(resolve => {
       let round = 0, total = 0;
@@ -176,7 +191,7 @@
       };
 
       const roundScreen = () => {
-        const poly = SHAPES[round];
+        const poly = dayShapes[round];
         const body = env.screen("🧠 " + tr("Think Fast"), tr("Round {0} of {1} · {2} · {3} pts", round + 1, rounds, tr(levels[round]), roundPts[round]));
         body.classList.add("si-live");
         const playBox = node("div", "si-play");
@@ -346,8 +361,8 @@
   }
 
   const api = {
-    DAYS: DAYS, NAME: NAME, PTS: PTS, CAP: CAP, SHAPES: SHAPES, EXAMPLE: EXAMPLE, MIN_LEN: MIN_LEN,
-    on: on, polyArea: polyArea, clipHalf: clipHalf, splitOf: splitOf, scoreSplit: scoreSplit, scoreCut: scoreCut,
+    DAYS: DAYS, NAME: NAME, PTS: PTS, PTS_28: PTS_28, CAP: CAP, CAP_28: CAP_28, SHAPES: SHAPES, SHAPES_28: SHAPES_28, EXAMPLE: EXAMPLE, MIN_LEN: MIN_LEN,
+    on: on, shapesFor: shapesFor, ptsFor: ptsFor, capFor: capFor, polyArea: polyArea, clipHalf: clipHalf, splitOf: splitOf, scoreSplit: scoreSplit, scoreCut: scoreCut,
     pointerUpKeepsOpen: pointerUpKeepsOpen, run: run
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -1742,6 +1742,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-28 draft for Luke: Graceland, Memphis, Tennessee, USA; Great Blue Hole, Belize.
+{
+ "pins": [
+  {
+   "name": "Graceland, Memphis, Tennessee, USA",
+   "lat": 35.0459,
+   "lon": -90.0229
+  },
+  {
+   "name": "Great Blue Hole, Belize",
+   "lat": 17.31528,
+   "lon": -87.53444
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3847,6 +3864,41 @@ window.CONTENT = {
   ]
  ],
  "explain": "Harry and Esther Snyder opened the first In-N-Out Burger in Baldwin Park, California, in 1948 (In-N-Out; Wikipedia). William Rosenberg opened Dunkin' Donuts in Quincy, Massachusetts, in 1950, after the shop's earlier Open Kettle name (Dunkin'; Wikipedia). Glen Bell opened the first Taco Bell in Downey, California, in 1962 (Taco Bell; Wikipedia). Dave Thomas opened the first Wendy's in Columbus, Ohio, in 1969 (Wendy's; Wikipedia). Steve Ells opened the first Chipotle Mexican Grill in Denver, Colorado, in 1993 (Chipotle; Wikipedia). McDonald's 1940 San Bernardino opening and Starbucks' 1971 founding were already Time Warp events, so In-N-Out and Wendy's take those slots."
+}
+,
+
+    // 2026-12-28 draft for Luke: Time Warp, theme "Classic board games reach store shelves".
+{
+ "type": "timeline",
+ "theme": "Classic board games reach store shelves",
+ "events": [
+  [
+   "🍬",
+   "Candy Land goes on sale",
+   1949
+  ],
+  [
+   "🌍",
+   "Risk goes on sale",
+   1959
+  ],
+  [
+   "🕺",
+   "Twister goes on sale",
+   1966
+  ],
+  [
+   "🔴",
+   "Connect Four goes on sale in the United States",
+   1974
+  ],
+  [
+   "🪵",
+   "Jenga goes on sale",
+   1983
+  ]
+ ],
+ "explain": "Milton Bradley published Candy Land in 1949, from a game Eleanor Abbott made while recovering in a polio ward (Hasbro; The Strong National Museum of Play). Parker Brothers released Risk in the United States in 1959, after Albert Lamorisse's earlier French edition (Hasbro; Wikipedia). Milton Bradley released Twister in 1966 (Hasbro; Wikipedia). Milton Bradley released Connect Four in the United States in 1974 (Hasbro; Wikipedia). Leslie Scott launched Jenga at the 1983 London Toy Fair, and the first sets went on sale that year (Pokonobe Associates; Wikipedia). Parker Brothers' 1935 Monopoly release was already a Time Warp event, so Candy Land opens this timeline."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -7921,6 +7973,85 @@ window.CONTENT = {
   "explain": "Johnny Cash, born J. R. Cash in Kingsland, Arkansas, became known as the Man in Black, recorded \"I Walk the Line,\" \"Ring of Fire,\" and \"Folsom Prison Blues,\" married June Carter, and was inducted into the Country Music Hall of Fame in 1980 (Country Music Hall of Fame; Johnny Cash official site; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-28 draft for Luke: Spotlight. Q1 Tim Duncan swimming multiple choice. Q2 actor and character match. Q3 Freddie Mercury reveal. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "Before turning to basketball as a teenager, Tim Duncan hoped to compete in which sport?",
+  "options": [
+   "Tennis",
+   "Swimming",
+   "Baseball",
+   "Track and field"
+  ],
+  "a": 1,
+  "explain": "Tim Duncan grew up swimming competitively in the U.S. Virgin Islands and hoped to swim in the Olympics. Hurricane Hugo destroyed the island's only Olympic-size pool in 1989, and he turned to basketball as a teenager (NBA.com; ESPN; Wikipedia)."
+ },
+ {
+  "type": "match",
+  "kind": "actor",
+  "q": "Match each actor to the character they play.",
+  "left": [
+   "Russell Crowe",
+   "Mark Hamill",
+   "Keira Knightley",
+   "Anthony Hopkins"
+  ],
+  "right": [
+   "Hannibal Lecter",
+   "Elizabeth Swann",
+   "Maximus Decimus Meridius",
+   "Luke Skywalker"
+  ],
+  "pairs": [
+   2,
+   3,
+   1,
+   0
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Russell Crowe played Maximus Decimus Meridius in Gladiator (2000). Mark Hamill played Luke Skywalker in the Star Wars films, starting with the original Star Wars in 1977. Keira Knightley played Elizabeth Swann in Pirates of the Caribbean: The Curse of the Black Pearl (2003) and its sequels. Anthony Hopkins played Hannibal Lecter in The Silence of the Lambs (1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this singer from his career clues.",
+  "clues": [
+   "Born in Zanzibar in 1946, he learned piano at boarding school in India and later sang \"Bicycle Race.\"",
+   "As a young art student in England, he joined a band called Smile and persuaded its members to rename it.",
+   "He wrote and sang \"Killer Queen,\" \"Somebody to Love,\" and \"Don't Stop Me Now.\""
+  ],
+  "answer": "Freddie Mercury",
+  "accept": [
+   "Freddie Mercury",
+   "Freddy Mercury",
+   "Freddie Mercuri",
+   "Freddy Mercuri",
+   "Farrokh Bulsara",
+   "Freddie Mercuryy",
+   "Freddie Mercurry",
+   "Freddie Mercery"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "freddie",
+   "freddy",
+   "brian may",
+   "roger taylor",
+   "john deacon",
+   "david bowie",
+   "elton john",
+   "bicycle race",
+   "killer queen"
+  ],
+  "explain": "Freddie Mercury, born Farrokh Bulsara in Zanzibar in 1946, learned piano at boarding school in India, joined the band Smile in England and persuaded the others to rename it, and wrote and sang \"Bicycle Race,\" \"Killer Queen,\" \"Somebody to Love,\" and \"Don't Stop Me Now\" (Queen official site; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8135,6 +8266,40 @@ window.CONTENT = {
   "BLIZZARD",
   "definition",
   "A severe snowstorm with strong wind"
+ ]
+]
+,
+    // 2026-12-28 draft for Luke: Unscramble set 17.
+[
+ [
+  "MELODY",
+  "synonym",
+  "A tune; a succession of musical notes"
+ ],
+ [
+  "FOSSIL",
+  "definition",
+  "Preserved remains or traces of an organism from a past geological age"
+ ],
+ [
+  "ENCORE",
+  "riddle",
+  "Applause brings me out after the performers seem to have finished"
+ ],
+ [
+  "TUNDRA",
+  "definition",
+  "A treeless Arctic region where the ground below the surface stays frozen"
+ ],
+ [
+  "BALCONY",
+  "definition",
+  "A railed platform projecting from an upper floor of a building"
+ ],
+ [
+  "PENDULUM",
+  "definition",
+  "A suspended weight whose regular swinging regulates some clocks"
  ]
 ]
   ],
@@ -10249,6 +10414,8 @@ window.DAY_OVERRIDES["2026-12-25"] = {"worldRush":91,"history":92,"sports":90,"c
 window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"oddOneOut":18};
 // 2026-12-27 locked by Luke: World Rush (Gateway Arch; Blue Lagoon, Grindavik, Iceland), Time Warp ("Iconic food chains open their first store"), Spotlight (Chris Evert, Superman actors pick-all, Johnny Cash), Word Nerd Anagram Rush (THREAD, set 19; 1,000 at 60% raw). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"anagram":19};
+// 2026-12-28 draft for Luke: World Rush (Graceland, Memphis; Great Blue Hole, Belize), Time Warp ("Classic board games reach store shelves"), Spotlight (Tim Duncan, actor and character match, Freddie Mercury), Word Nerd Unscramble (MELODY, FOSSIL, ENCORE, TUNDRA, BALCONY, PENDULUM). Think Fast is Slice It alone, 1,000, with no riddle (scheduled in slice-it.js).
+window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"wordFlip":17};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

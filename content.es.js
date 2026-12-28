@@ -1034,6 +1034,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-28 (draft for Luke).
+{
+ "pins": [
+  {
+   "name": "Graceland, Memphis, Tennessee, EE. UU."
+  },
+  {
+   "name": "El Gran Agujero Azul, Belice"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3458,6 +3471,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "Harry y Esther Snyder abrieron el primer In-N-Out Burger en Baldwin Park, California, en 1948 (In-N-Out; Wikipedia). William Rosenberg abrió Dunkin' Donuts en Quincy, Massachusetts, en 1950, después del nombre anterior Open Kettle (Dunkin'; Wikipedia). Glen Bell abrió el primer Taco Bell en Downey, California, en 1962 (Taco Bell; Wikipedia). Dave Thomas abrió el primer Wendy's en Columbus, Ohio, en 1969 (Wendy's; Wikipedia). Steve Ells abrió el primer Chipotle Mexican Grill en Denver, Colorado, en 1993 (Chipotle; Wikipedia). La apertura de McDonald's en San Bernardino en 1940 y la fundación de Starbucks en 1971 ya fueron eventos de Time Warp, así que In-N-Out y Wendy's ocupan esos espacios."
+}
+,
+
+    // 2026-12-28 (draft for Luke).
+{
+ "theme": "Juegos de mesa clásicos llegan a las tiendas",
+ "events": [
+  [
+   null,
+   "Candy Land sale a la venta",
+   null
+  ],
+  [
+   null,
+   "Risk sale a la venta",
+   null
+  ],
+  [
+   null,
+   "Twister sale a la venta",
+   null
+  ],
+  [
+   null,
+   "Connect Four sale a la venta en Estados Unidos",
+   null
+  ],
+  [
+   null,
+   "Jenga sale a la venta",
+   null
+  ]
+ ],
+ "explain": "Milton Bradley publicó Candy Land en 1949, a partir de un juego que Eleanor Abbott creó mientras se recuperaba en una sala de polio (Hasbro; The Strong National Museum of Play). Parker Brothers lanzó Risk en Estados Unidos en 1959, después de la edición francesa anterior de Albert Lamorisse (Hasbro; Wikipedia). Milton Bradley lanzó Twister en 1966 (Hasbro; Wikipedia). Milton Bradley lanzó Connect Four en Estados Unidos en 1974 (Hasbro; Wikipedia). Leslie Scott presentó Jenga en la Feria del Juguete de Londres de 1983, y los primeros juegos salieron a la venta ese año (Pokonobe Associates; Wikipedia). El lanzamiento de Monopoly de Parker Brothers en 1935 ya fue un evento de Time Warp, así que Candy Land abre esta línea de tiempo."
 }
   ], "sports": [
   null,
@@ -6558,6 +6605,73 @@ window.CONTENT_ES = {
   "explain": "Johnny Cash, nacido J. R. Cash en Kingsland, Arkansas, fue conocido como el Hombre de Negro, grabó \"I Walk the Line\", \"Ring of Fire\" y \"Folsom Prison Blues\", se casó con June Carter y fue incluido en el Salón de la Fama de la Música Country en 1980 (Salón de la Fama de la Música Country; sitio oficial de Johnny Cash; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-28 (draft for Luke).
+[
+ {
+  "q": "Antes de dedicarse al baloncesto en la adolescencia, ¿en qué deporte esperaba competir Tim Duncan?",
+  "options": [
+   "Tenis",
+   "Natación",
+   "Béisbol",
+   "Atletismo"
+  ],
+  "explain": "Tim Duncan creció nadando de forma competitiva en las Islas Vírgenes de EE. UU. y esperaba nadar en los Juegos Olímpicos. El huracán Hugo destruyó en 1989 la única piscina olímpica de la isla, y él se dedicó al baloncesto en la adolescencia (NBA.com; ESPN; Wikipedia)."
+ },
+ {
+  "q": "Relaciona a cada actor con el personaje que interpreta.",
+  "left": [
+   "Russell Crowe",
+   "Mark Hamill",
+   "Keira Knightley",
+   "Anthony Hopkins"
+  ],
+  "right": [
+   "Hannibal Lecter",
+   "Elizabeth Swann",
+   "Maximus Decimus Meridius",
+   "Luke Skywalker"
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Russell Crowe interpretó a Maximus Decimus Meridius en Gladiator (Gladiador, 2000). Mark Hamill interpretó a Luke Skywalker en las películas de Star Wars, empezando por la primera, Star Wars, en 1977. Keira Knightley interpretó a Elizabeth Swann en Pirates of the Caribbean: The Curse of the Black Pearl (Piratas del Caribe: La maldición de la Perla Negra, 2003) y sus secuelas. Anthony Hopkins interpretó a Hannibal Lecter en The Silence of the Lambs (El silencio de los inocentes, 1991) (DreamWorks; Lucasfilm; Disney; Orion; Wikipedia)."
+ },
+ {
+  "prompt": "Identifica a este cantante por las pistas de su carrera.",
+  "clues": [
+   "Nacido en Zanzíbar en 1946, aprendió piano en un internado en India y más tarde cantó \"Bicycle Race.\"",
+   "De joven, como estudiante de arte en Inglaterra, se unió a una banda llamada Smile y convenció a sus miembros de cambiarle el nombre.",
+   "Escribió y cantó \"Killer Queen\", \"Somebody to Love\" y \"Don't Stop Me Now.\""
+  ],
+  "answer": "Freddie Mercury",
+  "accept": [
+   "Freddie Mercury",
+   "Freddy Mercury",
+   "Freddie Mercuri",
+   "Freddy Mercuri",
+   "Farrokh Bulsara",
+   "Freddie Mercuryy",
+   "Freddie Mercurry",
+   "Freddie Mercery"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "freddie",
+   "freddy",
+   "brian may",
+   "roger taylor",
+   "john deacon",
+   "david bowie",
+   "elton john",
+   "bicycle race",
+   "killer queen"
+  ],
+  "explain": "Freddie Mercury, nacido Farrokh Bulsara en Zanzíbar en 1946, aprendió piano en un internado en India, se unió a la banda Smile en Inglaterra y convenció a los demás de cambiarle el nombre, y escribió y cantó \"Bicycle Race\", \"Killer Queen\", \"Somebody to Love\" y \"Don't Stop Me Now\" (sitio oficial de Queen; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -7636,6 +7750,9 @@ window.CONTENT_ES = {
   [["COHETE","riddle","Deja una estela de fuego al despegar"],["HONESTO","riddle","No maquilla los hechos"],["TÍMIDO","riddle","Se queda atrás, sin dar el primer paso"],["PIANO","riddle","Ochenta y ocho piezas en blanco y negro"],["CAÑÓN","riddle","Tallado durante millones de años"],["VELOZ","riddle","Parpadeas y ya pasó"]],
   // 2026-12-23 (locked by Luke): Unscramble set 16.
   [["ANCLA","definition","Gancho pesado que evita que un barco se desplace"],["TERCIOPELO","definition","Tela suave con pelo corto y espeso"],["HALCÓN","definition","Ave de presa rápida, a veces entrenada para cazar"],["MOSAICO","definition","Imagen hecha con pequeñas piezas de azulejo o vidrio de colores"],["CIUDADELA","synonym","Fortaleza; plaza fuerte"],["VENTISCA","definition","Tormenta fuerte de nieve con mucho viento"]]
+,
+  // 2026-12-28 (draft for Luke): Unscramble set 17.
+  [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["PÉNDULO","definition","Peso suspendido cuyo balanceo regular regula algunos relojes"]]
  ],
  "connections": [
   {
