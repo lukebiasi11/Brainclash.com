@@ -1047,6 +1047,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-29 (locked by Luke).
+{
+ "pins": [
+  {
+   "name": "la Campana de la Libertad, Filadelfia, Pensilvania, EE. UU."
+  },
+  {
+   "name": "el Castillo de Bran, Transilvania, Rumania"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3505,6 +3518,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "Myspace se lanzó en agosto de 2003 (Wikipedia). Facebook se lanzó como TheFacebook para estudiantes de Harvard el 4 de febrero de 2004 (Meta; Wikipedia). Twitter se fundó en marzo de 2006 y se lanzó al público en julio de 2006 (HISTORY; Wikipedia). Instagram se lanzó en la App Store el 6 de octubre de 2010 (Instagram; Wikipedia). Snapchat se lanzó como Picaboo en julio de 2011 y tomó el nombre Snapchat en septiembre de 2011 (Snap Inc.; Wikipedia)."
+}
+,
+
+    // 2026-12-29 (locked by Luke).
+{
+ "theme": "Momentos clave de la política",
+ "events": [
+  [
+   null,
+   "Se ratifica la 13.ª Enmienda, que abolió la esclavitud en Estados Unidos",
+   null
+  ],
+  [
+   null,
+   "Los líderes de Estados Unidos, Gran Bretaña y la Unión Soviética se reúnen en la Conferencia de Yalta",
+   null
+  ],
+  [
+   null,
+   "Se firma la Ley de Derecho al Voto en Estados Unidos",
+   null
+  ],
+  [
+   null,
+   "Entra en vigor el TLCAN entre Estados Unidos, Canadá y México",
+   null
+  ],
+  [
+   null,
+   "Los países adoptan el Acuerdo de París sobre el cambio climático",
+   null
+  ]
+ ],
+ "explain": "La 13.ª Enmienda, que abolió la esclavitud en Estados Unidos, se ratificó el 6 de diciembre de 1865 (Archivos Nacionales; Senado de EE. UU.). La Conferencia de Yalta reunió a Franklin Roosevelt, Winston Churchill y Joseph Stalin del 4 al 11 de febrero de 1945 (Oficina del Historiador de EE. UU.; Wikipedia). El presidente Lyndon Johnson firmó la Ley de Derecho al Voto el 6 de agosto de 1965 (Archivos Nacionales; Departamento de Justicia de EE. UU.). El TLCAN entró en vigor el 1 de enero de 1994 (Oficina del Representante Comercial de EE. UU.; Wikipedia). El Acuerdo de París se adoptó el 12 de diciembre de 2015 en la COP21 (CMNUCC; Wikipedia)."
 }
   ], "sports": [
   null,
@@ -6671,6 +6718,59 @@ window.CONTENT_ES = {
    "killer queen"
   ],
   "explain": "Freddie Mercury, nacido Farrokh Bulsara en Zanzíbar en 1946, aprendió piano en un internado en India, se unió a la banda Smile en Inglaterra y convenció a los demás de cambiarle el nombre, y escribió y cantó \"Bicycle Race\", \"Killer Queen\", \"Somebody to Love\" y \"Don't Stop Me Now\" (sitio oficial de Queen; Wikipedia)."
+ }
+]
+,
+
+    // 2026-12-29 (locked by Luke).
+[
+ {
+  "q": "¿Qué entrenador, apodado el 'Maestro Zen', ganó un récord de 11 campeonatos de la NBA como entrenador en jefe de los Chicago Bulls y Los Angeles Lakers?",
+  "options": [
+   "Gregg Popovich",
+   "Phil Jackson",
+   "Pat Riley",
+   "Steve Kerr"
+  ],
+  "explain": "Phil Jackson, apodado el Maestro Zen, ganó seis campeonatos de la NBA como entrenador en jefe de los Chicago Bulls y cinco más con Los Angeles Lakers, un récord de 11 títulos como entrenador en jefe (NBA.com; Basketball-Reference; Wikipedia)."
+ },
+ {
+  "q": "¿Cuáles de estos personajes son personajes principales de Friends?",
+  "options": [
+   "Ted Mosby",
+   "Phoebe Buffay",
+   "George Costanza",
+   "Michael Scott",
+   "Joey Tribbiani",
+   "Elaine Benes",
+   "Rachel Green",
+   "Cosmo Kramer"
+  ],
+  "hint": {
+   "en": "Tap every character that fits, then tap Submit.",
+   "es": "Toca a cada personaje que corresponda y luego toca Enviar."
+  },
+  "explain": "Phoebe Buffay, Joey Tribbiani y Rachel Green son personajes principales de Friends. Ted Mosby es de How I Met Your Mother (Cómo conocí a vuestra madre), Michael Scott es de The Office (La oficina), y George Costanza, Elaine Benes y Cosmo Kramer son de Seinfeld (NBC; Wikipedia)."
+ },
+ {
+  "q": "Relaciona cada canción con el artista que la hizo famosa.",
+  "left": [
+   "Purple Haze",
+   "Girls Just Want to Have Fun",
+   "Stairway to Heaven",
+   "Sk8er Boi"
+  ],
+  "right": [
+   "Led Zeppelin",
+   "Avril Lavigne",
+   "Jimi Hendrix",
+   "Cyndi Lauper"
+  ],
+  "hint": {
+   "en": "Tap a song, then the artist who made it famous, to pair them.",
+   "es": "Toca una canción y luego al artista que la hizo famosa para emparejarlos."
+  },
+  "explain": "Jimi Hendrix hizo famosa \"Purple Haze\" en 1967. Cyndi Lauper hizo famosa \"Girls Just Want to Have Fun\" en 1983. Led Zeppelin hizo famosa \"Stairway to Heaven\" en 1971. Avril Lavigne hizo famosa \"Sk8er Boi\" en 2002 (catálogos oficiales de los artistas; Wikipedia)."
  }
 ]
   ], "thinkFast": [

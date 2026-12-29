@@ -88,7 +88,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28") return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -513,6 +513,8 @@ function baseDailySet(dayKey) {
   applyDraftDec27(dayKey, set);
   // Monday 2026-12-28 draft. Live play reads the pinned set. ?preview=2026-12-28 and admin.html overlay the same draft.
   applyDraftDec28(dayKey, set);
+  // Tuesday 2026-12-29 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-29 and admin.html.
+  applyDraftDec29(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -639,6 +641,21 @@ function applyDraftDec28(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-28");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-28");
   set.wordFlip = stampDraft(D.en.wordFlip, D.es.wordFlip, "2026-12-28");
+  return set;
+}
+function draftDec29On(dayKey) {
+  if (dayKey !== "2026-12-29" || typeof window === "undefined" || !window.DRAFT_DEC29) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-29\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec29(dayKey, set) {
+  if (!draftDec29On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC29;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-29");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-29");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-29");
+  set.wordBridge = stampDraft(D.en.wordBridge, D.es.wordBridge, "2026-12-29");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1603,7 +1620,7 @@ function runNext() {
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
-  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key) || i === 4 && dotsDirectionsDay(session.key) || i === 4 && sliceDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
+  if (i === 4 && ruleBreakerDay(session.key) && session.key === "2026-12-16" || i === 4 && memoryDirectionsDay(session.key) || i === 4 && reactionDirectionsDay(session.key) || i === 4 && pathDirectionsDay(session.key) || i === 4 && dotsDirectionsDay(session.key) || i === 4 && sliceDirectionsDay(session.key) || i === 4 && cityDirectionsDay(session.key)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only: skip=part1, or only=slot5, opens Slice It / Crowd Guess on that game's own directions card.
   if (i === 4 && PREVIEW_KEY && (crowdGuessDay(session.key) || sliceItDay(session.key)) && (/[?&]skip=part1\b/.test(location.search) || session.previewOnly === 5)) { introNoHowto = true; session.inProgress = i; session.partial = 0; session.partialCat = i; save(); return go(); }
   // Preview-only jump to Spotlight Q2 or Q3 skips the category intro. Inert without ?preview=.
@@ -3835,7 +3852,24 @@ function thinkFastCityStreet() {
   // Preview-only: ?preview=YYYY-MM-DD&only=slot5&skip=part1 jumps straight to City Street (no part 1). Inert without ?preview=.
   if (plan && PREVIEW_KEY && /[?&]skip=part1\b/.test(location.search)) return runCityGame(plan, 0);
   if (plan) return thinkFastPart1(plan, earned => runCityGame(plan, earned));
+  // Tuesday 2026-12-29: City Street alone, 1,000. Opens on the City Street directions card only.
+  if (cityDirectionsDay(session && session.key)) return cityDirectionsCard(() => { introNoHowto = true; return runCityGame(null, 0); });
   return runCityGame(null, 0);
+}
+function cityDirectionsDay(key) { return key === "2026-12-29"; }
+function cityDirectionsCard(start) {
+  const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("City Street · {0} pts", 1000));
+  const card = h("div", { class: "mm-intro mm-directions howto-card", "data-directions": "city" });
+  card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
+  card.append(howtoList([
+    tr("Two pictures stay on screen. Find the 8 differences between them."),
+    tr("Double-tap each difference to mark it. A single tap does not count."),
+    tr("You have 45 seconds. Each find is 100 points. Up to 1,000 points."),
+    tr("A missed double-tap costs 40 points and 4 seconds. A hint pulses one spot and costs 80 points.")
+  ]));
+  body.append(card);
+  nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
+  if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
 function runCityGame(plan, part1Earned) {
   const base = plan ? part1Earned : 0;
@@ -4042,8 +4076,8 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec27b",
-  EagleEye: "eagle-eye.js?v=dec28a",
-  CityStreet: "city-street.js?v=dec8b",
+  EagleEye: "eagle-eye.js?v=dec29a",
+  CityStreet: "city-street.js?v=dec29c",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };
 function loadScriptOnce(src) {

@@ -1759,6 +1759,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-29 locked by Luke: the Liberty Bell, Philadelphia, Pennsylvania, USA; Bran Castle, Transylvania, Romania.
+{
+ "pins": [
+  {
+   "name": "the Liberty Bell, Philadelphia, Pennsylvania, USA",
+   "lat": 39.94944,
+   "lon": -75.15028
+  },
+  {
+   "name": "Bran Castle, Transylvania, Romania",
+   "lat": 45.515,
+   "lon": 25.36722
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -3899,6 +3916,41 @@ window.CONTENT = {
   ]
  ],
  "explain": "Myspace launched in August 2003 (Wikipedia). Facebook launched as TheFacebook for Harvard students on February 4, 2004 (Meta; Wikipedia). Twitter was founded in March 2006 and launched to the public in July 2006 (HISTORY; Wikipedia). Instagram launched on the App Store on October 6, 2010 (Instagram; Wikipedia). Snapchat launched as Picaboo in July 2011 and took the Snapchat name in September 2011 (Snap Inc.; Wikipedia)."
+}
+,
+
+    // 2026-12-29 locked by Luke: Time Warp, theme "Landmark moments in politics".
+{
+ "type": "timeline",
+ "theme": "Landmark moments in politics",
+ "events": [
+  [
+   "⛓️",
+   "The 13th Amendment is ratified, abolishing slavery in the United States",
+   1865
+  ],
+  [
+   "🤝",
+   "Leaders of the United States, Britain, and the Soviet Union meet at the Yalta Conference",
+   1945
+  ],
+  [
+   "🗳️",
+   "The Voting Rights Act is signed into law in the United States",
+   1965
+  ],
+  [
+   "📦",
+   "NAFTA takes effect between the United States, Canada, and Mexico",
+   1994
+  ],
+  [
+   "🌍",
+   "Countries adopt the Paris Agreement on climate change",
+   2015
+  ]
+ ],
+ "explain": "The 13th Amendment, abolishing slavery in the United States, was ratified on December 6, 1865 (National Archives; U.S. Senate). The Yalta Conference brought together Franklin Roosevelt, Winston Churchill, and Joseph Stalin from February 4 to 11, 1945 (U.S. Office of the Historian; Wikipedia). President Lyndon Johnson signed the Voting Rights Act on August 6, 1965 (National Archives; U.S. Department of Justice). NAFTA took effect on January 1, 1994 (Office of the United States Trade Representative; Wikipedia). The Paris Agreement was adopted on December 12, 2015, at COP21 (UNFCCC; Wikipedia)."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -8053,6 +8105,76 @@ window.CONTENT = {
   "explain": "Freddie Mercury, born Farrokh Bulsara in Zanzibar in 1946, learned piano at boarding school in India, joined the band Smile in England and persuaded the others to rename it, and wrote and sang \"Bicycle Race,\" \"Killer Queen,\" \"Somebody to Love,\" and \"Don't Stop Me Now\" (Queen official site; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-29 locked by Luke: Spotlight. Q1 Phil Jackson multiple choice. Q2 Friends characters, pick all that apply. Q3 song and artist match. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "Which coach, nicknamed the 'Zen Master,' won a record 11 NBA championships as head coach of the Chicago Bulls and Los Angeles Lakers?",
+  "options": [
+   "Gregg Popovich",
+   "Phil Jackson",
+   "Pat Riley",
+   "Steve Kerr"
+  ],
+  "a": 1,
+  "explain": "Phil Jackson, nicknamed the Zen Master, won six NBA championships as head coach of the Chicago Bulls and five more with the Los Angeles Lakers, a record 11 titles as a head coach (NBA.com; Basketball-Reference; Wikipedia)."
+ },
+ {
+  "type": "multi",
+  "kind": "celebrity",
+  "q": "Which of these characters are main characters on Friends?",
+  "options": [
+   "Ted Mosby",
+   "Phoebe Buffay",
+   "George Costanza",
+   "Michael Scott",
+   "Joey Tribbiani",
+   "Elaine Benes",
+   "Rachel Green",
+   "Cosmo Kramer"
+  ],
+  "answers": [
+   1,
+   4,
+   6
+  ],
+  "hint": {
+   "en": "Tap every character that fits, then tap Submit.",
+   "es": "Toca a cada personaje que corresponda y luego toca Enviar."
+  },
+  "explain": "Phoebe Buffay, Joey Tribbiani, and Rachel Green are main characters on Friends. Ted Mosby is from How I Met Your Mother, Michael Scott is from The Office, and George Costanza, Elaine Benes, and Cosmo Kramer are from Seinfeld (NBC; Wikipedia)."
+ },
+ {
+  "type": "match",
+  "kind": "singer",
+  "q": "Match each song to the artist who made it famous.",
+  "left": [
+   "Purple Haze",
+   "Girls Just Want to Have Fun",
+   "Stairway to Heaven",
+   "Sk8er Boi"
+  ],
+  "right": [
+   "Led Zeppelin",
+   "Avril Lavigne",
+   "Jimi Hendrix",
+   "Cyndi Lauper"
+  ],
+  "pairs": [
+   2,
+   3,
+   0,
+   1
+  ],
+  "hint": {
+   "en": "Tap a song, then the artist who made it famous, to pair them.",
+   "es": "Toca una canción y luego al artista que la hizo famosa para emparejarlos."
+  },
+  "explain": "Jimi Hendrix made \"Purple Haze\" famous in 1967. Cyndi Lauper made \"Girls Just Want to Have Fun\" famous in 1983. Led Zeppelin made \"Stairway to Heaven\" famous in 1971. Avril Lavigne made \"Sk8er Boi\" famous in 2002 (official artist catalogs; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8456,6 +8578,41 @@ window.CONTENT = {
       ["BACK", "STICK", "YARD"],
       ["RAIN", "TIE", "BOW"]
     ]
+,
+
+    // 2026-12-29 locked by Luke: Word Bridge. Answers WEB, FRONT, BLIND, WASH, SCREEN, FORTH.
+[
+ [
+  "COB",
+  "SITE",
+  "WEB"
+ ],
+ [
+  "BEACH",
+  "RUNNER",
+  "FRONT"
+ ],
+ [
+  "COLOR",
+  "FOLD",
+  "BLIND"
+ ],
+ [
+  "MOUTH",
+  "CLOTH",
+  "WASH"
+ ],
+ [
+  "MULTI",
+  "SAVER",
+  "SCREEN"
+ ],
+ [
+  "HENCE",
+  "COMING",
+  "FORTH"
+ ]
+]
   ],
   connections: [
     { groups: [ { name: "Card games", words: ["POKER", "RUMMY", "BRIDGE"], pts: 300 }, { name: "Planets", words: ["JUPITER", "VENUS", "SATURN"], pts: 300 }, { name: "Chocolate bars", words: ["SNICKERS", "TWIX", "MILKY WAY"], pts: 400 } ] },
@@ -10417,6 +10574,8 @@ window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"o
 window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"anagram":19};
 // 2026-12-28 draft for Luke: World Rush (Graceland, Memphis; Great Blue Hole, Belize), Time Warp ("Social media giants launch"), Spotlight (Tim Duncan, actor and character match, Freddie Mercury), Word Nerd Unscramble (MELODY, FOSSIL, ENCORE, TUNDRA, BALCONY, DINOSAUR). Think Fast is Slice It alone, 1,000, with no riddle (scheduled in slice-it.js).
 window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"wordFlip":17};
+// 2026-12-29 locked by Luke: World Rush (the Liberty Bell, Philadelphia; Bran Castle, Transylvania), Time Warp ("Landmark moments in politics"), Spotlight (Phil Jackson, Friends characters pick-all, song and artist match), Word Nerd Word Bridge (WEB, FRONT, BLIND, WASH, SCREEN, FORTH). Think Fast is City Street alone, 1,000, with no riddle (scheduled in city-street.js).
+window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"wordBridge":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
