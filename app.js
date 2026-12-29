@@ -367,6 +367,7 @@ function loadToday() {
   // real game. Finished runs are never touched; runs saved before signatures existed resume as before.
   if (s && s.sig && Array.isArray(s.scores) && s.scores.length < 5 && s.sig !== daySig(s.key)) {
     try { localStorage.removeItem("dg-" + s.key); } catch (e) {}
+    try { localStorage.removeItem("dg-review:daily:" + s.key); } catch (e) {}
     return null;
   }
   if (s && s.inProgress != null) {
@@ -801,6 +802,50 @@ function catScoreChip() {
   return h("div", { class: "runtotal", "aria-label": tr("Category score") }, tr("Score "), h("b", {}, fmt(v)), of);
 }
 function save() { if (session && !session.practice) store.set("dg-" + session.key, session); }
+// Game Recap hooks. AnswerReview lives in review.js. A missing script or a storage error never stops play.
+function recapModeOf(s) {
+  if (!s) return "daily";
+  if (s.recapMode) return s.recapMode;
+  if (typeof PREVIEW_KEY === "string" && PREVIEW_KEY && s.key === PREVIEW_KEY) return "preview";
+  return s.practice ? "practice" : "daily";
+}
+function recapBegin() {
+  try {
+    if (!session || !window.AnswerReview) return;
+    session.recapMode = recapModeOf(session);
+    AnswerReview.begin(session);
+  } catch (e) {}
+}
+function recapNote(rec) {
+  try { if (session && window.AnswerReview) AnswerReview.note(session, rec); } catch (e) {}
+}
+function recapFinish() {
+  try { if (session && window.AnswerReview) AnswerReview.finish(session); } catch (e) {}
+}
+function recapText(value) {
+  try { const t = showText(value); return typeof t === "string" ? t : String(value == null ? "" : value); } catch (e) { return String(value == null ? "" : value); }
+}
+function openGameRecap(from) {
+  try {
+    if (!window.AnswerReview || !session) { home(); return; }
+    const mode = recapModeOf(session);
+    const key = session.key;
+    if (!AnswerReview.canOpen(key, mode)) { home(); return; }
+    AnswerReview.open({
+      key: key,
+      mode: mode,
+      onBlocked: home,
+      onBack: () => { if (from === "home") home(); else results(); }
+    });
+  } catch (e) { home(); }
+}
+function recapButton(from) {
+  try {
+    if (!window.AnswerReview || !session) return null;
+    if (!AnswerReview.canOpen(session.key, recapModeOf(session))) return null;
+    return AnswerReview.button(() => openGameRecap(from));
+  } catch (e) { return null; }
+}
 const wordGameFor = day => getDailySet(keyOf(day)).wordGame;
 
 // ---------- timer ----------
@@ -1068,6 +1113,7 @@ function home() {
     done
       ? h("div", { class: "cta" }, streakChip(), h("p", {}, tr("You've finished today's Clash: "), h("b", {}, fmt(s.scores.reduce((a, b) => a + b, 0)) + " / " + dayTotalLabel(s.key || todayKey()))),
           h("button", { class: "btn primary big", "data-action": "view-results", onclick: () => { session = newSession(false); results(); } }, tr("View results")),
+          (() => { try { if (window.AnswerReview && AnswerReview.canOpen(todayKey(), "daily")) return AnswerReview.button(() => { session = newSession(false); openGameRecap("home"); }); } catch (e) {} return null; })(),
           h("p", { class: "muted", id: "countdown" }),
           myStats([scoreGraph(s.scores, day)]))
       : h("div", { class: "cta" }, streakChip(), h("button", { class: "btn primary big" + (s && s.scores.length ? " long" : ""), onclick: () => {
@@ -1148,6 +1194,7 @@ function commitCat(score, detail) {
   }
   if (session.scores.length >= 5 && !agePending()) fieldNoteFinish();
   try { if (window.DailyBoard) window.DailyBoard.noteFinish(session); } catch (e) {}
+  recapFinish();
 }
 const WG_SECS = { flip: 60, bridge: 75, conn: 90, odd: 60, anag: 60 };
 // ---- section How to play cards ----
@@ -1617,6 +1664,7 @@ function runNext() {
   if (i >= 5 || (session.previewOnly && i >= session.previewOnly)) return results();
   fieldNotePlay();
   if (i === 0 && session.inProgress == null && gcDaily() && !session.gcStarted) { session.gcStarted = true; save(); gcEvent("game_start"); } // once per daily run
+  if (session.inProgress == null) recapBegin();
   const go = [worldRush, history, sports, wordChallenge, thinkFast][i];
   // Dec 16 (Luke, Dec 15, 10:18 PM): Think Fast opens directly on the Rule Breaker directions card, no intro screen.
   // Dec 17 (Luke, Dec 16, 9:44 PM): same for Memory Match alone.
@@ -1836,7 +1884,7 @@ function globeMap(el, onPick) {
     anim = requestAnimationFrame(step);
   }
   const api = { reveal(t, g) {
-    locked = true; target = t; cv.setAttribute("aria-label", tr("Globe showing the answer: {0}", t.name));
+    locked = true; target = t; if (g) guess = g; cv.setAttribute("aria-label", tr("Globe showing the answer: {0}", t.name));
     let c = [t.lon, t.lat], kk = Math.max(k, 1.6);
     if (g) { c = d3.geoInterpolate([g.lon, g.lat], [t.lon, t.lat])(0.5);
       const half = d3.geoDistance([g.lon, g.lat], [t.lon, t.lat]) / 2; // both points within ~70% of the radius
@@ -2008,11 +2056,12 @@ function worldRush() {
       // Aim fallback: player spun the globe (or pressed Lock in) without tapping → pin at the crosshair.
       if (!guess && api.aim && (!timedOut || api.touched())) api.aim();
       locked = true; timer.stop(); btn.remove();
-      let pts = 0, msg;
+      let pts = 0, msg, dist = null;
       if (guess) {
-        const d = haversine(guess, target); pts = pinPointsFor(d, plan.each);
+        const d = haversine(guess, target); dist = d; pts = pinPointsFor(d, plan.each);
         msg = tr("{0} km away → +{1}", fmt(d), pts);
       } else msg = tr("Time's up — no pin placed → +0");
+      recapNote({ slot: 0, kind: "pin", i: step, name: target.name, lat: target.lat, lon: target.lon, guess: guess ? { lat: guess.lat, lon: guess.lon } : null, km: dist, pts: pts, status: guess ? "right" : "timeout" });
       api.reveal(target, guess);
       total += pts; log.push(pts); track(total);
       feedback(bar, pts > 300 ? true : pts > 0 ? null : false, msg);
@@ -2063,6 +2112,7 @@ function mcQuestion(body, q, options, answer, value, seconds, done, visual, pinL
       else if (j === i) paintChoice(b, false);
     });
     answerBanner(body, { ok, answer: plainAnswer(showText(options[answer])), skipped, timedOut, reveal: !ok, pts: ok ? value : 0 });
+    recapNote({ slot: session.inProgress, kind: "mc", prompt: recapText(q), picked: skipped ? "" : timedOut ? "" : recapText(options[i]), correct: recapText(options[answer]), status: skipped ? "skipped" : timedOut ? "timeout" : ok ? "right" : "wrong", pts: ok ? value : 0 });
     done(ok ? value : 0);
   }
 }
@@ -2238,7 +2288,9 @@ function history() {
       });
       body.append(h("p", { class: "tw-answer-sum" }, tr("{0} of {1} in the right spot", chrono ? correct.length : rightCount, correct.length)));
       feedback(body, skipped ? false : good === pairs ? true : good > pairs / 2 ? null : false, skipped ? tr("Skipped. +0") : tr("{0}/{1} pairs in order → {2} pts", good, pairs, pts));
-      total += pts; log.push(pts); track(total); r++;
+      total += pts; log.push(pts); track(total);
+      recapNote({ slot: 1, kind: "timeline", i: r, theme: recapText(rd.theme), pts: pts, yours: order.map((ev, pos) => { const e = rd.events[ev]; return { text: recapText(e[1]), year: e[2], ok: chrono || correct[pos] === ev }; }), correct: correct.map(ev => { const e = rd.events[ev]; return { text: recapText(e[1]), year: e[2] }; }) });
+      r++;
       body.querySelector(".drag-hint")?.remove(); body.querySelector(".prompt")?.remove(); body.classList.add("tw-done");
       // Results read top-down: reveal + feedback first, then the bar (its auto top margin no longer leaves a big gap on desktop).
       if (r < rounds.length) { bar.classList.add("after-result"); body.append(bar); nextBtn(bar, tr("Round 2 →"), play); } else { bar.remove(); catDone(body, total, log.join("/")); }
@@ -2463,6 +2515,7 @@ function orderQuestion(body, q, value, seconds, done) {
     });
     body.append(h("p", { class: "muted order-reveal" }, tr("Correct order: ") + items.map(showText).join(" → ")));
     if (q.explain) body.append(h("p", { class: "muted tf-explain" }, q.explain));
+    recapNote({ slot: session.inProgress, kind: "order", prompt: recapText(q.q), typed: order.map(idx => recapText(items[idx])).join(" → "), correct: items.map(recapText).join(" → "), status: skipped ? "skipped" : timedOut ? "timeout" : exact ? "right" : pts > 0 ? "partial" : "wrong", pts: pts });
     const msg = skipped ? "Skipped. +0" : timedOut ? "Time's up. +0" : exact ? tr("Correct! +{0}", pts) : pairMode ? tr("{0}/{1} pairs in order → {2} pts", good, pairs, pts) : PARTIAL_ORDER ? tr("{0}/{1} in the right spot → +{2}", good, pairs, pts) : tr("Not quite. +0");
     feedback(body, exact && !skipped && !timedOut ? true : pts > 0 ? null : false, msg);
     done(pts);
@@ -2575,6 +2628,11 @@ function multiQuestion(body, q, value, seconds, done) {
     if (q.explain) body.append(h("p", { class: "muted tf-explain" }, showText(q.explain)));
     const msg = multiPickMessage(scored, pts, timedOut);
     feedback(body, scored.exact && !timedOut ? true : pts > 0 ? null : false, msg);
+    recapNote({ slot: session.inProgress, kind: "multi", prompt: recapText(q.q), pts: pts, photo: spotHasPhoto(q) ? q.img : "", rows: options.map((text, idx) => {
+      const should = want.has(idx), did = picked.has(idx);
+      const status = did && should ? "right" : did && !should ? "wrong" : !did && should ? "missed" : "skipped";
+      return { text: recapText(text), status: status };
+    }).filter(row => row.status !== "skipped") });
     done(pts);
   }
 }
@@ -2628,6 +2686,7 @@ function bracketQuestion(body, q, value, seconds, done) {
       else if (i === choice) paintChoice(b, false);
     });
     const pts = ok ? value : 0;
+    recapNote({ slot: session.inProgress, kind: "mc", prompt: recapText(q.q), picked: choice < 0 ? "" : recapText(teams[choice]), correct: recapText(teams[answer]), status: skipped ? "skipped" : timedOut ? "timeout" : ok ? "right" : "wrong", pts: pts });
     answerBanner(body, { ok, answer: plainAnswer(showText(teams[answer])), skipped, timedOut, reveal: !ok, pts: pts });
     if (q.explain) afterBanner(body, h("p", { class: "muted tf-explain" }, q.explain));
     done(pts);
@@ -2790,6 +2849,7 @@ function matchQuestion(body, q, value, seconds, done) {
     if (q.explain) body.append(h("p", { class: "muted tf-explain" }, q.explain));
     const msg = skipped ? "Skipped. +0" : timedOut ? "Time's up. +0" : exact ? tr("Correct! +{0}", pts) : PARTIAL_MATCH ? tr("{0}/{1} correct → +{2}", good, n, pts) : tr("Not quite. +0");
     feedback(body, exact && !skipped && !timedOut ? true : pts > 0 ? null : false, msg);
+    recapNote({ slot: session.inProgress, kind: "match", prompt: recapText(q.q), pts: pts, photo: spotHasPhoto(q) ? q.img : "", rows: left.map((name, idx) => ({ left: recapText(name), picked: link[idx] == null ? "" : recapText(right[link[idx]]), correct: recapText(right[pairs[idx]]), ok: link[idx] === pairs[idx] })) });
     done(pts);
   }
   render();
@@ -2870,6 +2930,7 @@ function pairQuestion(body, q, value, seconds, done) {
     note.textContent = pairLabel(r.note) || "";
     note.className = "pair-note" + (note.textContent ? (ok ? " good" : " bad") : "");
     const gained = window.Answers.pairScore(correct, n, value) - window.Answers.pairScore(Math.max(0, correct - (ok ? 1 : 0)), n, value);
+    recapNote({ slot: session.inProgress, kind: "pair", i: i, prompt: pairLabel(r.q || q.prompt || ""), picked: timedOut ? "" : pairLabel(r[side]), correct: answerText, status: timedOut ? "timeout" : ok ? "right" : "wrong", pts: gained });
     answerBanner(body, { ok, answer: answerText, timedOut, reveal: !ok, pts: gained });
     scoreNow();
     const last = i >= n - 1;
@@ -3059,6 +3120,7 @@ function revealQuestion(body, q, value, seconds, done) {
     const ans = titleCase(q.answer || "");
     const ok = !timedOut && stage > 0;
     if (!timedOut) paintTyped(input, ok);
+    recapNote({ slot: session.inProgress, kind: "reveal", prompt: recapText(q.prompt || q.q || ""), typed: input.value || "", correct: ans, clues: ok ? stage : shown, status: timedOut ? "timeout" : ok ? "right" : "wrong", pts: pts, photo: spotHasPhoto(q) ? q.img : "" });
     answerBanner(body, { ok, answer: ans, timedOut, reveal: !ok, pts, clue: ok ? stage : 0, extra: ok && input.dataset.corrected ? tr("Correct spelling: {0}", ans) : "" });
     if (q.explain) afterBanner(body, h("p", { class: "muted tf-explain" }, showText(q.explain)));
     done(pts);
@@ -3172,6 +3234,7 @@ function sliderQuestion(body, q, value, seconds, done) {
     typeExplain(body, q);
     if (q.source) body.append(h("p", { class: "muted tf-source" }, tr("Source: {0}", q.source)));
     liftGuesstimateTail(body);
+    recapNote({ slot: session.inProgress, kind: "guess", prompt: recapText(q.prompt || q.q || ""), typed: guess == null ? "" : String(guess), correct: shown, status: timedOut ? "timeout" : pts === value ? "right" : pts > 0 ? "partial" : "wrong", pts: pts });
     done(pts);
   }
 }
@@ -3311,10 +3374,11 @@ function textQuestion(body, q, answers, value, seconds, done, visual, display, e
     clearSpelling(body);
     const shown = titleCase(display);
     const note = () => { if (explain) afterBanner(body, h("p", { class: "muted tf-explain" }, explain)); };
-    if (clock && !ok) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
+    if (clock && !ok) { recapNote({ slot: session.inProgress, kind: "text", prompt: recapText(q), typed: input.value || "", correct: shown, status: "timeout", pts: 0 }); answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
     paintTyped(input, ok);
     answerBanner(body, { ok, answer: shown, reveal: !ok, pts: ok ? value : 0, extra: ok && corrected ? tr("Correct spelling: {0}", shown) : "" });
     note();
+    recapNote({ slot: session.inProgress, kind: "text", prompt: recapText(q), typed: input.value || "", correct: shown, status: ok ? "right" : "wrong", pts: ok ? value : 0 });
     done(ok ? value : 0);
   }
   function submit(v, timedOut, skipped) {
@@ -3322,8 +3386,8 @@ function textQuestion(body, q, answers, value, seconds, done, visual, display, e
     const shown = titleCase(display);
     const clock = timedOut === "clock";
     const note = () => { if (explain) afterBanner(body, h("p", { class: "muted tf-explain" }, explain)); };
-    if (skipped) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); answerBanner(body, { ok: false, answer: shown, skipped: true, reveal: true, pts: 0 }); note(); done(0); return; }
-    if (timedOut === true) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
+    if (skipped) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); recapNote({ slot: session.inProgress, kind: "text", prompt: recapText(q), typed: "", correct: shown, status: "skipped", pts: 0 }); answerBanner(body, { ok: false, answer: shown, skipped: true, reveal: true, pts: 0 }); note(); done(0); return; }
+    if (timedOut === true) { over = true; timer && timer.stop(); input.disabled = true; form.querySelector("button")?.remove(); skipBar.querySelector(".skip-btn")?.remove(); clearSpelling(body); recapNote({ slot: session.inProgress, kind: "text", prompt: recapText(q), typed: input.value || "", correct: shown, status: "timeout", pts: 0 }); answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); note(); done(0); return; }
     // Exact and listed spellings lock in immediately. A close spelling is offered first, and the timer keeps running.
     const ansOpts = { aliases: src && src.aliases, wrong: src && (src.wrong || src.options), noSurname: src && src.noSurname, textOnly: src && src.textOnly, person: src && src.person, given: src && src.given, exactOnly: src && src.exactOnly, q: src && typeof src.q === "string" ? src.q : "" };
     const hit = typedSuggestion(v || "", answers, ansOpts);
@@ -3351,6 +3415,7 @@ function wordFlip() {
   const packed = flipPack(session.set.wordFlip), list = packed.list, flipSecs = packed.secs, R = rng(session.day);
   const body = screen("📝 Unscramble", "6 words · " + flipSecs + " seconds");
   let i = 0, total = 0, over = false, busy = false, built = [];
+  const lastGuess = [];
   // Any dictionary word using exactly the same letters also counts (e.g. LISTEN for SILENT). window.FLIP_EXTRA_WORDS (content.js) adds a few more, e.g. CLEATS for CASTLE.
   const dict = new Set(Object.values(window.ANAGRAM_SETS || {}).flatMap(s => s.valid || []).concat(window.FLIP_EXTRA_WORDS || []).map(w => w.toUpperCase()));
   const hintEl = h("div", { class: "hint" }), slots = h("div", { class: "slots" }), tiles = h("div", { class: "tiles" }), prog = h("div", { class: "prog" });
@@ -3384,6 +3449,7 @@ function wordFlip() {
     const w = list[i][0];
     if (built.length < w.length) return;
     const guess = built.map(k => letters[k].c).join("");
+    lastGuess[i] = guess;
     busy = true; // block input during the win/shake animation
     // A miss can be retried, so the banner does not give the word away. The clock and the 350/400 ms holds stay as they were.
     if (flipAccept(w, guess, dict)) { total += val(i); track(total); results[i] = true; slots.classList.add("win", "right"); answerBanner(body, { ok: true, quiet: true, pts: val(i) }); setTimeout(() => { if (!body.isConnected) return; slots.classList.remove("win", "right"); busy = false; advance(); }, 350); }
@@ -3403,6 +3469,7 @@ function wordFlip() {
   const end = () => {
     if (over) return; over = true; timer.stop(); clearFlipVerdict(); skipRow.remove(); skipNote.remove(); ctrls.remove(); tiles.remove(); slots.remove(); hintEl.remove(); prog.remove();
     body.append(h("ul", { class: "review" }, list.map(([w], k) => h("li", { class: results[k] ? "ok" : "no" }, (results[k] ? "✓ " : "✗ ") + w))));
+    list.forEach((row, k) => recapNote({ slot: 3, kind: "flip", i: k, prompt: row[2] || row[0], typed: lastGuess[k] || "", correct: row[0], status: results[k] ? "right" : lastGuess[k] ? "wrong" : "timeout", pts: results[k] ? val(k) : 0 }));
     catDone(body, total, "flip");
   };
   onKey = e => {
@@ -3484,6 +3551,7 @@ function wordBridge() {
   const list = session.set.wordBridge;
   const body = screen("📝 " + tr("Word Bridge"), tr("6 puzzles · 75 seconds"));
   let i = 0, total = 0, over = false, busy = false; const res = [];
+  const lastGuess = [];
   const val = k => k < 4 ? 150 : 200;
   const prog = h("div", { class: "prog" }), puzzle = h("div", { class: "bridge" });
   const input = h("input", { class: "txt", placeholder: tr("Missing word"), autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
@@ -3497,6 +3565,7 @@ function wordBridge() {
   const guess = () => {
     if (over || busy) return; // lock during the win animation: a double Enter must not score twice / skip a puzzle
     if (!norm(input.value).replace(/ /g, "")) return;
+    lastGuess[i] = input.value;
     // A miss can be retried for points, so the banner does not reveal the missing word.
     if (bridgeHit(list[i], input.value)) { busy = true; total += val(i); track(total); res[i] = true; paintTyped(input, true); const shownWord = bridgeShown(list[i], input.value); answerBanner(body, { ok: true, quiet: true, pts: val(i), extra: bridgeExact(list[i], input.value) ? "" : tr("Correct spelling: {0}", shownWord) }); puzzle.classList.add("win"); setTimeout(() => { busy = false; if (!body.isConnected) return; puzzle.classList.remove("win"); adv(); }, 300); }
     else { paintTyped(input, false); answerBanner(body, { ok: false, reveal: false, quiet: true }); form.classList.add("shake"); setTimeout(() => form.classList.remove("shake"), 400); input.select(); }
@@ -3506,6 +3575,7 @@ function wordBridge() {
   const end = () => {
     if (over) return; over = true; timer.stop(); clearBridgeVerdict(); form.remove(); puzzle.remove(); prog.remove();
     body.append(h("ul", { class: "review" }, list.map((p, k) => { const [a, b] = p, w = p.slice(2).filter(s => typeof s === "string" && s.trim()).join("/"); return h("li", { class: res[k] ? "ok" : "no" }, `${res[k] ? "✓" : "✗"} ${a} ${w} · ${w} ${b}`); })));
+    list.forEach((p, k) => { const w = p.slice(2).filter(s => typeof s === "string" && s.trim()).join(" / "); recapNote({ slot: 3, kind: "bridge", i: k, prompt: p[0] + " ___ " + p[1], typed: lastGuess[k] || "", correct: w, status: res[k] ? "right" : lastGuess[k] ? "wrong" : "timeout", pts: res[k] ? val(k) : 0 }); });
     catDone(body, total, "bridge");
   };
   const timer = Timer(WG_SECS.bridge, end, body.parentNode.querySelector(".game-head"));
@@ -3577,6 +3647,7 @@ function connections() {
     if (over) return; over = true; timer.stop(); grid.remove(); ctrls.remove(); subBar.remove(); skipNote.remove();
     found = found.concat(set.groups.filter(g => !found.includes(g)).map(g => Object.assign({}, g, { pts: 0 })));
     draw();
+    recapNote({ slot: 3, kind: "clusters", i: 0, mistakes: mistakes, groups: set.groups.map(g => ({ name: g.name, words: g.words.slice(), found: found.some(x => x.name === g.name && x.pts > 0) })) });
     catDone(body, total, "conn");
   };
   const timer = Timer(90, end, body.parentNode.querySelector(".game-head"));
@@ -3587,6 +3658,7 @@ function oddOneOut() {
   const list = session.set.oddOneOut;
   const body = screen("📝 " + tr("Imposter"), tr("8 puzzles · 60 seconds"));
   let i = 0, total = 0, over = false; const res = [];
+  const picks = [];
   const val = k => k < 4 ? 100 : 150;
   const prog = h("div", { class: "prog" }), opts = h("div", { class: "options two" });
   const promptEl = h("p", { class: "prompt" }, tr("Which one doesn't belong?"));
@@ -3624,10 +3696,11 @@ function oddOneOut() {
   // Skip does not reveal the odd word and does not spend the puzzle. A later correct tap still scores.
   // res[i] stays false only if the puzzle is still unanswered when the clock runs out.
   const skipOdd = () => { if (over || revealing || performance.now() - drawnAt < 300) return; res[i] = false; queue.push(queue.shift()); draw(); };
-  const pickIt = k => { if (over || revealing || performance.now() - drawnAt < 300) return; if (k < 0) return skipOdd(); const ok = k === list[i].odd; res[i] = ok; if (ok) { total += val(i); track(total); } showOdd(k, ok); };
+  const pickIt = k => { if (over || revealing || performance.now() - drawnAt < 300) return; if (k < 0) return skipOdd(); const ok = k === list[i].odd; res[i] = ok; picks[i] = k; if (ok) { total += val(i); track(total); } showOdd(k, ok); };
   const end = () => {
     if (over) return; over = true; timer.stop(); body.querySelectorAll(":scope > .ans-pop").forEach(n => n.remove()); opts.remove(); oddBar.remove(); skipNote.remove(); prog.remove(); body.querySelector(".prompt").remove();
     body.append(h("ul", { class: "review" }, list.map((p, k) => h("li", { class: res[k] ? "ok" : "no" }, `${res[k] ? "✓" : res[k] === false ? "✗" : "–"} ${p.words.join(" · ")} — ${p.why}`))));
+    list.forEach((p, k) => recapNote({ slot: 3, kind: "odd", i: k, prompt: (p.words || []).join(" · "), typed: picks[k] == null ? "" : p.words[picks[k]], correct: p.words[p.odd], status: res[k] ? "right" : picks[k] == null ? "timeout" : "wrong", pts: res[k] ? val(k) : 0 }));
     catDone(body, total, "odd");
   };
   const timer = Timer(60, end, body.parentNode.querySelector(".game-head"));
@@ -3683,6 +3756,7 @@ function anagramRush() {
     body.append(h("p", { class: "muted" }, tr("Missed words: ") + (missed.length ? missed.map(w => w.toUpperCase()).join(", ") : tr("none — wow!"))));
     // ONE number everywhere: the converted /1,000 score is what the header shows, what is banked and what the total sums.
     body.append(h("p", { class: "muted" }, tr(found.length === 1 ? "{0} word · {1} raw points" : "{0} words · {1} raw points", found.length, fmt(raw))));
+    recapNote({ slot: 3, kind: "anagram", i: 0, found: found.map(w => w.toUpperCase()), missed: missed.map(w => w.toUpperCase()) });
     catDone(body, shown(raw), "anag raw " + raw);
   };
   onKey = e => {
@@ -3761,6 +3835,8 @@ function guessQuestion(body, q, value, seconds, done, gq) {
     }
     const shown = answerAmount(fmtN(q.answer), q.unit);
     const explainNode = () => { if (q.explain) afterBanner(body, h("p", { class: "muted tf-explain" }, q.explain)); };
+    const recapGuess = { slot: session.inProgress, kind: "guess", prompt: recapText(q.q), typed: n == null ? (input.value || "") : String(n), correct: shown, pts: skipped || (n === null || (timedOut && pts === 0)) ? 0 : pts, status: skipped ? "skipped" : (n === null || (timedOut && pts === 0)) ? "timeout" : pts === value ? "right" : pts > 0 ? "partial" : "wrong" };
+    recapNote(recapGuess);
     if (skipped) { answerBanner(body, { ok: false, answer: shown, skipped: true, reveal: true, pts: 0 }); explainNode(); done(0); return; }
     if (n === null || (timedOut && pts === 0)) { answerBanner(body, { ok: false, answer: shown, timedOut: true, reveal: true, pts: 0 }); explainNode(); done(0); return; }
     if (pts === value) {
@@ -3835,6 +3911,7 @@ function runPerceptionGame(plan, part1Earned) {
       scheduleFit: scheduleFit,
       onRound: plan ? (pts => track(base + pts)) : track,
       onDone: (total, detail, body) => {
+        recapNote({ slot: 4, kind: "summary", i: 0, game: thinkCatName(session.key), pts: total, detail: detail || "" });
         if (!plan) return catDone(body, total, detail);
         catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
         const card = body.querySelector(".cat-score");
@@ -3887,6 +3964,7 @@ function runCityGame(plan, part1Earned) {
     scheduleFit: scheduleFit,
     onRound: plan ? trackQuiet : track,
     onDone: (total, detail, body) => {
+      recapCity(total, detail);
       if (!plan) return catDone(body, total, detail);
       catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
       const card = body.querySelector(".cat-score");
@@ -3897,6 +3975,26 @@ function runCityGame(plan, part1Earned) {
   } catch (e) {
     showSlot5Fallback();
   }
+}
+function recapSummary(total, detail) {
+  try { recapNote({ slot: 4, kind: "summary", i: 0, game: thinkCatName(session && session.key), pts: total, detail: detail || "" }); } catch (e) {}
+}
+function recapCity(total, detail) {
+  try {
+    const scene = window.CityStreet && CityStreet.sceneFor ? CityStreet.sceneFor(session.key) : null;
+    const diffs = scene && scene.diffs || [];
+    const miss = String(detail || "").split("|").find(p => p.indexOf("miss:") === 0);
+    const missed = miss && miss.slice(5) !== "-" ? miss.slice(5).split(",").filter(Boolean) : [];
+    const found = diffs.map(d => d.id).filter(id => missed.indexOf(id) < 0);
+    const wrong = String(detail || "").match(/wrong:(\d+)/);
+    const label = d => (LANG === "es" && scene && scene.diffEs && scene.diffEs[d.id]) || d.label;
+    recapNote({
+      slot: 4, kind: "city", i: 0, pts: total, detail: detail || "",
+      found: found, missed: missed, wrongs: wrong ? Number(wrong[1]) : 0,
+      foundLabels: diffs.filter(d => found.indexOf(d.id) >= 0).map(label),
+      missedLabels: diffs.filter(d => missed.indexOf(d.id) >= 0).map(label)
+    });
+  } catch (e) {}
 }
 function thinkFastReaction() {
   const plan = riddleDay(session && session.key) ? ThinkRiddle.plan(session.key, LANG) : null;
@@ -3942,10 +4040,11 @@ function runReactionGame(plan, riddleEarned, skipHowto) {
     nextBtn: nextBtn,
     scheduleFit: scheduleFit,
     onRound: plan ? (pts => track(base + pts)) : track,
-    onDone: (total, detail, body) => {
-      if (!plan) return catDone(body, total, detail);
-      // Slot score = riddle + game; the saved detail is "250/612" (one tile per part), same as the Memory Match riddle day.
-      catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
+      onDone: (total, detail, body) => {
+        recapSummary(total, detail);
+        if (!plan) return catDone(body, total, detail);
+        // Slot score = riddle + game; the saved detail is "250/612" (one tile per part), same as the Memory Match riddle day.
+        catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
       const card = body.querySelector(".cat-score");
       if (card) card.after(h("p", { class: "muted tf-split" }, riddleSplitText(base, Math.max(0, Math.min(plan.gamePts, Math.round(total))))));
     },
@@ -4056,6 +4155,7 @@ function runMemoryGame(plan, riddleEarned) {
       // so nothing pulses during play (Luke, Nov 30).
       onRound: trackQuiet, // riddle days: the riddle's points are added by trackQuiet via slotBank
       onDone: (total, detail, body) => {
+        recapSummary(total, detail);
         if (!plan) return catDone(body, total, detail);
         // Slot score = riddle + game. The detail "250/412" lets the share row draw one tile per part.
         catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
@@ -4146,6 +4246,7 @@ function runSliceGame(plan, riddleEarned) {
       scheduleFit: scheduleFit,
       onRound: plan ? (pts => track(base + pts)) : track,
       onDone: (total, detail, body) => {
+        recapSummary(total, detail);
         if (!plan) return catDone(body, total, detail);
         catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
         const card = body.querySelector(".cat-score");
@@ -4178,6 +4279,7 @@ function runCrowdGuess(plan, riddleEarned) {
       scheduleFit: scheduleFit,
       onRound: plan ? (pts => track(base + pts)) : track,
       onDone: (total, detail, body) => {
+        recapSummary(total, detail);
         if (!plan) return catDone(body, total, detail);
         catDone(body, ThinkRiddle.combine(session.key, base, total), ThinkRiddle.detail(session.key, base, total));
         const card = body.querySelector(".cat-score");
@@ -4355,6 +4457,7 @@ function runRuleBreaker(rplan, riddleEarned) {
   // Slot score = the five Rule Breaker rounds (1,000).
   const finish = (body, game) => {
     const g = Math.max(0, Math.min(plan.slot1, Math.round(game)));
+    recapSummary(rplan ? g : RuleBreaker.score(session.key, earned, 0), earned.map((n, j) => (n || 0)).join("/"));
     if (!rplan) {
       catDone(body, RuleBreaker.score(session.key, earned, 0));
       const c0 = body.querySelector(".cat-score");
@@ -5076,7 +5179,7 @@ function challengeResults() {
       cmp.rows.map((r, i) => h("div", { class: "ch-rw" },
         h("span", { class: "ch-nm" }, h("span", { class: "ch-ic", "aria-hidden": "true" }, ic(cats[i] && cats[i].icon, cats[i] && cats[i].img)), (cats[i] && cats[i].name) || ""),
         cell(r.mine, r.win, true), cell(r.theirs, r.win, false))));
-    const send = h("div", { class: "ch-send" }, h("button", { class: "btn", type: "button", "data-action": "send-it-back", onclick: e => sendItBack(e.currentTarget, cmp) }, "↩️ " + tr("Send it back")));
+    const send = h("div", { class: "ch-send" }, h("button", { class: "btn", type: "button", "data-action": "send-it-back", onclick: e => sendItBack(e.currentTarget, cmp) }, "↩️ " + tr("Send it back")), recapButton("results"));
     const preview = h("div", { class: "ch-msg ch-card ch-sendback" },
       h("div", { class: "ch-kicker" }, h("span", {}, tr("Send it back preview")), h("span", {}, tr("Goes to {0}", Nm))),
       h("div", { class: "ch-bubble", "data-sendback-bubble": "1" }, h("div", {}, sendBackText(cmp)), h("div", {}, h("span", { class: "ch-lnk", "data-sendback-link": "1" }, sendBackLink().replace(/^https:\/\//, "")))));
@@ -6117,6 +6220,7 @@ function resultsPopup() {
       h("div", { class: "result-modal__blocks" }, session.scores.map((x, i) => h("span", {}, blocks(x, catCapFor(session.key, i))))),
       streak,
       shareBtn,
+      recapButton("results"),
       h("button", { class: "btn result-modal__full", "data-action": "see-results", onclick: () => { close(); results(); } }, tr("See results"))));
   document.addEventListener("keydown", esc);
   document.body.append(m);
@@ -6151,6 +6255,7 @@ function results() {
         h("button", { class: "btn primary ch-challenge", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("Challenge a friend")),
         h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: e => postToX(e) }, tr("Post to X")),
         h("button", { class: "btn ch-sec", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy"))),
+      recapButton("results"),
       h("div", { class: "share-card ch-msg ch-card" },
         h("div", { class: "ch-kicker" }, h("span", {}, tr("Message preview")), h("span", {}, tr("What your friend gets"))),
         h("pre", { class: "share ch-bubble" }, share.full))]),
@@ -6167,6 +6272,17 @@ function results() {
 }
 
 document.addEventListener("click", e => { if (e.target.closest(".brand")) { if (!session || session.inProgress == null || confirm(tr("Leave this game? Progress in the current category is lost."))) home(); } });
+try {
+  if (window.AnswerReview) AnswerReview.bind({
+    tr: tr,
+    cats: key => catsFor(key).map(c => c.name),
+    set: key => getDailySet(key),
+    showMap: (mapEl, target, guess) => {
+      const api = window.d3 && window.d3.geoOrthographic && window.topojson && window.WORLD_ATLAS_110M ? globeMap(mapEl, function () {}) : svgMap(mapEl, function () {});
+      if (api && api.reveal) api.reveal(target, guess || null);
+    }
+  });
+} catch (e) {}
 
 // ---------- fit-one-screen ----------
 // Game screens are a full-height flex column (CSS). Older Safari without svh/dvh gets --vh from visualViewport.
@@ -6288,7 +6404,7 @@ else if (FORMAT_PREVIEW) {
   session = newSession(true); session.key = "demo"; session.day = dayOfKey(LAUNCH_DATE); session.scores = [];
   document.title = "Type demo — Daily Dose"; runTypeDemo();
 } else if (PREVIEW_KEY && !isNaN(dayOfKey(PREVIEW_KEY))) {
-  session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY);
+  session = newSession(true); session.key = PREVIEW_KEY; session.day = dayOfKey(PREVIEW_KEY); session.set = getDailySet(PREVIEW_KEY); session.recapMode = "preview";
   // Preview-only: ?only=slot5 opens Brain Teaser (Path Recall / Track the Dot) and skips slots 1-4.
   // ?only=slot3 opens MVP only; ?only=slot4 opens Word Nerd only. Still a practice run; save() and the
   // board never write. Inert without ?preview=YYYY-MM-DD.
@@ -6307,8 +6423,19 @@ else if (FORMAT_PREVIEW) {
     const ms = STREAK_MILESTONES.includes(n) ? n : 0;
     streakEvent = { key: session.key, n: n, milestone: ms, pending: !!ms, preview: true };
     results();
+  } else if (window.AnswerReview && AnswerReview.wantsUrl() && AnswerReview.canOpen(PREVIEW_KEY, "preview")) {
+    try {
+      const log = AnswerReview.load(PREVIEW_KEY, "preview");
+      if (log && Array.isArray(log.scores) && log.scores.length) { session.scores = log.scores.slice(); session.details = (log.details || []).slice(); }
+    } catch (e) {}
+    AnswerReview.open({ key: PREVIEW_KEY, mode: "preview", onBlocked: () => runNext(), onBack: () => results() });
   } else runNext();
 } else home();
+if (!window.BC_NO_BOOT && !PREVIEW_KEY && window.AnswerReview && AnswerReview.wantsUrl()) {
+  try {
+    if (AnswerReview.canOpen(todayKey(), "daily")) { session = newSession(false); openGameRecap("home"); }
+  } catch (e) {}
+}
 // Phase 0: pick up a ?c= challenge. Never blocks or throws; home repaints the banner when it arrives.
 if (!window.BC_NO_BOOT && !PREVIEW_KEY && !FORMAT_PREVIEW && !SLOT_PREVIEW && !DEMO_PREVIEW) {
   try {
