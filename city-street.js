@@ -146,7 +146,7 @@
   const DIFFS_1229 = [
     { id: "bird", label: "Bird missing from the sky", x: 248, y: 26, r: 14 },
     { id: "clock", label: "Clock at 3:00 vs 4:00", x: 168, y: 50, r: 16 },
-    { id: "awning", label: "Awning stripe red vs blue", x: 92, y: 96, r: 16 },
+    { id: "awning", label: "Awning stripe red vs blue", x: 62, y: 98, r: 16, box: { x: 12, y: 88, w: 100, h: 20 } },
     { id: "apple", label: "Apple missing from the stall", x: 36, y: 148, r: 14 },
     { id: "price", label: "Price sign $2 vs $5", x: 214, y: 128, r: 14 },
     { id: "dog", label: "Dog on a leash missing", x: 78, y: 200, r: 16 },
@@ -165,6 +165,12 @@
   };
   const INTRO_1229 = "Eight differences on a farmers' market street, 45 seconds. Both pictures stay on screen. Double-tap a difference to mark it. Single taps and swipes don't count. Look for a missing apple, an awning stripe, a dog on a leash, a price sign, a bicycle bell, a flower bucket, a clock, and a missing bird. Each find is 100 points. If you find them all, leftover time is worth up to 100. Quick consecutive finds earn a combo bonus. A missed double-tap costs 40 points and 4 seconds. A hint costs 80 and pulses one spot. Up to 1,000 points.";
   const INTRO_ES_1229 = "Ocho diferencias en una calle de mercado de agricultores, 45 segundos. Las dos imágenes se quedan en pantalla. Toca dos veces una diferencia para marcarla. Los toques simples y deslizar no cuentan. Fíjate en una manzana que falta, una franja del toldo, un perro con correa, un letrero de precio, el timbre de una bicicleta, un cubo de flores, un reloj y un pájaro que falta. Cada acierto vale 100 puntos. Si las encuentras todas, el tiempo que te sobra vale hasta 100. Hallazgos rápidos seguidos dan un bono de combo. Un toque doble fallido resta 40 puntos y 4 segundos. Una pista cuesta 80 y señala un lugar. Hasta 1,000 puntos.";
+  // Right-stall awning stays green on both pictures. Those stripes are look-alikes, not the red/blue change.
+  const DECOYS_1229 = [
+    { id: "green-1", x: 196, y: 90, w: 12, h: 18 },
+    { id: "green-2", x: 220, y: 90, w: 12, h: 18 },
+    { id: "green-3", x: 244, y: 90, w: 12, h: 18 }
+  ];
   const HOW_750 = [
     "Both pictures fit on the screen, one above the other (or side by side on a wider screen).",
     "Double-tap a difference to mark it. Single taps and swipes don't count.",
@@ -184,7 +190,7 @@
     "2026-12-04": { id: "bakery", diffs: DIFFS_1204, diffEs: DIFF_ES_1204, intro: INTRO_1204, introEs: INTRO_ES_1204, draw: null },
     "2026-12-08": { id: "winter", diffs: DIFFS_1208, diffEs: DIFF_ES_1208, intro: INTRO_1208, introEs: INTRO_ES_1208, draw: null },
     "2026-12-21": { id: "harbor", diffs: DIFFS_1221, diffEs: DIFF_ES_1221, intro: INTRO_1221, introEs: INTRO_ES_1221, draw: null },
-    "2026-12-29": { id: "market", diffs: DIFFS_1229, diffEs: DIFF_ES_1229, intro: INTRO_1229, introEs: INTRO_ES_1229, draw: null }
+    "2026-12-29": { id: "market", diffs: DIFFS_1229, diffEs: DIFF_ES_1229, intro: INTRO_1229, introEs: INTRO_ES_1229, decoys: DECOYS_1229, draw: null }
   };
   function sceneFor(key) { return on(key) && SCENES[key] ? SCENES[key] : null; }
   function dayPlan(key) {
@@ -219,15 +225,27 @@
     const penalty = Math.max(0, Number(wrongs) || 0) * U.wrong + Math.max(0, Number(hints) || 0) * U.hint;
     return clampScore(finds + extra + bonus - penalty, U.cap);
   }
-  function hitTest(found, x, y, list) {
+  function inBox(box, x, y) {
+    return !!(box && x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h);
+  }
+  function hitTest(found, x, y, list, decoys) {
     const seen = found || [];
     const diffs = list || DIFFS;
     let best = null;
     let bestD = 1e9;
     for (let i = 0; i < diffs.length; i++) {
       const d = diffs[i];
-      const dist = Math.hypot(x - d.x, y - d.y);
-      if (dist <= d.r + HIT_PAD && dist < bestD) { best = d; bestD = dist; }
+      if (d.box && inBox(d.box, x, y)) { best = d; bestD = -1; break; }
+    }
+    if (!best) {
+      const blocks = decoys || [];
+      for (let i = 0; i < blocks.length; i++) if (inBox(blocks[i], x, y)) return { kind: "miss", x: x, y: y };
+      for (let i = 0; i < diffs.length; i++) {
+        const d = diffs[i];
+        if (d.box) continue; // a boxed difference counts only on the changed element
+        const dist = Math.hypot(x - d.x, y - d.y);
+        if (dist <= d.r + HIT_PAD && dist < bestD) { best = d; bestD = dist; }
+      }
     }
     if (!best) return { kind: "miss", x: x, y: y };
     if (seen.indexOf(best.id) >= 0) return { kind: "repeat", x: x, y: y, diff: best };
@@ -834,6 +852,11 @@
       const mark = state.marks.find(m => m.kind === "ring" && Math.hypot(m.x - d.x, m.y - d.y) < 4);
       const age = mark ? state.now - mark.t : 999;
       const t = still ? 1 : Math.min(1, age / 520);
+      if (d.box) {
+        html += '<rect x="' + d.box.x + '" y="' + d.box.y + '" width="' + d.box.w + '" height="' + d.box.h + '" fill="#1F9D55" opacity="' + (t < 1 ? 0.18 * (1 - t) : 0) + '"/>';
+        html += '<rect x="' + d.box.x + '" y="' + d.box.y + '" width="' + d.box.w + '" height="' + d.box.h + '" fill="none" stroke="#1F9D55" stroke-width="2.8" opacity="0.95"/>';
+        return;
+      }
       html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (d.r * 0.72) + '" fill="#1F9D55" opacity="' + (t < 1 ? 0.18 * (1 - t) : 0) + '"/>';
       html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (d.r * 0.7) + '" fill="none" stroke="#1F9D55" stroke-width="2.8" opacity="0.95"/>';
       if (t < 1) html += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + (10 + t * 24) + '" fill="none" stroke="#1F9D55" stroke-width="3.5" opacity="' + (1 - t) + '"/>';
@@ -1000,7 +1023,7 @@
         if (state.ended) return;
         const tAbs = nowMs();
         if (tapDebounced(tAbs, lastTapAt)) return;
-        const res = hitTest(state.found, x, y, DIFFS);
+        const res = hitTest(state.found, x, y, DIFFS, scene.decoys);
         if (res.kind === "repeat") return; // already-found spots never cost a miss
         lastTapAt = tAbs;
         if (res.kind === "hit") {
@@ -1145,7 +1168,7 @@
     SCENES: SCENES, sceneFor: sceneFor, DIFFS_1204: DIFFS_1204, DIFF_ES_1204: DIFF_ES_1204, INTRO_1204: INTRO_1204, INTRO_ES_1204: INTRO_ES_1204,
     DIFFS_1208: DIFFS_1208, DIFF_ES_1208: DIFF_ES_1208, INTRO_1208: INTRO_1208, INTRO_ES_1208: INTRO_ES_1208,
     DIFFS_1221: DIFFS_1221, DIFF_ES_1221: DIFF_ES_1221, INTRO_1221: INTRO_1221, INTRO_ES_1221: INTRO_ES_1221, HOW_750: HOW_750, HOW_750_ES: HOW_750_ES,
-    DIFFS_1229: DIFFS_1229, DIFF_ES_1229: DIFF_ES_1229, INTRO_1229: INTRO_1229, INTRO_ES_1229: INTRO_ES_1229,
+    DIFFS_1229: DIFFS_1229, DIFF_ES_1229: DIFF_ES_1229, INTRO_1229: INTRO_1229, INTRO_ES_1229: INTRO_ES_1229, DECOYS_1229: DECOYS_1229,
     introFor: function (key) { const s = sceneFor(key); return s ? s.intro : INTRO; },
     drawScene: function (key, variant) { const s = sceneFor(key); return s && s.draw ? s.draw(variant) : ""; }
   };
