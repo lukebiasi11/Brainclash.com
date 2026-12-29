@@ -1,6 +1,5 @@
-/* Tuesday 2026-12-29 draft for Luke. Not approved yet.
-   Loaded by index.html and admin.html. Live play reads the pinned set in content.js.
-   ?preview=2026-12-29 and admin.html overlay this same draft set.
+/* Tuesday 2026-12-29 locked by Luke. The live schedule in content.js is the source of truth.
+   This file still matches that locked set on ?preview=2026-12-29 and admin.html.
    Monday 2026-12-28 and every earlier date stay on the live schedule.
    Word Nerd is Word Bridge. Think Fast is City Street alone, 1,000, with no riddle. */
 (function (root) {
@@ -167,5 +166,5 @@
     ]
   };
 
-  root.DRAFT_DEC29 = { day: "2026-12-29", approved: false, en: en, es: es };
+  root.DRAFT_DEC29 = { day: "2026-12-29", approved: true, en: en, es: es };
 })(typeof window !== "undefined" ? window : globalThis);

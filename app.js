@@ -514,7 +514,7 @@ function baseDailySet(dayKey) {
   applyDraftDec27(dayKey, set);
   // Monday 2026-12-28 draft. Live play reads the pinned set. ?preview=2026-12-28 and admin.html overlay the same draft.
   applyDraftDec28(dayKey, set);
-  // Tuesday 2026-12-29 draft. Live play reads the pinned set. ?preview=2026-12-29 and admin.html overlay the same draft.
+  // Tuesday 2026-12-29 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-29 and admin.html.
   applyDraftDec29(dayKey, set);
   return set;
 }
@@ -4177,7 +4177,7 @@ function trackQuiet(pts) {
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec27b",
   EagleEye: "eagle-eye.js?v=dec29a",
-  CityStreet: "city-street.js?v=dec29b",
+  CityStreet: "city-street.js?v=dec29c",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };
 function loadScriptOnce(src) {
