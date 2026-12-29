@@ -825,12 +825,23 @@ function recapFinish() {
 function recapText(value) {
   try { const t = showText(value); return typeof t === "string" ? t : String(value == null ? "" : value); } catch (e) { return String(value == null ? "" : value); }
 }
+// resultsPopup() installs the real closer (modal, Escape listener). Recap uses that
+// same path so the dimmed backdrop cannot stay on top of the recap screen.
+let closeResultsPopup = () => { $(".result-modal")?.remove(); };
 function openGameRecap(from) {
   try {
     if (!window.AnswerReview || !session) { home(); return; }
     const mode = recapModeOf(session);
     const key = session.key;
     if (!AnswerReview.canOpen(key, mode)) { home(); return; }
+    const hadPopup = !!$(".result-modal");
+    closeResultsPopup();
+    if (hadPopup) {
+      clearScreenTimers();
+      clearRunFx();
+      document.body.classList.remove("in-game");
+      try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+    }
     AnswerReview.open({
       key: key,
       mode: mode,
@@ -6208,7 +6219,8 @@ function resultsPopup() {
   countStats();
   const tot = session.scores.reduce((a, b) => a + b, 0);
   const num = h("b", { class: "result-modal__score", "data-score": String(tot) }, fmt(tot));
-  const close = () => { m.remove(); document.removeEventListener("keydown", esc); };
+  const close = () => { m.remove(); document.removeEventListener("keydown", esc); closeResultsPopup = () => { $(".result-modal")?.remove(); }; };
+  closeResultsPopup = close;
   const esc = e => { if (e.key === "Escape") close(); };
   const shareBtn = h("button", { class: "btn primary big result-modal__share", "data-action": "share-results", onclick: () => doShare(shareBtn) }, tr("📤 Share result"));
   const streak = streakBlock("popup");
