@@ -16,26 +16,26 @@ for (let d = 9; d <= 28; d++) {
   t("on " + day + " 00:00:00 ET", gate.isOn(ET(day, "00:00:00"), ""));
   t("on " + day + " 23:59:59 ET", gate.isOn(ET(day, "23:59:59"), ""));
 }
-t("off Dec 29 00:00:00 ET", !gate.isOn(ET("2026-12-29", "00:00:00"), ""));
-t("off Dec 29 noon", !gate.isOn(ET("2026-12-29"), ""));
+t("off Dec 30 00:00:00 ET", !gate.isOn(ET("2026-12-30", "00:00:00"), ""));
+t("off Dec 30 noon", !gate.isOn(ET("2026-12-30"), ""));
 t("off Dec 31", !gate.isOn(ET("2026-12-31"), ""));
 t("off Jan 2 2027", !gate.isOn(ET("2027-01-02"), ""));
 t("off Jun 2027", !gate.isOn(Date.parse("2027-06-15T12:00:00-04:00"), ""));
 t("off before December", !gate.isOn(ET("2026-11-30"), ""));
-// the gate is ET, not UTC: Dec 29 03:00 UTC is still Dec 28 22:00 ET (on); Dec 29 05:00 UTC is Dec 29 00:00 ET (off)
-t("Dec 29 03:00 UTC is still Dec 28 in ET: on", gate.isOn(Date.parse("2026-12-29T03:00:00Z"), ""));
-t("Dec 29 05:00 UTC is Dec 29 00:00 ET: off", !gate.isOn(Date.parse("2026-12-29T05:00:00Z"), ""));
-t("etKey boundary", gate.etKey(Date.parse("2026-12-29T04:59:59Z")) === "2026-12-28" && gate.etKey(Date.parse("2026-12-29T05:00:00Z")) === "2026-12-29");
-t("preview param forces on after the end", gate.isOn(ET("2027-02-01"), "?theme=xmas") && gate.isOn(ET("2026-12-29"), "?x=1&theme=xmas"));
+// the gate is ET, not UTC: Dec 30 03:00 UTC is still Dec 29 22:00 ET (on); Dec 30 05:00 UTC is Dec 30 00:00 ET (off)
+t("Dec 30 03:00 UTC is still Dec 29 in ET: on", gate.isOn(Date.parse("2026-12-30T03:00:00Z"), ""));
+t("Dec 30 05:00 UTC is Dec 30 00:00 ET: off", !gate.isOn(Date.parse("2026-12-30T05:00:00Z"), ""));
+t("etKey boundary", gate.etKey(Date.parse("2026-12-30T04:59:59Z")) === "2026-12-29" && gate.etKey(Date.parse("2026-12-30T05:00:00Z")) === "2026-12-30");
+t("preview param forces on after the end", gate.isOn(ET("2027-02-01"), "?theme=xmas") && gate.isOn(ET("2026-12-30"), "?x=1&theme=xmas"));
 t("off param forces off during the window", !gate.isOn(ET("2026-12-10"), "?theme=off"));
-t("other theme values are ignored", !gate.isOn(ET("2026-12-29"), "?theme=xmasx") && gate.isOn(ET("2026-12-10"), "?theme=other"));
-t("window is Dec 1 to Dec 28, 2026", gate.START === "2026-12-01" && gate.END === "2026-12-28");
+t("other theme values are ignored", !gate.isOn(ET("2026-12-30"), "?theme=xmasx") && gate.isOn(ET("2026-12-10"), "?theme=other"));
+t("window is Dec 1 to Dec 29, 2026", gate.START === "2026-12-01" && gate.END === "2026-12-29");
 
 // ---- reduced motion: no snow, no animation ----
 t("snow allowed when on and motion ok", gate.motionOn(true, false) === true);
 t("snow OFF with prefers-reduced-motion", gate.motionOn(true, true) === false);
 t("snow off when theme off", gate.motionOn(false, false) === false && gate.motionOn(false, true) === false);
-t("off date + reduced motion stays off", gate.motionOn(gate.isOn(ET("2026-12-29"), ""), true) === false);
+t("off date + reduced motion stays off", gate.motionOn(gate.isOn(ET("2026-12-30"), ""), true) === false);
 const fxSrc = read("xmas-fx.js"), css = read("xmas.css");
 t("snow never starts under reduced motion (JS)", /function startSnow\(\) \{\s*if \(reduced\(\)/.test(fxSrc));
 t("snow canvas is removed on reduced motion", /reduced\(\)\) \{ de\.classList\.add\("xmas-still"\); stopSnow\(true\)/.test(fxSrc));
@@ -75,7 +75,7 @@ const index = read("index.html"), admin = read("admin.html");
 t("index loads xmas.css after style.css", index.indexOf('href="style.css') < index.indexOf('href="xmas.css'));
 t("gate script is in <head> before first paint", index.indexOf("xmas.js") > 0 && index.indexOf("xmas.js") < index.indexOf("</head>"));
 t("fx script loads before app.js", index.indexOf("xmas-fx.js") > 0 && index.indexOf("xmas-fx.js") < index.indexOf("app.js?v="));
-t("cache keys bumped together (xmas files xmas2; app.js moved on to lay9a with the Dec 9 layout/null fix)", index.includes("app.js?v=recap1") && admin.includes("app.js?v=recap1") && index.includes("xmas.css?v=xmas3") && index.includes("xmas.js?v=xmas2") && index.includes("xmas-fx.js?v=phase0b"));
+t("cache keys bumped together (xmas files xmas2; app.js moved on to lay9a with the Dec 9 layout/null fix)", index.includes("app.js?v=recap1") && admin.includes("app.js?v=recap1") && index.includes("xmas.css?v=xmas3") && index.includes("xmas.js?v=xmas3") && index.includes("xmas-fx.js?v=phase0b"));
 t("admin page is not themed", !/xmas/.test(admin.replace(/app\.js\?v=(xmas2|nopic1)/g, "")));
 
 // ---- CSS scoping: nothing leaks when html.xmas is absent ----
