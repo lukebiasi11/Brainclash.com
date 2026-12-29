@@ -1049,7 +1049,7 @@ window.CONTENT_ES = {
 }
 ,
 
-    // 2026-12-29 (draft for Luke).
+    // 2026-12-29 (locked by Luke).
 {
  "pins": [
   {
@@ -3521,7 +3521,7 @@ window.CONTENT_ES = {
 }
 ,
 
-    // 2026-12-29 (draft for Luke).
+    // 2026-12-29 (locked by Luke).
 {
  "theme": "Momentos clave de la política",
  "events": [
@@ -6722,7 +6722,7 @@ window.CONTENT_ES = {
 ]
 ,
 
-    // 2026-12-29 (draft for Luke).
+    // 2026-12-29 (locked by Luke).
 [
  {
   "q": "¿Qué entrenador, apodado el 'Maestro Zen', ganó un récord de 11 campeonatos de la NBA como entrenador en jefe de los Chicago Bulls y Los Angeles Lakers?",

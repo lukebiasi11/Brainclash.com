@@ -149,7 +149,7 @@
     { id: "awning", label: "Awning stripe red vs blue", x: 62, y: 98, r: 16, box: { x: 12, y: 88, w: 100, h: 20 } },
     { id: "apple", label: "Apple missing from the stall", x: 36, y: 148, r: 14 },
     { id: "price", label: "Price sign $2 vs $5", x: 214, y: 128, r: 14 },
-    { id: "dog", label: "Dog on a leash missing", x: 78, y: 200, r: 16 },
+    { id: "dog", label: "Dog on a leash missing", x: 64, y: 206, r: 16, box: { x: 16, y: 182, w: 96, h: 52 } },
     { id: "flowers", label: "Flower bucket missing", x: 168, y: 208, r: 14 },
     { id: "bell", label: "Bicycle bell missing", x: 272, y: 188, r: 14 }
   ];
@@ -785,14 +785,24 @@
     // street
     s += '<rect y="160" width="' + VW + '" height="80" fill="#B9A48A"/>';
     s += '<rect y="160" width="' + VW + '" height="6" fill="#8A7A68"/>';
-    // dog on a leash, missing on variant b
+    // dog on a leash, missing on variant b (dog, leash, and post)
     if (a) {
-      s += '<ellipse cx="78" cy="204" rx="14" ry="8" fill="#8A5A32"/>';
-      s += '<circle cx="92" cy="198" r="6" fill="#8A5A32"/>';
-      s += '<polygon points="96,194 102,190 98,198" fill="#6B4423"/>';
-      s += '<circle cx="94" cy="197" r="1.1" fill="#1E1E24"/>';
-      s += '<path d="M64 204 q-10 2 -16 10" fill="none" stroke="#3A3A42" stroke-width="1.4"/>';
-      s += '<rect x="46" y="210" width="4" height="10" fill="#3A3A42"/>';
+      s += '<rect x="18" y="206" width="6" height="20" rx="1.2" fill="#5A3A22"/>';
+      s += '<rect x="16" y="204" width="10" height="4" rx="1" fill="#3A3A42"/>';
+      s += '<path d="M24 210 C40 222, 62 214, 82 204" fill="none" stroke="#2A2A2E" stroke-width="1.8" stroke-linecap="round"/>';
+      s += '<path d="M42 198 q-12 -10 -4 -20" fill="none" stroke="#A86B38" stroke-width="4.2" stroke-linecap="round"/>';
+      s += '<ellipse cx="64" cy="204" rx="24" ry="12" fill="#C4844A"/>';
+      s += '<rect x="46" y="210" width="5.5" height="18" rx="2.2" fill="#A86B38"/>';
+      s += '<rect x="55" y="212" width="5.5" height="16" rx="2.2" fill="#8A5A32"/>';
+      s += '<rect x="70" y="212" width="5.5" height="16" rx="2.2" fill="#8A5A32"/>';
+      s += '<rect x="79" y="210" width="5.5" height="18" rx="2.2" fill="#A86B38"/>';
+      s += '<circle cx="90" cy="192" r="12" fill="#C4844A"/>';
+      s += '<ellipse cx="83" cy="198" rx="5.5" ry="10" fill="#8A5A32" transform="rotate(16 83 198)"/>';
+      s += '<ellipse cx="103" cy="196" rx="9" ry="6" fill="#E2B07A"/>';
+      s += '<circle cx="110" cy="195" r="2.4" fill="#1E1E24"/>';
+      s += '<circle cx="93" cy="189" r="2" fill="#1E1E24"/>';
+      s += '<circle cx="93.7" cy="188.3" r="0.7" fill="#F7F1DE"/>';
+      s += '<path d="M80 201 q9 5 18 -1" fill="none" stroke="#D7263D" stroke-width="2.6" stroke-linecap="round"/>';
     }
     // flower bucket, missing on variant b
     if (a) {
@@ -933,6 +943,21 @@
       const tip = node("div", "cs-tip");
       tip.textContent = env.tr("Double-tap a difference to mark it. Single taps and swipes don't count.");
       hud.append(foundEl, dots, timeEl, flashEl, comboEl, scoreEl, hintBtn, tip);
+      // Dec 29 uses the same countdown bar as Word Bridge. City Street never created one:
+      // screen() does not add a timer, and this game only painted the seconds text.
+      let timerBar = null;
+      let timerFill = null;
+      let timerText = null;
+      if (env.day === "2026-12-29" && typeof document !== "undefined") {
+        const head = document.querySelector(".game-head");
+        if (head && !head.querySelector(".timer")) {
+          timerBar = node("div", "timer");
+          timerFill = node("div", "timer-fill");
+          timerText = node("span", "timer-text");
+          timerBar.append(timerFill, timerText);
+          head.append(timerBar);
+        }
+      }
       const scenes = node("div", "cs-scenes");
       const state = {
         found: [], wrongs: 0, hints: 0, hintId: null, marks: [], floaters: [],
@@ -961,6 +986,12 @@
         const secs = Math.max(0, Math.ceil(state.left / 1000));
         timeEl.textContent = secs + "s";
         timeEl.classList.toggle("low", !state.ended && secs <= 10);
+        if (timerBar) {
+          timerFill.style.width = (Math.max(0, state.left) / TIME_MS * 100) + "%";
+          timerText.textContent = "⏱ " + secs + "s";
+          timerBar.classList.toggle("low", !state.ended && state.left < 10000);
+          timerBar.classList.toggle("stopped", !!state.ended);
+        }
         scoreEl.textContent = env.tr("Score {0}", String(state.ended ? finalScore() : liveScore()));
         hintBtn.textContent = U.hint === HINT_COST ? env.tr("Hint ·80 ({0} left)", String(Math.max(0, HINTS - state.hints))) : env.tr("Hint ·{0} ({1} left)", String(U.hint), String(Math.max(0, HINTS - state.hints)));
         hintBtn.disabled = state.ended || state.hints >= HINTS || state.found.length >= DIFFS.length;
@@ -1105,7 +1136,10 @@
         const hudH = hud.offsetHeight || 0;
         const labelH = Math.max(labA.offsetHeight || 0, labB.offsetHeight || 0, 14);
         const gap = 8;
-        const availH = Math.max(0, (playBox.clientHeight || 0) - hudH - (stacked ? 2 * labelH + gap : labelH) - 2);
+        const boxTop = playBox.getBoundingClientRect ? playBox.getBoundingClientRect().top : 0;
+        const room = typeof window !== "undefined" ? Math.max(0, window.innerHeight - boxTop - 6) : (playBox.clientHeight || 0);
+        const boxH = Math.min(playBox.clientHeight || room, room || playBox.clientHeight || 0);
+        const availH = Math.max(0, boxH - hudH - (stacked ? 2 * labelH + gap : labelH) - 2);
         const fit = fitScene(w, availH, stacked);
         [svgA, svgB].forEach(svg => {
           svg.style.width = fit.width + "px";

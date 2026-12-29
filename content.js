@@ -1761,7 +1761,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-29 draft for Luke: the Liberty Bell, Philadelphia, Pennsylvania, USA; Bran Castle, Transylvania, Romania.
+    // 2026-12-29 locked by Luke: the Liberty Bell, Philadelphia, Pennsylvania, USA; Bran Castle, Transylvania, Romania.
 {
  "pins": [
   {
@@ -3919,7 +3919,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-29 draft for Luke: Time Warp, theme "Landmark moments in politics".
+    // 2026-12-29 locked by Luke: Time Warp, theme "Landmark moments in politics".
 {
  "type": "timeline",
  "theme": "Landmark moments in politics",
@@ -8107,7 +8107,7 @@ window.CONTENT = {
 ]
 ,
 
-    // 2026-12-29 draft for Luke: Spotlight. Q1 Phil Jackson multiple choice. Q2 Friends characters, pick all that apply. Q3 song and artist match. Text only, no photo.
+    // 2026-12-29 locked by Luke: Spotlight. Q1 Phil Jackson multiple choice. Q2 Friends characters, pick all that apply. Q3 song and artist match. Text only, no photo.
 [
  {
   "type": "mc",
@@ -8580,7 +8580,7 @@ window.CONTENT = {
     ]
 ,
 
-    // 2026-12-29 draft for Luke: Word Bridge. Answers WEB, FRONT, BLIND, WASH, SCREEN, FORTH.
+    // 2026-12-29 locked by Luke: Word Bridge. Answers WEB, FRONT, BLIND, WASH, SCREEN, FORTH.
 [
  [
   "COB",
@@ -10574,7 +10574,7 @@ window.DAY_OVERRIDES["2026-12-26"] = {"worldRush":92,"history":93,"sports":91,"o
 window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"anagram":19};
 // 2026-12-28 draft for Luke: World Rush (Graceland, Memphis; Great Blue Hole, Belize), Time Warp ("Social media giants launch"), Spotlight (Tim Duncan, actor and character match, Freddie Mercury), Word Nerd Unscramble (MELODY, FOSSIL, ENCORE, TUNDRA, BALCONY, DINOSAUR). Think Fast is Slice It alone, 1,000, with no riddle (scheduled in slice-it.js).
 window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"wordFlip":17};
-// 2026-12-29 draft for Luke: World Rush (the Liberty Bell, Philadelphia; Bran Castle, Transylvania), Time Warp ("Landmark moments in politics"), Spotlight (Phil Jackson, Friends characters pick-all, song and artist match), Word Nerd Word Bridge (WEB, FRONT, BLIND, WASH, SCREEN, FORTH). Think Fast is City Street alone, 1,000, with no riddle (scheduled in city-street.js).
+// 2026-12-29 locked by Luke: World Rush (the Liberty Bell, Philadelphia; Bran Castle, Transylvania), Time Warp ("Landmark moments in politics"), Spotlight (Phil Jackson, Friends characters pick-all, song and artist match), Word Nerd Word Bridge (WEB, FRONT, BLIND, WASH, SCREEN, FORTH). Think Fast is City Street alone, 1,000, with no riddle (scheduled in city-street.js).
 window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"wordBridge":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
