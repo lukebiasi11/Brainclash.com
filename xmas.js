@@ -1,9 +1,9 @@
 /* Brain Clash holiday theme: the date gate. Loaded in <head> so html.xmas is set before first paint.
-   On from the merge date through Dec 28, 2026 (America/New_York); off automatically from Dec 29 ET.
+   On from the merge date through Dec 29, 2026 (America/New_York); off automatically from Dec 30 ET.
    Preview any time with ?theme=xmas (force on) or ?theme=off (force off). No network, no storage, no game state. */
 (function (root) {
   "use strict";
-  var START = "2026-12-01", END = "2026-12-28"; // inclusive ET date keys
+  var START = "2026-12-01", END = "2026-12-29"; // inclusive ET date keys
   function etKey(ms) {
     try {
       var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ms)), o = {};
