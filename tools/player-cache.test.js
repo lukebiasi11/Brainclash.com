@@ -8,7 +8,7 @@ const path = require("path");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP_V = "recap1";
+const APP_V = "recap2";
 const CONTENT_V = "dec29b";
 const ES_CONTENT_V = "dec29b";
 const ANSWERS_V = "dec27a";

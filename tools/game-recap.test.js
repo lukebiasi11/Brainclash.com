@@ -59,8 +59,11 @@ t("preview opens after finish", R3.canOpen("2026-12-29", "preview"), true);
 t("preview answers do not use the daily key", ls3.getItem("dg-review:daily:2026-12-29"), null);
 
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-t("index loads review before the app", index.indexOf("review.js?v=recap1") > 0 && index.indexOf("review.js?v=recap1") < index.indexOf("app.js?v=recap1") && index.includes("review.css?v=recap2"), true);
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+t("index loads review before the app", index.indexOf("review.js?v=recap1") > 0 && index.indexOf("review.js?v=recap1") < index.indexOf("app.js?v=recap2") && index.includes("review.css?v=recap2"), true);
 t("app hooks never write the server", !/supabase|fetch\(/.test(fs.readFileSync(path.join(root, "review.js"), "utf8")), true);
+t("popup Game Recap closes through the popup closer", /function openGameRecap\(from\) \{[\s\S]*closeResultsPopup\(\);[\s\S]*AnswerReview\.open/.test(app) && /closeResultsPopup = close;/.test(app) && /data-action": "see-results", onclick: \(\) => \{ close\(\); results\(\); \}/.test(app), true);
+t("opening recap from the popup clears run effects", /if \(hadPopup\) \{[\s\S]*clearRunFx\(\);/.test(app), true);
 
 console.log(fail ? "FAILED " + fail : "all " + pass + " passed");
 process.exit(fail ? 1 : 0);
