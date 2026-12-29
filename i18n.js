@@ -887,7 +887,19 @@
     "There are 4 rounds.": "Hay 4 rondas.",
     "Watch the crowd flash for a few seconds, then it hides.": "Mira cómo destella la multitud unos segundos y luego se oculta.",
     "Guess how many dots you saw. Some rounds ask for every dot. Other rounds ask for one color.": "Adivina cuántos puntos viste. Algunas rondas piden todos los puntos. Otras piden un solo color.",
-    "Drag the slider to your guess. It starts at 0. Then lock it in.": "Arrastra el control hasta tu estimación. Empieza en 0. Luego confírmala."
+    "Drag the slider to your guess. It starts at 0. Then lock it in.": "Arrastra el control hasta tu estimación. Empieza en 0. Luego confírmala.",
+    "Game Recap": "Resumen del juego",
+    "Right": "Bien", "Wrong": "Mal", "Skipped": "Saltada", "Timed out": "Se acabó el tiempo", "Missed": "Te faltó", "Partial": "Parcial",
+    "Your pin": "Tu pin", "Correct location": "Lugar correcto", "No pin placed": "No pusiste pin", "Distance off": "Distancia",
+    "{0} km": "{0} km", "Points": "Puntos", "Your order": "Tu orden", "Correct order": "Orden correcto",
+    "Your answer": "Tu respuesta", "Correct answer": "Respuesta correcta", "No answer saved": "No hay respuesta guardada",
+    "Clues used": "Pistas usadas", "Correct": "Correcto", "Section {0}": "Sección {0}",
+    "This finished game has no saved answers on this device. Section scores are shown below. Answers are not guessed.": "Este juego terminado no tiene respuestas guardadas en este aparato. Abajo están los puntajes de cada sección. No se inventan respuestas.",
+    "No saved answers for this section.": "No hay respuestas guardadas de esta sección.", "Section score only.": "Solo el puntaje de la sección.",
+    "Back": "Volver", "Changed": "Cambiada", "Found": "Encontradas", "Misses": "Fallos", "Wrong taps": "Toques fallidos",
+    "Wrong submissions": "Envíos incorrectos", "Words you found": "Palabras que encontraste", "Missed words": "Palabras que faltaron",
+    "None": "Ninguna", "Score": "Puntaje", "Rounds": "Rondas", "Hits": "Aciertos", "What the game recorded": "Lo que registró el juego",
+    "Pin {0}": "Pin {0}", "Puzzle {0}": "Acertijo {0}"
   };
   function t(s) { let r = LANG === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; for (let i = 1; i < arguments.length; i++) r = r.split("{" + (i - 1) + "}").join(arguments[i]); return r; }
   const api = { LANG, t, ES, locale: LANG === "es" ? "es-419" : undefined, toggleVisible: () => true, set(l) { store.set("bc-lang", l); } };
