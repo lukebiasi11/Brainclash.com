@@ -90,7 +90,7 @@ t("Johnny Cash rejects Cash alone and Willie Nelson", ["Cash", "Willie Nelson", 
 
 t("index loads the Sunday draft after the Saturday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec27.js?v=dec27b") && index.includes("app.js?v=dec28a") && index.includes("think-riddle.js?v=dec28a") && index.includes("eagle-eye.js?v=dec28a") && index.includes("content.js?v=dec28e") && index.includes("anagrams.js?v=dec27a") && index.includes("answers.js?v=dec27a") && index.indexOf("draft-dec27.js") > index.indexOf("draft-dec26.js") && index.indexOf("draft-dec27.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec27.js?v=dec27b") && index.includes("app.js?v=dec29a") && index.includes("think-riddle.js?v=dec29a") && index.includes("eagle-eye.js?v=dec29a") && index.includes("content.js?v=dec29a") && index.includes("anagrams.js?v=dec27a") && index.includes("answers.js?v=dec27a") && index.indexOf("draft-dec27.js") > index.indexOf("draft-dec26.js") && index.indexOf("draft-dec27.js") < index.indexOf("app.js?");
 })(), true);
 t("Saturday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec26.js?v=dec26d"), true);
 t("live Saturday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-26"\] = \{"worldRush":92,"history":93,"sports":91,"oddOneOut":18\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);

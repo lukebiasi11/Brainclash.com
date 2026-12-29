@@ -196,7 +196,13 @@ if (C) {
       if (!list(q.right, 4) || !q.right.every(sideText)) E(ww, celeb ? "right must be 4 clue strings" : "right must be 4 record strings");
       if (!list(q.pairs, 4) || !q.pairs.every(p => Number.isInteger(p) && p >= 0 && p < 4)) E(ww, "pairs must be 4 ints 0–3 (right index per left)");
       else if (new Set(q.pairs).size !== 4) E(ww, "pairs must be a permutation of 0–3");
-    } else E(ww, 'type must be "mc", "text", "guess", "order", "bracket", "match", "pair", "reveal", or "slider"');
+    } else if (t === "multi") {
+      if (celeb ? !textOrI18n(q.q) : !str(q.q)) E(ww, "missing q");
+      if (q.hint != null && !hintOk(q.hint)) E(ww, "hint must be text or {en, es}");
+      if (!list(q.options) || q.options.length < 2 || !q.options.every(celeb ? textOrI18n : str)) E(ww, "options needs 2+ choices");
+      if (!list(q.answers) || !q.answers.length || !q.answers.every(i => Number.isInteger(i) && i >= 0 && i < (q.options || []).length)) E(ww, "answers must be option indexes");
+      else if (new Set(q.answers).size !== q.answers.length) E(ww, "answers must be unique");
+    } else E(ww, 'type must be "mc", "text", "guess", "order", "bracket", "match", "multi", "pair", "reveal", or "slider"');
   };
   checkSportsQuestion = (w, q) => capture(() => sportsQ(w, q));
   bank("sports", (w, d) => { if (!list(d, 3)) return E(w, "needs exactly 3 questions"); d.forEach((q, j) => sportsQ(`${w} Q${j + 1}`, q)); });

@@ -15,8 +15,8 @@ const root = path.join(__dirname, "..");
 let pass = 0, fail = 0;
 const t = (ok, why) => { if (ok) pass++; else { fail++; console.log("FAIL", why); } };
 
-t(CS.DAYS.join(",") === "2026-11-30,2026-12-04,2026-12-08,2026-12-21" && CS.DAY === "2026-11-30", "the schedule line is 2026-11-30, 2026-12-04, 2026-12-08 and 2026-12-21");
-t(CS.on("2026-11-30") && CS.on("2026-12-04") && !CS.on("2026-11-29") && !CS.on("2026-11-28") && !CS.on("2026-12-01") && !CS.on("2026-12-02") && !CS.on("2026-12-03") && !CS.on("2026-12-05") && CS.on("2026-12-08") && !CS.on("2026-12-07") && !CS.on("2026-12-09") && CS.on("2026-12-21") && !CS.on("2026-12-20") && !CS.on("2026-12-22"), "only 2026-11-30, 2026-12-04, 2026-12-08 and 2026-12-21 run City Street");
+t(CS.DAYS.join(",") === "2026-11-30,2026-12-04,2026-12-08,2026-12-21,2026-12-29" && CS.DAY === "2026-11-30", "the schedule line is 2026-11-30, 2026-12-04, 2026-12-08, 2026-12-21 and 2026-12-29");
+t(CS.on("2026-11-30") && CS.on("2026-12-04") && !CS.on("2026-11-29") && !CS.on("2026-11-28") && !CS.on("2026-12-01") && !CS.on("2026-12-02") && !CS.on("2026-12-03") && !CS.on("2026-12-05") && CS.on("2026-12-08") && !CS.on("2026-12-07") && !CS.on("2026-12-09") && CS.on("2026-12-21") && !CS.on("2026-12-20") && !CS.on("2026-12-22") && CS.on("2026-12-29") && !CS.on("2026-12-28") && !CS.on("2026-12-30"), "only 2026-11-30, 2026-12-04, 2026-12-08, 2026-12-21 and 2026-12-29 run City Street");
 t(RT.on("2026-11-29") && !RT.on("2026-11-30") && EE.on("2026-11-28") && !EE.on("2026-11-30"), "11/29 stays Reaction Tap and 11/28 stays Eagle Eye");
 const plan = CS.dayPlan("2026-11-30");
 t(plan && plan.cap === 1000 && plan.dayTotal == null && plan.diffs === 8 && plan.time === 45000 && plan.find === 100, "11/30 is 8 diffs in 45s, cap 1,000, day total stays 5,000");
@@ -68,11 +68,11 @@ const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
-t(/SLOT-5 SCHEDULE/.test(src) && /const DAYS = \["2026-11-30", "2026-12-04", "2026-12-08", "2026-12-21"\];/.test(src), "the schedule lives in one obvious DAYS line");
+t(/SLOT-5 SCHEDULE/.test(src) && /const DAYS = \["2026-11-30", "2026-12-04", "2026-12-08", "2026-12-21", "2026-12-29"\];/.test(src), "the schedule lives in one obvious DAYS line");
 t(/pointerdown/.test(src) && /pointerup/.test(src) && /click/.test(src) && /dblclick/.test(src) && /isCleanTap/.test(src) && /isDoubleTap/.test(src), "scenes take a double tap or double click, not a single pointerdown");
 t(/cs-play/.test(src) && /cs-play/.test(css) && /!k\.classList\.contains\("cs-play"\)/.test(app), "the play area is excluded from fit-screen zoom");
 t(/STACK_AT = 500/.test(src) && /\.cs-scenes\{/.test(css) && /flex-direction:column/.test(css) && /\.cs-scenes\.cs-row\{flex-direction:row/.test(css) && /overflow:hidden/.test(css) && /touch-action:none/.test(css) && /overscroll-behavior:none/.test(css) && !/body\.in-game \.game-body>\.cs-play\{[^}]*overflow-y:auto/.test(css) && !/\.cs-hud\{[^}]*position:sticky/.test(css), "scenes stack on a 390px phone, sit side by side from 500px, and do not scroll the page");
-t(index.includes("city-street.js?v=dec8b") && admin.includes("city-street.js?v=dec8b") && index.includes("app.js?v=dec28a") && admin.includes("app.js?v=dec28a") && index.includes("style.css?v=dec28a") && index.includes("i18n.js?v=dec27b"), "the page loads city-street, app, style and i18n at dec8b");
+t(index.includes("city-street.js?v=dec29a") && admin.includes("city-street.js?v=dec29a") && index.includes("app.js?v=dec29a") && admin.includes("app.js?v=dec29a") && index.includes("style.css?v=dec29a") && index.includes("i18n.js?v=dec29a"), "the page loads city-street, app, style and i18n at dec8b");
 t(/GLOBE_HOME = \{ lat: 39, lon: -98 \}/.test(app) && /rotate\(globeHomeRotate\(\)\)/.test(app) && /toXY\(GLOBE_HOME\)/.test(app), "the globe and flat map start on the continental USA");
 t(!/rotate\(\[-20, -20, 0\]\)/.test(app), "the Africa-centred opening rotate is gone");
 t(/haversine/.test(app) && /pinPointsFor/.test(app), "pin scoring and distance math stay in place");
@@ -163,6 +163,11 @@ t(S21 && S21.id === "harbor" && S21.diffs.map(d => d.id).join(",") === "vane,pan
 t(S21.diffs.every((d, i) => S21.diffs.every((o, j) => i === j || Math.hypot(d.x - o.x, d.y - o.y) > d.r + o.r + 2 * CS.HIT_PAD)), "Harbor Pier hitboxes do not overlap");
 t(CS.drawScene("2026-12-21", "a").indexOf("PIER 4") > 0 && CS.drawScene("2026-12-21", "b").indexOf("PIER 7") > 0 && S21.diffs.every(d => S21.diffEs[d.id]), "Harbor Pier pictures differ and every difference has Spanish copy");
 t(sandbox.DGScore.slot5Name("2026-12-04") === "City Street" && sandbox.DGTest.cap("2026-12-04", 4) === 1000 && sandbox.DGTest.cap("2026-12-04", 0) === 1000, "12/4 slot 5 is City Street, cap 1,000, day total 5,000");
+const S29 = CS.sceneFor("2026-12-29");
+t(S29 && S29.id === "market" && S29.diffs.map(d => d.id).join(",") === "bird,clock,awning,apple,price,dog,flowers,bell", "12/29 has the Farmers' Market scene with eight named differences");
+t(S29.diffs.every((d, i) => S29.diffs.every((o, j) => i === j || Math.hypot(d.x - o.x, d.y - o.y) > d.r + o.r + 2 * CS.HIT_PAD)), "Farmers' Market hitboxes do not overlap");
+t(CS.drawScene("2026-12-29", "a") !== CS.drawScene("2026-12-29", "b") && CS.drawScene("2026-12-29", "a").indexOf("MARKET") > 0 && CS.drawScene("2026-12-29", "a").indexOf("$2") > 0 && CS.drawScene("2026-12-29", "b").indexOf("$5") > 0 && S29.diffs.every(d => S29.diffEs[d.id]), "Farmers' Market pictures differ and every difference has Spanish copy");
+t(CS.introFor("2026-12-29") === CS.INTRO_1229 && i18n.ES[CS.INTRO_1229] === CS.INTRO_ES_1229 && CS.dayPlan("2026-12-29").cap === 1000, "12/29 City Street intro has a Spanish version and is worth 1,000");
 
 const lbSrc = fs.readFileSync(path.join(root, "leaderboard.js"), "utf8");
 const lbSandbox = { console, document: { body: {}, documentElement: { lang: "en" }, getElementById() { return null; }, querySelector() { return null; }, createElement() { return { style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, append() {}, addEventListener() {} }; }, addEventListener() {} }, location: { search: "", protocol: "file:", href: "file:///" }, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, fetch() { return Promise.resolve({ json: async () => ({}) }); }, CityStreet: { on: key => key === "2026-11-30" }, ReactionTap: { on: key => key === "2026-11-29" }, EagleEye: { on: key => key === "2026-11-26" || key === "2026-11-27" || key === "2026-11-28" } };
