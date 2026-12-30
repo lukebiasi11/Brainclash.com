@@ -1062,7 +1062,7 @@ window.CONTENT_ES = {
 }
 ,
 
-    // 2026-12-30 (draft).
+    // 2026-12-30 (locked by Luke).
 {
  "pins": [
   {
@@ -3568,7 +3568,7 @@ window.CONTENT_ES = {
 }
 ,
 
-    // 2026-12-30 (draft).
+    // 2026-12-30 (locked by Luke).
 {
  "theme": "Libros famosos",
  "events": [
@@ -6820,6 +6820,51 @@ window.CONTENT_ES = {
   "explain": "Jimi Hendrix hizo famosa \"Purple Haze\" en 1967. Cyndi Lauper hizo famosa \"Girls Just Want to Have Fun\" en 1983. Led Zeppelin hizo famosa \"Stairway to Heaven\" en 1971. Avril Lavigne hizo famosa \"Sk8er Boi\" en 2002 (catálogos oficiales de los artistas; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-30 (locked by Luke).
+[
+ {
+  "q": "¿Qué apodo de dos palabras se le da al torneo anual de baloncesto universitario de la NCAA, cuando los aficionados llenan brackets?",
+  "answers": [
+   "march madness",
+   "marchmadness",
+   "the march madness"
+  ],
+  "aliases": [
+   "march madnes",
+   "march madess",
+   "marc madness",
+   "march madnss"
+  ],
+  "explain": "March Madness es el apodo del torneo de baloncesto universitario masculino de la División I de la NCAA, cuando los aficionados llenan brackets. El torneo femenino también se suele llamar March Madness (NCAA; Wikipedia)."
+ },
+ {
+  "q": "¿Cuáles de estos actores aparecieron en la película Knives Out de 2019?",
+  "options": [
+   "Chris Evans",
+   "Ryan Reynolds",
+   "Jamie Lee Curtis",
+   "Channing Tatum",
+   "Ana de Armas",
+   "Anna Kendrick"
+  ],
+  "hint": {
+   "en": "You can select more than one. Tap every actor that fits, then tap Submit.",
+   "es": "Puedes elegir más de uno. Toca a cada actor que corresponda y luego toca Enviar."
+  },
+  "explain": "Chris Evans interpretó a Ransom Drysdale, Jamie Lee Curtis a Linda Drysdale y Ana de Armas a Marta Cabrera en Knives Out (2019). Ryan Reynolds, Channing Tatum y Anna Kendrick no aparecieron en esa película (Lionsgate; Wikipedia)."
+ },
+ {
+  "prompt": "Nombra a este músico a partir de las pistas de su carrera.",
+  "clues": [
+   "Ayudó a crear la música soul al combinar gospel, blues y jazz.",
+   "Perdió la vista de niño y se hizo conocido por usar gafas oscuras.",
+   "Entre sus éxitos están \"Hit the Road Jack\" y \"Georgia on My Mind\"."
+  ],
+  "explain": "Ray Charles, nacido Ray Charles Robinson, perdió la vista de niño, se hizo conocido por usar gafas oscuras y ayudó a crear la música soul al combinar gospel, blues y jazz. Entre sus éxitos están \"Hit the Road Jack\" y \"Georgia on My Mind\" (sitio oficial de Ray Charles; Billboard; Wikipedia)."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -8223,6 +8268,46 @@ window.CONTENT_ES = {
         ],
         "pts": 250
       }
+    ]
+  },
+  {
+    "groups": [
+     {
+      "name": "Añade BONE al final",
+      "words": [
+       "CHEEK",
+       "JAW",
+       "WISH"
+      ],
+      "pts": 250
+     },
+     {
+      "name": "Añade WORK al final",
+      "words": [
+       "PATCH",
+       "FRAME",
+       "METAL"
+      ],
+      "pts": 250
+     },
+     {
+      "name": "Partes de una bicicleta",
+      "words": [
+       "SADDLE",
+       "BRAKE",
+       "SPOKE"
+      ],
+      "pts": 250
+     },
+     {
+      "name": "Formas de hablar",
+      "words": [
+       "TALK",
+       "CHAT",
+       "SPEAK"
+      ],
+      "pts": 250
+     }
     ]
   }
  ],

@@ -1778,7 +1778,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-30 draft: Lake Como, Lombardy, Italy; Tikal, the ancient Maya city in Guatemala.
+    // 2026-12-30 locked by Luke: Lake Como, Lombardy, Italy; Tikal, the ancient Maya city in Guatemala.
 {
  "pins": [
   {
@@ -3971,7 +3971,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-30 draft: Time Warp, theme "Famous books". Display order is pinned: The Secret Garden, The Da Vinci Code, Curious George, Treasure Island, Green Eggs and Ham.
+    // 2026-12-30 locked by Luke: Time Warp, theme "Famous books". Display order is pinned: The Secret Garden, The Da Vinci Code, Curious George, Treasure Island, Green Eggs and Ham.
 {
  "type": "timeline",
  "theme": "Famous books",
@@ -8228,6 +8228,93 @@ window.CONTENT = {
   "explain": "Jimi Hendrix made \"Purple Haze\" famous in 1967. Cyndi Lauper made \"Girls Just Want to Have Fun\" famous in 1983. Led Zeppelin made \"Stairway to Heaven\" famous in 1971. Avril Lavigne made \"Sk8er Boi\" famous in 2002 (official artist catalogs; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-30 locked by Luke: Spotlight. Q1 March Madness typed answer. Q2 Knives Out actors, pick all that apply. Q3 Ray Charles clue reveal. Text only, no photo.
+[
+ {
+  "type": "text",
+  "q": "What two-word nickname is given to the NCAA's annual college basketball tournament, when fans fill out brackets?",
+  "answers": [
+   "march madness",
+   "marchmadness",
+   "the march madness"
+  ],
+  "aliases": [
+   "march madnes",
+   "march madess",
+   "march madnes s",
+   "march madnness",
+   "marc madness",
+   "march madnss"
+  ],
+  "wrong": [
+   "final four",
+   "sweet sixteen",
+   "ncaa tournament",
+   "the big dance",
+   "elite eight"
+  ],
+  "explain": "March Madness is the nickname for the NCAA Division I men's college basketball tournament, when fans fill out brackets. The women's tournament is also often called March Madness (NCAA; Wikipedia)."
+ },
+ {
+  "type": "multi",
+  "kind": "celebrity",
+  "q": "Which of these actors appeared in the 2019 movie Knives Out?",
+  "options": [
+   "Chris Evans",
+   "Ryan Reynolds",
+   "Jamie Lee Curtis",
+   "Channing Tatum",
+   "Ana de Armas",
+   "Anna Kendrick"
+  ],
+  "answers": [
+   0,
+   2,
+   4
+  ],
+  "hint": {
+   "en": "You can select more than one. Tap every actor that fits, then tap Submit.",
+   "es": "Puedes elegir más de uno. Toca a cada actor que corresponda y luego toca Enviar."
+  },
+  "explain": "Chris Evans played Ransom Drysdale, Jamie Lee Curtis played Linda Drysdale, and Ana de Armas played Marta Cabrera in Knives Out (2019). Ryan Reynolds, Channing Tatum, and Anna Kendrick did not appear in that film (Lionsgate; Wikipedia)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this musician from his career clues.",
+  "clues": [
+   "He helped pioneer soul music by combining gospel, blues, and jazz.",
+   "He lost his sight as a child and became known for wearing dark sunglasses.",
+   "His hits include \"Hit the Road Jack\" and \"Georgia on My Mind.\""
+  ],
+  "answer": "Ray Charles",
+  "accept": [
+   "Ray Charles",
+   "Ray Charles Robinson",
+   "Ray",
+   "Charles",
+   "Ray Charlse",
+   "Ray Charle",
+   "Ray Charls"
+  ],
+  "exactOnly": [
+   "Ray",
+   "Charles"
+  ],
+  "wrong": [
+   "ray charles jr",
+   "stevie wonder",
+   "sam cooke",
+   "james brown",
+   "aretha franklin",
+   "hit the road jack",
+   "georgia on my mind"
+  ],
+  "explain": "Ray Charles, born Ray Charles Robinson, lost his sight as a child, became known for wearing dark sunglasses, and helped pioneer soul music by combining gospel, blues, and jazz. His hits include \"Hit the Road Jack\" and \"Georgia on My Mind\" (Ray Charles official site; Billboard; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8961,6 +9048,61 @@ window.CONTENT = {
             "MAIL",
             "BELT",
             "JACK"
+          ],
+          "pts": 250
+        }
+      ]
+    },
+    // 2026-12-30 locked by Luke: Clusters. Add BONE: CHEEK, JAW, WISH. Add WORK: PATCH, FRAME, METAL. Parts of a bicycle: SADDLE, BRAKE, SPOKE. Ways to talk: TALK, CHAT, SPEAK. Spanish keeps the English tiles.
+    {
+      "order": [
+        "SPOKE",
+        "WISH",
+        "METAL",
+        "CHAT",
+        "SADDLE",
+        "CHEEK",
+        "PATCH",
+        "SPEAK",
+        "BRAKE",
+        "JAW",
+        "FRAME",
+        "TALK"
+      ],
+      "groups": [
+        {
+          "name": "Add BONE to the end",
+          "words": [
+            "CHEEK",
+            "JAW",
+            "WISH"
+          ],
+          "pts": 250
+        },
+        {
+          "name": "Add WORK to the end",
+          "words": [
+            "PATCH",
+            "FRAME",
+            "METAL"
+          ],
+          "pts": 250
+        },
+        {
+          "name": "Parts of a bicycle",
+          "words": [
+            "SADDLE",
+            "BRAKE",
+            "SPOKE"
+          ],
+          "pts": 250
+        },
+        {
+          "name": "Ways to talk",
+          "words": [
+            "TALK",
+            "CHAT",
+            "SPEAK"
           ],
           "pts": 250
         }
@@ -10629,8 +10771,8 @@ window.DAY_OVERRIDES["2026-12-27"] = {"worldRush":93,"history":94,"sports":92,"a
 window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"wordFlip":17};
 // 2026-12-29 locked by Luke: World Rush (the Liberty Bell, Philadelphia; Bran Castle, Transylvania), Time Warp ("Landmark moments in politics"), Spotlight (Phil Jackson, Friends characters pick-all, song and artist match), Word Nerd Word Bridge (WEB, FRONT, BLIND, WASH, SCREEN, FORTH). Think Fast is City Street alone, 1,000, with no riddle (scheduled in city-street.js).
 window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"wordBridge":18};
-// 2026-12-30 draft: World Rush (Lake Como; Tikal) and Time Warp ("Famous books") are pinned. Spotlight Q1, Q2 and Word Nerd Clusters stay pending. Think Fast is Rule Breaker alone, 1,000, with no riddle (scheduled in rule-breaker.js).
-window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97};
+// 2026-12-30 locked by Luke: World Rush (Lake Como; Tikal), Time Warp ("Famous books"), Spotlight (March Madness, Knives Out pick-all, Ray Charles), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Rule Breaker alone, 1,000, with no riddle (scheduled in rule-breaker.js).
+window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

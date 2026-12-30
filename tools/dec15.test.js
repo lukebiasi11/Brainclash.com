@@ -36,7 +36,7 @@ const EE = sandbox.EagleEye, TR = sandbox.ThinkRiddle, RT = sandbox.ReactionTap,
 // Overrides and alignment
 t("dec15 overrides (connections[17] pinned: the new harder set for Dec 15 only)", JSON.stringify(o), JSON.stringify({ worldRush: 81, history: 82, sports: 80, connections: 17 }));
 t("dec14/13/12/11 overrides unchanged", [O["2026-12-14"], O["2026-12-13"], O["2026-12-12"], O["2026-12-11"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":80,"history":81,"sports":79}', '{"worldRush":79,"history":80,"sports":78}', '{"worldRush":78,"history":79,"sports":77}', '{"worldRush":77,"history":78,"sports":76,"oddOneOut":15}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "97,98,95|97,98,95");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "97,98,96|97,98,96");
 const set = B.getDailySet(D);
 t("dec15 set carries the pinned content", [set.worldRush === C.worldRush[81], set.history === C.history[82], set.sports === C.sports[80]].join(), "true,true,true");
 t("dec15 set is NOT the old backup pool (worldRush 7 / history 7 / sports 7)", [set.worldRush === C.worldRush[7], set.history === C.history[7], set.sports === C.sports[7]].join(), "false,false,false");
@@ -123,7 +123,7 @@ const spotAll = JSON.stringify(C.sports.filter((_, k) => k !== o.sports));
 t("dec15 spotlight subjects never used before (Sheeran / Messi are not a Spotlight answer or clue elsewhere; Q1 is the Liv and Dan tribute)", /Sheeran|"answer": "Lionel Messi"|Kuzemka/.test(spotAll), false);
 // Word Nerd: new harder Clusters set connections[17], pinned for Dec 15 only
 t("dec15 word game is Clusters, pinned to the new set connections[17]", [set.wordGame.id, C.connections.indexOf(set.connections), o.connections].join(), "conn,17,17");
-t("dec15 connections has 20 sets EN/ES after the Friday Clusters set, the shared rotation set connections[0] is unchanged", [C.connections.length, E.connections.length, C.connections[0].groups.map(g => g.name).join("/"), E.connections[0].groups.map(g => g.name).join("/")].join("|"), "20|20|Card games/Planets/Chocolate bars|Juegos de cartas/Planetas/Barras de chocolate");
+t("dec15 connections has 21 sets EN/ES after the Friday Clusters set, the shared rotation set connections[0] is unchanged", [C.connections.length, E.connections.length, C.connections[0].groups.map(g => g.name).join("/"), E.connections[0].groups.map(g => g.name).join("/")].join("|"), "21|21|Card games/Planets/Chocolate bars|Juegos de cartas/Planetas/Barras de chocolate");
 t("dec15 Word Nerd is not Word Bridge (Dec 14)", set.wordGame.id !== "bridge", true);
 t("dec15 new Clusters EN groups", JSON.stringify(set.connections.groups.map(g => g.name + "=" + g.words.join("/"))), JSON.stringify(["SUN ___=FLOWER/BURN/DIAL", "Parts of a flower=PETAL/STEM/BUD", "Things with a dial=COMPASS/RADIO/SAFE"]));
 t("dec15 new Clusters ES groups", JSON.stringify(setEs.connections.groups.map(g => g.name + "=" + g.words.join("/"))), JSON.stringify(["___ + SOL (al final)=GIRA/PARA/QUITA", "Partes de una flor=PÉTALO/TALLO/CAPULLO", "Cosas con dial=BRÚJULA/RADIO/CAJA FUERTE"]));
@@ -210,7 +210,7 @@ t("dec15 day max is 5,000 (5 categories x 1,000)", day, 5000);
 t("dec15 slot caps all 1,000", [0, 1, 2, 3, 4].map(i => sandbox.DGTest.cap(D, i)).join(), "1000,1000,1000,1000,1000");
 t("dec15 set (EN and ES) has all five categories", ["worldRush", "history", "sports", "wordGame", "thinkFast"].every(k => set[k] != null && setEs[k] != null), true);
 // Cache tags
-t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec30a")) && index.includes("reaction-tap.js?v=dec26f") && index.includes("memory-match.js?v=dec27b") && index.includes("eagle-eye.js?v=dec30a") && index.includes("i18n.js?v=recap1") && index.includes("app.js?v=dec30a") && admin.includes("content.js?v=dec30a") && admin.includes("reaction-tap.js?v=dec26f") && admin.includes("memory-match.js?v=dec27b") && admin.includes("eagle-eye.js?v=dec30a") && admin.includes("app.js?v=dec30a") && app.includes('EagleEye: "eagle-eye.js?v=dec30a"'), true);
+t("cache tags: content/app/reaction-tap/memory-match/eagle-eye nopic1 on index and admin", ["content.js", "content.es.js"].every(f => index.includes(f + "?v=dec30b")) && index.includes("reaction-tap.js?v=dec26f") && index.includes("memory-match.js?v=dec27b") && index.includes("eagle-eye.js?v=dec30a") && index.includes("i18n.js?v=dec30b") && index.includes("app.js?v=dec30b") && admin.includes("content.js?v=dec30b") && admin.includes("reaction-tap.js?v=dec26f") && admin.includes("memory-match.js?v=dec27b") && admin.includes("eagle-eye.js?v=dec30a") && admin.includes("app.js?v=dec30b") && app.includes('EagleEye: "eagle-eye.js?v=dec30a"'), true);
 t("no dec14d tags left", /dec14d/.test(index + admin + app), false);
 console.log(fail ? "dec15.test.js: " + fail + " failed, " + pass + " passed" : "dec15.test.js: all pass (" + pass + ")");
 if (fail) process.exitCode = 1;

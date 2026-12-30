@@ -524,7 +524,7 @@ function baseDailySet(dayKey) {
   applyDraftDec28(dayKey, set);
   // Tuesday 2026-12-29 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-29 and admin.html.
   applyDraftDec29(dayKey, set);
-  // Wednesday 2026-12-30 draft. Approved World Rush, Time Warp, and Spotlight Q3 overlay live, preview, and admin.
+  // Wednesday 2026-12-30 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-30 and admin.html.
   applyDraftDec30(dayKey, set);
   return set;
 }
@@ -677,14 +677,8 @@ function applyDraftDec30(dayKey, set) {
   const D = window.DRAFT_DEC30;
   set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-30");
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-30");
-  // Spotlight Q1 and Q2 stay pending. Only the approved Q3 is overlaid.
-  if (Array.isArray(set.sports) && set.sports.length === 3 && D.en.sportsQ3) {
-    const sports = set.sports.slice();
-    const esSports = set.sports.__es ? set.sports.__es.slice() : [null, null, null];
-    sports[2] = D.en.sportsQ3;
-    esSports[2] = D.es.sportsQ3;
-    set.sports = stampDraft(sports, esSports, "2026-12-30");
-  }
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-30");
+  set.connections = stampDraft(D.en.connections, D.es.connections, "2026-12-30");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1426,6 +1420,12 @@ function howtoLines(i, type) {
     ];
   }
   if (i === 2) {
+    if (session && session.key === "2026-12-30") return [
+      tr("Three questions, from easier to harder. Read each one, then answer."),
+      tr("Question 1: type the two-word nickname. Question 2: you can select more than one actor. Question 3: read the clues, then name the musician."),
+      tr("The questions are worth 250, then 350, then 400 points."),
+      tr("A partial pick on question 2 can still score. You have 45 seconds per question.")
+    ];
     const sportsDay = session && session.set && Array.isArray(session.set.sports) ? session.set.sports : [];
     const celeb = sportsDay.some(q => q && CELEB_KINDS.has(q.kind));
     return [
@@ -1458,11 +1458,13 @@ function howtoLines(i, type) {
         tr("3 wrong guesses ends the round. You have 90 seconds.")
       ];
       const pts = groups.map(g => g.pts).join(", ");
-      return [
+      const lines = [
         tr("Tap {0} words that belong together, then tap Submit.", n),
         tr("Find all {0} groups of {1}. The groups are worth {2} points.", groups.length || 4, n, pts),
         tr("3 wrong guesses ends the round. You have 90 seconds.")
       ];
+      if (session && session.key === "2026-12-30") lines.splice(2, 0, tr("Group names stay hidden until you solve that group."));
+      return lines;
     }
     if (id === "odd") return [
       tr("Four words appear. Tap the one word that does not belong."),
@@ -1994,7 +1996,7 @@ function worldPlan(set) {
 function historyPlan(set) {
   if (!set || typeof set !== "object" || Array.isArray(set)) return [];
   if (Array.isArray(set.events) && set.r1 == null && set.r2 == null) {
-    return [{ theme: set.theme, events: set.events, type: set.type || "timeline", secs: 45, max: 1000, solo: true }];
+    return [{ theme: set.theme, events: set.events, type: set.type || "timeline", secs: 45, max: 1000, solo: true, show: set.show }];
   }
   const rounds = [];
   if (set.r1 && typeof set.r1 === "object") rounds.push(Object.assign({}, set.r1, { secs: 45, max: 400 }));
@@ -3636,7 +3638,9 @@ function connections() {
   const groupSize = (set.groups[0] && set.groups[0].words && set.groups[0].words.length) || 3;
   const groupCount = set.groups.length;
   const body = screen("📝 " + tr("Clusters"), tr("Find {0} groups of {1} · 90 seconds", groupCount, groupSize));
-  let words = shuffle(set.groups.flatMap(g => g.words), rng(session.day)), sel = [], found = [], mistakes = 0, total = 0, over = false;
+  const tiles = set.groups.flatMap(g => g.words);
+  const pinned = Array.isArray(set.order) && set.order.length === tiles.length && set.order.every(w => tiles.indexOf(w) >= 0) && new Set(set.order).size === tiles.length;
+  let words = pinned ? set.order.slice() : shuffle(tiles, rng(session.day)), sel = [], found = [], mistakes = 0, total = 0, over = false;
   const solved = h("div", { class: "solved" }), grid = h("div", { class: (groupSize === 4 ? "grid4" : "grid3") + (set.groups.flatMap(g => g.words).length > 9 ? " many" : "") }), info = h("div", { class: "prog" });
   // Secondary controls: small outline pills in their own row under the grid (visibly unlike the word tiles);
   // Submit is the primary action in the bottom bar.
