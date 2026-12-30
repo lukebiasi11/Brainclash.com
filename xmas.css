@@ -1,5 +1,6 @@
-/* Brain Clash holiday theme. Every rule is scoped to html.xmas, which xmas.js sets only from the merge date through Dec 28 ET
-   (or with ?theme=xmas). Remove the class and the site is exactly as before. Art: assets/xmas/*.svg (original, see tools-art/gen-xmas-art.js).
+/* Brain Clash holiday theme. Every rule is scoped to html.xmas, which xmas.js sets while the manual ON switch is true
+   (from Dec 1, 2026 ET, with no automatic end date) or with ?theme=xmas. Remove the class and the site is exactly as before.
+   Art: assets/xmas/*.svg (original, see tools-art/gen-xmas-art.js).
    Cold, icy page + Christmas red and pine green. Text stays ink-on-light (WCAG AA); decorations are behind content or pointer-events:none. */
 html.xmas{
   --orange:#D41F36; --navy:#0B5233; --cream:#F7FBFF; --panel2:#E3F1FA; --ok-bg:#D7F5E1;
