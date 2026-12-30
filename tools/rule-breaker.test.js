@@ -27,7 +27,16 @@ const topOutlineBottomFilledP = c => c.layout === "stack" && !c.a.fill && c.b.fi
 const PRED = { topOutlineBottomFilled: topOutlineBottomFilledP, sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, sameDirectionAndSameDots: sameDirectionAndSameDots };
 
 ok("audit is clean", RB.audit().length === 0);
-t("only Dec 16 is scheduled", RB.on(D) && !RB.on("2026-12-17") && !RB.on("2026-12-18") && !RB.on("2026-12-14") && !RB.on("2026-12-15") && !RB.on(null), true);
+t("Dec 16 and Dec 30 are scheduled; nearby dates are not", RB.on(D) && RB.on("2026-12-30") && RB.on("2026-12-23") && !RB.on("2026-12-17") && !RB.on("2026-12-18") && !RB.on("2026-12-14") && !RB.on("2026-12-15") && !RB.on("2026-12-29") && !RB.on("2026-12-31") && !RB.on(null), true);
+const plan30 = RB.plan("2026-12-30", "en"), plan30Es = RB.plan("2026-12-30", "es");
+t("Dec 30 Rule Breaker alone is 100+150+200+250+300=1000 over five rounds, no second game, no riddle", [plan30.rounds.map(r => r.pts).join("+"), plan30.slot1, plan30.slot2, plan30.cap].join("|"), "100+150+200+250+300|1000|0|1000");
+t("Dec 30 rules and correct letters", plan30.rounds.map(r => r.rule + ":" + "ABCD"[r.answer]).join("|"), "exactlyOneHeart:C|sameSize:D|exactlyOneHasDots:B|pointingAway:B|redOutlineOtherFilled:D");
+plan30.rounds.forEach((r, i) => {
+  const P = RB.RULES[r.rule];
+  t("Dec 30 round " + (i + 1) + " examples all pass and exactly one option passes", r.examples.filter(P).length + "/" + r.options.filter(P).length + "/" + (P(r.options[r.answer]) ? "yes" : "no"), "3/1/yes");
+  t("Dec 30 round " + (i + 1) + " ES explanation is its own sentence", plan30Es.rounds[i].explain !== r.explain && plan30Es.rounds[i].explain.length > 8, true);
+});
+t("Dec 30 perfect is 1000", RB.score("2026-12-30", [100, 150, 200, 250, 300], 0), 1000);
 const plan = RB.plan(D, "en"), planEs = RB.plan(D, "es");
 t("Rule Breaker alone is 100+150+200+250+300=1000 over five rounds, no second game, no riddle", [plan.rounds.map(r => r.pts).join("+"), plan.slot1, plan.slot2, plan.cap].join("|"), "100+150+200+250+300|1000|0|1000");
 t("day total stays unset", plan.dayTotal, null);
@@ -156,7 +165,7 @@ t("no riddle: Think Fast goes straight to Rule Breaker (directions card), with a
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 ok("app runs Rule Breaker before the classic pair", /if \(ruleBreakerDay\(key\)\) return thinkFastRuleBreaker\(\)/.test(app) && app.indexOf("function thinkFastRuleBreaker") < app.indexOf("function thinkFastPuzzles"));
-ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec23c") && admin.includes("rule-breaker.js?v=dec23c") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
+ok("pages load rule-breaker.js before app.js", index.includes("rule-breaker.js?v=dec30a") && admin.includes("rule-breaker.js?v=dec30a") && index.indexOf("rule-breaker.js") < index.indexOf("app.js?v=") && admin.indexOf("rule-breaker.js") < admin.indexOf("app.js?v="));
 ok("share maxes use the riddle day split (250 / 750), and Rule Breaker counts as a riddle-day game", /ThinkRiddle\.on\(key\) && \(memoryMatchDay\(key\) \|\| reactionTapDay\(key\) \|\| eagleDay\(key\) \|\| ruleBreakerDay\(key\)/.test(app) && /i === 4 && riddleDay\(key\)\) return \[ThinkRiddle\.riddlePts\(key\), ThinkRiddle\.gamePts\(key\)\]/.test(app));
 ok("unmapped keys return false so Enter and Space reach the focused choice", /if \(map\[k\] == null\) return false/.test(app));
 t("Dec 17 word game is still Anagram Rush", B.getDailySet("2026-12-17").wordGame.id, "anag");

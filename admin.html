@@ -12,7 +12,7 @@ if (location.protocol === "http:" && location.hostname === "dailydosetrivia.com"
 <title>Brain Clash — Admin preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=dec29a">
+<link rel="stylesheet" href="style.css?v=dec30a">
 <style>
 :root{--o:#E8582A;--y:#F2C230;--c:#FFF6E8;--n:#1F2C7A}
 *{box-sizing:border-box}
@@ -82,7 +82,7 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="vendor/world-atlas/countries-110m.js"></script>
 <script src="map.js?v=nov3k"></script>
 <script src="anagrams.js?v=dec27a"></script>
-<script src="content.js?v=dec29b"></script>
+<script src="content.js?v=dec30a"></script>
 <script src="drafts.js?v=dec7b"></script>
 <script src="assets/icons.js?v=nov22w"></script>
 <script src="answers.js?v=dec27a"></script>
@@ -101,15 +101,16 @@ button.ok{background:#1d8a4a;box-shadow:0 3px 0 #105c30}button.no{background:#c0
 <script src="draft-dec27.js?v=dec27b"></script>
 <script src="draft-dec28.js?v=dec28e"></script>
 <script src="draft-dec29.js?v=dec29b"></script>
-<script src="think-riddle.js?v=dec29a"></script>
+<script src="draft-dec30.js?v=dec30a"></script>
+<script src="think-riddle.js?v=dec30a"></script>
 <script src="memory-match.js?v=dec27b"></script>
-<script src="eagle-eye.js?v=dec29a"></script>
+<script src="eagle-eye.js?v=dec30a"></script>
 <script src="reaction-tap.js?v=dec26f"></script>
 <script src="city-street.js?v=dec29c"></script>
-<script src="rule-breaker.js?v=dec23c"></script>
+<script src="rule-breaker.js?v=dec30a"></script>
 <script src="slice-it.js?v=dec28a"></script>
 <script src="crowd-guess.js?v=dec25g"></script>
-<script src="app.js?v=recap2"></script>
+<script src="app.js?v=dec30a"></script>
 <script src="feedback.js?v=mm1b"></script>
 <script src="admin-board.js?v=seed1"></script>
 <script>
@@ -508,7 +509,7 @@ function card(k, dup, isToday) {
   const tf = slotPlan ? plannedSlot5Parts(slotPlan) : rbParts ? { items: rbParts.items, answers: rbParts.answers } : cgParts ? { items: cgParts.items, answers: cgParts.answers } : (!isDraft && mm) ? memoryParts(k) : (!isDraft && cs) ? cityStreetParts(k) : (!isDraft && rt) ? reactionParts(k) : (!isDraft && ee) ? eagleParts(k) : thinkParts(s && s.thinkFast);
   let tfName = rbParts ? rbParts.name : cgParts ? cgParts.name : slotPlan ? slotPlan.name : mm ? "Memory Match" : cs ? "City Street" : rt ? "Reaction Tap" : (ee && window.EagleEye && EagleEye.dotsOnly && EagleEye.dotsOnly(k)) ? "Think Fast" : "Brain Teaser";
   // Think Fast riddle day: show the riddle (all-or-nothing) above the game, with its answers, aliases and blocked near-misses.
-  const twoPart = !slotPlan && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || cs || cg || (rb && k !== "2026-12-16"));
+  const twoPart = !slotPlan && window.ThinkRiddle && ThinkRiddle.on && ThinkRiddle.on(k) && (mm || rt || ee || cs || cg || (rb && k !== "2026-12-16" && k !== "2026-12-30"));
   const adminLang = /[?&]lang=es\b/.test(location.search) ? "es" : "en";
   const p1 = twoPart && ThinkRiddle.partType ? ThinkRiddle.partType(k) : "riddle";
   const rid = twoPart && p1 === "riddle" ? ThinkRiddle.riddleFor(k, adminLang) : null;

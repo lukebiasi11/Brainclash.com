@@ -1060,6 +1060,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-30 (draft).
+{
+ "pins": [
+  {
+   "name": "el lago de Como, Lombardía, Italia"
+  },
+  {
+   "name": "Tikal, la antigua ciudad maya en Guatemala"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3552,6 +3565,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "La 13.ª Enmienda, que abolió la esclavitud en Estados Unidos, se ratificó el 6 de diciembre de 1865 (Archivos Nacionales; Senado de EE. UU.). La Conferencia de Yalta reunió a Franklin Roosevelt, Winston Churchill y Joseph Stalin del 4 al 11 de febrero de 1945 (Oficina del Historiador de EE. UU.; Wikipedia). El presidente Lyndon Johnson firmó la Ley de Derecho al Voto el 6 de agosto de 1965 (Archivos Nacionales; Departamento de Justicia de EE. UU.). El TLCAN entró en vigor el 1 de enero de 1994 (Oficina del Representante Comercial de EE. UU.; Wikipedia). El Acuerdo de París se adoptó el 12 de diciembre de 2015 en la COP21 (CMNUCC; Wikipedia)."
+}
+,
+
+    // 2026-12-30 (draft).
+{
+ "theme": "Libros famosos",
+ "events": [
+  [
+   null,
+   "La isla del tesoro, de Robert Louis Stevenson, se publica por primera vez como libro",
+   null
+  ],
+  [
+   null,
+   "El jardín secreto, de Frances Hodgson Burnett, se publica por primera vez como libro",
+   null
+  ],
+  [
+   null,
+   "Se publica el primer libro de Jorge el curioso, de H. A. Rey y Margret Rey",
+   null
+  ],
+  [
+   null,
+   "Se publica Huevos verdes con jamón, del Dr. Seuss",
+   null
+  ],
+  [
+   null,
+   "Se publica El código Da Vinci, de Dan Brown",
+   null
+  ]
+ ],
+ "explain": "La isla del tesoro se publicó por primera vez como libro en 1883, después de aparecer por entregas (Wikipedia). El jardín secreto se publicó por primera vez como libro en 1911 (Wikipedia). El primer libro de Jorge el curioso, de H. A. Rey y Margret Rey, se publicó en 1941 (Wikipedia). Huevos verdes con jamón se publicó en 1960 (Wikipedia). El código Da Vinci se publicó en 2003 (Wikipedia)."
 }
   ], "sports": [
   null,

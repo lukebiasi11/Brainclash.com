@@ -296,7 +296,9 @@ try {
   const RB = require(path.join(root, "rule-breaker.js"));
   (RB.audit ? RB.audit() : ["audit missing"]).forEach(p => E("rule-breaker", p));
   const day = RB.plan && RB.plan(RB.DAY, "en");
-  if (!day || day.slot1 !== 750 || day.slot2 !== 0 || day.cap !== 750 || day.dayTotal != null) E("rule-breaker", "Rule Breaker is part 2 at 750 after the 250 riddle: the category stays 1,000 and the day 5,000");
+  if (!day || day.slot1 !== 1000 || day.slot2 !== 0 || day.cap !== 1000 || day.dayTotal != null) E("rule-breaker", "Rule Breaker alone is 1,000 over five rounds: the category stays 1,000 and the day 5,000");
+  const day30 = RB.plan && RB.plan("2026-12-30", "en");
+  if (!day30 || day30.slot1 !== 1000 || day30.slot2 !== 0 || day30.cap !== 1000 || day30.rounds.length !== 5) E("rule-breaker", "Dec 30 Rule Breaker alone is 1,000 over five rounds");
 } catch (e) { E("rule-breaker.js", e.message); }
 if (require.main === module) {
   if (errs.length) { console.log(`❌ ${errs.length} problem(s):\n - ` + errs.join("\n - ")); process.exit(1); }
