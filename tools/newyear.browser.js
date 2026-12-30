@@ -54,7 +54,7 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
       await sleep(800);
       const tag = vp.width + "x" + vp.height;
       ok(tag + " home scene", await ev(c, "new Promise(r=>{const s=Date.now();const t=()=>{if(document.documentElement.dataset.nyScene==='home'&&document.documentElement.classList.contains('newyear'))r(true);else if(Date.now()-s>4000)r(false);else setTimeout(t,50)};t()})"));
-      ok(tag + " party hat, clock, hello", await ev(c, "!!document.querySelector('.ny-hat') && !!document.querySelector('.ny-clock') && /Happy New Year/.test((document.querySelector('.ny-hello')||{}).textContent||'')"));
+      ok(tag + " party hat, clock, hello", await ev(c, "(()=>{const clock=document.querySelector('.ny-clock'), r=clock&&clock.getBoundingClientRect(); return !!document.querySelector('.ny-hat') && !!clock && !clock.classList.contains('ny-hide') && r.width>20 && /Happy New Year/.test((document.querySelector('.ny-hello')||{}).textContent||'');})()"));
       ok(tag + " canvas behind and not blocking", await ev(c, "(()=>{const s=document.getElementById('ny-fx');return !!s && getComputedStyle(s).pointerEvents==='none' && getComputedStyle(s).zIndex==='-1'})()"));
       const hit = sel => ev(c, `(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b)return 'missing';b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return b.contains(e)||e===b?'ok':'covered by '+(e&&e.className)})()`);
       ok(tag + " START clickable", (await hit(".cta .btn.primary.big")) === "ok", await hit(".cta .btn.primary.big"));

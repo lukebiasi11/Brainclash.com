@@ -160,24 +160,36 @@
       var vw = doc.documentElement.clientWidth;
       var dose = null, span = logo.querySelector("span");
       if (span) { var rr = doc.createRange(); rr.selectNodeContents(span); dose = rr.getBoundingClientRect(); }
-      var spot = null;
+      var boxes = [];
+      if (daily) boxes.push(daily);
+      if (dose) boxes.push(dose);
+      var tg = hero.querySelector(".tag"); if (tg) boxes.push(tg.getBoundingClientRect());
+      var hello = hero.querySelector(".ny-hello"); if (hello) boxes.push(hello.getBoundingClientRect());
+      function fits(spot) {
+        if (!spot) return false;
+        var sb = { l: spot.l, t: spot.t, r: spot.l + spot.w, b: spot.t + spot.w + Math.round(spot.w * 0.38) };
+        if (sb.l < 4 || sb.t < 2 || sb.r > vw - 4) return false;
+        for (var i = 0; i < boxes.length; i++) {
+          var bx = boxes[i];
+          if (!(sb.r + 4 <= bx.left || bx.right + 4 <= sb.l || sb.b + 4 <= bx.top || bx.bottom + 4 <= sb.t)) return false;
+        }
+        return true;
+      }
+      var spot = null, tries = [];
       // Keep the clock in the open sky, clear of DAILY / DOSE and the tagline.
       if (vw >= 900) {
-        var wpx = 88, left = Math.max(12, daily.left - wpx - 18), top = 10;
-        spot = { l: left, t: top, w: wpx };
+        tries.push({ l: Math.max(12, daily.left - 88 - 18), t: 10, w: 88 });
+        tries.push({ l: Math.max(12, daily.left - 72 - 14), t: 8, w: 72 });
       } else {
-        var wpx3 = 58, left3 = vw - wpx3 - 10, top3 = 8;
-        orn.querySelectorAll(".ny-orn-ball").forEach(function (b) { var r = b.getBoundingClientRect(); if (r.width && r.right > left3 - 8) top3 = Math.max(top3, r.bottom + 6); });
-        spot = { l: left3, t: top3, w: wpx3 };
+        var under = 8;
+        orn.querySelectorAll(".ny-orn-ball").forEach(function (b) { var r = b.getBoundingClientRect(); if (r.width && r.right > vw - 80) under = Math.max(under, r.bottom + 6); });
+        [58, 48, 42].forEach(function (w) {
+          tries.push({ l: vw - w - 10, t: 8, w: w });
+          tries.push({ l: vw - w - 10, t: under, w: w });
+          if (daily.left - w - 12 > 4) tries.push({ l: Math.max(6, daily.left - w - 10), t: 8, w: w });
+        });
       }
-      if (spot) {
-        var boxes = [];
-        if (daily) boxes.push(daily);
-        if (dose) boxes.push(dose);
-        var tg = hero.querySelector(".tag"); if (tg) boxes.push(tg.getBoundingClientRect());
-        var sb = { l: spot.l, t: spot.t, r: spot.l + spot.w, b: spot.t + spot.w + 28 };
-        boxes.forEach(function (bx) { if (!(sb.r + 4 <= bx.left || bx.right + 4 <= sb.l || sb.b + 4 <= bx.top || bx.bottom + 4 <= sb.t)) spot = null; });
-      }
+      for (var ti = 0; ti < tries.length && !spot; ti++) if (fits(tries[ti])) spot = tries[ti];
       if (!spot) { clock.classList.add("ny-hide"); if (year) year.classList.add("ny-hide"); return; }
       clock.classList.remove("ny-hide");
       clock.style.width = clock.style.height = Math.round(spot.w) + "px";
@@ -185,10 +197,19 @@
       clock.style.left = Math.round(spot.l) + "px";
       if (year) {
         year.classList.remove("ny-hide");
-        year.style.width = Math.round(spot.w * 1.15) + "px";
-        year.style.height = Math.round(spot.w * 0.34) + "px";
-        year.style.top = Math.round(spot.t + spot.w + 4) + "px";
-        year.style.left = Math.round(spot.l - spot.w * 0.07) + "px";
+        var yw = Math.round(spot.w * 1.15), yh = Math.round(spot.w * 0.34);
+        var yl = Math.round(spot.l - spot.w * 0.07), yt = Math.round(spot.t + spot.w + 4);
+        var badge = { left: yl, right: yl + yw, top: yt, bottom: yt + yh };
+        var hitBall = false;
+        orn.querySelectorAll(".ny-orn-ball").forEach(function (b) {
+          var r = b.getBoundingClientRect();
+          if (r.width && !(badge.right + 2 <= r.left || r.right + 2 <= badge.left || badge.bottom + 2 <= r.top || r.bottom + 2 <= badge.top)) hitBall = true;
+        });
+        if (hitBall && spot.l - yw - 8 > 4) { yl = Math.round(spot.l - yw - 6); yt = Math.round(spot.t + Math.max(0, (spot.w - yh) / 2)); }
+        year.style.width = yw + "px";
+        year.style.height = yh + "px";
+        year.style.top = yt + "px";
+        year.style.left = yl + "px";
       }
     }
     var relayout = function () { app.querySelectorAll(".hero .logo").forEach(function (lg) { var i = lg.querySelector(".ny-hat"); if (i && X.placeHat) X.placeHat(lg, i); layoutTop(lg); }); };
@@ -262,11 +283,13 @@
       return { x: Math.random() * W, y: top ? -12 : Math.random() * H, v: 28 + Math.random() * 36, w: 5 + Math.random() * 5, h: 8 + Math.random() * 6, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 4, c: COLORS[Math.floor(Math.random() * COLORS.length)], ph: Math.random() * 6.28 };
     }
     function launch(big) {
-      var x = W * (0.18 + Math.random() * 0.64), y = H * (sceneNow === "game" ? 0.12 : 0.16);
+      var homeSky = sceneNow === "home" || sceneNow === "results";
+      var x = homeSky ? W * (W < 700 ? 0.74 : 0.22 + Math.random() * 0.56) : W * (0.18 + Math.random() * 0.64);
+      var y = H * (sceneNow === "game" ? 0.12 : homeSky ? 0.09 : 0.16);
       rockets.push({ x: x, y: H * 0.72, tx: x + (Math.random() - 0.5) * 40, ty: y, c: COLORS[Math.floor(Math.random() * 3)], life: 0 });
       if (big) {
-        rockets.push({ x: W * 0.28, y: H * 0.7, tx: W * 0.3, ty: H * 0.18, c: "#F2C230", life: 0 });
-        rockets.push({ x: W * 0.72, y: H * 0.7, tx: W * 0.7, ty: H * 0.2, c: "#E23D7A", life: 0 });
+        rockets.push({ x: W * 0.22, y: H * 0.7, tx: W * (W < 700 ? 0.78 : 0.24), ty: H * 0.08, c: "#F2C230", life: 0 });
+        rockets.push({ x: W * 0.78, y: H * 0.7, tx: W * (W < 700 ? 0.86 : 0.76), ty: H * 0.12, c: "#E23D7A", life: 0 });
       }
     }
     function explode(r, big) {

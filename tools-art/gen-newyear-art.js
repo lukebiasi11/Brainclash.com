@@ -27,16 +27,16 @@ write("hat.svg", svg("0 0 128 110", `
 `));
 
 write("clock.svg", svg("0 0 120 120", `
-  <circle cx="60" cy="60" r="52" fill="${C.midnight}" ${o(4)}/>
-  <circle cx="60" cy="60" r="42" fill="${C.deep}" ${o(2.5)}/>
-  <circle cx="60" cy="60" r="4.5" fill="${C.gold}" ${o(2)}/>
-  <path d="M60 60 V28" stroke="${C.gold}" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M60 60 V34" stroke="${C.cream}" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="60" cy="22" r="2.4" fill="${C.gold}"/>
-  <circle cx="60" cy="98" r="2.4" fill="${C.gold}"/>
-  <circle cx="22" cy="60" r="2.4" fill="${C.gold}"/>
-  <circle cx="98" cy="60" r="2.4" fill="${C.gold}"/>
-  <text x="60" y="112" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="11" fill="${C.gold}">12</text>
+  <circle cx="60" cy="60" r="54" fill="${C.gold}" ${o(4)}/>
+  <circle cx="60" cy="60" r="44" fill="${C.cream}" ${o(2.5)}/>
+  <circle cx="60" cy="60" r="4.5" fill="${C.midnight}" ${o(2)}/>
+  <path d="M60 60 V28" stroke="${C.midnight}" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M60 60 H86" stroke="${C.ink}" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="60" cy="24" r="2.6" fill="${C.midnight}"/>
+  <circle cx="60" cy="96" r="2.6" fill="${C.midnight}"/>
+  <circle cx="24" cy="60" r="2.6" fill="${C.midnight}"/>
+  <circle cx="96" cy="60" r="2.6" fill="${C.midnight}"/>
+  <text x="60" y="48" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="12" fill="${C.midnight}">12</text>
 `));
 
 write("glasses.svg", svg("0 0 140 90", `
