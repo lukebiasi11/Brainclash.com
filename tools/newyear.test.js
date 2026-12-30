@@ -25,9 +25,10 @@ t("canvas is removed on reduced motion", /reduced\(\)\) \{ de\.classList\.add\("
 t("canvas pauses while the tab is hidden", /visibilitychange/.test(fxSrc) && /doc\.hidden/.test(fxSrc));
 t("canvas ignores the pointer", /#ny-fx\{[^}]*pointer-events:none/.test(css) && /\.ny-deco\{[^}]*pointer-events:none/.test(css));
 t("CSS stops animations for reduced motion", /@media \(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important/.test(css));
-t("gameplay drops confetti", /sceneNow === "game" \|\| sceneNow === "results"\) return 0/.test(fxSrc));
-t("canvas sits behind the page", /#ny-fx\{[^}]*z-index:-1/.test(css));
-t("home body stays transparent so sky effects can show", /html\.newyear body[^{]*\{background:transparent/.test(css));
+t("gameplay drops confetti", /sceneNow === "game" \|\| sceneNow === "intro"\) return 0/.test(fxSrc));
+t("results keep a confetti fall", /sceneNow === "results"\) return small \? 64 : 96/.test(fxSrc));
+t("canvas ignores the pointer and stays under the page chrome", /#ny-fx\{[^}]*pointer-events:none/.test(css) && /#ny-fx\{[^}]*z-index:3/.test(css));
+t("home body stays transparent so sky effects can show", /html\.newyear body\{background:transparent/.test(css));
 t("no sound", !/Audio|autoplay|\.mp3|\.ogg|speechSynthesis/i.test(js + fxSrc + css));
 
 const app = read("app.js");

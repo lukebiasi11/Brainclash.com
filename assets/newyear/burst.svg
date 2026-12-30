@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <g fill="none" stroke-linecap="round">
-    <path d="M60 60 L60 12" stroke="#F2C230" stroke-width="4"/>
-    <path d="M60 60 L96 28" stroke="#E23D7A" stroke-width="4"/>
-    <path d="M60 60 L108 60" stroke="#3DD6FF" stroke-width="4"/>
-    <path d="M60 60 L94 94" stroke="#F2C230" stroke-width="4"/>
-    <path d="M60 60 L60 108" stroke="#FFF6E8" stroke-width="4"/>
-    <path d="M60 60 L26 94" stroke="#E23D7A" stroke-width="4"/>
-    <path d="M60 60 L12 60" stroke="#F2C230" stroke-width="4"/>
-    <path d="M60 60 L26 28" stroke="#3DD6FF" stroke-width="4"/>
+    <path d="M60 60 L60 10" stroke="#F2C230" stroke-width="4"/>
+    <path d="M60 60 L98 26" stroke="#E23D7A" stroke-width="4"/>
+    <path d="M60 60 L110 60" stroke="#3DD6FF" stroke-width="4"/>
+    <path d="M60 60 L96 96" stroke="#F2C230" stroke-width="4"/>
+    <path d="M60 60 L60 110" stroke="#FFF6E8" stroke-width="4"/>
+    <path d="M60 60 L24 96" stroke="#E23D7A" stroke-width="4"/>
+    <path d="M60 60 L10 60" stroke="#F2C230" stroke-width="4"/>
+    <path d="M60 60 L24 26" stroke="#3DD6FF" stroke-width="4"/>
   </g>
-  <circle cx="60" cy="60" r="7" fill="#F2C230" stroke="#120B2E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="8" fill="#F2C230" stroke="#120B2E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

@@ -55,7 +55,7 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
       const tag = vp.width + "x" + vp.height;
       ok(tag + " home scene", await ev(c, "new Promise(r=>{const s=Date.now();const t=()=>{if(document.documentElement.dataset.nyScene==='home'&&document.documentElement.classList.contains('newyear'))r(true);else if(Date.now()-s>4000)r(false);else setTimeout(t,50)};t()})"));
       ok(tag + " party hat, clock, hello", await ev(c, "(()=>{const clock=document.querySelector('.ny-clock'), r=clock&&clock.getBoundingClientRect(); return !!document.querySelector('.ny-hat') && !!clock && !clock.classList.contains('ny-hide') && r.width>20 && /Happy New Year/.test((document.querySelector('.ny-hello')||{}).textContent||'');})()"));
-      ok(tag + " canvas behind and not blocking", await ev(c, "(()=>{const s=document.getElementById('ny-fx');return !!s && getComputedStyle(s).pointerEvents==='none' && getComputedStyle(s).zIndex==='-1'})()"));
+      ok(tag + " canvas behind and not blocking", await ev(c, "(()=>{const s=document.getElementById('ny-fx');return !!s && getComputedStyle(s).pointerEvents==='none'})()"));
       const hit = sel => ev(c, `(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b)return 'missing';b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return b.contains(e)||e===b?'ok':'covered by '+(e&&e.className)})()`);
       ok(tag + " START clickable", (await hit(".cta .btn.primary.big")) === "ok", await hit(".cta .btn.primary.big"));
       ok(tag + " no horizontal overflow", await ev(c, "document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"));
@@ -63,7 +63,7 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
       await ev(c, "DGTest.at('2026-12-30', 0)"); await sleep(700);
       ok(tag + " intro", await ev(c, "document.documentElement.dataset.nyScene === 'intro'"));
       await ev(c, "document.querySelector('.btn.primary').click()"); await sleep(1200);
-      ok(tag + " game scene quiet canvas", await ev(c, "document.documentElement.dataset.nyScene === 'game' && getComputedStyle(document.getElementById('ny-fx')).zIndex==='-1'"));
+      ok(tag + " game scene quiet canvas", await ev(c, "document.documentElement.dataset.nyScene === 'game' && getComputedStyle(document.getElementById('ny-fx')).pointerEvents==='none' && BCNewYear.fxCount() < 8"));
       await ev(c, "DGTest.openResults('2026-12-30',[1000,1000,1000,1000,1000])"); await sleep(2800);
       ok(tag + " results + New Year line", await ev(c, "document.documentElement.dataset.nyScene === 'results' && /sky|firework|Midnight|5,000|Perfect|Flawless|toast|Confetti|countdown|year/i.test(document.querySelector('.final .quip').textContent)"));
       await close(c);
@@ -92,7 +92,7 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
     await close(c);
 
     c = await open(origin + "/index.html?theme=newyear&dgtest&lang=es", PH);
-    await ev(c, "new Promise(r=>{const t=()=>window.DGTest&&document.querySelector('.ny-hello')?r(1):setTimeout(t,40);t();})");
+    await ev(c, "new Promise(r=>{const s=Date.now();const t=()=>window.DGTest&&document.querySelector('.ny-hello')?r(1):Date.now()-s>8000?r(0):setTimeout(t,40);t();})");
     ok("ES hello", await ev(c, "/Feliz Año Nuevo/.test((document.querySelector('.ny-hello')||{}).textContent||'')"));
     await ev(c, "DGTest.openResults('2026-12-30',[1000,1000,1000,1000,1000])"); await sleep(2800);
     const es = await ev(c, "document.querySelector('.final .quip').textContent");

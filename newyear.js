@@ -22,8 +22,8 @@
   function reducedNow() { try { return !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
   // Anton glyph metrics in em, same D as the Christmas hat placement.
   var D_GLYPH = { left: 0.0381, right: 0.4609, top: 0.8594, width: 0.4229, topLeft: 0.0381, topRight: 0.2744 };
-  // hat.svg canvas 128x110. Gold brim bottom y ≈ 102, brim centre x = 64, brim width ≈ 100.
-  var HAT = { aspect: 110 / 128, brimFrac: 102 / 110, brimCx: 64 / 128, brimW: 100 / 128 };
+  // hat.svg canvas 140x124. Gold brim bottom y ≈ 116, brim centre x = 70, brim width ≈ 108.
+  var HAT = { aspect: 124 / 140, brimFrac: 116 / 124, brimCx: 70 / 140, brimW: 108 / 140 };
   function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
   function placeHat(logo, hat) {
     var doc = logo.ownerDocument, win = doc.defaultView, cs = win.getComputedStyle(logo), fs = num(cs.fontSize);

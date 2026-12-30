@@ -100,16 +100,17 @@
     if (!app || !body) return;
     var deco = div("ny-deco"); deco.id = "ny-deco"; deco.setAttribute("aria-hidden", "true");
     var orn = div("ny-orn-layer"); orn.setAttribute("aria-hidden", "true");
-    [["gold", 66, 34, -5, 0, 0], ["night", 77, 96, 6, -1.2, 0], ["pink", 88, 56, -7, -2.1, 0], ["gold", 5, 70, 5, -0.6, 1], ["pink", 12, 30, -6, -1.8, 1]].forEach(function (o) {
-      var w = div("ny-orn-wrap" + (o[5] ? " ny-wide" : ""), "left:" + o[1] + "%;--len:" + o[2] + "px;--sw:" + o[3] + "deg;--dly:" + o[4] + "s");
+    // Two balloons on phones, two more only on wide screens, kept to the open edge.
+    [["gold", 86, 36, -4, 0, "ny-phone"], ["pink", 94, 58, 5, -1.1, "ny-phone"],
+     ["gold", 90, 42, -4, 0, "ny-desk"], ["pink", 96, 68, 5, -1.2, "ny-desk"]].forEach(function (o) {
+      var w = div("ny-orn-wrap " + o[5], "left:" + o[1] + "%;--len:" + o[2] + "px;--sw:" + o[3] + "deg;--dly:" + o[4] + "s");
       w.append(div("ny-orn-str"), div("ny-orn-ball ny-" + o[0])); orn.append(w);
     });
     deco.append(
-      div("ny-clock ny-s-home"), div("ny-year ny-s-home"),
-      div("ny-garland ny-s-intro ny-s-results"),
-      div("ny-spark ny-f-tl ny-s-game"), div("ny-spark ny-f-tr ny-s-game"), div("ny-spark ny-f-bl ny-s-game"), div("ny-spark ny-f-br ny-s-game"),
-      div("ny-skyline ny-s-home ny-s-intro ny-s-results ny-s-other"),
-      div("ny-glasses ny-s-intro"), div("ny-horn ny-s-intro"),
+      div("ny-clock ny-s-home"),
+      div("ny-streamer ny-streamer-tl ny-s-home"), div("ny-streamer ny-streamer-tr ny-s-home"),
+      div("ny-spark ny-f-tl ny-s-game"), div("ny-spark ny-f-tr ny-s-game"),
+      div("ny-glasses ny-s-results"), div("ny-horn ny-s-results"),
       div("ny-stillburst ny-s-home ny-s-results")
     );
     var first = body.querySelector(".bg-wrap");
@@ -154,63 +155,47 @@
       if (!hero || hero.classList.contains("small")) return;
       if (getComputedStyle(logo).position === "static") logo.style.position = "relative";
       headroom(logo);
-      var clock = deco.querySelector(".ny-clock"), year = deco.querySelector(".ny-year");
+      var clock = deco.querySelector(".ny-clock");
       if (!clock) return;
       var info = heroInfo(logo), daily = info.daily; if (!daily) return;
       var vw = doc.documentElement.clientWidth;
+      orn.querySelectorAll(".ny-orn-wrap").forEach(function (w) { w.style.top = vw < 900 ? "64px" : "0px"; });
       var dose = null, span = logo.querySelector("span");
       if (span) { var rr = doc.createRange(); rr.selectNodeContents(span); dose = rr.getBoundingClientRect(); }
+      var hat = logo.querySelector(".ny-hat");
       var boxes = [];
       if (daily) boxes.push(daily);
       if (dose) boxes.push(dose);
+      if (hat) boxes.push(hat.getBoundingClientRect());
       var tg = hero.querySelector(".tag"); if (tg) boxes.push(tg.getBoundingClientRect());
       var hello = hero.querySelector(".ny-hello"); if (hello) boxes.push(hello.getBoundingClientRect());
+      var toggle = app.querySelector(".lang-toggle"); if (toggle) boxes.push(toggle.getBoundingClientRect());
+      orn.querySelectorAll(".ny-orn-ball").forEach(function (b) { var r = b.getBoundingClientRect(); if (r.width) boxes.push(r); });
       function fits(spot) {
         if (!spot) return false;
-        var sb = { l: spot.l, t: spot.t, r: spot.l + spot.w, b: spot.t + spot.w + Math.round(spot.w * 0.38) };
-        if (sb.l < 4 || sb.t < 2 || sb.r > vw - 4) return false;
+        var sb = { l: spot.l, t: spot.t, r: spot.l + spot.w, b: spot.t + spot.w };
+        if (sb.l < 6 || sb.t < 4 || sb.r > vw - 6) return false;
         for (var i = 0; i < boxes.length; i++) {
           var bx = boxes[i];
-          if (!(sb.r + 4 <= bx.left || bx.right + 4 <= sb.l || sb.b + 4 <= bx.top || bx.bottom + 4 <= sb.t)) return false;
+          if (!(sb.r + 8 <= bx.left || bx.right + 8 <= sb.l || sb.b + 8 <= bx.top || bx.bottom + 8 <= sb.t)) return false;
         }
         return true;
       }
       var spot = null, tries = [];
-      // Keep the clock in the open sky, clear of DAILY / DOSE and the tagline.
       if (vw >= 900) {
-        tries.push({ l: Math.max(12, daily.left - 88 - 18), t: 10, w: 88 });
-        tries.push({ l: Math.max(12, daily.left - 72 - 14), t: 8, w: 72 });
+        tries.push({ l: 18, t: 16, w: 72 });
+        tries.push({ l: Math.max(12, daily.left - 84), t: 14, w: 64 });
       } else {
-        var under = 8;
-        orn.querySelectorAll(".ny-orn-ball").forEach(function (b) { var r = b.getBoundingClientRect(); if (r.width && r.right > vw - 80) under = Math.max(under, r.bottom + 6); });
-        [58, 48, 42].forEach(function (w) {
-          tries.push({ l: vw - w - 10, t: 8, w: w });
-          tries.push({ l: vw - w - 10, t: under, w: w });
-          if (daily.left - w - 12 > 4) tries.push({ l: Math.max(6, daily.left - w - 10), t: 8, w: w });
-        });
+        tries.push({ l: vw - 56, t: 8, w: 46 });
+        tries.push({ l: vw - 54, t: 52, w: 42 });
       }
       for (var ti = 0; ti < tries.length && !spot; ti++) if (fits(tries[ti])) spot = tries[ti];
-      if (!spot) { clock.classList.add("ny-hide"); if (year) year.classList.add("ny-hide"); return; }
+      if (!spot) { clock.classList.add("ny-hide"); return; }
       clock.classList.remove("ny-hide");
       clock.style.width = clock.style.height = Math.round(spot.w) + "px";
       clock.style.top = Math.round(spot.t) + "px";
       clock.style.left = Math.round(spot.l) + "px";
-      if (year) {
-        year.classList.remove("ny-hide");
-        var yw = Math.round(spot.w * 1.15), yh = Math.round(spot.w * 0.34);
-        var yl = Math.round(spot.l - spot.w * 0.07), yt = Math.round(spot.t + spot.w + 4);
-        var badge = { left: yl, right: yl + yw, top: yt, bottom: yt + yh };
-        var hitBall = false;
-        orn.querySelectorAll(".ny-orn-ball").forEach(function (b) {
-          var r = b.getBoundingClientRect();
-          if (r.width && !(badge.right + 2 <= r.left || r.right + 2 <= badge.left || badge.bottom + 2 <= r.top || r.bottom + 2 <= badge.top)) hitBall = true;
-        });
-        if (hitBall && spot.l - yw - 8 > 4) { yl = Math.round(spot.l - yw - 6); yt = Math.round(spot.t + Math.max(0, (spot.w - yh) / 2)); }
-        year.style.width = yw + "px";
-        year.style.height = yh + "px";
-        year.style.top = yt + "px";
-        year.style.left = yl + "px";
-      }
+      clock.style.right = "auto";
     }
     var relayout = function () { app.querySelectorAll(".hero .logo").forEach(function (lg) { var i = lg.querySelector(".ny-hat"); if (i && X.placeHat) X.placeHat(lg, i); layoutTop(lg); }); };
     root.addEventListener("resize", relayout);
@@ -244,13 +229,8 @@
         var pk = div("ny-peek"); pk.setAttribute("aria-hidden", "true"); pk.append(div("ny-peek-horn")); board.parentNode.insertBefore(pk, board);
       }
       if (s === "results") {
-        var fin = app.querySelector(".final"), hero = app.querySelector(".hero.small");
-        if (hero) add(hero, "ny-glasses-mini");
-        if (fin) {
-          var d = add(fin, "ny-horn-mini");
-          if (d && scaled(fin) > 3000) d.classList.add("ny-pop");
-          if (scaled(fin) >= 3000 && burstOnce !== "results") { burstOnce = "results"; if (X.burst) X.burst(true); }
-        }
+        var fin = app.querySelector(".final");
+        if (fin && scaled(fin) >= 3000 && burstOnce !== "results") { burstOnce = "results"; if (X.burst) X.burst(true); }
       }
       var cs = app.querySelector(".cat-score");
       if (cs && !cs.querySelector(":scope > .ny-mini")) {
@@ -271,33 +251,53 @@
     run();
 
     // One canvas: fireworks + confetti, ~30 fps, paused when hidden, never created for reduced motion.
-    var cv = null, ctx = null, bits = [], sparks = [], rockets = [], raf = 0, lastT = 0, W = 0, H = 0, sceneNow = last, nextLaunch = 0;
-    var COLORS = ["#F2C230", "#E23D7A", "#3DD6FF", "#FFF6E8", "#FF8A3D", "#9B7BFF"];
+    var cv = null, ctx = null, bits = [], sparks = [], rockets = [], raf = 0, lastT = 0, W = 0, H = 0, sceneNow = last, nextLaunch = 0, skyFlip = 0;
+    var COLORS = ["#F2C230", "#FF4F8B", "#5CE1FF", "#FFF6E8", "#FF9A3D", "#C9A6FF", "#7CFFB2"];
     function confettiTarget() {
-      if (sceneNow === "game" || sceneNow === "results") return 0;
-      var small = (root.innerWidth || 800) < 600, base = small ? 16 : 32;
-      return sceneNow === "intro" ? Math.round(base * 0.55) : base;
+      if (sceneNow === "game" || sceneNow === "intro") return 0;
+      var small = (root.innerWidth || 800) < 600;
+      if (sceneNow === "results") return small ? 64 : 96;
+      return small ? 64 : 110;
     }
     function size() { W = root.innerWidth || 800; H = root.innerHeight || 600; cv.width = W; cv.height = H; }
     function spawnBit(top) {
-      return { x: Math.random() * W, y: top ? -12 : Math.random() * H, v: 28 + Math.random() * 36, w: 5 + Math.random() * 5, h: 8 + Math.random() * 6, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 4, c: COLORS[Math.floor(Math.random() * COLORS.length)], ph: Math.random() * 6.28 };
+      return { x: Math.random() * W, y: top ? -16 : Math.random() * H, v: 36 + Math.random() * 48, w: 6 + Math.random() * 6, h: 9 + Math.random() * 8, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 5, c: COLORS[Math.floor(Math.random() * COLORS.length)], ph: Math.random() * 6.28, ribbon: Math.random() > 0.55 };
+    }
+    function skySpot() {
+      skyFlip++;
+      var phone = W < 700;
+      var logo = doc.querySelector("#app .hero .logo");
+      var logoTop = logo ? logo.getBoundingClientRect().top : H * 0.18;
+      var slots;
+      if (sceneNow === "results") {
+        slots = phone ? [[0.72, 0.135], [0.80, 0.155], [0.64, 0.125]] : [[0.70, 0.12], [0.82, 0.14], [0.58, 0.11]];
+      } else if (phone) {
+        slots = [[0.58, 0], [0.66, 0], [0.52, 0]];
+      } else {
+        slots = [[0.40, 0], [0.48, 0], [0.33, 0], [0.54, 0]];
+      }
+      var s = slots[skyFlip % slots.length];
+      var y = s[1] ? H * s[1] : Math.max(36, Math.min(logoTop - 58, phone ? 52 : 46));
+      return { x: W * s[0], y: y };
     }
     function launch(big) {
-      var homeSky = sceneNow === "home" || sceneNow === "results";
-      var x = homeSky ? W * (W < 700 ? 0.74 : 0.22 + Math.random() * 0.56) : W * (0.18 + Math.random() * 0.64);
-      var y = H * (sceneNow === "game" ? 0.12 : homeSky ? 0.09 : 0.16);
-      rockets.push({ x: x, y: H * 0.72, tx: x + (Math.random() - 0.5) * 40, ty: y, c: COLORS[Math.floor(Math.random() * 3)], life: 0 });
+      var spot = skySpot();
+      rockets.push({ x: spot.x, y: Math.min(H * 0.62, spot.y + H * 0.28), tx: spot.x, ty: spot.y, c: COLORS[skyFlip % 3], life: 0, trail: [] });
       if (big) {
-        rockets.push({ x: W * 0.22, y: H * 0.7, tx: W * (W < 700 ? 0.78 : 0.24), ty: H * 0.08, c: "#F2C230", life: 0 });
-        rockets.push({ x: W * 0.78, y: H * 0.7, tx: W * (W < 700 ? 0.86 : 0.76), ty: H * 0.12, c: "#E23D7A", life: 0 });
+        var a = skySpot(), b = skySpot();
+        rockets.push({ x: a.x, y: Math.min(H * 0.66, a.y + H * 0.3), tx: a.x, ty: a.y, c: "#F2C230", life: 0, trail: [] });
+        rockets.push({ x: b.x, y: Math.min(H * 0.66, b.y + H * 0.3), tx: b.x, ty: b.y, c: "#FF4F8B", life: 0, trail: [] });
       }
     }
     function explode(r, big) {
-      var n = big ? 36 : (sceneNow === "game" ? 10 : 26);
+      var n = big ? 56 : 42;
+      var reach = (W < 700 ? 132 : 168) * (big ? 1 : 0.82);
       for (var i = 0; i < n; i++) {
-        var a = (i / n) * 6.2832, sp = (big ? 90 : 64) + Math.random() * 50;
-        sparks.push({ x: r.tx, y: r.ty, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.35, c: i % 2 ? r.c : COLORS[i % COLORS.length], r: big ? 3.2 : 2.6 });
+        var a = (i / n) * 6.2832 + Math.random() * 0.08, sp = reach * (0.45 + Math.random() * 0.55);
+        sparks.push({ x: r.tx, y: r.ty, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.7, c: i % 2 ? r.c : COLORS[i % COLORS.length], r: big ? 4.4 : 3.6, glow: true });
       }
+      sparks.push({ x: r.tx, y: r.ty, vx: 0, vy: 0, life: 0.7, c: "#FFF6E8", r: big ? 18 : 13, glow: true, core: true });
+      if (sparks.length > 520) sparks.splice(0, sparks.length - 520);
     }
     function frame(t) {
       raf = root.requestAnimationFrame(frame);
@@ -308,41 +308,88 @@
       if (bits.length > want) bits.length = want;
       ctx.clearRect(0, 0, W, H);
       var blocks = [];
-      doc.querySelectorAll("#app .logo, #app .tag, #app .date, #app .ny-hello, #app .step, #app .btn, #app .day-board, #app .final, #app .cat-score, #app .share, #app .stats, #app .rules, #app p, #app h2, #app .sg-card, #app .board-tab, #app .score-graph, .result-modal__card, .top, .rv-screen").forEach(function (el) {
+      doc.querySelectorAll("#app .tag, #app .date, #app .ny-hello, #app .step, #app .btn, #app .day-board, #app .final, #app .cat-score, #app .share, #app .share-card, #app .stats, #app .rules, #app p, #app h1, #app h2, #app .sg-card, #app .board-tab, #app .score-graph, #app .lang-toggle, #app .prompt, #app .opt, #app .game-head, #app .lmap, .result-modal__card, .brand, .rv-screen, .ny-hat, .ny-clock, .ny-glasses, .ny-horn, .ny-orn-ball").forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.width && r.height) blocks.push(r);
+      });
+      doc.querySelectorAll("#app .logo").forEach(function (logo) {
+        var lr = logo.getBoundingClientRect();
+        var lh = parseFloat(getComputedStyle(logo).lineHeight);
+        if (!(lh > 0)) lh = lr.height / 2;
+        function ink(rect, top, bottom) {
+          var t = Math.max(rect.top, top), b = Math.min(rect.bottom, bottom);
+          if (rect.width && b > t) blocks.push({ left: rect.left, right: rect.right, top: t, bottom: b, width: rect.right - rect.left, height: b - t });
+        }
+        var node = logo.firstChild;
+        if (node && node.nodeType === 3 && node.textContent.trim()) {
+          var daily = doc.createRange(); daily.selectNodeContents(node);
+          ink(daily.getBoundingClientRect(), lr.top - 2, lr.top + lh + 2);
+        }
+        var dose = logo.querySelector("span");
+        if (dose) {
+          var rr = doc.createRange(); rr.selectNodeContents(dose);
+          ink(rr.getBoundingClientRect(), lr.top + lh - 8, lr.bottom + 2);
+        }
       });
       function covered(x, y) {
         for (var i = 0; i < blocks.length; i++) {
           var r = blocks[i];
-          if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2) return true;
+          if (x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6) return true;
         }
         return false;
       }
-        if (sceneNow !== "game" && t > nextLaunch) {
-        launch(sceneNow === "home" || sceneNow === "results");
-        nextLaunch = t + (sceneNow === "home" || sceneNow === "results" ? 1100 : 2400);
+      if (sceneNow !== "game" && sceneNow !== "intro" && t > nextLaunch) {
+        launch(true);
+        nextLaunch = t + (sceneNow === "home" || sceneNow === "results" ? 720 : 1800);
       }
       for (var i = rockets.length - 1; i >= 0; i--) {
-        var r = rockets[i]; r.life += dt * 1.8;
-        r.x += (r.tx - r.x) * 0.12; r.y += (r.ty - r.y) * 0.12;
-        ctx.fillStyle = r.c; ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, 6.2832); ctx.fill();
-        if (r.life >= 1 || Math.abs(r.y - r.ty) < 6) { explode(r, sceneNow === "results"); rockets.splice(i, 1); }
+        var r = rockets[i]; r.life += dt * 2.1;
+        r.x += (r.tx - r.x) * 0.16; r.y += (r.ty - r.y) * 0.16;
+        r.trail.push({ x: r.x, y: r.y }); if (r.trail.length > 10) r.trail.shift();
+        if (!covered(r.x, r.y)) {
+          ctx.lineCap = "round";
+          for (var ti = 1; ti < r.trail.length; ti++) {
+            var a0 = r.trail[ti - 1], a1 = r.trail[ti];
+            ctx.globalAlpha = ti / r.trail.length * 0.9;
+            ctx.strokeStyle = r.c; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke();
+          }
+          ctx.globalAlpha = 1; ctx.shadowColor = r.c; ctx.shadowBlur = 16;
+          ctx.fillStyle = "#FFF6E8"; ctx.beginPath(); ctx.arc(r.x, r.y, 3.6, 0, 6.2832); ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+        if (r.life >= 1 || Math.abs(r.y - r.ty) < 8) { explode(r, true); rockets.splice(i, 1); }
       }
       for (var s = sparks.length - 1; s >= 0; s--) {
-        var p = sparks[s]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 38 * dt; p.life -= dt * 0.85;
+        var p = sparks[s];
+        var px = p.x, py = p.y;
+        if (!p.core) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 36 * dt; p.vx *= 0.982; }
+        p.life -= dt * (p.core ? 1.35 : 0.62);
         if (p.life <= 0) { sparks.splice(s, 1); continue; }
-        if (!covered(p.x, p.y)) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r || 2.4, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1; }
+        if (covered(p.x, p.y)) continue;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        ctx.shadowColor = p.c; ctx.shadowBlur = p.core ? 28 : 12;
+        if (p.core) {
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r || 3.2, 0, 6.2832); ctx.fill();
+        } else {
+          ctx.strokeStyle = p.c; ctx.lineWidth = Math.max(2, (p.r || 3) * 0.7); ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
+          ctx.fillStyle = "#FFF6E8"; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1.6, (p.r || 3) * 0.45), 0, 6.2832); ctx.fill();
+        }
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
       }
       for (var b = 0; b < bits.length; b++) {
         var f = bits[b]; f.y += f.v * dt; f.ph += dt; f.rot += f.vr * dt;
-        if (f.y > H + 12) bits[b] = f = spawnBit(true);
-        var cx = f.x + Math.sin(f.ph) * 10;
-        if (!covered(cx, f.y)) { ctx.save(); ctx.translate(cx, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c; ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h); ctx.restore(); }
+        if (f.y > H + 16) bits[b] = f = spawnBit(true);
+        var cx = f.x + Math.sin(f.ph) * 14;
+        if (covered(cx, f.y)) continue;
+        ctx.save(); ctx.translate(cx, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c;
+        if (f.ribbon) ctx.fillRect(-1.4, -f.h, 2.8, f.h * 1.6); else ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
+        ctx.restore();
       }
       for (var k = 0; k < blocks.length; k++) {
         var box = blocks[k];
-        ctx.clearRect(box.left - 3, box.top - 3, box.width + 6, box.height + 6);
+        ctx.clearRect(box.left - 6, box.top - 6, box.width + 12, box.height + 12);
       }
     }
     function startFx() {
