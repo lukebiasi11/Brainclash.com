@@ -42,11 +42,16 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
     const gateAt = async iso => { const g = await open(origin + "/__gate.html", PH, { seed: clock(iso) }); const r = await ev(g, "JSON.stringify([document.documentElement.classList.contains('xmas'), document.querySelector('meta[name=theme-color]').content])"); await close(g); return JSON.parse(r); };
     ok("Dec 10 (no param): theme on, status-bar colour set", (await gateAt("2026-12-10T12:00:00-05:00")).join() === "true,#B3D6EE");
     ok("Dec 28 23:30 ET: still on", (await gateAt("2026-12-28T23:30:00-05:00"))[0] === true);
-    ok("Dec 29 00:05 ET: off, status-bar colour untouched", (await gateAt("2026-12-29T00:05:00-05:00")).join() === "false,#E8582A");
-    ok("Jan 3 2027: off", (await gateAt("2027-01-03T12:00:00-05:00"))[0] === false);
-    ok("left open past midnight on Dec 28: switches itself off", await (async () => {
-      const g = await open(origin + "/__gate.html", PH, { seed: clock("2026-12-28T23:59:59-05:00") + "window.__t=[];const si=window.setInterval;window.setInterval=(f,ms)=>si(f,ms>1000?500:ms);" });
-      await sleep(1800); const r = await ev(g, "document.documentElement.classList.contains('xmas')"); await close(g); return r === false; })());
+    ok("Dec 30 00:05 ET: still on, status-bar colour set", (await gateAt("2026-12-30T00:05:00-05:00")).join() === "true,#B3D6EE");
+    ok("Jan 1 2027: still on", (await gateAt("2027-01-01T12:00:00-05:00"))[0] === true);
+    ok("Jan 3 2027: still on", (await gateAt("2027-01-03T12:00:00-05:00"))[0] === true);
+    ok("left open past midnight on Dec 29: stays on", await (async () => {
+      const g = await open(origin + "/__gate.html", PH, { seed: clock("2026-12-29T23:59:59-05:00") + "window.__t=[];const si=window.setInterval;window.setInterval=(f,ms)=>si(f,ms>1000?500:ms);" });
+      await sleep(1800); const r = await ev(g, "document.documentElement.classList.contains('xmas')"); await close(g); return r === true; })());
+    c = await open(origin + "/index.html?dgtest", PH);
+    await sleep(1800);
+    ok("home screen on the live date shows the Christmas theme", await ev(c, "document.documentElement.classList.contains('xmas') && document.documentElement.dataset.xmScene === 'home' && !!document.querySelector('.xm-hat')"));
+    await close(c);
     c = await open(origin + "/index.html?dgtest&theme=off", PH);
     await ev(c, "DGTest.openResults('2026-12-09',[800,720,640,700,680])"); await sleep(3500);
     ok("?theme=off: nothing injected", await ev(c, "!document.documentElement.classList.contains('xmas') && !document.getElementById('xm-deco') && !document.getElementById('xm-snow') && !document.querySelector('.xm-hat,.xm-peek,.xm-santa')"));
