@@ -1839,7 +1839,7 @@ body.in-game .game-body>.seq-strip{margin-bottom:12px}
 
 /* Rule Breaker directions card (worked example) before round 1. */
 .rb-brand{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd}
-.rb-dirs{margin:4px 0 8px;font-size:18px;line-height:1.42;font-weight:700;color:#f8fafc}
+.rb-dirs{margin:4px 0 8px;font-size:20px;line-height:1.45;font-weight:700;color:#f8fafc}
 .rb-pts{margin:0 0 8px;font-size:15px;font-weight:800;color:#cbd5e1;line-height:1.35}
 .rb-why{margin:8px 0 0;padding:6px 10px;border-radius:999px;font-size:12px;line-height:1.3;font-weight:800;color:#065f46;background:#ecfdf5;border:1px solid #6ee7b7}
 .rb-demo .rb-demo-opt{cursor:default;padding-top:16px}
@@ -2003,7 +2003,7 @@ ol.howto-lines{list-style:decimal}
 .howto-bridge .gap{min-width:4.6em;padding:2px 10px}
 .howto-card .intro1__chips .wg-chip{font-size:15px;padding:6px 12px}
 .mm-peek-callout{font-size:19px;line-height:1.4;padding:12px 14px}
-.rb-dirs{font-size:18px;line-height:1.42}
+.rb-dirs{font-size:20px;line-height:1.45}
 .rb-pts{font-size:15px;line-height:1.35}
 body.in-game .game-body:has(> .howto-card),body.in-game .game-body:has(> .mm-directions),body.in-game .game-body:has(> .si-directions),body.in-game .game-body:has(> .rb-howto),body.in-game .game-body.cg-howto,body.in-game .game-body.si-howto{overflow:hidden;display:flex;flex-direction:column}
 body.in-game .game-body:has(> .howto-card) > .howto-card,body.in-game .game-body:has(> .mm-directions) > .mm-directions,body.in-game .game-body:has(> .si-directions) > .si-directions,body.in-game .game-body:has(> .rb-board) > .rb-board,body.in-game .game-body.cg-howto > .howto-card,body.in-game .game-body.si-howto > .si-directions{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}

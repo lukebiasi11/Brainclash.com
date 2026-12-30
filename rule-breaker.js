@@ -40,6 +40,8 @@
   };
   // Wednesday 2026-12-23: four clean rounds worth 750 after the chessboard guesstimate. Dec 16 keeps its own five-round game.
   const DAY_SCORE_23 = { rounds: [100, 150, 200, 300], slot2: 0, cap: 750, dayTotal: null };
+  // Wednesday 2026-12-30: Rule Breaker alone, the Dec 16 five-round 1,000-point setup, no riddle.
+  const DAY_SCORE_30 = { rounds: [100, 150, 200, 250, 300], slot2: 0, cap: 1000, dayTotal: null };
   const TIERS_23 = ["easy", "medium", "medium-hard", "hard"];
   const ROUND_SECS = 25; // Luke, Dec 15, 10:17 PM: 25 seconds per round.
   const TIERS = ["easy", "medium", "medium-hard", "medium-hard", "hard"];
@@ -107,9 +109,32 @@
   function smallerFilledOnLargerOutline(c) {
     return !!c && c.layout === "stack" && SIZE_RANK[c.a.size] < SIZE_RANK[c.b.size] && !!c.a.fill && !c.b.fill;
   }
+  // Wednesday 2026-12-30 rules. Logic only: shape, size, dots, facing, color, fill.
+  function exactlyOneHeart(c) {
+    return !!c && [c.a.shape, c.b.shape].filter(s => s === "heart").length === 1;
+  }
+  function exactlyOneHasDots(c) {
+    return !!c && (((c.a.dots || 0) > 0) !== ((c.b.dots || 0) > 0));
+  }
+  // Side by side, the left shape points left and the right shape points right.
+  // Stacked, the top shape points up and the bottom shape points down.
+  function pointingAway(c) {
+    if (!c || !POINTED[c.a.shape] || !POINTED[c.b.shape]) return false;
+    if (c.layout === "row") return facing(c.a) === 270 && facing(c.b) === 90;
+    if (c.layout === "stack") return facing(c.a) === 0 && facing(c.b) === 180;
+    return false;
+  }
+  function redOutlineOtherFilled(c) {
+    if (!c) return false;
+    const reds = [c.a, c.b].filter(p => p.color === "red");
+    if (reds.length !== 1) return false;
+    const red = reds[0], other = red === c.a ? c.b : c.a;
+    return !red.fill && !!other.fill;
+  }
   const RULES = { sameColor: sameColor, largerOnBottom: largerOnBottom, starWithRound: starWithRound,
     sameDirection: sameDirection, outlineHasMoreDots: outlineHasMoreDots, biggerOnTop: biggerOnTop, topOutlineBottomFilled: topOutlineBottomFilled, sameDirectionAndSameDots: sameDirectionAndSameDots,
-    sameColorOneFilled: sameColorOneFilled, largerHasMoreDots: largerHasMoreDots, facingEachOther: facingEachOther, smallerFilledOnLargerOutline: smallerFilledOnLargerOutline };
+    sameColorOneFilled: sameColorOneFilled, largerHasMoreDots: largerHasMoreDots, facingEachOther: facingEachOther, smallerFilledOnLargerOutline: smallerFilledOnLargerOutline,
+    exactlyOneHeart: exactlyOneHeart, sameSize: sameSize, exactlyOneHasDots: exactlyOneHasDots, pointingAway: pointingAway, redOutlineOtherFilled: redOutlineOtherFilled };
 
   // Fresh rules (not the ones already played: red on top / blue below, same shape,
   // top filled / bottom outline, side by side in different colors, cornered left / round right).
@@ -265,6 +290,90 @@
     }
   ];
 
+  // Wednesday 2026-12-30: five rounds, Rule Breaker alone. None of these rules is a Dec 16 or Dec 23 rule.
+  const ROUNDS_30 = [
+    {
+      id: "exactly-one-heart", rule: "exactlyOneHeart", tier: "easy",
+      explain: { en: "Exactly one of the two shapes is a heart.", es: "Exactamente una de las dos figuras es un corazón." },
+      examples: [
+        card("row", piece("heart", true, "red", "md"), piece("square", false, "blue", "lg")),
+        card("stack", piece("circle", false, "green", "sm"), piece("heart", true, "yellow", "lg")),
+        card("row", piece("triangle", true, "blue", "lg", 90), piece("heart", false, "green", "md"))
+      ],
+      options: [
+        card("stack", piece("heart", true, "blue", "sm"), piece("heart", false, "red", "md")),
+        card("row", piece("star", true, "yellow", "md", 0), piece("circle", false, "red", "lg")),
+        card("row", piece("square", false, "green", "lg"), piece("heart", true, "blue", "sm")),
+        card("stack", piece("triangle", false, "red", "md", 180), piece("star", true, "green", "sm", 0))
+      ],
+      answer: 2
+    },
+    {
+      id: "same-size", rule: "sameSize", tier: "medium",
+      explain: { en: "The two shapes are the same size.", es: "Las dos figuras son del mismo tamaño." },
+      examples: [
+        card("row", piece("circle", true, "green", "lg"), piece("star", false, "red", "lg", 90)),
+        card("stack", piece("square", false, "yellow", "sm"), piece("heart", true, "blue", "sm")),
+        card("row", piece("triangle", true, "red", "md", 180), piece("circle", true, "yellow", "md"))
+      ],
+      options: [
+        card("stack", piece("heart", true, "green", "lg"), piece("square", true, "green", "sm")),
+        card("row", piece("circle", false, "red", "sm"), piece("triangle", true, "blue", "lg", 270)),
+        card("stack", piece("star", true, "blue", "md", 0), piece("circle", false, "green", "lg")),
+        card("row", piece("heart", false, "yellow", "md"), piece("triangle", true, "green", "md", 90))
+      ],
+      answer: 3
+    },
+    {
+      id: "exactly-one-dots", rule: "exactlyOneHasDots", tier: "medium-hard",
+      explain: { en: "Exactly one of the two shapes has dots inside it.", es: "Exactamente una de las dos figuras tiene puntos adentro." },
+      examples: [
+        card("row", piece("square", false, "red", "lg", 0, 2), piece("heart", true, "green", "md")),
+        card("stack", piece("circle", true, "blue", "sm"), piece("triangle", false, "yellow", "lg", 90, 3)),
+        card("row", piece("star", true, "yellow", "md", 270, 1), piece("circle", false, "red", "md"))
+      ],
+      options: [
+        card("stack", piece("heart", false, "blue", "lg", 0, 1), piece("square", true, "red", "sm", 0, 2)),
+        card("row", piece("circle", true, "green", "md"), piece("star", false, "blue", "lg", 0, 3)),
+        card("row", piece("triangle", false, "yellow", "sm", 180), piece("heart", true, "red", "lg")),
+        card("stack", piece("square", true, "green", "lg", 0, 3), piece("triangle", true, "yellow", "md", 0, 3))
+      ],
+      answer: 1
+    },
+    {
+      id: "pointing-away", rule: "pointingAway", tier: "medium-hard",
+      explain: { en: "The two shapes point away from each other.", es: "Las dos figuras apuntan hacia lados opuestos, alejándose una de la otra." },
+      examples: [
+        card("row", piece("triangle", true, "blue", "md", 270), piece("star", false, "red", "lg", 90)),
+        card("stack", piece("star", false, "green", "sm", 0), piece("triangle", true, "yellow", "md", 180)),
+        card("row", piece("star", true, "yellow", "lg", 270), piece("triangle", false, "blue", "sm", 90))
+      ],
+      options: [
+        card("row", piece("star", false, "blue", "md", 90), piece("triangle", true, "green", "lg", 90)),
+        card("row", piece("triangle", false, "red", "lg", 270), piece("star", true, "yellow", "sm", 90)),
+        card("stack", piece("triangle", true, "green", "sm", 180), piece("triangle", false, "red", "lg", 0)),
+        card("row", piece("star", true, "red", "md", 0), piece("star", false, "green", "sm", 180))
+      ],
+      answer: 1
+    },
+    {
+      id: "red-outline-other-filled", rule: "redOutlineOtherFilled", tier: "hard",
+      explain: { en: "The red shape is an outline, and the other shape is filled.", es: "La figura roja es de contorno y la otra figura está rellena." },
+      examples: [
+        card("row", piece("circle", false, "red", "sm"), piece("star", true, "green", "lg", 90)),
+        card("stack", piece("square", true, "blue", "lg"), piece("triangle", false, "red", "md", 180)),
+        card("row", piece("heart", true, "yellow", "md"), piece("circle", false, "red", "md"))
+      ],
+      options: [
+        card("row", piece("square", true, "red", "md"), piece("heart", false, "green", "lg")),
+        card("stack", piece("star", false, "blue", "sm", 0), piece("circle", true, "green", "lg")),
+        card("row", piece("heart", false, "red", "lg"), piece("triangle", false, "blue", "sm", 270)),
+        card("stack", piece("triangle", true, "yellow", "sm", 0), piece("heart", false, "red", "md"))
+      ],
+      answer: 3
+    }
+  ];
+
   // Directions card before round 1 (Luke, Dec 15, 9:50 PM): a worked example with a very simple rule.
   // It is not a round and never scores. Its pictures are not used in any round.
   const DEMO = {
@@ -288,9 +397,9 @@
     return { rule: es ? DEMO.rule.es : DEMO.rule.en, why: es ? DEMO.why.es : DEMO.why.en, examples: DEMO.examples, options: DEMO.options, answer: DEMO.answer };
   }
 
-  function on(key) { return key === DAY || key === "2026-12-23"; }
-  function specFor(key) { return key === DAY ? DAY_SCORE[DAY] : key === "2026-12-23" ? DAY_SCORE_23 : null; }
-  function roundsFor(key) { return key === "2026-12-23" ? ROUNDS_23 : ROUNDS; }
+  function on(key) { return key === DAY || key === "2026-12-23" || key === "2026-12-30"; }
+  function specFor(key) { return key === DAY ? DAY_SCORE[DAY] : key === "2026-12-23" ? DAY_SCORE_23 : key === "2026-12-30" ? DAY_SCORE_30 : null; }
+  function roundsFor(key) { return key === "2026-12-23" ? ROUNDS_23 : key === "2026-12-30" ? ROUNDS_30 : ROUNDS; }
   function plan(key, lang) {
     const spec = specFor(key);
     if (!spec) return null;
@@ -646,11 +755,34 @@
       }
     });
     if (!DAY_SCORE_23 || DAY_SCORE_23.rounds.join() !== "100,150,200,300" || DAY_SCORE_23.cap !== 750) bad("dec23 score must be 100 / 150 / 200 / 300");
+    // Dec 30 uses the Dec 16 five-round 1,000-point score and its own rounds.
+    const seen30 = {};
+    ROUNDS_30.forEach((r, i) => {
+      const tag = "dec30 round " + (i + 1);
+      if (r.tier !== TIERS[i]) bad(tag + " tier");
+      if (!RULES[r.rule]) bad(tag + " missing rule");
+      if (!r.explain || !r.explain.en || !r.explain.es) bad(tag + " needs EN and ES explanation");
+      else if (/[0-9]/.test(r.explain.en + r.explain.es)) bad(tag + " explanation has a digit");
+      if (!Array.isArray(r.examples) || r.examples.length !== 3) bad(tag + " needs 3 examples");
+      if (!Array.isArray(r.options) || r.options.length !== 4) bad(tag + " needs 4 options");
+      if (!Number.isInteger(r.answer) || r.answer < 0 || r.answer > 3) bad(tag + " answer index");
+      const cards = (r.examples || []).concat(r.options || []);
+      cards.forEach((c, j) => { if (!validCard(c)) bad(tag + " card " + j + " is not two simple shapes"); });
+      cards.map(cardKey).forEach((k, j) => { if (seen30[k]) bad(tag + " repeats a picture also used in " + seen30[k]); else seen30[k] = tag + "#" + j; });
+      const pred = RULES[r.rule];
+      if (pred && r.examples && r.options) {
+        if (!r.examples.every(pred)) bad(tag + " an example breaks the rule");
+        const hits = r.options.filter(pred);
+        if (hits.length !== 1 || !pred(r.options[r.answer])) bad(tag + " must have exactly one matching option");
+        r.options.forEach((o, j) => { if (j !== r.answer && pred(o)) bad(tag + " wrong option " + j + " also matches"); });
+      }
+    });
+    if (!DAY_SCORE_30 || DAY_SCORE_30.rounds.join() !== "100,150,200,250,300" || DAY_SCORE_30.slot2 !== 0 || DAY_SCORE_30.cap !== 1000) bad("dec30 score must be 100 / 150 / 200 / 250 / 300, Rule Breaker alone");
     return problems;
   }
 
   const api = {
-    DAY: DAY, DAY_SCORE: DAY_SCORE, ROUNDS: ROUNDS, ROUNDS_23: ROUNDS_23, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
+    DAY: DAY, DAY_SCORE: DAY_SCORE, DAY_SCORE_30: DAY_SCORE_30, ROUNDS: ROUNDS, ROUNDS_23: ROUNDS_23, ROUNDS_30: ROUNDS_30, RULES: RULES, OBVIOUS: OBVIOUS, BANNED: BANNED, R: R, pieceArea: pieceArea, drawnWidth: drawnWidth,
     ROUND_SECS: ROUND_SECS, on: on, plan: plan, passes: passes, score: score, detail: detail, maxes: maxes,
     describe: describe, svg: svg, demo: demo, DEMO: DEMO, audit: audit, cardKey: cardKey, WORD: WORD
   };

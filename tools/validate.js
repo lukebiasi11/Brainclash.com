@@ -226,7 +226,7 @@ if (C) {
   }
   bank("wordFlip", (w, d) => { if (!list(d, 6)) return E(w, "needs exactly 6 words"); d.forEach((x, j) => { if (!(list(x, 3) && /^[A-Z]+$/.test(x[0]) && str(x[1]) && str(x[2]))) E(`${w} word ${j + 1}`, 'must be ["WORD", "hint type", "hint"] with WORD in CAPITALS'); else if (new Set(x[0]).size === 1) E(`${w} word ${j + 1}`, "word can't be scrambled"); }); });
   bank("wordBridge", (w, d) => { if (!list(d, 6)) return E(w, "needs exactly 6 puzzles"); d.forEach((x, j) => { const alt = x.length === 4 && /^[A-Z]+$/.test(x[3]); if (!((list(x, 3) || alt) && x.slice(0, 3).every(str) && /^[A-Z]+$/.test(x[2]))) E(`${w} puzzle ${j + 1}`, 'must be ["FIRST", "SECOND", "ANSWER"] with ANSWER in CAPITALS, no spaces; optional 4th answer is also CAPITALS'); }); });
-  bank("connections", (w, d) => { if (!list(d.groups, 3)) return E(w, "needs exactly 3 groups"); const all = []; d.groups.forEach((g, j) => { if (!str(g.name)) E(`${w} group ${j + 1}`, "missing name"); if (!list(g.words, 3) || !g.words.every(str)) E(`${w} group ${j + 1}`, "needs exactly 3 words"); else all.push(...g.words); }); if (new Set(all).size !== all.length) E(w, "a word appears twice"); const p = d.groups.map(g => g.pts).join(","); if (p !== "300,300,400") E(w, `pts must be 300,300,400 (found ${p})`); });
+  bank("connections", (w, d) => { const n = d && Array.isArray(d.groups) ? d.groups.length : 0; if (n !== 3 && n !== 4) return E(w, "needs 3 or 4 groups"); const all = []; d.groups.forEach((g, j) => { if (!str(g.name)) E(`${w} group ${j + 1}`, "missing name"); if (!list(g.words, 3) || !g.words.every(str)) E(`${w} group ${j + 1}`, "needs exactly 3 words"); else all.push(...g.words); }); if (new Set(all).size !== all.length) E(w, "a word appears twice"); const p = d.groups.map(g => g.pts).join(","); const want = n === 4 ? "250,250,250,250" : "300,300,400"; if (p !== want) E(w, `pts must be ${want} (found ${p})`); if (d.order != null && (!list(d.order, all.length) || d.order.some(x => all.indexOf(x) < 0) || new Set(d.order).size !== all.length)) E(w, "order must list every tile once"); });
   bank("oddOneOut", (w, d) => { if (!list(d, 8)) return E(w, "needs exactly 8 puzzles"); d.forEach((x, j) => { const ww = `${w} puzzle ${j + 1}`; if (!list(x.words, 4) || !x.words.every(str)) E(ww, "needs exactly 4 words"); if (!(Number.isInteger(x.odd) && x.odd >= 0 && x.odd < 4)) E(ww, "odd must be 0-3 (position of odd word, counting from 0)"); if (!str(x.why)) E(ww, "missing why"); }); });
   // Think Fast (SPEC §5): typed (legacy) | type:"guess" {answer:number, unit?} | type:"mc" {options, a, kind?, img?} | Designer alias type:"illusion" {svg, options, a}.
   // When puzzles carry kind/cat: day = [thinking (math|sequence|logic), fun (guesstimate|illusion|riddle)], and no kind repeats in a slot on consecutive days.
@@ -296,7 +296,9 @@ try {
   const RB = require(path.join(root, "rule-breaker.js"));
   (RB.audit ? RB.audit() : ["audit missing"]).forEach(p => E("rule-breaker", p));
   const day = RB.plan && RB.plan(RB.DAY, "en");
-  if (!day || day.slot1 !== 750 || day.slot2 !== 0 || day.cap !== 750 || day.dayTotal != null) E("rule-breaker", "Rule Breaker is part 2 at 750 after the 250 riddle: the category stays 1,000 and the day 5,000");
+  if (!day || day.slot1 !== 1000 || day.slot2 !== 0 || day.cap !== 1000 || day.dayTotal != null) E("rule-breaker", "Rule Breaker alone is 1,000 over five rounds: the category stays 1,000 and the day 5,000");
+  const day30 = RB.plan && RB.plan("2026-12-30", "en");
+  if (!day30 || day30.slot1 !== 1000 || day30.slot2 !== 0 || day30.cap !== 1000 || day30.rounds.length !== 5) E("rule-breaker", "Dec 30 Rule Breaker alone is 1,000 over five rounds");
 } catch (e) { E("rule-breaker.js", e.message); }
 if (require.main === module) {
   if (errs.length) { console.log(`❌ ${errs.length} problem(s):\n - ` + errs.join("\n - ")); process.exit(1); }
