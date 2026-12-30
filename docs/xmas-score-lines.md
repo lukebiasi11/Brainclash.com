@@ -1,6 +1,6 @@
 # Christmas score lines (EN + ES)
 
-Shown only while the holiday theme is on (through Dec 28 ET). While it is on, each band below uses ONLY its Christmas lines; the originals come back by themselves on Dec 29.
+Shown only while the holiday theme is on (manual `ON` switch in `xmas.js`; no automatic end date). While it is on, each band below uses ONLY its Christmas lines; the originals return when the owner turns the theme off.
 The original pool for each band (with its Spanish) is listed under it for comparison. Lines with {braces} are filled in by the game (score, streak, best/worst category, top %).
 
 ## Final score: zero
