@@ -45,16 +45,21 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
 
     c = await open(origin + "/index.html?theme=xmas&theme=newyear&dgtest", PH);
     await sleep(900);
-    ok("?theme=newyear replaces Christmas", await ev(c, "document.documentElement.classList.contains('newyear') && !document.documentElement.classList.contains('xmas') && !document.querySelector('.xm-hat,.xm-deco') && !document.getElementById('xm-snow')"));
+    ok("?theme=newyear replaces Christmas", await ev(c, "document.documentElement.classList.contains('nyday') && !document.documentElement.classList.contains('xmas') && !document.querySelector('.xm-hat,.xm-deco') && !document.getElementById('xm-snow')"));
+    await close(c);
+
+    c = await open(origin + "/index.html?theme=xmas&theme=nye&dgtest", PH);
+    await sleep(900);
+    ok("?theme=nye replaces Christmas", await ev(c, "document.documentElement.classList.contains('nye') && !document.documentElement.classList.contains('xmas') && !document.querySelector('.xm-hat,.xm-deco') && !document.getElementById('xm-snow')"));
     await close(c);
 
     for (const vp of [PH2, PH, DT]) {
       c = await open(origin + home, vp);
-      await ev(c, "new Promise(r=>{const t=()=>window.DGTest&&document.querySelector('.ny-hat')?r(1):setTimeout(t,40);t();})");
+      await ev(c, "new Promise(r=>{const t=()=>window.DGTest&&document.querySelector('.ny-mark')?r(1):setTimeout(t,40);t();})");
       await sleep(800);
       const tag = vp.width + "x" + vp.height;
       ok(tag + " home scene", await ev(c, "new Promise(r=>{const s=Date.now();const t=()=>{if(document.documentElement.dataset.nyScene==='home'&&document.documentElement.classList.contains('newyear'))r(true);else if(Date.now()-s>4000)r(false);else setTimeout(t,50)};t()})"));
-      ok(tag + " party hat, clock, hello", await ev(c, "(()=>{const clock=document.querySelector('.ny-clock'), r=clock&&clock.getBoundingClientRect(); return !!document.querySelector('.ny-hat') && !!clock && !clock.classList.contains('ny-hide') && r.width>20 && /Happy New Year/.test((document.querySelector('.ny-hello')||{}).textContent||'');})()"));
+      ok(tag + " Day star and hello", await ev(c, "(()=>{const sun=document.querySelector('.ny-sun'), r=sun&&sun.getBoundingClientRect(); return !!document.querySelector('.ny-mark') && !!sun && !sun.classList.contains('ny-hide') && r.width>20 && /Happy New Year · 2027/.test((document.querySelector('.ny-hello')||{}).textContent||'') && !document.querySelector('.ny-count');})()"));
       ok(tag + " canvas behind and not blocking", await ev(c, "(()=>{const s=document.getElementById('ny-fx');return !!s && getComputedStyle(s).pointerEvents==='none'})()"));
       const hit = sel => ev(c, `(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b)return 'missing';b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return b.contains(e)||e===b?'ok':'covered by '+(e&&e.className)})()`);
       ok(tag + " START clickable", (await hit(".cta .btn.primary.big")) === "ok", await hit(".cta .btn.primary.big"));
@@ -99,10 +104,18 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
     ok("ES perfect line", /Perfecto|5,000|Impecable|cielo|chispa|medianoche/i.test(es), es);
     await close(c);
 
+    c = await open(origin + "/index.html?theme=nye&dgtest&lang=en", PH);
+    await ev(c, "new Promise(r=>{const t=()=>window.DGTest&&document.querySelector('.ny-hat')?r(1):setTimeout(t,40);t();})");
+    await sleep(800);
+    ok("Eve hat, clock, countdown, hello, champagne", await ev(c, "(()=>{const clock=document.querySelector('.ny-clock'), r=clock&&clock.getBoundingClientRect(); return !!document.querySelector('.ny-hat') && !!clock && r.width>20 && !!document.querySelector('.ny-glasses-hero,.ny-glasses') && /Happy New Year's Eve/.test((document.querySelector('.ny-hello')||{}).textContent||'') && /Midnight in \\d/.test((document.querySelector('.ny-count')||{}).textContent||'');})()"));
+    await ev(c, "DGTest.openResults('2026-12-30',[1000,1000,1000,1000,1000])"); await sleep(2800);
+    ok("Eve results line", await ev(c, "document.documentElement.dataset.nyScene === 'results' && /sky|firework|Midnight|5,000|Perfect|Flawless|toast|Confetti|countdown|year/i.test(document.querySelector('.final .quip').textContent)"));
+    await close(c);
+
     c = await open(origin + home, PH, { reduce: true });
     await sleep(1200);
     ok("reduced motion: theme on, no canvas", await ev(c, "document.documentElement.classList.contains('newyear') && document.documentElement.classList.contains('newyear-still') && !document.getElementById('ny-fx')"));
-    ok("reduced motion: hat stays", await ev(c, "!!document.querySelector('.ny-hat')"));
+    ok("reduced motion: Day star stays", await ev(c, "!!document.querySelector('.ny-mark')"));
     await close(c);
   } finally { chrome.kill(); srv.close(); }
   ok("no missing theme assets (4xx)", bad4xx.length === 0, bad4xx);

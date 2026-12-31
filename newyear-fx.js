@@ -83,12 +83,99 @@
     return out;
   }
   function catQuip(band, k, l) { var list = CAT[band] || CAT.mid; return pick(list[((k % list.length) + list.length) % list.length], l); }
-  function hello(l) { return pick(["Happy New Year · 2027", "Feliz Año Nuevo · 2027"], l); }
-  var api = { ROAST: ROAST, TEMPLATES: TEMPLATES, CAT: CAT, pool: pool, catQuip: catQuip, templateReady: templateReady, hello: hello };
+  var NYE = { ROAST: ROAST, TEMPLATES: TEMPLATES, CAT: CAT };
+  var DAY_ROAST = {
+    zero: [
+      ["Zero. 2027 still starts with a clean page.", "Cero. 2027 igual empieza con una página en blanco."],
+      ["A perfect zero. The new year noticed, gently.", "Un cero perfecto. El año nuevo se dio cuenta, con cariño."],
+      ["Zero points. Tomorrow is still a fresh start.", "Cero puntos. Mañana sigue siendo un comienzo nuevo."]
+    ],
+    meltdown: [
+      ["The year turned. The score stayed in last year.", "El año cambió. El puntaje se quedó en el año pasado."],
+      ["Your brain hit snooze on the new year.", "Tu cerebro le dio a repetir alarma en el año nuevo."],
+      ["That was a quiet start, not a celebration.", "Eso fue un comienzo callado, no una celebración."],
+      ["The confetti waited. It can wait a little longer.", "El confeti esperó. Puede esperar un poquito más."],
+      ["Fresh year, fresh try. This one can stay behind.", "Año nuevo, intento nuevo. Este se puede quedar atrás."]
+    ],
+    rough: [
+      ["A few sparks made it into 2027. The rest stayed boxed.", "Unas cuantas chispas llegaron a 2027. El resto se quedó en la caja."],
+      ["The lights are on. A few bulbs are still waking up.", "Las luces están prendidas. Unos focos todavía se están despertando."],
+      ["Not your best Clash. A new year still helps.", "No fue tu mejor Clash. Un año nuevo igual ayuda."],
+      ["Soft start. The rest of the year is still open.", "Comienzo suave. El resto del año sigue abierto."],
+      ["A little quiet today. Shake it off and try tomorrow.", "Hoy estuvo un poco callado. Sacúdetelo y vuelve mañana."]
+    ],
+    mid: [
+      ["Happy enough for day one. Okay, happy.", "Bastante feliz para el primer día. Bueno, feliz."],
+      ["A solid first-page score for 2027.", "Un puntaje digno de la primera página de 2027."],
+      ["Not a finale, not a blank page. Right in the middle.", "Ni un final, ni una página en blanco. Justo a la mitad."],
+      ["Warm tea. Fine, not legendary.", "Té tibio. Está bien, pero no es leyenda."],
+      ["The fresh-notebook of scores. Clean enough.", "El cuaderno nuevo de los puntajes. Bastante limpio."]
+    ],
+    solid: [
+      ["Nice. 2027 is taking notes.", "Bien. 2027 está tomando nota."],
+      ["That score comes with a fresh start.", "Ese puntaje viene con un comienzo nuevo."],
+      ["You just opened the year on a good page.", "Acabas de abrir el año en una buena página."],
+      ["A little confetti for day one. Softly.", "Un poco de confeti para el primer día. Suavecito."],
+      ["Almost the bright start of the year.", "Casi el comienzo brillante del año."]
+    ],
+    great: [
+      ["Hold on, that's a bright start!", "¡Espera, qué comienzo tan brillante!"],
+      ["The new year is doing a little dance.", "El año nuevo está haciendo un bailecito."],
+      ["You're the gold on the first morning.", "Eres el oro de la primera mañana."],
+      ["Save you a seat. That was sharp.", "Te guardo un lugar. Eso estuvo fino."],
+      ["Confetti for you. The big handful.", "Confeti para ti. Del puñado grande."]
+    ],
+    legend: [
+      ["Legend of the first morning.", "Leyenda de la primera mañana."],
+      ["2027 is chanting your name.", "2027 está cantando tu nombre."],
+      ["You didn't play. You opened the year.", "No jugaste. Abriste el año."],
+      ["That's a fresh start full of points.", "Eso es un comienzo nuevo lleno de puntos."],
+      ["The new year wants to know your secret.", "El año nuevo quiere saber tu secreto."]
+    ],
+    perfect: [
+      ["Perfect! The whole first day is yours.", "¡Perfecto! Todo el primer día es tuyo."],
+      ["5,000. Every point, every fresh start.", "5,000. Cada punto, cada comienzo nuevo."],
+      ["Flawless. 2027 is sending a medal.", "Impecable. 2027 te manda una medalla."]
+    ]
+  };
+  var DAY_TEMPLATES = [
+    ["{score} points and a {streak}-day streak. 2027 noticed.", "{score} puntos y una racha de {streak} días. 2027 se dio cuenta."],
+    ["Your {best} was a fresh start. Your {worst}? Still waking up.", "Tu {best} fue un comienzo nuevo. ¿Tu {worst}? Todavía despertando."],
+    ["Better than {pct}% today. The new year saw that.", "Mejor que el {pct}% hoy. El año nuevo lo vio."]
+  ];
+  var DAY_CAT = {
+    top: [["Nailed it. 2027 is impressed.", "Perfecto. 2027 quedó impresionado."], ["Clean sweep. Fresh start secured.", "Barrida total. Comienzo nuevo asegurado."], ["Opened with a gold star.", "Abierto con una estrella dorada."]],
+    good: [["Nice! A bright start for you.", "¡Bien! Un comienzo brillante para ti."], ["Keep going. The year is young.", "Sigue así. El año está joven."], ["Clear morning work.", "Trabajo de mañana despejada."]],
+    mid: [["Half sparkle, half quiet.", "Mitad brillo, mitad silencio."], ["Still opening the new notebook.", "Todavía abres el cuaderno nuevo."], ["Could be worse. Could be better. Could be tea.", "Podría ser peor. Podría ser mejor. Podría ser té."]],
+    low: [["That one started slowly.", "Esa empezó despacio."], ["A soft miss for that one.", "Un fallo suave para esa."], ["The confetti missed that one.", "El confeti no llegó a esa."]],
+    zero: [["A blank page of zero.", "Una página en blanco de cero."], ["Zero. The new year is pretending it didn't see.", "Cero. El año nuevo finge que no vio."], ["Nothing. Next category, fresh start first.", "Nada. En la siguiente, primero un comienzo nuevo."]]
+  };
+  var DAY = { ROAST: DAY_ROAST, TEMPLATES: DAY_TEMPLATES, CAT: DAY_CAT };
+  function bank(variant) { return variant === "nye" ? NYE : DAY; }
+  function poolFor(variant, band, ctx, practice, l) {
+    var b = bank(variant), list = b.ROAST[band] || b.ROAST.mid, tag = variant === "nye" ? "nye" : "ny";
+    var out = list.map(function (p, i) { return { id: tag + ":" + band + ":" + i, en: pick(p, l) }; });
+    if (band !== "zero" && band !== "perfect") b.TEMPLATES.forEach(function (p, i) { if (templateReady(p[0], ctx || {}, practice)) out.push({ id: tag + ":tpl:" + i, en: pick(p, l), tpl: true }); });
+    return out;
+  }
+  function catFor(variant, band, k, l) { var list = bank(variant).CAT[band] || bank(variant).CAT.mid; return pick(list[((k % list.length) + list.length) % list.length], l); }
+  function hello(l, variant) {
+    return pick(variant === "nye" ? ["Happy New Year's Eve", "Feliz víspera de Año Nuevo"] : ["Happy New Year · 2027", "Feliz Año Nuevo · 2027"], l);
+  }
+  function pool(band, ctx, practice, l) { return poolFor("newyear", band, ctx, practice, l); }
+  function catQuipDay(band, k, l) { return catFor("newyear", band, k, l); }
+  var api = {
+    ROAST: DAY_ROAST, TEMPLATES: DAY_TEMPLATES, CAT: DAY_CAT,
+    NYE: NYE, DAY: DAY, pool: pool, catQuip: catQuipDay, poolFor: poolFor, catFor: catFor,
+    templateReady: templateReady, hello: hello
+  };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   var X = root.BCNewYear;
   if (!X) return;
   for (var k in api) X[k] = api[k];
+  X.pool = function (band, ctx, practice, l) { return poolFor(X.variant === "nye" ? "nye" : "newyear", band, ctx, practice, l); };
+  X.catQuip = function (band, k, l) { return catFor(X.variant === "nye" ? "nye" : "newyear", band, k, l); };
+  X.hello = function (l) { return hello(l, X.variant === "nye" ? "nye" : "newyear"); };
   if (!X.on || !root.document) return;
 
   var doc = root.document, de = doc.documentElement;
@@ -98,21 +185,36 @@
   function boot() {
     var app = doc.getElementById("app"), body = doc.body;
     if (!app || !body) return;
+    var eve = X.variant === "nye";
     var deco = div("ny-deco"); deco.id = "ny-deco"; deco.setAttribute("aria-hidden", "true");
     var orn = div("ny-orn-layer"); orn.setAttribute("aria-hidden", "true");
     // Two balloons on phones, two more only on wide screens, kept to the open edge.
-    [["gold", 86, 36, -4, 0, "ny-phone"], ["pink", 94, 58, 5, -1.1, "ny-phone"],
-     ["gold", 90, 42, -4, 0, "ny-desk"], ["pink", 96, 68, 5, -1.2, "ny-desk"]].forEach(function (o) {
+    (eve
+      ? [["gold", 86, 36, -4, 0, "ny-phone"], ["pink", 94, 58, 5, -1.1, "ny-phone"],
+         ["gold", 90, 42, -4, 0, "ny-desk"], ["pink", 96, 68, 5, -1.2, "ny-desk"]]
+      : [["gold", 88, 34, -3, 0, "ny-phone"], ["night", 95, 54, 4, -1.1, "ny-phone"],
+         ["gold", 91, 40, -3, 0, "ny-desk"], ["night", 96, 62, 4, -1.2, "ny-desk"]]
+    ).forEach(function (o) {
       var w = div("ny-orn-wrap " + o[5], "left:" + o[1] + "%;--len:" + o[2] + "px;--sw:" + o[3] + "deg;--dly:" + o[4] + "s");
       w.append(div("ny-orn-str"), div("ny-orn-ball ny-" + o[0])); orn.append(w);
     });
-    deco.append(
-      div("ny-clock ny-s-home"),
-      div("ny-streamer ny-streamer-tl ny-s-home"), div("ny-streamer ny-streamer-tr ny-s-home"),
-      div("ny-spark ny-f-tl ny-s-game"), div("ny-spark ny-f-tr ny-s-game"),
-      div("ny-glasses ny-s-results"), div("ny-horn ny-s-results"),
-      div("ny-stillburst ny-s-home ny-s-results")
-    );
+    if (eve) {
+      deco.append(
+        div("ny-clock ny-s-home"),
+        div("ny-streamer ny-streamer-tl ny-s-home"), div("ny-streamer ny-streamer-tr ny-s-home"),
+        div("ny-lights ny-s-intro"),
+        div("ny-spark ny-f-tl ny-s-game"), div("ny-spark ny-f-tr ny-s-game"),
+        div("ny-glasses ny-s-home ny-s-results"), div("ny-horn ny-s-results"),
+        div("ny-stillburst ny-s-home ny-s-results")
+      );
+    } else {
+      deco.append(
+        div("ny-sun ny-s-home"),
+        div("ny-bunting ny-s-home"),
+        div("ny-star ny-f-tl ny-s-game"), div("ny-star ny-f-tr ny-s-game"),
+        div("ny-popper ny-s-results"), div("ny-sun ny-sun-results ny-s-results")
+      );
+    }
     var first = body.querySelector(".bg-wrap");
     if (first && first.nextSibling) body.insertBefore(deco, first.nextSibling); else body.prepend(deco);
     body.insertBefore(orn, deco.nextSibling);
@@ -155,11 +257,11 @@
       if (!hero || hero.classList.contains("small")) return;
       if (getComputedStyle(logo).position === "static") logo.style.position = "relative";
       headroom(logo);
-      var clock = deco.querySelector(".ny-clock");
-      if (!clock) return;
+      var clock = deco.querySelector(".ny-clock") || deco.querySelector(".ny-sun");
       var info = heroInfo(logo), daily = info.daily; if (!daily) return;
       var vw = doc.documentElement.clientWidth;
       orn.querySelectorAll(".ny-orn-wrap").forEach(function (w) { w.style.top = vw < 900 ? "64px" : "0px"; });
+      if (!clock) return;
       var dose = null, span = logo.querySelector("span");
       if (span) { var rr = doc.createRange(); rr.selectNodeContents(span); dose = rr.getBoundingClientRect(); }
       var hat = logo.querySelector(".ny-hat");
@@ -197,7 +299,7 @@
       clock.style.left = Math.round(spot.l) + "px";
       clock.style.right = "auto";
     }
-    var relayout = function () { app.querySelectorAll(".hero .logo").forEach(function (lg) { var i = lg.querySelector(".ny-hat"); if (i && X.placeHat) X.placeHat(lg, i); layoutTop(lg); }); };
+    var relayout = function () { app.querySelectorAll(".hero .logo").forEach(function (lg) { var i = lg.querySelector(".ny-hat,.ny-mark"); if (i && eve && X.placeHat) X.placeHat(lg, i); if (i && !eve && X.placeStar) X.placeStar(lg, i); layoutTop(lg); }); };
     root.addEventListener("resize", relayout);
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(relayout);
 
@@ -211,7 +313,55 @@
         var date = hero.querySelector(".date");
         if (date && date.nextSibling) hero.insertBefore(b, date.nextSibling); else hero.append(b);
       }
-      b.textContent = hello();
+      b.textContent = hello(null, eve ? "nye" : "newyear");
+      var count = hero.querySelector(".ny-count");
+      if (eve) {
+        if (!count) {
+          count = doc.createElement("p");
+          count.className = "ny-count";
+          if (b.nextSibling) hero.insertBefore(count, b.nextSibling); else hero.append(count);
+        }
+        count.textContent = midnightLabel();
+        if (!hero.querySelector(".ny-glasses-hero")) {
+          var glasses = div("ny-glasses-hero");
+          glasses.setAttribute("aria-hidden", "true");
+          hero.append(glasses);
+        }
+        placeGlasses(hero);
+      } else {
+        if (count) count.remove();
+        var oldGlasses = hero.querySelector(".ny-glasses-hero");
+        if (oldGlasses) oldGlasses.remove();
+      }
+    }
+    function placeGlasses(hero) {
+      var g = hero.querySelector(".ny-glasses-hero");
+      if (!g || getComputedStyle(g).display === "none") return;
+      var date = hero.querySelector(".date"), hello = hero.querySelector(".ny-hello");
+      var anchor = date || hello;
+      if (!anchor) return;
+      var hr = hero.getBoundingClientRect(), ar = anchor.getBoundingClientRect();
+      var w = 58, gap = 8;
+      if (ar.right + gap + w > hr.right - 2) { g.classList.add("ny-hide"); return; }
+      g.classList.remove("ny-hide");
+      g.style.width = w + "px";
+      g.style.height = "44px";
+      g.style.left = Math.round(ar.right + gap - hr.left) + "px";
+      g.style.right = "auto";
+      g.style.top = Math.round(ar.top - hr.top - 8) + "px";
+    }
+    function midnightLabel() {
+      var now = Date.now(), left = msToMidnight(now), h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000), s = Math.floor(left % 60000 / 1000);
+      var clock = h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      return (lang() ? "Medianoche en " : "Midnight in ") + clock;
+    }
+    function msToMidnight(ms) {
+      try {
+        var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)), o = {};
+        parts.forEach(function (x) { o[x.type] = x.value; });
+        var passed = ((+o.hour) * 3600 + (+o.minute) * 60 + (+o.second)) * 1000;
+        return (86400000 - passed) % 86400000;
+      } catch (e) { return 0; }
     }
 
     function update() {
@@ -219,30 +369,34 @@
       if (s !== last) { last = s; de.setAttribute("data-ny-scene", s); if (X.fxScene) X.fxScene(s); }
       banner();
       app.querySelectorAll(".hero .logo").forEach(function (lg) {
-        var i = lg.querySelector(".ny-hat");
-        if (!i) { i = doc.createElement("i"); i.className = "ny-hat"; i.setAttribute("aria-hidden", "true"); lg.append(i); }
-        if (X.placeHat) X.placeHat(lg, i);
+        var i = lg.querySelector(".ny-hat,.ny-mark");
+        if (!i) { i = doc.createElement("i"); i.className = eve ? "ny-hat" : "ny-mark ny-star-hat"; i.setAttribute("aria-hidden", "true"); lg.append(i); }
+        if (eve && X.placeHat) X.placeHat(lg, i);
+        if (!eve && X.placeStar) X.placeStar(lg, i);
         layoutTop(lg);
       });
       var board = app.querySelector(".day-board");
       if (s === "home" && board && !(board.previousElementSibling && board.previousElementSibling.classList.contains("ny-peek"))) {
-        var pk = div("ny-peek"); pk.setAttribute("aria-hidden", "true"); pk.append(div("ny-peek-horn")); board.parentNode.insertBefore(pk, board);
+        var pk = div("ny-peek"); pk.setAttribute("aria-hidden", "true");
+        if (eve) { pk.append(div("ny-peek-glasses"), div("ny-peek-horn")); }
+        else pk.append(div("ny-peek-star"));
+        board.parentNode.insertBefore(pk, board);
       }
       if (s === "results") {
         var fin = app.querySelector(".final");
-        if (fin && scaled(fin) >= 3000 && burstOnce !== "results") { burstOnce = "results"; if (X.burst) X.burst(true); }
+        if (eve && fin && scaled(fin) >= 3000 && burstOnce !== "results") { burstOnce = "results"; if (X.burst) X.burst(true); }
       }
       var cs = app.querySelector(".cat-score");
       if (cs && !cs.querySelector(":scope > .ny-mini")) {
         var n = cs.querySelector("[data-score]"), capm = /([\d,]+)\s*$/.exec((cs.querySelectorAll("small")[1] || {}).textContent || ""), cap = capm ? Number(capm[1].replace(/,/g, "")) : 1000;
         var good = n && cap && Number(n.getAttribute("data-score")) / cap >= 0.65;
-        add(cs, "ny-mini " + (good ? "ny-mini-horn ny-pop" : "ny-mini-clock"));
-        if (good && burstOnce !== "cat") { burstOnce = "cat"; if (X.burst) X.burst(false); }
+        add(cs, "ny-mini " + (eve ? (good ? "ny-mini-horn ny-pop" : "ny-mini-clock") : (good ? "ny-mini-star ny-pop" : "ny-mini-sun")));
+        if (eve && good && burstOnce !== "cat") { burstOnce = "cat"; if (X.burst) X.burst(false); }
       }
       var modal = doc.querySelector(".result-modal__card");
       if (modal) {
-        add(modal, "ny-glasses-mini ny-modal");
-        if (burstOnce !== "modal") { burstOnce = "modal"; if (X.burst) X.burst(true); }
+        add(modal, eve ? "ny-glasses-mini ny-modal" : "ny-star-mini ny-modal");
+        if (eve && burstOnce !== "modal") { burstOnce = "modal"; if (X.burst) X.burst(true); }
       }
       if (s !== "results") burstOnce = s === "home" ? burstOnce : "";
     }
@@ -252,12 +406,12 @@
 
     // One canvas: fireworks + confetti, ~30 fps, paused when hidden, never created for reduced motion.
     var cv = null, ctx = null, bits = [], sparks = [], rockets = [], raf = 0, lastT = 0, W = 0, H = 0, sceneNow = last, nextLaunch = 0, skyFlip = 0;
-    var COLORS = ["#F2C230", "#FF4F8B", "#5CE1FF", "#FFF6E8", "#FF9A3D", "#C9A6FF", "#7CFFB2"];
+    var COLORS = eve ? ["#F2C230", "#FF4F8B", "#5CE1FF", "#FFF6E8", "#FF9A3D", "#C9A6FF", "#7CFFB2"] : ["#C99212", "#E23D7A", "#152454", "#E07A2F", "#1F7A4D", "#3D6FD6", "#8A5A00"];
     function confettiTarget() {
       if (sceneNow === "game" || sceneNow === "intro") return 0;
       var small = (root.innerWidth || 800) < 600;
-      if (sceneNow === "results") return small ? 64 : 96;
-      return small ? 64 : 110;
+      if (sceneNow === "results") return small ? (eve ? 64 : 72) : (eve ? 96 : 108);
+      return small ? (eve ? 64 : 70) : (eve ? 110 : 120);
     }
     function size() { W = root.innerWidth || 800; H = root.innerHeight || 600; cv.width = W; cv.height = H; }
     function spawnBit(top) {
@@ -281,6 +435,7 @@
       return { x: W * s[0], y: y };
     }
     function launch(big) {
+      if (!eve) return;
       var spot = skySpot();
       rockets.push({ x: spot.x, y: Math.min(H * 0.62, spot.y + H * 0.28), tx: spot.x, ty: spot.y, c: COLORS[skyFlip % 3], life: 0, trail: [] });
       if (big) {
@@ -308,7 +463,7 @@
       if (bits.length > want) bits.length = want;
       ctx.clearRect(0, 0, W, H);
       var blocks = [];
-      doc.querySelectorAll("#app .tag, #app .date, #app .ny-hello, #app .step, #app .btn, #app .day-board, #app .final, #app .cat-score, #app .share, #app .share-card, #app .stats, #app .rules, #app p, #app h1, #app h2, #app .sg-card, #app .board-tab, #app .score-graph, #app .lang-toggle, #app .prompt, #app .opt, #app .game-head, #app .lmap, .result-modal__card, .brand, .rv-screen, .ny-hat, .ny-clock, .ny-glasses, .ny-horn, .ny-orn-ball").forEach(function (el) {
+      doc.querySelectorAll("#app .tag, #app .date, #app .ny-hello, #app .step, #app .btn, #app .day-board, #app .final, #app .cat-score, #app .share, #app .share-card, #app .stats, #app .rules, #app p, #app h1, #app h2, #app .sg-card, #app .board-tab, #app .score-graph, #app .lang-toggle, #app .prompt, #app .opt, #app .game-head, #app .lmap, .result-modal__card, .brand, .rv-screen, .ny-hat, .ny-mark, .ny-clock, .ny-sun, .ny-glasses, .ny-horn, .ny-count, .ny-orn-ball").forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.width && r.height) blocks.push(r);
       });
@@ -338,7 +493,7 @@
         }
         return false;
       }
-      if (sceneNow !== "game" && sceneNow !== "intro" && t > nextLaunch) {
+      if (eve && sceneNow !== "game" && sceneNow !== "intro" && t > nextLaunch) {
         launch(true);
         nextLaunch = t + (sceneNow === "home" || sceneNow === "results" ? 720 : 1800);
       }
@@ -400,7 +555,7 @@
     function stopFx(remove) { if (raf) root.cancelAnimationFrame(raf); raf = 0; if (remove && cv) { cv.remove(); cv = null; ctx = null; bits = []; sparks = []; rockets = []; } }
     X.fxScene = function (s) { sceneNow = s; if (s === "game") { sparks = []; rockets = []; bits = []; } };
     X.fxCount = function () { return bits.length + sparks.length; };
-    X.burst = function (big) { if (reduced() || !cv) return; launch(!!big); if (big) launch(true); };
+    X.burst = function (big) { if (reduced() || !cv || !eve) return; launch(!!big); if (big) launch(true); };
     function sync() { if (reduced()) { de.classList.add("newyear-still"); stopFx(true); } else { de.classList.remove("newyear-still"); startFx(); } }
     doc.addEventListener("visibilitychange", function () { if (doc.hidden) stopFx(false); else sync(); });
     root.addEventListener("resize", function () { if (cv) size(); });
@@ -408,7 +563,8 @@
     function scrolled() { de.classList.toggle("ny-scrolled", (root.pageYOffset || 0) > 120); }
     root.addEventListener("scroll", scrolled, { passive: true }); scrolled();
     sync();
-    if (!reduced() && (sceneNow === "home" || sceneNow === "")) setTimeout(function () { if (X.burst) X.burst(true); }, 280);
+    if (eve) setInterval(function () { var c = doc.querySelector(".ny-count"); if (c) c.textContent = midnightLabel(); }, 1000);
+    if (eve && !reduced() && (sceneNow === "home" || sceneNow === "")) setTimeout(function () { if (X.burst) X.burst(true); }, 280);
   }
   if (doc.body) boot(); else doc.addEventListener("DOMContentLoaded", boot);
 })(typeof window !== "undefined" ? window : globalThis);

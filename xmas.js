@@ -14,10 +14,10 @@
       return o.year + "-" + o.month + "-" + o.day;
     } catch (e) { var d = new Date(ms - 5 * 36e5); return d.toISOString().slice(0, 10); }
   }
-  function param(search) { var m = /[?&]theme=(xmas|off|newyear)\b/.exec(String(search || "")); return m ? m[1] : ""; }
+  function param(search) { var m = /[?&]theme=(xmas|off|newyear|nye)\b/.exec(String(search || "")); return m ? m[1] : ""; }
   function isOn(ms, search) {
     var p = param(search);
-    if (p === "off" || p === "newyear" || /[?&]theme=newyear\b/.test(String(search || ""))) return false;
+    if (p === "off" || p === "newyear" || p === "nye" || /[?&]theme=(newyear|nye)\b/.test(String(search || ""))) return false;
     if (p === "xmas") return true;
     try { if (root.BCNewYear && root.BCNewYear.on) return false; } catch (e) {}
     if (!ON) return false;

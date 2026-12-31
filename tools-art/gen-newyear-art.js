@@ -120,6 +120,48 @@ write("burst.svg", svg("0 0 120 120", `
   <circle cx="60" cy="60" r="8" fill="${C.gold}" ${o(2.4)}/>
 `));
 
+write("star.svg", svg("0 0 120 120", `
+  <path d="M60 8 L73 42 L110 44 L82 68 L92 104 L60 84 L28 104 L38 68 L10 44 L47 42 Z" fill="${C.gold}" ${o(3)}/>
+  <path d="M60 28 L67 46 L86 47 L71 59 L76 78 L60 67 L44 78 L49 59 L34 47 L53 46 Z" fill="#FFF3C4"/>
+`));
+
+write("sun.svg", svg("0 0 120 120", `
+  <g stroke="${C.gold2}" stroke-width="5" stroke-linecap="round">
+    <path d="M60 8 V22"/><path d="M60 98 V112"/><path d="M8 60 H22"/><path d="M98 60 H112"/>
+    <path d="M22 22 L32 32"/><path d="M88 88 L98 98"/><path d="M98 22 L88 32"/><path d="M32 88 L22 98"/>
+  </g>
+  <circle cx="60" cy="60" r="28" fill="${C.gold}" ${o(3)}/>
+  <circle cx="50" cy="52" r="6" fill="#fff" opacity=".55"/>
+`));
+
+write("lights.svg", svg("0 0 160 36", `
+  <path d="M0 8 H160" stroke="${C.ink}" stroke-width="2.4"/>
+  <circle cx="20" cy="20" r="7" fill="${C.gold}" ${o(2)}/>
+  <circle cx="52" cy="22" r="7" fill="${C.mag}" ${o(2)}/>
+  <circle cx="84" cy="20" r="7" fill="${C.cyan}" ${o(2)}/>
+  <circle cx="116" cy="22" r="7" fill="${C.gold}" ${o(2)}/>
+  <circle cx="148" cy="20" r="7" fill="${C.mag}" ${o(2)}/>
+`));
+
+write("bunting.svg", svg("0 0 180 42", `
+  <path d="M0 8 H180" stroke="${C.ink}" stroke-width="2.2"/>
+  <path d="M8 8 L28 8 L18 34 Z" fill="${C.gold}" ${o(2)}/>
+  <path d="M40 8 L60 8 L50 34 Z" fill="#E23D7A" ${o(2)}/>
+  <path d="M72 8 L92 8 L82 34 Z" fill="#FFF6E8" ${o(2)}/>
+  <path d="M104 8 L124 8 L114 34 Z" fill="${C.gold}" ${o(2)}/>
+  <path d="M136 8 L156 8 L146 34 Z" fill="#E23D7A" ${o(2)}/>
+`));
+
+write("popper.svg", svg("0 0 120 80", `
+  <path d="M18 58 L62 18 L78 34 L34 74 Z" fill="${C.gold}" ${o(2.6)}/>
+  <path d="M62 18 L78 34" stroke="${C.ink}" stroke-width="2.4"/>
+  <path d="M78 22 L104 8" stroke="${C.mag}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M82 32 L112 28" stroke="${C.cyan}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 40 L100 52" stroke="${C.gold2}" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="108" cy="12" r="3" fill="${C.mag}"/>
+  <circle cx="114" cy="30" r="2.6" fill="${C.cyan}"/>
+`));
+
 write("skyline.svg", svg("0 0 400 70", `
   <path d="M0 70 V44 H30 V30 H48 V44 H72 V20 H80 V12 H88 V20 H108 V38 H132 V24 H154 V38 H172 V16 H180 V8 H188 V16 H210 V42 H234 V28 H262 V42 H286 V22 H310 V42 H336 V32 H362 V46 H400 V70 Z" fill="${C.deep}" ${o(2.2)}/>
   <rect x="36" y="36" width="5" height="6" fill="${C.gold}"/>
