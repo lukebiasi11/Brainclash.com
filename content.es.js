@@ -1073,6 +1073,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-31 (draft for Luke).
+{
+ "pins": [
+  {
+   "name": "el valle de Napa, California, EE. UU."
+  },
+  {
+   "name": "Éfeso, la antigua ciudad en Turquía"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3599,6 +3612,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "La isla del tesoro se publicó por primera vez como libro en 1883, después de aparecer por entregas (Wikipedia). El jardín secreto se publicó por primera vez como libro en 1911 (Wikipedia). El primer libro de Jorge el curioso, de H. A. Rey y Margret Rey, se publicó en 1941 (Wikipedia). Huevos verdes con jamón se publicó en 1960 (Wikipedia). El código Da Vinci se publicó en 2003 (Wikipedia)."
+}
+,
+
+    // 2026-12-31 (draft for Luke).
+{
+ "theme": "Canciones de fiesta que llenaron la pista de baile",
+ "events": [
+  [
+   null,
+   "La versión de \"The Twist\" de Chubby Checker llega al número uno",
+   null
+  ],
+  [
+   null,
+   "Village People lanza \"Y.M.C.A.\"",
+   null
+  ],
+  [
+   null,
+   "Los del Río lanza \"Macarena\" como sencillo en España",
+   null
+  ],
+  [
+   null,
+   "LMFAO lanza \"Party Rock Anthem\"",
+   null
+  ],
+  [
+   null,
+   "Rosé y Bruno Mars lanzan \"APT.\"",
+   null
+  ]
+ ],
+ "explain": "\"The Twist\" de Chubby Checker llegó al número uno en 1960. Village People lanzó \"Y.M.C.A.\" en 1978, y Los del Río lanzó \"Macarena\" en 1993. LMFAO lanzó \"Party Rock Anthem\" en 2011, y Rosé y Bruno Mars lanzaron \"APT.\" en 2024."
 }
   ], "sports": [
   null,
@@ -6865,6 +6912,51 @@ window.CONTENT_ES = {
   "explain": "Ray Charles, nacido Ray Charles Robinson, perdió la vista de niño, se hizo conocido por usar gafas oscuras y ayudó a crear la música soul al combinar gospel, blues y jazz. Entre sus éxitos están \"Hit the Road Jack\" y \"Georgia on My Mind\" (sitio oficial de Ray Charles; Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-31 (draft for Luke).
+[
+ {
+  "q": "¿A qué equipo llevó Shai Gilgeous-Alexander al campeonato de la NBA de 2025?",
+  "options": [
+   "Portland Trail Blazers",
+   "Oklahoma City Thunder",
+   "Sacramento Kings",
+   "Utah Jazz"
+  ],
+  "explain": "Shai Gilgeous-Alexander fue el MVP de las Finales de la NBA de 2025 cuando Oklahoma City Thunder venció a Indiana Pacers."
+ },
+ {
+  "q": "¿Qué serie de zombis tiene a Andrew Lincoln como el ayudante del sheriff Rick Grimes?",
+  "answers": [
+   "the walking dead",
+   "walking dead",
+   "the walking dead tv series"
+  ],
+  "aliases": [
+   "walking dead tv",
+   "the walking dead series"
+  ],
+  "explain": "Andrew Lincoln interpreta al ayudante del sheriff Rick Grimes en The Walking Dead."
+ },
+ {
+  "prompt": "Nombra a este grupo musical a partir de estas pistas.",
+  "clues": [
+   "Empezó como un grupo de hip-hop, y su nombre en coreano se traduce literalmente como \"Bulletproof Boy Scouts\".",
+   "Este grupo de siete integrantes debutó en Corea del Sur en 2013, y sus fans se conocen como ARMY.",
+   "Sus integrantes incluyen a RM, Jin, Suga, J-Hope, Jimin, V y Jung Kook, y entre sus éxitos está \"Dynamite\"."
+  ],
+  "answer": "BTS",
+  "accept": [
+   "BTS",
+   "B.T.S.",
+   "B T S",
+   "Bangtan Boys",
+   "Bangtan Sonyeondan"
+  ],
+  "explain": "BTS empezó como un grupo de hip-hop cuyo nombre en coreano se traduce como \"Bulletproof Boy Scouts\". El grupo de siete integrantes debutó en Corea del Sur en 2013, sus fans se conocen como ARMY, y entre sus éxitos está \"Dynamite\"."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -8903,6 +8995,99 @@ window.CONTENT_ES = {
   "odd": 2,
   "prompt": "¿Cuál de estos países NO está en Sudamérica?",
   "why": "Panamá está en Centroamérica; Chile, Perú y Argentina están en Sudamérica"
+ }
+]
+,
+
+    // 2026-12-31 (draft for Luke).
+[
+ {
+  "words": [
+   "Surprise",
+   "Costume",
+   "Drought",
+   "Farewell"
+  ],
+  "odd": 2,
+  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO suele ir antes de \"PARTY\" para nombrar un tipo de fiesta?",
+  "why": "Surprise parties, costume parties y farewell parties son tipos comunes de fiesta. Drought es un largo periodo sin lluvia."
+ },
+ {
+  "words": [
+   "Tauro",
+   "Libra",
+   "Orión",
+   "Escorpio"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un signo del zodiaco?",
+  "why": "Orión es una constelación, pero no es uno de los doce signos del zodiaco. Tauro, Libra y Escorpio sí lo son."
+ },
+ {
+  "words": [
+   "Maine",
+   "Rhode Island",
+   "Connecticut",
+   "Nueva Jersey"
+  ],
+  "odd": 3,
+  "prompt": "¿Cuál de estos NO es un estado de Nueva Inglaterra?",
+  "why": "Nueva Jersey es un estado del Atlántico Medio. Nueva Inglaterra está formada por Maine, New Hampshire, Vermont, Massachusetts, Rhode Island y Connecticut."
+ },
+ {
+  "words": [
+   "Medusa",
+   "Caballito de mar",
+   "Sardina",
+   "Bacalao"
+  ],
+  "odd": 0,
+  "prompt": "¿Cuál de estos animales NO es un pez?",
+  "why": "Las medusas son invertebrados del filo Cnidaria. Los caballitos de mar, las sardinas y el bacalao sí son peces."
+ },
+ {
+  "words": [
+   "Quincena",
+   "Braza",
+   "Década",
+   "Milenio"
+  ],
+  "odd": 1,
+  "prompt": "¿Cuál de estos NO mide el tiempo?",
+  "why": "Una braza mide longitud, por lo general la profundidad del agua. Una quincena son dos semanas, una década son diez años y un milenio son mil años."
+ },
+ {
+  "words": [
+   "BREW",
+   "BLEW",
+   "FLEW",
+   "GREW"
+  ],
+  "odd": 0,
+  "prompt": "Acertijo de palabras en inglés: ¿Cuál de estas NO es el pasado de un verbo?",
+  "why": "BREW es la forma presente; su pasado es BREWED. BLEW, FLEW y GREW son los pasados de blow, fly y grow."
+ },
+ {
+  "words": [
+   "GLOVE",
+   "SMILE",
+   "FLAME",
+   "FROWN"
+  ],
+  "odd": 3,
+  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO deja una palabra real en inglés al quitarle la primera letra?",
+  "why": "Al quitar la primera letra quedan LOVE, MILE y LAME. Al quitar la F de FROWN queda ROWN, que no es una palabra."
+ },
+ {
+  "words": [
+   "DEBT",
+   "CRUST",
+   "GNOME",
+   "CALF"
+  ],
+  "odd": 1,
+  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO tiene letras mudas?",
+  "why": "En CRUST se pronuncian todas las letras. La B de DEBT, la G de GNOME y la L de CALF son mudas."
  }
 ]
 

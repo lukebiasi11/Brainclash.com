@@ -1793,6 +1793,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2026-12-31 draft for Luke: Napa Valley, California, USA; Ephesus, the ancient city in Turkey.
+{
+ "pins": [
+  {
+   "name": "Napa Valley, California, USA",
+   "lat": 38.4012,
+   "lon": -122.33018
+  },
+  {
+   "name": "Ephesus, the ancient city in Turkey",
+   "lat": 37.94111,
+   "lon": 27.34194
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -4004,6 +4021,48 @@ window.CONTENT = {
   ]
  ],
  "explain": "Treasure Island was first published as a book in 1883, after appearing as a serial (Wikipedia). The Secret Garden was first published as a book in 1911 (Wikipedia). The first Curious George book, by H. A. Rey and Margret Rey, was published in 1941 (Wikipedia). Green Eggs and Ham was published in 1960 (Wikipedia). The Da Vinci Code was published in 2003 (Wikipedia)."
+}
+,
+
+    // 2026-12-31 draft for Luke: Time Warp, theme "Party songs that filled the dance floor". Display order is pinned: Party Rock Anthem, The Twist, APT., Macarena, Y.M.C.A.
+{
+ "type": "timeline",
+ "theme": "Party songs that filled the dance floor",
+ "show": [
+  3,
+  0,
+  4,
+  2,
+  1
+ ],
+ "events": [
+  [
+   "🕺",
+   "Chubby Checker's version of \"The Twist\" becomes a number-one hit",
+   1960
+  ],
+  [
+   "🎉",
+   "Village People release \"Y.M.C.A.\"",
+   1978
+  ],
+  [
+   "💃",
+   "Los del Río release \"Macarena\" as a single in Spain",
+   1993
+  ],
+  [
+   "🎧",
+   "LMFAO release \"Party Rock Anthem\"",
+   2011
+  ],
+  [
+   "🎤",
+   "Rosé and Bruno Mars release \"APT.\"",
+   2024
+  ]
+ ],
+ "explain": "Chubby Checker's \"The Twist\" reached number one in 1960. Village People released \"Y.M.C.A.\" in 1978, and Los del Río released \"Macarena\" in 1993. LMFAO released \"Party Rock Anthem\" in 2011, and Rosé and Bruno Mars released \"APT.\" in 2024."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -8315,6 +8374,71 @@ window.CONTENT = {
   "explain": "Ray Charles, born Ray Charles Robinson, lost his sight as a child, became known for wearing dark sunglasses, and helped pioneer soul music by combining gospel, blues, and jazz. His hits include \"Hit the Road Jack\" and \"Georgia on My Mind\" (Ray Charles official site; Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-31 draft for Luke: Spotlight. Q1 Shai Gilgeous-Alexander multiple choice. Q2 The Walking Dead typed answer. Q3 BTS clue reveal. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "Which team did Shai Gilgeous-Alexander lead to the 2025 NBA championship?",
+  "options": [
+   "Portland Trail Blazers",
+   "Oklahoma City Thunder",
+   "Sacramento Kings",
+   "Utah Jazz"
+  ],
+  "a": 1,
+  "explain": "Shai Gilgeous-Alexander was the 2025 NBA Finals MVP when the Oklahoma City Thunder beat the Indiana Pacers."
+ },
+ {
+  "type": "text",
+  "q": "Which zombie TV series stars Andrew Lincoln as sheriff's deputy Rick Grimes?",
+  "answers": [
+   "the walking dead",
+   "walking dead",
+   "the walking dead tv series"
+  ],
+  "aliases": [
+   "walking dead tv",
+   "the walking dead series"
+  ],
+  "wrong": [
+   "the last of us",
+   "fear the walking dead",
+   "z nation",
+   "i am a hero"
+  ],
+  "explain": "Andrew Lincoln stars as sheriff's deputy Rick Grimes in The Walking Dead."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this music group from these clues.",
+  "clues": [
+   "It began as a hip-hop group, and its Korean name translates literally as \"Bulletproof Boy Scouts.\"",
+   "This seven-member group debuted in South Korea in 2013, and its fans are known as ARMY.",
+   "Its members include RM, Jin, Suga, J-Hope, Jimin, V, and Jung Kook, and its hits include \"Dynamite.\""
+  ],
+  "answer": "BTS",
+  "accept": [
+   "BTS",
+   "B.T.S.",
+   "B T S",
+   "Bangtan Boys",
+   "Bangtan Sonyeondan"
+  ],
+  "exactOnly": [],
+  "wrong": [
+   "blackpink",
+   "exo",
+   "twice",
+   "stray kids",
+   "bts army",
+   "dynamite"
+  ],
+  "explain": "BTS began as a hip-hop group whose Korean name translates as \"Bulletproof Boy Scouts.\" The seven-member group debuted in South Korea in 2013, its fans are known as ARMY, and its hits include \"Dynamite.\""
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -9781,6 +9905,99 @@ window.CONTENT = {
   "why": "Panama is in Central America; Chile, Peru and Argentina are in South America"
  }
 ]
+,
+
+    // 2026-12-31 draft for Luke: Word Nerd Imposter, 8 questions. Choice order is the listed order.
+[
+     {
+      "words": [
+       "Surprise",
+       "Costume",
+       "Drought",
+       "Farewell"
+      ],
+      "odd": 2,
+      "prompt": "Which word does NOT commonly come before \"PARTY\" to name a kind of party?",
+      "why": "Surprise parties, costume parties, and farewell parties are common kinds of parties. A drought is a long period without rain."
+     },
+     {
+      "words": [
+       "Taurus",
+       "Libra",
+       "Orion",
+       "Scorpio"
+      ],
+      "odd": 2,
+      "prompt": "Which of these is NOT a sign of the zodiac?",
+      "why": "Orion is a constellation, but it is not one of the twelve zodiac signs. Taurus, Libra, and Scorpio are zodiac signs."
+     },
+     {
+      "words": [
+       "Maine",
+       "Rhode Island",
+       "Connecticut",
+       "New Jersey"
+      ],
+      "odd": 3,
+      "prompt": "Which of these is NOT a New England state?",
+      "why": "New Jersey is a Mid-Atlantic state. New England consists of Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, and Connecticut."
+     },
+     {
+      "words": [
+       "Jellyfish",
+       "Seahorse",
+       "Sardine",
+       "Cod"
+      ],
+      "odd": 0,
+      "prompt": "Which of these animals is NOT a fish?",
+      "why": "Jellyfish are invertebrates in the phylum Cnidaria. Seahorses, sardines, and cod are all fish."
+     },
+     {
+      "words": [
+       "Fortnight",
+       "Fathom",
+       "Decade",
+       "Millennium"
+      ],
+      "odd": 1,
+      "prompt": "Which of these does NOT measure time?",
+      "why": "A fathom measures length, usually the depth of water. A fortnight is two weeks, a decade is ten years, and a millennium is a thousand years."
+     },
+     {
+      "words": [
+       "BREW",
+       "BLEW",
+       "FLEW",
+       "GREW"
+      ],
+      "odd": 0,
+      "prompt": "Which of these is NOT the past tense of a verb?",
+      "why": "BREW is the present form; its past tense is BREWED. BLEW, FLEW, and GREW are the past tenses of blow, fly, and grow."
+     },
+     {
+      "words": [
+       "GLOVE",
+       "SMILE",
+       "FLAME",
+       "FROWN"
+      ],
+      "odd": 3,
+      "prompt": "Which word does NOT leave a real English word when you remove its first letter?",
+      "why": "Removing the first letter leaves LOVE, MILE, and LAME. Removing F from FROWN leaves ROWN, which is not a word."
+     },
+     {
+      "words": [
+       "DEBT",
+       "CRUST",
+       "GNOME",
+       "CALF"
+      ],
+      "odd": 1,
+      "prompt": "Which word has NO silent letters?",
+      "why": "Every letter in CRUST is pronounced. The B in DEBT, the G in GNOME, and the L in CALF are silent."
+     }
+    ]
   ],
   // ---------- 5. THINK FAST ----------
   thinkFast: [
@@ -10773,6 +10990,8 @@ window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"w
 window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"wordBridge":18};
 // 2026-12-30 locked by Luke: World Rush (Lake Como; Tikal), Time Warp ("Famous books"), Spotlight (March Madness, Knives Out pick-all, Ray Charles), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Rule Breaker alone, 1,000, with no riddle (scheduled in rule-breaker.js).
 window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
+// 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, BTS), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
+window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

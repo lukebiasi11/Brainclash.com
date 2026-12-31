@@ -71,7 +71,7 @@ t("Monday draft is unapproved and matches the live pins and theme", [preview.DRA
 t("content.js pins Monday", /DAY_OVERRIDES\["2026-12-28"\] = \{"worldRush":94,"history":95,"sports":93,"wordFlip":17\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
 t("Monday opens on the Slice It directions card only", /function sliceDirectionsDay\(key\) \{ return key === "2026-12-28"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /sliceDirectionsDay\(session\.key\)/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("Dec 20 Slice It shapes stay on Dec 20", [live.SliceIt.on("2026-12-20"), JSON.stringify(live.SliceIt.shapesFor("2026-12-20")) === JSON.stringify(live.SliceIt.SHAPES), live.SliceIt.SHAPES_28.every((poly, i) => JSON.stringify(poly) !== JSON.stringify(live.SliceIt.SHAPES[i]))].join(" | "), "true | true | true");
-t("Sunday Memory Match directions stay Sunday", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("Sunday Memory Match directions stay Sunday", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27" \|\| key === "2026-12-31"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 
 const setEs = liveEs.BCDaily.getDailySet(D);
 t("Spanish live pins, theme, Spotlight, and Slice It", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.sports[0].q, setEs.sports[0].options[setEs.sports[0].a], setEs.sports[2].answer, liveEs.ThinkRiddle.on(D), liveEs.SliceIt.on(D)].join(" | "), "Graceland, Memphis, Tennessee, EE. UU. | El Gran Agujero Azul, Belice | Los gigantes de las redes sociales se lanzan | Antes de dedicarse al baloncesto en la adolescencia, ¿en qué deporte esperaba competir Tim Duncan? | Natación | Freddie Mercury | false | true");
@@ -88,7 +88,7 @@ t("Freddie Mercury accepts the surname and rejects Freddie alone", ["Mercury", "
 
 t("index loads the Monday draft after the Sunday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec28.js?v=dec28e") && index.includes("app.js?v=dec30b") && index.includes("think-riddle.js?v=dec30a") && index.includes("eagle-eye.js?v=dec30a") && index.includes("content.js?v=dec30b") && index.includes("slice-it.js?v=dec28a") && index.includes("style.css?v=dec30a") && index.includes("globe-gl.js?v=dec28a") && index.indexOf("draft-dec28.js") > index.indexOf("draft-dec27.js") && index.indexOf("draft-dec28.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec28.js?v=dec28e") && index.includes("app.js?v=dec31a") && index.includes("think-riddle.js?v=dec31a") && index.includes("eagle-eye.js?v=dec31a") && index.includes("content.js?v=dec31a") && index.includes("slice-it.js?v=dec28a") && index.includes("style.css?v=dec30a") && index.includes("globe-gl.js?v=dec28a") && index.indexOf("draft-dec28.js") > index.indexOf("draft-dec27.js") && index.indexOf("draft-dec28.js") < index.indexOf("app.js?");
 })(), true);
 t("Sunday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec27.js?v=dec27b"), true);
 t("live Sunday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-27"\] = \{"worldRush":93,"history":94,"sports":92,"anagram":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);

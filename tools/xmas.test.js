@@ -75,7 +75,7 @@ const index = read("index.html"), admin = read("admin.html");
 t("index loads xmas.css after style.css", index.indexOf('href="style.css') < index.indexOf('href="xmas.css'));
 t("gate script is in <head> before first paint", index.indexOf("xmas.js") > 0 && index.indexOf("xmas.js") < index.indexOf("</head>"));
 t("fx script loads before app.js", index.indexOf("xmas-fx.js") > 0 && index.indexOf("xmas-fx.js") < index.indexOf("app.js?v="));
-t("cache keys bumped together (xmas.js/css xmas4; app.js stays dec30b)", index.includes("app.js?v=dec30b") && admin.includes("app.js?v=dec30b") && index.includes("xmas.css?v=xmas4") && index.includes("xmas.js?v=xmas4") && index.includes("xmas-fx.js?v=phase0b"));
+t("cache keys bumped together (xmas.js/css xmas4; app.js stays dec30b)", index.includes("app.js?v=dec31a") && admin.includes("app.js?v=dec31a") && index.includes("xmas.css?v=xmas4") && index.includes("xmas.js?v=xmas4") && index.includes("xmas-fx.js?v=phase0b"));
 t("admin page is not themed", !/xmas/.test(admin.replace(/app\.js\?v=(xmas2|nopic1)/g, "")));
 
 // ---- CSS scoping: nothing leaks when html.xmas is absent ----

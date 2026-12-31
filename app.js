@@ -65,6 +65,8 @@ function eagleDay(key) {
   if (key === "2026-12-23") return false;
   // Wednesday 2026-12-30 is Rule Breaker alone, so Path Recall stays off that day.
   if (key === "2026-12-30") return false;
+  // Thursday 2026-12-31 is Memory Match alone, so Path Recall stays off that day.
+  if (key === "2026-12-31") return false;
   return !!(key && window.EagleEye && typeof EagleEye.on === "function" && EagleEye.on(key));
 }
 // Dec 10: a riddle day can pair with Reaction Tap as well as Memory Match.
@@ -96,7 +98,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30") return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -526,6 +528,8 @@ function baseDailySet(dayKey) {
   applyDraftDec29(dayKey, set);
   // Wednesday 2026-12-30 is pinned. The draft overlay still matches the locked set on ?preview=2026-12-30 and admin.html.
   applyDraftDec30(dayKey, set);
+  // Thursday 2026-12-31 draft. Live play reads the pinned set. ?preview=2026-12-31 and admin.html overlay the same draft.
+  applyDraftDec31(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -679,6 +683,21 @@ function applyDraftDec30(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-30");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-30");
   set.connections = stampDraft(D.en.connections, D.es.connections, "2026-12-30");
+  return set;
+}
+function draftDec31On(dayKey) {
+  if (dayKey !== "2026-12-31" || typeof window === "undefined" || !window.DRAFT_DEC31) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2026-12-31\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftDec31(dayKey, set) {
+  if (!draftDec31On(dayKey) || !set) return set;
+  const D = window.DRAFT_DEC31;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2026-12-31");
+  set.history = stampDraft(D.en.history, D.es.history, "2026-12-31");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-31");
+  set.oddOneOut = stampDraft(D.en.oddOneOut, D.es.oddOneOut, "2026-12-31");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1372,14 +1391,20 @@ function memoryHowtoLines(key) {
   const peekLine = window.MemoryMatch && MemoryMatch.peekMs && MemoryMatch.peekMs(key) === 2000
     ? tr("You get 2.0 seconds to see every card. Memorize where each pair is.")
     : tr("You get 1.5 seconds to see every card. Memorize where each pair is.");
+  const tapLine = key === "2026-12-31"
+    ? tr("Click or tap two cards to match pairs of items together. If they show the same item, they stay face up. If they do not match, they flip back.")
+    : tr("Click or tap two cards. If they show the same item, they stay face up. If they do not match, they flip back.");
+  const scoreLine = key === "2026-12-31"
+    ? tr("Each pair is worth 125 points. Your first 2 misses are free; after that each miss costs 100. Up to 1,000 points.")
+    : hard
+      ? tr("Each pair is worth points. Your first 2 misses are free; after that each miss costs 100. Up to 1,000 points.")
+      : tr("Each pair is 100 points. Clear the board for up to 200 more from time left. After 4 free misses, each miss costs 15. Up to 1,000 points.");
   return [
     tr("The board hides 8 pairs of matching items, face down."),
     peekLine,
-    tr("Click or tap two cards. If they show the same item, they stay face up. If they do not match, they flip back."),
+    tapLine,
     tr("Match every pair and clear the board before 60 seconds run out."),
-    hard
-      ? tr("Each pair is worth points. Your first 2 misses are free; after that each miss costs 100. Up to 1,000 points.")
-      : tr("Each pair is 100 points. Clear the board for up to 200 more from time left. After 4 free misses, each miss costs 15. Up to 1,000 points.")
+    scoreLine
   ];
 }
 function howtoList(texts) {
@@ -1426,6 +1451,12 @@ function howtoLines(i, type) {
       tr("The questions are worth 250, then 350, then 400 points."),
       tr("A partial pick on question 2 can still score. You have 45 seconds per question.")
     ];
+    if (session && session.key === "2026-12-31") return [
+      tr("Three questions, from easier to harder. Read each one, then answer."),
+      tr("Question 1: tap one team. Question 2: type the TV series. Question 3: read the clues, then name the music group."),
+      tr("The questions are worth 250, then 350, then 400 points."),
+      tr("You have 45 seconds per question.")
+    ];
     const sportsDay = session && session.set && Array.isArray(session.set.sports) ? session.set.sports : [];
     const celeb = sportsDay.some(q => q && CELEB_KINDS.has(q.kind));
     return [
@@ -1466,11 +1497,19 @@ function howtoLines(i, type) {
       if (session && session.key === "2026-12-30") lines.splice(2, 0, tr("Group names stay hidden until you solve that group."));
       return lines;
     }
-    if (id === "odd") return [
-      tr("Four words appear. Tap the one word that does not belong."),
-      tr("You get 8 puzzles and 60 seconds."),
-      tr("The first 4 puzzles are 100 points. The last 4 are 150.")
-    ];
+    if (id === "odd") {
+      if (session && session.key === "2026-12-31") return [
+        tr("Read each question and tap the one answer that does not belong."),
+        tr("You get 8 puzzles and 60 seconds."),
+        tr("The first 4 puzzles are worth 100 points each. The last 4 are worth 150 each."),
+        tr("Skipped puzzles come back at the end if time remains.")
+      ];
+      return [
+        tr("Four words appear. Tap the one word that does not belong."),
+        tr("You get 8 puzzles and 60 seconds."),
+        tr("The first 4 puzzles are 100 points. The last 4 are 150.")
+      ];
+    }
     const mode = window.Answers && Answers.anagramMode(key);
     const scoreLine = mode === "dec22"
       ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points.")
@@ -2137,7 +2176,7 @@ function mcQuestion(body, q, options, answer, value, seconds, done, visual, pinL
   body.append(h("p", { class: "prompt" + (noPic ? " nopic-q" : "") }, showText(q)));
   let over = false;
   // order[pos] = original index. pinLast (optional index, e.g. an illusion's "They're equal") stays last, the rest seeded-shuffled.
-  let order = seededOrder(options.length, session.key + "|" + qText(q));
+  let order = session.key === "2026-12-31" ? options.map((_, i) => i) : seededOrder(options.length, session.key + "|" + qText(q));
   if (pinLast != null && pinLast >= 0) order = order.filter(i => i !== pinLast).concat(pinLast);
   const opts = h("div", { class: "options" }, order.map(i => h("button", { class: "opt", onclick: () => choose(i) }, showText(options[i]))));
   body.append(opts);
@@ -3719,7 +3758,9 @@ function oddOneOut() {
     prog.textContent = tr("Puzzle {0}/8 · {1} · {2} pts · Score {3}/1,000 pts", i + 1, tr(i < 4 ? tr("Medium") : tr("Hard")), val(i), fmt(total)) + (queue.length < 8 ? tr(" · {0} left", queue.length) : "");
     promptEl.textContent = showText(list[i].prompt) || tr("Which one doesn't belong?");
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); // no carried-over highlight
-    opts.innerHTML = ""; seededOrder(list[i].words.length, session.key + "|odd|" + list[i].words.join(",")).forEach(k => { const w = list[i].words[k]; opts.append(h("button", { class: "opt", "data-i": String(k), onclick: () => pickIt(k) }, w)); });
+    opts.innerHTML = "";
+    const oddOrder = session.key === "2026-12-31" ? list[i].words.map((_, k) => k) : seededOrder(list[i].words.length, session.key + "|odd|" + list[i].words.join(","));
+    oddOrder.forEach(k => { const w = list[i].words[k]; opts.append(h("button", { class: "opt", "data-i": String(k), onclick: () => pickIt(k) }, w)); });
   };
   // The 60s clock is not paused. The short hold only keeps the green/red boxes and the banner on screen.
   const showOdd = (picked, ok) => {
@@ -4115,7 +4156,7 @@ function previewDec24Memory(key) {
   const path = (typeof location !== "undefined" && location.pathname) || "";
   return /[?&]preview=2026-12-24\b/.test(search) || /admin\.html$/i.test(path);
 }
-function memoryDirectionsDay(key) { return key === "2026-12-17" || key === "2026-12-24" || key === "2026-12-27"; }
+function memoryDirectionsDay(key) { return key === "2026-12-17" || key === "2026-12-24" || key === "2026-12-27" || key === "2026-12-31"; }
 function memoryDirectionsCard(start) {
   const es = LANG === "es";
   const MM = window.MemoryMatch;
@@ -4218,8 +4259,8 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec27b",
-  EagleEye: "eagle-eye.js?v=dec30a",
+  MemoryMatch: "memory-match.js?v=dec31a",
+  EagleEye: "eagle-eye.js?v=dec31a",
   CityStreet: "city-street.js?v=dec29c",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };
