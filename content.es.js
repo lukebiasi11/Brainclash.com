@@ -1073,6 +1073,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2026-12-31 (draft for Luke).
+{
+ "pins": [
+  {
+   "name": "el valle de Napa, California, EE. UU."
+  },
+  {
+   "name": "Éfeso, Turquía"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3599,6 +3612,40 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "La isla del tesoro se publicó por primera vez como libro en 1883, después de aparecer por entregas (Wikipedia). El jardín secreto se publicó por primera vez como libro en 1911 (Wikipedia). El primer libro de Jorge el curioso, de H. A. Rey y Margret Rey, se publicó en 1941 (Wikipedia). Huevos verdes con jamón se publicó en 1960 (Wikipedia). El código Da Vinci se publicó en 2003 (Wikipedia)."
+}
+,
+
+    // 2026-12-31 (draft for Luke).
+{
+ "theme": "Canciones de fiesta que llenaron la pista de baile",
+ "events": [
+  [
+   null,
+   "La versión de \"The Twist\" de Chubby Checker llega al número uno",
+   null
+  ],
+  [
+   null,
+   "Village People lanza \"Y.M.C.A.\"",
+   null
+  ],
+  [
+   null,
+   "Los del Río lanza \"Macarena\" como sencillo en España",
+   null
+  ],
+  [
+   null,
+   "LMFAO lanza \"Party Rock Anthem\"",
+   null
+  ],
+  [
+   null,
+   "Rosé y Bruno Mars lanzan \"APT.\"",
+   null
+  ]
+ ],
+ "explain": "\"The Twist\" de Chubby Checker llegó al número uno en 1960. Village People lanzó \"Y.M.C.A.\" en 1978, y Los del Río lanzó \"Macarena\" en 1993. LMFAO lanzó \"Party Rock Anthem\" en 2011, y Rosé y Bruno Mars lanzaron \"APT.\" en 2024."
 }
   ], "sports": [
   null,
@@ -6865,6 +6912,51 @@ window.CONTENT_ES = {
   "explain": "Ray Charles, nacido Ray Charles Robinson, perdió la vista de niño, se hizo conocido por usar gafas oscuras y ayudó a crear la música soul al combinar gospel, blues y jazz. Entre sus éxitos están \"Hit the Road Jack\" y \"Georgia on My Mind\" (sitio oficial de Ray Charles; Billboard; Wikipedia)."
  }
 ]
+,
+
+    // 2026-12-31 (draft for Luke).
+[
+ {
+  "q": "¿A qué equipo llevó Shai Gilgeous-Alexander al campeonato de la NBA de 2025?",
+  "options": [
+   "Portland Trail Blazers",
+   "Oklahoma City Thunder",
+   "Sacramento Kings",
+   "Utah Jazz"
+  ],
+  "explain": "Shai Gilgeous-Alexander fue el MVP de las Finales de la NBA de 2025 cuando Oklahoma City Thunder venció a Indiana Pacers."
+ },
+ {
+  "q": "¿Qué serie de zombis tiene a Andrew Lincoln como el ayudante del sheriff Rick Grimes?",
+  "answers": [
+   "the walking dead",
+   "walking dead",
+   "the walking dead tv series"
+  ],
+  "aliases": [
+   "walking dead tv",
+   "the walking dead series"
+  ],
+  "explain": "Andrew Lincoln interpreta al ayudante del sheriff Rick Grimes en The Walking Dead."
+ },
+ {
+  "prompt": "Nombra a esta estrella de televisión a partir de las pistas de su carrera.",
+  "clues": [
+   "Consiguió su gran oportunidad como corresponsal en \"The Daily Show\".",
+   "Protagonizó como Andy Stitzer en la comedia \"The 40-Year-Old Virgin\".",
+   "Interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
+  ],
+  "answer": "Steve Carell",
+  "accept": [
+   "Steve Carell",
+   "Carell",
+   "Steven Carell",
+   "Steve Carrell",
+   "Steve Carel"
+  ],
+  "explain": "Steve Carell consiguió su gran oportunidad como corresponsal en \"The Daily Show\". Protagonizó como Andy Stitzer en \"The 40-Year-Old Virgin\", e interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
+ }
+]
   ], "thinkFast": [
   null,
   null,
@@ -8903,6 +8995,99 @@ window.CONTENT_ES = {
   "odd": 2,
   "prompt": "¿Cuál de estos países NO está en Sudamérica?",
   "why": "Panamá está en Centroamérica; Chile, Perú y Argentina están en Sudamérica"
+ }
+]
+,
+
+    // 2026-12-31 (draft for Luke).
+[
+ {
+  "words": [
+   "Cheddar",
+   "Brie",
+   "Gouda",
+   "Gnocchi"
+  ],
+  "odd": 3,
+  "prompt": "¿Cuál de estos NO es un tipo de queso?",
+  "why": "El cheddar, el brie y el gouda son tipos de queso. Los gnocchi son una pasta en forma de dumpling."
+ },
+ {
+  "words": [
+   "Tauro",
+   "Libra",
+   "Orión",
+   "Escorpio"
+  ],
+  "odd": 2,
+  "prompt": "¿Cuál de estos NO es un signo del zodiaco?",
+  "why": "Orión es una constelación, pero no es uno de los doce signos del zodiaco. Tauro, Libra y Escorpio sí lo son."
+ },
+ {
+  "words": [
+   "Maine",
+   "Rhode Island",
+   "Connecticut",
+   "Nueva Jersey"
+  ],
+  "odd": 3,
+  "prompt": "¿Cuál de estos NO es un estado de Nueva Inglaterra?",
+  "why": "Nueva Jersey es un estado del Atlántico Medio. Nueva Inglaterra está formada por Maine, New Hampshire, Vermont, Massachusetts, Rhode Island y Connecticut."
+ },
+ {
+  "words": [
+   "Mercurio",
+   "Neptuno",
+   "Saturno",
+   "Titán"
+  ],
+  "odd": 3,
+  "prompt": "¿Cuál de estos NO es un planeta de nuestro sistema solar?",
+  "why": "Mercurio, Neptuno y Saturno son planetas. Titán es la luna más grande de Saturno."
+ },
+ {
+  "words": [
+   "Quincena",
+   "Braza",
+   "Década",
+   "Milenio"
+  ],
+  "odd": 1,
+  "prompt": "¿Cuál de estos NO mide el tiempo?",
+  "why": "Una braza mide longitud, por lo general la profundidad del agua. Una quincena son dos semanas, una década son diez años y un milenio son mil años."
+ },
+ {
+  "words": [
+   "BREW",
+   "BLEW",
+   "FLEW",
+   "GREW"
+  ],
+  "odd": 0,
+  "prompt": "Acertijo de palabras en inglés: ¿Cuál de estas NO es el pasado de un verbo?",
+  "why": "BREW es la forma presente; su pasado es BREWED. BLEW, FLEW y GREW son los pasados de blow, fly y grow."
+ },
+ {
+  "words": [
+   "STOP",
+   "LIVE",
+   "DRAW",
+   "LAMP"
+  ],
+  "odd": 3,
+  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO forma una palabra real en inglés al leerla al revés?",
+  "why": "STOP al revés es POTS, LIVE es EVIL y DRAW es WARD. LAMP al revés es PMAL, que no es una palabra."
+ },
+ {
+  "words": [
+   "DEBT",
+   "CRUST",
+   "GNOME",
+   "CALF"
+  ],
+  "odd": 1,
+  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO tiene letras mudas?",
+  "why": "En CRUST se pronuncian todas las letras. La B de DEBT, la G de GNOME y la L de CALF son mudas."
  }
 ]
 

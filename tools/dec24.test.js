@@ -136,11 +136,11 @@ t("no-photo Spotlight questions omit the placeholder picture card, icon/question
 t("admin.html serves the Thursday draft without a preview query and without a riddle", [admin.BCDaily.getDailySet(D).worldRush.pins[0].name, admin.ThinkRiddle.on(D), admin.MemoryMatch.on(D), admin.ReactionTap.on(D)].join(" | "), "Leaning Tower of Pisa, Pisa, Italy | false | true | false");
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec24.js?v=dec24i") && index.includes("content.js?v=dec30b") && index.includes("app.js?v=dec30b") && index.includes("style.css?v=dec30a") && index.includes("i18n.js?v=dec30b") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec24.js?v=dec24i") && index.includes("content.js?v=dec31b") && index.includes("app.js?v=dec31b") && index.includes("style.css?v=dec30a") && index.includes("i18n.js?v=dec31b") && index.indexOf("draft-dec24.js") > index.indexOf("draft-dec23.js") && index.indexOf("draft-dec24.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file is unchanged in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec23.js?v=dec23d"), true);
 t("Wednesday live pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-23"\] = \{"worldRush":89,"history":90,"sports":88,"wordFlip":16\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
-t("live Thursday opens Memory Match on its directions card, like Dec 17", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("live Thursday opens Memory Match on its directions card, like Dec 17", /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27" \|\| key === "2026-12-31"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("Thursday draft is marked approved", preview.DRAFT_DEC24.approved, true);
 
 t("new pins stay 25 km from every previously used live pin", (() => {
