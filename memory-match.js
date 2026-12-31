@@ -24,7 +24,7 @@
    the Memory Match name. */
 (function (root) {
   "use strict";
-  const DAYS = ["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12", "2026-12-17", "2026-12-24", "2026-12-27"];
+  const DAYS = ["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12", "2026-12-17", "2026-12-24", "2026-12-27", "2026-12-31"];
   const NAME = "Memory Match";
   const PAIRS = 8;
   const COLS = 4;
@@ -60,6 +60,30 @@
     { id: "hat", e: "🎩", c: "#120B2E" },
     { id: "clock", e: "⏰", c: "#FF7A00" }
   ];
+  // New Year's cards, used only on 2026-12-31. Other dates keep ICONS.
+  const NY_DAY = "2026-12-31";
+  const NY_ICONS = [
+    { id: "ny-fireworks", e: "🎆", c: "#E8582A" },
+    { id: "ny-popper", e: "🎉", c: "#D7263D" },
+    { id: "ny-face", e: "🥳", c: "#C98A0B" },
+    { id: "ny-champagne", e: "🍾", c: "#0E7A3E" },
+    { id: "ny-disco", e: "🪩", c: "#7B1FBA" },
+    { id: "ny-clock", e: "🕛", c: "#1F2C7A" },
+    { id: "ny-toast", e: "🥂", c: "#B3122E" },
+    { id: "ny-calendar", e: "📅", c: "#1E88E5" }
+  ];
+  // Fixed board, same for every player. No matching pair sits side by side or stacked.
+  const NY_BOARD = [
+    "ny-fireworks", "ny-disco", "ny-champagne", "ny-calendar",
+    "ny-toast", "ny-face", "ny-fireworks", "ny-clock",
+    "ny-champagne", "ny-calendar", "ny-popper", "ny-face",
+    "ny-popper", "ny-clock", "ny-toast", "ny-disco"
+  ];
+  function nyDay(day) { return day === NY_DAY; }
+  function dayFromSeed(seed) {
+    const s = String(seed || "");
+    return s.indexOf("memorymatch|") === 0 ? s.slice("memorymatch|".length) : "";
+  }
   const HOW = [
     "16 cards hide 8 pairs. All cards show for 1.5 seconds, then flip over.",
     "Tap two cards to find a pair. You have 60 seconds.",
@@ -119,7 +143,9 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function deal(seed) {
+  function deal(seed, day) {
+    const key = day || dayFromSeed(seed);
+    if (nyDay(key)) return NY_BOARD.slice();
     const rnd = rngFor(seed);
     const picks = shuffle(ICONS, rnd).slice(0, PAIRS);
     const cards = [];
@@ -140,9 +166,9 @@
   function playFor(key) {
     const plan = dayPlan(key);
     if (!plan) return null;
-    return { key: key, cap: plan.cap, dayTotal: null, cards: deal(seedFor(key)), time: TIME_MS };
+    return { key: key, cap: plan.cap, dayTotal: null, cards: deal(seedFor(key), key), time: TIME_MS };
   }
-  function iconOf(id) { return ICONS.find(x => x.id === id) || null; }
+  function iconOf(id) { return ICONS.find(x => x.id === id) || NY_ICONS.find(x => x.id === id) || null; }
 
   function clampScore(n, cap) { return Math.max(0, Math.min(capOf(cap), Math.round(Number(n) || 0))); }
   // Riddle days (think-riddle.js): Memory Match is worth less than the full slot (default 750 of 1,000).
@@ -284,7 +310,7 @@
       box.append(hud, msgEl, wrap);
       body.append(box);
 
-      const cards = deal(env.seed || seedFor(env.day));
+      const cards = deal(env.seed || seedFor(env.day), env.day);
       const state = newState(cards);
       state.left = TIME_MS;
       const els = [];
@@ -480,7 +506,7 @@
     DAYS: DAYS, DAY: DAYS[0], NAME: NAME, PAIRS: PAIRS, COLS: COLS, TIME_MS: TIME_MS, PEEK_MS: PEEK_MS, PEEK_MS_LONG: PEEK_MS_LONG, PEEK_FROM: PEEK_FROM,
     MISS_MS: MISS_MS, PAIR_PTS: PAIR_PTS, TIME_BONUS: TIME_BONUS, FULL_BONUS_MS: FULL_BONUS_MS,
     URGENT_S: URGENT_S, FREE_MISSES: FREE_MISSES, MISS_COST: MISS_COST, CAP: CAP, REVEAL_MS: REVEAL_MS,
-    ICONS: ICONS, PEEK_HEAD: PEEK_HEAD, PEEK_HEAD_ES: PEEK_HEAD_ES, PEEK_LINE: PEEK_LINE, PEEK_LINE_ES: PEEK_LINE_ES, PEEK_LINE_LONG: PEEK_LINE_LONG, PEEK_LINE_LONG_ES: PEEK_LINE_LONG_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
+    ICONS: ICONS, NY_ICONS: NY_ICONS, NY_BOARD: NY_BOARD, NY_DAY: NY_DAY, PEEK_HEAD: PEEK_HEAD, PEEK_HEAD_ES: PEEK_HEAD_ES, PEEK_LINE: PEEK_LINE, PEEK_LINE_ES: PEEK_LINE_ES, PEEK_LINE_LONG: PEEK_LINE_LONG, PEEK_LINE_LONG_ES: PEEK_LINE_LONG_ES, HOW: HOW, HOW_ES: HOW_ES, INTRO: INTRO, INTRO_ES: INTRO_ES,
     on: on, onEpoch: onEpoch, dayPlan: dayPlan, peekMs: peekMs, peekLine: peekLine, playFor: playFor, deal: deal, seedFor: seedFor, rngFor: rngFor,
     clampScore: clampScore, timeBonus: timeBonus, missPenalty: missPenalty, scoreOf: scoreOf, unitsFor: unitsFor, introFor: introFor, hardOn: hardOn, pairsPts: pairsPts, HARD_FROM: HARD_FROM, HARD_FREE: HARD_FREE, HARD_COST: HARD_COST,
     newState: newState, hasNeighbourPair: hasNeighbourPair, canFlip: canFlip, flip: flip, settle: settle, iconOf: iconOf, run: run
