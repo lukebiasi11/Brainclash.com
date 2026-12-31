@@ -1,6 +1,6 @@
 # New Year's Day score lines (EN + ES)
 
-Shown only while the New Year's Day preview is on (`?theme=newyear`, or `LIVE_DAY` in `newyear.js`). Each band uses only these lines.
+Shown while New Year's Day is live (from 2027-01-01 ET, with no end date) or with `?theme=newyear`. Each band uses only these lines.
 
 Greeting: Happy New Year · 2027 / Feliz Año Nuevo · 2027
 

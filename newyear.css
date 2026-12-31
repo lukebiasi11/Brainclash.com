@@ -78,7 +78,8 @@ html.newyear .cat-score,html.newyear .final,html.newyear .result-modal__card{pos
 html.newyear .cat-score b,html.newyear .final b,html.newyear .result-modal__score{color:var(--ny-gold);-webkit-text-stroke:0;text-shadow:none}
 html.newyear .cat-score small,html.newyear .final small{color:#FFF6E8}
 html.newyear .quip,html.newyear .final .quip,html.newyear .cat-score .quip,html.newyear .result-modal__quip{color:#FFF6E8;text-shadow:none}
-html.newyear .hl{color:#8A5A00}
+html.newyear .hl,html.nye .wr-prompt .hl,html.nye .prompt .hl{color:#F2C230}
+html.nyday .hl,html.nyday .wr-prompt .hl,html.nyday .prompt .hl{color:#8A5A00}
 html.newyear .sg-total b{color:var(--ny-gold)}
 html.newyear .intro,html.newyear .wg-intro{position:relative;padding-top:42px}
 html.newyear .intro::before,html.newyear .wg-intro::before{content:"";position:absolute;left:10px;right:10px;top:-8px;height:18px;background:url(assets/newyear/streamer.svg) center/180px 18px no-repeat;pointer-events:none}

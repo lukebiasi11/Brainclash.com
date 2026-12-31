@@ -6342,7 +6342,7 @@ function results() {
         h("button", { class: "btn primary ch-challenge", type: "button", "data-action": "share-results", onclick: e => doShare(e.currentTarget) }, tr("Challenge a friend")),
         h("a", { class: "btn ch-sec", "data-action": "share-x", href: xIntentUrl(share), target: "_blank", rel: "noopener", onclick: e => postToX(e) }, tr("Post to X")),
         h("button", { class: "btn ch-sec", type: "button", "data-action": "share-copy", onclick: e => copyShare(e.currentTarget) }, tr("Copy"))),
-      recapButton("results"),
+      recapButton("results") || "",
       h("div", { class: "share-card ch-msg ch-card" },
         h("div", { class: "ch-kicker" }, h("span", {}, tr("Message preview")), h("span", {}, tr("What your friend gets"))),
         h("pre", { class: "share ch-bubble" }, share.full))]),

@@ -40,7 +40,17 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
   try {
     c = await open(origin + "/index.html?preview=2026-12-30&lang=en&dgtest", PH);
     await sleep(800);
-    ok("default preview has no New Year theme", await ev(c, "!document.documentElement.classList.contains('newyear') && !document.getElementById('ny-deco') && !document.querySelector('.ny-hat')"));
+    const live = require("../newyear.js").scheduled(Date.now());
+    ok("default page follows the live New Year schedule", await ev(c, live === "nye"
+      ? "document.documentElement.classList.contains('nye') && !document.documentElement.classList.contains('xmas')"
+      : live === "newyear"
+        ? "document.documentElement.classList.contains('nyday') && !document.documentElement.classList.contains('xmas')"
+        : "!document.documentElement.classList.contains('newyear') && !document.documentElement.classList.contains('xmas')"));
+    await close(c);
+
+    c = await open(origin + "/index.html?theme=off&dgtest&lang=en", PH);
+    await sleep(700);
+    ok("?theme=off turns the live New Year theme off", await ev(c, "!document.documentElement.classList.contains('newyear') && !document.documentElement.classList.contains('xmas') && !document.getElementById('ny-deco')"));
     await close(c);
 
     c = await open(origin + "/index.html?theme=xmas&theme=newyear&dgtest", PH);

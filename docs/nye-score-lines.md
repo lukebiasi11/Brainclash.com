@@ -1,6 +1,6 @@
 # New Year's Eve score lines (EN + ES)
 
-Shown only while the New Year's Eve preview is on (`?theme=nye`, or `LIVE_NYE` in `newyear.js`). Each band uses only these lines.
+Shown while New Year's Eve is live (ET day key 2026-12-31) or with `?theme=nye`. Each band uses only these lines.
 
 Greeting: Happy New Year's Eve / Feliz víspera de Año Nuevo
 

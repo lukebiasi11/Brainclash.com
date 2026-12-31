@@ -1,12 +1,19 @@
 /* Daily Dose New Year theme gate. Loaded in <head> so the theme class is set before first paint.
-   Preview: ?theme=nye (New Year's Eve) or ?theme=newyear (New Year's Day). Off: ?theme=off.
-   No automatic start or end date. LIVE_NYE and LIVE_DAY are the manual switches: leave both false
-   while these are previews. Set one true to make that variant the live theme.
+   Live schedule uses the America/New_York day key: New Year's Eve on 2026-12-31, then New Year's Day
+   from 2027-01-01 onward with no end date. Preview: ?theme=nye or ?theme=newyear. Off: ?theme=off.
+   ?theme=xmas leaves both New Year variants off so the Christmas preview can show.
    No network, no storage, no game state. */
 (function (root) {
   "use strict";
-  var LIVE_NYE = false; // manual switch: set true to make New Year's Eve the live theme
-  var LIVE_DAY = false; // manual switch: set true to make New Year's Day the live theme
+  var NYE_DAY = "2026-12-31";
+  var DAY_START = "2027-01-01";
+  function etKey(ms) {
+    try {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ms)), o = {};
+      p.forEach(function (x) { o[x.type] = x.value; });
+      return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) { var d = new Date(ms - 5 * 36e5); return d.toISOString().slice(0, 10); }
+  }
   function themes(search) {
     var s = String(search || ""), out = [], re = /[?&]theme=(off|xmas|nye|newyear)\b/g, m;
     while ((m = re.exec(s))) out.push(m[1]);
@@ -21,15 +28,19 @@
     if (list.indexOf("xmas") >= 0) return "xmas";
     return "";
   }
-  function variantOf(search) {
+  function scheduled(ms) {
+    var day = etKey(ms == null ? Date.now() : ms);
+    if (day === NYE_DAY) return "nye";
+    if (day >= DAY_START) return "newyear";
+    return "";
+  }
+  function variantOf(search, ms) {
     var p = param(search);
     if (p === "off" || p === "xmas") return "";
     if (p === "nye" || p === "newyear") return p;
-    if (LIVE_DAY) return "newyear";
-    if (LIVE_NYE) return "nye";
-    return "";
+    return scheduled(ms);
   }
-  function isOn(search) { return !!variantOf(search); }
+  function isOn(search, ms) { return !!variantOf(search, ms); }
   function motionOn(on, reduced) { return !!on && !reduced; }
   function reducedNow() { try { return !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
   // Anton glyph metrics in em, same D as the Christmas hat placement.
@@ -68,14 +79,14 @@
   function placeHat(logo, hat) { return placeMark(logo, hat, HAT); }
   function placeStar(logo, star) { return placeMark(logo, star, STAR); }
   var api = {
-    LIVE_NYE: LIVE_NYE, LIVE_DAY: LIVE_DAY, LIVE: LIVE_DAY,
+    NYE_DAY: NYE_DAY, DAY_START: DAY_START, etKey: etKey, scheduled: scheduled,
     D_GLYPH: D_GLYPH, placeHat: placeHat, placeStar: placeStar,
     param: param, variantOf: variantOf, isOn: isOn, motionOn: motionOn,
     on: false, forced: false, variant: "", live: false
   };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   var search = root.location ? root.location.search : "";
-  api.variant = variantOf(search);
+  api.variant = variantOf(search, Date.now());
   api.on = !!api.variant;
   api.forced = param(search) === "nye" || param(search) === "newyear";
   api.live = api.on && !api.forced;

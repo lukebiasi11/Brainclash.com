@@ -7,14 +7,18 @@ const gate = require("../newyear.js"), fx = require("../newyear-fx.js"), xmas = 
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log("FAIL", name, extra === undefined ? "" : JSON.stringify(extra)); } };
 
-t("both previews are off by default", gate.LIVE_NYE === false && gate.LIVE_DAY === false && gate.isOn("") === false && gate.isOn("?preview=2026-12-30") === false);
-t("?theme=nye turns New Year's Eve on", gate.variantOf("?theme=nye") === "nye" && gate.isOn("?theme=nye") && gate.isOn("?preview=2026-12-30&lang=en&theme=nye"));
-t("?theme=newyear turns New Year's Day on", gate.variantOf("?theme=newyear") === "newyear" && gate.isOn("?theme=newyear") && gate.isOn("?theme=xmas&theme=newyear"));
-t("the last New Year param wins", gate.variantOf("?theme=nye&theme=newyear") === "newyear" && gate.variantOf("?theme=newyear&theme=nye") === "nye");
-t("?theme=off and ?theme=xmas keep both New Year variants off", !gate.isOn("?theme=off") && !gate.isOn("?theme=xmas") && !gate.isOn("?theme=newyearx") && !gate.isOn("?theme=nyex"));
-t("no start or end date in the New Year gate", !/\bSTART\b|\bEND\b|2026-12-|2027-01-/.test(read("newyear.js").replace(/\/\*[\s\S]*?\*\//g, "")));
-t("each variant has its own manual switch", /var LIVE_NYE = false/.test(read("newyear.js")) && /var LIVE_DAY = false/.test(read("newyear.js")));
+const ET = (date, time) => Date.parse(date + "T" + (time || "12:00:00") + "-05:00");
+t("Dec 30 ET has no live New Year theme", gate.variantOf("", ET("2026-12-30")) === "" && gate.isOn("", ET("2026-12-30", "23:59:59")) === false);
+t("Dec 31 ET is live New Year's Eve", gate.variantOf("", ET("2026-12-31", "00:00:00")) === "nye" && gate.variantOf("", ET("2026-12-31", "23:59:59")) === "nye");
+t("Jan 1 2027 ET starts New Year's Day and it stays on", gate.variantOf("", ET("2027-01-01", "00:00:00")) === "newyear" && gate.variantOf("", Date.parse("2027-06-15T12:00:00-04:00")) === "newyear" && gate.variantOf("", Date.parse("2028-12-25T12:00:00-05:00")) === "newyear");
+t("the live day key is America/New_York", gate.etKey(Date.parse("2027-01-01T04:59:59Z")) === "2026-12-31" && gate.etKey(Date.parse("2027-01-01T05:00:00Z")) === "2027-01-01");
+t("?theme=nye turns New Year's Eve on", gate.variantOf("?theme=nye", ET("2026-12-30")) === "nye" && gate.isOn("?theme=nye", ET("2027-02-01")) && gate.isOn("?preview=2026-12-30&lang=en&theme=nye", ET("2026-12-30")));
+t("?theme=newyear turns New Year's Day on", gate.variantOf("?theme=newyear", ET("2026-12-31")) === "newyear" && gate.isOn("?theme=newyear", ET("2026-12-30")) && gate.isOn("?theme=xmas&theme=newyear", ET("2026-12-31")));
+t("the last New Year param wins", gate.variantOf("?theme=nye&theme=newyear", ET("2026-12-31")) === "newyear" && gate.variantOf("?theme=newyear&theme=nye", ET("2027-01-02")) === "nye");
+t("?theme=off and ?theme=xmas keep both New Year variants off", !gate.isOn("?theme=off", ET("2026-12-31")) && !gate.isOn("?theme=xmas", ET("2027-01-01")) && !gate.isOn("?theme=newyearx", ET("2026-12-30")) && !gate.isOn("?theme=nyex", ET("2026-12-30")));
+t("New Year's Day has no end date", gate.DAY_START === "2027-01-01" && gate.NYE_DAY === "2026-12-31" && !/\bEND\b/.test(read("newyear.js").replace(/\/\*[\s\S]*?\*\//g, "")));
 t("Christmas preview still forces Christmas on", xmas.isOn(Date.parse("2026-12-30T17:00:00Z"), "?theme=xmas"));
+t("Christmas is off by default", xmas.ON === false && !xmas.isOn(Date.parse("2026-12-31T17:00:00Z"), "") && !xmas.isOn(Date.parse("2027-01-01T17:00:00Z"), ""));
 t("?theme=newyear turns Christmas off", !xmas.isOn(Date.parse("2026-12-20T17:00:00Z"), "?theme=newyear") && !xmas.isOn(Date.parse("2026-12-30T17:00:00Z"), "?theme=xmas&theme=newyear"));
 t("?theme=nye turns Christmas off", !xmas.isOn(Date.parse("2026-12-20T17:00:00Z"), "?theme=nye") && !xmas.isOn(Date.parse("2026-12-30T17:00:00Z"), "?theme=xmas&theme=nye"));
 
@@ -87,7 +91,8 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
 [["ink on champagne", "#120B2E", "#F6E7C1"], ["ink on cream card", "#120B2E", "#FFF8EA"], ["cream on midnight", "#FFF6E8", "#152454"],
  ["gold on midnight", "#F2C230", "#152454"], ["midnight on gold date", "#152454", "#F2C230"], ["midnight on gold START", "#152454", "#F2C230"],
  ["cream quip on midnight card", "#FFF6E8", "#152454"], ["ink on locked strip", "#3B3F5C", "#E8DDB8"], ["ink on done gold", "#120B2E", "#F2C230"],
- ["midnight on day cream", "#152454", "#F6E7C1"], ["gold-brown on day cream", "#8A5A00", "#F6E7C1"]
+ ["midnight on day cream", "#152454", "#F6E7C1"], ["gold-brown on day cream", "#8A5A00", "#F6E7C1"],
+ ["bright gold place name on midnight", "#F2C230", "#0E1738"]
 ].forEach(([n, a, b]) => t("contrast >= 4.5: " + n, cr(a, b) >= 4.5, cr(a, b).toFixed(2)));
 
 const files = ["newyear.js", "newyear-fx.js", "newyear.css"].concat(fs.readdirSync(path.join(ROOT, "assets", "newyear")).map(f => "assets/newyear/" + f));
