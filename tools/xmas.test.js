@@ -9,27 +9,20 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log("FAI
 const ET = (date, time) => Date.parse(date + "T" + (time || "12:00:00") + (isDst(date) ? "-04:00" : "-05:00"));
 function isDst() { return false; } // all dates tested are in December/January: EST (UTC-5)
 
-// ---- manual switch (no automatic end date) ----
+// ---- manual switch is off; ?theme=xmas still previews Christmas ----
 for (let d = 9; d <= 31; d++) {
   const day = "2026-12-" + String(d).padStart(2, "0");
-  t("on " + day + " noon", gate.isOn(ET(day), ""));
-  t("on " + day + " 00:00:00 ET", gate.isOn(ET(day, "00:00:00"), ""));
-  t("on " + day + " 23:59:59 ET", gate.isOn(ET(day, "23:59:59"), ""));
+  t("off by default on " + day + " noon", !gate.isOn(ET(day), ""));
 }
-t("on Dec 30 00:00:00 ET", gate.isOn(ET("2026-12-30", "00:00:00"), ""));
-t("on Dec 30 noon", gate.isOn(ET("2026-12-30"), ""));
-t("on Dec 31", gate.isOn(ET("2026-12-31"), ""));
-t("on Jan 1 2027", gate.isOn(ET("2027-01-01"), ""));
-t("on Jan 2 2027", gate.isOn(ET("2027-01-02"), ""));
-t("on Jun 2027", gate.isOn(Date.parse("2027-06-15T12:00:00-04:00"), ""));
-t("on Dec 2028", gate.isOn(Date.parse("2028-12-25T12:00:00-05:00"), ""));
-t("off before December", !gate.isOn(ET("2026-11-30"), ""));
+t("off by default on Dec 31", !gate.isOn(ET("2026-12-31"), ""));
+t("off by default on Jan 1 2027", !gate.isOn(ET("2027-01-01"), ""));
+t("off by default on Jun 2027", !gate.isOn(Date.parse("2027-06-15T12:00:00-04:00"), ""));
 t("etKey still reports America/New_York dates", gate.etKey(Date.parse("2026-12-30T04:59:59Z")) === "2026-12-29" && gate.etKey(Date.parse("2026-12-30T05:00:00Z")) === "2026-12-30");
 t("preview param forces on", gate.isOn(ET("2027-02-01"), "?theme=xmas") && gate.isOn(ET("2026-12-30"), "?x=1&theme=xmas") && gate.isOn(ET("2026-11-30"), "?theme=xmas"));
-t("off param forces off while the switch is on", !gate.isOn(ET("2026-12-10"), "?theme=off") && !gate.isOn(ET("2026-12-30"), "?theme=off") && !gate.isOn(ET("2027-01-01"), "?theme=off"));
-t("other theme values are ignored", gate.isOn(ET("2026-12-30"), "?theme=xmasx") && gate.isOn(ET("2026-12-10"), "?theme=other"));
-t("manual switch is on and there is no end date", gate.ON === true && gate.START === "2026-12-01" && gate.END === undefined);
-t("xmas.js has no automatic end date", !/\bEND\s*=/.test(read("xmas.js")) && /var ON = true/.test(read("xmas.js")));
+t("off param forces off", !gate.isOn(ET("2026-12-10"), "?theme=off") && !gate.isOn(ET("2026-12-30"), "?theme=off") && !gate.isOn(ET("2027-01-01"), "?theme=off"));
+t("other theme values stay off while the switch is off", !gate.isOn(ET("2026-12-30"), "?theme=xmasx") && !gate.isOn(ET("2026-12-10"), "?theme=other"));
+t("manual switch is off and there is no end date", gate.ON === false && gate.START === "2026-12-01" && gate.END === undefined);
+t("xmas.js has no automatic end date", !/\bEND\s*=/.test(read("xmas.js")) && /var ON = false/.test(read("xmas.js")));
 
 // ---- reduced motion: no snow, no animation ----
 t("snow allowed when on and motion ok", gate.motionOn(true, false) === true);
@@ -75,7 +68,7 @@ const index = read("index.html"), admin = read("admin.html");
 t("index loads xmas.css after style.css", index.indexOf('href="style.css') < index.indexOf('href="xmas.css'));
 t("gate script is in <head> before first paint", index.indexOf("xmas.js") > 0 && index.indexOf("xmas.js") < index.indexOf("</head>"));
 t("fx script loads before app.js", index.indexOf("xmas-fx.js") > 0 && index.indexOf("xmas-fx.js") < index.indexOf("app.js?v="));
-t("cache keys bumped together (xmas.js/css xmas4; app.js stays dec30b)", index.includes("app.js?v=dec31b") && admin.includes("app.js?v=dec31b") && index.includes("xmas.css?v=xmas4") && index.includes("xmas.js?v=xmas4") && index.includes("xmas-fx.js?v=phase0b"));
+t("cache keys bumped together (xmas.js/css xmas5; app.js dec31c)", index.includes("app.js?v=dec31c") && admin.includes("app.js?v=dec31c") && index.includes("xmas.css?v=xmas5") && index.includes("xmas.js?v=xmas5") && index.includes("xmas-fx.js?v=phase0b"));
 t("admin page is not themed", !/xmas/.test(admin.replace(/app\.js\?v=(xmas2|nopic1)/g, "")));
 
 // ---- CSS scoping: nothing leaks when html.xmas is absent ----

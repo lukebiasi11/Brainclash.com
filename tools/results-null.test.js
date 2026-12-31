@@ -16,6 +16,7 @@ t("results() has the name-bar argument", line.length > 0);
 // The whole conditional (including nameBar's own return value) must be coalesced to "".
 t("name-bar argument falls back to \"\" when nameBar returns null", /^\s*\(\(.*DailyBoard\.nameBar\(\{ placement: "results"[^\n]*\) : ""\) \|\| "",/.test(line));
 t("no bare null passed to app.append in results()", !/:\s*null\s*,/.test(res));
+t("results() does not append a bare recapButton null", /recapButton\("results"\) \|\| ""/.test(res) && !/recapButton\("results"\),/.test(res));
 
 // nameBar really can return null (so the fallback is needed).
 const nb = lb.slice(lb.indexOf("function nameBar(opts)"), lb.indexOf("function decorate("));

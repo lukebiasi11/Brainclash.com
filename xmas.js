@@ -1,11 +1,11 @@
 /* Brain Clash holiday theme: the on/off switch. Loaded in <head> so html.xmas is set before first paint.
-   Manual switch ON below. Only the owner decides when the Christmas theme comes off (set ON to false).
-   There is no automatic end date. Preview any time with ?theme=xmas (force on) or ?theme=off (force off).
+   Manual switch ON below. Christmas is off by default. Preview any time with ?theme=xmas (force on) or ?theme=off (force off).
+   There is no automatic end date.
    No network, no storage, no game state. */
 (function (root) {
   "use strict";
-  // Manual on/off. true = Christmas stays on. Only the owner decides when it comes off: set this to false.
-  var ON = true;
+  // Manual on/off. false = Christmas is off by default. Preview any time with ?theme=xmas.
+  var ON = false;
   var START = "2026-12-01"; // inclusive ET start; no end date
   function etKey(ms) {
     try {
@@ -14,11 +14,12 @@
       return o.year + "-" + o.month + "-" + o.day;
     } catch (e) { var d = new Date(ms - 5 * 36e5); return d.toISOString().slice(0, 10); }
   }
-  function param(search) { var m = /[?&]theme=(xmas|off)\b/.exec(String(search || "")); return m ? m[1] : ""; }
+  function param(search) { var m = /[?&]theme=(xmas|off|newyear|nye)\b/.exec(String(search || "")); return m ? m[1] : ""; }
   function isOn(ms, search) {
     var p = param(search);
-    if (p === "off") return false;
+    if (p === "off" || p === "newyear" || p === "nye" || /[?&]theme=(newyear|nye)\b/.test(String(search || ""))) return false;
     if (p === "xmas") return true;
+    try { if (root.BCNewYear && root.BCNewYear.on) return false; } catch (e) {}
     if (!ON) return false;
     return etKey(ms) >= START;
   }
