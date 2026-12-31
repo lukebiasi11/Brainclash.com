@@ -1795,7 +1795,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2026-12-31 draft for Luke: Napa Valley, California, USA; Ephesus, the ancient city in Turkey.
+    // 2026-12-31 draft for Luke: Napa Valley, California, USA; Ephesus, Turkey.
 {
  "pins": [
   {
@@ -1804,7 +1804,7 @@ window.CONTENT = {
    "lon": -122.33018
   },
   {
-   "name": "Ephesus, the ancient city in Turkey",
+   "name": "Ephesus, Turkey",
    "lat": 37.94111,
    "lon": 27.34194
   }
@@ -8376,7 +8376,7 @@ window.CONTENT = {
 ]
 ,
 
-    // 2026-12-31 draft for Luke: Spotlight. Q1 Shai Gilgeous-Alexander multiple choice. Q2 The Walking Dead typed answer. Q3 BTS clue reveal. Text only, no photo.
+    // 2026-12-31 draft for Luke: Spotlight. Q1 Shai Gilgeous-Alexander multiple choice. Q2 The Walking Dead typed answer. Q3 Steve Carell clue reveal. Text only, no photo.
 [
  {
   "type": "mc",
@@ -8412,31 +8412,30 @@ window.CONTENT = {
  },
  {
   "type": "reveal",
-  "kind": "singer",
-  "prompt": "Name this music group from these clues.",
+  "kind": "actor",
+  "prompt": "Name this TV star from his career clues.",
   "clues": [
-   "It began as a hip-hop group, and its Korean name translates literally as \"Bulletproof Boy Scouts.\"",
-   "This seven-member group debuted in South Korea in 2013, and its fans are known as ARMY.",
-   "Its members include RM, Jin, Suga, J-Hope, Jimin, V, and Jung Kook, and its hits include \"Dynamite.\""
+   "He got his big break as a correspondent on \"The Daily Show.\"",
+   "He starred as Andy Stitzer in the comedy \"The 40-Year-Old Virgin.\"",
+   "He played Michael Scott, the boss at Dunder Mifflin, on \"The Office.\""
   ],
-  "answer": "BTS",
+  "answer": "Steve Carell",
   "accept": [
-   "BTS",
-   "B.T.S.",
-   "B T S",
-   "Bangtan Boys",
-   "Bangtan Sonyeondan"
+   "Steve Carell",
+   "Carell",
+   "Steven Carell",
+   "Steve Carrell",
+   "Steve Carel"
   ],
   "exactOnly": [],
   "wrong": [
-   "blackpink",
-   "exo",
-   "twice",
-   "stray kids",
-   "bts army",
-   "dynamite"
+   "michael scott",
+   "ricky gervais",
+   "will ferrell",
+   "john krasinski",
+   "rainn wilson"
   ],
-  "explain": "BTS began as a hip-hop group whose Korean name translates as \"Bulletproof Boy Scouts.\" The seven-member group debuted in South Korea in 2013, its fans are known as ARMY, and its hits include \"Dynamite.\""
+  "explain": "Steve Carell got his big break as a correspondent on \"The Daily Show.\" He starred as Andy Stitzer in \"The 40-Year-Old Virgin,\" and he played Michael Scott, the boss at Dunder Mifflin, on \"The Office.\""
  }
 ]
   ],
@@ -9911,14 +9910,14 @@ window.CONTENT = {
 [
      {
       "words": [
-       "Surprise",
-       "Costume",
-       "Drought",
-       "Farewell"
+       "Cheddar",
+       "Brie",
+       "Gouda",
+       "Gnocchi"
       ],
-      "odd": 2,
-      "prompt": "Which word does NOT commonly come before \"PARTY\" to name a kind of party?",
-      "why": "Surprise parties, costume parties, and farewell parties are common kinds of parties. A drought is a long period without rain."
+      "odd": 3,
+      "prompt": "Which of these is NOT a type of cheese?",
+      "why": "Cheddar, Brie, and Gouda are types of cheese. Gnocchi is a pasta dumpling."
      },
      {
       "words": [
@@ -9944,14 +9943,14 @@ window.CONTENT = {
      },
      {
       "words": [
-       "Jellyfish",
-       "Seahorse",
-       "Sardine",
-       "Cod"
+       "Mercury",
+       "Neptune",
+       "Saturn",
+       "Titan"
       ],
-      "odd": 0,
-      "prompt": "Which of these animals is NOT a fish?",
-      "why": "Jellyfish are invertebrates in the phylum Cnidaria. Seahorses, sardines, and cod are all fish."
+      "odd": 3,
+      "prompt": "Which of these is NOT a planet in our solar system?",
+      "why": "Mercury, Neptune, and Saturn are planets. Titan is Saturn's largest moon."
      },
      {
       "words": [
@@ -9977,14 +9976,14 @@ window.CONTENT = {
      },
      {
       "words": [
-       "GLOVE",
-       "SMILE",
-       "FLAME",
-       "FROWN"
+       "STOP",
+       "LIVE",
+       "DRAW",
+       "LAMP"
       ],
       "odd": 3,
-      "prompt": "Which word does NOT leave a real English word when you remove its first letter?",
-      "why": "Removing the first letter leaves LOVE, MILE, and LAME. Removing F from FROWN leaves ROWN, which is not a word."
+      "prompt": "Which word does NOT spell a real word backward?",
+      "why": "STOP spelled backward is POTS, LIVE is EVIL, and DRAW is WARD. LAMP spelled backward is PMAL, which is not a word."
      },
      {
       "words": [
@@ -10990,7 +10989,7 @@ window.DAY_OVERRIDES["2026-12-28"] = {"worldRush":94,"history":95,"sports":93,"w
 window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"wordBridge":18};
 // 2026-12-30 locked by Luke: World Rush (Lake Como; Tikal), Time Warp ("Famous books"), Spotlight (March Madness, Knives Out pick-all, Ray Charles), Word Nerd Clusters (4 groups of 3, 250 each). Think Fast is Rule Breaker alone, 1,000, with no riddle (scheduled in rule-breaker.js).
 window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
-// 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, BTS), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
+// 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, Steve Carell), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

@@ -1453,7 +1453,7 @@ function howtoLines(i, type) {
     ];
     if (session && session.key === "2026-12-31") return [
       tr("Three questions, from easier to harder. Read each one, then answer."),
-      tr("Question 1: tap one team. Question 2: type the TV series. Question 3: read the clues, then name the music group."),
+      tr("Question 1: tap one team. Question 2: type the TV series. Question 3: read the clues, then name the TV star."),
       tr("The questions are worth 250, then 350, then 400 points."),
       tr("You have 45 seconds per question.")
     ];
@@ -4259,8 +4259,8 @@ function trackQuiet(pts) {
   session.partial = pts; session.partialCat = session.inProgress; save(); liveTotal();
 }
 const SLOT5_SRC = {
-  MemoryMatch: "memory-match.js?v=dec31a",
-  EagleEye: "eagle-eye.js?v=dec31a",
+  MemoryMatch: "memory-match.js?v=dec31b",
+  EagleEye: "eagle-eye.js?v=dec31b",
   CityStreet: "city-street.js?v=dec29c",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };

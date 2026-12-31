@@ -865,7 +865,7 @@
     "Click or tap two cards. If they show the same item, they stay face up. If they do not match, they flip back.": "Toca dos cartas. Si muestran el mismo objeto, se quedan boca arriba. Si no coinciden, se voltean de nuevo.",
     "Click or tap two cards to match pairs of items together. If they show the same item, they stay face up. If they do not match, they flip back.": "Haz clic o toca dos cartas para emparejar los objetos. Si muestran el mismo objeto, se quedan boca arriba. Si no coinciden, se voltean de nuevo.",
     "Each pair is worth 125 points. Your first 2 misses are free; after that each miss costs 100. Up to 1,000 points.": "Cada pareja vale 125 puntos. Tus primeros 2 fallos son gratis; después, cada fallo resta 100. Hasta 1,000 puntos.",
-    "Question 1: tap one team. Question 2: type the TV series. Question 3: read the clues, then name the music group.": "Pregunta 1: toca un equipo. Pregunta 2: escribe la serie de televisión. Pregunta 3: lee las pistas y luego nombra al grupo musical.",
+    "Question 1: tap one team. Question 2: type the TV series. Question 3: read the clues, then name the TV star.": "Pregunta 1: toca un equipo. Pregunta 2: escribe la serie de televisión. Pregunta 3: lee las pistas y luego nombra a la estrella de televisión.",
     "You have 45 seconds per question.": "Tienes 45 segundos por pregunta.",
     "Read each question and tap the one answer that does not belong.": "Lee cada pregunta y toca la única respuesta que no pertenece.",
     "The first 4 puzzles are worth 100 points each. The last 4 are worth 150 each.": "Los primeros 4 acertijos valen 100 puntos cada uno. Los últimos 4 valen 150 cada uno.",

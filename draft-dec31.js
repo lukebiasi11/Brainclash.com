@@ -10,7 +10,7 @@
     worldRush: {
       pins: [
         { name: "Napa Valley, California, USA", lat: 38.40120, lon: -122.33018 },
-        { name: "Ephesus, the ancient city in Turkey", lat: 37.94111, lon: 27.34194 }
+        { name: "Ephesus, Turkey", lat: 37.94111, lon: 27.34194 }
       ]
     },
     history: {
@@ -49,26 +49,26 @@
       },
       {
         type: "reveal",
-        kind: "singer",
-        prompt: "Name this music group from these clues.",
+        kind: "actor",
+        prompt: "Name this TV star from his career clues.",
         clues: [
-          "It began as a hip-hop group, and its Korean name translates literally as \"Bulletproof Boy Scouts.\"",
-          "This seven-member group debuted in South Korea in 2013, and its fans are known as ARMY.",
-          "Its members include RM, Jin, Suga, J-Hope, Jimin, V, and Jung Kook, and its hits include \"Dynamite.\""
+          "He got his big break as a correspondent on \"The Daily Show.\"",
+          "He starred as Andy Stitzer in the comedy \"The 40-Year-Old Virgin.\"",
+          "He played Michael Scott, the boss at Dunder Mifflin, on \"The Office.\""
         ],
-        answer: "BTS",
-        accept: ["BTS", "B.T.S.", "B T S", "Bangtan Boys", "Bangtan Sonyeondan"],
+        answer: "Steve Carell",
+        accept: ["Steve Carell", "Carell", "Steven Carell", "Steve Carrell", "Steve Carel"],
         exactOnly: [],
-        wrong: ["blackpink", "exo", "twice", "stray kids", "bts army", "dynamite"],
-        explain: "BTS began as a hip-hop group whose Korean name translates as \"Bulletproof Boy Scouts.\" The seven-member group debuted in South Korea in 2013, its fans are known as ARMY, and its hits include \"Dynamite.\""
+        wrong: ["michael scott", "ricky gervais", "will ferrell", "john krasinski", "rainn wilson"],
+        explain: "Steve Carell got his big break as a correspondent on \"The Daily Show.\" He starred as Andy Stitzer in \"The 40-Year-Old Virgin,\" and he played Michael Scott, the boss at Dunder Mifflin, on \"The Office.\""
       }
     ],
     oddOneOut: [
       {
-        words: ["Surprise", "Costume", "Drought", "Farewell"],
-        odd: 2,
-        prompt: "Which word does NOT commonly come before \"PARTY\" to name a kind of party?",
-        why: "Surprise parties, costume parties, and farewell parties are common kinds of parties. A drought is a long period without rain."
+        words: ["Cheddar", "Brie", "Gouda", "Gnocchi"],
+        odd: 3,
+        prompt: "Which of these is NOT a type of cheese?",
+        why: "Cheddar, Brie, and Gouda are types of cheese. Gnocchi is a pasta dumpling."
       },
       {
         words: ["Taurus", "Libra", "Orion", "Scorpio"],
@@ -83,10 +83,10 @@
         why: "New Jersey is a Mid-Atlantic state. New England consists of Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, and Connecticut."
       },
       {
-        words: ["Jellyfish", "Seahorse", "Sardine", "Cod"],
-        odd: 0,
-        prompt: "Which of these animals is NOT a fish?",
-        why: "Jellyfish are invertebrates in the phylum Cnidaria. Seahorses, sardines, and cod are all fish."
+        words: ["Mercury", "Neptune", "Saturn", "Titan"],
+        odd: 3,
+        prompt: "Which of these is NOT a planet in our solar system?",
+        why: "Mercury, Neptune, and Saturn are planets. Titan is Saturn's largest moon."
       },
       {
         words: ["Fortnight", "Fathom", "Decade", "Millennium"],
@@ -101,10 +101,10 @@
         why: "BREW is the present form; its past tense is BREWED. BLEW, FLEW, and GREW are the past tenses of blow, fly, and grow."
       },
       {
-        words: ["GLOVE", "SMILE", "FLAME", "FROWN"],
+        words: ["STOP", "LIVE", "DRAW", "LAMP"],
         odd: 3,
-        prompt: "Which word does NOT leave a real English word when you remove its first letter?",
-        why: "Removing the first letter leaves LOVE, MILE, and LAME. Removing F from FROWN leaves ROWN, which is not a word."
+        prompt: "Which word does NOT spell a real word backward?",
+        why: "STOP spelled backward is POTS, LIVE is EVIL, and DRAW is WARD. LAMP spelled backward is PMAL, which is not a word."
       },
       {
         words: ["DEBT", "CRUST", "GNOME", "CALF"],
@@ -119,7 +119,7 @@
     worldRush: {
       pins: [
         { name: "el valle de Napa, California, EE. UU." },
-        { name: "Éfeso, la antigua ciudad en Turquía" }
+        { name: "Éfeso, Turquía" }
       ]
     },
     history: {
@@ -151,23 +151,23 @@
         explain: "Andrew Lincoln interpreta al ayudante del sheriff Rick Grimes en The Walking Dead."
       },
       {
-        prompt: "Nombra a este grupo musical a partir de estas pistas.",
+        prompt: "Nombra a esta estrella de televisión a partir de las pistas de su carrera.",
         clues: [
-          "Empezó como un grupo de hip-hop, y su nombre en coreano se traduce literalmente como \"Bulletproof Boy Scouts\".",
-          "Este grupo de siete integrantes debutó en Corea del Sur en 2013, y sus fans se conocen como ARMY.",
-          "Sus integrantes incluyen a RM, Jin, Suga, J-Hope, Jimin, V y Jung Kook, y entre sus éxitos está \"Dynamite\"."
+          "Consiguió su gran oportunidad como corresponsal en \"The Daily Show\".",
+          "Protagonizó como Andy Stitzer en la comedia \"The 40-Year-Old Virgin\".",
+          "Interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
         ],
-        answer: "BTS",
-        accept: ["BTS", "B.T.S.", "B T S", "Bangtan Boys", "Bangtan Sonyeondan"],
-        explain: "BTS empezó como un grupo de hip-hop cuyo nombre en coreano se traduce como \"Bulletproof Boy Scouts\". El grupo de siete integrantes debutó en Corea del Sur en 2013, sus fans se conocen como ARMY, y entre sus éxitos está \"Dynamite\"."
+        answer: "Steve Carell",
+        accept: ["Steve Carell", "Carell", "Steven Carell", "Steve Carrell", "Steve Carel"],
+        explain: "Steve Carell consiguió su gran oportunidad como corresponsal en \"The Daily Show\". Protagonizó como Andy Stitzer en \"The 40-Year-Old Virgin\", e interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
       }
     ],
     oddOneOut: [
       {
-        words: ["Surprise", "Costume", "Drought", "Farewell"],
-        odd: 2,
-        prompt: "Acertijo de palabras en inglés: ¿Qué palabra NO suele ir antes de \"PARTY\" para nombrar un tipo de fiesta?",
-        why: "Surprise parties, costume parties y farewell parties son tipos comunes de fiesta. Drought es un largo periodo sin lluvia."
+        words: ["Cheddar", "Brie", "Gouda", "Gnocchi"],
+        odd: 3,
+        prompt: "¿Cuál de estos NO es un tipo de queso?",
+        why: "El cheddar, el brie y el gouda son tipos de queso. Los gnocchi son una pasta en forma de dumpling."
       },
       {
         words: ["Tauro", "Libra", "Orión", "Escorpio"],
@@ -182,10 +182,10 @@
         why: "Nueva Jersey es un estado del Atlántico Medio. Nueva Inglaterra está formada por Maine, New Hampshire, Vermont, Massachusetts, Rhode Island y Connecticut."
       },
       {
-        words: ["Medusa", "Caballito de mar", "Sardina", "Bacalao"],
-        odd: 0,
-        prompt: "¿Cuál de estos animales NO es un pez?",
-        why: "Las medusas son invertebrados del filo Cnidaria. Los caballitos de mar, las sardinas y el bacalao sí son peces."
+        words: ["Mercurio", "Neptuno", "Saturno", "Titán"],
+        odd: 3,
+        prompt: "¿Cuál de estos NO es un planeta de nuestro sistema solar?",
+        why: "Mercurio, Neptuno y Saturno son planetas. Titán es la luna más grande de Saturno."
       },
       {
         words: ["Quincena", "Braza", "Década", "Milenio"],
@@ -200,10 +200,10 @@
         why: "BREW es la forma presente; su pasado es BREWED. BLEW, FLEW y GREW son los pasados de blow, fly y grow."
       },
       {
-        words: ["GLOVE", "SMILE", "FLAME", "FROWN"],
+        words: ["STOP", "LIVE", "DRAW", "LAMP"],
         odd: 3,
-        prompt: "Acertijo de palabras en inglés: ¿Qué palabra NO deja una palabra real en inglés al quitarle la primera letra?",
-        why: "Al quitar la primera letra quedan LOVE, MILE y LAME. Al quitar la F de FROWN queda ROWN, que no es una palabra."
+        prompt: "Acertijo de palabras en inglés: ¿Qué palabra NO forma una palabra real en inglés al leerla al revés?",
+        why: "STOP al revés es POTS, LIVE es EVIL y DRAW es WARD. LAMP al revés es PMAL, que no es una palabra."
       },
       {
         words: ["DEBT", "CRUST", "GNOME", "CALF"],

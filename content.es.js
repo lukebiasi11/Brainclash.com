@@ -1082,7 +1082,7 @@ window.CONTENT_ES = {
    "name": "el valle de Napa, California, EE. UU."
   },
   {
-   "name": "Éfeso, la antigua ciudad en Turquía"
+   "name": "Éfeso, Turquía"
   }
  ]
 }
@@ -6940,21 +6940,21 @@ window.CONTENT_ES = {
   "explain": "Andrew Lincoln interpreta al ayudante del sheriff Rick Grimes en The Walking Dead."
  },
  {
-  "prompt": "Nombra a este grupo musical a partir de estas pistas.",
+  "prompt": "Nombra a esta estrella de televisión a partir de las pistas de su carrera.",
   "clues": [
-   "Empezó como un grupo de hip-hop, y su nombre en coreano se traduce literalmente como \"Bulletproof Boy Scouts\".",
-   "Este grupo de siete integrantes debutó en Corea del Sur en 2013, y sus fans se conocen como ARMY.",
-   "Sus integrantes incluyen a RM, Jin, Suga, J-Hope, Jimin, V y Jung Kook, y entre sus éxitos está \"Dynamite\"."
+   "Consiguió su gran oportunidad como corresponsal en \"The Daily Show\".",
+   "Protagonizó como Andy Stitzer en la comedia \"The 40-Year-Old Virgin\".",
+   "Interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
   ],
-  "answer": "BTS",
+  "answer": "Steve Carell",
   "accept": [
-   "BTS",
-   "B.T.S.",
-   "B T S",
-   "Bangtan Boys",
-   "Bangtan Sonyeondan"
+   "Steve Carell",
+   "Carell",
+   "Steven Carell",
+   "Steve Carrell",
+   "Steve Carel"
   ],
-  "explain": "BTS empezó como un grupo de hip-hop cuyo nombre en coreano se traduce como \"Bulletproof Boy Scouts\". El grupo de siete integrantes debutó en Corea del Sur en 2013, sus fans se conocen como ARMY, y entre sus éxitos está \"Dynamite\"."
+  "explain": "Steve Carell consiguió su gran oportunidad como corresponsal en \"The Daily Show\". Protagonizó como Andy Stitzer en \"The 40-Year-Old Virgin\", e interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
  }
 ]
   ], "thinkFast": [
@@ -9003,14 +9003,14 @@ window.CONTENT_ES = {
 [
  {
   "words": [
-   "Surprise",
-   "Costume",
-   "Drought",
-   "Farewell"
+   "Cheddar",
+   "Brie",
+   "Gouda",
+   "Gnocchi"
   ],
-  "odd": 2,
-  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO suele ir antes de \"PARTY\" para nombrar un tipo de fiesta?",
-  "why": "Surprise parties, costume parties y farewell parties son tipos comunes de fiesta. Drought es un largo periodo sin lluvia."
+  "odd": 3,
+  "prompt": "¿Cuál de estos NO es un tipo de queso?",
+  "why": "El cheddar, el brie y el gouda son tipos de queso. Los gnocchi son una pasta en forma de dumpling."
  },
  {
   "words": [
@@ -9036,14 +9036,14 @@ window.CONTENT_ES = {
  },
  {
   "words": [
-   "Medusa",
-   "Caballito de mar",
-   "Sardina",
-   "Bacalao"
+   "Mercurio",
+   "Neptuno",
+   "Saturno",
+   "Titán"
   ],
-  "odd": 0,
-  "prompt": "¿Cuál de estos animales NO es un pez?",
-  "why": "Las medusas son invertebrados del filo Cnidaria. Los caballitos de mar, las sardinas y el bacalao sí son peces."
+  "odd": 3,
+  "prompt": "¿Cuál de estos NO es un planeta de nuestro sistema solar?",
+  "why": "Mercurio, Neptuno y Saturno son planetas. Titán es la luna más grande de Saturno."
  },
  {
   "words": [
@@ -9069,14 +9069,14 @@ window.CONTENT_ES = {
  },
  {
   "words": [
-   "GLOVE",
-   "SMILE",
-   "FLAME",
-   "FROWN"
+   "STOP",
+   "LIVE",
+   "DRAW",
+   "LAMP"
   ],
   "odd": 3,
-  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO deja una palabra real en inglés al quitarle la primera letra?",
-  "why": "Al quitar la primera letra quedan LOVE, MILE y LAME. Al quitar la F de FROWN queda ROWN, que no es una palabra."
+  "prompt": "Acertijo de palabras en inglés: ¿Qué palabra NO forma una palabra real en inglés al leerla al revés?",
+  "why": "STOP al revés es POTS, LIVE es EVIL y DRAW es WARD. LAMP al revés es PMAL, que no es una palabra."
  },
  {
   "words": [
