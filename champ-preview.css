@@ -34,6 +34,17 @@ body.champ-gold .champ-gold-line{display:inline-block;margin:10px 0 0;padding:4p
 body.champ-gold .cta .btn.primary.big,html.xmas body.champ-gold .cta .btn.primary.big{background:#F2C230!important;color:#120B2E!important;box-shadow:5px 5px 0 #120B2E!important;border:3px solid #120B2E}
 body.champ-gold .step,html.xmas body.champ-gold .step,html.xmas body.champ-gold .step.next,html.xmas body.champ-gold .step.locked{background:#FFF4C8}
 body.champ-gold .hero:not(.small)::after{display:none!important}
+html.newyear body.champ-gold .brand,html.newyear body.champ-gold .brand b,html.newyear body.champ-gold .logo,html.newyear body.champ-gold .hero:not(.small) .logo,html.newyear body.champ-gold .hero.small .logo{color:#120B2E!important;text-shadow:none}
+html.newyear body.champ-gold .logo span,html.newyear body.champ-gold .hero:not(.small) .logo span,html.newyear body.champ-gold .hero.small .logo span{color:#FFF6E8!important;-webkit-text-stroke:2px #120B2E;text-shadow:3px 3px 0 #120B2E}
+html.newyear body.champ-gold .lang-btn{color:#120B2E}
+html.nyday body.champ-gold .ny-hello{background:#123A8C;color:#FFE27A}
+.champ-finale-card{margin:22px auto 0;padding:16px 14px 14px;max-width:360px;background:#123A8C;color:#FFF8EA;border:3px solid #120B2E;box-shadow:5px 5px 0 #0E2458;text-align:center}
+.champ-finale-accent{margin:0;font-size:30px;line-height:1}
+.champ-finale-win{margin:8px 0 0;font:800 26px/1.12 "Bricolage Grotesque",system-ui,sans-serif;color:#FFE27A}
+.champ-finale-title{margin:10px 0 0;font:800 15px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#FFF8EA}
+.champ-finale-name{margin:8px 0 0;font:400 32px/1 Anton,Impact,sans-serif;color:#FFE27A;text-transform:uppercase}
+@media (max-width:380px){.champ-finale-win{font-size:22px}.champ-finale-card{padding:14px 10px 12px}}
+@media (min-width:900px){.champ-finale-card{max-width:420px;margin-top:26px}.champ-finale-win{font-size:30px}}
 .champ-clash{position:relative;width:calc(var(--fw) + var(--fshift) + var(--vs-clear, 0px));height:calc(var(--fw) * 122 / 340);margin:28px auto 4px calc((100% - var(--fw)) / 2 - var(--fshift));animation:bc-wob 2s ease-in-out infinite}
 .champ-brain{position:absolute;bottom:0;width:calc(var(--fw) * .44)}
 .champ-brain.left{left:0}

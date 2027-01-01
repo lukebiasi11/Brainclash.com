@@ -70,6 +70,8 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
       const tag = vp.width + "x" + vp.height;
       ok(tag + " home scene", await ev(c, "new Promise(r=>{const s=Date.now();const t=()=>{if(document.documentElement.dataset.nyScene==='home'&&document.documentElement.classList.contains('newyear'))r(true);else if(Date.now()-s>4000)r(false);else setTimeout(t,50)};t()})"));
       ok(tag + " Day star and hello", await ev(c, "(()=>{const sun=document.querySelector('.ny-sun'), r=sun&&sun.getBoundingClientRect(); return !!document.querySelector('.ny-mark') && !!sun && !sun.classList.contains('ny-hide') && r.width>20 && /Happy New Year · 2027/.test((document.querySelector('.ny-hello')||{}).textContent||'') && !document.querySelector('.ny-count');})()"));
+      ok(tag + " Day section cards stay solid and readable", await ev(c, "(()=>{const steps=[...document.querySelectorAll('.path .step')]; if(steps.length<5) return false; return steps.every(el=>{const cs=getComputedStyle(el); const bg=cs.backgroundColor; const name=el.querySelector('.nm b'); const ns=name&&getComputedStyle(name); return cs.opacity==='1' && bg!=='rgba(0, 0, 0, 0)' && ns && ns.color==='rgb(16, 32, 68)' && ns.opacity==='1';});})()"));
+      ok(tag + " Day home champagne stays behind the page", await ev(c, "(()=>{const c=document.getElementById('ny-champ-home'); if(!c||getComputedStyle(c).display==='none'||getComputedStyle(c).pointerEvents!=='none') return false; return c.querySelectorAll('.ny-bottle').length===2 && !!c.querySelector('.ny-clink') && !!c.querySelector('.ny-cork');})()"));
       ok(tag + " canvas behind and not blocking", await ev(c, "(()=>{const s=document.getElementById('ny-fx');return !!s && getComputedStyle(s).pointerEvents==='none'})()"));
       const hit = sel => ev(c, `(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b)return 'missing';b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return b.contains(e)||e===b?'ok':'covered by '+(e&&e.className)})()`);
       ok(tag + " START clickable", (await hit(".cta .btn.primary.big")) === "ok", await hit(".cta .btn.primary.big"));
@@ -81,6 +83,7 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
       ok(tag + " game scene quiet canvas", await ev(c, "document.documentElement.dataset.nyScene === 'game' && getComputedStyle(document.getElementById('ny-fx')).pointerEvents==='none' && BCNewYear.fxCount() < 8"));
       await ev(c, "DGTest.openResults('2026-12-30',[1000,1000,1000,1000,1000])"); await sleep(2800);
       ok(tag + " results + New Year line", await ev(c, "document.documentElement.dataset.nyScene === 'results' && /sky|firework|Midnight|5,000|Perfect|Flawless|toast|Confetti|countdown|year/i.test(document.querySelector('.final .quip').textContent)"));
+      ok(tag + " Day results champagne", await ev(c, "(()=>{const c=document.getElementById('ny-champ-results'); return !!c && getComputedStyle(c).display!=='none' && getComputedStyle(c).pointerEvents==='none' && c.querySelectorAll('.ny-bottle').length===2;})()"));
       await close(c);
     }
 
@@ -141,6 +144,7 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
     await sleep(1200);
     ok("reduced motion: theme on, no canvas", await ev(c, "document.documentElement.classList.contains('newyear') && document.documentElement.classList.contains('newyear-still') && !document.getElementById('ny-fx')"));
     ok("reduced motion: Day star stays", await ev(c, "!!document.querySelector('.ny-mark')"));
+    ok("reduced motion: static Day bottles, no pop animation", await ev(c, "(()=>{const b=document.querySelector('#ny-champ-home .ny-bottle'); const cork=b&&b.querySelector('.ny-cork'); return !!b && getComputedStyle(b).display!=='none' && cork && getComputedStyle(cork).animationName==='none';})()"));
     await close(c);
   } finally { chrome.kill(); srv.close(); }
   ok("no missing theme assets (4xx)", bad4xx.length === 0, bad4xx);

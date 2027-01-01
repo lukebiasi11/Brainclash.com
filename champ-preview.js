@@ -45,6 +45,23 @@
     } catch (e) {}
     return "";
   }
+  function pageDay() {
+    const forced = param("champday");
+    const previewChamp = ideaFromSearch(search()) === "gold" || /[?&]dgtest\b/.test(search());
+    if (previewChamp && /^\d{4}-\d{2}-\d{2}$/.test(forced)) return forced;
+    return todayKey();
+  }
+  function finale2026(today) {
+    return String(today || "") === "2027-01-01";
+  }
+  function finaleCopy(today) {
+    if (!finale2026(today)) return null;
+    return {
+      line: t("You won the last Daily Dose of 2026!", "¡Ganaste el último Daily Dose de 2026!"),
+      title: t("Champion of the final Clash of 2026", "Campeón del último Clash de 2026"),
+      years: "2026 → 2027"
+    };
+  }
   function yesterdayKey(today) {
     const key = String(today || "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return "";
@@ -153,7 +170,7 @@
   function clearChamp() {
     const doc = root.document;
     if (!doc) return;
-    doc.body.classList.remove("champ-gold", "champ-preview-on");
+    doc.body.classList.remove("champ-gold", "champ-preview-on", "champ-finale");
     ["champ-popup", "champ-banner", "champ-crown", "champ-ribbon", "champ-ideas", "champ-chip", "champ-clash"].forEach(function (id) {
       const n = doc.getElementById(id);
       if (n) n.remove();
@@ -207,11 +224,24 @@
     root.document.body.classList.add("champ-gold");
     const hero = root.document.querySelector("#app .hero");
     if (!hero) return;
-    if (!hero.querySelector(".champ-gold-line")) {
+    const finale = finaleCopy(pageDay());
+    if (finale) root.document.body.classList.add("champ-finale");
+    if (!finale && !hero.querySelector(".champ-gold-line")) {
       const line = el("p", { class: "champ-gold-line", text: t("Yesterday's champion · " + displayName(info), "Campeón de ayer · " + displayName(info)) });
       const date = hero.querySelector(".date");
       if (date && date.parentNode) date.parentNode.insertBefore(line, date.nextSibling);
       else hero.appendChild(line);
+    }
+    if (finale && !hero.querySelector(".champ-finale-card")) {
+      const card = el("div", { class: "champ-finale-card" }, [
+        el("p", { class: "champ-finale-accent", "aria-hidden": "true", text: "🏆" }),
+        el("p", { class: "champ-finale-win", text: finale.line }),
+        el("p", { class: "champ-finale-title", text: finale.title }),
+        el("p", { class: "champ-finale-name", text: displayName(info) })
+      ]);
+      const date = hero.querySelector(".date");
+      if (date && date.parentNode) date.parentNode.insertBefore(card, date.nextSibling);
+      else hero.appendChild(card);
     }
     if (!hero.querySelector(".champ-clash")) {
       hero.appendChild(el("div", { id: "champ-clash", class: "champ-clash", "aria-hidden": "true" }, [
@@ -294,7 +324,7 @@
     if (!live && idea !== "gold" && !root.document.getElementById("champ-chip")) return false;
     if (idea === "popup") return true;
     if (idea === "banner") return !!root.document.getElementById("champ-banner");
-    if (idea === "gold") return !!root.document.querySelector(".champ-gold-line") && !!root.document.getElementById("champ-clash");
+    if (idea === "gold") return !!root.document.getElementById("champ-clash") && (finale2026(pageDay()) ? !!root.document.querySelector(".champ-finale-card") : !!root.document.querySelector(".champ-gold-line"));
     if (idea === "crown") return !!root.document.getElementById("champ-crown");
     if (idea === "ribbon") return !!root.document.getElementById("champ-ribbon");
     return false;
@@ -304,8 +334,8 @@
     return fromBoard || savedName() || t("Champion", "Campeón");
   }
   function recognizeYesterday() {
-    const today = todayKey();
-    if (today) rememberYesterdayEntry(today);
+    const today = pageDay();
+    if (todayKey()) rememberYesterdayEntry(todayKey());
     if (!liveOn(today) || !onHome()) {
       if (!ideaFromSearch(search())) clearChamp();
       return;
@@ -318,7 +348,7 @@
     if (liveCheck === key) return;
     liveCheck = key;
     fetchYesterday(day, token).then(function (body) {
-      if (todayKey() !== today || ideaFromSearch(search()) || !onHome()) return;
+      if (pageDay() !== today || ideaFromSearch(search()) || !onHome()) return;
       if (!body) { liveCheck = ""; return; }
       if (!wasYesterdayFirst(body, token)) return;
       painting = true;
@@ -362,6 +392,9 @@
     liveOn: liveOn,
     LIVE_FROM: LIVE_FROM,
     yesterdayKey: yesterdayKey,
+    pageDay: pageDay,
+    finale2026: finale2026,
+    finaleCopy: finaleCopy,
     yesterdayToken: yesterdayToken,
     rememberYesterdayEntry: rememberYesterdayEntry,
     wasYesterdayFirst: wasYesterdayFirst,

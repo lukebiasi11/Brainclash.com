@@ -34,7 +34,7 @@ t("canvas ignores the pointer", /#ny-fx\{[^}]*pointer-events:none/.test(css) && 
 t("CSS stops animations for reduced motion", /@media \(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important/.test(css));
 t("gameplay drops confetti", /sceneNow === "game" \|\| sceneNow === "intro"\) return 0/.test(fxSrc));
 t("results keep a confetti fall", /sceneNow === "results"\) return small \? \(eve \? 64 : 72\)/.test(fxSrc));
-t("fireworks launch on New Year's Eve only", /if \(eve && sceneNow !== "game"/.test(fxSrc) && /if \(!eve\) return;/.test(fxSrc) && /!cv \|\| !eve/.test(fxSrc));
+t("Eve fireworks stay bigger than the Day sparkle", /if \(big && eve\)/.test(fxSrc) && /launch\(eve\)/.test(fxSrc) && /!cv \|\| !eve/.test(fxSrc));
 t("canvas ignores the pointer and stays under the page chrome", /#ny-fx\{[^}]*pointer-events:none/.test(css) && /#ny-fx\{[^}]*z-index:3/.test(css));
 t("home body stays transparent so sky effects can show", /html\.newyear body\{background:transparent/.test(css));
 t("no sound", !/Audio|autoplay|\.mp3|\.ogg|speechSynthesis/i.test(js + fxSrc + css));
@@ -106,5 +106,6 @@ const hosts = files.flatMap(f => (read(f).match(/https?:\/\/[^\s"')]+/g) || []).
 t("no external hosts in the theme files", hosts.length === 0, hosts);
 t("theme makes no network or storage calls", !/fetch\(|XMLHttpRequest|localStorage|sessionStorage|supabase|sendBeacon/i.test((js + fxSrc).replace(/\/\*[\s\S]*?\*\//g, "")));
 t("every referenced svg exists", [...css.matchAll(/assets\/newyear\/([\w-]+\.svg)/g)].every(m => fs.existsSync(path.join(ROOT, "assets", "newyear", m[1]))));
+t("Day champagne is Day-only and stays untappable", /html\.nyday \.ny-champ\{[^}]*pointer-events:none/.test(css) && fxSrc.includes("ny-champ-") && fxSrc.includes("if (!eve)"));
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
