@@ -218,6 +218,24 @@
     var first = body.querySelector(".bg-wrap");
     if (first && first.nextSibling) body.insertBefore(deco, first.nextSibling); else body.prepend(deco);
     body.insertBefore(orn, deco.nextSibling);
+    if (!eve) {
+      function bottle(side) {
+        var b = div("ny-bottle ny-bottle-" + side);
+        b.append(div("ny-cork"), div("ny-foam"), div("ny-spray"));
+        for (var i = 0; i < 6; i++) b.append(div("ny-bub ny-bub-" + i));
+        for (var j = 0; j < 5; j++) b.append(div("ny-bit ny-bit-" + j));
+        return b;
+      }
+      function cluster(kind) {
+        var c = div("ny-champ ny-champ-" + kind);
+        c.id = "ny-champ-" + kind;
+        c.setAttribute("aria-hidden", "true");
+        c.append(bottle("l"), div("ny-clink"), bottle("r"));
+        return c;
+      }
+      body.insertBefore(cluster("home"), orn.nextSibling);
+      body.insertBefore(cluster("results"), orn.nextSibling);
+    }
 
     var obs = null, last = "", burstOnce = "";
     function scene() {

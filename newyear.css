@@ -227,3 +227,67 @@ html.nyday .ny-sun{filter:drop-shadow(0 0 10px rgba(255,226,122,.9))}
   html.nyday #app:has(> .cta) .lang-btn,html.nyday #app.hx-cta .lang-btn{color:#102044;background:transparent}
   html.nyday #app:has(> .cta) .lang-btn.on,html.nyday #app.hx-cta .lang-btn.on{color:#123A8C;background:transparent;text-decoration-color:#123A8C}
 }
+/* Day champagne: bottles, corks, foam, glasses. Behind the page, never tappable. */
+html.nyday .ny-champ{display:none;position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+html.nyday[data-ny-scene="home"] .ny-champ-home,html.nyday[data-ny-scene="results"] .ny-champ-results{display:block}
+html.nyday .ny-bottle{position:absolute;width:46px;height:86px;background:url(assets/newyear/bottle.svg) center/contain no-repeat;transform-origin:50% 100%}
+html.nyday .ny-champ-home .ny-bottle{width:34px;height:64px}
+html.nyday .ny-champ-home .ny-bottle-l{left:2px;top:400px}
+html.nyday .ny-champ-home .ny-bottle-r{right:4px;top:78px}
+html.nyday .ny-champ-home .ny-clink{position:absolute;right:36px;top:52px;width:58px;height:44px;background:url(assets/newyear/glasses.svg) center/contain no-repeat}
+html.nyday .ny-champ-results .ny-bottle{width:32px;height:58px}
+html.nyday .ny-champ-results .ny-bottle-l{left:2px;top:0}
+html.nyday .ny-champ-results .ny-bottle-r{right:2px;top:2px}
+html.nyday .ny-champ-results .ny-clink{position:absolute;right:44px;left:auto;top:42px;width:64px;height:48px;margin:0;background:url(assets/newyear/glasses.svg) center/contain no-repeat}
+html.nyday body.champ-finale .ny-champ-home .ny-bottle{width:40px;height:74px}
+html.nyday body.champ-finale .ny-champ-home .ny-bottle-l{top:548px}
+html.nyday body.champ-finale .ny-champ-home .ny-bottle-r{top:70px}
+html.nyday body.champ-finale .ny-champ-home .ny-clink{width:70px;height:52px;right:42px;top:46px}
+html.nyday .ny-cork{position:absolute;left:50%;top:-2px;width:16px;height:18px;margin-left:-8px;background:url(assets/newyear/cork.svg) center/contain no-repeat}
+html.nyday .ny-foam,html.nyday .ny-spray{position:absolute;left:50%;top:2px;width:28px;height:22px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFFDF6 0 42%,#FFE7A3 70%,transparent 72%);opacity:0}
+html.nyday .ny-spray{width:46px;height:34px;margin-left:-23px;top:-8px;background:radial-gradient(circle,#FFF8EA 0 28%,transparent 62%)}
+html.nyday .ny-bub,html.nyday .ny-bit{position:absolute;left:50%;top:8px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#FFFDF6;border:1px solid #123A8C;opacity:0}
+html.nyday .ny-bit{width:6px;height:6px;border:0;border-radius:1px;background:#F2C230}
+html.nyday .ny-bit-1,html.nyday .ny-bit-3{background:#123A8C}
+html.nyday .ny-bit-2{background:#FF5A7A}
+html.nyday .ny-bottle-l .ny-cork,html.nyday .ny-bottle-l .ny-foam,html.nyday .ny-bottle-l .ny-spray,html.nyday .ny-bottle-l .ny-bub,html.nyday .ny-bottle-l .ny-bit{animation-delay:0s}
+html.nyday .ny-bottle-r .ny-cork,html.nyday .ny-bottle-r .ny-foam,html.nyday .ny-bottle-r .ny-spray,html.nyday .ny-bottle-r .ny-bub,html.nyday .ny-bottle-r .ny-bit{animation-delay:.45s}
+html.nyday .ny-cork{animation:ny-cork-fly 9s ease-out infinite}
+html.nyday .ny-foam{animation:ny-foam-pop 9s ease-out infinite}
+html.nyday .ny-spray{animation:ny-spray-pop 9s ease-out infinite}
+html.nyday .ny-bub{animation:ny-bub-rise 9s ease-out infinite}
+html.nyday .ny-bit{animation:ny-bit-burst 9s ease-out infinite}
+html.nyday .ny-clink{animation:ny-clink 9s ease-in-out infinite}
+html.nyday .ny-bub-1{animation-delay:.08s}html.nyday .ny-bub-2{animation-delay:.16s}html.nyday .ny-bub-3{animation-delay:.24s}html.nyday .ny-bub-4{animation-delay:.32s}html.nyday .ny-bub-5{animation-delay:.4s}
+html.nyday .ny-bottle-r .ny-bub-1{animation-delay:.53s}html.nyday .ny-bottle-r .ny-bub-2{animation-delay:.61s}html.nyday .ny-bottle-r .ny-bub-3{animation-delay:.69s}html.nyday .ny-bottle-r .ny-bub-4{animation-delay:.77s}html.nyday .ny-bottle-r .ny-bub-5{animation-delay:.85s}
+html.nyday .ny-bit-1{animation-delay:.06s}html.nyday .ny-bit-2{animation-delay:.12s}html.nyday .ny-bit-3{animation-delay:.18s}html.nyday .ny-bit-4{animation-delay:.24s}
+html.nyday .ny-bottle-r .ny-bit-1{animation-delay:.51s}html.nyday .ny-bottle-r .ny-bit-2{animation-delay:.57s}html.nyday .ny-bottle-r .ny-bit-3{animation-delay:.63s}html.nyday .ny-bottle-r .ny-bit-4{animation-delay:.69s}
+@keyframes ny-cork-fly{0%,6%{transform:translate(0,0) rotate(0);opacity:1}14%{transform:translate(10px,-46px) rotate(28deg);opacity:1}22%,100%{transform:translate(16px,-62px) rotate(50deg);opacity:0}}
+@keyframes ny-foam-pop{0%,8%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.15)}28%{opacity:.85;transform:scale(1)}40%,100%{opacity:0;transform:scale(.7)}}
+@keyframes ny-spray-pop{0%,8%{opacity:0;transform:translateY(6px) scale(.5)}16%{opacity:.95;transform:translateY(-10px) scale(1.2)}32%,100%{opacity:0;transform:translateY(-22px) scale(1.4)}}
+@keyframes ny-bub-rise{0%,10%{opacity:0;transform:translate(0,0)}16%{opacity:1}34%{opacity:.8;transform:translate(var(--bx,8px),-36px)}46%,100%{opacity:0;transform:translate(var(--bx,8px),-52px)}}
+@keyframes ny-bit-burst{0%,10%{opacity:0;transform:translate(0,0) rotate(0)}16%{opacity:1}36%{opacity:.9;transform:translate(var(--cx,14px),-28px) rotate(40deg)}48%,100%{opacity:0;transform:translate(var(--cx,18px),-40px) rotate(70deg)}}
+@keyframes ny-clink{0%,8%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}16%{transform:rotate(5deg)}20%{transform:rotate(0)}}
+html.nyday .ny-bub-0{--bx:-10px}html.nyday .ny-bub-1{--bx:12px}html.nyday .ny-bub-2{--bx:-16px}html.nyday .ny-bub-3{--bx:6px}html.nyday .ny-bub-4{--bx:18px}html.nyday .ny-bub-5{--bx:-4px}
+html.nyday .ny-bit-0{--cx:-18px}html.nyday .ny-bit-1{--cx:16px}html.nyday .ny-bit-2{--cx:-8px}html.nyday .ny-bit-3{--cx:22px}html.nyday .ny-bit-4{--cx:4px}
+@media (min-width:900px){
+  html.nyday .ny-champ-home .ny-bottle{width:52px;height:98px}
+  html.nyday .ny-champ-home .ny-bottle-l{left:16px;top:148px}
+  html.nyday .ny-champ-home .ny-bottle-r{right:auto;left:16px;top:262px}
+  html.nyday .ny-champ-home .ny-clink{right:auto;left:74px;top:108px;width:72px;height:54px}
+  html.nyday .ny-champ-results .ny-bottle{width:64px;height:120px}
+  html.nyday .ny-champ-results .ny-bottle-l{left:24px;top:12px}
+  html.nyday .ny-champ-results .ny-bottle-r{right:24px;top:12px}
+  html.nyday .ny-champ-results .ny-clink{left:62%;right:auto;width:96px;height:72px;margin:0;top:10px}
+  html.nyday body.champ-finale .ny-champ-home .ny-bottle{width:60px;height:112px}
+  html.nyday body.champ-finale .ny-champ-home .ny-bottle-l{top:132px}
+  html.nyday body.champ-finale .ny-champ-home .ny-bottle-r{top:258px}
+}
+@media (prefers-reduced-motion:reduce){
+  html.nyday .ny-cork,html.nyday .ny-foam,html.nyday .ny-spray,html.nyday .ny-bub,html.nyday .ny-bit,html.nyday .ny-clink{animation:none!important}
+  html.nyday .ny-foam{opacity:.9;transform:none}
+  html.nyday .ny-spray,html.nyday .ny-bub,html.nyday .ny-bit{opacity:0}
+}
+html.newyear-still .ny-cork,html.newyear-still .ny-foam,html.newyear-still .ny-spray,html.newyear-still .ny-bub,html.newyear-still .ny-bit,html.newyear-still .ny-clink{animation:none!important}
+html.newyear-still.nyday .ny-foam,html.nyday.newyear-still .ny-foam{opacity:.9}
+html.nyday.newyear-still .ny-spray,html.nyday.newyear-still .ny-bub,html.nyday.newyear-still .ny-bit{opacity:0}

@@ -106,5 +106,6 @@ const hosts = files.flatMap(f => (read(f).match(/https?:\/\/[^\s"')]+/g) || []).
 t("no external hosts in the theme files", hosts.length === 0, hosts);
 t("theme makes no network or storage calls", !/fetch\(|XMLHttpRequest|localStorage|sessionStorage|supabase|sendBeacon/i.test((js + fxSrc).replace(/\/\*[\s\S]*?\*\//g, "")));
 t("every referenced svg exists", [...css.matchAll(/assets\/newyear\/([\w-]+\.svg)/g)].every(m => fs.existsSync(path.join(ROOT, "assets", "newyear", m[1]))));
+t("Day champagne is Day-only and stays untappable", /html\.nyday \.ny-champ\{[^}]*pointer-events:none/.test(css) && fxSrc.includes("ny-champ-") && fxSrc.includes("if (!eve)"));
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
