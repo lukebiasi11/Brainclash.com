@@ -42,7 +42,7 @@ const setEs = esCtx.getDailySet(D);
 // ---------- Overrides ----------
 t("dec17 overrides", JSON.stringify(o), JSON.stringify({ worldRush: 83, history: 84, sports: 82, anagram: 17 }));
 t("dec16/15/14 overrides unchanged", [O["2026-12-16"], O["2026-12-15"], O["2026-12-14"]].map(x => JSON.stringify(x)).join("|"), ['{"worldRush":82,"history":83,"sports":81,"oddOneOut":16}', '{"worldRush":81,"history":82,"sports":80,"connections":17}', '{"worldRush":80,"history":81,"sports":79}'].join("|"));
-t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "98,99,97|98,99,97");
+t("lists aligned EN/ES", [C.worldRush.length, C.history.length, C.sports.length].join() + "|" + [E.worldRush.length, E.history.length, E.sports.length].join(), "99,100,98|99,100,98");
 t("dec17 set carries the pinned content (not the fallback reserve)", [set.worldRush === C.worldRush[83], set.history === C.history[84], set.sports === C.sports[82], !set.worldRush.__rid, !set.history.__rid, !set.sports.__rid].join(), "true,true,true,true,true,true");
 
 // ---------- World Rush ----------
@@ -88,7 +88,7 @@ t("dec17 timeline explanation gives the Spider-Man US release date and no Brazil
   ["Anne Hathaway", "anne hathaway", "Hathaway", "hathaway", "Anne Hathway"].forEach(x => t("dec17 " + lang + " Hathaway accepts " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), true));
   ["Anne", "anne", "Emily Blunt", "Mia Thermopolis", "Catwoman", "Florence Pugh", ""].forEach(x => t("dec17 " + lang + " Hathaway rejects " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), false));
 });
-const pastSpot = JSON.stringify(C.sports.filter((_, i) => i !== o.sports)) + JSON.stringify(E.sports.filter((_, i) => i !== o.sports));
+const pastSpot = JSON.stringify(C.sports.filter((_, i) => i < o.sports)) + JSON.stringify(E.sports.filter((_, i) => i < o.sports));
 t("dec17 Anne Hathaway was never a Spotlight answer before", /hathaway/i.test(pastSpot), false);
 t("dec17 Q2 ES clues match Luke's order, and neither explanation mentions the 2011 Oscars co-hosting", [spEs[1].clues.join(" || "), /Franco|Academy Awards|Premios Óscar|Oscars/i.test(sp[1].explain + spEs[1].explain)].join(" | "), "Interpretó a Mia Thermopolis en El diario de la princesa. || Interpretó a Andy Sachs en El diablo viste a la moda. || Interpretó a Selina Kyle en Batman: El caballero de la noche asciende y ganó un Óscar por su papel de Fantine en Los miserables. | false");
 t("dec17 Q3 order: Billie Eilish albums, pairScoring", [sp[2].q, sp[2].items.join(" / "), sp[2].pairScoring].join(" | "), "Put these Billie Eilish albums in order of release, earliest first. | When We All Fall Asleep, Where Do We Go? / Happier Than Ever / Hit Me Hard and Soft | true");

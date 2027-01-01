@@ -1086,6 +1086,19 @@ window.CONTENT_ES = {
   }
  ]
 }
+,
+
+    // 2027-01-01 (draft for Luke).
+{
+ "pins": [
+  {
+   "name": "Walt Disney World, Florida, EE. UU."
+  },
+  {
+   "name": "Meteora, Grecia"
+  }
+ ]
+}
   ], "history": [
   null,
   null,
@@ -3646,6 +3659,41 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "\"The Twist\" de Chubby Checker llegó al número uno en 1960. Village People lanzó \"Y.M.C.A.\" en 1978, y Los del Río lanzó \"Macarena\" en 1993. LMFAO lanzó \"Party Rock Anthem\" en 2011, y Rosé y Bruno Mars lanzaron \"APT.\" en 2024."
+}
+
+,
+
+    // 2027-01-01 (draft for Luke).
+{
+ "theme": "Momentos famosos de Año Nuevo",
+ "events": [
+  [
+   null,
+   "La Proclamación de Emancipación entra en vigor el Día de Año Nuevo",
+   null
+  ],
+  [
+   null,
+   "Ellis Island abre el Día de Año Nuevo",
+   null
+  ],
+  [
+   null,
+   "Cae por primera vez la bola en Times Square",
+   null
+  ],
+  [
+   null,
+   "Se estrena Dick Clark's New Year's Rockin' Eve",
+   null
+  ],
+  [
+   null,
+   "Las monedas y los billetes de euro entran en circulación el Día de Año Nuevo",
+   null
+  ]
+ ],
+ "explain": "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). Las monedas y los billetes de euro entraron en circulación el Día de Año Nuevo, el 1 de enero de 2002 (Banco Central Europeo)."
 }
   ], "sports": [
   null,
@@ -6955,6 +7003,58 @@ window.CONTENT_ES = {
    "Steve Carel"
   ],
   "explain": "Steve Carell consiguió su gran oportunidad como corresponsal en \"The Daily Show\". Protagonizó como Andy Stitzer en \"The 40-Year-Old Virgin\", e interpretó a Michael Scott, el jefe en Dunder Mifflin, en \"The Office\"."
+ }
+]
+
+,
+
+    // 2027-01-01 (draft for Luke).
+[
+ {
+  "q": "¿Qué equipo de la NFL juega sus partidos de local en Lambeau Field?",
+  "options": [
+   "Chicago Bears",
+   "Green Bay Packers",
+   "Detroit Lions",
+   "Minnesota Vikings"
+  ],
+  "explain": "Los Green Bay Packers juegan sus partidos de local en Lambeau Field, en Green Bay, Wisconsin (Packers.com; NFL)."
+ },
+ {
+  "q": "Relaciona a cada actor con el personaje que interpreta.",
+  "left": [
+   "Brad Pitt",
+   "Samuel L. Jackson",
+   "Anne Hathaway",
+   "Leonardo DiCaprio"
+  ],
+  "right": [
+   "Benjamin Button",
+   "Andy Sachs",
+   "Mace Windu",
+   "Frank Abagnale Jr."
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Brad Pitt interpretó a Benjamin Button en The Curious Case of Benjamin Button (El curioso caso de Benjamin Button, 2008). Samuel L. Jackson interpretó a Mace Windu en las películas de la precuela de Star Wars, empezando por The Phantom Menace (La amenaza fantasma, 1999). Anne Hathaway interpretó a Andy Sachs en The Devil Wears Prada (El diablo viste a la moda, 2006). Leonardo DiCaprio interpretó a Frank Abagnale Jr. en Catch Me If You Can (Atrápame si puedes, 2002) (Paramount; Lucasfilm; 20th Century Fox; DreamWorks; Wikipedia)."
+ },
+ {
+  "q": "¿Cuáles de estas canciones grabó Elvis Presley?",
+  "options": [
+   "Hound Dog",
+   "Like a Prayer",
+   "Jailhouse Rock",
+   "Thriller",
+   "Can't Help Falling in Love",
+   "Billie Jean"
+  ],
+  "hint": {
+   "en": "You can select more than one. Tap every song that fits, then tap Submit.",
+   "es": "Puedes elegir más de una. Toca cada canción que corresponda y luego toca Enviar."
+  },
+  "explain": "Elvis Presley grabó \"Hound Dog\", \"Jailhouse Rock\" y \"Can't Help Falling in Love\". \"Like a Prayer\" es de Madonna, y \"Thriller\" y \"Billie Jean\" son de Michael Jackson (sitio oficial de Elvis Presley; Billboard; Wikipedia)."
  }
 ]
   ], "thinkFast": [

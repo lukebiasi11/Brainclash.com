@@ -1810,6 +1810,24 @@ window.CONTENT = {
   }
  ]
 }
+
+,
+
+    // 2027-01-01 draft for Luke: Walt Disney World, Florida, USA; Meteora, Greece.
+{
+ "pins": [
+  {
+   "name": "Walt Disney World, Florida, USA",
+   "lat": 28.41767,
+   "lon": -81.58124
+  },
+  {
+   "name": "Meteora, Greece",
+   "lat": 39.71667,
+   "lon": 21.63333
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -4064,6 +4082,49 @@ window.CONTENT = {
  ],
  "explain": "Chubby Checker's \"The Twist\" reached number one in 1960. Village People released \"Y.M.C.A.\" in 1978, and Los del Río released \"Macarena\" in 1993. LMFAO released \"Party Rock Anthem\" in 2011, and Rosé and Bruno Mars released \"APT.\" in 2024."
 }
+,
+
+    // 2027-01-01 draft for Luke: Time Warp, theme "Famous New Year's moments". Display order is pinned: Rockin' Eve, Emancipation Proclamation, euro coins and notes, Ellis Island, Times Square ball drop.
+{
+ "type": "timeline",
+ "theme": "Famous New Year's moments",
+ "show": [
+  3,
+  0,
+  4,
+  1,
+  2
+ ],
+ "events": [
+  [
+   "📜",
+   "The Emancipation Proclamation takes effect on New Year's Day",
+   1863
+  ],
+  [
+   "🏝️",
+   "Ellis Island opens on New Year's Day",
+   1892
+  ],
+  [
+   "🎉",
+   "The first ball drops in Times Square",
+   1907
+  ],
+  [
+   "📺",
+   "Dick Clark's New Year's Rockin' Eve premieres",
+   1972
+  ],
+  [
+   "💶",
+   "Euro coins and notes go into circulation on New Year's Day",
+   2002
+  ]
+ ],
+ "explain": "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). Euro coins and notes went into circulation on New Year's Day, January 1, 2002 (European Central Bank)."
+}
+
   ],
   // ---------- 3. SPORTS IQ ----------
   // img = optional image id; visual (emoji) is the fallback
@@ -8438,6 +8499,75 @@ window.CONTENT = {
   "explain": "Steve Carell got his big break as a correspondent on \"The Daily Show.\" He starred as Andy Stitzer in \"The 40-Year-Old Virgin,\" and he played Michael Scott, the boss at Dunder Mifflin, on \"The Office.\""
  }
 ]
+,
+
+    // 2027-01-01 draft for Luke: Spotlight. Q1 Green Bay Packers multiple choice. Q2 actor and character match. Q3 Elvis Presley songs pick-all. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "Which NFL team plays its home games at Lambeau Field?",
+  "options": [
+   "Chicago Bears",
+   "Green Bay Packers",
+   "Detroit Lions",
+   "Minnesota Vikings"
+  ],
+  "a": 1,
+  "explain": "The Green Bay Packers play their home games at Lambeau Field in Green Bay, Wisconsin (Packers.com; NFL)."
+ },
+ {
+  "type": "match",
+  "kind": "actor",
+  "q": "Match each actor to the character they play.",
+  "left": [
+   "Brad Pitt",
+   "Samuel L. Jackson",
+   "Anne Hathaway",
+   "Leonardo DiCaprio"
+  ],
+  "right": [
+   "Benjamin Button",
+   "Andy Sachs",
+   "Mace Windu",
+   "Frank Abagnale Jr."
+  ],
+  "pairs": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Samuel L. Jackson played Mace Windu in the Star Wars prequel films, starting with The Phantom Menace (1999). Anne Hathaway played Andy Sachs in The Devil Wears Prada (2006). Leonardo DiCaprio played Frank Abagnale Jr. in Catch Me If You Can (2002) (Paramount; Lucasfilm; 20th Century Fox; DreamWorks; Wikipedia)."
+ },
+ {
+  "type": "multi",
+  "kind": "singer",
+  "q": "Which of these songs did Elvis Presley record?",
+  "options": [
+   "Hound Dog",
+   "Like a Prayer",
+   "Jailhouse Rock",
+   "Thriller",
+   "Can't Help Falling in Love",
+   "Billie Jean"
+  ],
+  "answers": [
+   0,
+   2,
+   4
+  ],
+  "hint": {
+   "en": "You can select more than one. Tap every song that fits, then tap Submit.",
+   "es": "Puedes elegir más de una. Toca cada canción que corresponda y luego toca Enviar."
+  },
+  "explain": "Elvis Presley recorded \"Hound Dog,\" \"Jailhouse Rock,\" and \"Can't Help Falling in Love.\" \"Like a Prayer\" is by Madonna, and \"Thriller\" and \"Billie Jean\" are by Michael Jackson (Elvis Presley official site; Billboard; Wikipedia)."
+ }
+]
+
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -10991,6 +11121,8 @@ window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"w
 window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
 // 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, Steve Carell), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
+// 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("Famous New Year's moments"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

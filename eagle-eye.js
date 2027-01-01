@@ -123,6 +123,11 @@
       first: "path", path: 1000, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
       pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [1000], score: "table" }
     },
+    // 2027-01-01 draft: Path Recall alone, Simon-style, 14 steps on a 3 x 4 grid, 1,000 by the table. No riddle. Track the Dot stays off.
+    "2027-01-01": {
+      first: "path", path: 1000, track: [0, 0], noTrack: true, scale: 1, dayTotal: null, tier: 2,
+      pathPlay: { mode: "simon", grid: 3, rows: 4, steps: [14], start: 1, pts: [1000], score: "table" }
+    },
     // 12/14: Track the Dot alone (dotsOnly), 750 = 375 + 375, after the Dec 14 riddle. Difficulty = the hardened 12/06 Track the Dot.
     "2026-12-14": {
       first: "dots", dotsOnly: true, path: 0, track: [375, 375], scale: 1, dayTotal: null, tier: 2,

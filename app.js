@@ -98,7 +98,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31") return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -530,6 +530,8 @@ function baseDailySet(dayKey) {
   applyDraftDec30(dayKey, set);
   // Thursday 2026-12-31 draft. Live play reads the pinned set. ?preview=2026-12-31 and admin.html overlay the same draft.
   applyDraftDec31(dayKey, set);
+  // Friday 2027-01-01 draft. Live play reads the pinned set. ?preview=2027-01-01 and admin.html overlay the same draft.
+  applyDraftJan01(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -698,6 +700,21 @@ function applyDraftDec31(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2026-12-31");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2026-12-31");
   set.oddOneOut = stampDraft(D.en.oddOneOut, D.es.oddOneOut, "2026-12-31");
+  return set;
+}
+function draftJan01On(dayKey) {
+  if (dayKey !== "2027-01-01" || typeof window === "undefined" || !window.DRAFT_JAN01) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2027-01-01\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftJan01(dayKey, set) {
+  if (!draftJan01On(dayKey) || !set) return set;
+  const D = window.DRAFT_JAN01;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2027-01-01");
+  set.history = stampDraft(D.en.history, D.es.history, "2027-01-01");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2027-01-01");
+  set.anagram = stampDraft(D.en.anagram, null, "2027-01-01");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -3965,7 +3982,7 @@ function dotsDirectionsCard(start) {
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
 }
-function pathDirectionsDay(key) { return key === "2026-12-25"; }
+function pathDirectionsDay(key) { return key === "2026-12-25" || key === "2027-01-01"; }
 function pathDirectionsCard(start) {
   const es = LANG === "es";
   const how = (window.EagleEye && EagleEye.firstHow) ? EagleEye.firstHow(session && session.key, es) : ["Watch the squares light up, then tap them back in the same order.", "Round 1 starts with 1 square, and each round adds one, up to 14. A wrong tap ends it."];
@@ -4260,7 +4277,7 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec31b",
-  EagleEye: "eagle-eye.js?v=dec31b",
+  EagleEye: "eagle-eye.js?v=jan01a",
   CityStreet: "city-street.js?v=dec29c",
   ReactionTap: "reaction-tap.js?v=dec26f"
 };

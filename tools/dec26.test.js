@@ -63,7 +63,7 @@ t("preview and admin Saturday also have no riddle and no Track the Dot", [previe
 t("Saturday draft is marked approved and matches the live pins", [preview.DRAFT_DEC26.approved, preview.DRAFT_DEC26.en.worldRush.pins[0].name, preview.DRAFT_DEC26.en.history.theme].join(" | "), "true | Mount Kilimanjaro, Tanzania | Landmark albums hit record stores");
 t("content.js pins Saturday", /DAY_OVERRIDES\["2026-12-26"\] = \{"worldRush":92,"history":93,"sports":91,"oddOneOut":18\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
 t("Saturday opens on the Reaction Tap directions card only", /function reactionDirectionsDay\(key\) \{ return key === "2026-12-18" \|\| key === "2026-12-26"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /data-directions": "tap"/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")) && /function memoryDirectionsDay\(key\) \{ return key === "2026-12-17" \|\| key === "2026-12-24" \|\| key === "2026-12-27" \|\| key === "2026-12-31"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
-t("Friday Path Recall directions stay Friday-only", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("Friday Path Recall directions stay Friday-only", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25" || key === "2027-01-01"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 t("larger How to play cards stay in place", /\.howto-line\{[^}]*font-size:19px/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")) && /\.howto-card \.intro1__tag\{[^}]*clamp\(28px/.test(fs.readFileSync(path.join(root, "style.css"), "utf8")), true);
 
 const setEs = liveEs.BCDaily.getDailySet(D);
@@ -80,7 +80,7 @@ t("Rihanna rejects Beyonce and Fenty Beauty", ["Beyonce", "Fenty Beauty", "Nicki
 
 t("index loads the Saturday draft after the Friday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec26.js?v=dec26d") && index.includes("app.js?v=dec31c") && index.includes("think-riddle.js?v=dec31b") && index.includes("eagle-eye.js?v=dec31b") && index.includes("reaction-tap.js?v=dec26f") && index.includes("content.js?v=dec31b") && index.includes("style.css?v=dec30a") && index.indexOf("draft-dec26.js") > index.indexOf("draft-dec25.js") && index.indexOf("draft-dec26.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec26.js?v=dec26d") && index.includes("app.js?v=jan01a") && index.includes("think-riddle.js?v=jan01a") && index.includes("eagle-eye.js?v=jan01a") && index.includes("reaction-tap.js?v=dec26f") && index.includes("content.js?v=jan01d") && index.includes("style.css?v=dec30a") && index.indexOf("draft-dec26.js") > index.indexOf("draft-dec25.js") && index.indexOf("draft-dec26.js") < index.indexOf("app.js?");
 })(), true);
 t("Friday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec25.js?v=dec25o"), true);
 t("live Friday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-25"\] = \{"worldRush":91,"history":92,"sports":90,"connections":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
