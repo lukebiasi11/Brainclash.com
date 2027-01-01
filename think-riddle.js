@@ -77,7 +77,7 @@
     return /[?&]preview=2026-12-27\b/.test(search) || /admin\.html$/i.test(path);
   }
   function esOf(key) {
-    if (key === "2026-12-24" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01") return {};
+    if (key === "2026-12-24" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01" || key === "2027-01-02") return {};
     if (draftDec21On(key) && root.DRAFT_DEC21.thinkEs) return root.DRAFT_DEC21.thinkEs;
     if (draftDec22On(key) && root.DRAFT_DEC22.thinkEs) return root.DRAFT_DEC22.thinkEs;
     if (draftDec23On(key) && root.DRAFT_DEC23.thinkEs) return root.DRAFT_DEC23.thinkEs;
@@ -99,8 +99,9 @@
     // Sunday 2026-12-27 is Memory Match alone. Monday 2026-12-28 is Slice It alone.
     // Tuesday 2026-12-29 is City Street alone. Wednesday 2026-12-30 is Rule Breaker alone.
     // Thursday 2026-12-31 is Memory Match alone. Friday 2027-01-01 is Path Recall alone.
+    // Saturday 2027-01-02 is Reaction Tap alone.
     // Live, preview, and admin all return null so the fallback riddle cannot appear.
-    if (key === "2026-12-24" || key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01") return null;
+    if (key === "2026-12-24" || key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01" || key === "2027-01-02") return null;
     const e = key ? ((draftDec21On(key) && root.DRAFT_DEC21.think) || (draftDec22On(key) && root.DRAFT_DEC22.think) || (draftDec23On(key) && root.DRAFT_DEC23.think) || (draftDec25On(key) && root.DRAFT_DEC25.think) || table()[key] || fb(key)) : null;
     if (!e || typeof e !== "object" || typeof e.q !== "string") return null;
     if (partTypeOf(e) === "guesstimate") return Number.isFinite(Number(e.answer)) && Number(e.answer) !== 0 ? e : null;

@@ -1828,6 +1828,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2027-01-02 draft for Luke: San Diego Zoo, San Diego, USA; Pamukkale, Turkey.
+{
+ "pins": [
+  {
+   "name": "San Diego Zoo, San Diego, USA",
+   "lat": 32.73611,
+   "lon": -117.15139
+  },
+  {
+   "name": "Pamukkale, Turkey",
+   "lat": 37.92389,
+   "lon": 29.12333
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -4124,7 +4141,22 @@ window.CONTENT = {
  ],
  "explain": "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). Euro coins and notes went into circulation on New Year's Day, January 1, 2002 (European Central Bank)."
 }
+,
 
+    // 2027-01-02 draft for Luke: Time Warp, theme "Famous museums open their doors". Display order is pinned: Met, Guggenheim, British Museum, MoMA, Louvre.
+{
+ "type": "timeline",
+ "theme": "Famous museums open their doors",
+ "show": [2, 4, 0, 3, 1],
+ "events": [
+  ["🏛️", "The British Museum opens to the public", 1759],
+  ["🖼️", "The Louvre opens as a public museum", 1793],
+  ["🎨", "The Metropolitan Museum of Art opens in New York", 1872],
+  ["🖌️", "The Museum of Modern Art opens in New York", 1929],
+  ["🌀", "The Guggenheim Museum opens in New York", 1959]
+ ],
+ "explain": "The British Museum opened to the public in London on January 15, 1759 (British Museum). The Louvre opened as a public museum in Paris in 1793 (Louvre). The Metropolitan Museum of Art opened in New York on February 20, 1872 (The Met). The Museum of Modern Art opened in New York on November 7, 1929 (MoMA). The Solomon R. Guggenheim Museum opened in New York on October 21, 1959 (Guggenheim)."
+}
   ],
   // ---------- 3. SPORTS IQ ----------
   // img = optional image id; visual (emoji) is the fallback
@@ -8567,7 +8599,45 @@ window.CONTENT = {
   "explain": "Elvis Presley recorded \"Hound Dog,\" \"Jailhouse Rock,\" and \"Can't Help Falling in Love.\" \"Like a Prayer\" is by Madonna, and \"Thriller\" and \"Billie Jean\" are by Michael Jackson (Elvis Presley official site; Billboard; Wikipedia)."
  }
 ]
+,
 
+    // 2027-01-02 draft for Luke: Spotlight. Q1 soccer players multiple choice. Q2 Best Picture pick-all. Q3 Bob Marley clue reveal. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "How many players does a soccer team have on the field at the start of a match, including the goalkeeper?",
+  "options": ["9", "10", "11", "12"],
+  "a": 2,
+  "explain": "A soccer team starts a match with 11 players on the field, including the goalkeeper (IFAB Laws of the Game)."
+ },
+ {
+  "type": "multi",
+  "kind": "movie",
+  "q": "Which of these movies won the Academy Award for Best Picture?",
+  "options": ["Get Out", "The Departed", "Birdman", "The Martian", "Slumdog Millionaire", "No Country for Old Men"],
+  "answers": [1, 4, 5],
+  "hint": {
+   "en": "You can select more than one. Tap every movie that fits, then tap Submit.",
+   "es": "Puedes elegir más de una. Toca cada película que corresponda y luego toca Enviar."
+  },
+  "explain": "The Departed won Best Picture at the 2007 Oscars, No Country for Old Men won at the 2008 Oscars, and Slumdog Millionaire won at the 2009 Oscars. Get Out, Birdman, and The Martian were nominated in other years and did not win Best Picture (Academy of Motion Picture Arts and Sciences)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this singer from his career clues.",
+  "clues": [
+   "Born in Nine Mile, Jamaica, in 1945, he later moved to Kingston and formed a group with childhood friends.",
+   "His international breakthrough included the live hit \"No Woman, No Cry.\"",
+   "His 1977 album Exodus includes \"Three Little Birds,\" \"Jamming,\" and \"One Love.\""
+  ],
+  "answer": "Bob Marley",
+  "accept": ["Bob Marley", "Bob Marly", "Bob Marleyy", "Robert Marley", "Robert Nesta Marley", "Nesta Marley", "Bob Marley and the Wailers"],
+  "exactOnly": [],
+  "wrong": ["bob", "marley", "peter tosh", "bunny wailer", "jimmy cliff", "shaggy", "sean paul", "exodus", "three little birds"],
+  "explain": "Bob Marley was born Robert Nesta Marley in Nine Mile, Jamaica, in 1945, formed the Wailers, broke through internationally with the live hit \"No Woman, No Cry,\" and released Exodus in 1977, with \"Three Little Birds,\" \"Jamming,\" and \"One Love\" (Bob Marley official site; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8817,6 +8887,15 @@ window.CONTENT = {
   "definition",
   "A prehistoric reptile that lived millions of years ago"
  ]
+],
+    // 2027-01-02 draft for Luke: Unscramble set 18.
+[
+ ["VOLCANO", "definition", "A mountain that can erupt and pour out lava and ash"],
+ ["DOLPHIN", "definition", "A smart sea mammal that breathes air and often leaps beside boats"],
+ ["SPHINX", "definition", "A mythical creature with a lion's body and a human head"],
+ ["LABYRINTH", "synonym", "A maze"],
+ ["TELESCOPE", "definition", "A tube with lenses used to look at distant stars and planets"],
+ ["CATHEDRAL", "definition", "A large important church, often the seat of a bishop"]
 ]
   ],
   wordBridge: [
@@ -11123,6 +11202,8 @@ window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"c
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
 // 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("Famous New Year's moments"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
+// 2027-01-02 draft for Luke: World Rush (San Diego Zoo; Pamukkale), Time Warp ("Famous museums open their doors"), Spotlight (soccer players, Best Picture pick-all, Bob Marley), Word Nerd Unscramble (VOLCANO, DOLPHIN, SPHINX, LABYRINTH, TELESCOPE, CATHEDRAL). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
+window.DAY_OVERRIDES["2027-01-02"] = {"worldRush":99,"history":100,"sports":98,"wordFlip":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];
