@@ -20,16 +20,16 @@
     },
     history: {
       type: "timeline",
-      theme: "Famous bridges open",
-      show: [3, 0, 4, 1, 2],
+      theme: "Famous paintings",
+      show: [4, 1, 3, 0, 2],
       events: [
-        ["🌉", "The Brooklyn Bridge opens", 1883],
-        ["🌉", "Tower Bridge opens", 1894],
-        ["🌉", "The Golden Gate Bridge opens", 1937],
-        ["🌉", "The Oresund Bridge opens", 2000],
-        ["🌉", "The Millau Viaduct opens", 2004]
+        ["🎨", "Michelangelo finishes painting the Sistine Chapel ceiling", 1512],
+        ["🖼️", "Leonardo da Vinci finishes the Mona Lisa", 1517],
+        ["🌙", "Vincent van Gogh finishes The Starry Night", 1889],
+        ["🥫", "Andy Warhol finishes Campbell's Soup Cans", 1962],
+        ["🎈", "Banksy paints Girl with Balloon on a London wall", 2002]
       ],
-      explain: "The Brooklyn Bridge opened on May 24, 1883 (New York City; Wikipedia). Tower Bridge opened in London on June 30, 1894 (Tower Bridge; Wikipedia). The Golden Gate Bridge opened on May 27, 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). The Oresund Bridge, linking Denmark and Sweden, opened on July 1, 2000 (Oresundsbron). The Millau Viaduct opened in France on December 16, 2004 (Wikipedia). The Sydney Harbour Bridge opening already ran as a Nov 20 Time Warp event, so it is not reused here."
+      explain: "Michelangelo finished painting the Sistine Chapel ceiling in 1512 (Vatican Museums). Leonardo da Vinci finished the Mona Lisa around 1517, after working on it for years; the Louvre dates the painting c. 1503–1519, and Britannica dates it 1503–1519. Vincent van Gogh finished The Starry Night in June 1889 (MoMA). Andy Warhol finished Campbell's Soup Cans in 1962 (MoMA). Banksy painted Girl with Balloon on a London wall in 2002 (Christie's)."
     },
     sports: [
       {
@@ -107,15 +107,15 @@
       ]
     },
     history: {
-      theme: "Famosos puentes se inauguran",
+      theme: "Pinturas famosas",
       events: [
-        [null, "Se inaugura el puente de Brooklyn", null],
-        [null, "Se inaugura el Tower Bridge", null],
-        [null, "Se inaugura el puente Golden Gate", null],
-        [null, "Se inaugura el puente de Oresund", null],
-        [null, "Se inaugura el viaducto de Millau", null]
+        [null, "Miguel Ángel termina de pintar el techo de la Capilla Sixtina", null],
+        [null, "Leonardo da Vinci termina la Mona Lisa", null],
+        [null, "Vincent van Gogh termina La noche estrellada", null],
+        [null, "Andy Warhol termina las Latas de sopa Campbell", null],
+        [null, "Banksy pinta Niña con globo en un muro de Londres", null]
       ],
-      explain: "El puente de Brooklyn se inauguró el 24 de mayo de 1883 (ciudad de Nueva York; Wikipedia). El Tower Bridge se inauguró en Londres el 30 de junio de 1894 (Tower Bridge; Wikipedia). El puente Golden Gate se inauguró el 27 de mayo de 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). El puente de Oresund, que une Dinamarca y Suecia, se inauguró el 1 de julio de 2000 (Oresundsbron). El viaducto de Millau se inauguró en Francia el 16 de diciembre de 2004 (Wikipedia). La inauguración del puente de la bahía de Sídney ya fue un evento de Time Warp el 20 de noviembre, así que no se repite aquí."
+      explain: "Miguel Ángel terminó de pintar el techo de la Capilla Sixtina en 1512 (Museos Vaticanos). Leonardo da Vinci terminó la Mona Lisa alrededor de 1517, después de trabajar en ella durante años; el Louvre fecha la pintura c. 1503–1519, y Britannica la fecha 1503–1519. Vincent van Gogh terminó La noche estrellada en junio de 1889 (MoMA). Andy Warhol terminó las Latas de sopa Campbell en 1962 (MoMA). Banksy pintó Niña con globo en un muro de Londres en 2002 (Christie's)."
     },
     sports: [
       {

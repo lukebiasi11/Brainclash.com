@@ -3706,15 +3706,15 @@ window.CONTENT_ES = {
 
     // 2027-01-02 (draft for Luke).
 {
- "theme": "Famosos puentes se inauguran",
+ "theme": "Pinturas famosas",
  "events": [
-  [null, "Se inaugura el puente de Brooklyn", null],
-  [null, "Se inaugura el Tower Bridge", null],
-  [null, "Se inaugura el puente Golden Gate", null],
-  [null, "Se inaugura el puente de Oresund", null],
-  [null, "Se inaugura el viaducto de Millau", null]
+  [null, "Miguel Ángel termina de pintar el techo de la Capilla Sixtina", null],
+  [null, "Leonardo da Vinci termina la Mona Lisa", null],
+  [null, "Vincent van Gogh termina La noche estrellada", null],
+  [null, "Andy Warhol termina las Latas de sopa Campbell", null],
+  [null, "Banksy pinta Niña con globo en un muro de Londres", null]
  ],
- "explain": "El puente de Brooklyn se inauguró el 24 de mayo de 1883 (ciudad de Nueva York; Wikipedia). El Tower Bridge se inauguró en Londres el 30 de junio de 1894 (Tower Bridge; Wikipedia). El puente Golden Gate se inauguró el 27 de mayo de 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). El puente de Oresund, que une Dinamarca y Suecia, se inauguró el 1 de julio de 2000 (Oresundsbron). El viaducto de Millau se inauguró en Francia el 16 de diciembre de 2004 (Wikipedia). La inauguración del puente de la bahía de Sídney ya fue un evento de Time Warp el 20 de noviembre, así que no se repite aquí."
+ "explain": "Miguel Ángel terminó de pintar el techo de la Capilla Sixtina en 1512 (Museos Vaticanos). Leonardo da Vinci terminó la Mona Lisa alrededor de 1517, después de trabajar en ella durante años; el Louvre fecha la pintura c. 1503–1519, y Britannica la fecha 1503–1519. Vincent van Gogh terminó La noche estrellada en junio de 1889 (MoMA). Andy Warhol terminó las Latas de sopa Campbell en 1962 (MoMA). Banksy pintó Niña con globo en un muro de Londres en 2002 (Christie's)."
 }
   ], "sports": [
   null,

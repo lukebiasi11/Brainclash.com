@@ -4143,19 +4143,19 @@ window.CONTENT = {
 }
 ,
 
-    // 2027-01-02 draft for Luke: Time Warp, theme "Famous bridges open". Display order is pinned: Oresund, Brooklyn, Millau, Tower Bridge, Golden Gate.
+    // 2027-01-02 draft for Luke: Time Warp, theme "Famous paintings". Display order is pinned: Girl with Balloon, Mona Lisa, Soup Cans, Sistine Chapel ceiling, Starry Night.
 {
  "type": "timeline",
- "theme": "Famous bridges open",
- "show": [3, 0, 4, 1, 2],
+ "theme": "Famous paintings",
+ "show": [4, 1, 3, 0, 2],
  "events": [
-  ["🌉", "The Brooklyn Bridge opens", 1883],
-  ["🌉", "Tower Bridge opens", 1894],
-  ["🌉", "The Golden Gate Bridge opens", 1937],
-  ["🌉", "The Oresund Bridge opens", 2000],
-  ["🌉", "The Millau Viaduct opens", 2004]
+  ["🎨", "Michelangelo finishes painting the Sistine Chapel ceiling", 1512],
+  ["🖼️", "Leonardo da Vinci finishes the Mona Lisa", 1517],
+  ["🌙", "Vincent van Gogh finishes The Starry Night", 1889],
+  ["🥫", "Andy Warhol finishes Campbell's Soup Cans", 1962],
+  ["🎈", "Banksy paints Girl with Balloon on a London wall", 2002]
  ],
- "explain": "The Brooklyn Bridge opened on May 24, 1883 (New York City; Wikipedia). Tower Bridge opened in London on June 30, 1894 (Tower Bridge; Wikipedia). The Golden Gate Bridge opened on May 27, 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). The Oresund Bridge, linking Denmark and Sweden, opened on July 1, 2000 (Oresundsbron). The Millau Viaduct opened in France on December 16, 2004 (Wikipedia). The Sydney Harbour Bridge opening already ran as a Nov 20 Time Warp event, so it is not reused here."
+ "explain": "Michelangelo finished painting the Sistine Chapel ceiling in 1512 (Vatican Museums). Leonardo da Vinci finished the Mona Lisa around 1517, after working on it for years; the Louvre dates the painting c. 1503–1519, and Britannica dates it 1503–1519. Vincent van Gogh finished The Starry Night in June 1889 (MoMA). Andy Warhol finished Campbell's Soup Cans in 1962 (MoMA). Banksy painted Girl with Balloon on a London wall in 2002 (Christie's)."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -11202,7 +11202,7 @@ window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"c
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
 // 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("Famous New Year's moments"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
-// 2027-01-02 draft for Luke: World Rush (San Diego; Krakow), Time Warp ("Famous bridges open"), Spotlight (soccer red card, Best Picture pick-all, Bob Marley), Word Nerd Unscramble (VOLCANO, DOLPHIN, SPHINX, BREAD, TELESCOPE, CATHEDRAL). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
+// 2027-01-02 draft for Luke: World Rush (San Diego; Krakow), Time Warp ("Famous paintings"), Spotlight (soccer red card, Best Picture pick-all, Bob Marley), Word Nerd Unscramble (VOLCANO, DOLPHIN, SPHINX, BREAD, TELESCOPE, CATHEDRAL). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
 window.DAY_OVERRIDES["2027-01-02"] = {"worldRush":99,"history":100,"sports":98,"wordFlip":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
