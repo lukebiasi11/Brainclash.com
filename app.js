@@ -1528,7 +1528,7 @@ function howtoLines(i, type) {
       ];
     }
     const mode = window.Answers && Answers.anagramMode(key);
-    const scoreLine = mode === "dec22"
+    const scoreLine = mode === "dec22" || mode === "dec27" || mode === "jan01"
       ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points.")
       : mode === "eased"
       ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 80% of the common-word points.")
@@ -1721,7 +1721,7 @@ function introText(id) {
         return tr("Sort {0} words into {1} groups of {2}. Groups are worth {3}. Three wrong guesses ends the round. 90 seconds.", total, groups.length || 4, n, pts);
       })(),
       odd: tr("8 sets of four words — tap the one that doesn't belong. 4 medium (100 pts) then 4 hard (150 pts). 60 seconds."),
-      anag: (window.Answers && Answers.anagramMode(session.key) === "dec22"
+      anag: (window.Answers && (Answers.anagramMode(session.key) === "dec22" || Answers.anagramMode(session.key) === "dec27" || Answers.anagramMode(session.key) === "jan01")
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points. No penalty for wrong guesses.")
         : window.Answers && Answers.anagramMode(session.key) === "eased"
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 80% of the common-word points. No penalty for wrong guesses.")

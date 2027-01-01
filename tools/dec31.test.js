@@ -84,7 +84,7 @@ t("Steve Carell rejects Michael Scott", !!A.checkAnswer("Michael Scott", [set.sp
 
 t("index loads the Thursday draft after the Wednesday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec31.js?v=dec31b") && index.includes("app.js?v=jan01a") && index.includes("think-riddle.js?v=jan01a") && index.includes("eagle-eye.js?v=jan01a") && index.includes("content.js?v=jan01d") && index.includes("memory-match.js?v=dec31b") && index.indexOf("draft-dec31.js") > index.indexOf("draft-dec30.js") && index.indexOf("draft-dec31.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec31.js?v=dec31b") && index.includes("app.js?v=jan01e") && index.includes("think-riddle.js?v=jan01a") && index.includes("eagle-eye.js?v=jan01a") && index.includes("content.js?v=jan01d") && index.includes("memory-match.js?v=dec31b") && index.indexOf("draft-dec31.js") > index.indexOf("draft-dec30.js") && index.indexOf("draft-dec31.js") < index.indexOf("app.js?");
 })(), true);
 t("Wednesday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec30.js?v=dec30b"), true);
 t("live Wednesday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-30"\] = \{"worldRush":96,"history":97,"sports":95,"connections":20\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
