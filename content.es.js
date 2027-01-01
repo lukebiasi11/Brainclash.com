@@ -1095,7 +1095,7 @@ window.CONTENT_ES = {
    "name": "Walt Disney World, Florida, EE. UU."
   },
   {
-   "name": "Teotihuacán, México"
+   "name": "Meteora, Grecia"
   }
  ]
 }

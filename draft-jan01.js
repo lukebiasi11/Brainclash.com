@@ -19,7 +19,7 @@
     worldRush: {
       pins: [
         { name: "Walt Disney World, Florida, USA", lat: 28.41767, lon: -81.58124 },
-        { name: "Teotihuacan, Mexico", lat: 19.69228, lon: -98.84350 }
+        { name: "Meteora, Greece", lat: 39.71667, lon: 21.63333 }
       ]
     },
     history: {
@@ -96,7 +96,7 @@
     worldRush: {
       pins: [
         { name: "Walt Disney World, Florida, EE. UU." },
-        { name: "Teotihuacán, México" }
+        { name: "Meteora, Grecia" }
       ]
     },
     history: {

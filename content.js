@@ -1813,7 +1813,7 @@ window.CONTENT = {
 
 ,
 
-    // 2027-01-01 draft for Luke: Walt Disney World, Florida, USA; Teotihuacan, Mexico.
+    // 2027-01-01 draft for Luke: Walt Disney World, Florida, USA; Meteora, Greece.
 {
  "pins": [
   {
@@ -1822,9 +1822,9 @@ window.CONTENT = {
    "lon": -81.58124
   },
   {
-   "name": "Teotihuacan, Mexico",
-   "lat": 19.69228,
-   "lon": -98.8435
+   "name": "Meteora, Greece",
+   "lat": 39.71667,
+   "lon": 21.63333
   }
  ]
 }
@@ -11121,7 +11121,7 @@ window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"w
 window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
 // 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, Steve Carell), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
-// 2027-01-01 draft for Luke: World Rush (Walt Disney World; Teotihuacan), Time Warp ("New Year traditions take hold"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+// 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("New Year traditions take hold"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

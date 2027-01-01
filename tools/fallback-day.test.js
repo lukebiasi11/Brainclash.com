@@ -272,7 +272,7 @@ t("Jan 2 to Jan 6 Think Fast part 1 never repeats yesterday", (() => { const par
     "The Beijing Summer Olympics open", "All 33 Chilean miners are rescued", "A total solar eclipse crosses the US", "Tom Brady wins a record seventh Super Bowl", "The Thai cave rescue of a boys' soccer team",
     // rejected by Luke
     "A fire destroys the spire of Notre-Dame", "Queen Elizabeth II dies", "A viral meme takes over the internet", "The Ever Given blocks the Suez Canal", "The Titan submersible implodes", "Concorde makes its last flight",
-    "Prince Harry and Meghan Markle step back from royal duties", "Sabrina Carpenter", "Victoria Falls, Zambia",
+    "Prince Harry and Meghan Markle step back from royal duties", "Sabrina Carpenter", "Victoria Falls, Zambia", "Teotihuacan, Mexico",
     // never
     "The Berlin Wall falls", "Lehman Brothers collapses", "Nelson Mandela is freed",
     // already in the Dec 16 draft (PR #227)

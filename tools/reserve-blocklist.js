@@ -39,6 +39,7 @@ const groups = [
   { label: "Harry & Meghan", why: "rejected", terms: ["meghan", "duke of sussex", "duchess of sussex", "prince harry", "principe harry"] },
   { label: "Sabrina Carpenter", why: "rejected", terms: ["sabrina carpenter"] },
   { label: "Victoria Falls", why: "rejected", terms: ["victoria falls", "cataratas victoria"] },
+  { label: "Teotihuacan", why: "rejected", terms: ["teotihuacan", "teotihuacán"] },
   // ---- never ----
   { label: "Berlin Wall", why: "never", terms: ["berlin wall", "muro de berlin"] },
   { label: "Lehman Brothers", why: "never", terms: ["lehman"] },
@@ -66,7 +67,8 @@ const pins = [
   [-25.3444, 131.0369, "Uluru, Australia"],
   [-17.9243, 25.8572, "Victoria Falls, Zambia/Zimbabwe"],
   [38.2527, -85.7585, "Louisville, Kentucky, USA"],
-  [42.6507, 18.0944, "Dubrovnik, Croatia"]
+  [42.6507, 18.0944, "Dubrovnik, Croatia"],
+  [19.69228, -98.8435, "Teotihuacan, Mexico"]
 ];
 // Think Fast part 1 wording already used (normalised by the build).
 const thinkQ = ["I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?"];
