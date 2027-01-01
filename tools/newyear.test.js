@@ -34,7 +34,7 @@ t("canvas ignores the pointer", /#ny-fx\{[^}]*pointer-events:none/.test(css) && 
 t("CSS stops animations for reduced motion", /@media \(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important/.test(css));
 t("gameplay drops confetti", /sceneNow === "game" \|\| sceneNow === "intro"\) return 0/.test(fxSrc));
 t("results keep a confetti fall", /sceneNow === "results"\) return small \? \(eve \? 64 : 72\)/.test(fxSrc));
-t("fireworks launch on New Year's Eve only", /if \(eve && sceneNow !== "game"/.test(fxSrc) && /if \(!eve\) return;/.test(fxSrc) && /!cv \|\| !eve/.test(fxSrc));
+t("Eve fireworks stay bigger than the Day sparkle", /if \(big && eve\)/.test(fxSrc) && /launch\(eve\)/.test(fxSrc) && /!cv \|\| !eve/.test(fxSrc));
 t("canvas ignores the pointer and stays under the page chrome", /#ny-fx\{[^}]*pointer-events:none/.test(css) && /#ny-fx\{[^}]*z-index:3/.test(css));
 t("home body stays transparent so sky effects can show", /html\.newyear body\{background:transparent/.test(css));
 t("no sound", !/Audio|autoplay|\.mp3|\.ogg|speechSynthesis/i.test(js + fxSrc + css));

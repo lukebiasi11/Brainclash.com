@@ -406,7 +406,7 @@
 
     // One canvas: fireworks + confetti, ~30 fps, paused when hidden, never created for reduced motion.
     var cv = null, ctx = null, bits = [], sparks = [], rockets = [], raf = 0, lastT = 0, W = 0, H = 0, sceneNow = last, nextLaunch = 0, skyFlip = 0;
-    var COLORS = eve ? ["#F2C230", "#FF4F8B", "#5CE1FF", "#FFF6E8", "#FF9A3D", "#C9A6FF", "#7CFFB2"] : ["#C99212", "#E23D7A", "#152454", "#E07A2F", "#1F7A4D", "#3D6FD6", "#8A5A00"];
+    var COLORS = eve ? ["#F2C230", "#FF4F8B", "#5CE1FF", "#FFF6E8", "#FF9A3D", "#C9A6FF", "#7CFFB2"] : ["#F2C230", "#FFE27A", "#123A8C", "#FF5A7A", "#1E56C8", "#FFF8EA", "#FF9A3D"];
     function confettiTarget() {
       if (sceneNow === "game" || sceneNow === "intro") return 0;
       var small = (root.innerWidth || 800) < 600;
@@ -435,10 +435,9 @@
       return { x: W * s[0], y: y };
     }
     function launch(big) {
-      if (!eve) return;
       var spot = skySpot();
       rockets.push({ x: spot.x, y: Math.min(H * 0.62, spot.y + H * 0.28), tx: spot.x, ty: spot.y, c: COLORS[skyFlip % 3], life: 0, trail: [] });
-      if (big) {
+      if (big && eve) {
         var a = skySpot(), b = skySpot();
         rockets.push({ x: a.x, y: Math.min(H * 0.66, a.y + H * 0.3), tx: a.x, ty: a.y, c: "#F2C230", life: 0, trail: [] });
         rockets.push({ x: b.x, y: Math.min(H * 0.66, b.y + H * 0.3), tx: b.x, ty: b.y, c: "#FF4F8B", life: 0, trail: [] });
@@ -493,9 +492,9 @@
         }
         return false;
       }
-      if (eve && sceneNow !== "game" && sceneNow !== "intro" && t > nextLaunch) {
-        launch(true);
-        nextLaunch = t + (sceneNow === "home" || sceneNow === "results" ? 720 : 1800);
+      if (sceneNow !== "game" && sceneNow !== "intro" && t > nextLaunch) {
+        launch(eve);
+        nextLaunch = t + (eve ? (sceneNow === "home" || sceneNow === "results" ? 720 : 1800) : (sceneNow === "home" || sceneNow === "results" ? 1400 : 2600));
       }
       for (var i = rockets.length - 1; i >= 0; i--) {
         var r = rockets[i]; r.life += dt * 2.1;
