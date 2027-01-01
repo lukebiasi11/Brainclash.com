@@ -120,6 +120,21 @@ async function ev(c, expr) { const r = await c.send("Runtime.evaluate", { expres
     ok("Eve hat, clock, countdown, hello, champagne", await ev(c, "(()=>{const clock=document.querySelector('.ny-clock'), r=clock&&clock.getBoundingClientRect(); return !!document.querySelector('.ny-hat') && !!clock && r.width>20 && !!document.querySelector('.ny-glasses-hero,.ny-glasses') && /Happy New Year's Eve/.test((document.querySelector('.ny-hello')||{}).textContent||'') && /Midnight in \\d/.test((document.querySelector('.ny-count')||{}).textContent||'');})()"));
     await ev(c, "DGTest.openResults('2026-12-30',[1000,1000,1000,1000,1000])"); await sleep(2800);
     ok("Eve results line", await ev(c, "document.documentElement.dataset.nyScene === 'results' && /sky|firework|Midnight|5,000|Perfect|Flawless|toast|Confetti|countdown|year/i.test(document.querySelector('.final .quip').textContent)"));
+    ok("Eve final score is gold on the midnight card", await ev(c, "(()=>{const b=document.querySelector('.final b'); if(!b) return false; const cs=getComputedStyle(b); const card=getComputedStyle(b.parentElement); return cs.color==='rgb(242, 194, 48)' && card.backgroundColor==='rgb(21, 36, 84)';})()"));
+    await ev(c, "DGTest.categoryCard(1000)"); await sleep(700);
+    ok("Eve section score 1000 is gold, not navy", await ev(c, "(()=>{const b=document.querySelector('.cat-score b'); if(!b) return false; const cs=getComputedStyle(b); return /1,?000/.test(b.textContent) && cs.color==='rgb(242, 194, 48)' && cs.webkitTextFillColor==='rgb(242, 194, 48)';})()"));
+    await close(c);
+
+    c = await open(origin + "/index.html?theme=newyear&dgtest&lang=en", PH);
+    await ev(c, "new Promise(r=>{const t=()=>window.DGTest?r(1):setTimeout(t,40);t();})");
+    await ev(c, "DGTest.categoryCard(1000)"); await sleep(700);
+    ok("Day section score stays gold on the midnight card", await ev(c, "(()=>{const b=document.querySelector('.cat-score b'); return !!b && getComputedStyle(b).color==='rgb(242, 194, 48)';})()"));
+    await close(c);
+
+    c = await open(origin + "/index.html?theme=off&dgtest&lang=en", PH);
+    await ev(c, "new Promise(r=>{const t=()=>window.DGTest?r(1):setTimeout(t,40);t();})");
+    await ev(c, "DGTest.categoryCard(1000)"); await sleep(700);
+    ok("no-theme section score stays the default orange", await ev(c, "(()=>{const b=document.querySelector('.cat-score b'); return !!b && getComputedStyle(b).color==='rgb(232, 88, 42)';})()"));
     await close(c);
 
     c = await open(origin + home, PH, { reduce: true });
