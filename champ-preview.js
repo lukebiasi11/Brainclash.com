@@ -226,20 +226,21 @@
     if (!hero) return;
     const finale = finaleCopy(pageDay());
     if (finale) root.document.body.classList.add("champ-finale");
-    if (!hero.querySelector(".champ-gold-line")) {
-      const line = el("p", { class: "champ-gold-line", text: finale ? finale.line : t("Yesterday's champion · " + displayName(info), "Campeón de ayer · " + displayName(info)) });
+    if (!finale && !hero.querySelector(".champ-gold-line")) {
+      const line = el("p", { class: "champ-gold-line", text: t("Yesterday's champion · " + displayName(info), "Campeón de ayer · " + displayName(info)) });
       const date = hero.querySelector(".date");
       if (date && date.parentNode) date.parentNode.insertBefore(line, date.nextSibling);
       else hero.appendChild(line);
     }
     if (finale && !hero.querySelector(".champ-finale-card")) {
       const card = el("div", { class: "champ-finale-card" }, [
-        el("p", { class: "champ-finale-years", text: finale.years }),
+        el("p", { class: "champ-finale-accent", "aria-hidden": "true", text: "🏆" }),
+        el("p", { class: "champ-finale-win", text: finale.line }),
         el("p", { class: "champ-finale-title", text: finale.title }),
         el("p", { class: "champ-finale-name", text: displayName(info) })
       ]);
-      const line = hero.querySelector(".champ-gold-line");
-      if (line && line.parentNode) line.parentNode.insertBefore(card, line.nextSibling);
+      const date = hero.querySelector(".date");
+      if (date && date.parentNode) date.parentNode.insertBefore(card, date.nextSibling);
       else hero.appendChild(card);
     }
     if (!hero.querySelector(".champ-clash")) {
@@ -323,7 +324,7 @@
     if (!live && idea !== "gold" && !root.document.getElementById("champ-chip")) return false;
     if (idea === "popup") return true;
     if (idea === "banner") return !!root.document.getElementById("champ-banner");
-    if (idea === "gold") return !!root.document.querySelector(".champ-gold-line") && !!root.document.getElementById("champ-clash") && (!finale2026(pageDay()) || !!root.document.querySelector(".champ-finale-card"));
+    if (idea === "gold") return !!root.document.getElementById("champ-clash") && (finale2026(pageDay()) ? !!root.document.querySelector(".champ-finale-card") : !!root.document.querySelector(".champ-gold-line"));
     if (idea === "crown") return !!root.document.getElementById("champ-crown");
     if (idea === "ribbon") return !!root.document.getElementById("champ-ribbon");
     return false;

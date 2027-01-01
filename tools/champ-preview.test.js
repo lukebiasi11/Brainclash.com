@@ -11,7 +11,8 @@ function t(name, ok, detail) {
 }
 
 const index = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-t("index loads the champion script and styles", index.includes("champ-preview.js?v=champ4") && index.includes("champ-preview.css?v=champ4"));
+t("index loads the champion script and styles", index.includes("champ-preview.js?v=champ5") && index.includes("champ-preview.css?v=champ5"));
+t("finale win line is the card headline, not the date pill", (() => { const js = fs.readFileSync(path.join(__dirname, "..", "champ-preview.js"), "utf8"); const css = fs.readFileSync(path.join(__dirname, "..", "champ-preview.css"), "utf8"); return js.includes("champ-finale-win") && !/finale \? finale\.line/.test(js) && /\.champ-finale-win\{[^}]*font:800 26px/.test(css); })());
 t("Jan 1 finale copy is only for the Dec 31 winner day", Champ.finale2026("2027-01-01") === true && Champ.finale2026("2027-01-02") === false && Champ.finale2026("2026-12-31") === false);
 t("English finale lines name the last 2026 Daily Dose", Champ.finaleCopy("2027-01-01").line === "You won the last Daily Dose of 2026!" && Champ.finaleCopy("2027-01-01").title === "Champion of the final Clash of 2026" && Champ.finaleCopy("2026-12-31") === null);
 t("finale copy stays off for every day except Jan 1 2027", ["2026-12-31", "2027-01-02", "2027-12-31"].every(day => Champ.finaleCopy(day) === null));
