@@ -1828,6 +1828,23 @@ window.CONTENT = {
   }
  ]
 }
+,
+
+    // 2027-01-02 draft for Luke: San Diego, USA; Krakow, Poland.
+{
+ "pins": [
+  {
+   "name": "San Diego, USA",
+   "lat": 32.7157,
+   "lon": -117.1647
+  },
+  {
+   "name": "Krakow, Poland",
+   "lat": 50.0617,
+   "lon": 19.9372
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -4124,7 +4141,22 @@ window.CONTENT = {
  ],
  "explain": "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). Euro coins and notes went into circulation on New Year's Day, January 1, 2002 (European Central Bank)."
 }
+,
 
+    // 2027-01-02 draft for Luke: Time Warp, theme "Famous paintings". Display order is pinned: Girl with Balloon, Mona Lisa, Soup Cans, Sistine Chapel ceiling, Starry Night.
+{
+ "type": "timeline",
+ "theme": "Famous paintings",
+ "show": [4, 1, 3, 0, 2],
+ "events": [
+  ["🎨", "Michelangelo finishes painting the Sistine Chapel ceiling", 1512],
+  ["🖼️", "Leonardo da Vinci finishes the Mona Lisa", 1517],
+  ["🌙", "Vincent van Gogh finishes The Starry Night", 1889],
+  ["🥫", "Andy Warhol finishes Campbell's Soup Cans", 1962],
+  ["🎈", "Banksy paints Girl with Balloon on a London wall", 2002]
+ ],
+ "explain": "Michelangelo finished painting the Sistine Chapel ceiling in 1512 (Vatican Museums). Leonardo da Vinci finished the Mona Lisa around 1517, after working on it for years; the Louvre dates the painting c. 1503–1519, and Britannica dates it 1503–1519. Vincent van Gogh finished The Starry Night in June 1889 (MoMA). Andy Warhol finished Campbell's Soup Cans in 1962 (MoMA). Banksy painted Girl with Balloon on a London wall in 2002 (Christie's)."
+}
   ],
   // ---------- 3. SPORTS IQ ----------
   // img = optional image id; visual (emoji) is the fallback
@@ -8567,7 +8599,45 @@ window.CONTENT = {
   "explain": "Elvis Presley recorded \"Hound Dog,\" \"Jailhouse Rock,\" and \"Can't Help Falling in Love.\" \"Like a Prayer\" is by Madonna, and \"Thriller\" and \"Billie Jean\" are by Michael Jackson (Elvis Presley official site; Billboard; Wikipedia)."
  }
 ]
+,
 
+    // 2027-01-02 draft for Luke: Spotlight. Q1 soccer players multiple choice. Q2 Best Picture pick-all. Q3 Bob Marley clue reveal. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "Once a player gets a red card in a soccer match, how many field players are left on that team?",
+  "options": ["9", "10", "11", "12"],
+  "a": 0,
+  "explain": "A sent-off player can't be replaced, so the team is left with 9 field players plus the goalkeeper (IFAB Laws of the Game)."
+ },
+ {
+  "type": "multi",
+  "kind": "movie",
+  "q": "Which of these movies won the Academy Award for Best Picture?",
+  "options": ["Get Out", "The Departed", "Birdman", "The Martian", "Slumdog Millionaire", "No Country for Old Men"],
+  "answers": [1, 4, 5],
+  "hint": {
+   "en": "You can select more than one. Tap every movie that fits, then tap Submit.",
+   "es": "Puedes elegir más de una. Toca cada película que corresponda y luego toca Enviar."
+  },
+  "explain": "The Departed won Best Picture at the 2007 Oscars, No Country for Old Men won at the 2008 Oscars, and Slumdog Millionaire won at the 2009 Oscars. Get Out, Birdman, and The Martian were nominated in other years and did not win Best Picture (Academy of Motion Picture Arts and Sciences)."
+ },
+ {
+  "type": "reveal",
+  "kind": "singer",
+  "prompt": "Name this singer from his career clues.",
+  "clues": [
+   "Born in Nine Mile, Jamaica, in 1945, he later moved to Kingston and formed a group with childhood friends.",
+   "His international breakthrough included the live hit \"No Woman, No Cry.\"",
+   "His 1977 album Exodus includes \"Three Little Birds,\" \"Jamming,\" and \"One Love.\""
+  ],
+  "answer": "Bob Marley",
+  "accept": ["Bob Marley", "Bob Marly", "Bob Marleyy", "Robert Marley", "Robert Nesta Marley", "Nesta Marley", "Bob Marley and the Wailers"],
+  "exactOnly": [],
+  "wrong": ["bob", "marley", "peter tosh", "bunny wailer", "jimmy cliff", "shaggy", "sean paul", "exodus", "three little birds"],
+  "explain": "Bob Marley was born Robert Nesta Marley in Nine Mile, Jamaica, in 1945, formed the Wailers, broke through internationally with the live hit \"No Woman, No Cry,\" and released Exodus in 1977, with \"Three Little Birds,\" \"Jamming,\" and \"One Love\" (Bob Marley official site; Wikipedia)."
+ }
+]
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -8817,6 +8887,15 @@ window.CONTENT = {
   "definition",
   "A prehistoric reptile that lived millions of years ago"
  ]
+],
+    // 2027-01-02 draft for Luke: Unscramble set 18.
+[
+ ["VOLCANO", "definition", "A mountain that can erupt and pour out lava and ash"],
+ ["DOLPHIN", "definition", "A smart sea mammal that breathes air and often leaps beside boats"],
+ ["SPHINX", "definition", "A mythical creature with a lion's body and a human head"],
+ ["BREAD", "definition", "A baked food made from flour, water and yeast, often sliced for sandwiches."],
+ ["TELESCOPE", "definition", "A tube with lenses used to look at distant stars and planets"],
+ ["CATHEDRAL", "definition", "A large important church, often the seat of a bishop"]
 ]
   ],
   wordBridge: [
@@ -11123,6 +11202,8 @@ window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"c
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
 // 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("Famous New Year's moments"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
+// 2027-01-02 draft for Luke: World Rush (San Diego; Krakow), Time Warp ("Famous paintings"), Spotlight (soccer red card, Best Picture pick-all, Bob Marley), Word Nerd Unscramble (VOLCANO, DOLPHIN, SPHINX, BREAD, TELESCOPE, CATHEDRAL). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
+window.DAY_OVERRIDES["2027-01-02"] = {"worldRush":99,"history":100,"sports":98,"wordFlip":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

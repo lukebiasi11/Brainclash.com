@@ -98,7 +98,7 @@ function crowdGuessDay(key) {
 function riddleGameName(key) { return sliceItDay(key) ? "Slice It" : crowdGuessDay(key) ? "Crowd Guess" : ruleBreakerDay(key) ? "Rule Breaker" : memoryMatchDay(key) ? "Memory Match" : reactionTapDay(key) ? "Reaction Tap" : cityStreetDay(key) ? "City Street" : "Brain Teaser"; }
 function thinkCatName(key) {
   if (riddleDay(key)) return "Think Fast";
-  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01") return "Think Fast";
+  if (key === "2026-12-25" || key === "2026-12-26" || key === "2026-12-27" || key === "2026-12-28" || key === "2026-12-29" || key === "2026-12-30" || key === "2026-12-31" || key === "2027-01-01" || key === "2027-01-02") return "Think Fast";
   if (memoryMatchDay(key)) return "Memory Match";
   if (cityStreetDay(key) && !riddleDay(key)) return "City Street";
   if (key && window.ReactionTap && typeof ReactionTap.on === "function" && ReactionTap.on(key)) return "Reaction Tap";
@@ -532,6 +532,8 @@ function baseDailySet(dayKey) {
   applyDraftDec31(dayKey, set);
   // Friday 2027-01-01 draft. Live play reads the pinned set. ?preview=2027-01-01 and admin.html overlay the same draft.
   applyDraftJan01(dayKey, set);
+  // Saturday 2027-01-02 draft. Live play reads the pinned set. ?preview=2027-01-02 and admin.html overlay the same draft.
+  applyDraftJan02(dayKey, set);
   return set;
 }
 function draftDec21On(dayKey) {
@@ -715,6 +717,21 @@ function applyDraftJan01(dayKey, set) {
   set.history = stampDraft(D.en.history, D.es.history, "2027-01-01");
   set.sports = stampDraft(D.en.sports, D.es.sports, "2027-01-01");
   set.anagram = stampDraft(D.en.anagram, null, "2027-01-01");
+  return set;
+}
+function draftJan02On(dayKey) {
+  if (dayKey !== "2027-01-02" || typeof window === "undefined" || !window.DRAFT_JAN02) return false;
+  const search = (typeof location !== "undefined" && location.search) || "";
+  const path = (typeof location !== "undefined" && location.pathname) || "";
+  return /[?&]preview=2027-01-02\b/.test(search) || /admin\.html$/i.test(path);
+}
+function applyDraftJan02(dayKey, set) {
+  if (!draftJan02On(dayKey) || !set) return set;
+  const D = window.DRAFT_JAN02;
+  set.worldRush = stampDraft(D.en.worldRush, D.es.worldRush, "2027-01-02");
+  set.history = stampDraft(D.en.history, D.es.history, "2027-01-02");
+  set.sports = stampDraft(D.en.sports, D.es.sports, "2027-01-02");
+  set.wordFlip = stampDraft(D.en.wordFlip, D.es.wordFlip, "2027-01-02");
   return set;
 }
 // Practice replays a random PAST daily (launch .. yesterday) so it never spoils today
@@ -1620,7 +1637,18 @@ function howtoExample(i) {
   if (id === "flip") {
     const box = h("div", { class: "howto-example", "data-example": "flip" });
     box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
-    box.append(h("p", { class: "howto-example__cap" }, tr("Hint: a citrus fruit. Letters: N M O L E. Answer: LEMON.")));
+    const es = LANG === "es";
+    const hint = es ? "Una fruta cítrica" : "A citrus fruit";
+    const scramble = es ? ["N", "Ó", "M", "I", "L"] : ["M", "O", "L", "N", "E"];
+    const answer = es ? "LIMÓN" : "LEMON";
+    const snap = h("div", { class: "howto-flip", "aria-hidden": "true" });
+    snap.append(h("div", { class: "hint" }, h("span", { class: "badge" }, tr("definition")), " ", hint));
+    const tiles = h("div", { class: "tiles" });
+    scramble.forEach(c => tiles.append(h("button", { class: "tile", type: "button", tabindex: "-1" }, c)));
+    const slots = h("div", { class: "slots right" });
+    answer.split("").forEach(c => slots.append(h("span", { class: "slot on" }, c)));
+    snap.append(tiles, slots);
+    box.append(snap);
     return box;
   }
   if (id === "conn") {
@@ -4108,7 +4136,7 @@ function thinkFastReaction() {
   return runReactionGame(null, 0);
 }
 // Days whose Think Fast is Reaction Tap alone and opens on its directions card.
-function reactionDirectionsDay(key) { return key === "2026-12-18" || key === "2026-12-26"; }
+function reactionDirectionsDay(key) { return key === "2026-12-18" || key === "2026-12-26" || key === "2027-01-02"; }
 function reactionDirectionsCard(start) {
   const body = screen("🧠 " + tr(thinkCatName(session && session.key)), tr("Reaction Tap · {0} pts", 1000));
   const card = h("div", { class: "mm-intro mm-directions rt-directions howto-card", "data-directions": "tap" });
@@ -4277,9 +4305,9 @@ function trackQuiet(pts) {
 }
 const SLOT5_SRC = {
   MemoryMatch: "memory-match.js?v=dec31b",
-  EagleEye: "eagle-eye.js?v=jan01a",
+  EagleEye: "eagle-eye.js?v=jan02a",
   CityStreet: "city-street.js?v=dec29c",
-  ReactionTap: "reaction-tap.js?v=dec26f"
+  ReactionTap: "reaction-tap.js?v=jan02a"
 };
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {

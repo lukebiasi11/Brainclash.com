@@ -1098,6 +1098,14 @@ window.CONTENT_ES = {
    "name": "Meteora, Grecia"
   }
  ]
+},
+
+    // 2027-01-02 (draft for Luke).
+{
+ "pins": [
+  { "name": "San Diego, EE. UU." },
+  { "name": "Cracovia, Polonia" }
+ ]
 }
   ], "history": [
   null,
@@ -3694,6 +3702,19 @@ window.CONTENT_ES = {
   ]
  ],
  "explain": "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). Las monedas y los billetes de euro entraron en circulación el Día de Año Nuevo, el 1 de enero de 2002 (Banco Central Europeo)."
+},
+
+    // 2027-01-02 (draft for Luke).
+{
+ "theme": "Pinturas famosas",
+ "events": [
+  [null, "Miguel Ángel termina de pintar el techo de la Capilla Sixtina", null],
+  [null, "Leonardo da Vinci termina la Mona Lisa", null],
+  [null, "Vincent van Gogh termina La noche estrellada", null],
+  [null, "Andy Warhol termina las Latas de sopa Campbell", null],
+  [null, "Banksy pinta Niña con globo en un muro de Londres", null]
+ ],
+ "explain": "Miguel Ángel terminó de pintar el techo de la Capilla Sixtina en 1512 (Museos Vaticanos). Leonardo da Vinci terminó la Mona Lisa alrededor de 1517, después de trabajar en ella durante años; el Louvre fecha la pintura c. 1503–1519, y Britannica la fecha 1503–1519. Vincent van Gogh terminó La noche estrellada en junio de 1889 (MoMA). Andy Warhol terminó las Latas de sopa Campbell en 1962 (MoMA). Banksy pintó Niña con globo en un muro de Londres en 2002 (Christie's)."
 }
   ], "sports": [
   null,
@@ -7056,6 +7077,33 @@ window.CONTENT_ES = {
   },
   "explain": "Elvis Presley grabó \"Hound Dog\", \"Jailhouse Rock\" y \"Can't Help Falling in Love\". \"Like a Prayer\" es de Madonna, y \"Thriller\" y \"Billie Jean\" son de Michael Jackson (sitio oficial de Elvis Presley; Billboard; Wikipedia)."
  }
+],
+
+    // 2027-01-02 (draft for Luke).
+[
+ {
+  "q": "Cuando un jugador recibe una tarjeta roja en un partido de fútbol, ¿cuántos jugadores de campo le quedan a ese equipo?",
+  "options": ["9", "10", "11", "12"],
+  "explain": "Un jugador expulsado no puede ser sustituido, así que el equipo queda con 9 jugadores de campo más el portero (Reglas de Juego de la IFAB)."
+ },
+ {
+  "q": "¿Cuáles de estas películas ganaron el Óscar a mejor película?",
+  "options": ["Get Out", "The Departed", "Birdman", "The Martian", "Slumdog Millionaire", "No Country for Old Men"],
+  "hint": {
+   "en": "You can select more than one. Tap every movie that fits, then tap Submit.",
+   "es": "Puedes elegir más de una. Toca cada película que corresponda y luego toca Enviar."
+  },
+  "explain": "The Departed ganó el Óscar a mejor película en 2007, No Country for Old Men lo ganó en 2008 y Slumdog Millionaire lo ganó en 2009. Get Out, Birdman y The Martian fueron nominadas en otros años y no ganaron mejor película (Academia de Artes y Ciencias Cinematográficas)."
+ },
+ {
+  "prompt": "Identifica a este cantante por las pistas de su carrera.",
+  "clues": [
+   "Nacido en Nine Mile, Jamaica, en 1945, más tarde se mudó a Kingston y formó un grupo con amigos de la infancia.",
+   "Su salto internacional incluyó el éxito en vivo \"No Woman, No Cry.\"",
+   "Su álbum Exodus, de 1977, incluye \"Three Little Birds\", \"Jamming\" y \"One Love.\""
+  ],
+  "explain": "Bob Marley, nacido Robert Nesta Marley en Nine Mile, Jamaica, en 1945, formó los Wailers, dio el salto internacional con el éxito en vivo \"No Woman, No Cry\" y lanzó Exodus en 1977, con \"Three Little Birds\", \"Jamming\" y \"One Love\" (sitio oficial de Bob Marley; Wikipedia)."
+ }
 ]
   ], "thinkFast": [
   null,
@@ -8137,7 +8185,9 @@ window.CONTENT_ES = {
   [["ANCLA","definition","Gancho pesado que evita que un barco se desplace"],["TERCIOPELO","definition","Tela suave con pelo corto y espeso"],["HALCÓN","definition","Ave de presa rápida, a veces entrenada para cazar"],["MOSAICO","definition","Imagen hecha con pequeñas piezas de azulejo o vidrio de colores"],["CIUDADELA","synonym","Fortaleza; plaza fuerte"],["VENTISCA","definition","Tormenta fuerte de nieve con mucho viento"]]
 ,
   // 2026-12-28 (draft for Luke): Unscramble set 17.
-  [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["DINOSAURIO","definition","Reptil prehistórico que vivió hace millones de años"]]
+  [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["DINOSAURIO","definition","Reptil prehistórico que vivió hace millones de años"]],
+  // 2027-01-02 (draft for Luke): Unscramble set 18.
+  [["VOLCÁN","definition","Una montaña que puede hacer erupción y lanzar lava y ceniza"],["DELFÍN","definition","Mamífero marino inteligente que respira aire y a menudo salta junto a los barcos"],["ESFINGE","definition","Criatura mítica con cuerpo de león y cabeza humana"],["PAN","definition","Alimento horneado hecho con harina, agua y levadura, que suele cortarse en rebanadas para sándwiches."],["TELESCOPIO","definition","Tubo con lentes que sirve para mirar estrellas y planetas lejanos"],["CATEDRAL","definition","Iglesia grande e importante, a menudo sede de un obispo"]]
  ],
  "connections": [
   {
