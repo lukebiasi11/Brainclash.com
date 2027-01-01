@@ -1810,6 +1810,24 @@ window.CONTENT = {
   }
  ]
 }
+
+,
+
+    // 2027-01-01 draft for Luke: Walt Disney World, Florida, USA; Teotihuacan, Mexico.
+{
+ "pins": [
+  {
+   "name": "Walt Disney World, Florida, USA",
+   "lat": 28.41767,
+   "lon": -81.58124
+  },
+  {
+   "name": "Teotihuacan, Mexico",
+   "lat": 19.69228,
+   "lon": -98.8435
+  }
+ ]
+}
   ],
   // ---------- 2. HISTORY TIMELINE ----------
   // Each event: ["emoji", "Event name", year, "image id"] (image id optional; emoji is the fallback)
@@ -4064,6 +4082,49 @@ window.CONTENT = {
  ],
  "explain": "Chubby Checker's \"The Twist\" reached number one in 1960. Village People released \"Y.M.C.A.\" in 1978, and Los del Río released \"Macarena\" in 1993. LMFAO released \"Party Rock Anthem\" in 2011, and Rosé and Bruno Mars released \"APT.\" in 2024."
 }
+,
+
+    // 2027-01-01 draft for Luke: Time Warp, theme "New Year traditions take hold". Display order is pinned: Rose Parade, Rockin' Eve, Gregorian calendar, Times Square ball drop, Auld Lang Syne.
+{
+ "type": "timeline",
+ "theme": "New Year traditions take hold",
+ "show": [
+  2,
+  4,
+  0,
+  3,
+  1
+ ],
+ "events": [
+  [
+   "📅",
+   "Pope Gregory XIII introduces the Gregorian calendar",
+   1582
+  ],
+  [
+   "🎶",
+   "Robert Burns writes the New Year song \"Auld Lang Syne\"",
+   1788
+  ],
+  [
+   "🌹",
+   "The first Tournament of Roses Parade is held in Pasadena",
+   1890
+  ],
+  [
+   "🎉",
+   "The first ball drop is held in Times Square",
+   1907
+  ],
+  [
+   "📺",
+   "New Year's Rockin' Eve premieres on television",
+   1972
+  ]
+ ],
+ "explain": "Pope Gregory XIII introduced the Gregorian calendar in 1582, and it keeps January 1 as New Year's Day (CNN; Wikipedia). Robert Burns wrote \"Auld Lang Syne\" in 1788, the song traditionally sung at midnight on New Year's Eve (CNN; Wikipedia). The first Tournament of Roses Parade was held in Pasadena in 1890 (Tournament of Roses; Wikipedia). The first Times Square ball drop was held on December 31, 1907 (CNN; Wikipedia). New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia)."
+}
+
   ],
   // ---------- 3. SPORTS IQ ----------
   // img = optional image id; visual (emoji) is the fallback
@@ -8438,6 +8499,75 @@ window.CONTENT = {
   "explain": "Steve Carell got his big break as a correspondent on \"The Daily Show.\" He starred as Andy Stitzer in \"The 40-Year-Old Virgin,\" and he played Michael Scott, the boss at Dunder Mifflin, on \"The Office.\""
  }
 ]
+,
+
+    // 2027-01-01 draft for Luke: Spotlight. Q1 Green Bay Packers multiple choice. Q2 actor and character match. Q3 Elvis Presley songs pick-all. Text only, no photo.
+[
+ {
+  "type": "mc",
+  "q": "Which NFL team plays its home games at Lambeau Field?",
+  "options": [
+   "Chicago Bears",
+   "Green Bay Packers",
+   "Detroit Lions",
+   "Minnesota Vikings"
+  ],
+  "a": 1,
+  "explain": "The Green Bay Packers play their home games at Lambeau Field in Green Bay, Wisconsin (Packers.com; NFL)."
+ },
+ {
+  "type": "match",
+  "kind": "actor",
+  "q": "Match each actor to the character they play.",
+  "left": [
+   "Brad Pitt",
+   "Natalie Portman",
+   "Samuel L. Jackson",
+   "Leonardo DiCaprio"
+  ],
+  "right": [
+   "Nina Sayers",
+   "Jordan Belfort",
+   "Tyler Durden",
+   "Jules Winnfield"
+  ],
+  "pairs": [
+   2,
+   0,
+   3,
+   1
+  ],
+  "hint": {
+   "en": "Tap an actor, then the character they play, to pair them.",
+   "es": "Toca a un actor y luego a su personaje para emparejarlos."
+  },
+  "explain": "Brad Pitt played Tyler Durden in Fight Club (1999). Natalie Portman played Nina Sayers in Black Swan (2010). Samuel L. Jackson played Jules Winnfield in Pulp Fiction (1994). Leonardo DiCaprio played Jordan Belfort in The Wolf of Wall Street (2013) (20th Century Fox; Searchlight; Miramax; Paramount; Wikipedia)."
+ },
+ {
+  "type": "multi",
+  "kind": "singer",
+  "q": "Which of these songs did Elvis Presley record?",
+  "options": [
+   "Hound Dog",
+   "Like a Prayer",
+   "Jailhouse Rock",
+   "Thriller",
+   "Can't Help Falling in Love",
+   "Billie Jean"
+  ],
+  "answers": [
+   0,
+   2,
+   4
+  ],
+  "hint": {
+   "en": "You can select more than one. Tap every song that fits, then tap Submit.",
+   "es": "Puedes elegir más de una. Toca cada canción que corresponda y luego toca Enviar."
+  },
+  "explain": "Elvis Presley recorded \"Hound Dog,\" \"Jailhouse Rock,\" and \"Can't Help Falling in Love.\" \"Like a Prayer\" is by Madonna, and \"Thriller\" and \"Billie Jean\" are by Michael Jackson (Elvis Presley official site; Billboard; Wikipedia)."
+ }
+]
+
   ],
   // ---------- 4. WORD CHALLENGE (one game per day, rotating) ----------
   // Word Flip hint types: "definition", "synonym", "antonym", "riddle"
@@ -10991,6 +11121,8 @@ window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"w
 window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
 // 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, Steve Carell), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
+// 2027-01-01 draft for Luke: World Rush (Walt Disney World; Teotihuacan), Time Warp ("New Year traditions take hold"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
 window.FLIP_EXTRA_WORDS = ["CLEATS"];

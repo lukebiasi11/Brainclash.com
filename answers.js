@@ -557,13 +557,15 @@
     if (day === "2026-12-22") return "dec22";
     // Sunday 2026-12-27 draft: same 1,000-at-60%-raw curve as Dec 22 BREATH.
     if (day === "2026-12-27") return "dec27";
+    // Friday 2027-01-01 draft: same 1,000-at-60%-raw curve as Dec 27 THREAD, so CLOSET stays tricky.
+    if (day === "2027-01-01") return "jan01";
     if (typeof day !== "string" || day < ANAGRAM_STRICT_FROM) return "old";
     if (day < ANAGRAM_EASED_FROM) return "strict";
     return "eased";
   }
   function anagramStrict(day) { return anagramMode(day) === "strict"; }
   function anagramScheme(mode) {
-    if (mode === "dec22" || mode === "dec27") return { weights: ANAGRAM_NEW, share: 0.6 };
+    if (mode === "dec22" || mode === "dec27" || mode === "jan01") return { weights: ANAGRAM_NEW, share: 0.6 };
     if (mode === "eased") return { weights: ANAGRAM_NEW, share: 0.8 };
     if (mode === true || mode === "strict") return { weights: ANAGRAM_NEW, share: 0.925 };
     return { weights: ANAGRAM_OLD, share: 0.6 };
@@ -572,7 +574,7 @@
     const n = len | 0;
     if (n < 3) return 0;
     const weights = anagramScheme(mode).weights;
-    if (n >= 7) return mode === true || mode === "strict" || mode === "eased" || mode === "dec22" || mode === "dec27" ? weights[7] : 0;
+    if (n >= 7) return mode === true || mode === "strict" || mode === "eased" || mode === "dec22" || mode === "dec27" || mode === "jan01" ? weights[7] : 0;
     return weights[n] || 0;
   }
   function anagramCommonRaw(words, mode) {

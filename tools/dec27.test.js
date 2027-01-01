@@ -74,7 +74,7 @@ t("Mont Saint-Michel is within 25 km of the Nov 25 pin, so Sunday uses Blue Lago
   return hav(48.6361, -1.5115, 48.64, -1.51) < 25 && set.worldRush.pins[1].name === "Blue Lagoon, Grindavik, Iceland";
 })(), true);
 t("Saturday Reaction Tap directions stay Saturday and Dec 18", /function reactionDirectionsDay\(key\) \{ return key === "2026-12-18" \|\| key === "2026-12-26"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
-t("Friday Path Recall directions stay Friday-only", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
+t("Friday Path Recall directions stay Friday-only", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25" || key === "2027-01-01"; \}/.test(fs.readFileSync(path.join(root, "app.js"), "utf8")), true);
 
 const setEs = liveEs.BCDaily.getDailySet(D);
 t("Spanish live pins, theme, Spotlight, and Memory Match", [setEs.worldRush.pins[0].name, setEs.worldRush.pins[1].name, setEs.history.theme, setEs.history.events.map(e => e[1]).join(" | "), setEs.sports[0].q, setEs.sports[0].options[setEs.sports[0].a], setEs.sports[1].q, setEs.sports[2].prompt, liveEs.ThinkRiddle.on(D), liveEs.EagleEye.on(D), liveEs.MemoryMatch.on(D)].join(" | "), "El Gateway Arch, San Luis, Misuri, EE. UU. | Laguna Azul, Grindavík, Islandia | Cadenas icónicas de comida abren su primer local | In-N-Out Burger abre en Baldwin Park, California | Dunkin' Donuts abre en Quincy, Massachusetts | Taco Bell abre en Downey, California | Wendy's abre en Columbus, Ohio | Chipotle abre en Denver, Colorado | ¿Qué tenista tiene el récord femenino de más títulos individuales del Abierto de Francia? | Chris Evert | ¿Cuáles de estos actores interpretaron el papel principal en una película de Superman de acción real? | Identifica a este cantante por las pistas de su carrera. | false | false | true");
@@ -90,7 +90,7 @@ t("Johnny Cash rejects Cash alone and Willie Nelson", ["Cash", "Willie Nelson", 
 
 t("index loads the Sunday draft after the Saturday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-dec27.js?v=dec27b") && index.includes("app.js?v=dec31c") && index.includes("think-riddle.js?v=dec31b") && index.includes("eagle-eye.js?v=dec31b") && index.includes("content.js?v=dec31b") && index.includes("anagrams.js?v=dec27a") && index.includes("answers.js?v=dec27a") && index.indexOf("draft-dec27.js") > index.indexOf("draft-dec26.js") && index.indexOf("draft-dec27.js") < index.indexOf("app.js?");
+  return index.includes("draft-dec27.js?v=dec27b") && index.includes("app.js?v=jan01a") && index.includes("think-riddle.js?v=jan01a") && index.includes("eagle-eye.js?v=jan01a") && index.includes("content.js?v=jan01a") && index.includes("anagrams.js?v=jan01a") && index.includes("answers.js?v=jan01a") && index.indexOf("draft-dec27.js") > index.indexOf("draft-dec26.js") && index.indexOf("draft-dec27.js") < index.indexOf("app.js?");
 })(), true);
 t("Saturday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec26.js?v=dec26d"), true);
 t("live Saturday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-26"\] = \{"worldRush":92,"history":93,"sports":91,"oddOneOut":18\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
