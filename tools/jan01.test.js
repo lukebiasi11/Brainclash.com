@@ -92,7 +92,7 @@ t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(
 t("live Thursday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-31"\] = \{"worldRush":97,"history":98,"sports":96,"oddOneOut":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
 t("New Year theme files stay on the current tags", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("newyear.css?v=ny6") && index.includes("newyear.js?v=ny6") && index.includes("newyear-fx.js?v=ny6");
+  return index.includes("newyear.css?v=ny7") && index.includes("newyear.js?v=ny6") && index.includes("newyear-fx.js?v=ny6");
 })(), true);
 
 t("Friday pins stay 25 km from previously used pins", (() => {

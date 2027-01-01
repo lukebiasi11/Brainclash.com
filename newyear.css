@@ -48,7 +48,7 @@ html.newyear .cta .btn.primary.big::before{filter:drop-shadow(1px 1px 0 var(--ny
 html.newyear .btn.ghost,html.newyear #countdown,html.newyear .cta p{color:#FFF6E8}
 html.newyear .fine,html.newyear .fine a,html.newyear .site-footer,html.newyear .site-footer a{color:#FFF6E8!important;text-shadow:none}
 html.newyear .muted,html.newyear .game-head .muted,html.newyear .prompt,html.newyear .crumb,html.newyear .runtotal{color:#FFF6E8}
-html.newyear .runtotal b{color:var(--ny-gold)}
+html.newyear .runtotal b{color:#F2C230;-webkit-text-fill-color:#F2C230}
 html.newyear .game-head h2{color:#FFF6E8}
 @keyframes ny-glow{0%,100%{box-shadow:5px 5px 0 #0E1738,0 0 12px 0 rgba(242,194,48,.45)}50%{box-shadow:5px 5px 0 #0E1738,0 0 28px 8px rgba(242,194,48,.85)}}
 html.newyear :is(.visual,.intro,.hint,.wg-intro,.rules,.share,.reveal-clue,.share-card){background:#FFF8EA;color:var(--ny-ink);box-shadow:5px 5px 0 #070B1C,inset 0 0 0 3px rgba(242,194,48,.55)}
@@ -75,12 +75,17 @@ html.newyear .opt{background:#FFF8EA;border:2px solid var(--ny-ink);color:var(--
 html.newyear .opt.right{background:var(--ok-bg);color:#0B4D27;border:2px solid #0E7A3E}
 html.newyear .opt.wrong{background:#FFD9DE;color:#8A0E22}
 html.newyear .cat-score,html.newyear .final,html.newyear .result-modal__card{position:relative;z-index:1;background:#152454;color:#FFF6E8;background-image:linear-gradient(180deg,rgba(242,194,48,.16),rgba(242,194,48,0) 42%);box-shadow:6px 6px 0 #070B1C,inset 0 0 0 3px rgba(242,194,48,.7)}
-html.newyear .cat-score b,html.newyear .final b,html.newyear .result-modal__score{color:var(--ny-gold);-webkit-text-stroke:0;text-shadow:none}
-html.newyear .cat-score small,html.newyear .final small{color:#FFF6E8}
+html.newyear .cat-score b,html.newyear .final b,html.newyear .result-modal__score,html.newyear .cat-score [data-score],html.newyear .final [data-score],html.newyear .result-modal [data-score]{color:#F2C230!important;-webkit-text-fill-color:#F2C230!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+html.newyear .cat-score small,html.newyear .final small,html.newyear .result-modal__of{color:#FFF6E8!important;-webkit-text-fill-color:#FFF6E8}
 html.newyear .quip,html.newyear .final .quip,html.newyear .cat-score .quip,html.newyear .result-modal__quip{color:#FFF6E8;text-shadow:none}
+html.nye .stats b,html.nyday .stats b,html.newyear .sg-total b,html.newyear .sg-v{color:#F2C230!important;-webkit-text-fill-color:#F2C230!important;text-shadow:none}
+html.nye .rv-panel h2{color:#F2C230!important;-webkit-text-fill-color:#F2C230!important}
+html.nye .rv-scores li,html.nye .rv-scores li b,html.nye .rv-scores li span{color:#120B2E!important;-webkit-text-fill-color:#120B2E!important;background-color:#FFF8EA}
+html.nye .share-card pre.ch-bubble,html.nye .ch-bubble{color:#FFF6E8!important;-webkit-text-fill-color:#FFF6E8!important}
+html.nye .ch-bubble .ch-lnk{color:#F2C230!important;-webkit-text-fill-color:#F2C230!important}
 html.newyear .hl,html.nye .wr-prompt .hl,html.nye .prompt .hl{color:#F2C230}
 html.nyday .hl,html.nyday .wr-prompt .hl,html.nyday .prompt .hl{color:#8A5A00}
-html.newyear .sg-total b{color:var(--ny-gold)}
+html.newyear .sg-total b{color:#F2C230;-webkit-text-fill-color:#F2C230}
 html.newyear .intro,html.newyear .wg-intro{position:relative;padding-top:42px}
 html.newyear .intro::before,html.newyear .wg-intro::before{content:"";position:absolute;left:10px;right:10px;top:-8px;height:18px;background:url(assets/newyear/streamer.svg) center/180px 18px no-repeat;pointer-events:none}
 html.nye .intro::before,html.nye .wg-intro::before{height:28px;top:-18px;background:url(assets/newyear/lights.svg) center/120px 28px repeat-x}

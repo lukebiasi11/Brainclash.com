@@ -92,8 +92,14 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
  ["gold on midnight", "#F2C230", "#152454"], ["midnight on gold date", "#152454", "#F2C230"], ["midnight on gold START", "#152454", "#F2C230"],
  ["cream quip on midnight card", "#FFF6E8", "#152454"], ["ink on locked strip", "#3B3F5C", "#E8DDB8"], ["ink on done gold", "#120B2E", "#F2C230"],
  ["midnight on day cream", "#152454", "#F6E7C1"], ["gold-brown on day cream", "#8A5A00", "#F6E7C1"],
- ["bright gold place name on midnight", "#F2C230", "#0E1738"]
+ ["bright gold place name on midnight", "#F2C230", "#0E1738"],
+ ["bright gold score on midnight card", "#F2C230", "#152454"],
+ ["cream score caption on midnight card", "#FFF6E8", "#152454"],
+ ["ink recap score on cream card", "#120B2E", "#FFF8EA"],
+ ["cream share score on navy bubble", "#FFF6E8", "#1F2C7A"]
 ].forEach(([n, a, b]) => t("contrast >= 4.5: " + n, cr(a, b) >= 4.5, cr(a, b).toFixed(2)));
+t("NYE score digits are locked to gold, not navy", /html\.newyear \.cat-score b[\s\S]{0,220}color:#F2C230!important/.test(css) && /html\.nye \.rv-panel h2\{color:#F2C230!important/.test(css) && /html\.nye \.share-card pre\.ch-bubble[\s\S]{0,80}#FFF6E8!important/.test(css));
+t("no-theme score colors stay in style.css", /\.cat-score b,\.final b\{color:var\(--orange\)/.test(read("style.css")));
 
 const files = ["newyear.js", "newyear-fx.js", "newyear.css"].concat(fs.readdirSync(path.join(ROOT, "assets", "newyear")).map(f => "assets/newyear/" + f));
 const hosts = files.flatMap(f => (read(f).match(/https?:\/\/[^\s"')]+/g) || []).filter(u => u !== "http://www.w3.org/2000/svg"));
