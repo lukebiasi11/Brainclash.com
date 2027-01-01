@@ -35,7 +35,8 @@ html.newyear .step{background:#FFF8EA;color:var(--ny-ink)}
 html.newyear .step.next{background:repeating-linear-gradient(-45deg,#FFF6E8 0 11px,#F6E7C1 11px 22px);box-shadow:inset 0 0 0 3px var(--ny-ink)}
 html.newyear .step.locked{background:#E8DDB8}
 html.newyear .step.locked .nm b,html.newyear .step.locked .pts,html.newyear .step .nm b,html.newyear .step .nm small,html.newyear .step .pts{color:#120B2E}
-html.newyear .step.locked .nm b,html.newyear .step.locked .pts{opacity:.82}
+html.newyear .step.locked{background:#FFF8EA;opacity:1;filter:none}
+html.newyear .step.locked .nm b,html.newyear .step.locked .pts,html.newyear .step .ic{opacity:1;color:#120B2E}
 html.newyear .btn:not(.ghost):not(.primary){background:#FFF8EA;color:var(--ny-ink)}
 html.newyear .btn:hover:not(:disabled){border-color:var(--ny-gold)}
 html.newyear .btn.primary{background:var(--ny-gold);color:#152454;box-shadow:5px 5px 0 #0E1738}
@@ -196,10 +197,10 @@ html.nyday .hero .tag b,html.nyday .hero .tag .n{background:#123A8C;color:#FFE27
 html.nyday .hero.small .tag{background:transparent;color:#102044;box-shadow:none}
 html.nyday .date{background:#123A8C;color:#FFE27A;box-shadow:3px 3px 0 #0E2458}
 html.nyday .ny-hello{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:8px 16px;background:#123A8C;color:#FFE27A;border:3px solid #FFE27A;font:800 18px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;box-shadow:4px 4px 0 #0E2458}
-html.nyday .step{background:#FFFDF6;color:#102044;border:2px solid #123A8C;box-shadow:4px 4px 0 rgba(14,36,88,.35)}
-html.nyday .step.next{background:repeating-linear-gradient(-45deg,#FFF8EA 0 11px,#FFE7A3 11px 22px);box-shadow:inset 0 0 0 3px #123A8C,4px 4px 0 rgba(14,36,88,.35)}
-html.nyday .step.locked{background:#FFE7A3;border-color:#123A8C}
-html.nyday .step.locked .nm b,html.nyday .step.locked .pts,html.nyday .step .nm b,html.nyday .step .nm small,html.nyday .step .pts{color:#102044;opacity:1}
+html.nyday .step,html.nyday .step.next,html.nyday .step.locked,html.nyday .step.done{background:#FFFDF6!important;background-color:#FFFDF6!important;background-image:none!important;color:#102044!important;opacity:1!important;filter:none!important;border:2px solid #123A8C!important;box-shadow:4px 4px 0 #0E2458!important}
+html.nyday .step.next{background-image:repeating-linear-gradient(-45deg,#FFFDF6 0 11px,#FFE7A3 11px 22px)!important}
+html.nyday .step.locked{background:#FFF6D8!important;background-color:#FFF6D8!important}
+html.nyday .step .nm b,html.nyday .step .nm small,html.nyday .step .pts,html.nyday .step.locked .nm b,html.nyday .step.locked .pts,html.nyday .step .ic{color:#102044!important;opacity:1!important;-webkit-text-fill-color:#102044}
 html.nyday .btn:not(.ghost):not(.primary){background:#FFFDF6;color:#102044;border-color:#123A8C}
 html.nyday .btn.primary{background:#123A8C;color:#FFE27A;box-shadow:5px 5px 0 #0E2458}
 html.nyday .cta .btn.primary.big,html.nyday .btn.primary.result-modal__share{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 14px,transparent 14px 28px),#F2C230!important;color:#102044!important;border:3px solid #0E2458!important;box-shadow:5px 5px 0 #0E2458!important}
