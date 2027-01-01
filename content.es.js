@@ -3689,11 +3689,11 @@ window.CONTENT_ES = {
   ],
   [
    null,
-   "El mundo recibe el año 2000 entre temores por el Y2K",
+   "Las monedas y los billetes de euro entran en circulación el Día de Año Nuevo",
    null
   ]
  ],
- "explain": "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). La Nochevieja de 1999 al año 2000 estuvo marcada por celebraciones en todo el mundo y por temores al Y2K que en gran medida no se cumplieron (Wikipedia)."
+ "explain": "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). Las monedas y los billetes de euro entraron en circulación el Día de Año Nuevo, el 1 de enero de 2002 (Banco Central Europeo)."
 }
   ], "sports": [
   null,
@@ -7024,21 +7024,21 @@ window.CONTENT_ES = {
   "q": "Relaciona a cada actor con el personaje que interpreta.",
   "left": [
    "Brad Pitt",
-   "Natalie Portman",
    "Samuel L. Jackson",
-   "Jennifer Lawrence"
+   "Anne Hathaway",
+   "Leonardo DiCaprio"
   ],
   "right": [
+   "Benjamin Button",
+   "Andy Sachs",
    "Mace Windu",
-   "Mystique",
-   "Padmé Amidala",
-   "Benjamin Button"
+   "Frank Abagnale Jr."
   ],
   "hint": {
    "en": "Tap an actor, then the character they play, to pair them.",
    "es": "Toca a un actor y luego a su personaje para emparejarlos."
   },
-  "explain": "Brad Pitt interpretó a Benjamin Button en The Curious Case of Benjamin Button (El curioso caso de Benjamin Button, 2008). Natalie Portman interpretó a Padmé Amidala en las películas de la precuela de Star Wars, empezando por The Phantom Menace (La amenaza fantasma, 1999). Samuel L. Jackson interpretó a Mace Windu en esas mismas películas. Jennifer Lawrence interpretó a Mystique en las películas de X-Men, empezando por X-Men: First Class (X-Men: primera generación, 2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
+  "explain": "Brad Pitt interpretó a Benjamin Button en The Curious Case of Benjamin Button (El curioso caso de Benjamin Button, 2008). Samuel L. Jackson interpretó a Mace Windu en las películas de la precuela de Star Wars, empezando por The Phantom Menace (La amenaza fantasma, 1999). Anne Hathaway interpretó a Andy Sachs en The Devil Wears Prada (El diablo viste a la moda, 2006). Leonardo DiCaprio interpretó a Frank Abagnale Jr. en Catch Me If You Can (Atrápame si puedes, 2002) (Paramount; Lucasfilm; 20th Century Fox; DreamWorks; Wikipedia)."
  },
  {
   "q": "¿Cuáles de estas canciones grabó Elvis Presley?",

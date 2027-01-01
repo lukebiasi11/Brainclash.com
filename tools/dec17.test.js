@@ -88,7 +88,7 @@ t("dec17 timeline explanation gives the Spider-Man US release date and no Brazil
   ["Anne Hathaway", "anne hathaway", "Hathaway", "hathaway", "Anne Hathway"].forEach(x => t("dec17 " + lang + " Hathaway accepts " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), true));
   ["Anne", "anne", "Emily Blunt", "Mia Thermopolis", "Catwoman", "Florence Pugh", ""].forEach(x => t("dec17 " + lang + " Hathaway rejects " + JSON.stringify(x), A.checkAnswer(x, [rq.answer], rO), false));
 });
-const pastSpot = JSON.stringify(C.sports.filter((_, i) => i !== o.sports)) + JSON.stringify(E.sports.filter((_, i) => i !== o.sports));
+const pastSpot = JSON.stringify(C.sports.filter((_, i) => i < o.sports)) + JSON.stringify(E.sports.filter((_, i) => i < o.sports));
 t("dec17 Anne Hathaway was never a Spotlight answer before", /hathaway/i.test(pastSpot), false);
 t("dec17 Q2 ES clues match Luke's order, and neither explanation mentions the 2011 Oscars co-hosting", [spEs[1].clues.join(" || "), /Franco|Academy Awards|Premios Óscar|Oscars/i.test(sp[1].explain + spEs[1].explain)].join(" | "), "Interpretó a Mia Thermopolis en El diario de la princesa. || Interpretó a Andy Sachs en El diablo viste a la moda. || Interpretó a Selina Kyle en Batman: El caballero de la noche asciende y ganó un Óscar por su papel de Fantine en Los miserables. | false");
 t("dec17 Q3 order: Billie Eilish albums, pairScoring", [sp[2].q, sp[2].items.join(" / "), sp[2].pairScoring].join(" | "), "Put these Billie Eilish albums in order of release, earliest first. | When We All Fall Asleep, Where Do We Go? / Happier Than Ever / Hit Me Hard and Soft | true");

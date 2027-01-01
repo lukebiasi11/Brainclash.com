@@ -4084,7 +4084,7 @@ window.CONTENT = {
 }
 ,
 
-    // 2027-01-01 draft for Luke: Time Warp, theme "Famous New Year's moments". Display order is pinned: Rockin' Eve, Emancipation Proclamation, Y2K, Ellis Island, Times Square ball drop.
+    // 2027-01-01 draft for Luke: Time Warp, theme "Famous New Year's moments". Display order is pinned: Rockin' Eve, Emancipation Proclamation, euro coins and notes, Ellis Island, Times Square ball drop.
 {
  "type": "timeline",
  "theme": "Famous New Year's moments",
@@ -4117,12 +4117,12 @@ window.CONTENT = {
    1972
   ],
   [
-   "🌐",
-   "The world rings in 2000 amid Y2K fears",
-   2000
+   "💶",
+   "Euro coins and notes go into circulation on New Year's Day",
+   2002
   ]
  ],
- "explain": "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). New Year's Eve 1999 into 2000 was marked by worldwide celebrations and Y2K fears that largely did not come to pass (Wikipedia)."
+ "explain": "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). Euro coins and notes went into circulation on New Year's Day, January 1, 2002 (European Central Bank)."
 }
 
   ],
@@ -8521,27 +8521,27 @@ window.CONTENT = {
   "q": "Match each actor to the character they play.",
   "left": [
    "Brad Pitt",
-   "Natalie Portman",
    "Samuel L. Jackson",
-   "Jennifer Lawrence"
+   "Anne Hathaway",
+   "Leonardo DiCaprio"
   ],
   "right": [
+   "Benjamin Button",
+   "Andy Sachs",
    "Mace Windu",
-   "Mystique",
-   "Padmé Amidala",
-   "Benjamin Button"
+   "Frank Abagnale Jr."
   ],
   "pairs": [
-   3,
-   2,
    0,
-   1
+   2,
+   1,
+   3
   ],
   "hint": {
    "en": "Tap an actor, then the character they play, to pair them.",
    "es": "Toca a un actor y luego a su personaje para emparejarlos."
   },
-  "explain": "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Natalie Portman played Padmé Amidala in the Star Wars prequel films, starting with The Phantom Menace (1999). Samuel L. Jackson played Mace Windu in those same prequel films. Jennifer Lawrence played Mystique in the X-Men films, starting with X-Men: First Class (2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
+  "explain": "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Samuel L. Jackson played Mace Windu in the Star Wars prequel films, starting with The Phantom Menace (1999). Anne Hathaway played Andy Sachs in The Devil Wears Prada (2006). Leonardo DiCaprio played Frank Abagnale Jr. in Catch Me If You Can (2002) (Paramount; Lucasfilm; 20th Century Fox; DreamWorks; Wikipedia)."
  },
  {
   "type": "multi",

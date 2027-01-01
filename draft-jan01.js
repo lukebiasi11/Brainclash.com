@@ -31,9 +31,9 @@
         ["🏝️", "Ellis Island opens on New Year's Day", 1892],
         ["🎉", "The first ball drops in Times Square", 1907],
         ["📺", "Dick Clark's New Year's Rockin' Eve premieres", 1972],
-        ["🌐", "The world rings in 2000 amid Y2K fears", 2000]
+        ["💶", "Euro coins and notes go into circulation on New Year's Day", 2002]
       ],
-      explain: "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). New Year's Eve 1999 into 2000 was marked by worldwide celebrations and Y2K fears that largely did not come to pass (Wikipedia)."
+      explain: "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). Euro coins and notes went into circulation on New Year's Day, January 1, 2002 (European Central Bank)."
     },
     sports: [
       {
@@ -54,19 +54,19 @@
         q: "Match each actor to the character they play.",
         left: [
           "Brad Pitt",
-          "Natalie Portman",
           "Samuel L. Jackson",
-          "Jennifer Lawrence"
+          "Anne Hathaway",
+          "Leonardo DiCaprio"
         ],
         right: [
+          "Benjamin Button",
+          "Andy Sachs",
           "Mace Windu",
-          "Mystique",
-          "Padmé Amidala",
-          "Benjamin Button"
+          "Frank Abagnale Jr."
         ],
-        pairs: [3, 2, 0, 1],
+        pairs: [0, 2, 1, 3],
         hint: HINT_MATCH,
-        explain: "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Natalie Portman played Padmé Amidala in the Star Wars prequel films, starting with The Phantom Menace (1999). Samuel L. Jackson played Mace Windu in those same prequel films. Jennifer Lawrence played Mystique in the X-Men films, starting with X-Men: First Class (2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
+        explain: "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Samuel L. Jackson played Mace Windu in the Star Wars prequel films, starting with The Phantom Menace (1999). Anne Hathaway played Andy Sachs in The Devil Wears Prada (2006). Leonardo DiCaprio played Frank Abagnale Jr. in Catch Me If You Can (2002) (Paramount; Lucasfilm; 20th Century Fox; DreamWorks; Wikipedia)."
       },
       {
         type: "multi",
@@ -106,9 +106,9 @@
         [null, "Ellis Island abre el Día de Año Nuevo", null],
         [null, "Cae por primera vez la bola en Times Square", null],
         [null, "Se estrena Dick Clark's New Year's Rockin' Eve", null],
-        [null, "El mundo recibe el año 2000 entre temores por el Y2K", null]
+        [null, "Las monedas y los billetes de euro entran en circulación el Día de Año Nuevo", null]
       ],
-      explain: "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). La Nochevieja de 1999 al año 2000 estuvo marcada por celebraciones en todo el mundo y por temores al Y2K que en gran medida no se cumplieron (Wikipedia)."
+      explain: "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). Las monedas y los billetes de euro entraron en circulación el Día de Año Nuevo, el 1 de enero de 2002 (Banco Central Europeo)."
     },
     sports: [
       {
@@ -125,18 +125,18 @@
         q: "Relaciona a cada actor con el personaje que interpreta.",
         left: [
           "Brad Pitt",
-          "Natalie Portman",
           "Samuel L. Jackson",
-          "Jennifer Lawrence"
+          "Anne Hathaway",
+          "Leonardo DiCaprio"
         ],
         right: [
+          "Benjamin Button",
+          "Andy Sachs",
           "Mace Windu",
-          "Mystique",
-          "Padmé Amidala",
-          "Benjamin Button"
+          "Frank Abagnale Jr."
         ],
         hint: HINT_MATCH,
-        explain: "Brad Pitt interpretó a Benjamin Button en The Curious Case of Benjamin Button (El curioso caso de Benjamin Button, 2008). Natalie Portman interpretó a Padmé Amidala en las películas de la precuela de Star Wars, empezando por The Phantom Menace (La amenaza fantasma, 1999). Samuel L. Jackson interpretó a Mace Windu en esas mismas películas. Jennifer Lawrence interpretó a Mystique en las películas de X-Men, empezando por X-Men: First Class (X-Men: primera generación, 2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
+        explain: "Brad Pitt interpretó a Benjamin Button en The Curious Case of Benjamin Button (El curioso caso de Benjamin Button, 2008). Samuel L. Jackson interpretó a Mace Windu en las películas de la precuela de Star Wars, empezando por The Phantom Menace (La amenaza fantasma, 1999). Anne Hathaway interpretó a Andy Sachs en The Devil Wears Prada (El diablo viste a la moda, 2006). Leonardo DiCaprio interpretó a Frank Abagnale Jr. en Catch Me If You Can (Atrápame si puedes, 2002) (Paramount; Lucasfilm; 20th Century Fox; DreamWorks; Wikipedia)."
       },
       {
         q: "¿Cuáles de estas canciones grabó Elvis Presley?",
