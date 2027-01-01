@@ -24,16 +24,16 @@
     },
     history: {
       type: "timeline",
-      theme: "New Year traditions take hold",
-      show: [2, 4, 0, 3, 1],
+      theme: "Famous New Year's moments",
+      show: [3, 0, 4, 1, 2],
       events: [
-        ["📅", "Pope Gregory XIII introduces the Gregorian calendar", 1582],
-        ["🎶", "Robert Burns writes the New Year song \"Auld Lang Syne\"", 1788],
-        ["🌹", "The first Tournament of Roses Parade is held in Pasadena", 1890],
-        ["🎉", "The first ball drop is held in Times Square", 1907],
-        ["📺", "New Year's Rockin' Eve premieres on television", 1972]
+        ["📜", "The Emancipation Proclamation takes effect on New Year's Day", 1863],
+        ["🏝️", "Ellis Island opens on New Year's Day", 1892],
+        ["🎉", "The first ball drops in Times Square", 1907],
+        ["📺", "Dick Clark's New Year's Rockin' Eve premieres", 1972],
+        ["🌐", "The world rings in 2000 amid Y2K fears", 2000]
       ],
-      explain: "Pope Gregory XIII introduced the Gregorian calendar in 1582, and it keeps January 1 as New Year's Day (CNN; Wikipedia). Robert Burns wrote \"Auld Lang Syne\" in 1788, the song traditionally sung at midnight on New Year's Eve (CNN; Wikipedia). The first Tournament of Roses Parade was held in Pasadena in 1890 (Tournament of Roses; Wikipedia). The first Times Square ball drop was held on December 31, 1907 (CNN; Wikipedia). New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia)."
+      explain: "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). New Year's Eve 1999 into 2000 was marked by worldwide celebrations and Y2K fears that largely did not come to pass (Wikipedia)."
     },
     sports: [
       {
@@ -56,17 +56,17 @@
           "Brad Pitt",
           "Natalie Portman",
           "Samuel L. Jackson",
-          "Leonardo DiCaprio"
+          "Jennifer Lawrence"
         ],
         right: [
-          "Nina Sayers",
-          "Jordan Belfort",
-          "Tyler Durden",
-          "Jules Winnfield"
+          "Mace Windu",
+          "Mystique",
+          "Padmé Amidala",
+          "Benjamin Button"
         ],
-        pairs: [2, 0, 3, 1],
+        pairs: [3, 2, 0, 1],
         hint: HINT_MATCH,
-        explain: "Brad Pitt played Tyler Durden in Fight Club (1999). Natalie Portman played Nina Sayers in Black Swan (2010). Samuel L. Jackson played Jules Winnfield in Pulp Fiction (1994). Leonardo DiCaprio played Jordan Belfort in The Wolf of Wall Street (2013) (20th Century Fox; Searchlight; Miramax; Paramount; Wikipedia)."
+        explain: "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Natalie Portman played Padmé Amidala in the Star Wars prequel films, starting with The Phantom Menace (1999). Samuel L. Jackson played Mace Windu in those same prequel films. Jennifer Lawrence played Mystique in the X-Men films, starting with X-Men: First Class (2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
       },
       {
         type: "multi",
@@ -100,15 +100,15 @@
       ]
     },
     history: {
-      theme: "Las tradiciones de Año Nuevo se afianzan",
+      theme: "Momentos famosos de Año Nuevo",
       events: [
-        [null, "El papa Gregorio XIII introduce el calendario gregoriano", null],
-        [null, "Robert Burns escribe la canción de Año Nuevo \"Auld Lang Syne\"", null],
-        [null, "Se celebra el primer Desfile de las Rosas en Pasadena", null],
-        [null, "Se celebra la primera bajada de la bola en Times Square", null],
-        [null, "New Year's Rockin' Eve se estrena en televisión", null]
+        [null, "La Proclamación de Emancipación entra en vigor el Día de Año Nuevo", null],
+        [null, "Ellis Island abre el Día de Año Nuevo", null],
+        [null, "Cae por primera vez la bola en Times Square", null],
+        [null, "Se estrena Dick Clark's New Year's Rockin' Eve", null],
+        [null, "El mundo recibe el año 2000 entre temores por el Y2K", null]
       ],
-      explain: "El papa Gregorio XIII introdujo el calendario gregoriano en 1582, y ese calendario mantiene el 1 de enero como Día de Año Nuevo (CNN; Wikipedia). Robert Burns escribió \"Auld Lang Syne\" en 1788, la canción que se canta tradicionalmente a medianoche en Nochevieja (CNN; Wikipedia). El primer Desfile de las Rosas se celebró en Pasadena en 1890 (Tournament of Roses; Wikipedia). La primera bajada de la bola en Times Square se celebró el 31 de diciembre de 1907 (CNN; Wikipedia). New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia)."
+      explain: "La Proclamación de Emancipación entró en vigor el Día de Año Nuevo, el 1 de enero de 1863 (National Archives; Wikipedia). Ellis Island abrió como estación federal de inmigración el 1 de enero de 1892 (National Park Service; Wikipedia). La primera bola de Times Square cayó el 31 de diciembre de 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve se estrenó el 31 de diciembre de 1972 (Wikipedia). La Nochevieja de 1999 al año 2000 estuvo marcada por celebraciones en todo el mundo y por temores al Y2K que en gran medida no se cumplieron (Wikipedia)."
     },
     sports: [
       {
@@ -127,16 +127,16 @@
           "Brad Pitt",
           "Natalie Portman",
           "Samuel L. Jackson",
-          "Leonardo DiCaprio"
+          "Jennifer Lawrence"
         ],
         right: [
-          "Nina Sayers",
-          "Jordan Belfort",
-          "Tyler Durden",
-          "Jules Winnfield"
+          "Mace Windu",
+          "Mystique",
+          "Padmé Amidala",
+          "Benjamin Button"
         ],
         hint: HINT_MATCH,
-        explain: "Brad Pitt interpretó a Tyler Durden en Fight Club (El club de la pelea, 1999). Natalie Portman interpretó a Nina Sayers en Black Swan (El cisne negro, 2010). Samuel L. Jackson interpretó a Jules Winnfield en Pulp Fiction (Tiempos violentos, 1994). Leonardo DiCaprio interpretó a Jordan Belfort en The Wolf of Wall Street (El lobo de Wall Street, 2013) (20th Century Fox; Searchlight; Miramax; Paramount; Wikipedia)."
+        explain: "Brad Pitt interpretó a Benjamin Button en The Curious Case of Benjamin Button (El curioso caso de Benjamin Button, 2008). Natalie Portman interpretó a Padmé Amidala en las películas de la precuela de Star Wars, empezando por The Phantom Menace (La amenaza fantasma, 1999). Samuel L. Jackson interpretó a Mace Windu en esas mismas películas. Jennifer Lawrence interpretó a Mystique en las películas de X-Men, empezando por X-Men: First Class (X-Men: primera generación, 2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
       },
       {
         q: "¿Cuáles de estas canciones grabó Elvis Presley?",

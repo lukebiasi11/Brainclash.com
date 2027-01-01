@@ -4084,45 +4084,45 @@ window.CONTENT = {
 }
 ,
 
-    // 2027-01-01 draft for Luke: Time Warp, theme "New Year traditions take hold". Display order is pinned: Rose Parade, Rockin' Eve, Gregorian calendar, Times Square ball drop, Auld Lang Syne.
+    // 2027-01-01 draft for Luke: Time Warp, theme "Famous New Year's moments". Display order is pinned: Rockin' Eve, Emancipation Proclamation, Y2K, Ellis Island, Times Square ball drop.
 {
  "type": "timeline",
- "theme": "New Year traditions take hold",
+ "theme": "Famous New Year's moments",
  "show": [
-  2,
-  4,
-  0,
   3,
-  1
+  0,
+  4,
+  1,
+  2
  ],
  "events": [
   [
-   "📅",
-   "Pope Gregory XIII introduces the Gregorian calendar",
-   1582
+   "📜",
+   "The Emancipation Proclamation takes effect on New Year's Day",
+   1863
   ],
   [
-   "🎶",
-   "Robert Burns writes the New Year song \"Auld Lang Syne\"",
-   1788
-  ],
-  [
-   "🌹",
-   "The first Tournament of Roses Parade is held in Pasadena",
-   1890
+   "🏝️",
+   "Ellis Island opens on New Year's Day",
+   1892
   ],
   [
    "🎉",
-   "The first ball drop is held in Times Square",
+   "The first ball drops in Times Square",
    1907
   ],
   [
    "📺",
-   "New Year's Rockin' Eve premieres on television",
+   "Dick Clark's New Year's Rockin' Eve premieres",
    1972
+  ],
+  [
+   "🌐",
+   "The world rings in 2000 amid Y2K fears",
+   2000
   ]
  ],
- "explain": "Pope Gregory XIII introduced the Gregorian calendar in 1582, and it keeps January 1 as New Year's Day (CNN; Wikipedia). Robert Burns wrote \"Auld Lang Syne\" in 1788, the song traditionally sung at midnight on New Year's Eve (CNN; Wikipedia). The first Tournament of Roses Parade was held in Pasadena in 1890 (Tournament of Roses; Wikipedia). The first Times Square ball drop was held on December 31, 1907 (CNN; Wikipedia). New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia)."
+ "explain": "The Emancipation Proclamation took effect on New Year's Day, January 1, 1863 (National Archives; Wikipedia). Ellis Island opened as a federal immigration station on January 1, 1892 (National Park Service; Wikipedia). The first Times Square ball dropped on December 31, 1907 (One Times Square; Wikipedia). Dick Clark's New Year's Rockin' Eve premiered on December 31, 1972 (Wikipedia). New Year's Eve 1999 into 2000 was marked by worldwide celebrations and Y2K fears that largely did not come to pass (Wikipedia)."
 }
 
   ],
@@ -8523,25 +8523,25 @@ window.CONTENT = {
    "Brad Pitt",
    "Natalie Portman",
    "Samuel L. Jackson",
-   "Leonardo DiCaprio"
+   "Jennifer Lawrence"
   ],
   "right": [
-   "Nina Sayers",
-   "Jordan Belfort",
-   "Tyler Durden",
-   "Jules Winnfield"
+   "Mace Windu",
+   "Mystique",
+   "Padmé Amidala",
+   "Benjamin Button"
   ],
   "pairs": [
+   3,
    2,
    0,
-   3,
    1
   ],
   "hint": {
    "en": "Tap an actor, then the character they play, to pair them.",
    "es": "Toca a un actor y luego a su personaje para emparejarlos."
   },
-  "explain": "Brad Pitt played Tyler Durden in Fight Club (1999). Natalie Portman played Nina Sayers in Black Swan (2010). Samuel L. Jackson played Jules Winnfield in Pulp Fiction (1994). Leonardo DiCaprio played Jordan Belfort in The Wolf of Wall Street (2013) (20th Century Fox; Searchlight; Miramax; Paramount; Wikipedia)."
+  "explain": "Brad Pitt played Benjamin Button in The Curious Case of Benjamin Button (2008). Natalie Portman played Padmé Amidala in the Star Wars prequel films, starting with The Phantom Menace (1999). Samuel L. Jackson played Mace Windu in those same prequel films. Jennifer Lawrence played Mystique in the X-Men films, starting with X-Men: First Class (2011) (Paramount; Lucasfilm; 20th Century Fox; Wikipedia)."
  },
  {
   "type": "multi",
@@ -11121,7 +11121,7 @@ window.DAY_OVERRIDES["2026-12-29"] = {"worldRush":95,"history":96,"sports":94,"w
 window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"connections":20};
 // 2026-12-31 draft for Luke: World Rush (Napa Valley; Ephesus), Time Warp ("Party songs that filled the dance floor"), Spotlight (Shai Gilgeous-Alexander, The Walking Dead, Steve Carell), Word Nerd Imposter (8 puzzles). Think Fast is Memory Match alone, 1,000, with no riddle (scheduled in memory-match.js).
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
-// 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("New Year traditions take hold"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
+// 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("Famous New Year's moments"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).
