@@ -22,6 +22,7 @@ t("Word Bridge example does not reuse Dec 24 live answers", (() => {
   return !/\b(PAPER|BOARD|BACK|DOWN|CASE|BELL|FISH|YARD|BOW)\b/.test(block);
 })());
 t("every Word Nerd mode has an example", ["bridge", "flip", "conn", "odd", "anag"].every(id => app.includes('data-example": "' + id + '"')));
+t("Unscramble example is a mini in-game snapshot of LEMON", /data-example": "flip"/.test(app) && /class: "howto-flip"/.test(app) && /class: "hint"/.test(app) && /class: "tiles"/.test(app) && /class: "slots right"/.test(app) && /\["M", "O", "L", "N", "E"\]/.test(app) && /"LEMON"/.test(app) && /"LIMÓN"/.test(app) && /\.howto-flip\{/.test(css));
 
 const need = [
   "How to play",
@@ -30,7 +31,7 @@ const need = [
   "SUN + FLOWER = SUNFLOWER. FLOWER + POT = FLOWERPOT.",
   "You get 6 puzzles and 75 seconds. The first 4 are 150 points. The last 2 are 200.",
   "Read the hint, then tap the letters in order to spell the word.",
-  "Hint: a citrus fruit. Letters: N M O L E. Answer: LEMON.",
+  "A citrus fruit",
   "Tap 3 words that belong together, then tap Submit.",
   "Tap {0} words that belong together, then tap Submit.",
   "Find all {0} groups of {1}. The groups are worth {2} points.",
@@ -70,7 +71,7 @@ t("Memory Match directions name the pairs and the two-card tap", /function memor
 t("Slice It, Crowd Guess, and Rule Breaker still open on How to play", /How to play/.test(read("slice-it.js")) && /How to play/.test(read("crowd-guess.js")) && /directionsCard\(\)/.test(app));
 t("howto CSS is present and larger than the old 15px lines", /\.howto-card\{/.test(css) && /\.howto-line\{/.test(css) && /\.howto-example\{/.test(css) && /\.howto-line\{[^}]*font-size:19px/.test(css) && /\.howto-card \.intro1__tag\{[^}]*clamp\(28px/.test(css));
 t("short screens no longer shrink How to play lines to 14px", !/@media \(max-height:700px\)\{\.howto-line\{font-size:14px/.test(css));
-t("cache keys bumped for the larger directions cards", index.includes("app.js?v=jan02a") && index.includes("i18n.js?v=dec31b") && index.includes("style.css?v=dec30a") && index.includes("slice-it.js?v=dec28a") && index.includes("crowd-guess.js?v=dec25g") && index.includes("content.js?v=jan02a") && index.includes("reserve.js?v=dec25o") && !index.includes("app.js?v=dec25f"));
+t("cache keys bumped for the larger directions cards", index.includes("app.js?v=jan02b") && index.includes("i18n.js?v=jan02a") && index.includes("style.css?v=jan02a") && index.includes("slice-it.js?v=dec28a") && index.includes("crowd-guess.js?v=dec25g") && index.includes("content.js?v=jan02b") && index.includes("reserve.js?v=dec25o") && !index.includes("app.js?v=dec25f"));
 t("Clusters directions follow the day's group count", /Find all \{0\} groups of \{1\}\. The groups are worth \{2\} points\./.test(app) && /groups\.length === 3/.test(app));
 t("Friday Path Recall opens on its own directions card", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25" || key === "2027-01-01"; \}/.test(app) && /data-directions": "path"/.test(app) && /pathDirectionsDay\(session\.key\)/.test(app));
 t("Saturday Reaction Tap opens on its own directions card", /function reactionDirectionsDay\(key\) \{ return key === "2026-12-18" \|\| key === "2026-12-26" \|\| key === "2027-01-02"; \}/.test(app) && /data-directions": "tap"/.test(app) && /reactionDirectionsDay\(session\.key\)/.test(app));

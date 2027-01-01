@@ -1637,7 +1637,18 @@ function howtoExample(i) {
   if (id === "flip") {
     const box = h("div", { class: "howto-example", "data-example": "flip" });
     box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
-    box.append(h("p", { class: "howto-example__cap" }, tr("Hint: a citrus fruit. Letters: N M O L E. Answer: LEMON.")));
+    const es = LANG === "es";
+    const hint = es ? "Una fruta cítrica" : "A citrus fruit";
+    const scramble = es ? ["N", "Ó", "M", "I", "L"] : ["M", "O", "L", "N", "E"];
+    const answer = es ? "LIMÓN" : "LEMON";
+    const snap = h("div", { class: "howto-flip", "aria-hidden": "true" });
+    snap.append(h("div", { class: "hint" }, h("span", { class: "badge" }, tr("definition")), " ", hint));
+    const tiles = h("div", { class: "tiles" });
+    scramble.forEach(c => tiles.append(h("button", { class: "tile", type: "button", tabindex: "-1" }, c)));
+    const slots = h("div", { class: "slots right" });
+    answer.split("").forEach(c => slots.append(h("span", { class: "slot on" }, c)));
+    snap.append(tiles, slots);
+    box.append(snap);
     return box;
   }
   if (id === "conn") {

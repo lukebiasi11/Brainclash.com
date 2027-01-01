@@ -1830,18 +1830,18 @@ window.CONTENT = {
 }
 ,
 
-    // 2027-01-02 draft for Luke: San Diego Zoo, San Diego, USA; Pamukkale, Turkey.
+    // 2027-01-02 draft for Luke: San Diego, USA; Krakow, Poland.
 {
  "pins": [
   {
-   "name": "San Diego Zoo, San Diego, USA",
-   "lat": 32.73611,
-   "lon": -117.15139
+   "name": "San Diego, USA",
+   "lat": 32.7157,
+   "lon": -117.1647
   },
   {
-   "name": "Pamukkale, Turkey",
-   "lat": 37.92389,
-   "lon": 29.12333
+   "name": "Krakow, Poland",
+   "lat": 50.0617,
+   "lon": 19.9372
   }
  ]
 }
@@ -4143,19 +4143,19 @@ window.CONTENT = {
 }
 ,
 
-    // 2027-01-02 draft for Luke: Time Warp, theme "Famous museums open their doors". Display order is pinned: Met, Guggenheim, British Museum, MoMA, Louvre.
+    // 2027-01-02 draft for Luke: Time Warp, theme "Famous bridges open". Display order is pinned: Oresund, Brooklyn, Millau, Tower Bridge, Golden Gate.
 {
  "type": "timeline",
- "theme": "Famous museums open their doors",
- "show": [2, 4, 0, 3, 1],
+ "theme": "Famous bridges open",
+ "show": [3, 0, 4, 1, 2],
  "events": [
-  ["🏛️", "The British Museum opens to the public", 1759],
-  ["🖼️", "The Louvre opens as a public museum", 1793],
-  ["🎨", "The Metropolitan Museum of Art opens in New York", 1872],
-  ["🖌️", "The Museum of Modern Art opens in New York", 1929],
-  ["🌀", "The Guggenheim Museum opens in New York", 1959]
+  ["🌉", "The Brooklyn Bridge opens", 1883],
+  ["🌉", "Tower Bridge opens", 1894],
+  ["🌉", "The Golden Gate Bridge opens", 1937],
+  ["🌉", "The Oresund Bridge opens", 2000],
+  ["🌉", "The Millau Viaduct opens", 2004]
  ],
- "explain": "The British Museum opened to the public in London on January 15, 1759 (British Museum). The Louvre opened as a public museum in Paris in 1793 (Louvre). The Metropolitan Museum of Art opened in New York on February 20, 1872 (The Met). The Museum of Modern Art opened in New York on November 7, 1929 (MoMA). The Solomon R. Guggenheim Museum opened in New York on October 21, 1959 (Guggenheim)."
+ "explain": "The Brooklyn Bridge opened on May 24, 1883 (New York City; Wikipedia). Tower Bridge opened in London on June 30, 1894 (Tower Bridge; Wikipedia). The Golden Gate Bridge opened on May 27, 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). The Oresund Bridge, linking Denmark and Sweden, opened on July 1, 2000 (Oresundsbron). The Millau Viaduct opened in France on December 16, 2004 (Wikipedia). The Sydney Harbour Bridge opening already ran as a Nov 20 Time Warp event, so it is not reused here."
 }
   ],
   // ---------- 3. SPORTS IQ ----------
@@ -8605,10 +8605,10 @@ window.CONTENT = {
 [
  {
   "type": "mc",
-  "q": "How many players does a soccer team have on the field at the start of a match, including the goalkeeper?",
+  "q": "Once a player gets a red card in a soccer match, how many field players are left on that team?",
   "options": ["9", "10", "11", "12"],
-  "a": 2,
-  "explain": "A soccer team starts a match with 11 players on the field, including the goalkeeper (IFAB Laws of the Game)."
+  "a": 0,
+  "explain": "A sent-off player can't be replaced, so the team is left with 9 field players plus the goalkeeper (IFAB Laws of the Game)."
  },
  {
   "type": "multi",
@@ -8893,7 +8893,7 @@ window.CONTENT = {
  ["VOLCANO", "definition", "A mountain that can erupt and pour out lava and ash"],
  ["DOLPHIN", "definition", "A smart sea mammal that breathes air and often leaps beside boats"],
  ["SPHINX", "definition", "A mythical creature with a lion's body and a human head"],
- ["LABYRINTH", "synonym", "A maze"],
+ ["BREAD", "definition", "A baked food made from flour, water and yeast, often sliced for sandwiches."],
  ["TELESCOPE", "definition", "A tube with lenses used to look at distant stars and planets"],
  ["CATHEDRAL", "definition", "A large important church, often the seat of a bishop"]
 ]
@@ -11202,7 +11202,7 @@ window.DAY_OVERRIDES["2026-12-30"] = {"worldRush":96,"history":97,"sports":95,"c
 window.DAY_OVERRIDES["2026-12-31"] = {"worldRush":97,"history":98,"sports":96,"oddOneOut":19};
 // 2027-01-01 draft for Luke: World Rush (Walt Disney World; Meteora), Time Warp ("Famous New Year's moments"), Spotlight (Green Bay Packers, actor and character match, Elvis Presley songs), Word Nerd Anagram Rush (CLOSET, set 20; 1,000 at 60% raw). Think Fast is Path Recall alone, 1,000, with no riddle (scheduled in eagle-eye.js).
 window.DAY_OVERRIDES["2027-01-01"] = {"worldRush":98,"history":99,"sports":97,"anagram":20};
-// 2027-01-02 draft for Luke: World Rush (San Diego Zoo; Pamukkale), Time Warp ("Famous museums open their doors"), Spotlight (soccer players, Best Picture pick-all, Bob Marley), Word Nerd Unscramble (VOLCANO, DOLPHIN, SPHINX, LABYRINTH, TELESCOPE, CATHEDRAL). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
+// 2027-01-02 draft for Luke: World Rush (San Diego; Krakow), Time Warp ("Famous bridges open"), Spotlight (soccer red card, Best Picture pick-all, Bob Marley), Word Nerd Unscramble (VOLCANO, DOLPHIN, SPHINX, BREAD, TELESCOPE, CATHEDRAL). Think Fast is Reaction Tap alone, 1,000, with no riddle (scheduled in reaction-tap.js).
 window.DAY_OVERRIDES["2027-01-02"] = {"worldRush":99,"history":100,"sports":98,"wordFlip":18};
 // Extra same-letter dictionary words Unscramble accepts on top of the Anagram Rush word lists (the tiles must still be the exact letters of the answer).
 // CLEATS for CASTLE (Luke, Dec 13).

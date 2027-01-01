@@ -801,7 +801,7 @@
     "It is not a word that blends both meanings.": "No es una palabra que mezcle los dos significados.",
     "Six puzzles, 75 seconds. First 4 are 150 points. Last 2 are 200.": "Seis acertijos, 75 segundos. Los primeros 4 valen 150. Los últimos 2 valen 200.",
     "SUN + FLOWER = SUNFLOWER. FLOWER + POT = FLOWERPOT.": "SUN + FLOWER = SUNFLOWER. FLOWER + POT = FLOWERPOT.",
-    "Hint: a citrus fruit. Letters: N M O L E. Answer: LEMON.": "Pista: una fruta cítrica. Letras: N M O L E. Respuesta: LEMON.",
+    "A citrus fruit": "Una fruta cítrica",
     "Tap 3 words that belong together, then Submit.": "Toca 3 palabras que van juntas y luego Enviar.",
     "Find 3 groups. Groups are worth 300, 300, and 400.": "Encuentra 3 grupos. Los grupos valen 300, 300 y 400.",
     "Three wrong guesses ends the round. 90 seconds.": "Tres errores terminan la ronda. 90 segundos.",

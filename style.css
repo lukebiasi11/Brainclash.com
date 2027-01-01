@@ -2005,6 +2005,12 @@ ol.howto-lines{list-style:decimal}
 .howto-example__cap{margin:8px 0 0;font-size:17px;line-height:1.4;font-weight:800}
 .howto-bridge{margin:0 auto;max-width:100%;flex-wrap:nowrap;font-size:clamp(20px,6vw,30px)}
 .howto-bridge .gap{min-width:4.6em;padding:2px 10px}
+.howto-flip{pointer-events:none;user-select:none;margin:2px auto 0;max-width:100%}
+.howto-flip .hint{margin:0;padding:10px 12px;font-size:15px;line-height:1.35;text-align:left}
+.howto-flip .tiles,.howto-flip .slots{margin:10px 0 0;gap:5px;flex-wrap:nowrap}
+.howto-flip .tile{width:40px;height:44px;font-size:20px;cursor:default}
+.howto-flip .slot{width:34px;height:40px;font-size:20px}
+@media (max-width:360px){.howto-flip .hint{font-size:14px;padding:8px 10px}.howto-flip .tile{width:36px;height:40px;font-size:18px}.howto-flip .slot{width:30px;height:36px;font-size:18px}.howto-flip .tiles,.howto-flip .slots{gap:4px}}
 .howto-card .intro1__chips .wg-chip{font-size:15px;padding:6px 12px}
 .mm-peek-callout{font-size:19px;line-height:1.4;padding:12px 14px}
 .rb-dirs{font-size:20px;line-height:1.45}

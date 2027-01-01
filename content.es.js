@@ -1103,8 +1103,8 @@ window.CONTENT_ES = {
     // 2027-01-02 (draft for Luke).
 {
  "pins": [
-  { "name": "San Diego Zoo, San Diego, EE. UU." },
-  { "name": "Pamukkale, Turquía" }
+  { "name": "San Diego, EE. UU." },
+  { "name": "Cracovia, Polonia" }
  ]
 }
   ], "history": [
@@ -3706,15 +3706,15 @@ window.CONTENT_ES = {
 
     // 2027-01-02 (draft for Luke).
 {
- "theme": "Famosos museos abren sus puertas",
+ "theme": "Famosos puentes se inauguran",
  "events": [
-  [null, "El Museo Británico abre al público", null],
-  [null, "El Louvre abre como museo público", null],
-  [null, "El Museo Metropolitano de Arte abre en Nueva York", null],
-  [null, "El Museo de Arte Moderno abre en Nueva York", null],
-  [null, "El Museo Guggenheim abre en Nueva York", null]
+  [null, "Se inaugura el puente de Brooklyn", null],
+  [null, "Se inaugura el Tower Bridge", null],
+  [null, "Se inaugura el puente Golden Gate", null],
+  [null, "Se inaugura el puente de Oresund", null],
+  [null, "Se inaugura el viaducto de Millau", null]
  ],
- "explain": "El Museo Británico abrió al público en Londres el 15 de enero de 1759 (British Museum). El Louvre abrió como museo público en París en 1793 (Louvre). El Museo Metropolitano de Arte abrió en Nueva York el 20 de febrero de 1872 (The Met). El Museo de Arte Moderno abrió en Nueva York el 7 de noviembre de 1929 (MoMA). El Museo Solomon R. Guggenheim abrió en Nueva York el 21 de octubre de 1959 (Guggenheim)."
+ "explain": "El puente de Brooklyn se inauguró el 24 de mayo de 1883 (ciudad de Nueva York; Wikipedia). El Tower Bridge se inauguró en Londres el 30 de junio de 1894 (Tower Bridge; Wikipedia). El puente Golden Gate se inauguró el 27 de mayo de 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). El puente de Oresund, que une Dinamarca y Suecia, se inauguró el 1 de julio de 2000 (Oresundsbron). El viaducto de Millau se inauguró en Francia el 16 de diciembre de 2004 (Wikipedia). La inauguración del puente de la bahía de Sídney ya fue un evento de Time Warp el 20 de noviembre, así que no se repite aquí."
 }
   ], "sports": [
   null,
@@ -7082,9 +7082,9 @@ window.CONTENT_ES = {
     // 2027-01-02 (draft for Luke).
 [
  {
-  "q": "¿Cuántos jugadores tiene un equipo de fútbol en el campo al inicio del partido, incluido el portero?",
+  "q": "Cuando un jugador recibe una tarjeta roja en un partido de fútbol, ¿cuántos jugadores de campo le quedan a ese equipo?",
   "options": ["9", "10", "11", "12"],
-  "explain": "Un equipo de fútbol empieza el partido con 11 jugadores en el campo, incluido el portero (Reglas de Juego de la IFAB)."
+  "explain": "Un jugador expulsado no puede ser sustituido, así que el equipo queda con 9 jugadores de campo más el portero (Reglas de Juego de la IFAB)."
  },
  {
   "q": "¿Cuáles de estas películas ganaron el Óscar a mejor película?",
@@ -8187,7 +8187,7 @@ window.CONTENT_ES = {
   // 2026-12-28 (draft for Luke): Unscramble set 17.
   [["MELODÍA","synonym","Una tonada; una sucesión de notas musicales"],["FÓSIL","definition","Restos o huellas conservados de un organismo de una era geológica pasada"],["BIS","riddle","El aplauso me hace salir cuando los artistas parecen haber terminado"],["TUNDRA","definition","Región ártica sin árboles donde el suelo bajo la superficie permanece congelado"],["BALCÓN","definition","Plataforma con baranda que sobresale de un piso alto de un edificio"],["DINOSAURIO","definition","Reptil prehistórico que vivió hace millones de años"]],
   // 2027-01-02 (draft for Luke): Unscramble set 18.
-  [["VOLCÁN","definition","Una montaña que puede hacer erupción y lanzar lava y ceniza"],["DELFÍN","definition","Mamífero marino inteligente que respira aire y a menudo salta junto a los barcos"],["ESFINGE","definition","Criatura mítica con cuerpo de león y cabeza humana"],["LABERINTO","synonym","Un dédalo"],["TELESCOPIO","definition","Tubo con lentes que sirve para mirar estrellas y planetas lejanos"],["CATEDRAL","definition","Iglesia grande e importante, a menudo sede de un obispo"]]
+  [["VOLCÁN","definition","Una montaña que puede hacer erupción y lanzar lava y ceniza"],["DELFÍN","definition","Mamífero marino inteligente que respira aire y a menudo salta junto a los barcos"],["ESFINGE","definition","Criatura mítica con cuerpo de león y cabeza humana"],["PAN","definition","Alimento horneado hecho con harina, agua y levadura, que suele cortarse en rebanadas para sándwiches."],["TELESCOPIO","definition","Tubo con lentes que sirve para mirar estrellas y planetas lejanos"],["CATEDRAL","definition","Iglesia grande e importante, a menudo sede de un obispo"]]
  ],
  "connections": [
   {

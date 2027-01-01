@@ -14,30 +14,30 @@
   const en = {
     worldRush: {
       pins: [
-        { name: "San Diego Zoo, San Diego, USA", lat: 32.73611, lon: -117.15139 },
-        { name: "Pamukkale, Turkey", lat: 37.92389, lon: 29.12333 }
+        { name: "San Diego, USA", lat: 32.7157, lon: -117.1647 },
+        { name: "Krakow, Poland", lat: 50.0617, lon: 19.9372 }
       ]
     },
     history: {
       type: "timeline",
-      theme: "Famous museums open their doors",
-      show: [2, 4, 0, 3, 1],
+      theme: "Famous bridges open",
+      show: [3, 0, 4, 1, 2],
       events: [
-        ["🏛️", "The British Museum opens to the public", 1759],
-        ["🖼️", "The Louvre opens as a public museum", 1793],
-        ["🎨", "The Metropolitan Museum of Art opens in New York", 1872],
-        ["🖌️", "The Museum of Modern Art opens in New York", 1929],
-        ["🌀", "The Guggenheim Museum opens in New York", 1959]
+        ["🌉", "The Brooklyn Bridge opens", 1883],
+        ["🌉", "Tower Bridge opens", 1894],
+        ["🌉", "The Golden Gate Bridge opens", 1937],
+        ["🌉", "The Oresund Bridge opens", 2000],
+        ["🌉", "The Millau Viaduct opens", 2004]
       ],
-      explain: "The British Museum opened to the public in London on January 15, 1759 (British Museum). The Louvre opened as a public museum in Paris in 1793 (Louvre). The Metropolitan Museum of Art opened in New York on February 20, 1872 (The Met). The Museum of Modern Art opened in New York on November 7, 1929 (MoMA). The Solomon R. Guggenheim Museum opened in New York on October 21, 1959 (Guggenheim)."
+      explain: "The Brooklyn Bridge opened on May 24, 1883 (New York City; Wikipedia). Tower Bridge opened in London on June 30, 1894 (Tower Bridge; Wikipedia). The Golden Gate Bridge opened on May 27, 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). The Oresund Bridge, linking Denmark and Sweden, opened on July 1, 2000 (Oresundsbron). The Millau Viaduct opened in France on December 16, 2004 (Wikipedia). The Sydney Harbour Bridge opening already ran as a Nov 20 Time Warp event, so it is not reused here."
     },
     sports: [
       {
         type: "mc",
-        q: "How many players does a soccer team have on the field at the start of a match, including the goalkeeper?",
+        q: "Once a player gets a red card in a soccer match, how many field players are left on that team?",
         options: ["9", "10", "11", "12"],
-        a: 2,
-        explain: "A soccer team starts a match with 11 players on the field, including the goalkeeper (IFAB Laws of the Game)."
+        a: 0,
+        explain: "A sent-off player can't be replaced, so the team is left with 9 field players plus the goalkeeper (IFAB Laws of the Game)."
       },
       {
         type: "multi",
@@ -93,7 +93,7 @@
       ["VOLCANO", "definition", "A mountain that can erupt and pour out lava and ash"],
       ["DOLPHIN", "definition", "A smart sea mammal that breathes air and often leaps beside boats"],
       ["SPHINX", "definition", "A mythical creature with a lion's body and a human head"],
-      ["LABYRINTH", "synonym", "A maze"],
+      ["BREAD", "definition", "A baked food made from flour, water and yeast, often sliced for sandwiches."],
       ["TELESCOPE", "definition", "A tube with lenses used to look at distant stars and planets"],
       ["CATHEDRAL", "definition", "A large important church, often the seat of a bishop"]
     ]
@@ -102,26 +102,26 @@
   const es = {
     worldRush: {
       pins: [
-        { name: "San Diego Zoo, San Diego, EE. UU." },
-        { name: "Pamukkale, Turquía" }
+        { name: "San Diego, EE. UU." },
+        { name: "Cracovia, Polonia" }
       ]
     },
     history: {
-      theme: "Famosos museos abren sus puertas",
+      theme: "Famosos puentes se inauguran",
       events: [
-        [null, "El Museo Británico abre al público", null],
-        [null, "El Louvre abre como museo público", null],
-        [null, "El Museo Metropolitano de Arte abre en Nueva York", null],
-        [null, "El Museo de Arte Moderno abre en Nueva York", null],
-        [null, "El Museo Guggenheim abre en Nueva York", null]
+        [null, "Se inaugura el puente de Brooklyn", null],
+        [null, "Se inaugura el Tower Bridge", null],
+        [null, "Se inaugura el puente Golden Gate", null],
+        [null, "Se inaugura el puente de Oresund", null],
+        [null, "Se inaugura el viaducto de Millau", null]
       ],
-      explain: "El Museo Británico abrió al público en Londres el 15 de enero de 1759 (British Museum). El Louvre abrió como museo público en París en 1793 (Louvre). El Museo Metropolitano de Arte abrió en Nueva York el 20 de febrero de 1872 (The Met). El Museo de Arte Moderno abrió en Nueva York el 7 de noviembre de 1929 (MoMA). El Museo Solomon R. Guggenheim abrió en Nueva York el 21 de octubre de 1959 (Guggenheim)."
+      explain: "El puente de Brooklyn se inauguró el 24 de mayo de 1883 (ciudad de Nueva York; Wikipedia). El Tower Bridge se inauguró en Londres el 30 de junio de 1894 (Tower Bridge; Wikipedia). El puente Golden Gate se inauguró el 27 de mayo de 1937 (Golden Gate Bridge Highway and Transportation District; Wikipedia). El puente de Oresund, que une Dinamarca y Suecia, se inauguró el 1 de julio de 2000 (Oresundsbron). El viaducto de Millau se inauguró en Francia el 16 de diciembre de 2004 (Wikipedia). La inauguración del puente de la bahía de Sídney ya fue un evento de Time Warp el 20 de noviembre, así que no se repite aquí."
     },
     sports: [
       {
-        q: "¿Cuántos jugadores tiene un equipo de fútbol en el campo al inicio del partido, incluido el portero?",
+        q: "Cuando un jugador recibe una tarjeta roja en un partido de fútbol, ¿cuántos jugadores de campo le quedan a ese equipo?",
         options: ["9", "10", "11", "12"],
-        explain: "Un equipo de fútbol empieza el partido con 11 jugadores en el campo, incluido el portero (Reglas de Juego de la IFAB)."
+        explain: "Un jugador expulsado no puede ser sustituido, así que el equipo queda con 9 jugadores de campo más el portero (Reglas de Juego de la IFAB)."
       },
       {
         q: "¿Cuáles de estas películas ganaron el Óscar a mejor película?",
@@ -172,7 +172,7 @@
       ["VOLCÁN", "definition", "Una montaña que puede hacer erupción y lanzar lava y ceniza"],
       ["DELFÍN", "definition", "Mamífero marino inteligente que respira aire y a menudo salta junto a los barcos"],
       ["ESFINGE", "definition", "Criatura mítica con cuerpo de león y cabeza humana"],
-      ["LABERINTO", "synonym", "Un dédalo"],
+      ["PAN", "definition", "Alimento horneado hecho con harina, agua y levadura, que suele cortarse en rebanadas para sándwiches."],
       ["TELESCOPIO", "definition", "Tubo con lentes que sirve para mirar estrellas y planetas lejanos"],
       ["CATEDRAL", "definition", "Iglesia grande e importante, a menudo sede de un obispo"]
     ]
