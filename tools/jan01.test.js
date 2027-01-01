@@ -59,6 +59,10 @@ t("Spotlight has no clue reveal and no Which came first", [set.sports.filter(q =
 t("Friday set has no backup pins, Y2K, Selina Kyle, Mystique, Ed Sheeran, BTS, Agassi, Yogi Berra, Breakfast at Tiffany's, or Doctor Strange", /Patagonia|Mount Fuji|Uluru|Yellowstone|Iguazu|Easter Island|Terracotta|Teotihuacan|Y2K|Selina Kyle|Mystique|Portman|Padmé|Padme|Depp|Scissorhands|Cobb|Sheeran|BTS|Agassi|Yogi Berra|Breakfast at Tiffany|Doctor Strange/i.test(JSON.stringify({ pins: set.worldRush.pins, history: set.history, sports: set.sports, anagram: set.anagram })), false);
 t("preview and live Friday content match, with no fallback ids", [JSON.stringify(previewSet.worldRush.pins) === JSON.stringify(set.worldRush.pins), previewSet.history.theme === set.history.theme, previewSet.sports[0].q === set.sports[0].q, previewSet.anagram.letters === set.anagram.letters, !set.worldRush.__rid, !set.history.__rid, !set.sports.__rid, !set.anagram.__rid].join(" | "), "true | true | true | true | true | true | true | true");
 t("live Friday Word Nerd is Anagram Rush CLOSET", [set.wordGame.id, set.anagram.letters, live.DAY_OVERRIDES[D].anagram, set.anagram.common.indexOf("closet") >= 0, set.anagram.valid.indexOf("close") >= 0].join(" | "), "anag | CLOSET | 20 | true | true");
+t("Jan 1 Anagram Rush intro uses the current 10/30/70/150 weights and the 60% curve", (() => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  return [live.Answers.anagramMode(D), live.Answers.anagramPoints(4, "jan01"), live.Answers.anagramPoints(5, "jan01"), live.Answers.anagramPoints(6, "jan01"), /mode === "dec22" \|\| mode === "dec27" \|\| mode === "jan01"/.test(app), /Answers\.anagramMode\(session\.key\) === "jan01"/.test(app)].join(" | ");
+})(), "jan01 | 30 | 70 | 150 | true | true");
 t("CLOSET common words are all valid and a full common set scores 1,000 at the 60% raw target", (() => {
   const A = live.Answers, mode = A.anagramMode(D);
   const raw = A.anagramCommonRaw(set.anagram.common, mode);
@@ -86,7 +90,7 @@ t("Spanish preview matches the live Spanish pins and has no riddle", [previewEs.
 
 t("index loads the Friday draft after the Thursday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-jan01.js?v=jan01d") && index.includes("app.js?v=jan01a") && index.includes("think-riddle.js?v=jan01a") && index.includes("eagle-eye.js?v=jan01a") && index.includes("content.js?v=jan01d") && index.includes("anagrams.js?v=jan01a") && index.indexOf("draft-jan01.js") > index.indexOf("draft-dec31.js") && index.indexOf("draft-jan01.js") < index.indexOf("app.js?");
+  return index.includes("draft-jan01.js?v=jan01d") && index.includes("app.js?v=jan01e") && index.includes("think-riddle.js?v=jan01a") && index.includes("eagle-eye.js?v=jan01a") && index.includes("content.js?v=jan01d") && index.includes("anagrams.js?v=jan01a") && index.indexOf("draft-jan01.js") > index.indexOf("draft-dec31.js") && index.indexOf("draft-jan01.js") < index.indexOf("app.js?");
 })(), true);
 t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec31.js?v=dec31b"), true);
 t("live Thursday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-31"\] = \{"worldRush":97,"history":98,"sports":96,"oddOneOut":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
