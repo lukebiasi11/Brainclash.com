@@ -294,10 +294,12 @@
       range.min = "0";
       range.max = "20";
       range.step = "1";
-      range.value = "0";
+      range.value = String(DEMO.counts[DEMO.target]);
       range.disabled = true;
-      range.setAttribute("aria-label", tr("Example slider starts at 0"));
+      range.setAttribute("aria-label", tr("Example answer"));
+      readout.querySelector(".slider-val").textContent = String(DEMO.counts[DEMO.target]);
       example.append(readout, range);
+      example.append(node("p", "cg-result good", tr("Correct. {0} {1} dots.", String(DEMO.counts[DEMO.target]), colorName)));
       card.append(example);
       body.append(card);
       env.nextBtn(env.actionBar(body), tr("Start →"), () => roundScreen());

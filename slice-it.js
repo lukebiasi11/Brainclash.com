@@ -180,6 +180,7 @@
         card.append(svg);
         const split = splitOf(EXAMPLE.poly, EXAMPLE.a, EXAMPLE.b);
         card.append(node("p", "si-example-cap", tr("Example: this line splits the shape into {0}% and {1}%.", Math.round(split.p1), 100 - Math.round(split.p1))));
+        card.append(node("p", "si-result good", tr("Even split. Full points.")));
         card.append(node("p", "si-dir-line", tr("Drag one straight line across the shape to split it into two equal halves.")));
         card.append(node("p", "si-dir-line", tr("You can move the line as often as you like. Lifting your finger does not lock it in.")));
         card.append(node("p", "si-dir-line", tr("Tap Confirm when the cut looks even.")));

@@ -1545,7 +1545,7 @@ function howtoLines(i, type) {
       ];
     }
     const mode = window.Answers && Answers.anagramMode(key);
-    const scoreLine = mode === "dec22"
+    const scoreLine = mode === "dec22" || mode === "dec27" || mode === "jan01"
       ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points.")
       : mode === "eased"
       ? tr("3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 80% of the common-word points.")
@@ -1623,14 +1623,20 @@ function howtoLines(i, type) {
   ];
 }
 function howtoExample(i) {
+  if (i === 0) return worldExample();
+  if (i === 1) return timeExample();
+  if (i === 2) return spotExample();
+  if (i === 4) return thinkExample();
   if (i !== 3) return null;
   const id = wordGameFor(session.day).id;
   if (id === "bridge") {
     const box = h("div", { class: "howto-example", "data-example": "bridge" });
     box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
-    const row = h("div", { class: "bridge howto-bridge", "aria-hidden": "true" },
-      h("span", {}, "SUN"), h("span", { class: "gap" }, "FLOWER"), h("span", {}, "POT"));
-    box.append(row);
+    const snap = h("div", { class: "howto-snap", "aria-hidden": "true" });
+    snap.append(h("div", { class: "bridge howto-bridge" },
+      h("span", {}, "SUN"), h("span", { class: "gap" }, "?"), h("span", {}, "POT")));
+    snap.append(h("div", { class: "txt right howto-bridge-answer" }, "FLOWER"));
+    box.append(snap);
     box.append(h("p", { class: "howto-example__cap" }, tr("SUN + FLOWER = SUNFLOWER. FLOWER + POT = FLOWERPOT.")));
     return box;
   }
@@ -1654,22 +1660,218 @@ function howtoExample(i) {
   if (id === "conn") {
     const box = h("div", { class: "howto-example", "data-example": "conn" });
     box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    const snap = h("div", { class: "howto-snap", "aria-hidden": "true" });
+    const groupPts = (((session.set.connections || {}).groups || [])[0] || {}).pts || 300;
+    const solved = h("div", { class: "solved" }, h("div", { class: "group g0" }, h("b", {}, (LANG === "es" ? "Colores" : "Colors") + " · " + groupPts), h("span", {}, "RED, BLUE, GREEN")));
+    const grid = h("div", { class: "grid3 howto-grid" });
+    ["RED", "BLUE", "GREEN", "DOG", "CAT", "SUN"].forEach(w => grid.append(h("button", { class: "wtile" + (w === "RED" || w === "BLUE" || w === "GREEN" ? " sel" : ""), type: "button", tabindex: "-1" }, w)));
+    snap.append(solved, grid);
+    box.append(snap);
     box.append(h("p", { class: "howto-example__cap" }, tr("RED, BLUE, GREEN are one group: colors.")));
     return box;
   }
   if (id === "odd") {
     const box = h("div", { class: "howto-example", "data-example": "odd" });
     box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    const snap = h("div", { class: "howto-snap", "aria-hidden": "true" });
+    snap.append(h("p", { class: "prompt howto-prompt" }, tr("Which one doesn't belong?")));
+    const opts = h("div", { class: "options two" });
+    ["APPLE", "PEAR", "CARROT", "BANANA"].forEach(w => opts.append(h("button", { class: "opt" + (w === "CARROT" ? " right" : ""), type: "button", tabindex: "-1" }, w + (w === "CARROT" ? " ✓" : ""))));
+    snap.append(opts);
+    box.append(snap);
     box.append(h("p", { class: "howto-example__cap" }, tr("APPLE, PEAR, CARROT, BANANA. Carrot does not belong.")));
     return box;
   }
   if (id === "anag") {
     const box = h("div", { class: "howto-example", "data-example": "anag" });
     box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+    const snap = h("div", { class: "howto-snap howto-anag", "aria-hidden": "true" });
+    const slots = h("div", { class: "slots" });
+    "PLANET".split("").forEach((c, k) => slots.append(h("span", { class: "slot" + (k < 4 ? " on" : "") }, k < 4 ? c : "")));
+    const tiles = h("div", { class: "tiles" });
+    "PLANET".split("").forEach((c, k) => tiles.append(h("button", { class: "tile" + (k < 4 ? " used" : ""), type: "button", tabindex: "-1" }, c)));
+    snap.append(slots, tiles, h("div", { class: "found" }, h("span", { class: "chip" }, "PLAN +10")));
+    box.append(snap);
     box.append(h("p", { class: "howto-example__cap" }, tr("Letters PLANET can make PLAN, LANE, and PLANET.")));
     return box;
   }
   return null;
+}
+function thinkKind() {
+  const key = session && session.key;
+  if (!key) return null;
+  if (ruleBreakerDay(key)) return "rule";
+  if (sliceItDay(key)) return "slice";
+  if (crowdGuessDay(key)) return "crowd";
+  if (memoryMatchDay(key)) return "memory";
+  if (cityStreetDay(key)) return "city";
+  if (reactionTapDay(key)) return "tap";
+  if (pathRecallDay(key)) return "path";
+  if (eagleDay(key)) return "cups";
+  return null;
+}
+function thinkExample(kind) {
+  kind = kind || thinkKind();
+  if (!kind || kind === "rule" || kind === "slice" || kind === "crowd") return null;
+  const box = h("div", { class: "howto-example", "data-example": kind });
+  box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+  const snap = h("div", { class: "howto-snap howto-snap--" + kind, "aria-hidden": "true" });
+  if (kind === "memory") {
+    snap.append(h("p", { class: "mm-msg good" }, tr("Pair found!")));
+    const grid = h("div", { class: "mm-grid howto-mm" });
+    [["🍎", "matched"], ["🍎", "matched"], ["🌙", "down"], ["⭐", "down"]].forEach(([emoji, state]) => {
+      const card = h("button", { class: "mm-card" + (state === "down" ? "" : " up matched"), type: "button", tabindex: "-1" });
+      const face = h("span", { class: "mm-face" }, h("span", { class: "mm-emoji" }, emoji));
+      card.append(h("span", { class: "mm-inner" }, h("span", { class: "mm-back" }, "⚡"), face));
+      grid.append(card);
+    });
+    snap.append(grid);
+  } else if (kind === "path") {
+    snap.append(h("p", { class: "ee-status" }, tr("Your turn")));
+    const grid = h("div", { class: "pr-grid pr-grid-3 pr-grid-3x4 howto-path" });
+    grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+    for (let i = 0; i < 12; i++) {
+      const cell = h("button", { class: "pr-cell" + (i === 1 || i === 5 ? " ok" : ""), type: "button", tabindex: "-1" }, i === 1 ? "1" : i === 5 ? "2" : "");
+      grid.append(cell);
+    }
+    snap.append(grid);
+  } else if (kind === "tap") {
+    snap.append(h("p", { class: "rt-status" }, tr("Tap the blue circles")));
+    const arena = h("div", { class: "rt-arena howto-tap" });
+    const blue = h("button", { class: "rt-dot rt-yes", type: "button", tabindex: "-1", "data-kind": "good" }, h("span", { class: "rt-dot-vis" }));
+    const red = h("button", { class: "rt-dot", type: "button", tabindex: "-1", "data-kind": "bad" }, h("span", { class: "rt-dot-vis" }));
+    blue.style.left = "18%"; blue.style.top = "22%"; blue.style.width = "64px"; blue.style.height = "64px";
+    red.style.left = "58%"; red.style.top = "38%"; red.style.width = "52px"; red.style.height = "52px";
+    blue.querySelector(".rt-dot-vis").style.width = "48px";
+    blue.querySelector(".rt-dot-vis").style.height = "48px";
+    red.querySelector(".rt-dot-vis").style.width = "40px";
+    red.querySelector(".rt-dot-vis").style.height = "40px";
+    arena.append(blue, red);
+    snap.append(arena);
+  } else if (kind === "city") {
+    snap.append(h("p", { class: "cs-tip" }, tr("Double-tap each difference")));
+    const scenes = h("div", { class: "cs-scenes cs-row howto-city" });
+    const key = session.key;
+    const left = window.CityStreet && CityStreet.drawScene ? CityStreet.drawScene(key, "a") : "";
+    const right = window.CityStreet && CityStreet.drawScene ? CityStreet.drawScene(key, "b") : "";
+    const scene = window.CityStreet && CityStreet.sceneFor ? CityStreet.sceneFor(key) : null;
+    const spot = scene && scene.diffs && scene.diffs[0];
+    const mark = spot ? '<circle cx="' + spot.x + '" cy="' + spot.y + '" r="' + (spot.r || 16) + '" fill="none" stroke="#1F9D55" stroke-width="4"/>' : "";
+    [left, right].forEach(svg => {
+      const fig = h("div", { class: "cs-scene" });
+      if (svg) fig.innerHTML = '<svg viewBox="0 0 320 240" width="100%" aria-hidden="true">' + svg + mark + "</svg>";
+      scenes.append(fig);
+    });
+    snap.append(scenes, h("p", { class: "howto-example__cap" }, tr("A found difference is marked on both pictures.")));
+  } else if (kind === "cups") {
+    snap.append(h("p", { class: "ee-status ok" }, tr("The ball is under this cup")));
+    const row = h("div", { class: "howto-cups" });
+    [0, 1, 2].forEach(n => row.append(h("div", { class: "howto-cup" + (n === 1 ? " on" : "") }, h("span", {}, n === 1 ? "●" : ""))));
+    snap.append(row);
+  }
+  box.append(snap);
+  return box;
+}
+function worldExample() {
+  const es = LANG === "es";
+  const place = es ? "Reikiavik, Islandia" : "Reykjavík, Iceland";
+  const box = h("div", { class: "howto-example", "data-example": "world" });
+  box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+  const snap = h("div", { class: "howto-snap howto-world", "aria-hidden": "true" });
+  snap.append(h("p", { class: "prompt wr-prompt howto-prompt" }, tr("Where is "), h("b", { class: "hl" }, place), tr("?")));
+  const mapEl = h("div", { class: "lmap" });
+  snap.append(h("div", { class: "map-wrap" }, mapEl, h("div", { class: "map-hint" }, tr("Spin to put the ✛ on your guess, then Lock in"))));
+  snap.append(h("button", { class: "btn primary big", type: "button", tabindex: "-1" }, tr("📍 Lock in pin")));
+  snap.append(h("p", { class: "fb ans-pop good" }, tr("{0} km away → +{1}", "18", "450")));
+  box.append(snap);
+  return box;
+}
+function mountHowtoGlobe() {
+  const el = document.querySelector(".howto-world .lmap");
+  if (!el || el.dataset.ready) return;
+  el.dataset.ready = "1";
+  const target = { name: LANG === "es" ? "Reikiavik, Islandia" : "Reykjavík, Iceland", lat: 64.15, lon: -21.94 };
+  const guess = { lat: 64.28, lon: -21.72 };
+  try {
+    const api = window.d3 && window.d3.geoOrthographic && window.topojson && window.WORLD_ATLAS_110M ? globeMap(el, () => {}) : svgMap(el, () => {});
+    const show = () => { if (api && api.reveal) api.reveal(target, guess); };
+    requestAnimationFrame(() => requestAnimationFrame(show));
+    setTimeout(show, 250);
+  } catch (e) {}
+}
+function timeExample() {
+  const es = LANG === "es";
+  const events = es
+    ? [["✉️", "Sale el primer sello postal", "1840"], ["🌐", "Se publica el primer sitio web", "1991"], ["📚", "Nace Wikipedia", "2001"]]
+    : [["✉️", "First postage stamp issued", "1840"], ["🌐", "First website goes live", "1991"], ["📚", "Wikipedia launches", "2001"]];
+  const box = h("div", { class: "howto-example", "data-example": "history" });
+  box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+  const snap = h("div", { class: "howto-snap howto-time", "aria-hidden": "true" });
+  snap.append(h("p", { class: "prompt howto-prompt" }, tr("Drag the cards into order — "), h("b", {}, tr("earliest at top, latest at bottom")), "."));
+  const play = h("div", { class: "timeline" });
+  [1, 2, 0].forEach(i => {
+    const e = events[i];
+    play.append(h("div", { class: "card" }, h("div", { class: "pic" }, e[0]), h("div", { class: "cap" }, e[1]), h("div", { class: "grip", "aria-hidden": "true" }, "⠿")));
+  });
+  snap.append(h("p", { class: "drag-hint" }, tr("☝️ Touch and drag to reorder")), play);
+  snap.append(h("button", { class: "btn primary big", type: "button", tabindex: "-1" }, tr("Lock in order")));
+  const locked = h("div", { class: "timeline locked" });
+  events.forEach(e => locked.append(h("div", { class: "card tw-right" }, h("div", { class: "pic" }, e[0]), h("div", { class: "cap" }, e[1]), h("div", { class: "yr" }, e[2]), h("span", { class: "tw-card-mark", "aria-hidden": "true" }, "✓"))));
+  snap.append(locked, h("p", { class: "tw-answer-sum" }, tr("{0} of {1} in the right spot", "3", "3")));
+  box.append(snap);
+  return box;
+}
+function spotExample() {
+  const es = LANG === "es";
+  const box = h("div", { class: "howto-example", "data-example": "sports" });
+  box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
+  const snap = h("div", { class: "howto-snap howto-spot", "aria-hidden": "true" });
+  const block = (label, node) => {
+    const wrap = h("div", { class: "howto-spot-block" });
+    wrap.append(h("p", { class: "howto-spot-label" }, label), node);
+    return wrap;
+  };
+  const mc = h("div", {});
+  mc.append(h("p", { class: "prompt howto-prompt" }, es ? "¿Qué océano es el más grande?" : "Which ocean is the largest?"));
+  const mcOpts = h("div", { class: "options" });
+  (es ? ["Atlántico", "Pacífico", "Índico", "Ártico"] : ["Atlantic", "Pacific", "Indian", "Arctic"]).forEach((name, i) => mcOpts.append(h("button", { class: "opt" + (i === 1 ? " right" : ""), type: "button", tabindex: "-1" }, name + (i === 1 ? " ✓" : ""))));
+  mc.append(mcOpts);
+  const multi = h("div", {});
+  multi.append(h("p", { class: "prompt howto-prompt" }, es ? "¿Cuáles de estos son planetas?" : "Which of these are planets?"));
+  multi.append(h("p", { class: "drag-hint" }, tr("Tap every correct answer, then tap Submit.")));
+  const multiOpts = h("div", { class: "options multi-options" });
+  [[es ? "Marte" : "Mars", true], [es ? "La Luna" : "The Moon", false], [es ? "Venus" : "Venus", true], [es ? "El Sol" : "The Sun", false]].forEach(([name, ok]) => {
+    multiOpts.append(h("button", { class: "opt multi-opt" + (ok ? " right" : ""), type: "button", tabindex: "-1" },
+      h("span", { class: "multi-box", "aria-hidden": "true" }, ok ? "✓" : ""),
+      h("span", { class: "multi-label" }, name)));
+  });
+  multi.append(multiOpts, h("button", { class: "btn primary", type: "button", tabindex: "-1" }, tr("Submit")));
+  const match = h("div", {});
+  match.append(h("p", { class: "prompt howto-prompt" }, es ? "Empareja cada actor con su personaje." : "Match each actor to the character."));
+  const board = h("div", { class: "match-board" });
+  const left = h("div", { class: "match-col match-left" });
+  const right = h("div", { class: "match-col match-right" });
+  const actors = es ? ["Judy Garland", "Harrison Ford"] : ["Judy Garland", "Harrison Ford"];
+  const roles = es ? ["Dorothy", "Indiana Jones"] : ["Dorothy", "Indiana Jones"];
+  actors.forEach((name, i) => left.append(h("button", { class: "match-chip match-paired", type: "button", tabindex: "-1", style: "--match-c:" + (i ? "#ffe600" : "#00f0ff") }, h("span", { class: "match-num" }, String(i + 1)), h("span", { class: "match-label" }, name))));
+  roles.forEach((name, i) => right.append(h("button", { class: "match-chip match-paired", type: "button", tabindex: "-1", style: "--match-c:" + (i ? "#ffe600" : "#00f0ff") }, h("span", { class: "match-num" }, String(i + 1)), h("span", { class: "match-label" }, name))));
+  board.append(left, right);
+  match.append(board);
+  const reveal = h("div", {});
+  reveal.append(h("p", { class: "prompt howto-prompt" }, es ? "¿Quién es esta persona?" : "Who is this person?"));
+  const clues = h("div", { class: "reveal-clues" });
+  (es
+    ? ["Pista 1 de 2  Pintó la Mona Lisa.", "Pista 2 de 2  También diseñó máquinas voladoras."]
+    : ["Clue 1 of 2  He painted the Mona Lisa.", "Clue 2 of 2  He also designed flying machines."]).forEach(text => clues.append(h("p", { class: "reveal-clue" }, text)));
+  reveal.append(clues, h("div", { class: "txt right howto-bridge-answer" }, es ? "Leonardo da Vinci" : "Leonardo da Vinci"), h("button", { class: "btn clue-btn", type: "button", tabindex: "-1" }, tr("Next clue")));
+  snap.append(
+    block(es ? "Opción múltiple" : "Multiple choice", mc),
+    block(es ? "Elige todas" : "Pick all", multi),
+    block(es ? "Emparejar" : "Match", match),
+    block(es ? "Pistas" : "Clue reveal", reveal)
+  );
+  box.append(snap);
+  return box;
 }
 function introCard(i, type, mode, go) {
   const c = catsFor(session.key)[i];
@@ -1695,6 +1897,7 @@ function introCard(i, type, mode, go) {
       h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, LANG === "es" ? peekText : tr(peekText))), lines);
   }
   body.append(card);
+  if (i === 0) setTimeout(mountHowtoGlobe, 40);
   const bar = actionBar(body);
   const born = performance.now();
   let done = false;
@@ -1749,7 +1952,7 @@ function introText(id) {
         return tr("Sort {0} words into {1} groups of {2}. Groups are worth {3}. Three wrong guesses ends the round. 90 seconds.", total, groups.length || 4, n, pts);
       })(),
       odd: tr("8 sets of four words — tap the one that doesn't belong. 4 medium (100 pts) then 4 hard (150 pts). 60 seconds."),
-      anag: (window.Answers && Answers.anagramMode(session.key) === "dec22"
+      anag: (window.Answers && (Answers.anagramMode(session.key) === "dec22" || Answers.anagramMode(session.key) === "dec27" || Answers.anagramMode(session.key) === "jan01")
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 60% of the common-word points. No penalty for wrong guesses.")
         : window.Answers && Answers.anagramMode(session.key) === "eased"
         ? tr("Make as many 3–6 letter words as you can from 6 letters in 60 seconds. 3 letters = 10, 4 = 30, 5 = 70, 6 = 150. A full 1,000 takes about 80% of the common-word points. No penalty for wrong guesses.")
@@ -4018,6 +4221,7 @@ function pathDirectionsCard(start) {
   const card = h("div", { class: "mm-intro mm-directions howto-card", "data-directions": "path" });
   card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
   card.append(howtoList(how.map(line => es ? line : tr(line)).concat([tr("Up to 1,000 points.")])));
+  card.append(thinkExample("path"));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -4073,6 +4277,7 @@ function cityDirectionsCard(start) {
     tr("You have 45 seconds. Each find is 100 points. Up to 1,000 points."),
     tr("A missed double-tap costs 40 points and 4 seconds. A hint pulses one spot and costs 80 points.")
   ]));
+  card.append(thinkExample("city"));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -4146,6 +4351,7 @@ function reactionDirectionsCard(start) {
     tr("Red circles are decoys. Tapping a red circle costs points."),
     tr("There are 3 rounds, worth up to 1,000 points.")
   ]));
+  card.append(thinkExample("tap"));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -4214,6 +4420,7 @@ function memoryDirectionsCard(start) {
       h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es ? peekText : tr(peekText))));
   }
   card.append(howtoList(memoryHowtoLines(session && session.key)));
+  card.append(thinkExample("memory"));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);

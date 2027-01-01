@@ -55,7 +55,11 @@ html.newyear .game-head h2{color:#FFF6E8}
 html.newyear :is(.visual,.intro,.hint,.wg-intro,.rules,.share,.reveal-clue,.share-card){background:#FFF8EA;color:var(--ny-ink);box-shadow:5px 5px 0 #070B1C,inset 0 0 0 3px rgba(242,194,48,.55)}
 html.newyear :is(.intro,.wg-intro,.hint,.rules,.share,.share-card) :is(p,li,h2,h3,small,span,b){color:var(--ny-ink)}
 html.newyear .hint .badge{color:var(--cream)}
-html.newyear .howto-flip .slot.on,html.newyear .howto-flip .slots.right .slot{color:#0B4D27}
+html.newyear .howto-flip .slot.on,html.newyear .howto-flip .slots.right .slot,html.newyear .howto-anag .slot.on{color:#0B4D27}
+html.newyear .howto-snap .opt,html.newyear .howto-snap .wtile,html.newyear .howto-snap .tile{color:var(--ny-ink)}
+html.newyear .howto-snap .wtile.sel{background:var(--navy,#1F2C7A);color:#FFF6E8}
+html.newyear .howto-bridge .gap,html.newyear .howto-bridge .gap span{color:#FFF6E8}
+html.newyear .howto-snap .pr-cell.ok,html.newyear .howto-snap .pr-cell.ok span{color:#fff}
 html.newyear .intro1__chips .wg-chip,html.newyear .wg-chip{background:var(--ny-night);color:#FFF6E8}
 html.newyear .intro1__chips .wg-chip span,html.newyear .wg-chip span{color:#FFF6E8}
 html.newyear .day-board{position:relative;z-index:1;background:#FFF8EA;color:var(--ny-ink);padding-bottom:18px;
