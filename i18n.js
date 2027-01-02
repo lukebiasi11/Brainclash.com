@@ -753,6 +753,7 @@
     "4 rounds": "4 rondas",
     "⏱ 2.5–3.5 s flash": "⏱ 2.5–3.5 s de destello",
     "Example": "Ejemplo",
+    "Tap to see an example": "Toca para ver un ejemplo",
     "How many {0} dots are there?": "¿Cuántos puntos {0} hay?",
     "Example slider starts at 0": "El control de ejemplo empieza en 0",
     "Example crowd": "Multitud de ejemplo",

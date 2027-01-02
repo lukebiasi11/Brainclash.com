@@ -300,6 +300,23 @@
       readout.querySelector(".slider-val").textContent = String(DEMO.counts[DEMO.target]);
       example.append(readout, range);
       example.append(node("p", "cg-result good", tr("Correct. {0} {1} dots.", String(DEMO.counts[DEMO.target]), colorName)));
+      const panel = node("div", "howto-example__panel");
+      panel.hidden = true;
+      while (example.firstChild) panel.append(example.firstChild);
+      const fold = node("button", "howto-fold");
+      fold.type = "button";
+      fold.setAttribute("aria-expanded", "false");
+      const mark = node("span", "howto-fold__mark", "+");
+      mark.setAttribute("aria-hidden", "true");
+      fold.append(mark, node("span", "howto-fold__label", tr("Tap to see an example")));
+      fold.onclick = () => {
+        const open = fold.getAttribute("aria-expanded") !== "true";
+        fold.setAttribute("aria-expanded", open ? "true" : "false");
+        panel.hidden = !open;
+        example.classList.toggle("is-open", open);
+      };
+      example.classList.add("is-folded");
+      example.append(fold, panel);
       card.append(example);
       body.append(card);
       env.nextBtn(env.actionBar(body), tr("Start →"), () => roundScreen());

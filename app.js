@@ -1623,7 +1623,7 @@ function howtoLines(i, type) {
   ];
 }
 function howtoExample(i) {
-  if (i === 0) return worldExample();
+  if (i === 0) return null;
   if (i === 1) return timeExample();
   if (i === 2) return spotExample();
   if (i === 4) return thinkExample();
@@ -1772,32 +1772,24 @@ function thinkExample(kind) {
   box.append(snap);
   return box;
 }
-function worldExample() {
-  const es = LANG === "es";
-  const place = es ? "Reikiavik, Islandia" : "Reykjavík, Iceland";
-  const box = h("div", { class: "howto-example", "data-example": "world" });
-  box.append(h("p", { class: "howto-example__kicker" }, tr("Example")));
-  const snap = h("div", { class: "howto-snap howto-world", "aria-hidden": "true" });
-  snap.append(h("p", { class: "prompt wr-prompt howto-prompt" }, tr("Where is "), h("b", { class: "hl" }, place), tr("?")));
-  const mapEl = h("div", { class: "lmap" });
-  snap.append(h("div", { class: "map-wrap" }, mapEl, h("div", { class: "map-hint" }, tr("Spin to put the ✛ on your guess, then Lock in"))));
-  snap.append(h("button", { class: "btn primary big", type: "button", tabindex: "-1" }, tr("📍 Lock in pin")));
-  snap.append(h("p", { class: "fb ans-pop good" }, tr("{0} km away → +{1}", "18", "450")));
-  box.append(snap);
-  return box;
-}
-function mountHowtoGlobe() {
-  const el = document.querySelector(".howto-world .lmap");
-  if (!el || el.dataset.ready) return;
-  el.dataset.ready = "1";
-  const target = { name: LANG === "es" ? "Reikiavik, Islandia" : "Reykjavík, Iceland", lat: 64.15, lon: -21.94 };
-  const guess = { lat: 64.28, lon: -21.72 };
-  try {
-    const api = window.d3 && window.d3.geoOrthographic && window.topojson && window.WORLD_ATLAS_110M ? globeMap(el, () => {}) : svgMap(el, () => {});
-    const show = () => { if (api && api.reveal) api.reveal(target, guess); };
-    requestAnimationFrame(() => requestAnimationFrame(show));
-    setTimeout(show, 250);
-  } catch (e) {}
+function foldExample(example) {
+  if (!example || example.dataset.folded) return example;
+  example.dataset.folded = "1";
+  example.classList.add("is-folded");
+  const panel = h("div", { class: "howto-example__panel" });
+  panel.hidden = true;
+  while (example.firstChild) panel.append(example.firstChild);
+  const btn = h("button", { class: "howto-fold", type: "button", "aria-expanded": "false" },
+    h("span", { class: "howto-fold__mark", "aria-hidden": "true" }, "+"),
+    h("span", { class: "howto-fold__label" }, tr("Tap to see an example")));
+  btn.onclick = () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.hidden = !open;
+    example.classList.toggle("is-open", open);
+  };
+  example.append(btn, panel);
+  return example;
 }
 function timeExample() {
   const es = LANG === "es";
@@ -1897,7 +1889,8 @@ function introCard(i, type, mode, go) {
       h("b", {}, tr(MemoryMatch.PEEK_HEAD)), " ", h("b", {}, LANG === "es" ? peekText : tr(peekText))), lines);
   }
   body.append(card);
-  if (i === 0) setTimeout(mountHowtoGlobe, 40);
+  const tall = card.querySelector('.howto-example[data-example="history"], .howto-example[data-example="sports"], .howto-example[data-example="conn"], .howto-example[data-example="memory"], .howto-example[data-example="path"], .howto-example[data-example="city"]');
+  if (tall) foldExample(tall);
   const bar = actionBar(body);
   const born = performance.now();
   let done = false;
@@ -4221,7 +4214,7 @@ function pathDirectionsCard(start) {
   const card = h("div", { class: "mm-intro mm-directions howto-card", "data-directions": "path" });
   card.append(h("p", { class: "intro1__tag" }, tr("How to play")));
   card.append(howtoList(how.map(line => es ? line : tr(line)).concat([tr("Up to 1,000 points.")])));
-  card.append(thinkExample("path"));
+  card.append(foldExample(thinkExample("path")));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -4277,7 +4270,7 @@ function cityDirectionsCard(start) {
     tr("You have 45 seconds. Each find is 100 points. Up to 1,000 points."),
     tr("A missed double-tap costs 40 points and 4 seconds. A hint pulses one spot and costs 80 points.")
   ]));
-  card.append(thinkExample("city"));
+  card.append(foldExample(thinkExample("city")));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -4420,7 +4413,7 @@ function memoryDirectionsCard(start) {
       h("b", {}, es && MM.PEEK_HEAD_ES ? MM.PEEK_HEAD_ES : tr(MM.PEEK_HEAD)), " ", h("b", {}, es ? peekText : tr(peekText))));
   }
   card.append(howtoList(memoryHowtoLines(session && session.key)));
-  card.append(thinkExample("memory"));
+  card.append(foldExample(thinkExample("memory")));
   body.append(card);
   nextBtn(actionBar(body), tr("Start →"), () => { tapShield(400); start(); });
   if (typeof scheduleFit === "function") setTimeout(scheduleFit, 300);
@@ -4698,6 +4691,13 @@ function runRuleBreaker(rplan, riddleEarned) {
     });
     play.append(opts);
     play.append(h("p", { class: "rb-why" }, d.why));
+    const foldBits = [...play.querySelectorAll(".rb-kicker, .rb-examples, .rb-options, .rb-why")];
+    if (foldBits.length) {
+      const box = h("div", { class: "howto-example", "data-example": "rule" });
+      foldBits[0].before(box);
+      foldBits.forEach(n => box.append(n));
+      foldExample(box);
+    }
     body.append(play);
     nextBtn(actionBar(body), tr("Start →"), () => roundScreen());
     setTimeout(scheduleFit, 300);
