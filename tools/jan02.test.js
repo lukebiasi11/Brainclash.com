@@ -93,7 +93,7 @@ t("Bob Marley rejects the first name alone and other singers", ["Bob", "Peter To
 
 t("index loads the Saturday draft after the Friday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-jan02.js?v=jan02c") && index.includes("app.js?v=jan02b") && index.includes("think-riddle.js?v=jan02a") && index.includes("eagle-eye.js?v=jan02a") && index.includes("reaction-tap.js?v=jan02a") && index.includes("content.js?v=jan02c") && index.indexOf("draft-jan02.js") > index.indexOf("draft-jan01.js") && index.indexOf("draft-jan02.js") < index.indexOf("app.js?");
+  return index.includes("draft-jan02.js?v=jan02c") && index.includes("app.js?v=snap1b") && index.includes("think-riddle.js?v=jan02a") && index.includes("eagle-eye.js?v=jan02a") && index.includes("reaction-tap.js?v=jan02a") && index.includes("content.js?v=jan02c") && index.indexOf("draft-jan02.js") > index.indexOf("draft-jan01.js") && index.indexOf("draft-jan02.js") < index.indexOf("app.js?");
 })(), true);
 t("Friday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-jan01.js?v=jan01d"), true);
 t("live Friday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2027-01-01"\] = \{"worldRush":98,"history":99,"sports":97,"anagram":20\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);

@@ -86,13 +86,13 @@ t("Spanish preview matches the live Spanish pins and has no riddle", [previewEs.
 
 t("index loads the Friday draft after the Thursday draft and before the app", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("draft-jan01.js?v=jan01d") && index.includes("app.js?v=jan02b") && index.includes("think-riddle.js?v=jan02a") && index.includes("eagle-eye.js?v=jan02a") && index.includes("content.js?v=jan02c") && index.includes("anagrams.js?v=jan01a") && index.indexOf("draft-jan01.js") > index.indexOf("draft-dec31.js") && index.indexOf("draft-jan01.js") < index.indexOf("app.js?");
+  return index.includes("draft-jan01.js?v=jan01d") && index.includes("app.js?v=snap1b") && index.includes("think-riddle.js?v=jan02a") && index.includes("eagle-eye.js?v=jan02a") && index.includes("content.js?v=jan02c") && index.includes("anagrams.js?v=jan01a") && index.indexOf("draft-jan01.js") > index.indexOf("draft-dec31.js") && index.indexOf("draft-jan01.js") < index.indexOf("app.js?");
 })(), true);
 t("Thursday draft file stays in the page load order", fs.readFileSync(path.join(root, "index.html"), "utf8").includes("draft-dec31.js?v=dec31b"), true);
 t("live Thursday pin lock is unchanged in content.js", /DAY_OVERRIDES\["2026-12-31"\] = \{"worldRush":97,"history":98,"sports":96,"oddOneOut":19\}/.test(fs.readFileSync(path.join(root, "content.js"), "utf8")), true);
 t("New Year theme files stay on the current tags", (() => {
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  return index.includes("newyear.css?v=ny12") && index.includes("newyear.js?v=ny6") && index.includes("newyear-fx.js?v=ny8");
+  return index.includes("newyear.css?v=snap1b") && index.includes("newyear.js?v=ny6") && index.includes("newyear-fx.js?v=ny8");
 })(), true);
 
 t("Friday pins stay 25 km from previously used pins", (() => {

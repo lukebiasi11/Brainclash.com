@@ -2002,15 +2002,58 @@ ol.howto-lines{list-style:decimal}
 .howto-line{margin:0 0 12px;font-size:19px;line-height:1.45;font-weight:700}
 .howto-example{width:100%;margin:8px 0 4px;padding:12px 14px;background:#fff;border:2px solid var(--navy,#1F2C7A);text-align:center}
 .howto-example__kicker{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.howto-fold{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:0;padding:8px 12px;border:2px solid var(--navy,#1F2C7A);border-radius:12px;background:#FFF6E8;color:var(--navy,#1F2C7A);font:800 16px/1.2 var(--body);cursor:pointer}
+.howto-fold__mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy,#1F2C7A);color:#FFF6E8;font-size:22px;font-weight:800;line-height:1;transition:transform .15s}
+.howto-example.is-open .howto-fold__mark,.cg-example.is-open .howto-fold__mark{transform:rotate(45deg)}
+.cg-example.is-folded{max-width:100%}
+.howto-example.is-folded{padding:8px}
+.howto-example__panel[hidden]{display:none}
 .howto-example__cap{margin:8px 0 0;font-size:17px;line-height:1.4;font-weight:800}
 .howto-bridge{margin:0 auto;max-width:100%;flex-wrap:nowrap;font-size:clamp(20px,6vw,30px)}
 .howto-bridge .gap{min-width:4.6em;padding:2px 10px}
-.howto-flip{pointer-events:none;user-select:none;margin:2px auto 0;max-width:100%}
+.howto-snap,.howto-flip{pointer-events:none;user-select:none;margin:2px auto 0;max-width:100%}
 .howto-flip .hint{margin:0;padding:10px 12px;font-size:15px;line-height:1.35;text-align:left}
-.howto-flip .tiles,.howto-flip .slots{margin:10px 0 0;gap:5px;flex-wrap:nowrap}
-.howto-flip .tile{width:40px;height:44px;font-size:20px;cursor:default}
-.howto-flip .slot{width:34px;height:40px;font-size:20px}
-@media (max-width:360px){.howto-flip .hint{font-size:14px;padding:8px 10px}.howto-flip .tile{width:36px;height:40px;font-size:18px}.howto-flip .slot{width:30px;height:36px;font-size:18px}.howto-flip .tiles,.howto-flip .slots{gap:4px}}
+.howto-flip .tiles,.howto-flip .slots,.howto-anag .tiles,.howto-anag .slots{margin:10px 0 0;gap:5px;flex-wrap:nowrap}
+.howto-flip .tile,.howto-anag .tile{width:40px;height:44px;font-size:20px;cursor:default}
+.howto-flip .slot,.howto-anag .slot{width:34px;height:40px;font-size:20px}
+.howto-bridge{margin:4px auto 0}
+.howto-bridge .gap{color:#FFF6E8}
+.howto-bridge-answer{display:inline-block;margin-top:8px;padding:6px 12px;font-weight:800}
+.howto-anag .tile.used{opacity:.72}
+.howto-snap .mm-msg.good{color:#0B4D27;font-weight:800}
+.howto-example{padding:8px 10px}
+.howto-example__cap{font-size:15px}
+.howto-grid{margin-top:8px}
+.howto-grid .wtile{min-height:44px;font-size:13px}
+.howto-prompt{font-size:22px;margin:0 0 8px}
+.howto-snap .options.two{gap:6px}
+.howto-snap .opt{min-height:40px;font-size:14px;padding:6px}
+.howto-mm{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);width:148px;height:148px;margin:6px auto 0}
+.howto-path{width:168px;margin:6px auto 0}
+.howto-path .pr-cell{min-width:0;min-height:0;font-size:16px}
+.howto-tap{position:relative;height:120px;margin:6px auto 0;max-width:240px}
+.howto-city .cs-scene,.howto-city svg{width:148px;height:auto;max-width:48%}
+.howto-world .lmap{height:168px}
+.howto-world .map-wrap{margin:6px 0}
+.howto-world .map-hint{font-size:12px;bottom:8px}
+.howto-world .btn,.howto-time .btn,.howto-spot .btn{margin-top:8px;min-height:40px;font-size:15px;pointer-events:none}
+.howto-time .timeline{margin:6px 0;gap:6px}
+.howto-time .card{padding:6px;cursor:default}
+.howto-time .pic{font-size:22px}
+.howto-time .cap{font-size:14px;line-height:1.25}
+.howto-time .prompt{font-size:16px}
+.howto-spot{display:grid;gap:10px;text-align:left}
+.howto-spot-block{border-top:1px solid #d5dbe8;padding-top:8px}
+.howto-spot-label{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.howto-spot .prompt{font-size:16px;margin:0 0 6px}
+.howto-spot .options{gap:6px}
+.howto-spot .opt{min-height:36px;font-size:13px;padding:6px}
+.howto-spot .match-chip{min-height:36px;font-size:12px}
+.howto-spot .reveal-clue{padding:6px 8px;font-size:13px;margin:0 0 4px}
+.howto-cups{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.howto-cup{width:54px;height:64px;border-radius:8px 8px 18px 18px;background:#C9842A;border:3px solid #1F2C7A;display:grid;place-items:end center;padding-bottom:6px;color:#120B2E;font-size:18px}
+.howto-cup.on{outline:3px solid #1F9D55;background:#E8B15A}
+@media (max-width:360px){.howto-flip .hint{font-size:14px;padding:8px 10px}.howto-flip .tile,.howto-anag .tile{width:36px;height:40px;font-size:18px}.howto-flip .slot,.howto-anag .slot{width:30px;height:36px;font-size:18px}.howto-flip .tiles,.howto-flip .slots,.howto-anag .tiles,.howto-anag .slots{gap:4px}.howto-city .cs-scene,.howto-city svg{width:124px}}
 .howto-card .intro1__chips .wg-chip{font-size:15px;padding:6px 12px}
 .mm-peek-callout{font-size:19px;line-height:1.4;padding:12px 14px}
 .rb-dirs{font-size:20px;line-height:1.45}
