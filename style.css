@@ -2004,7 +2004,8 @@ ol.howto-lines{list-style:decimal}
 .howto-example__kicker{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .howto-fold{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:0;padding:8px 12px;border:2px solid var(--navy,#1F2C7A);border-radius:12px;background:#FFF6E8;color:var(--navy,#1F2C7A);font:800 16px/1.2 var(--body);cursor:pointer}
 .howto-fold__mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy,#1F2C7A);color:#FFF6E8;font-size:22px;font-weight:800;line-height:1;transition:transform .15s}
-.howto-example.is-open .howto-fold__mark{transform:rotate(45deg)}
+.howto-example.is-open .howto-fold__mark,.cg-example.is-open .howto-fold__mark{transform:rotate(45deg)}
+.cg-example.is-folded{max-width:100%}
 .howto-example.is-folded{padding:8px}
 .howto-example__panel[hidden]{display:none}
 .howto-example__cap{margin:8px 0 0;font-size:17px;line-height:1.4;font-weight:800}

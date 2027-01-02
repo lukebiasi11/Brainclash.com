@@ -177,7 +177,7 @@
         card.append(node("p", "si-dir-title", tr("How to play")));
         const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "si-svg si-example", role: "img" });
         paintExample(svg, tr);
-        const example = node("div", "howto-example si-example");
+        const example = node("div", "howto-example");
         example.append(svg);
         const split = splitOf(EXAMPLE.poly, EXAMPLE.a, EXAMPLE.b);
         example.append(node("p", "si-example-cap", tr("Example: this line splits the shape into {0}% and {1}%.", Math.round(split.p1), 100 - Math.round(split.p1))));

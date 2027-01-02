@@ -277,7 +277,7 @@
       chips.append(node("span", "wg-chip", tr("⏱ 2.5–3.5 s flash")));
       chips.append(node("span", "wg-chip", tr("Up to {0} pts", cap)));
       card.append(chips);
-      const example = node("div", "cg-example");
+      const example = node("div", "cg-example howto-example");
       example.append(node("p", "cg-example-kicker", tr("Example")));
       const stage = node("div", "cg-stage cg-example-stage");
       const svg = svgEl("svg", { class: "cg-svg", role: "img", "aria-label": tr("Example crowd") });

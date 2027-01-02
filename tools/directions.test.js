@@ -76,6 +76,8 @@ t("Word Nerd and Think Fast examples are mini snapshots", /howto-flip/.test(app)
 t("World Rush directions have no picture example", !/data-example": "world"/.test(app) && !/function worldExample/.test(app) && !/function mountHowtoGlobe/.test(app));
 t("Time Warp and Spotlight directions have picture examples", /data-example": "history"/.test(app) && /data-example": "sports"/.test(app) && /Lock in order/.test(app));
 t("tall examples collapse behind Tap to see an example", /Tap to see an example/.test(app) && /function foldExample/.test(app) && ES["Tap to see an example"] === "Toca para ver un ejemplo");
+t("Slice It fold is not clipped by the old example height cap", /howto-example"\)/.test(read("slice-it.js")) && !/howto-example si-example/.test(read("slice-it.js")) && /\.si-example\{max-height:132px/.test(css));
+t("Crowd Guess fold uses the same open mark as the other cards", /cg-example howto-example/.test(read("crowd-guess.js")) && /\.cg-example\.is-open \.howto-fold__mark/.test(css));
 t("Clusters directions follow the day's group count", /Find all \{0\} groups of \{1\}\. The groups are worth \{2\} points\./.test(app) && /groups\.length === 3/.test(app));
 t("Friday Path Recall opens on its own directions card", /function pathDirectionsDay\(key\) \{ return key === "2026-12-25" || key === "2027-01-01"; \}/.test(app) && /data-directions": "path"/.test(app) && /pathDirectionsDay\(session\.key\)/.test(app));
 t("Saturday Reaction Tap opens on its own directions card", /function reactionDirectionsDay\(key\) \{ return key === "2026-12-18" \|\| key === "2026-12-26" \|\| key === "2027-01-02"; \}/.test(app) && /data-directions": "tap"/.test(app) && /reactionDirectionsDay\(session\.key\)/.test(app));
